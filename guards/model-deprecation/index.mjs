@@ -59,7 +59,8 @@ export function run({ files, cfg, read }) {
   const findings = [];
   for (const f of files) {
     if (isTestPath(f) || SKIP_FILE.test(f)) continue;
-    if (f.endsWith("guards/model-deprecation/models.json")) continue;
+    // The guard's own data (the retired-model list and its planted cases) names retired models on purpose.
+    if (/(^|\/)guards\/model-deprecation\/(models|cases)\.json$/.test(f)) continue;
     const text = read(f);
     if (text == null) continue;
     const hits = hitsFor(f, text, rules);

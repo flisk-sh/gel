@@ -105,3 +105,12 @@ test("the guard is registered in guards.mjs, templates/gel.json, docs/guards.md,
   assert.match(read("docs/guards.md"), /`model-deprecation`/);
   assert.match(read("README.md"), /`model-deprecation`/);
 });
+
+test("the guard's own planted cases and model list do not flag the guard's repo", async () => {
+  const files = {
+    "guards/model-deprecation/cases.json": "{\"model\": \"gpt-3.5-turbo\"}\n",
+    "guards/model-deprecation/models.json": "{\"id\": \"gpt-3.5-turbo\"}\n",
+  };
+  assert.equal((await judge(files)).pass, true);
+  assert.equal((await judge({ "src/other/cases.json": files["guards/model-deprecation/cases.json"] })).pass, false);
+});
