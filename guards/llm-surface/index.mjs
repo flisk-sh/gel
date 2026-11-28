@@ -164,7 +164,9 @@ export function inventory({ files, read, cfg }) {
   // a prompt that another prompt includes (`${widgetPrompt()}`) is a part of it, not a prompt of its own
   const partOf = new Map();
   for (const d of defs) for (const o of defs) if (o !== d && new RegExp(`\\$\\{\\s*${d.name}\\b|\\b${d.name}\\s*\\(|[+]\\s*${d.name}\\b|\\b${d.name}\\s*[+]`).test(o.body)) partOf.set(d.name, o.name);
-  const fullText = (d) => [d.body, ...defs.filter((x) => partOf.get(x.name) === d.name).map((x) => x.body)].join("\n");
+  // a block shared across prompts (`${SAFETY}`) counts as part of every prompt that interpolates it, wherever it is defined
+  const shared = (body) => [...body.matchAll(/\$\{\s*([A-Za-z_$][\w$]*)\s*\}/g)].map((m) => fnBody.get(m[1])?.body ?? "");
+  const fullText = (d) => [d.body, ...shared(d.body), ...defs.filter((x) => partOf.get(x.name) === d.name).map((x) => x.body)].join("\n");
 
   // pre-prompts used as a `role: 'system'` message, resolved to their definition when the content is a name
   const sysUse = new Map(); // def name -> [{file,line}]
