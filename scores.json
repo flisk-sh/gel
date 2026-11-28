@@ -462,6 +462,17 @@
   "ok": true
  },
  {
+  "guard": "model-deprecation",
+  "cases": 12,
+  "good": 6,
+  "bad": 6,
+  "recall": 1,
+  "precision": 1,
+  "falseBlocks": 0,
+  "wrong": [],
+  "ok": true
+ },
+ {
   "guard": "llm-surface",
   "cases": 11,
   "good": 5,

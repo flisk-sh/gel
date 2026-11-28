@@ -29,6 +29,7 @@
     "log-injection": "report",
     "workflow-checkout-safety": "report",
     "llm-surface": "report",
+    "model-deprecation": "report",
     "stale-base": "block"
   }
 }
