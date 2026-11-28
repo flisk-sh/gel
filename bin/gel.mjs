@@ -32,6 +32,7 @@ import { plan as initPlan, apply as initApply } from "../lib/init.mjs";
 import { scorecard, scorecardMarkdown } from "../lib/queue.mjs";
 import { collectQueue } from "../lib/queue-collect.mjs";
 import { verify, perf, mergeCtx } from "../lib/verify.mjs";
+import { inventory as llmInventory, findingsFor as llmFindings, readInventory as llmRead, toInventory as llmToInventory, INVENTORY as LLM_INVENTORY } from "../guards/llm-surface/index.mjs";
 
 const args = process.argv.slice(2);
 const cmd = args[0];
@@ -429,6 +430,32 @@ async function main() {
     console.log(args.includes("--json") ? JSON.stringify(card, null, 1) : scorecardMarkdown(card));
     process.exit(card.score === 100 ? 0 : 1);
   }
+  if (cmd === "llm-surface") {
+    // gel llm-surface [--root .] [--write] [--json]: every prompt, outside-text input, model call and answer sink in the repo
+    // (the llm-surface guard's inventory). --write saves docs/llm-surface.json, keeping the "accepted" reasons a person added.
+    const root = resolve(opt("root", "."));
+    const cfg = loadConfig(root);
+    const files = walk(root).filter((f) => !matchAny(cfg.ignore, f));
+    const read = (f) => readText(root, f);
+    const entries = llmInventory({ files, read, cfg });
+    const path = cfg.llm_surface?.inventory ?? LLM_INVENTORY;
+    const old = llmRead(read, path);
+    if (args.includes("--write")) {
+      mkdirSync(dirname(resolve(root, path)), { recursive: true });
+      writeFileSync(resolve(root, path), JSON.stringify(llmToInventory(entries, old), null, 1) + "\n");
+      console.error(`llm-surface: wrote ${entries.length} entries to ${path}`);
+    }
+    const accepted = new Map((old?.entries ?? []).filter((e) => e.accepted).map((e) => [e.id, e.accepted]));
+    const findings = llmFindings(entries, accepted);
+    if (args.includes("--json")) console.log(JSON.stringify({ entries, findings }, null, 1));
+    else {
+      const count = (k) => entries.filter((e) => e.kind === k).length;
+      console.log(`llm-surface: ${count("prompt")} prompts, ${count("input")} inputs, ${count("call")} model calls, ${count("sink")} answer sinks; ${findings.length} findings`);
+      for (const e of entries) console.log(`  ${e.kind.padEnd(6)} ${e.file}:${e.line} ${e.name}${e.kind === "prompt" ? ` safety=${e.safety} refusal=${e.refusal}` : e.kind === "input" ? ` [${e.source}] cap=${e.cap} fence=${e.fence} label=${e.label}` : e.kind === "sink" ? ` confirm=${e.confirm} scrub=${e.scrub}` : ""}`);
+      for (const f of findings) console.log(`${f.file}:${f.line} ${f.rule} ${f.message}`);
+    }
+    process.exit(0);
+  }
   if (cmd === "lane") {
     const root = resolve(opt("root", "."));
     const cfg = loadConfig(root);
@@ -438,7 +465,7 @@ async function main() {
     if (process.env.GITHUB_OUTPUT) appendFileSync(process.env.GITHUB_OUTPUT, [`lane=${plan.lane}`, `lane_reason=${plan.reason}`, `scripts=${plan.scripts.join(" ")}`, `python_tests=${plan.pythonTests}`, `codeql=${plan.codeql}`].join("\n") + "\n");
     process.exit(0);
   }
-  if (cmd !== "run") { console.log("usage: gel init [--root .] [--mode block|report] [--strict] [--force] [--dry-run] | gel queue-ready [--root .] [--repo o/n | --snapshot queue.json] [--json] | gel five-second (--url u | --file f) [--write f] | gel click-map (--url u | --file f) [--merge] [--write f] | gel input-viewport (--url u | --file f) [--size WxH,..] [--write f] | gel worker-usage --account id [--day 1] [--tool-calls s=n,..] [--write f] | gel north-star [--root .] [--measure] [--json] | gel brief [--root .] [--json] | gel lane [--root .] [--base <sha>] [--min A|B|C] [--json] | gel verify [--root .] [--base <sha>] [--ctx ctx.json] | gel perf [--root .] [--ctx ctx.json] [--update-baseline] | gel run [--root .] [--base <sha>] [--ctx ctx.json] [--record gel-record.jsonl] | gel selftest [--json] | gel factory (<prs.json> | --repo o/n [--limit 100]) [--json] | gel promote <gel-record.jsonl ...> [--labels f] [--root .] [--write] [--json] | gel metrics <gel-record.jsonl ...> [--labels gel-labels.json] [--json] | gel eval [selftest|collect --repo o/n] [--only a,b] [--runs runs.json] [--baseline b.json] [--record f] [--strict] [--json] | gel meta <gel-record.jsonl ...> [--evals f] [--outcomes f] | gel meta selftest | gel fix pinned-actions|sonar-patterns [--root .] [--repo owner/name] [--max-files 15] [--json] | gel release-ctx --repo owner/name --tag v1.2.3 [--sha s] [--phase pre|post]"); process.exit(2); }
+  if (cmd !== "run") { console.log("usage: gel init [--root .] [--mode block|report] [--strict] [--force] [--dry-run] | gel queue-ready [--root .] [--repo o/n | --snapshot queue.json] [--json] | gel five-second (--url u | --file f) [--write f] | gel click-map (--url u | --file f) [--merge] [--write f] | gel input-viewport (--url u | --file f) [--size WxH,..] [--write f] | gel worker-usage --account id [--day 1] [--tool-calls s=n,..] [--write f] | gel north-star [--root .] [--measure] [--json] | gel brief [--root .] [--json] | gel llm-surface [--root .] [--write] [--json] | gel lane [--root .] [--base <sha>] [--min A|B|C] [--json] | gel verify [--root .] [--base <sha>] [--ctx ctx.json] | gel perf [--root .] [--ctx ctx.json] [--update-baseline] | gel run [--root .] [--base <sha>] [--ctx ctx.json] [--record gel-record.jsonl] | gel selftest [--json] | gel factory (<prs.json> | --repo o/n [--limit 100]) [--json] | gel promote <gel-record.jsonl ...> [--labels f] [--root .] [--write] [--json] | gel metrics <gel-record.jsonl ...> [--labels gel-labels.json] [--json] | gel eval [selftest|collect --repo o/n] [--only a,b] [--runs runs.json] [--baseline b.json] [--record f] [--strict] [--json] | gel meta <gel-record.jsonl ...> [--evals f] [--outcomes f] | gel meta selftest | gel fix pinned-actions|sonar-patterns [--root .] [--repo owner/name] [--max-files 15] [--json] | gel release-ctx --repo owner/name --tag v1.2.3 [--sha s] [--phase pre|post]"); process.exit(2); }
 
   const root = resolve(opt("root", "."));
   const cfg = loadConfig(root);
