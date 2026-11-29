@@ -2,6 +2,8 @@
 
 Every guard GEL runs, with the exact rule it fails on. The short list is in the [README](../README.md#what-it-catches).
 
+How `gel run` treats findings, borrowed from the top three rows of [agent-ice.md](agent-ice.md): a finding repeated on the same file, line and message is reported once (Uber uReview); when one guard gives the same message for more than three places, the report and the annotations show three and one line naming the rest (HubSpot Sidekick); and a guard that crashes fails closed with the error as its finding, instead of passing or stopping the whole run (PostHog StampHog).
+
 | Guard | Fails when |
 | --- | --- |
 | `secret-scan` | an AWS, GitHub, Anthropic, OpenAI, Stripe live or Slack key, or a private key block, is in a file (test files, sample TLS keys and doc placeholders are skipped) |

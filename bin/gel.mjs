@@ -29,6 +29,7 @@ import { run as productBrief, briefRows } from "../guards/product-brief/index.mj
 import { judge as judgeClicks, limits as clickLimits } from "../guards/click-map/index.mjs";
 import { measure as measureClicks } from "../lib/click-map.mjs";
 import { gradeRepo } from "../lib/grades.mjs";
+import { runClosed, collapse } from "../lib/judge.mjs";
 import { plan as initPlan, apply as initApply } from "../lib/init.mjs";
 import { scorecard, scorecardMarkdown } from "../lib/queue.mjs";
 import { collectQueue } from "../lib/queue-collect.mjs";
@@ -502,8 +503,9 @@ async function main() {
     const files = WHOLE_TREE.has(name) ? all : scope;
     const base = { root, files, ctx, cfg, changes, readBase };
     // the north star is judged on the newest measurement: a scheduled run publishes it to the north-star branch
-    const res = await guard.run(name === "north-star" ? northStarArgs(root, cfg, base, readText) : base);
-    results.push({ guard: name, level, pass: res.pass, findings: res.findings });
+    // runClosed: a guard that crashes fails instead of taking the whole run down, and repeated findings are dropped (lib/judge.mjs)
+    const res = await runClosed(guard, name === "north-star" ? northStarArgs(root, cfg, base, readText) : base);
+    results.push({ guard: name, level, pass: res.pass, findings: res.findings, ...(res.crashed ? { crashed: true } : {}) });
   }
   const blocked = results.filter((r) => !r.pass && r.level === "block");
   const record = {
@@ -525,13 +527,13 @@ async function main() {
   for (const r of results) lines.push(`| ${r.guard} | ${r.level} | ${r.pass ? "pass" : `${r.findings.length} finding(s)`} |`);
   for (const r of results.filter((x) => !x.pass)) {
     lines.push("", `### ${r.guard}`);
-    for (const f of r.findings.slice(0, 30)) lines.push(`- ${f.file}${f.line ? `:${f.line}` : ""} ${f.message}`);
+    for (const f of collapse(r.findings).slice(0, 30)) lines.push(`- ${f.file}${f.line ? `:${f.line}` : ""} ${f.message}`);
   }
   const md = lines.join("\n");
   console.log(md);
   if (process.env.GITHUB_STEP_SUMMARY) appendFileSync(process.env.GITHUB_STEP_SUMMARY, md + "\n");
   if (process.env.GITHUB_OUTPUT) appendFileSync(process.env.GITHUB_OUTPUT, `lane=${lane}\n`);
-  if (process.env.GITHUB_ACTIONS) for (const r of results.filter((x) => !x.pass)) for (const f of r.findings.slice(0, 20)) console.log(`::${r.level === "block" ? "error" : "warning"} file=${f.file},line=${f.line || 1}::${r.guard}: ${f.message}`);
+  if (process.env.GITHUB_ACTIONS) for (const r of results.filter((x) => !x.pass)) for (const f of collapse(r.findings).slice(0, 20)) console.log(`::${r.level === "block" ? "error" : "warning"} file=${f.file},line=${f.line || 1}::${r.guard}: ${f.message}`);
   process.exit(blocked.length ? 1 : 0);
 }
 main().catch((e) => { console.error(e); process.exit(2); });

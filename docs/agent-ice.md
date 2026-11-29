@@ -21,3 +21,5 @@ Impact = how much it improves GEL or Flisk. Confidence = how sure we are the ide
 | monday.com agents | Evaluation scores per agent | 5 | 5 | 3 | 75 | Later | [entry](https://internal-agents.com/agents/monday-sphera-atlas-morphex) |
 | OpenAI software factory | Risk-based review routing | 5 | 4 | 2 | 40 | Later | [entry](https://internal-agents.com/agents/openai-software-factory) |
 | Data agents (Datako, DataExplorer, Qubot) | Not our problem: they query company data | 2 | 8 | 3 | 48 | Later | [entry](https://internal-agents.com/agents/doordash-dataexplorer): selects tables, writes SQL |
+
+The three P0 rows are in `gel run` ([lib/judge.mjs](../lib/judge.mjs)): repeated findings are dropped, repeats of one message are collapsed after three, and a guard that crashes fails closed.
