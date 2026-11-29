@@ -32,11 +32,12 @@ let saveT;
 const save = () => { clearTimeout(saveT); saveT = setTimeout(() => { try { mkdirSync(dirname(STATE_FILE), { recursive: true }); writeFileSync(STATE_FILE, JSON.stringify(runs)); } catch {} }, 100); };
 
 function findIssue(id) {
+  const safeId = String(id).replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
   const dir = join(HERE, "issues");
   if (!existsSync(dir)) return null;
   for (const f of readdirSync(dir).filter((x) => x.endsWith(".md"))) {
     const m = readFileSync(join(dir, f), "utf8").match(/^---\n([\s\S]*?)\n---\n([\s\S]*)$/);
-    if (m && new RegExp(`^id:\\s*${id}\\s*$`, "m").test(m[1])) return { title: (m[1].match(/^title:\s*(.*)$/m) ?? [])[1] ?? id, body: m[2].trim() };
+    if (m && new RegExp(`^id:\\s*${safeId}\\s*$`, "m").test(m[1])) return { title: (m[1].match(/^title:\s*(.*)$/m) ?? [])[1] ?? id, body: m[2].trim() };
   }
   return null;
 }
