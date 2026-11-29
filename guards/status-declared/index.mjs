@@ -3,31 +3,55 @@
 // That is the data the portfolio table is built from. A repo marked `active` or `production` whose last commit
 // is over `stale_after_days` (default 365) old is flagged: mark it experimental or archive it. The age comes
 // from ctx.lastCommitAt (an ISO date) when the runner supplies it; without it the age check is skipped.
-// A repo marked `active` or `production` whose README or landing page (an index.html at most two folders deep)
-// still calls the product beta, alpha, preview or early access is flagged too: GEL has no beta phase, so either
-// the wording is stale or the status is experimental. Code blocks and names such as `client.beta`, `anthropic-beta`
-// or BetaList are not counted, and neither are lines that open a <script> or <style> element.
+// A repo marked `active` or `production` whose README, landing page (an index.html at most four folders deep) or
+// landing source (a page, strings, landing, home, console, copy, i18n or content .js/.ts file at most three folders
+// deep) still calls the product beta, alpha, preview or early access is flagged too: GEL has no beta phase, so
+// either the wording is stale or the status is experimental. Code blocks and names such as `client.beta`,
+// `anthropic-beta` or BetaList are not counted, and neither are lines that open a <script> or <style> element.
+// In a .js/.ts file only the text inside a string literal that holds a space is read, so code and comments are not.
 export const name = "status-declared";
 export const STATUSES = ["production", "active", "experimental", "archived"];
 
 // "beta" or "alpha" as a word on its own (not part of an identifier, a header name or a version like 1.0.0-beta),
 // and the phrases that mean the same thing.
 const WORDING = /(?<![\w.\-/])(?:beta|alpha)(?![\w\-/]|\.\w)|\bearly access\b|\b(?:public|private|open|technical) preview\b|\bstatus:\s*preview\b/i;
-const PAGE = /^(?:readme(?:\.(?:md|markdown|mdx|rst|txt))?|(?:[\w.-]+\/){0,2}index\.html?)$/i;
+const README = /^readme(?:\.(?:md|markdown|mdx|rst|txt))?$/i;
+const HTML = /^(?:[\w.-]+\/){0,4}index\.html?$/i;
+const SOURCE = /^(?:[\w.-]+\/){0,3}(?:page|pages|strings|landing|home|console|copy|i18n|content)\.(?:[cm]?js|jsx|ts|tsx)$/i;
+const SKIP = /(^|\/)(node_modules|dist|build|vendor|test|tests|__tests__|fixtures|e2e)\//;
+// A string literal on one line: "…", '…' or `…`, with backslash escapes.
+const STRING = /(["'`])((?:\\.|(?!\1)[^\\])*)\1/g;
+
+function kind(file) {
+  if (SKIP.test(file)) return null;
+  if (README.test(file)) return "readme";
+  if (HTML.test(file)) return "html";
+  if (SOURCE.test(file)) return "source";
+  return null;
+}
+
+// The text of one line that reads as words to a visitor, or "" when there is none.
+function prose(raw, k) {
+  if (k === "source") {
+    if (/^\s*(\/\/|\/?\*)/.test(raw)) return "";
+    return [...raw.matchAll(STRING)].map((m) => m[2]).filter((t) => /\s/.test(t)).join(" | ");
+  }
+  if (/<(?:script|style)\b/i.test(raw)) return "";
+  return raw.replace(/`[^`]*`/g, "");
+}
 
 function wording(files, read) {
   const hits = [];
   for (const file of files) {
-    if (!PAGE.test(file) || /(^|\/)(node_modules|dist|vendor|test|tests|fixtures)\//.test(file)) continue;
+    const k = kind(file);
+    if (!k) continue;
     const text = read(file);
     if (typeof text !== "string") continue;
     let fence = false;
     text.split("\n").forEach((raw, i) => {
-      if (/^\s*(```|~~~)/.test(raw)) { fence = !fence; return; }
+      if (k !== "source" && /^\s*(```|~~~)/.test(raw)) { fence = !fence; return; }
       if (fence) return;
-      if (/<(?:script|style)\b/i.test(raw)) return;
-      const line = raw.replace(/`[^`]*`/g, "");
-      const m = line.match(WORDING);
+      const m = prose(raw, k).match(WORDING);
       if (m) hits.push({ file, line: i + 1, word: m[0] });
     });
   }

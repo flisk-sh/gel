@@ -152,6 +152,42 @@
   }
  },
  {
+  "name": "active but a JS strings file says Beta",
+  "label": "bad",
+  "cfg": {
+   "status": "active",
+   "owner": "@acme/core"
+  },
+  "files": {
+   "README.md": "# Fleet\n",
+   "src/strings.js": "export const en = {\n  footBeta: 'Beta · part of Flisk',\n};\n"
+  }
+ },
+ {
+  "name": "active but a deep landing page says free beta",
+  "label": "bad",
+  "cfg": {
+   "status": "active",
+   "owner": "@acme/core"
+  },
+  "files": {
+   "README.md": "# x\n",
+   "services/app/web/public/index.html": "<h1>A free model</h1>\n<b>Free beta limits</b>\n"
+  }
+ },
+ {
+  "name": "beta in JS code, comments and one-word strings is not wording",
+  "label": "good",
+  "cfg": {
+   "status": "active",
+   "owner": "@acme/core"
+  },
+  "files": {
+   "README.md": "# x\n",
+   "src/page.js": "// the title has a beta tag\nconst mode = 'beta';\nclient.beta.messages.create({ headers: { 'anthropic-beta': 'x' } });\n"
+  }
+ },
+ {
   "name": "no docs/gel.json at all: nothing declared, nothing to check",
   "label": "good",
   "cfg": {

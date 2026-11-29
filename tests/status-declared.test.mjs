@@ -25,11 +25,18 @@ test("identifiers, versions, code and inline scripts are not wording", () => {
 });
 
 test("only the README and landing pages are read, never test fixtures or deep pages", () => {
-  const r = check("active", { "README.md": "# x\n", "tests/fixtures/index.html": "beta\n", "a/b/c/index.html": "beta\n", "src/app.js": "// beta\n" });
+  const r = check("active", { "README.md": "# x\n", "tests/fixtures/index.html": "beta\n", "a/b/c/d/e/f/index.html": "beta\n", "src/app.js": "// beta\n" });
   assert.equal(r.pass, true);
 });
 
 test("findings stop at five so a long beta page does not flood the report", () => {
   const r = check("active", { "README.md": "beta\n".repeat(20) });
   assert.equal(r.findings.length, 5);
+});
+
+test("landing JS strings and deep landing pages are read, code and comments are not", () => {
+  const bad = check("active", { "src/strings.js": "const s = {\n  pill: (n) => `Beta · ${n}`,\n};\n", "services/app/web/public/index.html": "<p>x</p>\n<b>Free beta limits</b>\n" });
+  assert.deepEqual(bad.findings.map((f) => [f.file, f.line]), [["src/strings.js", 2], ["services/app/web/public/index.html", 2]]);
+  const good = check("active", { "src/page.js": "// a beta tag\nconst mode = \"beta\";\n", "src/worker.js": "const s = 'now in beta';\n" });
+  assert.deepEqual(good.findings, []);
 });
