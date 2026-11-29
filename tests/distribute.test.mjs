@@ -63,3 +63,11 @@ test("a hand-built MCP at the same url is reported as the same, a different one 
   assert.equal(mcp(repo(contract, withMcp("https://demo.example.com/mcp"))), "same url");
   assert.equal(mcp(repo(contract, withMcp("https://other.example.com/mcp"))), "differs");
 });
+
+test("a capability with no endpoint is planned without a tool, not rejected (Grow)", () => {
+  const d = repo({ ...contract, capabilities: [{ id: "grow", does: "Finds where to grow." }] });
+  const p = plan(d);
+  assert.equal(p.ok, true);
+  assert.equal(p.tools.length, 0);
+  assert.match(p.surfaces.find((s) => s.surface === "api").note, /grow/);
+});
