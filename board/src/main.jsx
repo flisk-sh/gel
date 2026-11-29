@@ -218,6 +218,7 @@ function Detail({ i }) {
         <>
           <Heading level={4}>Agent branch</Heading>
           <code className="mono">{i.run.branch}</code>
+          {i.run.prUrl && /^https:\/\//.test(i.run.prUrl) && <Text><a href={i.run.prUrl} target="_blank" rel="noreferrer">Pull request</a>{i.run.runUrl && /^https:\/\//.test(i.run.runUrl) ? <> · <a href={i.run.runUrl} target="_blank" rel="noreferrer">Actions run</a></> : null}</Text>}
           <Text color="secondary">{i.run.files ? `${i.run.files} file(s) changed. ` : ""}{i.run.diffstat || ""}</Text>
         </>
       )}

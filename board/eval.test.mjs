@@ -8,6 +8,7 @@ import { tmpdir } from "node:os";
 import { join } from "node:path";
 import { GUARD_NAMES } from "../lib/guards.mjs";
 import { GATE } from "./server.mjs";
+import { result } from "./actions-result.mjs";
 
 const HERE = new URL(".", import.meta.url).pathname;
 const GEL_BIN = join(HERE, "../bin/gel.mjs");
@@ -65,7 +66,22 @@ try {
   r1 = runs.find((r) => r.id === "ENG-901"); r2 = runs.find((r) => r.id === "ENG-902");
 } finally { apiProc.kill(); rmSync(repo, { recursive: true, force: true }); rmSync(out, { recursive: true, force: true }); }
 
-console.log(JSON.stringify({ renderMsMedian: renderMs, runs: times, cards, shortcuts, gelClean, gelWithLeak, apiStates: [r1?.state, r2?.state], noHeaderStatus }));
+// ---- the same, in actions mode: a fake `gh` stands in for GitHub, so nothing is dispatched for real ----
+const actOut = mkdtempSync(join(tmpdir(), "board-act-"));
+const aport = port + 1, aapi = `http://127.0.0.1:${aport}`;
+const actProc = Bun.spawn([process.execPath, join(HERE, "server.mjs")], { stdout: "ignore", stderr: "ignore", env: { ...process.env, BOARD_AGENT_MODE: "actions", BOARD_GH: join(HERE, "test/fake-gh.mjs"), BOARD_FAKE_GH_DIR: join(actOut, "gh"), BOARD_POLL_MS: "100", BOARD_STATE: join(actOut, "state.json"), BOARD_WORK: join(actOut, "work"), BOARD_API_PORT: String(aport) } });
+let a1, a2, aMode;
+try {
+  for (let i = 0; i < 50; i++) { try { aMode = (await (await fetch(aapi + "/api/health")).json()).mode; break; } catch { await Bun.sleep(100); } }
+  const apost = (id, body) => fetch(aapi + "/api/assign", { method: "POST", headers: { "content-type": "application/json", "x-board": "1" }, body: JSON.stringify({ id, title: "t " + id, body }) });
+  await apost("ENG-911", "clean change"); await apost("ENG-912", "change with [leak]");
+  let aruns = [];
+  for (let i = 0; i < 100; i++) { aruns = await (await fetch(aapi + "/api/runs")).json(); if (aruns.length === 2 && aruns.every((r) => !["working", "checking"].includes(r.state))) break; await Bun.sleep(100); }
+  a1 = aruns.find((r) => r.id === "ENG-911"); a2 = aruns.find((r) => r.id === "ENG-912");
+} finally { actProc.kill(); rmSync(actOut, { recursive: true, force: true }); }
+const planted = result(JSON.stringify({ results: [{ guard: "secret-scan", pass: false }, { guard: "pinned-actions", pass: true }] }), 2);
+
+console.log(JSON.stringify({ renderMsMedian: renderMs, runs: times, cards, shortcuts, gelClean, gelWithLeak, apiStates: [r1?.state, r2?.state], actionsStates: [a1?.state, a2?.state], noHeaderStatus }));
 
 test("first render is under 100ms (median of 3)", () => assert.ok(renderMs < 100, `median ${renderMs}ms, runs ${times}`));
 test("shows one card per issue file", () => assert.equal(cards, readdirSync("issues").filter((f) => f.endsWith(".md")).length));
@@ -75,3 +91,6 @@ test("GEL fails when a key is planted", () => assert.notEqual(gelWithLeak, 0));
 test("a clean agent run goes green and records its diff and guards", () => { assert.equal(r1?.state, "pass"); assert.ok(r1.files >= 1 && r1.guards.length > 0); });
 test("an agent run that leaks a key is blocked by secret-scan", () => { assert.equal(r2?.state, "fail"); assert.ok(r2.failed.includes("secret-scan")); });
 test("the API refuses a request without the x-board header", () => assert.equal(noHeaderStatus, 403));
+test("actions mode: a clean workflow run goes green and links its pull request", () => { assert.equal(aMode, "actions"); assert.equal(a1?.state, "pass"); assert.match(a1.prUrl, /\/pull\//); assert.ok(a1.runUrl); });
+test("actions mode: a workflow run whose record fails secret-scan is blocked", () => { assert.equal(a2?.state, "fail"); assert.deepEqual(a2.failed, ["secret-scan"]); });
+test("the result script gates on secret-scan only for the gate guards", () => { assert.equal(planted.state, "fail"); assert.deepEqual(planted.failed, ["secret-scan"]); assert.equal(result(JSON.stringify({ results: [{ guard: "readme", pass: false }] }), 1).state, "pass"); });

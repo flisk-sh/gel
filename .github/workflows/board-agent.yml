@@ -1,0 +1,106 @@
+# Board agent: the board's "assign" button dispatches this workflow. An agent implements the issue on a new
+# branch, GEL runs on its diff, and a pull request is opened (as a draft when a gate guard fails).
+# Needs the repo secret ANTHROPIC_API_KEY and the setting "Allow GitHub Actions to create and approve pull requests".
+# Issue text reaches the job only through env and action inputs, never through ${{ }} inside a run script.
+name: Board agent
+
+on:
+  workflow_dispatch:
+    inputs:
+      issue_id:
+        description: Issue id, for example ENG-4
+        required: true
+        type: string
+      title:
+        description: Issue title
+        required: true
+        type: string
+      body:
+        description: Issue body
+        required: false
+        type: string
+      request_id:
+        description: Id the board uses to find this run
+        required: true
+        type: string
+
+run-name: board ${{ inputs.issue_id }} ${{ inputs.request_id }}
+
+permissions:
+  contents: read
+
+concurrency:
+  group: board-agent-${{ inputs.issue_id }}
+  cancel-in-progress: false
+
+jobs:
+  agent:
+    name: Agent on ${{ inputs.issue_id }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    permissions:
+      contents: write
+      pull-requests: write
+    env:
+      ISSUE_ID: ${{ inputs.issue_id }}
+      ISSUE_TITLE: ${{ inputs.title }}
+      ISSUE_BODY: ${{ inputs.body }}
+      REQUEST_ID: ${{ inputs.request_id }}
+      GH_TOKEN: ${{ github.token }}
+    steps:
+      - name: Check inputs
+        run: |
+          [[ "$ISSUE_ID" =~ ^ENG-[0-9]{1,6}$ ]] || { echo "bad issue id"; exit 1; }
+          [[ "$REQUEST_ID" =~ ^[a-f0-9]{6,32}$ ]] || { echo "bad request id"; exit 1; }
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          fetch-depth: 0
+      - name: Start the agent branch
+        run: |
+          BRANCH="agent/$(echo "$ISSUE_ID" | tr 'A-Z' 'a-z')-$REQUEST_ID"
+          echo "BRANCH=$BRANCH" >> "$GITHUB_ENV"
+          echo "BASE_SHA=$(git rev-parse HEAD)" >> "$GITHUB_ENV"
+          git switch -c "$BRANCH"
+      - name: Run the agent
+        uses: anthropics/claude-code-action@eb56b6666facdbd501035f4a0269d8caee2e7a8b # v1.0.289
+        with:
+          anthropic_api_key: ${{ secrets.ANTHROPIC_API_KEY }}
+          github_token: ${{ github.token }}
+          prompt: |
+            You are working in a git checkout of this repository, on branch ${{ env.BRANCH }}. Implement this issue.
+
+            Issue ${{ inputs.issue_id }}: ${{ inputs.title }}
+
+            ${{ inputs.body }}
+
+            Rules:
+            - Make the smallest change that resolves the issue. Do not touch .github/, docs/gel.json or package.json scripts.
+            - Commit your work with git on this branch. Do not push. Do not create other branches.
+            - When finished, print a one-paragraph summary of what you changed.
+          claude_args: >-
+            --max-turns 20
+            --allowedTools "Read,Edit,Write,Glob,Grep,Bash(git status:*),Bash(git diff:*),Bash(git add:*),Bash(git commit:*),Bash(git log:*),Bash(ls:*),Bash(cat:*),Bash(node bin/gel.mjs:*)"
+      - name: Commit leftovers and run GEL on the diff
+        run: |
+          if [ -n "$(git status --porcelain)" ]; then
+            git add -A
+            git -c user.name=board-agent -c user.email=board-agent@users.noreply.github.com commit -qm "chore($ISSUE_ID): agent changes"
+          fi
+          # GEL exits non-zero when a block guard fails; the result step reads the record and decides
+          node bin/gel.mjs run --base "$BASE_SHA" --record "$RUNNER_TEMP/gel-record.jsonl" || true
+          node board/actions-result.mjs "$RUNNER_TEMP/gel-record.jsonl" "$BASE_SHA" > "$RUNNER_TEMP/result.json"
+      - name: Push the branch and open the pull request
+        run: |
+          STATE="$(node -p "require('$RUNNER_TEMP/result.json').state")"
+          if [ "$STATE" = "nochange" ]; then echo "The agent made no changes."; exit 0; fi
+          git push origin "$BRANCH"
+          printf 'Agent run for %s, request %s.\n\nGEL gate: %s. Details are in the board-result artifact of this run.\n' "$ISSUE_ID" "$REQUEST_ID" "$STATE" > "$RUNNER_TEMP/pr-body.md"
+          DRAFT=""; [ "$STATE" = "fail" ] && DRAFT="--draft"
+          URL="$(gh pr create $DRAFT --base "${GITHUB_REF_NAME}" --head "$BRANCH" --title "$ISSUE_ID: $ISSUE_TITLE" --body-file "$RUNNER_TEMP/pr-body.md")"
+          node -e 'const f=process.argv[1],r=require(f);r.prUrl=process.argv[2];require("fs").writeFileSync(f,JSON.stringify(r))' "$RUNNER_TEMP/result.json" "$URL"
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        if: always()
+        with:
+          name: board-result-${{ inputs.request_id }}
+          path: ${{ runner.temp }}/result.json
+          if-no-files-found: ignore

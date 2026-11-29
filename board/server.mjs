@@ -1,14 +1,16 @@
 // Local API for the board: assigning an issue starts a real coding agent in its own git worktree,
 // then runs real GEL on what the agent changed. It never pushes. Bound to 127.0.0.1 only.
+// With BOARD_AGENT_MODE=actions, assign dispatches the board-agent GitHub Actions workflow instead and follows that run with `gh`.
 // Known limits: (1) the worktree is cut from the last COMMIT, so uncommitted work is not in it; (2) this is not a sandbox:
 // the agent's Read tool can read files outside its worktree, so only assign issues whose text you wrote or trust.
 import http from "node:http";
-import { spawn, execFileSync } from "node:child_process";
+import { spawn, execFileSync, execFile } from "node:child_process";
 import { readFileSync, writeFileSync, existsSync, mkdirSync, readdirSync } from "node:fs";
 import { join, dirname, resolve } from "node:path";
 import { tmpdir, homedir } from "node:os";
 import { randomBytes } from "node:crypto";
 import { fileURLToPath } from "node:url";
+import { GATE } from "./gate.mjs";
 
 const HERE = dirname(fileURLToPath(import.meta.url));
 const REPO = resolve(process.env.BOARD_REPO ?? join(HERE, ".."));
@@ -19,13 +21,15 @@ const MAX_MS = Number(process.env.BOARD_AGENT_TIMEOUT_MS ?? 10 * 60 * 1000);
 const STATE_FILE = process.env.BOARD_STATE ?? join(HERE, ".runs/state.json");
 const WORK = process.env.BOARD_WORK ?? join(tmpdir(), "gel-board-agents");
 const ORIGINS = (process.env.BOARD_ORIGINS ?? "http://localhost:5173,http://127.0.0.1:5173").split(",");
-// An issue can close only when these guards pass on the agent's diff. Other guards are shown, not gating.
-export const GATE = ["secret-scan", "pinned-actions", "workflow-permissions"];
+export { GATE };
 const ALLOWED = ["Read", "Edit", "Write", "Glob", "Grep", "Bash(git status:*)", "Bash(git diff:*)", "Bash(git add:*)", "Bash(git commit:*)", "Bash(git log:*)", "Bash(ls:*)", "Bash(cat:*)", "Bash(node bin/gel.mjs:*)"].join(",");
 
 // absolute paths, not a PATH lookup: the first one that exists wins; an env var overrides
 const firstExisting = (list, fallback) => list.find((p) => existsSync(p)) ?? fallback;
 const GIT = process.env.BOARD_GIT ?? firstExisting(["/usr/bin/git", "/opt/homebrew/bin/git", "/usr/local/bin/git"], "/usr/bin/git");
+const GH = process.env.BOARD_GH ?? firstExisting(["/opt/homebrew/bin/gh", "/usr/local/bin/gh", "/usr/bin/gh"], "/usr/local/bin/gh");
+const MODE = process.env.BOARD_AGENT_MODE === "actions" ? "actions" : "local";
+const WORKFLOW = "board-agent.yml", REF = process.env.BOARD_REF ?? "main", POLL_MS = Number(process.env.BOARD_POLL_MS ?? 5000);
 const git = (cwd, ...a) => execFileSync(GIT, a, { cwd, encoding: "utf8", stdio: ["ignore", "pipe", "pipe"] }).trim();
 const children = new Map();
 let runs = {};
@@ -113,7 +117,48 @@ function check(run) {
   });
 }
 
-const trimmed = (r) => ({ ...r, body: undefined, log: r.log.slice(-30) });
+// ---- actions mode: dispatch the workflow, find its run by request id, read the result artifact ----
+const ghRun = (...a) => new Promise((ok, no) => execFile(GH, a, { cwd: REPO, encoding: "utf8", timeout: 60000 }, (e, out, err) => (e ? no(new Error(String(err || e.message).slice(0, 300))) : ok(out.trim()))));
+const pollers = new Map();
+const stopPoll = (id) => { clearInterval(pollers.get(id)); pollers.delete(id); };
+
+function startActionsRun(id, title, body) {
+  const request = randomBytes(4).toString("hex");
+  const run = { id, title, body, mode: "actions", state: "working", request, branch: `agent/${id.toLowerCase()}-${request}`, startedAt: Date.now(), log: ["Dispatching the board-agent workflow."], guards: [], failed: [], files: 0, diffstat: "", error: "", prUrl: "", runUrl: "" };
+  runs[id] = run; save();
+  ghRun("workflow", "run", WORKFLOW, "--ref", REF, "-f", `issue_id=${id}`, "-f", `title=${title}`, "-f", `body=${body}`, "-f", `request_id=${request}`)
+    .then(() => { push(run, "Workflow dispatched. Waiting for the run to start."); const t = setInterval(() => pollRun(run), POLL_MS); t.unref?.(); pollers.set(id, t); })
+    .catch((e) => { run.state = "error"; run.error = `Could not dispatch the workflow: ${e.message}`; save(); });
+  return run;
+}
+
+async function pollRun(run) {
+  if (run.polling) return;
+  run.polling = true;
+  try {
+    if (run.cancelled) { stopPoll(run.id); run.state = "error"; run.error = "Cancelled."; return save(); }
+    const list = JSON.parse(await ghRun("run", "list", "--workflow", WORKFLOW, "--json", "databaseId,displayTitle,status,conclusion,url", "--limit", "30"));
+    const m = list.find((r) => String(r.displayTitle).includes(run.request));
+    if (!m) { if (Date.now() - run.startedAt > 120000) { stopPoll(run.id); run.state = "error"; run.error = "No workflow run appeared within two minutes. Is board-agent.yml on the default branch?"; } return save(); }
+    run.runId = m.databaseId; run.runUrl = m.url;
+    if (m.status !== "completed") { if (Date.now() - run.startedAt > MAX_MS * 2) { stopPoll(run.id); run.state = "error"; run.error = "The workflow run took too long."; } return save(); }
+    stopPoll(run.id); run.state = "checking"; save();
+    const dir = join(WORK, `${run.id}-${run.request}-result`);
+    mkdirSync(dir, { recursive: true });
+    try { await ghRun("run", "download", String(m.databaseId), "-n", `board-result-${run.request}`, "-D", dir); } catch { /* handled below */ }
+    const file = join(dir, "result.json");
+    if (!existsSync(file)) { run.state = "error"; run.error = `The workflow ended (${m.conclusion}) without a result. See ${m.url}`; return save(); }
+    const r = JSON.parse(readFileSync(file, "utf8"));
+    run.guards = Array.isArray(r.guards) ? r.guards : []; run.failed = Array.isArray(r.failed) ? r.failed : []; run.files = Number(r.files) || 0; run.prUrl = String(r.prUrl ?? "");
+    if (r.state === "nochange") { run.state = "fail"; run.error = "The agent made no changes."; }
+    else if (r.state === "pass" || r.state === "fail") run.state = r.state;
+    else { run.state = "error"; run.error = String(r.error ?? "The workflow reported an error.").slice(0, 300); }
+    save();
+  } catch (e) { run.log.push(`poll failed: ${e.message}`.slice(0, 300)); save(); }
+  finally { run.polling = false; }
+}
+
+const trimmed = (r) => ({ ...r, body: undefined, polling: undefined, log: r.log.slice(-30) });
 function send(res, code, obj) { res.writeHead(code, { "content-type": "application/json" }); res.end(JSON.stringify(obj)); }
 
 export const server = http.createServer((req, res) => {
@@ -121,7 +166,7 @@ export const server = http.createServer((req, res) => {
   if (!["localhost", "127.0.0.1"].includes(host)) return send(res, 403, { error: "bad host" });
   if (req.headers.origin && !ORIGINS.includes(req.headers.origin)) return send(res, 403, { error: "bad origin" });
   const path = (req.url ?? "").split("?")[0];
-  if (req.method === "GET" && path === "/api/health") return send(res, 200, { ok: true, agent: AGENT_BIN.endsWith("/claude") || AGENT_BIN === "claude" ? "claude" : "custom", gate: GATE });
+  if (req.method === "GET" && path === "/api/health") return send(res, 200, { ok: true, mode: MODE, agent: AGENT_BIN.endsWith("/claude") || AGENT_BIN === "claude" ? "claude" : "custom", gate: GATE });
   if (req.method === "GET" && path === "/api/runs") return send(res, 200, Object.values(runs).map(trimmed));
   if (req.method === "POST" && ["/api/assign", "/api/cancel"].includes(path)) {
     if (req.headers["x-board"] !== "1") return send(res, 403, { error: "missing x-board header" });
@@ -131,6 +176,8 @@ export const server = http.createServer((req, res) => {
       let b; try { b = JSON.parse(raw || "{}"); } catch { return send(res, 400, { error: "bad json" }); }
       if (!/^ENG-\d{1,6}$/.test(String(b.id))) return send(res, 400, { error: "bad issue id" });
       if (path === "/api/cancel") {
+        const cur = runs[b.id];
+        if (cur?.mode === "actions" && cur.state === "working") { cur.cancelled = true; if (cur.runId) ghRun("run", "cancel", String(cur.runId)).catch(() => {}); return send(res, 200, { ok: true }); }
         const c = children.get(b.id); if (!c) return send(res, 404, { error: "no running agent" });
         runs[b.id].cancelled = true; c.kill("SIGTERM"); return send(res, 200, { ok: true });
       }
@@ -138,7 +185,7 @@ export const server = http.createServer((req, res) => {
       const file = findIssue(b.id);
       const title = String(file?.title ?? b.title ?? "").slice(0, 200), body = String(file?.body ?? b.body ?? "").slice(0, 4000);
       if (!title) return send(res, 400, { error: "no title" });
-      try { send(res, 202, trimmed(startRun(b.id, title, body))); } catch (e) { send(res, 500, { error: `could not start: ${String(e.stderr || e.message).slice(0, 200)}` }); }
+      try { send(res, 202, trimmed((MODE === "actions" ? startActionsRun : startRun)(b.id, title, body))); } catch (e) { send(res, 500, { error: `could not start: ${String(e.stderr || e.message).slice(0, 200)}` }); }
     });
     return;
   }
@@ -146,7 +193,7 @@ export const server = http.createServer((req, res) => {
 });
 
 if (process.argv[1] === fileURLToPath(import.meta.url)) {
-  server.listen(PORT, "127.0.0.1", () => console.log(`board api on http://127.0.0.1:${PORT} (agent: ${AGENT_BIN}, repo: ${REPO})`));
+  server.listen(PORT, "127.0.0.1", () => console.log(`board api on http://127.0.0.1:${PORT} (mode: ${MODE}, agent: ${AGENT_BIN}, repo: ${REPO})`));
   if (process.argv.includes("--vite")) {
     const vite = spawn(join(HERE, "node_modules/.bin/vite"), ["--port", "5173"], { stdio: "inherit", cwd: HERE });
     const stop = () => { vite.kill(); for (const c of children.values()) c.kill(); process.exit(0); };
