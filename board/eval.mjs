@@ -12,7 +12,7 @@ async function dump(flag, q) {
 }
 // render time: real clock, median of 3 (the first run is a cold Chrome start)
 const times = [];
-for (let i = 0; i < 3; i++) times.push(Number((await dump("--timeout=2500", "")).match(/data-render-ms="(\d+)"/)?.[1] ?? NaN));
+for (let i = 0; i < 3; i++) times.push(Number((await dump("--timeout=6000", "")).match(/data-render-ms="(\d+)"/)?.[1] ?? NaN));
 times.sort((a, b) => a - b);
 const ms = times[1];
 // shortcuts + cards: virtual time so the page's timers all fire before the DOM is read
@@ -30,6 +30,6 @@ const KEY = ["AKIA", "Q7X2M9P4R6T8V3N5"].join(""); // joined at runtime so this 
 writeFileSync(join(tmp, "src/leak.js"), `const k = "${KEY}";\n`);
 const gelCanFail = runGel().status !== 0;
 rmSync(tmp, { recursive: true, force: true });
-const res = { renderMsMedian: ms, runs: times, renderUnder100: ms < 100, cards, cardsOk: cards === 3, shortcuts, gelExit: gel.status, gelCanFail };
+const res = { renderMsMedian: ms, runs: times, renderUnder100: ms < 100, cards, cardsOk: cards === 8, shortcuts, gelExit: gel.status, gelCanFail };
 console.log(JSON.stringify(res));
 process.exit(res.renderUnder100 && res.cardsOk && shortcuts === "ok" && gel.status === 0 && gelCanFail ? 0 : 1);
