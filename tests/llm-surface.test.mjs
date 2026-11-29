@@ -112,3 +112,15 @@ test("a safety block shared from another file counts for every prompt that inter
   const p = inventory({ files: Object.keys(files), read: (f) => files[f] }).find((e) => e.kind === "prompt");
   assert.equal(p.safety, true); assert.equal(p.refusal, true);
 });
+
+test("a call records its model, and a model missing from the red-team record is flagged", () => {
+  const files = { "src/a.js": "export const r = (env) => env.AI.run('@cf/meta/llama-3.1-8b-instruct', { messages: [] });\n" };
+  const e = inventory({ files: Object.keys(files), read: (f) => files[f] });
+  assert.equal(e.find((x) => x.kind === "call").model, "@cf/meta/llama-3.1-8b-instruct");
+  const inv = { ...toInventory(e), redteam: { date: "2026-11-29", models: ["@cf/other/model"] } };
+  const r = scan({ ...files, "docs/llm-surface.json": JSON.stringify(inv) });
+  assert.match(r.findings.map((f) => f.message).join("\n"), /not in the last red-team run/);
+  inv.redteam.models.push("@cf/meta/llama-3.1-8b-instruct");
+  assert.equal(scan({ ...files, "docs/llm-surface.json": JSON.stringify(inv) }).pass, true);
+  assert.equal(toInventory(e, inv).redteam.date, "2026-11-29");
+});

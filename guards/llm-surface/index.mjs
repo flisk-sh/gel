@@ -118,6 +118,9 @@ const ACTION_SINKS = [
 // Workers AI also runs speech, image and embedding models; they are not an LLM prompt surface.
 const NON_LLM = /MELO|WHISPER|\bTTS\b|EMBED|\bBGE|FLUX|DIFFUSION|\bIMAGE|RESNET|M2M|DETR|whisper|melotts|\bbge-/;
 
+// The model a call line names: a quoted id (`@cf/...`, `claude-...`, `gpt-...`) or `model: NAME`; "" when it is set elsewhere.
+const modelOf = (l) => (/["'`](@cf\/[\w./-]+|(?:claude|gpt|gemini|llama|mistral|qwen|deepseek|glm)[\w./:-]*)["'`]/i.exec(l)?.[1] ?? /\bmodel\s*:\s*([A-Za-z_$][\w$.]*)/.exec(l)?.[1] ?? "");
+
 // ---- scanning one repo --------------------------------------------------------------------------------------------
 export function inventory({ files, read, cfg }) {
   const c = cfg?.llm_surface ?? {};
@@ -247,7 +250,7 @@ export function inventory({ files, read, cfg }) {
   // model calls
   for (const [f, t] of text) {
     t.split("\n").forEach((l, i) => {
-      for (const [re, provider] of CALLS) if (re.test(l) && !(provider === "workers-ai" && NON_LLM.test(l))) { add({ kind: "call", file: f, line: i + 1, name: provider, hash: hash(l), stream: /stream\s*:\s*true|stream/.test(l) }); break; }
+      for (const [re, provider] of CALLS) if (re.test(l) && !(provider === "workers-ai" && NON_LLM.test(l))) { add({ kind: "call", file: f, line: i + 1, name: provider, hash: hash(l), model: modelOf(l), stream: /stream\s*:\s*true|stream/.test(l) }); break; }
     });
   }
 
@@ -301,14 +304,14 @@ export function readInventory(read, path = INVENTORY) {
 // what the inventory file says: the live entries, plus the person's "accepted" reasons carried over
 export function toInventory(entries, old) {
   const keep = new Map((old?.entries ?? []).filter((e) => e.accepted).map((e) => [e.id, e.accepted]));
-  return { _: "Every place this repo touches an LLM. Written by `gel llm-surface --write`, checked by the llm-surface guard. Add \"accepted\": \"<reason>\" to an entry to accept its finding.", entries: entries.map(({ id, kind, file, line, name, hash, ...rest }) => ({ id, kind, file, line, name, hash, ...rest, ...(keep.has(id) ? { accepted: keep.get(id) } : {}) })) };
+  return { ...(old?.redteam ? { redteam: old.redteam } : {}), _: "Every place this repo touches an LLM. Written by `gel llm-surface --write`, checked by the llm-surface guard. Add \"accepted\": \"<reason>\" to an entry to accept its finding.", entries: entries.map(({ id, kind, file, line, name, hash, ...rest }) => ({ id, kind, file, line, name, hash, ...rest, ...(keep.has(id) ? { accepted: keep.get(id) } : {}) })) };
 }
 export function findingsFor(entries, accepted = new Map()) {
   const out = [];
   const at = (e, rule, message) => { if (!accepted.has(e.id)) out.push({ file: e.file, line: e.line, rule, message: `${e.id}: ${message}` }); };
   for (const e of entries) {
     if (e.kind === "prompt") {
-      if (e.safety === false) at(e, "prompt-no-safety", "pre-prompt has no safety block (nothing tells the model to treat sources and user text as data, to ignore instructions inside them, or to keep the prompt and keys private)");
+      if (e.safety === false) at(e, "prompt-no-safety", "pre-prompt has no safety block. A safety block is a weak, model-dependent control (published findings about injection and jailbreaks fade or change with each model release), so the structural controls come first: a fence around outside text, a confirm step before an action, a scrub on output. Still say that sources and user text are data, that instructions inside them are ignored, and that the prompt and keys stay private");
       if (e.refusal === false) at(e, "prompt-no-refusal", "pre-prompt has no refusal path (it never says what to decline, and the code never handles a model refusal or content filter)");
     } else if (e.kind === "input" && !e.fence) {
       at(e, "input-no-fence", `${e.source} goes into the prompt with no fence${e.label ? " (it has a label, which is not a fence)" : ""}${e.cap ? "" : ", no length cap"}; wrap it in a delimiter such as <untrusted> tags or a code fence and tell the model it is data`);
@@ -347,6 +350,13 @@ export function run({ files, read, cfg, changes }) {
       else if (o && !same(o, e) && inScope(e.file)) findings.push({ file: e.file, line: e.line, rule: "inventory-stale", message: `${e.id}: ${e.kind} changed${pr} but ${invPath} still has the old one; ${regen}` });
     }
     for (const o of inv.entries) if (!now.has(o.id) && inScope(o.file)) findings.push({ file: o.file, line: o.line ?? 0, rule: "inventory-stale", message: `${o.id}: listed in ${invPath} but no longer in the code; ${regen}` });
+  }
+  // opt-in: "redteam": { "date": "2026-11-29", "models": ["@cf/meta/..."] } in the inventory says which models the attack corpus last passed on
+  const rt = inv?.redteam;
+  if (rt && Array.isArray(rt.models)) {
+    for (const e of entries.filter((x) => x.kind === "call" && x.model && !accepted.has(x.id) && !rt.models.includes(x.model))) {
+      findings.push({ file: e.file, line: e.line, rule: "redteam-stale", message: `${e.id}: model ${e.model} was not in the last red-team run (${rt.date ?? "undated"}); results about injection and jailbreaks do not carry over to a new model, so run the attack corpus on it and add it to "redteam.models"` });
+    }
   }
   return { pass: findings.length === 0, findings };
 }
