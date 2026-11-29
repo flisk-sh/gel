@@ -1,6 +1,7 @@
 # Board agent: the board's "assign" button dispatches this workflow. An agent implements the issue on a new
 # branch, GEL runs on its diff, and a pull request is opened (as a draft when a gate guard fails).
-# Needs the repo secret ANTHROPIC_API_KEY and the setting "Allow GitHub Actions to create and approve pull requests".
+# Two engines. "inference" (default) runs board/inference-agent.mjs with the org secret FLISK_INFERENCE_KEY: a small model, simple
+# edits only. "claude" runs claude-code-action and needs the repo secret ANTHROPIC_API_KEY. Both need the setting "Allow GitHub Actions to create and approve pull requests".
 # Issue text reaches the job only through env and action inputs, never through ${{ }} inside a run script.
 name: Board agent
 
@@ -23,6 +24,14 @@ on:
         description: Id the board uses to find this run
         required: true
         type: string
+      engine:
+        description: inference (Flisk inference key, small edits) or claude (Anthropic key)
+        required: false
+        default: inference
+        type: choice
+        options:
+          - inference
+          - claude
 
 run-name: board ${{ inputs.issue_id }} ${{ inputs.request_id }}
 
@@ -61,7 +70,13 @@ jobs:
           echo "BRANCH=$BRANCH" >> "$GITHUB_ENV"
           echo "BASE_SHA=$(git rev-parse HEAD)" >> "$GITHUB_ENV"
           git switch -c "$BRANCH"
+      - name: Run the inference agent
+        if: inputs.engine != 'claude'
+        env:
+          FLISK_INFERENCE_KEY: ${{ secrets.FLISK_INFERENCE_KEY }}
+        run: node board/inference-agent.mjs
       - name: Run the agent
+        if: inputs.engine == 'claude'
         uses: anthropics/claude-code-action@eb56b6666facdbd501035f4a0269d8caee2e7a8b # v1.0.289
         with:
           anthropic_api_key: ${{ secrets.ANTHROPIC_API_KEY }}

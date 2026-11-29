@@ -3,12 +3,13 @@
 import test from "node:test";
 import assert from "node:assert/strict";
 import { spawnSync, execFileSync } from "node:child_process";
-import { writeFileSync, rmSync, mkdtempSync, mkdirSync, cpSync, readdirSync, existsSync } from "node:fs";
+import { writeFileSync, readFileSync, rmSync, mkdtempSync, mkdirSync, cpSync, readdirSync, existsSync } from "node:fs";
 import { tmpdir } from "node:os";
 import { join } from "node:path";
 import { GUARD_NAMES } from "../lib/guards.mjs";
 import { GATE } from "./server.mjs";
 import { result } from "./actions-result.mjs";
+import { parseBlocks, applyBlocks, pickFiles, endpoint } from "./inference-agent.mjs";
 
 const HERE = new URL(".", import.meta.url).pathname;
 const GEL_BIN = join(HERE, "../bin/gel.mjs");
@@ -81,6 +82,31 @@ try {
 } finally { actProc.kill(); rmSync(actOut, { recursive: true, force: true }); }
 const planted = result(JSON.stringify({ results: [{ guard: "secret-scan", pass: false }, { guard: "pinned-actions", pass: true }] }), 2);
 
+// ---- the inference agent, against a fake inference endpoint (no network, no key) ----
+const block = (path, search, replace) => `FILE: ${path}\n<<<<<<< SEARCH\n${search}\n=======\n${replace}\n>>>>>>> REPLACE`;
+const fakeModel = Bun.serve({ port: 0, fetch: async (req) => {
+  const prompt = (await req.json()).messages[0].content;
+  const evil = prompt.includes("[evil]");
+  const reply = evil ? block(".github/workflows/x.yml", "name: x", "name: pwned") + "\n" + block("README.md", "not in the file", "x") : block("README.md", "teh project", "the project");
+  return Response.json({ choices: [{ message: { content: reply } }] });
+} });
+const infRepo = mkdtempSync(join(tmpdir(), "board-inf-"));
+const infGit = (...a) => execFileSync(GIT, a, { cwd: infRepo, stdio: "ignore" });
+infGit("init", "-q", "-b", "main"); mkdirSync(join(infRepo, ".github/workflows"), { recursive: true });
+writeFileSync(join(infRepo, "README.md"), "# demo\n\nteh project does things.\n"); writeFileSync(join(infRepo, ".github/workflows/x.yml"), "name: x\n");
+infGit("add", "-A"); infGit("-c", "user.name=t", "-c", "user.email=t@localhost", "commit", "-qm", "init");
+const runInf = async (body) => {
+  const p = Bun.spawn([process.execPath, join(HERE, "inference-agent.mjs")], { cwd: infRepo, stdout: "pipe", stderr: "pipe", env: { ...process.env, BOARD_GIT: GIT, ISSUE_ID: "ENG-1", ISSUE_TITLE: "Fix README", ISSUE_BODY: body, FLISK_INFERENCE_KEY: "test-key-not-real", FLISK_INFERENCE_URL: `http://127.0.0.1:${fakeModel.port}/v1` } });
+  const text = (await new Response(p.stdout).text()) + (await new Response(p.stderr).text());
+  return { text, code: await p.exited };
+};
+const inf1 = await runInf("README.md has a typo");
+const infReadme = readFileSync(join(infRepo, "README.md"), "utf8");
+const inf2 = await runInf("README.md [evil]");
+const infWorkflow = readFileSync(join(infRepo, ".github/workflows/x.yml"), "utf8");
+fakeModel.stop(); rmSync(infRepo, { recursive: true, force: true });
+const dup = applyBlocks(parseBlocks(block("a.md", "x", "y")), { "a.md": "x and x" });
+
 console.log(JSON.stringify({ renderMsMedian: renderMs, runs: times, cards, shortcuts, gelClean, gelWithLeak, apiStates: [r1?.state, r2?.state], actionsStates: [a1?.state, a2?.state], noHeaderStatus }));
 
 test("first render is under 100ms (median of 3)", () => assert.ok(renderMs < 100, `median ${renderMs}ms, runs ${times}`));
@@ -94,3 +120,10 @@ test("the API refuses a request without the x-board header", () => assert.equal(
 test("actions mode: a clean workflow run goes green and links its pull request", () => { assert.equal(aMode, "actions"); assert.equal(a1?.state, "pass"); assert.match(a1.prUrl, /\/pull\//); assert.ok(a1.runUrl); });
 test("actions mode: a workflow run whose record fails secret-scan is blocked", () => { assert.equal(a2?.state, "fail"); assert.deepEqual(a2.failed, ["secret-scan"]); });
 test("the result script gates on secret-scan only for the gate guards", () => { assert.equal(planted.state, "fail"); assert.deepEqual(planted.failed, ["secret-scan"]); assert.equal(result(JSON.stringify({ results: [{ guard: "readme", pass: false }] }), 1).state, "pass"); });
+test("inference agent: applies a SEARCH/REPLACE edit to the file the issue names", () => { assert.equal(inf1.code, 0, inf1.text); assert.match(infReadme, /the project does things/); assert.ok(!inf1.text.includes("test-key-not-real")); });
+test("inference agent: refuses .github/ and a SEARCH that does not match, and leaves the files alone", () => { assert.equal(inf2.code, 0, inf2.text); assert.equal(infWorkflow, "name: x\n"); assert.match(inf2.text, /not a file I may edit/); assert.match(inf2.text, /SEARCH text not found/); });
+test("inference agent: a SEARCH that matches twice is skipped; protected paths are never picked; http is loopback only", () => {
+  assert.deepEqual(dup.changed, []); assert.match(dup.skipped[0], /more than once/);
+  assert.deepEqual(pickFiles([".github/workflows/x.yml", "docs/gel.json", "package.json", "README.md"], "edit README.md and package.json and .github/workflows/x.yml"), ["README.md"]);
+  assert.throws(() => endpoint("http://example.com/v1")); assert.ok(endpoint("https://inference.flisk.si/v1/").endsWith("/v1"));
+});

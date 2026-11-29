@@ -29,6 +29,7 @@ const firstExisting = (list, fallback) => list.find((p) => existsSync(p)) ?? fal
 const GIT = process.env.BOARD_GIT ?? firstExisting(["/usr/bin/git", "/opt/homebrew/bin/git", "/usr/local/bin/git"], "/usr/bin/git");
 const GH = process.env.BOARD_GH ?? firstExisting(["/opt/homebrew/bin/gh", "/usr/local/bin/gh", "/usr/bin/gh"], "/usr/local/bin/gh");
 const MODE = process.env.BOARD_AGENT_MODE === "actions" ? "actions" : "local";
+const ENGINE = process.env.BOARD_ENGINE === "claude" ? "claude" : "inference";
 const WORKFLOW = "board-agent.yml", REF = process.env.BOARD_REF ?? "main", POLL_MS = Number(process.env.BOARD_POLL_MS ?? 5000);
 const git = (cwd, ...a) => execFileSync(GIT, a, { cwd, encoding: "utf8", stdio: ["ignore", "pipe", "pipe"] }).trim();
 const children = new Map();
@@ -126,7 +127,7 @@ function startActionsRun(id, title, body) {
   const request = randomBytes(4).toString("hex");
   const run = { id, title, body, mode: "actions", state: "working", request, branch: `agent/${id.toLowerCase()}-${request}`, startedAt: Date.now(), log: ["Dispatching the board-agent workflow."], guards: [], failed: [], files: 0, diffstat: "", error: "", prUrl: "", runUrl: "" };
   runs[id] = run; save();
-  ghRun("workflow", "run", WORKFLOW, "--ref", REF, "-f", `issue_id=${id}`, "-f", `title=${title}`, "-f", `body=${body}`, "-f", `request_id=${request}`)
+  ghRun("workflow", "run", WORKFLOW, "--ref", REF, "-f", `issue_id=${id}`, "-f", `title=${title}`, "-f", `body=${body}`, "-f", `request_id=${request}`, "-f", `engine=${ENGINE}`)
     .then(() => { push(run, "Workflow dispatched. Waiting for the run to start."); const t = setInterval(() => pollRun(run), POLL_MS); t.unref?.(); pollers.set(id, t); })
     .catch((e) => { run.state = "error"; run.error = `Could not dispatch the workflow: ${e.message}`; save(); });
   return run;
