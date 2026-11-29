@@ -44,3 +44,7 @@ input:focus { border-color: #6e8cff; }
   .row { grid-template-columns: 14px 56px minmax(0, 1fr) auto; }
   .row > :last-child { display: none; }
 }
+
+.mono { font-family: ui-monospace, Menlo, monospace; font-size: 12px; word-break: break-all; }
+details summary { cursor: pointer; }
+.log { max-height: 180px; overflow: auto; font-size: 11px; white-space: pre-wrap; margin: 6px 0 0; }

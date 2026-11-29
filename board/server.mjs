@@ -1,0 +1,150 @@
+// Local API for the board: assigning an issue starts a real coding agent in its own git worktree,
+// then runs real GEL on what the agent changed. It never pushes. Bound to 127.0.0.1 only.
+// Known limits: (1) the worktree is cut from the last COMMIT, so uncommitted work is not in it; (2) this is not a sandbox:
+// the agent's Read tool can read files outside its worktree, so only assign issues whose text you wrote or trust.
+import http from "node:http";
+import { spawn, execFileSync } from "node:child_process";
+import { readFileSync, writeFileSync, existsSync, mkdirSync, readdirSync } from "node:fs";
+import { join, dirname, resolve } from "node:path";
+import { tmpdir } from "node:os";
+import { randomBytes } from "node:crypto";
+import { fileURLToPath } from "node:url";
+
+const HERE = dirname(fileURLToPath(import.meta.url));
+const REPO = resolve(process.env.BOARD_REPO ?? join(HERE, ".."));
+const GEL_BIN = resolve(process.env.BOARD_GEL_BIN ?? join(HERE, "../bin/gel.mjs"));
+const AGENT_BIN = process.env.BOARD_AGENT_BIN ?? "claude";
+const PORT = Number(process.env.BOARD_API_PORT ?? 5174);
+const MAX_MS = Number(process.env.BOARD_AGENT_TIMEOUT_MS ?? 10 * 60 * 1000);
+const STATE_FILE = process.env.BOARD_STATE ?? join(HERE, ".runs/state.json");
+const WORK = process.env.BOARD_WORK ?? join(tmpdir(), "gel-board-agents");
+const ORIGINS = (process.env.BOARD_ORIGINS ?? "http://localhost:5173,http://127.0.0.1:5173").split(",");
+// An issue can close only when these guards pass on the agent's diff. Other guards are shown, not gating.
+export const GATE = ["secret-scan", "pinned-actions", "workflow-permissions"];
+const ALLOWED = ["Read", "Edit", "Write", "Glob", "Grep", "Bash(git status:*)", "Bash(git diff:*)", "Bash(git add:*)", "Bash(git commit:*)", "Bash(git log:*)", "Bash(ls:*)", "Bash(cat:*)", "Bash(node bin/gel.mjs:*)"].join(",");
+
+const git = (cwd, ...a) => execFileSync("git", a, { cwd, encoding: "utf8", stdio: ["ignore", "pipe", "pipe"] }).trim();
+const children = new Map();
+let runs = {};
+try { runs = JSON.parse(readFileSync(STATE_FILE, "utf8")); } catch {}
+for (const r of Object.values(runs)) if (["working", "checking"].includes(r.state)) { r.state = "error"; r.error = "The server restarted while this run was in progress."; }
+let saveT;
+const save = () => { clearTimeout(saveT); saveT = setTimeout(() => { try { mkdirSync(dirname(STATE_FILE), { recursive: true }); writeFileSync(STATE_FILE, JSON.stringify(runs)); } catch {} }, 100); };
+
+function findIssue(id) {
+  const dir = join(HERE, "issues");
+  if (!existsSync(dir)) return null;
+  for (const f of readdirSync(dir).filter((x) => x.endsWith(".md"))) {
+    const m = readFileSync(join(dir, f), "utf8").match(/^---\n([\s\S]*?)\n---\n([\s\S]*)$/);
+    if (m && new RegExp(`^id:\\s*${id}\\s*$`, "m").test(m[1])) return { title: (m[1].match(/^title:\s*(.*)$/m) ?? [])[1] ?? id, body: m[2].trim() };
+  }
+  return null;
+}
+
+const prompt = (run, branch) => `You are working in a git worktree of this repository, on branch ${branch}. Implement this issue.
+
+Issue ${run.id}: ${run.title}
+
+${run.body || "(no description)"}
+
+Rules:
+- Make the smallest change that resolves the issue. Do not touch .github/, docs/gel.json or package.json scripts.
+- Commit your work with git on this branch. Do not push. Do not create other branches.
+- When finished, print a one-paragraph summary of what you changed.`;
+
+function push(run, chunk) {
+  for (const line of String(chunk).split("\n")) if (line.trim()) run.log.push(line.slice(0, 300));
+  run.log = run.log.slice(-200); save();
+}
+
+function startRun(id, title, body) {
+  const hex = randomBytes(3).toString("hex");
+  const branch = `agent/${id.toLowerCase()}-${hex}`;
+  const wt = join(WORK, `${id}-${hex}`);
+  mkdirSync(WORK, { recursive: true });
+  const base = git(REPO, "rev-parse", "HEAD");
+  git(REPO, "worktree", "add", "-b", branch, wt, base);
+  const run = { id, title, body, state: "working", branch, worktree: wt, base, startedAt: Date.now(), log: [], guards: [], failed: [], files: 0, diffstat: "", error: "" };
+  runs[id] = run; save();
+  const args = ["-p", prompt(run, branch), "--permission-mode", "acceptEdits", "--allowedTools", ALLOWED, "--max-turns", "20"];
+  const child = spawn(AGENT_BIN, args, { cwd: wt, stdio: ["ignore", "pipe", "pipe"] });
+  children.set(id, child);
+  child.stdout.on("data", (d) => push(run, d));
+  child.stderr.on("data", (d) => push(run, d));
+  const timer = setTimeout(() => { run.timedOut = true; child.kill("SIGTERM"); }, MAX_MS);
+  child.on("error", (e) => { clearTimeout(timer); children.delete(id); run.state = "error"; run.error = `Could not start the agent: ${e.message}`; save(); });
+  child.on("close", (code) => {
+    clearTimeout(timer); children.delete(id);
+    if (run.cancelled) { run.state = "error"; run.error = "Cancelled."; return save(); }
+    if (run.timedOut) { run.state = "error"; run.error = `The agent ran longer than ${Math.round(MAX_MS / 60000)} minutes and was stopped.`; return save(); }
+    if (code !== 0) { run.state = "error"; run.error = `The agent exited with code ${code}. ${run.log.slice(-3).join(" ")}`.slice(0, 400); return save(); }
+    check(run);
+  });
+  return run;
+}
+
+function check(run) {
+  const wt = run.worktree;
+  try {
+    if (git(wt, "status", "--porcelain")) { git(wt, "add", "-A"); git(wt, "-c", "user.name=board-agent", "-c", "user.email=board-agent@localhost", "commit", "-qm", `chore(${run.id}): agent changes`); }
+    if (git(wt, "rev-parse", "HEAD") === run.base) { run.state = "fail"; run.error = "The agent made no changes."; return save(); }
+    run.files = git(wt, "diff", "--name-only", `${run.base}..HEAD`).split("\n").filter(Boolean).length;
+    run.diffstat = git(wt, "diff", "--stat", `${run.base}..HEAD`).split("\n").pop();
+  } catch (e) { run.state = "error"; run.error = `git failed: ${String(e.stderr || e.message).slice(0, 200)}`; return save(); }
+  run.state = "checking"; save();
+  const rec = join(WORK, `${run.id}-${run.branch.split("-").pop()}-record.jsonl`);
+  const gel = spawn(process.execPath, [GEL_BIN, "run", "--root", wt, "--base", run.base, "--record", rec], { stdio: ["ignore", "pipe", "pipe"] });
+  gel.stdout.on("data", (d) => push(run, d)); gel.stderr.on("data", (d) => push(run, d));
+  gel.on("close", (code) => {
+    try {
+      if (code === 2) throw new Error("gel crashed");
+      const last = readFileSync(rec, "utf8").trim().split("\n").pop();
+      const record = JSON.parse(last);
+      run.guards = record.results;
+      run.failed = GATE.filter((g) => record.results.find((r) => r.guard === g)?.pass === false);
+      run.state = run.failed.length ? "fail" : "pass";
+    } catch (e) { run.state = "error"; run.error = `GEL did not produce a result: ${e.message}`; }
+    save();
+  });
+}
+
+const trimmed = (r) => ({ ...r, body: undefined, log: r.log.slice(-30) });
+function send(res, code, obj) { res.writeHead(code, { "content-type": "application/json" }); res.end(JSON.stringify(obj)); }
+
+export const server = http.createServer((req, res) => {
+  const host = (req.headers.host ?? "").replace(/:\d+$/, "");
+  if (!["localhost", "127.0.0.1"].includes(host)) return send(res, 403, { error: "bad host" });
+  if (req.headers.origin && !ORIGINS.includes(req.headers.origin)) return send(res, 403, { error: "bad origin" });
+  const url = new URL(req.url, "http://x");
+  if (req.method === "GET" && url.pathname === "/api/health") return send(res, 200, { ok: true, agent: AGENT_BIN === "claude" ? "claude" : "custom", gate: GATE });
+  if (req.method === "GET" && url.pathname === "/api/runs") return send(res, 200, Object.values(runs).map(trimmed));
+  if (req.method === "POST" && ["/api/assign", "/api/cancel"].includes(url.pathname)) {
+    if (req.headers["x-board"] !== "1") return send(res, 403, { error: "missing x-board header" });
+    let raw = "";
+    req.on("data", (d) => { raw += d; if (raw.length > 20000) req.destroy(); });
+    req.on("end", () => {
+      let b; try { b = JSON.parse(raw || "{}"); } catch { return send(res, 400, { error: "bad json" }); }
+      if (!/^ENG-\d{1,6}$/.test(String(b.id))) return send(res, 400, { error: "bad issue id" });
+      if (url.pathname === "/api/cancel") {
+        const c = children.get(b.id); if (!c) return send(res, 404, { error: "no running agent" });
+        runs[b.id].cancelled = true; c.kill("SIGTERM"); return send(res, 200, { ok: true });
+      }
+      if (runs[b.id] && ["working", "checking"].includes(runs[b.id].state)) return send(res, 409, { error: "already running" });
+      const file = findIssue(b.id);
+      const title = String(file?.title ?? b.title ?? "").slice(0, 200), body = String(file?.body ?? b.body ?? "").slice(0, 4000);
+      if (!title) return send(res, 400, { error: "no title" });
+      try { send(res, 202, trimmed(startRun(b.id, title, body))); } catch (e) { send(res, 500, { error: `could not start: ${String(e.stderr || e.message).slice(0, 200)}` }); }
+    });
+    return;
+  }
+  send(res, 404, { error: "not found" });
+});
+
+if (process.argv[1] === fileURLToPath(import.meta.url)) {
+  server.listen(PORT, "127.0.0.1", () => console.log(`board api on http://127.0.0.1:${PORT} (agent: ${AGENT_BIN}, repo: ${REPO})`));
+  if (process.argv.includes("--vite")) {
+    const vite = spawn(join(HERE, "node_modules/.bin/vite"), ["--port", "5173"], { stdio: "inherit", cwd: HERE });
+    const stop = () => { vite.kill(); for (const c of children.values()) c.kill(); process.exit(0); };
+    process.on("SIGTERM", stop); process.on("SIGINT", stop); vite.on("close", stop);
+  }
+}

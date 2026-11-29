@@ -32,7 +32,7 @@ function load() {
     ...i, gelFails: i.gel_fails || "", agent: i.status === "done" ? "pass" : "idle", pr: i.status === "done" ? prOf(i.id) : null,
   }));
   const issues = saved?.issues ?? base;
-  return { issues, selId: null, view: "list", filter: "all", palette: false, creating: false, toast: "", blocked: 0 };
+  return { issues, selId: null, view: "list", filter: "all", palette: false, creating: false, toast: "", blocked: 0, real: false, gate: [] };
 }
 let state = load();
 const subs = new Set();
@@ -64,6 +64,18 @@ function assign() {
   const i = selected(); if (!i) return;
   if (["working", "checking"].includes(i.agent)) return toast(`${i.id}: the agent is already running`);
   if (i.status === "done") return toast(`${i.id} is already done`);
+  if (state.real) {
+    patch(i.id, { status: "doing", agent: "working", run: null });
+    API("/assign", { method: "POST", body: JSON.stringify({ id: i.id, title: i.title, body: i.body }) })
+      .then(async (r) => {
+        if (r.ok) return poll();
+        const e = await r.json().catch(() => ({}));
+        patch(i.id, { agent: "fail", run: { error: e.error || "The API refused the run", guards: [], log: [] } });
+        toast(`Agent not started: ${e.error || r.status}`);
+      })
+      .catch(() => patch(i.id, { agent: "fail", run: { error: "The API is not reachable", guards: [], log: [] } }));
+    return;
+  }
   patch(i.id, { status: "doing", agent: "working", pr: null });
   setTimeout(() => patch(i.id, { agent: "checking", status: "review", pr: prOf(i.id) }), DELAY);
   setTimeout(() => patch(i.id, { agent: i.gelFails ? "fail" : "pass" }), DELAY * 2);
@@ -71,9 +83,13 @@ function assign() {
 function close() {
   const i = selected(); if (!i) return;
   if (i.status === "done") return toast(`${i.id} is already done`);
-  if (i.agent === "pass") { patch(i.id, { status: "done" }); return toast(`${i.id} closed. GEL is green on PR #${i.pr}`); }
+  const where = i.run?.branch || (i.pr ? `PR #${i.pr}` : "this run");
+  if (i.agent === "pass") { patch(i.id, { status: "done" }); return toast(`${i.id} closed. GEL is green on ${where}`); }
   set((s) => ({ ...s, blocked: s.blocked + 1 }));
-  toast(i.agent === "fail" ? `Blocked: ${i.gelFails} failed on PR #${i.pr}` : `Blocked: ${i.id} has no green GEL run yet. Press a to assign it to the agent.`);
+  const why = i.agent === "fail"
+    ? (i.run?.failed?.length ? `${i.run.failed.join(", ")} failed` : i.run?.error || `${i.gelFails} failed`)
+    : `${i.id} has no green GEL run yet. Press a to assign it to the agent.`;
+  toast(`Blocked: ${why}`);
 }
 function advance() {
   const i = selected(); if (!i) return;
@@ -89,12 +105,36 @@ function create(title) {
 const setView = (v) => set((s) => ({ ...s, view: v }));
 const setFilter = (f) => set((s) => ({ ...s, filter: f, selId: null }));
 
+// ---- real agent: the local API (server.mjs) runs the agent in a git worktree and real GEL on its diff ----
+const API = (path, opt = {}) => fetch("/api" + path, { ...opt, headers: { "content-type": "application/json", "x-board": "1" } });
+const RUN_TO_AGENT = { working: "working", checking: "checking", pass: "pass", fail: "fail", error: "fail" };
+function applyRuns(runs) {
+  set((s) => ({ ...s, issues: s.issues.map((i) => {
+    const r = runs.find((x) => x.id === i.id); if (!r) return i;
+    const status = i.status === "done" ? "done" : r.state === "working" ? "doing" : "review";
+    return { ...i, agent: RUN_TO_AGENT[r.state], status, pr: null, run: r };
+  }) }));
+}
+let pollT;
+async function poll() {
+  clearTimeout(pollT);
+  try {
+    const runs = await (await API("/runs")).json();
+    applyRuns(runs);
+    if (runs.some((r) => ["working", "checking"].includes(r.state))) pollT = setTimeout(poll, 1500);
+  } catch { /* the API went away: keep what we have */ }
+}
+async function detectReal() {
+  if (SELFTEST) return;
+  try { const h = await (await API("/health")).json(); if (h.ok) { set((s) => ({ ...s, real: true, gate: h.gate })); poll(); } } catch { /* no API: simulated mode */ }
+}
+
 // ---- ui ----
 function AgentChip({ i }) {
   if (i.agent === "working") return <Badge variant="purple" label="agent working" />;
-  if (i.agent === "checking") return <Badge variant="blue" label={`GEL running · PR #${i.pr}`} />;
-  if (i.agent === "pass") return <Badge variant="green" label={`GEL green · PR #${i.pr}`} />;
-  if (i.agent === "fail") return <Badge variant="error" label={`GEL failed · PR #${i.pr}`} />;
+  if (i.agent === "checking") return <Badge variant="blue" label={`GEL running${i.pr ? ` · PR #${i.pr}` : ""}`} />;
+  if (i.agent === "pass") return <Badge variant="green" label={`GEL green${i.pr ? ` · PR #${i.pr}` : ""}`} />;
+  if (i.agent === "fail") return <Badge variant="error" label={`GEL failed${i.pr ? ` · PR #${i.pr}` : ""}`} />;
   return null;
 }
 
@@ -144,9 +184,22 @@ function BoardView({ s, selId }) {
   );
 }
 
+function guardRows(i) {
+  if (i.run?.guards?.length) {
+    return i.run.guards.map((g) => {
+      const gate = state.gate.includes(g.guard);
+      return { name: g.guard, gate, st: g.pass ? "pass" : gate ? "fail" : "warn", note: g.pass ? "pass" : `${g.findings} finding(s)` };
+    });
+  }
+  const failed = i.agent === "fail" ? i.gelFails : null;
+  return GUARDS.map((g) => {
+    const st = i.agent === "pass" ? "pass" : failed === g ? "fail" : ["checking", "working"].includes(i.agent) ? "run" : i.agent === "fail" ? "pass" : "none";
+    return { name: g, st, note: { pass: "pass", fail: "FAILED", run: "running", none: "not run" }[st] };
+  });
+}
+
 function Detail({ i }) {
   if (!i) return <div className="detail" />;
-  const failed = i.agent === "fail" ? i.gelFails : null;
   return (
     <div className="detail" data-detail={i.id}>
       <Text color="secondary">{i.id}</Text>
@@ -161,19 +214,28 @@ function Detail({ i }) {
         <Button label="Assign to agent" variant="primary" onClick={assign} />
         <Button label="Mark done" variant="secondary" onClick={close} />
       </div>
+      {i.run?.branch && (
+        <>
+          <Heading level={4}>Agent branch</Heading>
+          <code className="mono">{i.run.branch}</code>
+          <Text color="secondary">{i.run.files ? `${i.run.files} file(s) changed. ` : ""}{i.run.diffstat || ""}</Text>
+        </>
+      )}
+      {i.run?.error && <Text color="secondary">{i.run.error}</Text>}
       <Heading level={4}>GEL guards</Heading>
       <div className="guards">
-        {GUARDS.map((g) => {
-          const st = i.agent === "pass" ? "pass" : failed === g ? "fail" : ["checking", "working"].includes(i.agent) ? "run" : i.agent === "fail" ? "pass" : "none";
-          return (
-            <div className="guard" key={g}>
-              <StatusDot variant={{ pass: "success", fail: "error", run: "warning", none: "neutral" }[st]} label={st} />
-              <Text>{g}</Text><Text color="secondary">{{ pass: "pass", fail: "FAILED", run: "running", none: "not run" }[st]}</Text>
-            </div>
-          );
-        })}
+        {guardRows(i).map((g) => (
+          <div className="guard" key={g.name}>
+            <StatusDot variant={{ pass: "success", fail: "error", warn: "warning", run: "warning", none: "neutral" }[g.st]} label={g.st} />
+            <Text>{g.name}{g.gate ? " (gate)" : ""}</Text><Text color="secondary">{g.note}</Text>
+          </div>
+        ))}
       </div>
-      <Text color="secondary">The agent run is simulated in this demo. The gate is real: an issue closes only after a green GEL run.</Text>
+      {i.run?.guards?.filter((g) => !g.pass).flatMap((g) => g.top.slice(0, 3).map((f) => <Text color="secondary" key={g.guard + f.file + f.line}>{g.guard}: {f.file}{f.line ? `:${f.line}` : ""} {f.message}</Text>))}
+      {i.run?.log?.length > 0 && <details><summary>Agent log</summary><pre className="log">{i.run.log.slice(-15).join("\n")}</pre></details>}
+      <Text color="secondary">{state.real
+        ? "Real agent: it works in its own git worktree and never pushes. The issue closes only if secret-scan, pinned-actions and workflow-permissions pass on its diff."
+        : "The agent run is simulated (start the API with bun run dev for a real one). The gate is real: an issue closes only after a green GEL run."}</Text>
     </div>
   );
 }
@@ -249,6 +311,7 @@ function App() {
           <div key={k} className="nav" data-active={s.filter === k} {...press(() => setFilter(k))}><Text>{l}</Text><Text color="secondary">{counts(k)}</Text></div>
         ))}
         <div className="spacer" />
+        <Badge variant={s.real ? "green" : "neutral"} label={s.real ? "Real agent: claude" : "Simulated agent"} />
         <div className="hints">
           {[["j / k", "move"], ["a", "assign to agent"], ["d", "mark done"], ["s", "next status"], ["c", "create"], ["v", "list / board"]].map(([k, l]) => (
             <div key={l} className="hint"><Kbd keys={k.replace(" / ", "/")} /><Text color="secondary">{l}</Text></div>
@@ -278,12 +341,14 @@ function App() {
 const root = createRoot(document.getElementById("root"));
 flushSync(() => root.render(<Theme theme={neutralTheme}><App /></Theme>));
 document.documentElement.dataset.renderMs = String(Math.round(performance.now() - t0));
+detectReal();
 
 if (SELFTEST) {
   const press = (k) => window.dispatchEvent(new KeyboardEvent("keydown", { key: k }));
   const out = {};
   setTimeout(() => {
-    "jjjjjjk".split("").forEach(press);                // ENG-5 .. ENG-2 in list order
+    for (let n = 0; n < 30 && state.selId !== "ENG-2"; n++) press("j"); // j walks the list until ENG-2 is selected
+    press("j"); press("k");                            // and k undoes a j
     out.select = state.selId === "ENG-2";
     press("d");                                        // no green GEL run yet: must be blocked
     out.gate = state.issues.find((i) => i.id === "ENG-2").status !== "done" && state.blocked === 1;

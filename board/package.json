@@ -4,7 +4,8 @@
   "type": "module",
   "scripts": {
     "build": "vite build",
-    "dev": "node gen.mjs && vite --port 5173"
+    "dev": "node gen.mjs && node server.mjs --vite",
+    "api": "node server.mjs"
   },
   "dependencies": {
     "@astryxdesign/core": "^0.7.17",
