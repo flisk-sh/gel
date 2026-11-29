@@ -126,7 +126,7 @@ async function poll() {
 }
 async function detectReal() {
   if (SELFTEST) return;
-  try { const h = await (await API("/health")).json(); if (h.ok) { set((s) => ({ ...s, real: true, gate: h.gate })); poll(); } } catch { /* no API: simulated mode */ }
+  try { const h = await (await API("/health")).json(); if (h.ok) { set((s) => ({ ...s, real: true, gate: h.gate })); void poll(); } } catch { /* no API: simulated mode */ }
 }
 
 // ---- ui ----
@@ -341,7 +341,7 @@ function App() {
 const root = createRoot(document.getElementById("root"));
 flushSync(() => root.render(<Theme theme={neutralTheme}><App /></Theme>));
 document.documentElement.dataset.renderMs = String(Math.round(performance.now() - t0));
-detectReal();
+void detectReal();
 
 if (SELFTEST) {
   const press = (k) => window.dispatchEvent(new KeyboardEvent("keydown", { key: k }));

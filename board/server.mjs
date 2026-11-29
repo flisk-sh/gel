@@ -6,14 +6,14 @@ import http from "node:http";
 import { spawn, execFileSync } from "node:child_process";
 import { readFileSync, writeFileSync, existsSync, mkdirSync, readdirSync } from "node:fs";
 import { join, dirname, resolve } from "node:path";
-import { tmpdir } from "node:os";
+import { tmpdir, homedir } from "node:os";
 import { randomBytes } from "node:crypto";
 import { fileURLToPath } from "node:url";
 
 const HERE = dirname(fileURLToPath(import.meta.url));
 const REPO = resolve(process.env.BOARD_REPO ?? join(HERE, ".."));
 const GEL_BIN = resolve(process.env.BOARD_GEL_BIN ?? join(HERE, "../bin/gel.mjs"));
-const AGENT_BIN = process.env.BOARD_AGENT_BIN ?? "claude";
+const AGENT_BIN = process.env.BOARD_AGENT_BIN ?? [join(homedir(), ".local/bin/claude"), "/usr/local/bin/claude", "/opt/homebrew/bin/claude"].find((p) => existsSync(p)) ?? "claude";
 const PORT = Number(process.env.BOARD_API_PORT ?? 5174);
 const MAX_MS = Number(process.env.BOARD_AGENT_TIMEOUT_MS ?? 10 * 60 * 1000);
 const STATE_FILE = process.env.BOARD_STATE ?? join(HERE, ".runs/state.json");
@@ -23,7 +23,10 @@ const ORIGINS = (process.env.BOARD_ORIGINS ?? "http://localhost:5173,http://127.
 export const GATE = ["secret-scan", "pinned-actions", "workflow-permissions"];
 const ALLOWED = ["Read", "Edit", "Write", "Glob", "Grep", "Bash(git status:*)", "Bash(git diff:*)", "Bash(git add:*)", "Bash(git commit:*)", "Bash(git log:*)", "Bash(ls:*)", "Bash(cat:*)", "Bash(node bin/gel.mjs:*)"].join(",");
 
-const git = (cwd, ...a) => execFileSync("git", a, { cwd, encoding: "utf8", stdio: ["ignore", "pipe", "pipe"] }).trim();
+// absolute paths, not a PATH lookup: the first one that exists wins; an env var overrides
+const firstExisting = (list, fallback) => list.find((p) => existsSync(p)) ?? fallback;
+const GIT = process.env.BOARD_GIT ?? firstExisting(["/usr/bin/git", "/opt/homebrew/bin/git", "/usr/local/bin/git"], "/usr/bin/git");
+const git = (cwd, ...a) => execFileSync(GIT, a, { cwd, encoding: "utf8", stdio: ["ignore", "pipe", "pipe"] }).trim();
 const children = new Map();
 let runs = {};
 try { runs = JSON.parse(readFileSync(STATE_FILE, "utf8")); } catch {}
@@ -32,12 +35,13 @@ let saveT;
 const save = () => { clearTimeout(saveT); saveT = setTimeout(() => { try { mkdirSync(dirname(STATE_FILE), { recursive: true }); writeFileSync(STATE_FILE, JSON.stringify(runs)); } catch {} }, 100); };
 
 function findIssue(id) {
-  const safeId = String(id).replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
   const dir = join(HERE, "issues");
   if (!existsSync(dir)) return null;
   for (const f of readdirSync(dir).filter((x) => x.endsWith(".md"))) {
     const m = readFileSync(join(dir, f), "utf8").match(/^---\n([\s\S]*?)\n---\n([\s\S]*)$/);
-    if (m && new RegExp(`^id:\\s*${safeId}\\s*$`, "m").test(m[1])) return { title: (m[1].match(/^title:\s*(.*)$/m) ?? [])[1] ?? id, body: m[2].trim() };
+    if (!m) continue;
+    const lines = m[1].split("\n").map((l) => l.trim());
+    if (lines.includes(`id: ${id}`)) return { title: (lines.find((l) => l.startsWith("title:")) ?? `title: ${id}`).slice(6).trim(), body: m[2].trim() };
   }
   return null;
 }
@@ -68,7 +72,7 @@ function startRun(id, title, body) {
   const run = { id, title, body, state: "working", branch, worktree: wt, base, startedAt: Date.now(), log: [], guards: [], failed: [], files: 0, diffstat: "", error: "" };
   runs[id] = run; save();
   const args = ["-p", prompt(run, branch), "--permission-mode", "acceptEdits", "--allowedTools", ALLOWED, "--max-turns", "20"];
-  const child = spawn(AGENT_BIN, args, { cwd: wt, stdio: ["ignore", "pipe", "pipe"] });
+  const child = spawn(AGENT_BIN, args, { cwd: wt, stdio: ["ignore", "pipe", "pipe"], env: { ...process.env, BOARD_GIT: GIT } });
   children.set(id, child);
   child.stdout.on("data", (d) => push(run, d));
   child.stderr.on("data", (d) => push(run, d));
@@ -116,17 +120,17 @@ export const server = http.createServer((req, res) => {
   const host = (req.headers.host ?? "").replace(/:\d+$/, "");
   if (!["localhost", "127.0.0.1"].includes(host)) return send(res, 403, { error: "bad host" });
   if (req.headers.origin && !ORIGINS.includes(req.headers.origin)) return send(res, 403, { error: "bad origin" });
-  const url = new URL(req.url, "http://x");
-  if (req.method === "GET" && url.pathname === "/api/health") return send(res, 200, { ok: true, agent: AGENT_BIN === "claude" ? "claude" : "custom", gate: GATE });
-  if (req.method === "GET" && url.pathname === "/api/runs") return send(res, 200, Object.values(runs).map(trimmed));
-  if (req.method === "POST" && ["/api/assign", "/api/cancel"].includes(url.pathname)) {
+  const path = (req.url ?? "").split("?")[0];
+  if (req.method === "GET" && path === "/api/health") return send(res, 200, { ok: true, agent: AGENT_BIN.endsWith("/claude") || AGENT_BIN === "claude" ? "claude" : "custom", gate: GATE });
+  if (req.method === "GET" && path === "/api/runs") return send(res, 200, Object.values(runs).map(trimmed));
+  if (req.method === "POST" && ["/api/assign", "/api/cancel"].includes(path)) {
     if (req.headers["x-board"] !== "1") return send(res, 403, { error: "missing x-board header" });
     let raw = "";
     req.on("data", (d) => { raw += d; if (raw.length > 20000) req.destroy(); });
     req.on("end", () => {
       let b; try { b = JSON.parse(raw || "{}"); } catch { return send(res, 400, { error: "bad json" }); }
       if (!/^ENG-\d{1,6}$/.test(String(b.id))) return send(res, 400, { error: "bad issue id" });
-      if (url.pathname === "/api/cancel") {
+      if (path === "/api/cancel") {
         const c = children.get(b.id); if (!c) return send(res, 404, { error: "no running agent" });
         runs[b.id].cancelled = true; c.kill("SIGTERM"); return send(res, 200, { ok: true });
       }

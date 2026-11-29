@@ -5,7 +5,8 @@
   "scripts": {
     "build": "vite build",
     "dev": "node gen.mjs && node server.mjs --vite",
-    "api": "node server.mjs"
+    "api": "node server.mjs",
+    "eval": "bun test eval.test.mjs"
   },
   "dependencies": {
     "@astryxdesign/core": "^0.7.17",
