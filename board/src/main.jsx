@@ -20,6 +20,8 @@ const DOT = { backlog: "neutral", todo: "neutral", doing: "warning", review: "ac
 const PRIO = { urgent: "error", high: "warning", medium: "info", low: "neutral" };
 const GUARDS = ["secret-scan", "pinned-actions", "workflow-permissions", "tests-with-change", "done-without-green"];
 const FILTERS = { all: "All issues", active: "Active", backlog: "Backlog", done: "Done" };
+// clickable non-button elements: reachable by keyboard (Tab, Enter, Space) as well as by mouse
+const press = (fn) => ({ role: "button", tabIndex: 0, onClick: fn, onKeyDown: (e) => { if (e.key === "Enter" || e.key === " ") { e.preventDefault(); fn(); } } });
 const prOf = (id) => 40 + Number(id.replace(/\D/g, ""));
 
 // ---- store: one module-level state, so key handlers always see the latest value ----
@@ -98,7 +100,7 @@ function AgentChip({ i }) {
 
 function Row({ i, isSel }) {
   return (
-    <div className="row" data-card={i.id} data-selected={isSel} onClick={() => set((s) => ({ ...s, selId: i.id }))}>
+    <div className="row" data-card={i.id} data-selected={isSel} {...press(() => set((s) => ({ ...s, selId: i.id })))}>
       <StatusDot variant={DOT[i.status]} label={i.status} />
       <span className="id"><Text color="secondary">{i.id}</Text></span>
       <span className="title"><Text>{i.title}</Text></span>
@@ -130,7 +132,7 @@ function BoardView({ s, selId }) {
         <div className="col" key={st}>
           <div className="group"><StatusDot variant={DOT[st]} label={st} /><Text weight="semibold">{st}</Text><Text color="secondary">{v.filter((i) => i.status === st).length}</Text></div>
           {v.filter((i) => i.status === st).map((i) => (
-            <div className="card" key={i.id} data-card={i.id} data-selected={i.id === selId} onClick={() => set((x) => ({ ...x, selId: i.id }))}>
+            <div className="card" key={i.id} data-card={i.id} data-selected={i.id === selId} {...press(() => set((x) => ({ ...x, selId: i.id })))}>
               <Text color="secondary">{i.id}</Text>
               <Text>{i.title}</Text>
               <div className="chips"><AgentChip i={i} /><Badge variant={PRIO[i.priority]} label={i.priority} /></div>
@@ -198,11 +200,11 @@ function Palette() {
     else if (e.key === "Enter") items[idx]?.run();
   };
   return (
-    <div className="overlay" onClick={() => set((s) => ({ ...s, palette: false }))}>
-      <div className="palette" onClick={(e) => e.stopPropagation()}>
+    <div className="overlay" role="presentation" onClick={() => set((s) => ({ ...s, palette: false }))}>
+      <div className="palette" role="presentation" onClick={(e) => e.stopPropagation()}>
         <input ref={ref} value={q} placeholder="Type a command or search issues" onChange={(e) => { setQ(e.target.value); setIdx(0); }} onKeyDown={onKey} />
         {items.map((x, n) => (
-          <div key={x.label} className="pitem" data-active={n === idx} onClick={x.run}><Text>{x.label}</Text>{x.keys && <Kbd keys={x.keys} />}</div>
+          <div key={x.label} className="pitem" data-active={n === idx} {...press(x.run)}><Text>{x.label}</Text>{x.keys && <Kbd keys={x.keys} />}</div>
         ))}
       </div>
     </div>
@@ -244,7 +246,7 @@ function App() {
         <Heading level={4}>GEL board</Heading>
         <Button label="New issue" variant="secondary" onClick={() => set((x) => ({ ...x, creating: true }))} />
         {Object.entries(FILTERS).map(([k, l]) => (
-          <div key={k} className="nav" data-active={s.filter === k} onClick={() => setFilter(k)}><Text>{l}</Text><Text color="secondary">{counts(k)}</Text></div>
+          <div key={k} className="nav" data-active={s.filter === k} {...press(() => setFilter(k))}><Text>{l}</Text><Text color="secondary">{counts(k)}</Text></div>
         ))}
         <div className="spacer" />
         <div className="hints">
