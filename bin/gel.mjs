@@ -23,6 +23,7 @@ import { collectRelease } from "../lib/release-ctx.mjs";
 import { collectHistory } from "../lib/history.mjs";
 import { run as northStar, ratioOf } from "../guards/north-star/index.mjs";
 import { measure as measureInput } from "../lib/input-viewport.mjs";
+import { plan, render } from "../lib/distribute.mjs";
 import { measure as measureWorkers } from "../lib/worker-usage.mjs";
 import { run as productBrief, briefRows } from "../guards/product-brief/index.mjs";
 import { judge as judgeClicks, limits as clickLimits } from "../guards/click-map/index.mjs";
@@ -332,6 +333,14 @@ async function main() {
     if (args.includes("--json")) console.log(JSON.stringify(g));
     else for (const [check, r] of Object.entries(g)) console.log(`${check.padEnd(14)} ${r.grade ?? "no grade"}${r.why ? ` (${r.why})` : ""}`);
     process.exit(Object.values(g).some((r) => r.grade === "bad") ? 1 : 0);
+  }
+  if (cmd === "distribute") {
+    // gel distribute --dry-run [--root .] [--json]: read docs/capabilities.json and print what each surface (API, MCP, CLI, SDK,
+    // action, listing, website) would be generated from it, next to what the repo has by hand. Writes nothing.
+    if (!args.includes("--dry-run")) { console.log("usage: gel distribute --dry-run [--root .] [--json]  (only the dry run exists so far)"); process.exit(2); }
+    const p = plan(resolve(opt("root", ".")));
+    console.log(args.includes("--json") ? JSON.stringify(p, null, 1) : render(p));
+    process.exit(p.ok ? 0 : 1);
   }
   if (cmd === "input-viewport") {
     // gel input-viewport (--url https://site | --file index.html) [--size 375x667,320x568] [--cookie 'a=b'] [--write bench/input-viewport.json] [--json]

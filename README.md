@@ -156,6 +156,10 @@ Each guard has `guards/<name>/cases.json`, labelled good and bad. `node bin/gel.
 - It never promotes a guard to `block` on its own. A person edits `docs/gel.json`, and that edit is lane C.
 - The five-second and phone-input guards read a committed browser measurement, because layout cannot be read from source.
 
+## Distribution (dry run)
+
+`gel distribute --dry-run [--root .] [--json]` reads `docs/capabilities.json` and prints, for each surface (API, MCP, CLI, SDK, action, listing, website), what GEL would generate from it next to what the repo has by hand. It writes nothing, fetches nothing and publishes nothing. A capability with no `method` is assumed GET.
+
 ## Go further
 
 [docs/loops.md](docs/loops.md) covers the parts that run around the guards: a scheduled north star measurement, per-guard precision and promote/demote advice, nightly fix PRs, the factory metrics, the [Cilytics](https://cilytics.flisk.si/) org view, and the release gate and deploy health workflows in [flisk-sh/.github](https://github.com/flisk-sh/.github).
