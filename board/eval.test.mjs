@@ -3,9 +3,11 @@
 import test from "node:test";
 import assert from "node:assert/strict";
 import { spawnSync, execFileSync } from "node:child_process";
-import { writeFileSync, rmSync, mkdtempSync, cpSync, readdirSync, existsSync } from "node:fs";
+import { writeFileSync, rmSync, mkdtempSync, mkdirSync, cpSync, readdirSync, existsSync } from "node:fs";
 import { tmpdir } from "node:os";
 import { join } from "node:path";
+import { GUARD_NAMES } from "../lib/guards.mjs";
+import { GATE } from "./server.mjs";
 
 const HERE = new URL(".", import.meta.url).pathname;
 const GEL_BIN = join(HERE, "../bin/gel.mjs");
@@ -35,6 +37,10 @@ const shortcuts = dom.match(/data-shortcuts="([^"]+)"/)?.[1] ?? "missing";
 // GEL scans git-tracked files only inside a checkout, so scan a plain copy of the board (no node_modules, dist, .git)
 const tmp = mkdtempSync(join(tmpdir(), "board-gel-"));
 cpSync(".", tmp, { recursive: true, filter: (f) => !/(^|\/)(node_modules|dist|\.git)(\/|$)/.test(f) });
+// The copy scans as a repo of its own, so only the gate guards block; the rest (LICENSE, SECURITY.md and so on) are the root repo's job.
+// GEL blocks every guard a config does not list when mode is "block", so every guard is listed here.
+mkdirSync(join(tmp, "docs"), { recursive: true });
+writeFileSync(join(tmp, "docs/gel.json"), JSON.stringify({ mode: "block", guards: Object.fromEntries(GUARD_NAMES.map((g) => [g, GATE.includes(g) ? "block" : "report"])) }));
 const runGel = () => spawnSync(process.execPath, [GEL_BIN, "run", "--root", tmp], { encoding: "utf8" });
 const gelClean = runGel().status;
 const KEY = ["AKIA", "Q7X2M9P4R6T8V3N5"].join(""); // joined at runtime so this file holds no key literal
