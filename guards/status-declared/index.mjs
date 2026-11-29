@@ -25,7 +25,12 @@ function wording(files, read) {
     text.split("\n").forEach((raw, i) => {
       if (/^\s*(```|~~~)/.test(raw)) { fence = !fence; return; }
       if (fence) return;
-      const line = raw.replace(/`[^`]*`/g, "").replace(/<(script|style)\b[^>]*>.*?<\/\1>/gi, "");
+      let line = raw.replace(/`[^`]*`/g, "");
+      let prev;
+      do {
+        prev = line;
+        line = line.replace(/<(script|style)\b[^>]*>.*?<\/\1>/gi, "");
+      } while (line !== prev);
       const m = line.match(WORDING);
       if (m) hits.push({ file, line: i + 1, word: m[0] });
     });
