@@ -37,3 +37,10 @@ input:focus { border-color: #6e8cff; }
 .pitem { display: flex; justify-content: space-between; padding: 8px 10px; border-radius: 8px; cursor: pointer; }
 .pitem[data-active="true"] { background: var(--sel); }
 .toast { position: fixed; bottom: 24px; left: 50%; transform: translateX(-50%); background: #26262a; border: 1px solid var(--line); padding: 10px 16px; border-radius: 10px; z-index: 5; }
+
+@media (max-width: 1100px) {
+  .app { grid-template-columns: minmax(0, 1fr) 320px; }
+  .side { display: none; }
+  .row { grid-template-columns: 14px 56px minmax(0, 1fr) auto; }
+  .row > :last-child { display: none; }
+}
