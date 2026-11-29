@@ -1,0 +1,109 @@
+[
+ {
+  "name": "short plain description and README",
+  "label": "good",
+  "files": {
+   "package.json": "{\"description\": \"Stop a pod. The provider bills while it runs.\"}",
+   "README.md": "# Pods\n\nStop a pod on any provider. Billing ends when it stops.\n\nMore text.\n"
+  }
+ },
+ {
+  "name": "banned word inside a longer word is fine",
+  "label": "good",
+  "files": {
+   "package.json": "{\"description\": \"A robustness test for pods.\"}"
+  }
+ },
+ {
+  "name": "long README paragraph with a short core passes",
+  "label": "good",
+  "files": {
+   "README.md": "# X\n\nRun a pod. More detail here. More detail here. More detail here. More detail here. More detail here. More detail here. More detail here. More detail here. More detail here. More detail here. More detail here. More detail here. More detail here. More detail here. More detail here. More detail here. More detail here. More detail here. More detail here. More detail here. More detail here. More detail here. More detail here. More detail here. More detail here. More detail here. More detail here. More detail here. More detail here. More detail here. \n"
+  }
+ },
+ {
+  "name": "configured json source passes",
+  "label": "good",
+  "cfg": {
+   "grasp": {
+    "json": [
+     {
+      "file": "s.json",
+      "path": "en.*",
+      "kind": "ui"
+     }
+    ]
+   }
+  },
+  "files": {
+   "s.json": "{\"en\": {\"a\": \"Save\", \"b\": \"Cancel\"}}"
+  }
+ },
+ {
+  "name": "first sentence over 25 words",
+  "label": "bad",
+  "files": {
+   "package.json": "{\"description\": \"word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word.\"}"
+  }
+ },
+ {
+  "name": "banned word",
+  "label": "bad",
+  "files": {
+   "package.json": "{\"description\": \"A seamless way to run pods.\"}"
+  }
+ },
+ {
+  "name": "description over 240 characters",
+  "label": "bad",
+  "files": {
+   "package.json": "{\"description\": \"Short core. More detail here. More detail here. More detail here. More detail here. More detail here. More detail here. More detail here. More detail here. More detail here. More detail here. More detail here. More detail here. More detail here. More detail here. More detail here. More detail here. More detail here. More detail here. More detail here. More detail here. \"}"
+  }
+ },
+ {
+  "name": "empty description",
+  "label": "bad",
+  "files": {
+   "package.json": "{\"description\": \"\"}"
+  }
+ },
+ {
+  "name": "banned word in README first paragraph",
+  "label": "bad",
+  "files": {
+   "README.md": "# X\n\nA powerful tool.\n"
+  }
+ },
+ {
+  "name": "configured json UI string too long",
+  "label": "bad",
+  "cfg": {
+   "grasp": {
+    "json": [
+     {
+      "file": "s.json",
+      "path": "en.*",
+      "kind": "ui"
+     }
+    ]
+   }
+  },
+  "files": {
+   "s.json": "{\"en\": {\"a\": \"x x x x x x x x x x x x x x x x x x x x x x x x x x x x x x x x x x x x x x x x x x x x x x x x x x x x x x x x x x x x x x x x x x x x x x x x x x x x x x x x x x x x x x x x x x x x x x x x x x x x x x x x x x x x x x x x x x x x x x x x x x x x x x x x x x x x x x x x x x x x x x x x x x x x x x x x x x x x x x x x x x x x x x x x x x x x x x x x x x x x x x x x x x x x x x x x x x x x x x x x \"}}"
+  }
+ },
+ {
+  "name": "banned_extra word",
+  "label": "bad",
+  "cfg": {
+   "grasp": {
+    "banned_extra": [
+     "synergize"
+    ]
+   }
+  },
+  "files": {
+   "package.json": "{\"description\": \"We synergize pods.\"}"
+  }
+ }
+]
