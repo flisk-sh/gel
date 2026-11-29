@@ -133,9 +133,9 @@
  },
  {
   "guard": "status-declared",
-  "cases": 9,
-  "good": 5,
-  "bad": 4,
+  "cases": 15,
+  "good": 8,
+  "bad": 7,
   "recall": 1,
   "precision": 1,
   "falseBlocks": 0,

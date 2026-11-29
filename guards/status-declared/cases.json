@@ -85,6 +85,73 @@
   }
  },
  {
+  "name": "active but the README says open beta",
+  "label": "bad",
+  "cfg": {
+   "status": "active",
+   "owner": "@acme/core"
+  },
+  "files": {
+   "README.md": "# Inference\n\nA free model API, in open beta.\n"
+  }
+ },
+ {
+  "name": "production but the landing page has a Beta pill",
+  "label": "bad",
+  "cfg": {
+   "status": "production",
+   "owner": "@acme/core"
+  },
+  "files": {
+   "public/index.html": "<header><span class=\"pill\">Beta</span> Fleet</header>\n"
+  }
+ },
+ {
+  "name": "active but early access",
+  "label": "bad",
+  "cfg": {
+   "status": "active",
+   "owner": "@acme/core"
+  },
+  "files": {
+   "README.md": "# x\n\nEarly access: ask for an invite.\n"
+  }
+ },
+ {
+  "name": "experimental may say beta",
+  "label": "good",
+  "cfg": {
+   "status": "experimental",
+   "owner": "@acme/core"
+  },
+  "files": {
+   "README.md": "# x\n\nStatus: beta.\n"
+  }
+ },
+ {
+  "name": "beta as an identifier, header, version or code is not wording",
+  "label": "good",
+  "cfg": {
+   "status": "active",
+   "owner": "@acme/core"
+  },
+  "files": {
+   "README.md": "# x\n\nCalls client.beta.messages with the anthropic-beta header.\nListed on BetaList. Ships 2.0.0-beta.3 to npm.\n\n```sh\nnpm i x@beta\n```\nRun `gel --beta` to try it.\n"
+  }
+ },
+ {
+  "name": "beta in a test fixture page is not the product",
+  "label": "good",
+  "cfg": {
+   "status": "active",
+   "owner": "@acme/core"
+  },
+  "files": {
+   "README.md": "# x\n",
+   "tests/fixtures/index.html": "<p>beta</p>\n"
+  }
+ },
+ {
   "name": "no docs/gel.json at all: nothing declared, nothing to check",
   "label": "good",
   "cfg": {
