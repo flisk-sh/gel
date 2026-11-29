@@ -75,9 +75,11 @@ function codeOf(e) {
     if (c === "`") {
       const end = skipStr(e, i);
       const body = e.slice(i + 1, end - 1);
-      for (let k = 0; k < body.length; k++) {
-        if (body[k] === "\\") { k++; continue; }
-        if (body[k] === "$" && body[k + 1] === "{") { const stop = matchClose(body, k + 1, "{", "}"); out += " " + codeOf(body.slice(k + 2, stop - 1)) + " "; k = stop - 1; }
+      let k = 0;
+      while (k < body.length) {
+        if (body[k] === "\\") { k += 2; continue; }
+        if (body[k] === "$" && body[k + 1] === "{") { const stop = matchClose(body, k + 1, "{", "}"); out += " " + codeOf(body.slice(k + 2, stop - 1)) + " "; k = stop; continue; }
+        k++;
       }
       i = end; continue;
     }
@@ -102,7 +104,7 @@ const REFUSAL = /\b(?:refuse|decline|cannot help|can't help|can not help|won't h
 const CODE_REFUSAL = /content_filter|finish_reason[^\n]{0,60}(?:safety|content|refus)|\brefus(?:al|ed)\b|moderation|safety_ratings|stop_reason[^\n]{0,30}refusal/i;
 const CAP = /\.(?:slice|substring|substr)\s*\(|\btruncat|\bclip\w*\(|\bMAX_[A-Z_]+|\bmax(?:Chars|Len|Length)\b|\.length\s*[<>]=?/i;
 const FENCE = /```|<\/?[A-Za-z_-]*(?:source|untrusted|user|data|input|doc|context|task|query|result|snippet|page|file|output|quote)[A-Za-z_-]*>|"""|<<<|\bBEGIN [A-Z ]+\b|\bUNTRUSTED\b/i;
-const LABEL = /\[\$\{|\bSources?:|Web results? for|^\s*\[\d+\]|\bQuery:|\bError:|\bResult(?:s)? (?:of|for)\b|\bOutput:|\bObservation\b|\bFetched\b|\bTask:|\bUser (?:task|message|request):/im;
+const LABEL = /\[\$\{|\bSources?:|Web results? for|^[ \t]*\[\d+\]|\bQuery:|\bError:|\bResult(?:s)? (?:of|for)\b|\bOutput:|\bObservation\b|\bFetched\b|\bTask:|\bUser (?:task|message|request):/im;
 const CONFIRM = /confirm|approv|allow(?:list|ed)\b|whitelist|deny|block(?:list|ed)|\bisSafe|\bsafe\w*\(|validat|sanitiz|permission|\bguard\w*\(|\bclean[A-Z_]\w*\(|\bcheck[A-Z]\w*\(|\bassert\w*\(|human|dry.?run|\btaint|\bsandbox/i;
 const SCRUB = /scrub|redact|sanitiz|escape|purif|strip|moderat|filter|clean|neutral|\bmask|\bkeep\w*\(|\bdead/i;
 const USER_SINK = /\bnew Response\(|\bResponse\.json\(|(?<![.\w$])(?:emit|send|reply|respond|finish|postMessage|say)\s*\(|\.enqueue\s*\(|\bwriter\.write\s*\(|\b(?:res|response|reply|ctx|c)\.(?:send|json|end|text|write|stream)\s*\(|\bstreamSSE\s*\(/;
@@ -141,12 +143,12 @@ export function inventory({ files, read, cfg }) {
   const callFiles = new Set();
   for (const [f, t] of text) {
     for (const [re] of CALLS) if (t.split("\n").some((l) => re.test(l))) callFiles.add(f);
-    for (const m of t.matchAll(/(?:^|\n)\s*(?:export\s+)?(?:default\s+)?(?:async\s+)?function\s+([A-Za-z_$][\w$]*)\s*\(/g)) {
+    for (const m of t.matchAll(/^[ \t]*(?:export )?(?:default )?(?:async )?function\s+([A-Za-z_$][\w$]*)\s*\(/gm)) {
       const open = t.indexOf("(", m.index + m[0].length - 1);
       const k = t.indexOf("{", matchClose(t, open, "(", ")"));
       if (k > 0) fnBody.set(m[1], { file: f, body: t.slice(k, matchClose(t, k, "{", "}")), at: m.index + m[0].search(/\S/), fn: true });
     }
-    for (const m of t.matchAll(/(?:^|\n)\s*(?:export\s+)?(?:const|let|var)\s+([A-Za-z_$][\w$]*)\s*(?::[^=\n]+)?=\s*/g)) {
+    for (const m of t.matchAll(/^[ \t]*(?:export )?(?:const|let|var)\s+([A-Za-z_$][\w$]*)[ \t]*(?::[^=\n]+)?=\s*/gm)) {
       const vs = m.index + m[0].length;
       const body = readExpr(t, vs, true);
       const at = m.index + m[0].search(/\S/);
@@ -157,7 +159,7 @@ export function inventory({ files, read, cfg }) {
       if (/^["'`]/.test(body.trim()) || /^\[/.test(body.trim())) { if (body.length >= 40) defs.push({ name: nm, file: f, at, body }); }
       else if (/=>/.test(body.slice(0, 120)) && /["'`]/.test(body) && body.length >= 60) defs.push({ name: nm, file: f, at, body });
     }
-    for (const m of t.matchAll(/(?:^|\n)\s*(?:export\s+)?(?:async\s+)?function\s+([A-Za-z_$][\w$]*)\s*\(/g)) {
+    for (const m of t.matchAll(/^[ \t]*(?:export )?(?:async )?function\s+([A-Za-z_$][\w$]*)\s*\(/gm)) {
       if (!/system|prompt|instruction|persona|preamble/i.test(m[1]) || /\basync\b/.test(m[0])) continue; // a prompt builder is a plain string function
       const b = fnBody.get(m[1]);
       if (b && b.file === f && b.body.length >= 60 && /["'`]/.test(b.body) && !/\brole["']?\s*:/.test(b.body) && !defs.some((d) => d.file === f && d.name === m[1])) defs.push({ name: m[1], file: f, at: b.at, body: b.body, fn: true });
@@ -259,7 +261,8 @@ export function inventory({ files, read, cfg }) {
     const lines = t.split("\n");
     const seenSink = new Set();
     lines.forEach((l, i) => {
-      const m = /(?:^|[;{\s])(?:(?:const|let|var)\s+)?([A-Za-z_$][\w$]*)\s*(?::[^=\n]+)?=\s*(?:await\s+)?[^;\n=]*?(?:\bAI\.run\s*\(|\bawait\s+[^;\n]*\bmessages\b)/.exec(l);
+      if (!/\bAI\.run\s*\(|\bawait\b[^;\n]*\bmessages\b/.test(l)) return;
+      const m = /(?:^|[;{\s])(?:(?:const|let|var)\s+)?([A-Za-z_$][\w$]*)[ \t]*(?::[^=\n]+)?=(?!=)/.exec(l);
       if (!m || m[1] === "messages" || (/\bAI\.run/.test(l) && NON_LLM.test(l))) return;
       let depth = 0, end = Math.min(lines.length, i + 250);
       for (let k = i; k < end; k++) { // the answer lives until its function ends
@@ -274,7 +277,7 @@ export function inventory({ files, read, cfg }) {
           if (!has(s)) continue;
           const dm = /(?:const|let|var)\s*\{([^}]*)\}\s*=/.exec(s);
           if (dm) for (const part of dm[1].split(",")) { const nm = part.split(":").pop().replace(/=.*/, "").trim(); if (/^[\w$]+$/.test(nm)) tainted.add(nm); }
-          const am = /^\s*(?:(?:const|let|var)\s+)?([A-Za-z_$][\w$]*)\s*(?::[^=\n]+)?\+?=[^=>]/.exec(s);
+          const am = /^[ \t]*(?:(?:const|let|var)\s+)?([A-Za-z_$][\w$]*)[ \t]*(?::[^=\n]+)?\+?=[^=>]/.exec(s);
           if (am && !/\.length\b/.test(s.split("=")[1] ?? "")) tainted.add(am[1]);
         }
       }
