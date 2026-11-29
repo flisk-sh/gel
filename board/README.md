@@ -13,7 +13,7 @@ The API runs `claude` by default. Set `BOARD_AGENT_BIN` to use another agent.
 
 ## Eval
 
-`bun run build && bun eval.mjs` loads `dist/` in headless Chrome. It checks that first render is under 100 ms, all 8 cards and the shortcuts work, GEL passes on the board, and GEL fails when a key is planted. It needs Google Chrome in `/Applications`. Exit 0 means every check passed.
+`node gen.mjs && bun run build && bun run eval` runs 8 tests in headless Chrome (needs Google Chrome in `/Applications`): first render under 100 ms, one card per issue file, the shortcuts and the close gate, GEL clean on the board and failing on a planted key, and the agent pipeline with a fake agent (a clean run goes green, a leaked key is blocked, a request without the `x-board` header gets 403).
 
 ## Real or simulated
 
@@ -21,3 +21,4 @@ The API runs `claude` by default. Set `BOARD_AGENT_BIN` to use another agent.
 - Real: the agent API. Assigning an issue starts an agent in its own git worktree on an `agent/<id>-<hex>` branch. It never pushes.
 - Real: GEL on the agent's diff. `bin/gel.mjs run --base <start commit>` checks the agent's commits.
 - Simulated: nothing, when the API is running. Without the API, the board fakes the agent run with timers.
+- Not a sandbox: the agent can read files outside its worktree, and its worktree is cut from the last commit. Only assign issues you trust.
