@@ -105,6 +105,10 @@ jobs:
           node bin/gel.mjs run --base "$BASE_SHA" --record "$RUNNER_TEMP/gel-record.jsonl" || true
           node board/actions-result.mjs "$RUNNER_TEMP/gel-record.jsonl" "$BASE_SHA" > "$RUNNER_TEMP/result.json"
       - name: Push the branch and open the pull request
+        env:
+          # the PR is opened with GEL_AUTOFIX_GITHUB_TOKEN so CI runs on it (a GITHUB_TOKEN PR triggers no workflows) and the org
+          # setting that stops Actions from creating PRs does not apply; falls back to the job token when the secret is not set
+          GH_TOKEN: ${{ secrets.GEL_AUTOFIX_GITHUB_TOKEN || github.token }}
         run: |
           STATE="$(node -p "require('$RUNNER_TEMP/result.json').state")"
           if [ "$STATE" = "nochange" ]; then echo "The agent made no changes."; exit 0; fi
