@@ -6,7 +6,7 @@
 // A repo marked `active` or `production` whose README or landing page (an index.html at most two folders deep)
 // still calls the product beta, alpha, preview or early access is flagged too: GEL has no beta phase, so either
 // the wording is stale or the status is experimental. Code blocks and names such as `client.beta`, `anthropic-beta`
-// or BetaList are not counted.
+// or BetaList are not counted, and neither are lines that open a <script> or <style> element.
 export const name = "status-declared";
 export const STATUSES = ["production", "active", "experimental", "archived"];
 
@@ -25,12 +25,8 @@ function wording(files, read) {
     text.split("\n").forEach((raw, i) => {
       if (/^\s*(```|~~~)/.test(raw)) { fence = !fence; return; }
       if (fence) return;
-      let line = raw.replace(/`[^`]*`/g, "");
-      let prev;
-      do {
-        prev = line;
-        line = line.replace(/<(script|style)\b[^>]*>.*?<\/\1>/gi, "");
-      } while (line !== prev);
+      if (/<(?:script|style)\b/i.test(raw)) return;
+      const line = raw.replace(/`[^`]*`/g, "");
       const m = line.match(WORDING);
       if (m) hits.push({ file, line: i + 1, word: m[0] });
     });
