@@ -67,3 +67,23 @@ test("legal-pages: the required list can shrink to privacy", () => {
   assert.equal(check(legal, files).pass, false);
   assert.equal(check(legal, files, { legal_pages: { require: ["privacy"] } }).pass, true);
 });
+
+test("legal-pages: a contact address is required by default, and a mailto: link counts", () => {
+  const page = (footer) => ({ "public/index.html": `<html><body><footer>${footer}</footer></body></html>` });
+  const none = check(legal, page('<a href="/privacy">Privacy</a> <a href="/terms">Terms</a>'));
+  assert.equal(none.pass, false);
+  assert.match(none.findings.map((f) => f.message).join("\n"), /no contact address/);
+  assert.equal(check(legal, page('<a href="/privacy">P</a> <a href="/terms">T</a> <a href="mailto:hi@acme.test">hi@acme.test</a>')).pass, true);
+  assert.equal(check(legal, page('<a href="/privacy">P</a> <a href="/terms">T</a> <a href="/contact/">Contact</a>')).pass, true);
+});
+
+test("legal-pages: reads a Jekyll index.html through its include and layout", () => {
+  const links = '<a href="mailto:hi@acme.test">hi</a> <a href="/privacy/">P</a> <a href="/terms/">T</a>';
+  assert.equal(check(legal, { "index.html": "---\n---\n{% include home.html %}\n", "_includes/home.html": `<footer>${links}</footer>` }).pass, true);
+  assert.equal(check(legal, {
+    "index.html": "---\nlayout: base\n---\n<p>Home</p>\n",
+    "_layouts/base.html": "<body>{{ content }}{% include foot.html %}</body>",
+    "_includes/foot.html": `<footer>${links}</footer>`,
+  }).pass, true);
+  assert.equal(check(legal, { "index.html": "---\n---\n{% include home.html %}\n", "_includes/home.html": "<footer></footer>" }).pass, false);
+});

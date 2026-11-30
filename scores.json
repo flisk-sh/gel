@@ -584,9 +584,9 @@
  },
  {
   "guard": "legal-pages",
-  "cases": 7,
-  "good": 4,
-  "bad": 3,
+  "cases": 11,
+  "good": 6,
+  "bad": 5,
   "recall": 1,
   "precision": 1,
   "falseBlocks": 0,

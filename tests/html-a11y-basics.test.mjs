@@ -49,3 +49,21 @@ test("run checks configured pages in worker templates", () => {
   assert.equal(res.pass, true);
   assert.equal(res.findings.length, 0);
 });
+
+test("checkHtmlA11y accepts a skip link to any id on the page, not one that is missing", () => {
+  const ok = [];
+  checkHtmlA11y(`<body><a href="#catalog">Skip to the list</a><main><div id="catalog"></div></main></body>`, (m) => ok.push(m));
+  assert.equal(ok.length, 0);
+  const bad = [];
+  checkHtmlA11y(`<body><a href="#nowhere">Skip</a><main></main></body>`, (m) => bad.push(m));
+  assert.equal(bad.length, 1);
+});
+
+test("run reads a Jekyll index.html through its include", () => {
+  const files = {
+    "index.html": "---\n---\n{% include home.html lang=\"en\" %}\n",
+    "_includes/home.html": `<html><body><a class="skip" href="#catalog">Skip</a><main id="catalog">x</main></body></html>`,
+  };
+  const r = run({ files: Object.keys(files), cfg: {}, read: (f) => files[f] ?? null });
+  assert.equal(r.pass, true, JSON.stringify(r.findings));
+});

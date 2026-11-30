@@ -12,7 +12,8 @@
     "files": {
       "public/index.html": "<!doctype html><html lang=\"en\"><head><title>Acme</title><meta name=\"description\" content=\"Shop\"><meta name=\"viewport\" content=\"width=device-width\"><link rel=\"canonical\" href=\"https://a.co/\"><link rel=\"icon\" href=\"/favicon.svg\"><meta property=\"og:title\" content=\"Acme\"><meta property=\"og:description\" content=\"Shop\"><meta property=\"og:image\" content=\"https://a.co/o.png\"><meta name=\"twitter:card\" content=\"summary\"></head><body></body></html>",
       "public/privacy.html": "<html></html>",
-      "public/terms.html": "<html></html>"
+      "public/terms.html": "<html></html>",
+      "public/contact.html": "<html></html>"
     }
   },
   {
@@ -21,14 +22,15 @@
     "files": {
       "site/index.html": "<!doctype html><html lang=\"en\"><head><title>Acme</title><meta name=\"description\" content=\"Shop\"><meta name=\"viewport\" content=\"width=device-width\"><link rel=\"canonical\" href=\"https://a.co/\"><link rel=\"icon\" href=\"/favicon.svg\"><meta property=\"og:title\" content=\"Acme\"><meta property=\"og:description\" content=\"Shop\"><meta property=\"og:image\" content=\"https://a.co/o.png\"><meta name=\"twitter:card\" content=\"summary\"></head><body></body></html>",
       "site/privacy-policy/index.html": "x",
-      "site/terms-of-service/index.html": "x"
+      "site/terms-of-service/index.html": "x",
+      "site/contact/index.html": "x"
     }
   },
   {
     "name": "linked from the footer",
     "label": "good",
     "files": {
-      "index.html": "<!doctype html><html lang=\"en\"><head><title>Acme</title><meta name=\"description\" content=\"Shop\"><meta name=\"viewport\" content=\"width=device-width\"><link rel=\"canonical\" href=\"https://a.co/\"><link rel=\"icon\" href=\"/favicon.svg\"><meta property=\"og:title\" content=\"Acme\"><meta property=\"og:description\" content=\"Shop\"><meta property=\"og:image\" content=\"https://a.co/o.png\"><meta name=\"twitter:card\" content=\"summary\"></head><body><a href=\"/privacy\">Privacy</a> <a href=\"/terms\">Terms</a></body></html>"
+      "index.html": "<!doctype html><html lang=\"en\"><head><title>Acme</title><meta name=\"description\" content=\"Shop\"><meta name=\"viewport\" content=\"width=device-width\"><link rel=\"canonical\" href=\"https://a.co/\"><link rel=\"icon\" href=\"/favicon.svg\"><meta property=\"og:title\" content=\"Acme\"><meta property=\"og:description\" content=\"Shop\"><meta property=\"og:image\" content=\"https://a.co/o.png\"><meta name=\"twitter:card\" content=\"summary\"></head><body><a href=\"/privacy\">Privacy</a> <a href=\"/terms\">Terms</a><footer><a href=\"mailto:hello@acme.test\">hello@acme.test</a></footer></body></html>"
     }
   },
   {
@@ -52,6 +54,38 @@
     "files": {
       "public/index.html": "<!doctype html><html lang=\"en\"><head><title>Acme</title><meta name=\"description\" content=\"Shop\"><meta name=\"viewport\" content=\"width=device-width\"><link rel=\"canonical\" href=\"https://a.co/\"><link rel=\"icon\" href=\"/favicon.svg\"><meta property=\"og:title\" content=\"Acme\"><meta property=\"og:description\" content=\"Shop\"><meta property=\"og:image\" content=\"https://a.co/o.png\"><meta name=\"twitter:card\" content=\"summary\"></head><body></body></html>",
       "public/terms.html": "x"
+    }
+  },
+  {
+    "name": "jekyll stub whose include has the footer links",
+    "label": "good",
+    "files": {
+      "index.html": "---\n---\n{% include home.html %}\n",
+      "_includes/home.html": "<!doctype html><html lang=\"en\"><body><main>x</main><footer><a href=\"mailto:hi@acme.test\">hi@acme.test</a> <a href=\"/privacy/\">Privacy</a> <a href=\"/terms/\">Terms</a></footer></body></html>"
+    }
+  },
+  {
+    "name": "jekyll layout carries the footer",
+    "label": "good",
+    "files": {
+      "index.html": "---\nlayout: base\n---\n<p>Home</p>\n",
+      "_layouts/base.html": "<html><body>{{ content }}{% include foot.html %}</body></html>",
+      "_includes/foot.html": "<footer><a href=\"/contact/\">Contact</a> <a href=\"/privacy.html\">Privacy</a> <a href=\"/terms.html\">Terms</a></footer>"
+    }
+  },
+  {
+    "name": "privacy and terms but no contact",
+    "label": "bad",
+    "files": {
+      "public/index.html": "<html><body><footer><a href=\"/privacy\">Privacy</a> <a href=\"/terms\">Terms</a> <a href=\"https://github.com/acme/site\">GitHub</a></footer></body></html>"
+    }
+  },
+  {
+    "name": "jekyll stub whose include has no legal links",
+    "label": "bad",
+    "files": {
+      "index.html": "---\n---\n{% include home.html %}\n",
+      "_includes/home.html": "<html><body><footer><a href=\"mailto:hi@acme.test\">hi@acme.test</a></footer></body></html>"
     }
   }
 ]
