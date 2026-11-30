@@ -82,6 +82,25 @@ const bodyFor = (added) => `Moves the GEL pin in \`${PATH}\` to [flisk-sh/gel@${
 // for that repo and retry. It only lets a PR merge itself after the repo's required checks pass. A private repo on a plan without
 // the feature ignores the setting; that stays a manual merge. Returns "" on success, else the reason.
 const settingTried = new Set();
+// Auto-merge only waits for REQUIRED checks. In a repo whose default branch requires none, GitHub would merge the bump PR at
+// once, before GEL or any other check has run. Those repos get no auto-merge request; the heal pass below merges their bump PR
+// once every check on its head commit has finished green.
+const requiredCache = new Map();
+const requiredChecks = (repo, base) => {
+  const key = `${repo}@${base}`;
+  if (!requiredCache.has(key)) {
+    const names = new Set();
+    try { for (const r of api(`repos/${repo}/rules/branches/${base}`)) for (const c of r.parameters?.required_status_checks ?? []) names.add(c.context); } catch { /* no rulesets, or not on this plan */ }
+    try { for (const c of api(`repos/${repo}/branches/${base}/protection/required_status_checks`).contexts ?? []) names.add(c); } catch { /* not protected */ }
+    requiredCache.set(key, [...names]);
+  }
+  return requiredCache.get(key);
+};
+// every check run on the commit finished, at least one ran, and none failed
+const allGreen = (repo, sha) => {
+  const runs = api(`repos/${repo}/commits/${sha}/check-runs?per_page=100`).check_runs ?? [];
+  return runs.length > 0 && runs.every((c) => c.status === "completed" && ["success", "skipped", "neutral"].includes(c.conclusion));
+};
 const enableAutoMerge = (repo, prUrl) => {
   const attempt = () => { try { gh("pr", "merge", prUrl, "--auto", "--squash"); return ""; } catch (e) { return String(e.stderr ?? e.message).split("\n")[0]; } };
   let err = attempt();
@@ -94,7 +113,7 @@ const enableAutoMerge = (repo, prUrl) => {
 
 const repos = JSON.parse(gh("repo", "list", org, "--limit", "400", "--no-archived", "--json", "name,defaultBranchRef"))
   .filter((r) => r.name !== "gel" && (!only || only.includes(r.name)));
-const tally = { pr: 0, updated: 0, skip: 0, fail: 0, noAuto: 0, healedAuto: 0, rerun: 0 };
+const tally = { pr: 0, updated: 0, skip: 0, fail: 0, noAuto: 0, healedAuto: 0, rerun: 0, merged: 0 };
 
 for (const r of repos) {
   const repo = `${org}/${r.name}`;
@@ -133,7 +152,8 @@ for (const r of repos) {
       const url = gh("pr", "create", "-R", repo, "--base", base, "--head", BRANCH, "--title", title, "--body", body).trim();
       tally.pr++; console.log(`pr    ${repo} ${url}`);
     }
-    if (automerge) {
+    if (automerge && !requiredChecks(repo, base).length) console.log(`wait  ${repo} requires no checks: merged by a later run once its checks are green`);
+    else if (automerge) {
       const prUrl = open.length ? open[0].url : gh("pr", "list", "-R", repo, "--head", BRANCH, "--state", "open", "--json", "url", "--jq", ".[0].url").trim();
       const err = enableAutoMerge(repo, prUrl);
       if (err) { tally.noAuto++; console.log(`manual ${repo} auto-merge not on: ${err}`); } else console.log(`auto  ${repo} merges when its checks pass`);
@@ -150,8 +170,13 @@ if (apply && automerge) {
     const repo = pr.repository.nameWithOwner;
     if (only && !only.includes(repo.split("/")[1])) continue;
     try {
-      const v = JSON.parse(gh("pr", "view", String(pr.number), "-R", repo, "--json", "autoMergeRequest,headRefOid,mergeStateStatus"));
-      if (!v.autoMergeRequest && v.mergeStateStatus !== "DIRTY") {
+      const v = JSON.parse(gh("pr", "view", String(pr.number), "-R", repo, "--json", "autoMergeRequest,headRefOid,mergeStateStatus,baseRefName"));
+      if (!requiredChecks(repo, v.baseRefName).length) {
+        if (v.mergeStateStatus !== "DIRTY" && allGreen(repo, v.headRefOid)) {
+          try { gh("pr", "merge", pr.url, "--squash", "--delete-branch"); tally.merged++; console.log(`merge ${repo} (no required checks, all green)`); }
+          catch (e) { console.log(`manual ${repo} merge refused: ${String(e.stderr ?? e.message).split("\n")[0]}`); }
+        }
+      } else if (!v.autoMergeRequest && v.mergeStateStatus !== "DIRTY") {
         const err = enableAutoMerge(repo, pr.url);
         if (err) { tally.noAuto++; console.log(`manual ${repo} auto-merge not on: ${err}`); } else { tally.healedAuto++; console.log(`auto  ${repo} (existing PR) merges when its checks pass`); }
       }
@@ -162,5 +187,5 @@ if (apply && automerge) {
     } catch (e) { tally.fail++; console.log(`FAIL  ${repo} heal: ${String(e.stderr ?? e.message).split("\n")[0]}`); }
   }
 }
-console.log(`\ntarget ${short}: ${tally.pr} opened, ${tally.updated} moved, ${tally.skip} skipped, ${tally.fail} failed, ${tally.noAuto} without auto-merge, ${tally.healedAuto} existing PRs given auto-merge, ${tally.rerun} cancelled runs re-run${apply ? "" : " (dry run, pass --apply)"}`);
+console.log(`\ntarget ${short}: ${tally.pr} opened, ${tally.updated} moved, ${tally.skip} skipped, ${tally.fail} failed, ${tally.noAuto} without auto-merge, ${tally.healedAuto} existing PRs given auto-merge, ${tally.rerun} cancelled runs re-run, ${tally.merged} merged green${apply ? "" : " (dry run, pass --apply)"}`);
 if (tally.fail) process.exit(1);
