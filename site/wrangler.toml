@@ -5,3 +5,6 @@ routes = [{ pattern = "gel.flisk.si", custom_domain = true }]
 [assets]
 directory = "./public"
 not_found_handling = "404-page"
+
+[observability]
+enabled = true

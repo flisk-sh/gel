@@ -2,6 +2,10 @@
   "name": "board-trial",
   "private": true,
   "type": "module",
+  "license": "MIT",
+  "engines": {
+    "node": ">=20.19"
+  },
   "scripts": {
     "build": "vite build",
     "dev": "node gen.mjs && node server.mjs --vite",

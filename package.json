@@ -10,6 +10,9 @@
     "bench": "node bench/run.mjs && node bench/claims.mjs"
   },
   "license": "MIT",
+  "engines": {
+    "node": ">=20"
+  },
   "bin": {
     "gel": "bin/gel.mjs"
   }
