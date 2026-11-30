@@ -75,6 +75,10 @@ node bin/gel.mjs factory --repo flisk-sh/gel --limit 100   # or: gel factory prs
 
 The north star of the software factory: **human touch points per merged PR** (lower is better), with the share of PRs that took none and lead time (p50, p90). A touch point is one thing a person did: opening the PR by hand, each human review or comment, each human commit pushed after it opened, and merging it by hand (auto-merge is not a touch). A PR from a loop (branch `gel/...` or a bot author) costs nothing to open. It reads merged PRs through `gh`; nothing is written.
 
+## Keeping pins current
+
+`.github/workflows/bump-pins.yml` moves the GEL pin in every flisk-sh repo to the newest green `main` commit. It runs on every push to `main` (waiting for gel's own selftest and GEL checks first) and once a day as a backstop. It opens one PR per repo on `gel/bump-pin` and turns on squash auto-merge, so the pin lands once the repo's required checks pass. Under `"mode": "block"`, guards new to a repo are listed as `"report"` so a bump never turns CI red by itself. Kill switch: the repository variable `GEL_PAUSE`. Details and manual runs: [AGENTS.md](../AGENTS.md).
+
 ## Nightly meta-eval
 
 `.github/workflows/meta-eval.yml` runs every night: the selftest (recall and precision per guard), then the bench, then `bench/check.mjs`, which fails if any guard catches fewer planted defects or raises more findings on clean repos than `bench/baseline.json`. Changing the baseline is lane C.

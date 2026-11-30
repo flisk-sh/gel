@@ -1,0 +1,33 @@
+# Agents working in flisk-sh/gel
+
+## Do not bump GEL pins by hand
+
+Every flisk-sh repo pins GEL to a commit SHA in `.github/workflows/gel.yml`. The `Bump GEL pins` workflow (`.github/workflows/bump-pins.yml`, `scripts/bump-pins.mjs`) moves them for you:
+
+- It runs on every push to `main` (and daily as a backstop). It waits for gel's own `selftest` and `GEL guards` checks on the new commit, then opens or updates one PR per repo on the branch `gel/bump-pin`.
+- Each PR has squash auto-merge switched on, so it lands once that repo's required checks pass. A repo that does not allow auto-merge is logged as `manual` in the run summary.
+- In a repo with `"mode": "block"`, guards new to it are listed in `docs/gel.json` as `"report"`, so a bump does not turn CI red by itself.
+
+To bump now, dispatch the workflow instead of opening PRs yourself:
+
+```bash
+gh workflow run "Bump GEL pins" -R flisk-sh/gel                    # every repo
+gh workflow run "Bump GEL pins" -R flisk-sh/gel -f only=flisk-cli  # some repos
+gh workflow run "Bump GEL pins" -R flisk-sh/gel -f dry_run=true    # report only
+```
+
+Set the repository variable `GEL_PAUSE` to `1` to stop it.
+
+## Default levels
+
+With no `mode` in `docs/gel.json`, `secret-scan`, `public-env-secrets`, `pinned-actions`, `workflow-permissions` and `legal-pages` block (`DEFAULT_BLOCK` in `lib/config.mjs`). Every other guard reports. A repo opts out per guard with `"report"` or `"off"`.
+
+## Adding a guard
+
+A guard is `guards/<name>/index.mjs` (no node imports, takes `{ files, read, cfg }`) and `guards/<name>/cases.json` (at least 2 good and 2 bad). Then add the name to `GUARD_NAMES` in `lib/guards.mjs` (and to `WHOLE_TREE` if it judges the whole repo), a row to `README.md` and `docs/guards.md`, an entry in `templates/gel.json`, and regenerate the scores:
+
+```bash
+node bin/gel.mjs selftest --json > scores.json
+```
+
+`scores.json` must match `gel selftest` or the `scores-sync` test fails.
