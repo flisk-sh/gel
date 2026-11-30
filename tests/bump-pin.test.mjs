@@ -1,6 +1,30 @@
 import { test } from "node:test";
 import assert from "node:assert/strict";
-import { bumpPin, pinsIn } from "../lib/bump-pin.mjs";
+import { bumpPin, pinsIn, reportNewGuards, guardNamesIn } from "../lib/bump-pin.mjs";
+
+test("a bump lists as report every guard that would start blocking, and nothing else", () => {
+  const cfg = JSON.stringify({ mode: "block", guards: { "secret-scan": "block", "repo-health": "block" } }, null, 2);
+  const target = ["secret-scan", "repo-health", "north-star", "grasp"];
+  // old pin from before acc34be: north-star existed but, unlisted, only warned; grasp did not exist
+  const out = reportNewGuards(cfg, target, [{ guards: ["secret-scan", "repo-health", "north-star"], unlistedBlocks: false }]);
+  assert.deepEqual(out.added, ["north-star", "grasp"]);
+  assert.deepEqual(JSON.parse(out.text).guards, { "secret-scan": "block", "repo-health": "block", "north-star": "report", grasp: "report" });
+});
+
+test("an unlisted guard that already blocked at the old pin keeps blocking", () => {
+  const cfg = JSON.stringify({ mode: "block", guards: {} });
+  const out = reportNewGuards(cfg, ["north-star", "grasp"], [{ guards: ["north-star"], unlistedBlocks: true }]);
+  assert.deepEqual(out.added, ["grasp"]);
+});
+
+test("mode report, a missing or broken gel.json: nothing to add", () => {
+  assert.equal(reportNewGuards(JSON.stringify({ mode: "report", guards: {} }), ["grasp"], [{ guards: [], unlistedBlocks: false }]), null);
+  assert.equal(reportNewGuards("{ nope", ["grasp"], [{ guards: [], unlistedBlocks: false }]), null);
+});
+
+test("guardNamesIn reads the GUARD_NAMES array", () => {
+  assert.deepEqual(guardNamesIn('export const GUARD_NAMES = ["a-b", "c"];\n'), ["a-b", "c"]);
+});
 
 const OLD = "bf44a026dd4e283b3a47c100d5dc0e09112a2464";
 const OTHER = "15df52e9c5afa17814fdb336588e677f72feb40a";

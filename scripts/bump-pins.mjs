@@ -2,9 +2,11 @@
 // Moves the GEL pin in every repo of --org (default flisk-sh) to --sha (default: newest flisk-sh/gel main commit),
 // one pull request per repo on the branch gel/bump-pin. Dry run unless --apply. --only a,b limits the repos.
 // A repo already on the target, with no gel.yml, or archived is skipped. A second run moves the same branch and PR forward.
+// Under "mode": "block", a guard that did not block at the old pin is listed in docs/gel.json as "report" (lib/bump-pin.mjs),
+// so a bump turns on new guards as warnings and never turns CI red by itself; a person promotes them to block.
 import { execFileSync } from "node:child_process";
 import { existsSync } from "node:fs";
-import { bumpPin, pinsIn } from "../lib/bump-pin.mjs";
+import { bumpPin, pinsIn, reportNewGuards, guardNamesIn } from "../lib/bump-pin.mjs";
 
 const argv = process.argv.slice(2);
 const opt = (k) => { const i = argv.indexOf(`--${k}`); return i >= 0 ? argv[i + 1] : undefined; };
@@ -18,7 +20,7 @@ const GH = process.env.GH_BIN || ["/usr/bin/gh", "/usr/local/bin/gh", "/opt/home
 if (!GH) { console.log("stop  gh not found in /usr/bin, /usr/local/bin or /opt/homebrew/bin (set GH_BIN)"); process.exit(1); }
 const gh = (...a) => execFileSync(GH, a, { encoding: "utf8", stdio: ["ignore", "pipe", "pipe"], maxBuffer: 1 << 26 });
 const api = (...a) => JSON.parse(gh("api", ...a) || "null");
-const b64 = (s) => Buffer.from(s).toString("base64");
+const post = (path, body, method = "POST") => JSON.parse(execFileSync(GH, ["api", "-X", method, path, "--input", "-"], { input: JSON.stringify(body), encoding: "utf8", stdio: ["pipe", "pipe", "pipe"], maxBuffer: 1 << 26 }));
 
 if (["1", "true", "on", "yes"].includes(String(process.env.GEL_PAUSE ?? "").toLowerCase())) { console.log("GEL_PAUSE is set: nothing to do"); process.exit(0); }
 // never roll out a commit whose own tests failed or are still running: take the newest main commit where GEL's own checks
@@ -45,8 +47,20 @@ else {
   if (!target) { console.log("stop  none of the last 20 main commits is green"); process.exit(1); }
 }
 const short = target.slice(0, 7);
+// what each gel commit runs: its GUARD_NAMES, and whether it already blocked guards gel.json does not list (acc34be)
+const UNLISTED_BLOCKS = "acc34be";
+const pinInfo = new Map();
+const guardsAt = (sha) => guardNamesIn(Buffer.from(api(`repos/flisk-sh/gel/contents/lib/guards.mjs?ref=${sha}`).content, "base64").toString("utf8"));
+const infoAt = (sha) => {
+  if (!pinInfo.has(sha)) {
+    const st = api(`repos/flisk-sh/gel/compare/${UNLISTED_BLOCKS}...${sha}`).status;
+    pinInfo.set(sha, { guards: guardsAt(sha), unlistedBlocks: st === "ahead" || st === "identical" });
+  }
+  return pinInfo.get(sha);
+};
+const targetGuards = guardsAt(target);
 const title = `chore(gel): bump pin to ${short}`;
-const body = `Moves the GEL pin in \`${PATH}\` to [flisk-sh/gel@${short}](https://github.com/flisk-sh/gel/commit/${target}), the newest \`main\` commit, so CI runs the current guards. \`uses\` and \`gel_ref\` get the same SHA.\n\nOpened by \`scripts/bump-pins.mjs\` (the Bump GEL pins workflow in flisk-sh/gel). A later run moves this PR forward instead of opening another. If the GEL check fails here, it found something real in this repo: fix it rather than lowering a guard.`;
+const bodyFor = (added) => `Moves the GEL pin in \`${PATH}\` to [flisk-sh/gel@${short}](https://github.com/flisk-sh/gel/commit/${target}), the newest \`main\` commit, so CI runs the current guards. \`uses\` and \`gel_ref\` get the same SHA.\n\nOpened by \`scripts/bump-pins.mjs\` (the Bump GEL pins workflow in flisk-sh/gel). A later run moves this PR forward instead of opening another. If the GEL check fails here, it found something real in this repo: fix it rather than lowering a guard.${added.length ? `\n\nThis repo runs GEL in \`"mode": "block"\`, where every guard \`docs/gel.json\` does not list blocks. These guards did not block at the old pin, so they are listed as \`"report"\` and only warn: ${added.map((g) => `\`${g}\``).join(", ")}. Promote one to \`"block"\` once its findings here are fixed.` : ""}`;
 
 const repos = JSON.parse(gh("repo", "list", org, "--limit", "400", "--no-archived", "--json", "name,defaultBranchRef"))
   .filter((r) => r.name !== "gel" && (!only || only.includes(r.name)));
@@ -63,13 +77,23 @@ for (const r of repos) {
     const pins = pinsIn(text);
     if (!pins.length || (pins.length === 1 && pins[0] === target)) { tally.skip++; console.log(`skip  ${repo} (${pins.length ? "on target" : "no pin"})`); continue; }
     const next = bumpPin(text, target);
-    if (!apply) { console.log(`would ${repo} ${pins.map((p) => p.slice(0, 7)).join("+")} -> ${short}`); continue; }
+    let cfgFile = null;
+    try { cfgFile = api(`repos/${repo}/contents/docs/gel.json?ref=${base}`); } catch { /* no gel.json: mode report, nothing blocks */ }
+    const cfgNext = cfgFile ? reportNewGuards(Buffer.from(cfgFile.content, "base64").toString("utf8"), targetGuards, pins.map(infoAt)) : null;
+    const note = cfgNext ? ` (+report: ${cfgNext.added.join(", ")})` : "";
+    if (!apply) { console.log(`would ${repo} ${pins.map((p) => p.slice(0, 7)).join("+")} -> ${short}${note}`); continue; }
 
-    // the bump branch starts from the default branch every run, so it never carries an old bump or a stale base
+    // One commit on top of the default branch with every changed file, then the branch is pointed at it in one step.
+    // The branch never sits on the default branch itself: GitHub closes a PR whose branch has no commits left.
     const head = api(`repos/${repo}/git/ref/heads/${base}`).object.sha;
-    try { gh("api", "-X", "POST", `repos/${repo}/git/refs`, "-f", `ref=refs/heads/${BRANCH}`, "-f", `sha=${head}`); }
-    catch { gh("api", "-X", "PATCH", `repos/${repo}/git/refs/heads/${BRANCH}`, "-f", `sha=${head}`, "-F", "force=true"); }
-    gh("api", "-X", "PUT", `repos/${repo}/contents/${PATH}`, "-f", `message=${title}`, "-f", `content=${b64(next)}`, "-f", `branch=${BRANCH}`, "-f", `sha=${file.sha}`);
+    const baseTree = api(`repos/${repo}/git/commits/${head}`).tree.sha;
+    const files = [[PATH, next], ...(cfgNext ? [["docs/gel.json", cfgNext.text]] : [])];
+    const tree = post(`repos/${repo}/git/trees`, { base_tree: baseTree, tree: files.map(([path, content]) => ({ path, mode: "100644", type: "blob", content })) }).sha;
+    const message = `${title}${cfgNext ? `\n\nLists guards that did not block at the old pin as "report": ${cfgNext.added.join(", ")}.` : ""}`;
+    const commit = post(`repos/${repo}/git/commits`, { message, tree, parents: [head] }).sha;
+    try { post(`repos/${repo}/git/refs`, { ref: `refs/heads/${BRANCH}`, sha: commit }); }
+    catch { post(`repos/${repo}/git/refs/heads/${BRANCH}`, { sha: commit, force: true }, "PATCH"); }
+    const body = bodyFor(cfgNext?.added ?? []);
 
     const open = JSON.parse(gh("pr", "list", "-R", repo, "--head", BRANCH, "--state", "open", "--json", "url"));
     if (open.length) {
