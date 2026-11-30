@@ -66,11 +66,13 @@ function assign() {
   if (["working", "checking"].includes(i.agent)) return toast(`${i.id}: the agent is already running`);
   if (i.status === "done") return toast(`${i.id} is already done`);
   if (state.real) {
+    const before = { status: i.status, agent: i.agent, run: i.run ?? null };
     patch(i.id, { status: "doing", agent: "working", run: null });
     API("/assign", { method: "POST", body: JSON.stringify({ id: i.id, title: i.title, body: i.body }) })
       .then(async (r) => {
         if (r.ok) return poll();
         const e = await r.json().catch(() => ({}));
+        if (r.status === 422) { patch(i.id, before); return toast(`${i.id}: ${e.error}`); } // refused before any run: nothing failed, so put the issue back
         patch(i.id, { agent: "fail", run: { error: e.error || "The API refused the run", guards: [], log: [] } });
         toast(`Agent not started: ${e.error || r.status}`);
       })
@@ -112,7 +114,7 @@ const RUN_TO_AGENT = { working: "working", checking: "checking", pass: "pass", f
 function applyRuns(runs) {
   set((s) => ({ ...s, issues: s.issues.map((i) => {
     const r = runs.find((x) => x.id === i.id); if (!r) return i;
-    const status = i.status === "done" ? "done" : r.state === "working" ? "doing" : "review";
+    const status = i.status === "done" ? "done" : r.state === "working" ? "doing" : r.noedit ? "todo" : "review";
     return { ...i, agent: RUN_TO_AGENT[r.state], status, pr: null, run: r };
   }) }));
 }
@@ -135,6 +137,7 @@ function AgentChip({ i }) {
   if (i.agent === "working") return <Badge variant="purple" label="agent working" />;
   if (i.agent === "checking") return <Badge variant="blue" label={`GEL running${i.pr ? ` · PR #${i.pr}` : ""}`} />;
   if (i.agent === "pass") return <Badge variant="green" label={`GEL green${i.pr ? ` · PR #${i.pr}` : ""}`} />;
+  if (i.agent === "fail" && i.run?.noedit) return <Badge variant="warning" label="no edit" />;
   if (i.agent === "fail") return <Badge variant="error" label={`GEL failed${i.pr ? ` · PR #${i.pr}` : ""}`} />;
   return null;
 }

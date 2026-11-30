@@ -11,6 +11,7 @@ import { tmpdir, homedir } from "node:os";
 import { randomBytes } from "node:crypto";
 import { fileURLToPath } from "node:url";
 import { GATE } from "./gate.mjs";
+import { namesFile } from "./inference-agent.mjs";
 
 const HERE = dirname(fileURLToPath(import.meta.url));
 const REPO = resolve(process.env.BOARD_REPO ?? join(HERE, ".."));
@@ -97,7 +98,7 @@ function check(run) {
   const wt = run.worktree;
   try {
     if (git(wt, "status", "--porcelain")) { git(wt, "add", "-A"); git(wt, "-c", "user.name=board-agent", "-c", "user.email=board-agent@localhost", "commit", "-qm", `chore(${run.id}): agent changes`); }
-    if (git(wt, "rev-parse", "HEAD") === run.base) { run.state = "fail"; run.error = "The agent made no changes."; return save(); }
+    if (git(wt, "rev-parse", "HEAD") === run.base) { run.state = "fail"; run.noedit = true; run.error = "The agent made no changes."; return save(); }
     run.files = git(wt, "diff", "--name-only", `${run.base}..HEAD`).split("\n").filter(Boolean).length;
     run.diffstat = git(wt, "diff", "--stat", `${run.base}..HEAD`).split("\n").pop();
   } catch (e) { run.state = "error"; run.error = `git failed: ${String(e.stderr || e.message).slice(0, 200)}`; return save(); }
@@ -151,7 +152,7 @@ async function pollRun(run) {
     if (!existsSync(file)) { run.state = "error"; run.error = `The workflow ended (${m.conclusion}) without a result. See ${m.url}`; return save(); }
     const r = JSON.parse(readFileSync(file, "utf8"));
     run.guards = Array.isArray(r.guards) ? r.guards : []; run.failed = Array.isArray(r.failed) ? r.failed : []; run.files = Number(r.files) || 0; run.prUrl = String(r.prUrl ?? "");
-    if (r.state === "nochange") { run.state = "fail"; run.error = "The agent made no changes."; }
+    if (r.state === "nochange") { run.state = "fail"; run.noedit = true; run.error = "The agent made no changes."; }
     else if (r.state === "pass" || r.state === "fail") run.state = r.state;
     else { run.state = "error"; run.error = String(r.error ?? "The workflow reported an error.").slice(0, 300); }
     save();
@@ -186,6 +187,10 @@ export const server = http.createServer((req, res) => {
       const file = findIssue(b.id);
       const title = String(file?.title ?? b.title ?? "").slice(0, 200), body = String(file?.body ?? b.body ?? "").slice(0, 4000);
       if (!title) return send(res, 400, { error: "no title" });
+      if (MODE === "actions" && ENGINE === "inference") {
+        let tracked = []; try { tracked = git(REPO, "ls-files").split("\n").filter(Boolean); } catch { /* no git: let the run decide */ }
+        if (tracked.length && !namesFile(tracked, `${title}\n${body}`)) return send(res, 422, { error: "This issue names no file. The inference agent only edits files the issue names, for example: In board/README.md, change X to Y." });
+      }
       try { send(res, 202, trimmed((MODE === "actions" ? startActionsRun : startRun)(b.id, title, body))); } catch (e) { send(res, 500, { error: `could not start: ${String(e.stderr || e.message).slice(0, 200)}` }); }
     });
     return;

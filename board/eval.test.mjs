@@ -10,7 +10,7 @@ import { GUARD_NAMES } from "../lib/guards.mjs";
 import { GATE } from "./server.mjs";
 import { result } from "./actions-result.mjs";
 import { mergeSaved, guardRowsFor, agentNote } from "./src/logic.js";
-import { parseBlocks, applyBlocks, pickFiles, endpoint } from "./inference-agent.mjs";
+import { namesFile, parseBlocks, applyBlocks, pickFiles, endpoint } from "./inference-agent.mjs";
 
 const HERE = new URL(".", import.meta.url).pathname;
 const GEL_BIN = join(HERE, "../bin/gel.mjs");
@@ -72,14 +72,15 @@ try {
 const actOut = mkdtempSync(join(tmpdir(), "board-act-"));
 const aport = port + 1, aapi = `http://127.0.0.1:${aport}`;
 const actProc = Bun.spawn([process.execPath, join(HERE, "server.mjs")], { stdout: "ignore", stderr: "ignore", env: { ...process.env, BOARD_AGENT_MODE: "actions", BOARD_GH: join(HERE, "test/fake-gh.mjs"), BOARD_FAKE_GH_DIR: join(actOut, "gh"), BOARD_POLL_MS: "100", BOARD_STATE: join(actOut, "state.json"), BOARD_WORK: join(actOut, "work"), BOARD_API_PORT: String(aport) } });
-let a1, a2, aMode;
+let a1, a2, aMode, vagueStatus, vagueBody, vagueRuns;
 try {
   for (let i = 0; i < 50; i++) { try { aMode = (await (await fetch(aapi + "/api/health")).json()).mode; break; } catch { await Bun.sleep(100); } }
   const apost = (id, body) => fetch(aapi + "/api/assign", { method: "POST", headers: { "content-type": "application/json", "x-board": "1" }, body: JSON.stringify({ id, title: "t " + id, body }) });
-  await apost("ENG-911", "clean change"); await apost("ENG-912", "change with [leak]");
+  const vague = await apost("ENG-913", "make it better"); vagueStatus = vague.status; vagueBody = await vague.json();
+  await apost("ENG-911", "clean change in README.md"); await apost("ENG-912", "change in README.md with [leak]");
   let aruns = [];
   for (let i = 0; i < 100; i++) { aruns = await (await fetch(aapi + "/api/runs")).json(); if (aruns.length === 2 && aruns.every((r) => !["working", "checking"].includes(r.state))) break; await Bun.sleep(100); }
-  a1 = aruns.find((r) => r.id === "ENG-911"); a2 = aruns.find((r) => r.id === "ENG-912");
+  vagueRuns = aruns.filter((r) => r.id === "ENG-913").length; a1 = aruns.find((r) => r.id === "ENG-911"); a2 = aruns.find((r) => r.id === "ENG-912");
 } finally { actProc.kill(); rmSync(actOut, { recursive: true, force: true }); }
 const planted = result(JSON.stringify({ results: [{ guard: "secret-scan", pass: false }, { guard: "pinned-actions", pass: true }] }), 2);
 
@@ -143,4 +144,12 @@ test("the footer says how the agent really runs", () => {
   assert.match(agentNote(true, "actions"), /GitHub Actions workflow/);
   assert.match(agentNote(true, "local"), /own git worktree/);
   assert.match(agentNote(false, ""), /simulated/);
+});
+test("actions mode with the inference agent refuses an issue that names no file, and starts no run", () => { assert.equal(vagueStatus, 422); assert.match(vagueBody.error, /names no file/); assert.equal(vagueRuns, 0); });
+test("namesFile: a path or a file name counts, a protected file or a loose word does not", () => {
+  const files = ["board/README.md", "lib/guards.mjs", "package.json", ".github/workflows/ci.yml"];
+  assert.ok(namesFile(files, "In board/README.md change X"));
+  assert.ok(namesFile(files, "fix the typo in guards.mjs"));
+  assert.ok(!namesFile(files, "Show GEL status on each card, run the guards"));
+  assert.ok(!namesFile(files, "bump package.json and edit ci.yml"));
 });

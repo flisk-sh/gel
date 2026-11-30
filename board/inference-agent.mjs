@@ -31,6 +31,16 @@ export function pickFiles(files, text) {
   return scored.sort((a, b) => b.score - a.score || a.f.length - b.f.length).slice(0, MAX_FILES).map((x) => x.f);
 }
 
+// true when the text names a file the agent could edit: by its path, or by its file name (five letters or more)
+export function namesFile(files, text) {
+  const lower = text.toLowerCase();
+  return files.some((f) => {
+    if (isProtected(f) || !TEXT_EXT.some((e) => f.endsWith(e))) return false;
+    const base = f.split("/").pop().toLowerCase();
+    return lower.includes(f.toLowerCase()) || (base.length >= 5 && lower.includes(base));
+  });
+}
+
 export function buildPrompt(id, title, body, files) {
   const shown = files.map((f) => `=== ${f.path} ===\n${f.text}`).join("\n\n");
   return `You change files to resolve an issue. You may edit only the files shown below.
