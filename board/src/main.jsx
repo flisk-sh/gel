@@ -11,6 +11,7 @@ import { StatusDot } from "@astryxdesign/core/StatusDot";
 import { Text } from "@astryxdesign/core/Text";
 import { Heading } from "@astryxdesign/core/Heading";
 import seed from "./issues.json";
+import { mergeSaved, guardRowsFor, agentNote } from "./logic.js";
 
 const t0 = performance.now();
 const SELFTEST = location.search.includes("selftest");
@@ -31,8 +32,8 @@ function load() {
   const base = seed.map((i) => ({
     ...i, gelFails: i.gel_fails || "", agent: i.status === "done" ? "pass" : "idle", pr: i.status === "done" ? prOf(i.id) : null,
   }));
-  const issues = saved?.issues ?? base;
-  return { issues, selId: null, view: "list", filter: "all", palette: false, creating: false, toast: "", blocked: 0, real: false, gate: [] };
+  const issues = mergeSaved(saved?.issues, base);
+  return { issues, selId: null, view: "list", filter: "all", palette: false, creating: false, toast: "", blocked: 0, real: false, mode: "", gate: [] };
 }
 let state = load();
 const subs = new Set();
@@ -126,7 +127,7 @@ async function poll() {
 }
 async function detectReal() {
   if (SELFTEST) return;
-  try { const h = await (await API("/health")).json(); if (h.ok) { set((s) => ({ ...s, real: true, gate: h.gate })); void poll(); } } catch { /* no API: simulated mode */ }
+  try { const h = await (await API("/health")).json(); if (h.ok) { set((s) => ({ ...s, real: true, mode: h.mode ?? "", gate: h.gate })); void poll(); } } catch { /* no API: simulated mode */ }
 }
 
 // ---- ui ----
@@ -184,19 +185,7 @@ function BoardView({ s, selId }) {
   );
 }
 
-function guardRows(i) {
-  if (i.run?.guards?.length) {
-    return i.run.guards.map((g) => {
-      const gate = state.gate.includes(g.guard);
-      return { name: g.guard, gate, st: g.pass ? "pass" : gate ? "fail" : "warn", note: g.pass ? "pass" : `${g.findings} finding(s)` };
-    });
-  }
-  const failed = i.agent === "fail" ? i.gelFails : null;
-  return GUARDS.map((g) => {
-    const st = i.agent === "pass" ? "pass" : failed === g ? "fail" : ["checking", "working"].includes(i.agent) ? "run" : i.agent === "fail" ? "pass" : "none";
-    return { name: g, st, note: { pass: "pass", fail: "FAILED", run: "running", none: "not run" }[st] };
-  });
-}
+const guardRows = (i) => guardRowsFor(i, state.gate, GUARDS);
 
 function Detail({ i }) {
   if (!i) return <div className="detail" />;
@@ -234,9 +223,7 @@ function Detail({ i }) {
       </div>
       {i.run?.guards?.filter((g) => !g.pass).flatMap((g) => g.top.slice(0, 3).map((f) => <Text color="secondary" key={g.guard + f.file + f.line}>{g.guard}: {f.file}{f.line ? `:${f.line}` : ""} {f.message}</Text>))}
       {i.run?.log?.length > 0 && <details><summary>Agent log</summary><pre className="log">{i.run.log.slice(-15).join("\n")}</pre></details>}
-      <Text color="secondary">{state.real
-        ? "Real agent: it works in its own git worktree and never pushes. The issue closes only if secret-scan, pinned-actions and workflow-permissions pass on its diff."
-        : "The agent run is simulated (start the API with bun run dev for a real one). The gate is real: an issue closes only after a green GEL run."}</Text>
+      <Text color="secondary">{agentNote(state.real, state.mode)}</Text>
     </div>
   );
 }

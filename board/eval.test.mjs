@@ -9,6 +9,7 @@ import { join } from "node:path";
 import { GUARD_NAMES } from "../lib/guards.mjs";
 import { GATE } from "./server.mjs";
 import { result } from "./actions-result.mjs";
+import { mergeSaved, guardRowsFor, agentNote } from "./src/logic.js";
 import { parseBlocks, applyBlocks, pickFiles, endpoint } from "./inference-agent.mjs";
 
 const HERE = new URL(".", import.meta.url).pathname;
@@ -126,4 +127,20 @@ test("inference agent: a SEARCH that matches twice is skipped; protected paths a
   assert.deepEqual(dup.changed, []); assert.match(dup.skipped[0], /more than once/);
   assert.deepEqual(pickFiles([".github/workflows/x.yml", "docs/gel.json", "package.json", "README.md"], "edit README.md and package.json and .github/workflows/x.yml"), ["README.md"]);
   assert.throws(() => endpoint("http://example.com/v1")); assert.ok(endpoint("https://inference.flisk.si/v1/").endsWith("/v1"));
+});
+test("a saved board still shows an issue file added since, and keeps the saved state of the others", () => {
+  const merged = mergeSaved([{ id: "ENG-2", status: "doing" }, { id: "ENG-1", status: "done" }], [{ id: "ENG-1", status: "todo" }, { id: "ENG-10", status: "review" }, { id: "ENG-2", status: "todo" }]);
+  assert.deepEqual(merged.map((i) => `${i.id}:${i.status}`), ["ENG-1:done", "ENG-2:doing", "ENG-10:review"]);
+  assert.equal(mergeSaved(null, [{ id: "ENG-1" }]).length, 1);
+});
+test("a real run with no guard results shows every guard as not run, never pass", () => {
+  const names = ["secret-scan", "pinned-actions"];
+  assert.ok(guardRowsFor({ agent: "fail", run: { state: "fail", guards: [] } }, [], names).every((r) => r.st === "none" && r.note === "not run"));
+  assert.ok(guardRowsFor({ agent: "working", run: { state: "working", guards: [] } }, [], names).every((r) => r.st === "run"));
+  assert.equal(guardRowsFor({ agent: "fail", gelFails: "secret-scan" }, [], names)[1].st, "pass"); // simulated runs keep their old rows
+});
+test("the footer says how the agent really runs", () => {
+  assert.match(agentNote(true, "actions"), /GitHub Actions workflow/);
+  assert.match(agentNote(true, "local"), /own git worktree/);
+  assert.match(agentNote(false, ""), /simulated/);
 });
