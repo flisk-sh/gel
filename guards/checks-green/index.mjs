@@ -5,8 +5,10 @@
 //   ctx.statuses:  [{ context, state, description? }]         legacy commit statuses
 //   ctx.checksSettled: false when a check was still running after gel-ctx waited (a verdict that is not in yet is not green)
 // It reports three things: a red check, a check whose own text says it is misconfigured (a Sonar project that does not exist,
-// a revoked token) even when it ended neutral or green, and a check that never finished. gel.json:
-//   "checks_green": { "ignore": ["CodeRabbit"], "allow_pending": false }
+// a revoked token) even when it ended neutral or green, and a check that never finished. A check still running after gel-ctx
+// waited only warns by default: busy runners (a rollout that starts CI in many repos at once) made it fail on checks that
+// later went green, and the running check reports its own verdict. "allow_pending": false makes it block again. gel.json:
+//   "checks_green": { "ignore": ["CodeRabbit"], "allow_pending": true }
 export const name = "checks-green";
 
 const RED = new Set(["failure", "timed_out", "cancelled", "action_required", "startup_failure", "error"]);
@@ -33,9 +35,10 @@ export function run({ ctx = {}, cfg = {} }) {
     if (s.state === "failure" || s.state === "error") add(s.context, `status ${s.state}${s.description ? ` ("${String(s.description).slice(0, 80)}")` : ""}${why ? `, misconfigured: "${why}"` : ""}`);
     else if (why) add(s.context, `status ${s.state} but says "${why}": it did not really run`);
   }
-  if (ctx.checksSettled === false && !c.allow_pending) {
+  if (ctx.checksSettled === false) {
     const names = (ctx.pendingChecks ?? []).filter((n) => !ignored(n));
-    if (names.length) findings.push({ file: "(pull request)", line: 0, message: `${names.slice(0, 5).join(", ")} still running when GEL judged this commit, so it cannot be called green` });
+    const strict = c.allow_pending === false;
+    if (names.length) findings.push({ file: "(pull request)", line: 0, message: `${names.slice(0, 5).join(", ")} still running when GEL judged this commit, so ${strict ? "it cannot be called green" : "GEL could not judge it (it reports its own result; set checks_green.allow_pending to false to block on this)"}`, ...(strict ? {} : { warn: true }) });
   }
-  return { pass: findings.length === 0, findings };
+  return { pass: !findings.some((f) => !f.warn), findings };
 }

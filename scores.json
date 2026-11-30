@@ -353,8 +353,8 @@
  },
  {
   "guard": "checks-green",
-  "cases": 8,
-  "good": 4,
+  "cases": 9,
+  "good": 5,
   "bad": 4,
   "recall": 1,
   "precision": 1,

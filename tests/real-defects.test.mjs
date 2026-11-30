@@ -45,7 +45,9 @@ test("collectChecks gives up after the wait and says the check is still running"
   const ctx = await collectChecks(get, { repo: "o/r", sha: "abc", waitS: 5, now: () => (t += 3000), sleep: async () => {} });
   assert.equal(ctx.checksSettled, false);
   assert.deepEqual(ctx.pendingChecks, ["slow"]);
-  assert.equal((await (await loadGuard("checks-green")).run({ ctx, cfg: {}, files: [] })).pass, false);
+  const guard = await loadGuard("checks-green");
+  assert.equal((await guard.run({ ctx, cfg: {}, files: [] })).pass, true, "still running only warns by default");
+  assert.equal((await guard.run({ ctx, cfg: { checks_green: { allow_pending: false } }, files: [] })).pass, false);
 });
 
 test("collectChecks does not wait for a check the repo ignores", async () => {

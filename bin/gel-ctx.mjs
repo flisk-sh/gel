@@ -18,7 +18,7 @@ try {
     ctx.claim = `${pr.title ?? ""}\n${pr.body ?? ""}`;
     let ignore = [];
     try { ignore = JSON.parse(readFileSync("docs/gel.json", "utf8")).checks_green?.ignore ?? []; } catch { /* no config */ }
-    Object.assign(ctx, await collectChecks(get, { repo, sha: pr.head.sha, ignore, waitS: Number(process.env.GEL_WAIT_SECONDS ?? 300) }));
+    Object.assign(ctx, await collectChecks(get, { repo, sha: pr.head.sha, ignore, waitS: Number(process.env.GEL_WAIT_SECONDS ?? 600) }));
     ctx.deployRuns = await collectDeployRuns(get, { repo, branch: ev.repository?.default_branch ?? pr.base.ref });
   }
 } catch (e) { console.error(`gel-ctx: ${e.message}`); }
