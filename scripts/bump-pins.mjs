@@ -3,6 +3,7 @@
 // one pull request per repo on the branch gel/bump-pin. Dry run unless --apply. --only a,b limits the repos.
 // A repo already on the target, with no gel.yml, or archived is skipped. A second run moves the same branch and PR forward.
 import { execFileSync } from "node:child_process";
+import { existsSync } from "node:fs";
 import { bumpPin, pinsIn } from "../lib/bump-pin.mjs";
 
 const argv = process.argv.slice(2);
@@ -12,7 +13,10 @@ const org = opt("org") ?? "flisk-sh";
 const only = opt("only")?.split(",");
 const BRANCH = "gel/bump-pin";
 const PATH = ".github/workflows/gel.yml";
-const gh = (...a) => execFileSync("gh", a, { encoding: "utf8", stdio: ["ignore", "pipe", "pipe"], maxBuffer: 1 << 26 });
+// gh from a fixed install location, not whatever PATH finds first (GitHub runners have /usr/bin/gh); GH_BIN overrides
+const GH = process.env.GH_BIN || ["/usr/bin/gh", "/usr/local/bin/gh", "/opt/homebrew/bin/gh"].find((p) => existsSync(p));
+if (!GH) { console.log("stop  gh not found in /usr/bin, /usr/local/bin or /opt/homebrew/bin (set GH_BIN)"); process.exit(1); }
+const gh = (...a) => execFileSync(GH, a, { encoding: "utf8", stdio: ["ignore", "pipe", "pipe"], maxBuffer: 1 << 26 });
 const api = (...a) => JSON.parse(gh("api", ...a) || "null");
 const b64 = (s) => Buffer.from(s).toString("base64");
 
