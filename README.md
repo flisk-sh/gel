@@ -2,7 +2,7 @@
 
 GEL is a GitHub Action and a command line tool that runs 33 checks (guards) on every pull request. They catch what AI coding agents and tired people ship by mistake: a leaked key, an unpinned action, a workflow with an open token, a PR that says "all tests pass" while a check is red, an edited migration, a breaking API change.
 
-It is plain Node with no dependencies, no model and no network. It starts in report mode, so nothing blocks until you promote a guard. This repo scans in about 0.1 s.
+It is plain Node with no dependencies, no model and no network. It starts in report mode for most guards (five exposure guards block by default, see below), so little blocks until you promote a guard. This repo scans in about 0.1 s.
 
 ## Quick start
 
@@ -21,7 +21,7 @@ git clone https://github.com/flisk-sh/gel && cd gel
 node bin/gel.mjs run --root /path/to/your/repo
 ```
 
-It prints a table with one row per guard (`pass` or findings, and its level), then the first findings of each guard that failed. Every guard is in `report` mode until you say otherwise, so the exit code stays 0.
+It prints a table with one row per guard (`pass` or findings, and its level), then the first findings of each guard that failed. Most guards are in `report` mode until you say otherwise. Five block with no config: `secret-scan`, `public-env-secrets`, `pinned-actions`, `workflow-permissions` and `legal-pages`. Set one to `report` or `off` in `docs/gel.json` to opt out, or set `"mode": "report"` to keep everything advisory.
 
 Pin to a tag or a commit if you want a fixed version. `@v1` is a moving tag that follows `main`, so it picks up new guards without a change on your side.
 

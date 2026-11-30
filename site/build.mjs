@@ -362,7 +362,7 @@ lane C  .github/workflows/release.yml  <span class="c"># a person approves this 
 </div></section>
 </main>
 
-<footer><div class="wrap"><span>GEL &middot; MIT &middot; bench run ${esc(S.date)}</span><span><a href="https://github.com/flisk-sh/gel">github.com/flisk-sh/gel</a> &middot; <a href="https://flisk.si">flisk.si</a></span></div></footer>
+<footer><div class="wrap"><span>GEL &middot; MIT &middot; bench run ${esc(S.date)}</span><span><a href="https://github.com/flisk-sh/gel">github.com/flisk-sh/gel</a> &middot; <a href="https://flisk.si">flisk.si</a> &middot; <a href="/privacy.html">Privacy</a> &middot; <a href="/terms.html">Terms</a></span></div></footer>
 <script>
 document.querySelectorAll("[data-copy]").forEach(b=>b.onclick=async()=>{try{await navigator.clipboard.writeText(document.getElementById(b.dataset.copy).innerText);b.textContent="Copied";setTimeout(()=>b.textContent="Copy",1200)}catch{}});
 (()=>{const cv=document.getElementById("sphere"),x=cv.getContext("2d"),N=${C.withChecks},F=${C.flagged},W=cv.width,R=W*.4;
