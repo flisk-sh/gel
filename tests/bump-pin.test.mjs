@@ -54,3 +54,8 @@ test("a file without a GEL pin is left alone", () => {
 test("only a full SHA is accepted as the target", () => {
   assert.throws(() => bumpPin(caller(OLD, OLD), "main"), /full commit SHA/);
 });
+
+test("with a release, the comment is the version a `# vN` check expects", () => {
+  const out = bumpPin(`uses: flisk-sh/gel/.github/workflows/gel.yml@${"a".repeat(40)} # v1.8.0\n`, "9380890ea907a1bab0c8434a50146af27c8805a4", "v1.17.0");
+  assert.match(out, /@9380890ea907a1bab0c8434a50146af27c8805a4 # v1\.17\.0 \(\+9380890\)\n$/);
+});

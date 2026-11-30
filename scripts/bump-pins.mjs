@@ -59,6 +59,12 @@ const infoAt = (sha) => {
   return pinInfo.get(sha);
 };
 const targetGuards = guardsAt(target);
+// the newest release the target contains, for the `# vN` comment next to the pin
+const version = api("repos/flisk-sh/gel/releases?per_page=30").filter((r) => !r.draft && !r.prerelease)
+  .find((r) => ["ahead", "identical"].includes(api(`repos/flisk-sh/gel/compare/${r.tag_name}...${target}`).status))?.tag_name;
+// repos that require DCO get a Signed-off-by line for the account the token belongs to
+const me = api("user");
+const signoff = `Signed-off-by: ${me.name || me.login} <${me.id}+${me.login}@users.noreply.github.com>`;
 const title = `chore(gel): bump pin to ${short}`;
 const bodyFor = (added) => `Moves the GEL pin in \`${PATH}\` to [flisk-sh/gel@${short}](https://github.com/flisk-sh/gel/commit/${target}), the newest \`main\` commit, so CI runs the current guards. \`uses\` and \`gel_ref\` get the same SHA.\n\nOpened by \`scripts/bump-pins.mjs\` (the Bump GEL pins workflow in flisk-sh/gel). A later run moves this PR forward instead of opening another. If the GEL check fails here, it found something real in this repo: fix it rather than lowering a guard.${added.length ? `\n\nThis repo runs GEL in \`"mode": "block"\`, where every guard \`docs/gel.json\` does not list blocks. These guards did not block at the old pin, so they are listed as \`"report"\` and only warn: ${added.map((g) => `\`${g}\``).join(", ")}. Promote one to \`"block"\` once its findings here are fixed.` : ""}`;
 
@@ -76,7 +82,7 @@ for (const r of repos) {
     const text = Buffer.from(file.content, "base64").toString("utf8");
     const pins = pinsIn(text);
     if (!pins.length || (pins.length === 1 && pins[0] === target)) { tally.skip++; console.log(`skip  ${repo} (${pins.length ? "on target" : "no pin"})`); continue; }
-    const next = bumpPin(text, target);
+    const next = bumpPin(text, target, version);
     let cfgFile = null;
     try { cfgFile = api(`repos/${repo}/contents/docs/gel.json?ref=${base}`); } catch { /* no gel.json: mode report, nothing blocks */ }
     const cfgNext = cfgFile ? reportNewGuards(Buffer.from(cfgFile.content, "base64").toString("utf8"), targetGuards, pins.map(infoAt)) : null;
@@ -89,7 +95,7 @@ for (const r of repos) {
     const baseTree = api(`repos/${repo}/git/commits/${head}`).tree.sha;
     const files = [[PATH, next], ...(cfgNext ? [["docs/gel.json", cfgNext.text]] : [])];
     const tree = post(`repos/${repo}/git/trees`, { base_tree: baseTree, tree: files.map(([path, content]) => ({ path, mode: "100644", type: "blob", content })) }).sha;
-    const message = `${title}${cfgNext ? `\n\nLists guards that did not block at the old pin as "report": ${cfgNext.added.join(", ")}.` : ""}`;
+    const message = `${title}${cfgNext ? `\n\nLists guards that did not block at the old pin as "report": ${cfgNext.added.join(", ")}.` : ""}\n\n${signoff}`;
     const commit = post(`repos/${repo}/git/commits`, { message, tree, parents: [head] }).sha;
     try { post(`repos/${repo}/git/refs`, { ref: `refs/heads/${BRANCH}`, sha: commit }); }
     catch { post(`repos/${repo}/git/refs/heads/${BRANCH}`, { sha: commit, force: true }, "PATCH"); }
