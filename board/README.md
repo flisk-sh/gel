@@ -13,7 +13,7 @@ The API runs `claude` by default. Set `BOARD_AGENT_BIN` to use another agent.
 
 ## Eval
 
-`node gen.mjs && bun run build && bun run eval` runs 8 tests in headless Chrome (needs Google Chrome in `/Applications`): first render under 100 ms, one card per issue file, the shortcuts and the close gate, GEL clean on the board and failing on a planted key, and the agent pipeline with a fake agent (a clean run goes green, a leaked key is blocked, a request without the `x-board` header gets 403).
+`node gen.mjs && bun run build && bun run eval` runs 14 tests in headless Chrome (needs Google Chrome in `/Applications`): first render under 100 ms, one card per issue file, the shortcuts and the close gate, GEL clean on the board and failing on a planted key, and the agent pipeline with a fake agent (a clean run goes green, a leaked key is blocked, a request without the `x-board` header gets 403).
 
 ## Real or simulated
 
