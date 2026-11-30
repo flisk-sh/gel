@@ -43,6 +43,9 @@ const openPr = (repo) => {
 };
 
 let opened = 0;
+// `gh repo clone` leaves a plain https remote and git has no credentials of its own: without this every push fails
+// with "could not read Username". The gh credential helper hands git the GH_TOKEN.
+if (!dry) sh("gh", ["auth", "setup-git"]);
 log(`## GEL autofix: ${FIXER}${dry ? " (dry run: no GH_TOKEN or --dry-run)" : ""}`);
 if (isPaused(process.env.GEL_PAUSE)) { log("Paused: GEL_PAUSE is set, nothing was done."); process.exit(0); }
 const repos = await candidates();
