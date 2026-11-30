@@ -12,7 +12,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@200;300;400;500;600&family=Geist+Mono:wght@400;500;600&family=Space+Grotesk:wght@700&display=swap" rel="stylesheet">
 <style>
-:root{--bg:#000;--card:#0a0a0b;--card2:#111113;--ink:#fff;--soft:#d6d3cc;--muted:#9a9690;--faint:#5f5c57;--line:rgba(255,255,255,.1);--line2:rgba(255,255,255,.18);
+:root{--bg:#000;--card:#0a0a0b;--card2:#111113;--ink:#fff;--soft:#d6d3cc;--muted:#9a9690;--faint:#85817b;--line:rgba(255,255,255,.1);--line2:rgba(255,255,255,.18);
  --holo:linear-gradient(120deg,#7fe3f5 0%,#b49cff 50%,#ff9fd8 100%);--pink:#ff9fd8;--violet:#b49cff;--cyan:#7fe3f5;--green:#4ade80;
  --sans:Inter,system-ui,-apple-system,"Segoe UI",sans-serif;--mono:"Geist Mono",ui-monospace,"SF Mono",Menlo,monospace;color-scheme:dark}
 *{box-sizing:border-box}html{scroll-behavior:smooth;overflow-x:clip}
@@ -118,6 +118,7 @@ td.num,th.num{text-align:right;font-family:var(--mono);font-variant-numeric:tabu
 .code .lbl{display:block;font:500 10.5px var(--mono);letter-spacing:.12em;text-transform:uppercase;color:var(--muted);padding:12px 18px;border-bottom:1px solid var(--line)}
 .code pre{margin:0;padding:18px;font:400 13px/1.7 var(--mono);white-space:pre-wrap;overflow-wrap:anywhere;color:var(--soft)}
 .code .copy{position:absolute;top:6px;right:8px}.kw{color:var(--violet)}
+.skip{position:absolute;left:-999px;top:8px;background:#fff;color:#000;padding:8px 14px;border-radius:8px;z-index:100}.skip:focus{left:8px}
 footer{margin-top:110px;border-top:1px solid var(--line);padding:28px 0 48px;font:400 12px var(--mono);color:var(--faint)}
 footer .wrap{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}footer a{color:var(--soft)}
 
@@ -129,6 +130,7 @@ footer .wrap{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
 <script defer data-domain="gel.flisk.si" src="https://flisk.sh/a.js"></script>
 </head>
 <body>
+<a class="skip" href="#top">Skip to content</a>
 <script src="https://flisk.si/assets/bar.js" data-product="GEL" data-icon="gel" data-accent="#b49cff" data-siblings="Cilytics,Ranker" data-text="Five CI checks for AI-written pull requests." defer></script>
 <div class="subnav"><div class="wrap"><a href="#bench">Bench</a><a href="#prs">Real PRs</a><a href="#eval">Eval</a><a href="#limits">Limits</a></div></div>
 <div class="ticker" aria-hidden="true"><div class="run"><span>secret-scan 150/150</span><i>/</i><span>pinned-actions 90/90</span><i>/</i><span>workflow-permissions 90/90</span><i>/</i><span>dead-links 90/90</span><i>/</i><span>done-without-green 35/231 real PRs</span><i>/</i><span>false secret alarms 26 → 0</span><i>/</i><span>dead-link findings 217 → 21</span><i>/</i><span>p50 19 ms per repo</span><i>/</i><span>11,350 files</span><i>/</i><span>30 repos</span><i>/</i><span>misses 150/150 by design</span><i>/</i><span>secret-scan 150/150</span><i>/</i><span>pinned-actions 90/90</span><i>/</i><span>workflow-permissions 90/90</span><i>/</i><span>dead-links 90/90</span><i>/</i><span>done-without-green 35/231 real PRs</span><i>/</i><span>false secret alarms 26 → 0</span><i>/</i><span>dead-link findings 217 → 21</span><i>/</i><span>p50 19 ms per repo</span><i>/</i><span>11,350 files</span><i>/</i><span>30 repos</span><i>/</i><span>misses 150/150 by design</span><i>/</i></div></div>
@@ -301,15 +303,15 @@ lane C  .github/workflows/release.yml  <span class="c"># a person approves this 
  <h2>Two lines.<span class="l2">Then it runs on every PR.</span></h2>
  <p class="sub">Starts in report mode. Add a <code>gel.json</code> when you want a guard to block.</p>
  <div class="cards two">
-  <div class="code"><span class="lbl">As a step</span><button class="pill sm copy" data-copy="s1">Copy</button><pre id="s1">- <span class="kw">uses</span>: actions/checkout@v4
+  <div class="code"><span class="lbl">As a step</span><button class="pill sm copy" data-copy="s1" aria-label="Copy: As a step">Copy</button><pre id="s1">- <span class="kw">uses</span>: actions/checkout@v4
   <span class="kw">with</span>: { fetch-depth: 0 }
 - <span class="kw">uses</span>: flisk-sh/gel@v1</pre></div>
-  <div class="code"><span class="lbl">As a job</span><button class="pill sm copy" data-copy="s2">Copy</button><pre id="s2"><span class="kw">jobs</span>:
+  <div class="code"><span class="lbl">As a job</span><button class="pill sm copy" data-copy="s2" aria-label="Copy: As a job">Copy</button><pre id="s2"><span class="kw">jobs</span>:
   <span class="kw">gel</span>:
     <span class="kw">permissions</span>: { contents: read, checks: read, pull-requests: read }
     <span class="kw">uses</span>: flisk-sh/gel/.github/workflows/gel.yml@v1</pre></div>
-  <div class="code"><span class="lbl">On your laptop</span><button class="pill sm copy" data-copy="s3">Copy</button><pre id="s3">npx github:flisk-sh/gel run --root .</pre></div>
-  <div class="code"><span class="lbl">gel.json</span><button class="pill sm copy" data-copy="s4">Copy</button><pre id="s4">{
+  <div class="code"><span class="lbl">On your laptop</span><button class="pill sm copy" data-copy="s3" aria-label="Copy: On your laptop">Copy</button><pre id="s3">npx github:flisk-sh/gel run --root .</pre></div>
+  <div class="code"><span class="lbl">gel.json</span><button class="pill sm copy" data-copy="s4" aria-label="Copy: gel.json">Copy</button><pre id="s4">{
   "mode": "report",
   "guards": { "secret-scan": "block" },
   "trusted_owners": ["your-org"]
