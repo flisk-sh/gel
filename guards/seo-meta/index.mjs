@@ -11,7 +11,7 @@ const MAX_DEPTH = 4;
 
 const attr = (tag, a) => { const m = tag.match(new RegExp(`\\b${a}\\s*=\\s*("([^"]*)"|'([^']*)'|([^\\s>]+))`, "i")); return m ? (m[2] ?? m[3] ?? m[4] ?? "") : null; };
 const tags = (html, t) => html.match(new RegExp(`<${t}\\b[^>]*>`, "gi")) ?? [];
-const globToRe = (g) => new RegExp("^" + g.replace(/[.+^${}()|[\]\\]/g, "\\$&").replace(/\*\*\/?/g, "\u0000").replace(/\*/g, "[^/]*").replace(/\u0000/g, ".*") + "$");
+const globToRe = (g) => new RegExp("^" + g.replace(/[.+^${}()|[\]\\]/g, "\\$&").replace(/\*\*\/?/g, "@@DEEP@@").replace(/\*/g, "[^/]*").replace(/@@DEEP@@/g, ".*") + "$");
 
 export const REQUIRED = ["title", "description", "lang", "viewport", "canonical", "og:title", "og:description", "og:image", "twitter:card"];
 
