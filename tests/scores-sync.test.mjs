@@ -5,7 +5,8 @@ import { readFileSync } from "node:fs";
 import { test } from "node:test";
 import { selftest } from "../lib/selftest.mjs";
 
-test("scores.json matches gel selftest (regenerate with: node bin/gel.mjs selftest --json > scores.json)", async () => {
+// selftest runs every guard case, which takes longer than bun's 5 s default timeout.
+test("scores.json matches gel selftest (regenerate with: node bin/gel.mjs selftest --json > scores.json)", { timeout: 120000 }, async () => {
   const published = JSON.parse(readFileSync(new URL("../scores.json", import.meta.url), "utf8"));
   assert.deepEqual(published, JSON.parse(JSON.stringify(await selftest())));
 });

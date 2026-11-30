@@ -216,7 +216,7 @@ td.num,th.num{text-align:right;font-family:var(--mono);font-variant-numeric:tabu
 
 .steps{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}
 .step{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:22px}
-.step code{font:500 13px var(--mono);color:var(--ink)}.step .ix{font:500 11px var(--mono);color:var(--violet)}.step p{color:var(--muted);font-size:14.5px;margin:8px 0 0}
+.step code{font:500 13px var(--mono);color:var(--ink)}.step .ix{display:inline-flex;align-items:center;gap:6px;font:500 11px var(--mono);color:var(--violet)}.step .ix .ic{margin:0;vertical-align:baseline}.step p{color:var(--muted);font-size:14.5px;margin:8px 0 0}
 .ladder{display:flex;gap:10px;flex-wrap:wrap;margin-top:22px;font:500 12px var(--mono)}
 .ladder span{padding:8px 14px;border-radius:999px;border:1px solid var(--line2);color:var(--soft)}.ladder i{font-style:normal;color:var(--faint);align-self:center}
 .ladder span.on{border-color:transparent;background:linear-gradient(#000,#000) padding-box,var(--holo) border-box;color:var(--ink)}
