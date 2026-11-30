@@ -1,12 +1,12 @@
 // No node imports here: this file also runs in a browser. `read(file)` returns file text or null.
 // seo-meta: a static page is missing what search engines and link previews need. For each full HTML page in the
-// site folder (public/, site/, docs/, dist/ is ignored, or the repo root), it needs a non-empty <title>, a meta
+// site folder (public/, site/public/, site/, static/ or the repo root; docs/ is documentation, not a site), it needs a non-empty <title>, a meta
 // description, <html lang>, a viewport, a canonical link, og:title, og:description, og:image and twitter:card.
-// A page with `noindex`, a 404 page and an HTML fragment (no <html>) are skipped. Whole tree.
+// Privacy and terms pages need only the first four. A page with `noindex`, a 404 page and an HTML fragment (no <html>) are skipped. Whole tree.
 // Tune in docs/gel.json: "seo_meta": { "skip": ["docs/internal/**"], "optional": ["canonical", "twitter:card"] }
 export const name = "seo-meta";
 
-const ROOTS = ["public", "site/public", "site", "docs", "static", "."];
+const ROOTS = ["public", "site/public", "site", "static", "."];
 const MAX_DEPTH = 4;
 
 const attr = (tag, a) => { const m = tag.match(new RegExp(`\\b${a}\\s*=\\s*("([^"]*)"|'([^']*)'|([^\\s>]+))`, "i")); return m ? (m[2] ?? m[3] ?? m[4] ?? "") : null; };
@@ -42,11 +42,12 @@ export function run({ files, read, cfg = {} }) {
   const findings = [];
   for (const f of html) {
     const rel = root === "." ? f : f.startsWith(root + "/") ? f.slice(root.length + 1) : null;
-    if (rel === null || rel.split("/").length > MAX_DEPTH || /(^|\/)(404|500|50x|error)\.html?$/i.test(f) || skip.some((re) => re.test(f))) continue;
+    if (rel === null || rel.split("/").length > MAX_DEPTH || /(^|\/)(404|500|50x|error)\.html?$/i.test(f) || /(^|\/)(design|designs|brand|mockups?|prototypes?|examples?|templates?|fixtures?|storybook)\//i.test(f) || /(^|\/)brand[-_]/i.test(f) || skip.some((re) => re.test(f))) continue;
     const text = read(f);
     if (text === null || !/<html\b/i.test(text)) continue;
     if (metaNoindex(text)) continue;
-    const m = missing(text).filter((k) => !optional.has(k));
+    const legal = /(^|\/)(privacy|terms|tos|legal|cookies?)([-_/.]|$)/i.test(rel); // legal pages are not shared as link previews
+    const m = missing(text).filter((k) => !optional.has(k) && !(legal && /^(canonical|og:|twitter:)/.test(k)));
     if (m.length) findings.push({ file: f, line: 1, message: `missing ${m.join(", ")}` });
   }
   return { pass: findings.length === 0, findings };

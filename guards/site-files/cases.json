@@ -100,5 +100,12 @@
         ]
       }
     }
+  },
+  {
+    "name": "docs folder is not a site",
+    "label": "good",
+    "files": {
+      "docs/index.html": "<html></html>"
+    }
   }
 ]

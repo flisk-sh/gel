@@ -1,7 +1,7 @@
 // No node imports here: this file also runs in a browser. `read(file)` returns file text or null.
 // legal-pages: a site has no privacy policy page, no terms of service page, or no way to reach a person (an email link
 // or a contact page).
-// Applies when a site folder (public/, site/public/, site/, docs/, static/, or the repo root) has an index.html.
+// Applies when a site folder (public/, site/public/, site/, static/, or the repo root; docs/ is documentation, not a site) has an index.html.
 // A page counts when a file is named privacy / terms / contact (or privacy-policy, terms-of-service, tos) as .html, .md or
 // a folder with an index.html, or when index.html links to /privacy, /terms and /contact (or has a mailto: link).
 // A Jekyll index.html is often a stub ({% include home.html %} or `layout:`), so its includes and layouts are read too,
@@ -9,7 +9,7 @@
 // Tune in docs/gel.json: "legal_pages": { "require": ["privacy"] } (default privacy, terms and contact)
 export const name = "legal-pages";
 
-const ROOTS = ["public", "site/public", "site", "docs", "static", "."];
+const ROOTS = ["public", "site/public", "site", "static", "."];
 const KINDS = {
   privacy: { file: /(^|\/)privacy(?:[-_]policy)?(?:\.(?:html?|md|mdx)|\/index\.html?)$/i, link: /href\s*=\s*["'][^"']*\/?privacy(?:[-_]policy)?(?:\.html?|\/)?["'#?]/i, label: "privacy policy page", fix: "add /privacy and link it from the footer" },
   terms: { file: /(^|\/)(?:terms(?:[-_](?:of[-_](?:service|use)|and[-_]conditions))?|tos)(?:\.(?:html?|md|mdx)|\/index\.html?)$/i, link: /href\s*=\s*["'][^"']*\/?(?:terms(?:[-_](?:of[-_](?:service|use)|and[-_]conditions))?|tos)(?:\.html?|\/)?["'#?]/i, label: "terms of service page", fix: "add /terms and link it from the footer" },

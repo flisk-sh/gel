@@ -1,13 +1,13 @@
 // No node imports here: this file also runs in a browser. `read(file)` returns file text or null.
 // debug-statements: debug output left in product code. `debugger`, `var_dump`, `binding.pry`, `pdb.set_trace()` anywhere
-// outside tests; `console.log` and `console.debug` only in browser-facing source (src/, app/, pages/, components/,
-// public/, site/, or a .jsx .tsx .vue .svelte file), because a CLI or a build script prints on purpose.
+// outside tests; `console.log` and `console.debug` only in browser-facing source (public/, site/, or a .jsx .tsx .vue .svelte
+// .astro file), because a CLI or a build script prints on purpose.
 // A line with `gel-ignore` in it is skipped.
 export const name = "debug-statements";
 
 const TEST = /(^|\/)(tests?|__tests__|fixtures?|__fixtures__|testdata|e2e|bench|evals?)(\/|$)|\.(test|spec)\.[a-z]+$|(^|\/)cases\.json$|(^|\/)(build|bundle|gulpfile|[\w-]+\.config)\.[a-z]+$|(^|\/)(scripts?|bin)\//;
 const SKIP_EXT = /\.(md|mdx|txt|rst|lock|svg|png|jpe?g|gif|ico|woff2?|json|ya?ml|map|min\.js)$/i;
-const APP_DIR = /(^|\/)(src|app|pages|components|public|site)\//;
+const APP_DIR = /(^|\/)(public|site)\//; // a folder of static pages; src/ and app/ hold servers and CLIs as often as browser code
 const UI_EXT = /\.(jsx|tsx|vue|svelte|astro)$/;
 const JS_EXT = /\.(m?[jt]s|jsx|tsx|vue|svelte|astro)$/;
 

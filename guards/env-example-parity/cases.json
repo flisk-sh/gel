@@ -54,5 +54,21 @@
       ".env.example": "A=1\n",
       "src/m.ts": "const u = import.meta.env.VITE_API_URL;\n"
     }
+  },
+  {
+    "name": "realistic example file with comments, export and quotes",
+    "label": "good",
+    "files": {
+      ".env.example": "# Database\nDATABASE_URL=\"postgres://user:pass@localhost/db\"\n\n# Auth\nexport SESSION_SECRET=changeme\n# OPTIONAL_FLAG=1\nSTRIPE_KEY=\n",
+      "src/db.ts": "const u = process.env.DATABASE_URL;\nconst s = process.env.SESSION_SECRET;\nconst f = process.env.OPTIONAL_FLAG;\nconst k = process.env['STRIPE_KEY'];\n"
+    }
+  },
+  {
+    "name": "realistic example file, one variable never listed",
+    "label": "bad",
+    "files": {
+      ".env.example": "# Database\nDATABASE_URL=\"postgres://localhost/db\"\nSTRIPE_KEY=\n",
+      "src/db.ts": "const u = process.env.DATABASE_URL;\nconst w = process.env.STRIPE_WEBHOOK_SECRET;\n"
+    }
   }
 ]

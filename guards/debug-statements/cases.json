@@ -35,10 +35,10 @@
     }
   },
   {
-    "name": "console.log in app source",
+    "name": "console.log in a tsx component under src",
     "label": "bad",
     "files": {
-      "src/app.ts": "export function f(x) {\n  console.log(x);\n  return x;\n}\n"
+      "src/Card.tsx": "export const C = () => { console.log('x'); return null; };\n"
     }
   },
   {
@@ -81,6 +81,21 @@
     "label": "good",
     "files": {
       "site/build.mjs": "console.log('built');\n"
+    }
+  },
+  {
+    "name": "console.log in a server under src",
+    "label": "good",
+    "files": {
+      "cli/src/run.ts": "console.log('serving');\n",
+      "services/web/src/index.ts": "console.log('listening');\n"
+    }
+  },
+  {
+    "name": "console.log in a static site script",
+    "label": "bad",
+    "files": {
+      "public/app.js": "console.log('boot');\n"
     }
   }
 ]

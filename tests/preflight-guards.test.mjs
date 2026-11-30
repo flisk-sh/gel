@@ -19,10 +19,14 @@ test("the preflight guards have no node import", () => {
 });
 
 test("debug-statements: names the line and the kind", () => {
-  const r = check(debug, { "src/a.ts": "const a = 1;\nconsole.log(a);\n" });
+  const r = check(debug, { "public/a.js": "const a = 1;\nconsole.log(a);\n" });
   assert.equal(r.pass, false);
   assert.equal(r.findings[0].line, 2);
   assert.match(r.findings[0].message, /console\.log/);
+});
+
+test("debug-statements: src/ is not assumed to be browser code", () => {
+  assert.equal(check(debug, { "cli/src/run.ts": "console.log('x');\n" }).pass, true);
 });
 
 test("debug-statements: a CLI file outside browser source may print", () => {

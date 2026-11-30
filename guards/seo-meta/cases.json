@@ -78,5 +78,37 @@
     "files": {
       "site/index.html": "<!doctype html><html lang=\"en\"><head><title> </title><meta name=\"description\" content=\"Shop\"><meta name=\"viewport\" content=\"width=device-width\"><link rel=\"canonical\" href=\"https://a.co/\"><link rel=\"icon\" href=\"/favicon.svg\"><meta property=\"og:title\" content=\"Acme\"><meta property=\"og:description\" content=\"Shop\"><meta property=\"og:image\" content=\"https://a.co/o.png\"><meta name=\"twitter:card\" content=\"summary\"></head><body></body></html>"
     }
+  },
+  {
+    "name": "design sheet and brand page are skipped",
+    "label": "good",
+    "files": {
+      "public/index.html": "<!doctype html><html lang=\"en\"><head><title>Acme</title><meta name=\"description\" content=\"Shop\"><meta name=\"viewport\" content=\"width=device-width\"><link rel=\"canonical\" href=\"https://a.co/\"><link rel=\"icon\" href=\"/favicon.svg\"><meta property=\"og:title\" content=\"Acme\"><meta property=\"og:description\" content=\"Shop\"><meta property=\"og:image\" content=\"https://a.co/o.png\"><meta name=\"twitter:card\" content=\"summary\"></head><body></body></html>",
+      "public/design/brand-sheet.html": "<html><head><title>x</title></head></html>",
+      "public/brand-kit.html": "<html></html>"
+    }
+  },
+  {
+    "name": "docs folder is not a site",
+    "label": "good",
+    "files": {
+      "docs/index.html": "<html><head></head></html>"
+    }
+  },
+  {
+    "name": "privacy page with no social tags",
+    "label": "good",
+    "files": {
+      "public/index.html": "<!doctype html><html lang=\"en\"><head><title>Acme</title><meta name=\"description\" content=\"Shop\"><meta name=\"viewport\" content=\"width=device-width\"><link rel=\"canonical\" href=\"https://a.co/\"><link rel=\"icon\" href=\"/favicon.svg\"><meta property=\"og:title\" content=\"Acme\"><meta property=\"og:description\" content=\"Shop\"><meta property=\"og:image\" content=\"https://a.co/o.png\"><meta name=\"twitter:card\" content=\"summary\"></head><body></body></html>",
+      "public/privacy.html": "<!doctype html><html lang=\"en\"><head><title>Privacy</title><meta name=\"description\" content=\"x\"><meta name=\"viewport\" content=\"width=device-width\"></head><body></body></html>"
+    }
+  },
+  {
+    "name": "privacy page with no description",
+    "label": "bad",
+    "files": {
+      "public/index.html": "<!doctype html><html lang=\"en\"><head><title>Acme</title><meta name=\"description\" content=\"Shop\"><meta name=\"viewport\" content=\"width=device-width\"><link rel=\"canonical\" href=\"https://a.co/\"><link rel=\"icon\" href=\"/favicon.svg\"><meta property=\"og:title\" content=\"Acme\"><meta property=\"og:description\" content=\"Shop\"><meta property=\"og:image\" content=\"https://a.co/o.png\"><meta name=\"twitter:card\" content=\"summary\"></head><body></body></html>",
+      "public/privacy.html": "<!doctype html><html lang=\"en\"><head><title>Privacy</title><meta name=\"viewport\" content=\"width=device-width\"></head><body></body></html>"
+    }
   }
 ]

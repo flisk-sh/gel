@@ -1,12 +1,12 @@
 // No node imports here: this file also runs in a browser. `read(file)` returns file text or null.
 // site-files: a static site ships without the small files every site should serve: robots.txt, a sitemap
 // (sitemap.xml, or a Sitemap: line in robots.txt), llms.txt, a favicon (a file, or <link rel="icon">) and a 404 page.
-// Applies when a site folder (public/, site/public/, site/, docs/, static/, or the repo root) has an index.html.
+// Applies when a site folder (public/, site/public/, site/, static/, or the repo root; docs/ is documentation, not a site) has an index.html.
 // A site generated at build time (Next, Astro, Hugo) is not seen here: only committed files count.
 // Tune in docs/gel.json: "site_files": { "skip": ["llms.txt", "404"] }
 export const name = "site-files";
 
-const ROOTS = ["public", "site/public", "site", "docs", "static", "."];
+const ROOTS = ["public", "site/public", "site", "static", "."];
 
 export function siteRoot(files) {
   return ROOTS.find((r) => files.includes(r === "." ? "index.html" : `${r}/index.html`));

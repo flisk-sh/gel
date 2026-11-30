@@ -87,5 +87,12 @@
       "index.html": "---\n---\n{% include home.html %}\n",
       "_includes/home.html": "<html><body><footer><a href=\"mailto:hi@acme.test\">hi@acme.test</a></footer></body></html>"
     }
+  },
+  {
+    "name": "docs folder is not a site",
+    "label": "good",
+    "files": {
+      "docs/index.html": "<html></html>"
+    }
   }
 ]
