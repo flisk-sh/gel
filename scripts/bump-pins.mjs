@@ -5,6 +5,7 @@
 // Under "mode": "block", a guard that did not block at the old pin is listed in docs/gel.json as "report" (lib/bump-pin.mjs),
 // so a bump turns on new guards as warnings and never turns CI red by itself; a person promotes them to block.
 // Each bump PR gets auto-merge (squash) switched on, so it lands as soon as the repo's required checks pass; --no-automerge opts out.
+// Every run also heals the open bump PRs: it turns on auto-merge where it is off and re-runs checks that were cancelled.
 // --wait: when the newest main commit's own checks are still running, wait for them (up to 20 minutes) instead of passing over it.
 import { execFileSync } from "node:child_process";
 import { existsSync } from "node:fs";
@@ -79,7 +80,7 @@ const bodyFor = (added) => `Moves the GEL pin in \`${PATH}\` to [flisk-sh/gel@${
 
 const repos = JSON.parse(gh("repo", "list", org, "--limit", "400", "--no-archived", "--json", "name,defaultBranchRef"))
   .filter((r) => r.name !== "gel" && (!only || only.includes(r.name)));
-const tally = { pr: 0, updated: 0, skip: 0, fail: 0, noAuto: 0 };
+const tally = { pr: 0, updated: 0, skip: 0, fail: 0, noAuto: 0, healedAuto: 0, rerun: 0 };
 
 for (const r of repos) {
   const repo = `${org}/${r.name}`;
@@ -125,5 +126,27 @@ for (const r of repos) {
     }
   } catch (e) { tally.fail++; console.log(`FAIL  ${repo} ${String(e.stderr ?? e.message).split("\n")[0]}`); }
 }
-console.log(`\ntarget ${short}: ${tally.pr} opened, ${tally.updated} moved, ${tally.skip} skipped, ${tally.fail} failed, ${tally.noAuto} without auto-merge${apply ? "" : " (dry run, pass --apply)"}`);
+
+// Heal every open bump PR, new or old: one opened by an earlier run (or a script version without auto-merge) gets auto-merge
+// now, and a check that was cancelled (not failed) on its head commit, which a busy org does to queued runs and which blocks
+// auto-merge for good, is re-run. A failed check is left alone: that is a real finding for the repo.
+if (apply && automerge) {
+  const open = JSON.parse(gh("search", "prs", "--owner", org, "--head", BRANCH, "--state", "open", "--limit", "300", "--json", "url,repository,number"));
+  for (const pr of open) {
+    const repo = pr.repository.nameWithOwner;
+    if (only && !only.includes(repo.split("/")[1])) continue;
+    try {
+      const v = JSON.parse(gh("pr", "view", String(pr.number), "-R", repo, "--json", "autoMergeRequest,headRefOid,mergeStateStatus"));
+      if (!v.autoMergeRequest && v.mergeStateStatus !== "DIRTY") {
+        try { gh("pr", "merge", pr.url, "--auto", "--squash"); tally.healedAuto++; console.log(`auto  ${repo} (existing PR) merges when its checks pass`); }
+        catch (e) { tally.noAuto++; console.log(`manual ${repo} auto-merge not on: ${String(e.stderr ?? e.message).split("\n")[0]}`); }
+      }
+      const runs = api(`repos/${repo}/actions/runs?head_sha=${v.headRefOid}&per_page=50`).workflow_runs ?? [];
+      for (const r of runs.filter((x) => x.conclusion === "cancelled")) {
+        try { gh("run", "rerun", String(r.id), "-R", repo); tally.rerun++; console.log(`rerun ${repo} ${r.name}`); } catch { /* not re-runnable: leave it */ }
+      }
+    } catch (e) { tally.fail++; console.log(`FAIL  ${repo} heal: ${String(e.stderr ?? e.message).split("\n")[0]}`); }
+  }
+}
+console.log(`\ntarget ${short}: ${tally.pr} opened, ${tally.updated} moved, ${tally.skip} skipped, ${tally.fail} failed, ${tally.noAuto} without auto-merge, ${tally.healedAuto} existing PRs given auto-merge, ${tally.rerun} cancelled runs re-run${apply ? "" : " (dry run, pass --apply)"}`);
 if (tally.fail) process.exit(1);
