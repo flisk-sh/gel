@@ -33,6 +33,7 @@
     "grasp": "report",
     "worker-site-hygiene": "report",
     "model-deprecation": "report",
+    "html-a11y-basics": "report",
     "wrangler-observability": "report",
     "debug-statements": "report",
     "env-example-parity": "report",
