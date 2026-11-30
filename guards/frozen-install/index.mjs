@@ -36,7 +36,8 @@ export function run({ files, read }) {
     const deps = Object.keys(pkg.dependencies ?? {}).length + Object.keys(pkg.devDependencies ?? {}).length;
     if (!deps) continue;
     const dir = f.includes("/") ? f.slice(0, f.lastIndexOf("/") + 1) : "";
-    if (!LOCKS.some((l) => set.has(dir + l))) findings.push({ file: f, line: 1, message: "has dependencies and no lockfile next to it" });
+    // on a pull request `files` holds only the changed files, so a lockfile the PR did not touch is looked up on disk
+    if (!LOCKS.some((l) => set.has(dir + l) || read(dir + l) !== null)) findings.push({ file: f, line: 1, message: "has dependencies and no lockfile next to it" });
   }
   return { pass: findings.length === 0, findings };
 }
