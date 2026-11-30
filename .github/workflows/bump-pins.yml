@@ -1,9 +1,13 @@
-# Daily: move the GEL pin in every flisk-sh repo's .github/workflows/gel.yml to the newest green flisk-sh/gel main commit,
-# one PR per repo on the branch gel/bump-pin (a later run moves that PR forward instead of opening another).
+# On every push to gel main (and daily as a backstop): move the GEL pin in every flisk-sh repo's .github/workflows/gel.yml to
+# the newest green flisk-sh/gel main commit, one PR per repo on the branch gel/bump-pin (a later run moves that PR forward
+# instead of opening another), with auto-merge on so it lands once the repo's required checks pass. A push waits for gel's own
+# selftest and GEL checks on the new commit before it bumps anything.
 # Needs GEL_AUTOFIX_GITHUB_TOKEN with contents, pull requests and workflows write on the org's repos; editing a workflow file
 # is refused without the workflows permission. Kill switch: set the repository variable GEL_PAUSE to 1.
 name: Bump GEL pins
 on:
+  push:
+    branches: [main]
   schedule:
     - cron: "17 6 * * *"
   workflow_dispatch:
@@ -26,7 +30,7 @@ concurrency:
 jobs:
   bump:
     runs-on: ubuntu-latest
-    timeout-minutes: 30
+    timeout-minutes: 60
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
       - name: Open or move one bump PR per repo
@@ -35,5 +39,6 @@ jobs:
           GEL_PAUSE: ${{ vars.GEL_PAUSE }}
           ONLY: ${{ inputs.only }}
           SHA: ${{ inputs.sha }}
+          # a push has no inputs, so it applies; only a manual run can ask for a dry run
           APPLY: ${{ !inputs.dry_run && '--apply' || '' }}
-        run: node scripts/bump-pins.mjs ${ONLY:+--only "$ONLY"} ${SHA:+--sha "$SHA"} $APPLY
+        run: node scripts/bump-pins.mjs --wait ${ONLY:+--only "$ONLY"} ${SHA:+--sha "$SHA"} $APPLY

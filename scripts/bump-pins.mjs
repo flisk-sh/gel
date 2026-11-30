@@ -4,6 +4,8 @@
 // A repo already on the target, with no gel.yml, or archived is skipped. A second run moves the same branch and PR forward.
 // Under "mode": "block", a guard that did not block at the old pin is listed in docs/gel.json as "report" (lib/bump-pin.mjs),
 // so a bump turns on new guards as warnings and never turns CI red by itself; a person promotes them to block.
+// Each bump PR gets auto-merge (squash) switched on, so it lands as soon as the repo's required checks pass; --no-automerge opts out.
+// --wait: when the newest main commit's own checks are still running, wait for them (up to 20 minutes) instead of passing over it.
 import { execFileSync } from "node:child_process";
 import { existsSync } from "node:fs";
 import { bumpPin, pinsIn, reportNewGuards, guardNamesIn } from "../lib/bump-pin.mjs";
@@ -11,6 +13,8 @@ import { bumpPin, pinsIn, reportNewGuards, guardNamesIn } from "../lib/bump-pin.
 const argv = process.argv.slice(2);
 const opt = (k) => { const i = argv.indexOf(`--${k}`); return i >= 0 ? argv[i + 1] : undefined; };
 const apply = argv.includes("--apply");
+const automerge = !argv.includes("--no-automerge");
+const wait = argv.includes("--wait");
 const org = opt("org") ?? "flisk-sh";
 const only = opt("only")?.split(",");
 const BRANCH = "gel/bump-pin";
@@ -36,7 +40,12 @@ const verdict = (sha) => {
   }
   return bad.length ? `red (${bad.join(", ")})` : "green";
 };
+const sleep = (ms) => Atomics.wait(new Int32Array(new SharedArrayBuffer(4)), 0, 0, ms);
 let target = opt("sha");
+if (!target && wait) {
+  const head = api("repos/flisk-sh/gel/commits/main").sha;
+  for (let i = 0; i < 40 && verdict(head) === "pending"; i++) { if (!i) console.log(`wait  ${head.slice(0, 7)} checks are still running`); sleep(30_000); }
+}
 if (target) { const v = verdict(target); if (v !== "green") { console.log(`stop  ${target.slice(0, 7)} is ${v} on flisk-sh/gel`); process.exit(1); } }
 else {
   for (const c of api("repos/flisk-sh/gel/commits?sha=main&per_page=20")) {
@@ -70,7 +79,7 @@ const bodyFor = (added) => `Moves the GEL pin in \`${PATH}\` to [flisk-sh/gel@${
 
 const repos = JSON.parse(gh("repo", "list", org, "--limit", "400", "--no-archived", "--json", "name,defaultBranchRef"))
   .filter((r) => r.name !== "gel" && (!only || only.includes(r.name)));
-const tally = { pr: 0, updated: 0, skip: 0, fail: 0 };
+const tally = { pr: 0, updated: 0, skip: 0, fail: 0, noAuto: 0 };
 
 for (const r of repos) {
   const repo = `${org}/${r.name}`;
@@ -109,7 +118,12 @@ for (const r of repos) {
       const url = gh("pr", "create", "-R", repo, "--base", base, "--head", BRANCH, "--title", title, "--body", body).trim();
       tally.pr++; console.log(`pr    ${repo} ${url}`);
     }
+    if (automerge) {
+      const prUrl = open.length ? open[0].url : gh("pr", "list", "-R", repo, "--head", BRANCH, "--state", "open", "--json", "url", "--jq", ".[0].url").trim();
+      try { gh("pr", "merge", prUrl, "--auto", "--squash"); console.log(`auto  ${repo} merges when its checks pass`); }
+      catch (e) { tally.noAuto++; console.log(`manual ${repo} auto-merge not on: ${String(e.stderr ?? e.message).split("\n")[0]}`); }
+    }
   } catch (e) { tally.fail++; console.log(`FAIL  ${repo} ${String(e.stderr ?? e.message).split("\n")[0]}`); }
 }
-console.log(`\ntarget ${short}: ${tally.pr} opened, ${tally.updated} moved, ${tally.skip} skipped, ${tally.fail} failed${apply ? "" : " (dry run, pass --apply)"}`);
+console.log(`\ntarget ${short}: ${tally.pr} opened, ${tally.updated} moved, ${tally.skip} skipped, ${tally.fail} failed, ${tally.noAuto} without auto-merge${apply ? "" : " (dry run, pass --apply)"}`);
 if (tally.fail) process.exit(1);
