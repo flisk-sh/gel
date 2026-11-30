@@ -1,0 +1,104 @@
+[
+  {
+    "name": "no static site",
+    "label": "good",
+    "files": {
+      "src/a.ts": "x\n"
+    }
+  },
+  {
+    "name": "all files present",
+    "label": "good",
+    "files": {
+      "public/index.html": "<!doctype html><html lang=\"en\"><head><title>Acme</title><meta name=\"description\" content=\"Shop\"><meta name=\"viewport\" content=\"width=device-width\"><link rel=\"canonical\" href=\"https://a.co/\"><link rel=\"icon\" href=\"/favicon.svg\"><meta property=\"og:title\" content=\"Acme\"><meta property=\"og:description\" content=\"Shop\"><meta property=\"og:image\" content=\"https://a.co/o.png\"><meta name=\"twitter:card\" content=\"summary\"></head><body></body></html>",
+      "public/robots.txt": "User-agent: *\nSitemap: https://a.co/sitemap.xml\n",
+      "public/llms.txt": "# Acme\n",
+      "public/404.html": "<html></html>"
+    }
+  },
+  {
+    "name": "sitemap.xml instead of a Sitemap line",
+    "label": "good",
+    "files": {
+      "public/index.html": "<!doctype html><html lang=\"en\"><head><title>Acme</title><meta name=\"description\" content=\"Shop\"><meta name=\"viewport\" content=\"width=device-width\"><link rel=\"canonical\" href=\"https://a.co/\"><link rel=\"icon\" href=\"/favicon.svg\"><meta property=\"og:title\" content=\"Acme\"><meta property=\"og:description\" content=\"Shop\"><meta property=\"og:image\" content=\"https://a.co/o.png\"><meta name=\"twitter:card\" content=\"summary\"></head><body></body></html>",
+      "public/robots.txt": "User-agent: *\n",
+      "public/llms.txt": "# Acme\n",
+      "public/404.html": "<html></html>",
+      "public/sitemap.xml": "<urlset/>"
+    }
+  },
+  {
+    "name": "favicon file instead of a link",
+    "label": "good",
+    "files": {
+      "public/index.html": "<!doctype html><html lang=\"en\"><head><title>Acme</title><meta name=\"description\" content=\"Shop\"><meta name=\"viewport\" content=\"width=device-width\"><link rel=\"canonical\" href=\"https://a.co/\"><meta property=\"og:title\" content=\"Acme\"><meta property=\"og:description\" content=\"Shop\"><meta property=\"og:image\" content=\"https://a.co/o.png\"><meta name=\"twitter:card\" content=\"summary\"></head><body></body></html>",
+      "public/robots.txt": "User-agent: *\nSitemap: https://a.co/sitemap.xml\n",
+      "public/llms.txt": "# Acme\n",
+      "public/404.html": "<html></html>",
+      "public/favicon.ico": "x"
+    }
+  },
+  {
+    "name": "no robots.txt",
+    "label": "bad",
+    "files": {
+      "public/index.html": "<!doctype html><html lang=\"en\"><head><title>Acme</title><meta name=\"description\" content=\"Shop\"><meta name=\"viewport\" content=\"width=device-width\"><link rel=\"canonical\" href=\"https://a.co/\"><link rel=\"icon\" href=\"/favicon.svg\"><meta property=\"og:title\" content=\"Acme\"><meta property=\"og:description\" content=\"Shop\"><meta property=\"og:image\" content=\"https://a.co/o.png\"><meta name=\"twitter:card\" content=\"summary\"></head><body></body></html>",
+      "public/llms.txt": "# Acme\n",
+      "public/404.html": "<html></html>"
+    }
+  },
+  {
+    "name": "no sitemap",
+    "label": "bad",
+    "files": {
+      "public/index.html": "<!doctype html><html lang=\"en\"><head><title>Acme</title><meta name=\"description\" content=\"Shop\"><meta name=\"viewport\" content=\"width=device-width\"><link rel=\"canonical\" href=\"https://a.co/\"><link rel=\"icon\" href=\"/favicon.svg\"><meta property=\"og:title\" content=\"Acme\"><meta property=\"og:description\" content=\"Shop\"><meta property=\"og:image\" content=\"https://a.co/o.png\"><meta name=\"twitter:card\" content=\"summary\"></head><body></body></html>",
+      "public/robots.txt": "User-agent: *\n",
+      "public/llms.txt": "# Acme\n",
+      "public/404.html": "<html></html>"
+    }
+  },
+  {
+    "name": "no llms.txt",
+    "label": "bad",
+    "files": {
+      "public/index.html": "<!doctype html><html lang=\"en\"><head><title>Acme</title><meta name=\"description\" content=\"Shop\"><meta name=\"viewport\" content=\"width=device-width\"><link rel=\"canonical\" href=\"https://a.co/\"><link rel=\"icon\" href=\"/favicon.svg\"><meta property=\"og:title\" content=\"Acme\"><meta property=\"og:description\" content=\"Shop\"><meta property=\"og:image\" content=\"https://a.co/o.png\"><meta name=\"twitter:card\" content=\"summary\"></head><body></body></html>",
+      "public/robots.txt": "User-agent: *\nSitemap: https://a.co/sitemap.xml\n",
+      "public/404.html": "<html></html>"
+    }
+  },
+  {
+    "name": "no 404 page",
+    "label": "bad",
+    "files": {
+      "public/index.html": "<!doctype html><html lang=\"en\"><head><title>Acme</title><meta name=\"description\" content=\"Shop\"><meta name=\"viewport\" content=\"width=device-width\"><link rel=\"canonical\" href=\"https://a.co/\"><link rel=\"icon\" href=\"/favicon.svg\"><meta property=\"og:title\" content=\"Acme\"><meta property=\"og:description\" content=\"Shop\"><meta property=\"og:image\" content=\"https://a.co/o.png\"><meta name=\"twitter:card\" content=\"summary\"></head><body></body></html>",
+      "public/robots.txt": "User-agent: *\nSitemap: https://a.co/sitemap.xml\n",
+      "public/llms.txt": "# Acme\n"
+    }
+  },
+  {
+    "name": "no favicon",
+    "label": "bad",
+    "files": {
+      "public/index.html": "<!doctype html><html lang=\"en\"><head><title>Acme</title><meta name=\"description\" content=\"Shop\"><meta name=\"viewport\" content=\"width=device-width\"><link rel=\"canonical\" href=\"https://a.co/\"><meta property=\"og:title\" content=\"Acme\"><meta property=\"og:description\" content=\"Shop\"><meta property=\"og:image\" content=\"https://a.co/o.png\"><meta name=\"twitter:card\" content=\"summary\"></head><body></body></html>",
+      "public/robots.txt": "User-agent: *\nSitemap: https://a.co/sitemap.xml\n",
+      "public/llms.txt": "# Acme\n",
+      "public/404.html": "<html></html>"
+    }
+  },
+  {
+    "name": "llms.txt skipped by config",
+    "label": "good",
+    "files": {
+      "public/index.html": "<!doctype html><html lang=\"en\"><head><title>Acme</title><meta name=\"description\" content=\"Shop\"><meta name=\"viewport\" content=\"width=device-width\"><link rel=\"canonical\" href=\"https://a.co/\"><link rel=\"icon\" href=\"/favicon.svg\"><meta property=\"og:title\" content=\"Acme\"><meta property=\"og:description\" content=\"Shop\"><meta property=\"og:image\" content=\"https://a.co/o.png\"><meta name=\"twitter:card\" content=\"summary\"></head><body></body></html>",
+      "public/robots.txt": "User-agent: *\nSitemap: https://a.co/sitemap.xml\n",
+      "public/404.html": "<html></html>"
+    },
+    "cfg": {
+      "site_files": {
+        "skip": [
+          "llms.txt"
+        ]
+      }
+    }
+  }
+]

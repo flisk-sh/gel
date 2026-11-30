@@ -1,0 +1,58 @@
+[
+  {
+    "name": "no example file",
+    "label": "good",
+    "files": {
+      "src/a.ts": "const k = process.env.STRIPE_KEY;\n"
+    }
+  },
+  {
+    "name": "every variable listed",
+    "label": "good",
+    "files": {
+      ".env.example": "STRIPE_KEY=\nDATABASE_URL=\n",
+      "src/a.ts": "const k = process.env.STRIPE_KEY;\nconst d = process.env['DATABASE_URL'];\n"
+    }
+  },
+  {
+    "name": "system variable is ignored",
+    "label": "good",
+    "files": {
+      ".env.example": "A=1\n",
+      "src/a.ts": "if (process.env.NODE_ENV === 'x') {}\n"
+    }
+  },
+  {
+    "name": "python and vite listed",
+    "label": "good",
+    "files": {
+      ".env.example": "API_KEY=\nVITE_URL=\n",
+      "app.py": "import os\nos.environ['API_KEY']\n",
+      "src/m.ts": "import.meta.env.VITE_URL\n"
+    }
+  },
+  {
+    "name": "variable missing from the example",
+    "label": "bad",
+    "files": {
+      ".env.example": "A=1\n",
+      "src/a.ts": "const k = process.env.STRIPE_KEY;\n"
+    }
+  },
+  {
+    "name": "python getenv missing",
+    "label": "bad",
+    "files": {
+      ".env.sample": "A=1\n",
+      "app.py": "import os\nx = os.getenv('SECRET_TOKEN')\n"
+    }
+  },
+  {
+    "name": "vite variable missing",
+    "label": "bad",
+    "files": {
+      ".env.example": "A=1\n",
+      "src/m.ts": "const u = import.meta.env.VITE_API_URL;\n"
+    }
+  }
+]

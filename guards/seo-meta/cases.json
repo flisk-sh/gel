@@ -1,0 +1,82 @@
+[
+  {
+    "name": "no html at all",
+    "label": "good",
+    "files": {
+      "src/a.ts": "x\n"
+    }
+  },
+  {
+    "name": "complete page",
+    "label": "good",
+    "files": {
+      "public/index.html": "<!doctype html><html lang=\"en\"><head><title>Acme</title><meta name=\"description\" content=\"Shop\"><meta name=\"viewport\" content=\"width=device-width\"><link rel=\"canonical\" href=\"https://a.co/\"><link rel=\"icon\" href=\"/favicon.svg\"><meta property=\"og:title\" content=\"Acme\"><meta property=\"og:description\" content=\"Shop\"><meta property=\"og:image\" content=\"https://a.co/o.png\"><meta name=\"twitter:card\" content=\"summary\"></head><body></body></html>"
+    }
+  },
+  {
+    "name": "fragment is skipped",
+    "label": "good",
+    "files": {
+      "public/index.html": "<!doctype html><html lang=\"en\"><head><title>Acme</title><meta name=\"description\" content=\"Shop\"><meta name=\"viewport\" content=\"width=device-width\"><link rel=\"canonical\" href=\"https://a.co/\"><link rel=\"icon\" href=\"/favicon.svg\"><meta property=\"og:title\" content=\"Acme\"><meta property=\"og:description\" content=\"Shop\"><meta property=\"og:image\" content=\"https://a.co/o.png\"><meta name=\"twitter:card\" content=\"summary\"></head><body></body></html>",
+      "public/partial.html": "<div>hi</div>"
+    }
+  },
+  {
+    "name": "noindex page is skipped",
+    "label": "good",
+    "files": {
+      "public/index.html": "<!doctype html><html lang=\"en\"><head><title>Acme</title><meta name=\"description\" content=\"Shop\"><meta name=\"viewport\" content=\"width=device-width\"><link rel=\"canonical\" href=\"https://a.co/\"><link rel=\"icon\" href=\"/favicon.svg\"><meta property=\"og:title\" content=\"Acme\"><meta property=\"og:description\" content=\"Shop\"><meta property=\"og:image\" content=\"https://a.co/o.png\"><meta name=\"twitter:card\" content=\"summary\"></head><body></body></html>",
+      "public/admin.html": "<html><head><meta name=\"robots\" content=\"noindex\"></head></html>"
+    }
+  },
+  {
+    "name": "404 page is skipped",
+    "label": "good",
+    "files": {
+      "public/index.html": "<!doctype html><html lang=\"en\"><head><title>Acme</title><meta name=\"description\" content=\"Shop\"><meta name=\"viewport\" content=\"width=device-width\"><link rel=\"canonical\" href=\"https://a.co/\"><link rel=\"icon\" href=\"/favicon.svg\"><meta property=\"og:title\" content=\"Acme\"><meta property=\"og:description\" content=\"Shop\"><meta property=\"og:image\" content=\"https://a.co/o.png\"><meta name=\"twitter:card\" content=\"summary\"></head><body></body></html>",
+      "public/404.html": "<html><head><title>x</title></head></html>"
+    }
+  },
+  {
+    "name": "optional tag opted out",
+    "label": "good",
+    "files": {
+      "site/index.html": "<!doctype html><html lang=\"en\"><head><title>Acme</title><meta name=\"description\" content=\"Shop\"><meta name=\"viewport\" content=\"width=device-width\"><link rel=\"canonical\" href=\"https://a.co/\"><link rel=\"icon\" href=\"/favicon.svg\"><meta property=\"og:title\" content=\"Acme\"><meta property=\"og:description\" content=\"Shop\"><meta property=\"og:image\" content=\"https://a.co/o.png\"></head><body></body></html>"
+    },
+    "cfg": {
+      "seo_meta": {
+        "optional": [
+          "twitter:card"
+        ]
+      }
+    }
+  },
+  {
+    "name": "no title or description",
+    "label": "bad",
+    "files": {
+      "public/index.html": "<!doctype html><html lang=\"en\"><head><meta name=\"viewport\" content=\"x\"></head><body></body></html>"
+    }
+  },
+  {
+    "name": "no lang",
+    "label": "bad",
+    "files": {
+      "index.html": "<!doctype html><html><head><title>Acme</title><meta name=\"description\" content=\"Shop\"><meta name=\"viewport\" content=\"width=device-width\"><link rel=\"canonical\" href=\"https://a.co/\"><link rel=\"icon\" href=\"/favicon.svg\"><meta property=\"og:title\" content=\"Acme\"><meta property=\"og:description\" content=\"Shop\"><meta property=\"og:image\" content=\"https://a.co/o.png\"><meta name=\"twitter:card\" content=\"summary\"></head><body></body></html>"
+    }
+  },
+  {
+    "name": "no open graph image",
+    "label": "bad",
+    "files": {
+      "public/index.html": "<!doctype html><html lang=\"en\"><head><title>Acme</title><meta name=\"description\" content=\"Shop\"><meta name=\"viewport\" content=\"width=device-width\"><link rel=\"canonical\" href=\"https://a.co/\"><link rel=\"icon\" href=\"/favicon.svg\"><meta property=\"og:title\" content=\"Acme\"><meta property=\"og:description\" content=\"Shop\"><meta name=\"twitter:card\" content=\"summary\"></head><body></body></html>"
+    }
+  },
+  {
+    "name": "empty title",
+    "label": "bad",
+    "files": {
+      "site/index.html": "<!doctype html><html lang=\"en\"><head><title> </title><meta name=\"description\" content=\"Shop\"><meta name=\"viewport\" content=\"width=device-width\"><link rel=\"canonical\" href=\"https://a.co/\"><link rel=\"icon\" href=\"/favicon.svg\"><meta property=\"og:title\" content=\"Acme\"><meta property=\"og:description\" content=\"Shop\"><meta property=\"og:image\" content=\"https://a.co/o.png\"><meta name=\"twitter:card\" content=\"summary\"></head><body></body></html>"
+    }
+  }
+]

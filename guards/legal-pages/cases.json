@@ -1,0 +1,57 @@
+[
+  {
+    "name": "no static site",
+    "label": "good",
+    "files": {
+      "src/a.ts": "x\n"
+    }
+  },
+  {
+    "name": "privacy and terms files",
+    "label": "good",
+    "files": {
+      "public/index.html": "<!doctype html><html lang=\"en\"><head><title>Acme</title><meta name=\"description\" content=\"Shop\"><meta name=\"viewport\" content=\"width=device-width\"><link rel=\"canonical\" href=\"https://a.co/\"><link rel=\"icon\" href=\"/favicon.svg\"><meta property=\"og:title\" content=\"Acme\"><meta property=\"og:description\" content=\"Shop\"><meta property=\"og:image\" content=\"https://a.co/o.png\"><meta name=\"twitter:card\" content=\"summary\"></head><body></body></html>",
+      "public/privacy.html": "<html></html>",
+      "public/terms.html": "<html></html>"
+    }
+  },
+  {
+    "name": "folder pages",
+    "label": "good",
+    "files": {
+      "site/index.html": "<!doctype html><html lang=\"en\"><head><title>Acme</title><meta name=\"description\" content=\"Shop\"><meta name=\"viewport\" content=\"width=device-width\"><link rel=\"canonical\" href=\"https://a.co/\"><link rel=\"icon\" href=\"/favicon.svg\"><meta property=\"og:title\" content=\"Acme\"><meta property=\"og:description\" content=\"Shop\"><meta property=\"og:image\" content=\"https://a.co/o.png\"><meta name=\"twitter:card\" content=\"summary\"></head><body></body></html>",
+      "site/privacy-policy/index.html": "x",
+      "site/terms-of-service/index.html": "x"
+    }
+  },
+  {
+    "name": "linked from the footer",
+    "label": "good",
+    "files": {
+      "index.html": "<!doctype html><html lang=\"en\"><head><title>Acme</title><meta name=\"description\" content=\"Shop\"><meta name=\"viewport\" content=\"width=device-width\"><link rel=\"canonical\" href=\"https://a.co/\"><link rel=\"icon\" href=\"/favicon.svg\"><meta property=\"og:title\" content=\"Acme\"><meta property=\"og:description\" content=\"Shop\"><meta property=\"og:image\" content=\"https://a.co/o.png\"><meta name=\"twitter:card\" content=\"summary\"></head><body><a href=\"/privacy\">Privacy</a> <a href=\"/terms\">Terms</a></body></html>"
+    }
+  },
+  {
+    "name": "no legal pages",
+    "label": "bad",
+    "files": {
+      "public/index.html": "<!doctype html><html lang=\"en\"><head><title>Acme</title><meta name=\"description\" content=\"Shop\"><meta name=\"viewport\" content=\"width=device-width\"><link rel=\"canonical\" href=\"https://a.co/\"><link rel=\"icon\" href=\"/favicon.svg\"><meta property=\"og:title\" content=\"Acme\"><meta property=\"og:description\" content=\"Shop\"><meta property=\"og:image\" content=\"https://a.co/o.png\"><meta name=\"twitter:card\" content=\"summary\"></head><body></body></html>"
+    }
+  },
+  {
+    "name": "privacy but no terms",
+    "label": "bad",
+    "files": {
+      "public/index.html": "<!doctype html><html lang=\"en\"><head><title>Acme</title><meta name=\"description\" content=\"Shop\"><meta name=\"viewport\" content=\"width=device-width\"><link rel=\"canonical\" href=\"https://a.co/\"><link rel=\"icon\" href=\"/favicon.svg\"><meta property=\"og:title\" content=\"Acme\"><meta property=\"og:description\" content=\"Shop\"><meta property=\"og:image\" content=\"https://a.co/o.png\"><meta name=\"twitter:card\" content=\"summary\"></head><body></body></html>",
+      "public/privacy.html": "x"
+    }
+  },
+  {
+    "name": "terms but no privacy",
+    "label": "bad",
+    "files": {
+      "public/index.html": "<!doctype html><html lang=\"en\"><head><title>Acme</title><meta name=\"description\" content=\"Shop\"><meta name=\"viewport\" content=\"width=device-width\"><link rel=\"canonical\" href=\"https://a.co/\"><link rel=\"icon\" href=\"/favicon.svg\"><meta property=\"og:title\" content=\"Acme\"><meta property=\"og:description\" content=\"Shop\"><meta property=\"og:image\" content=\"https://a.co/o.png\"><meta name=\"twitter:card\" content=\"summary\"></head><body></body></html>",
+      "public/terms.html": "x"
+    }
+  }
+]

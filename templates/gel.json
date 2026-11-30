@@ -34,6 +34,11 @@
     "worker-site-hygiene": "report",
     "model-deprecation": "report",
     "wrangler-observability": "report",
+    "debug-statements": "report",
+    "env-example-parity": "report",
+    "seo-meta": "report",
+    "site-files": "report",
+    "legal-pages": "report",
     "stale-base": "block"
   }
 }
