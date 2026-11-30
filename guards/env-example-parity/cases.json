@@ -70,5 +70,45 @@
       ".env.example": "# Database\nDATABASE_URL=\"postgres://localhost/db\"\nSTRIPE_KEY=\n",
       "src/db.ts": "const u = process.env.DATABASE_URL;\nconst w = process.env.STRIPE_WEBHOOK_SECRET;\n"
     }
+  },
+  {
+    "name": "JS read with a ?? fallback is optional",
+    "label": "good",
+    "files": {
+      ".env.example": "A=1\n",
+      "src/a.ts": "const n = process.env.APP_NAME ?? \"App\";\nconst d = process.env.DATA_DIR || join(root, \"data\");\nconst m = (process.env.ALLOWED_ITEMS ?? \"\").split(\",\");\nconst u = `${process.env.API_INTERNAL_URL ?? \"http://api:8000\"}/v1`;\n"
+    }
+  },
+  {
+    "name": "python get and getenv with a default are optional",
+    "label": "good",
+    "files": {
+      ".env.example": "A=1\n",
+      "app.py": "import os\nx = os.environ.get('CACHE_DIR', '/tmp/cache')\ny = os.getenv('LOG_LEVEL', 'info')\n"
+    }
+  },
+  {
+    "name": "read with an undefined fallback is still required",
+    "label": "bad",
+    "files": {
+      ".env.example": "A=1\n",
+      "src/a.ts": "const k = process.env.BOOT_KEY || undefined;\n"
+    }
+  },
+  {
+    "name": "python get with a None default is still required",
+    "label": "bad",
+    "files": {
+      ".env.example": "A=1\n",
+      "app.py": "import os\nx = os.environ.get('API_TOKEN', None)\n"
+    }
+  },
+  {
+    "name": "plain comparison with no fallback is still required",
+    "label": "bad",
+    "files": {
+      ".env.example": "A=1\n",
+      "src/a.ts": "const on = process.env.FEATURE_FLAG === \"1\";\n"
+    }
   }
 ]

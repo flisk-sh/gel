@@ -551,9 +551,9 @@
  },
  {
   "guard": "env-example-parity",
-  "cases": 9,
-  "good": 5,
-  "bad": 4,
+  "cases": 14,
+  "good": 7,
+  "bad": 7,
   "recall": 1,
   "precision": 1,
   "falseBlocks": 0,

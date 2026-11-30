@@ -10,15 +10,22 @@ const SKIP = /(^|\/)(tests?|__tests__|fixtures?|__fixtures__|testdata|e2e|bench|
 // Set by the platform or the runtime, never by the developer.
 const SYSTEM = new Set(["NODE_ENV", "CI", "HOME", "PATH", "PWD", "USER", "SHELL", "TERM", "TZ", "LANG", "PORT", "HOST", "HOSTNAME", "DEBUG", "VERCEL", "VERCEL_ENV", "VERCEL_URL", "NETLIFY", "GITHUB_ACTIONS", "GITHUB_TOKEN", "GITHUB_SHA", "GITHUB_REF", "GITHUB_REPOSITORY", "GITHUB_OUTPUT", "RUNNER_TEMP", "MODE", "DEV", "PROD", "SSR", "BASE_URL", "TMPDIR", "NO_COLOR", "FORCE_COLOR"]);
 
-const USE = [
-  /process\.env\.([A-Z][A-Z0-9_]*)/g,
-  /process\.env\[\s*["']([A-Z][A-Z0-9_]*)["']\s*\]/g,
-  /import\.meta\.env\.([A-Z][A-Z0-9_]*)/g,
-  /os\.environ(?:\.get)?\s*[[(]\s*["']([A-Z][A-Z0-9_]*)["']/g,
-  /os\.getenv\(\s*["']([A-Z][A-Z0-9_]*)["']/g,
-  /\bENV\[\s*["']([A-Z][A-Z0-9_]*)["']\s*\]/g,
-  /\b(?:env|getenv)\(\s*["']([A-Z][A-Z0-9_]*)["']/g,
+const USE = [ // [pattern, how a fallback is written: "op" is ?? or ||, "arg" is a second argument]
+  [/process\.env\.([A-Z][A-Z0-9_]*)/g, "op"],
+  [/process\.env\[\s*["']([A-Z][A-Z0-9_]*)["']\s*\]/g, "op"],
+  [/import\.meta\.env\.([A-Z][A-Z0-9_]*)/g, "op"],
+  [/os\.environ(?:\.get)?\s*[[(]\s*["']([A-Z][A-Z0-9_]*)["']/g, "arg"],
+  [/os\.getenv\(\s*["']([A-Z][A-Z0-9_]*)["']/g, "arg"],
+  [/\bENV\[\s*["']([A-Z][A-Z0-9_]*)["']\s*\]/g, "op"],
+  [/\b(?:env|getenv)\(\s*["']([A-Z][A-Z0-9_]*)["']/g, "arg"],
 ];
+
+// A read that carries a fallback is optional: `?? "x"`, `|| "x"`, or a second argument. `undefined`, `null` and `None` are not a fallback.
+const NO_VALUE = /^(undefined|null|None|nil)\b/;
+const fallback = (tail, kind) => {
+  const m = kind === "arg" ? tail.match(/^\s*,\s*(\S.*)$/) : tail.match(/^\s*(?:\?\?|\|\|)\s*(\S.*)$/);
+  return Boolean(m) && !NO_VALUE.test(m[1]);
+};
 
 const listed = (text) => {
   const out = new Set();
@@ -44,10 +51,11 @@ export function run({ files, read, cfg = {} }) {
     if (text === null) continue;
     text.split("\n").forEach((line, i) => {
       if (/^\s*(\/\/|#|\*)/.test(line)) return;
-      for (const re of USE) {
+      for (const [re, kind] of USE) {
         for (const m of line.matchAll(re)) {
           const v = m[1];
           if (known.has(v) || SYSTEM.has(v) || extra.has(v) || seen.has(v)) continue;
+          if (fallback(line.slice(m.index + m[0].length), kind)) continue;
           seen.add(v);
           findings.push({ file: f, line: i + 1, message: `${v} is read here but is not in ${examples[0]} (add it with a placeholder value, or list it under env_example_parity.ignore)` });
         }
