@@ -33,7 +33,7 @@ jobs:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
       - name: Fix and open PRs
         env:
-          GH_TOKEN: ${{ secrets.GEL_AUTOFIX_GITHUB_TOKEN }}
+          GH_TOKEN: ${{ secrets.GEL_AUTOFIX_GITHUB_TOKEN || secrets.ADMIN_TOKEN }}
           MAX: ${{ inputs.max || '5' }}
           WIP: ${{ inputs.wip || '3' }}
           GEL_PAUSE: ${{ vars.GEL_PAUSE }}
@@ -48,7 +48,7 @@ jobs:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
       - name: Fix and open PRs
         env:
-          GH_TOKEN: ${{ secrets.GEL_AUTOFIX_GITHUB_TOKEN }}
+          GH_TOKEN: ${{ secrets.GEL_AUTOFIX_GITHUB_TOKEN || secrets.ADMIN_TOKEN }}
           MAX: ${{ inputs.max || '5' }}
           WIP: ${{ inputs.wip || '3' }}
           GEL_PAUSE: ${{ vars.GEL_PAUSE }}
