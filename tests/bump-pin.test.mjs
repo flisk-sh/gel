@@ -1,0 +1,32 @@
+import { test } from "node:test";
+import assert from "node:assert/strict";
+import { bumpPin, pinsIn } from "../lib/bump-pin.mjs";
+
+const OLD = "bf44a026dd4e283b3a47c100d5dc0e09112a2464";
+const OTHER = "15df52e9c5afa17814fdb336588e677f72feb40a";
+const NEW = "9380890ea907a1bab0c8434a50146af27c8805a4";
+const caller = (a, b) => `jobs:\n  gel:\n    uses: flisk-sh/gel/.github/workflows/gel.yml@${a} # v1.8.0\n    with: { gel_ref: ${b} }\n`;
+
+test("both the uses SHA and gel_ref move, and the comment names the new commit", () => {
+  const out = bumpPin(caller(OLD, OLD), NEW);
+  assert.equal(out, `jobs:\n  gel:\n    uses: flisk-sh/gel/.github/workflows/gel.yml@${NEW} # main 9380890\n    with: { gel_ref: ${NEW} }\n`);
+  assert.deepEqual(pinsIn(out), [NEW]);
+});
+
+test("a repo whose uses and gel_ref drifted apart ends up on one SHA", () => {
+  assert.deepEqual(pinsIn(caller(OLD, OTHER)), [OLD, OTHER]);
+  assert.deepEqual(pinsIn(bumpPin(caller(OLD, OTHER), NEW)), [NEW]);
+});
+
+test("the action form (flisk-sh/gel@sha) moves too", () => {
+  const out = bumpPin(`      - uses: flisk-sh/gel@${OTHER} # v1.17.0 (+next-cta)\n`, NEW);
+  assert.equal(out, `      - uses: flisk-sh/gel@${NEW} # main 9380890\n`);
+});
+
+test("a file without a GEL pin is left alone", () => {
+  assert.equal(bumpPin("uses: flisk-sh/gel@v1\n", NEW), null);
+});
+
+test("only a full SHA is accepted as the target", () => {
+  assert.throws(() => bumpPin(caller(OLD, OLD), "main"), /full commit SHA/);
+});

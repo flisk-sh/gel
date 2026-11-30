@@ -1,0 +1,81 @@
+#!/usr/bin/env node
+// Moves the GEL pin in every repo of --org (default flisk-sh) to --sha (default: newest flisk-sh/gel main commit),
+// one pull request per repo on the branch gel/bump-pin. Dry run unless --apply. --only a,b limits the repos.
+// A repo already on the target, with no gel.yml, or archived is skipped. A second run moves the same branch and PR forward.
+import { execFileSync } from "node:child_process";
+import { bumpPin, pinsIn } from "../lib/bump-pin.mjs";
+
+const argv = process.argv.slice(2);
+const opt = (k) => { const i = argv.indexOf(`--${k}`); return i >= 0 ? argv[i + 1] : undefined; };
+const apply = argv.includes("--apply");
+const org = opt("org") ?? "flisk-sh";
+const only = opt("only")?.split(",");
+const BRANCH = "gel/bump-pin";
+const PATH = ".github/workflows/gel.yml";
+const gh = (...a) => execFileSync("gh", a, { encoding: "utf8", stdio: ["ignore", "pipe", "pipe"], maxBuffer: 1 << 26 });
+const api = (...a) => JSON.parse(gh("api", ...a) || "null");
+const b64 = (s) => Buffer.from(s).toString("base64");
+
+if (["1", "true", "on", "yes"].includes(String(process.env.GEL_PAUSE ?? "").toLowerCase())) { console.log("GEL_PAUSE is set: nothing to do"); process.exit(0); }
+// never roll out a commit whose own tests failed or are still running: take the newest main commit where GEL's own checks
+// (the selftest and GEL run on itself) passed. Other checks are not the gate: SonarCloud's main-branch analysis is red on every push.
+const GATE = ["selftest", "gel / GEL guards"];
+const verdict = (sha) => {
+  const runs = api(`repos/flisk-sh/gel/commits/${sha}/check-runs?per_page=100`).check_runs ?? [];
+  const bad = [];
+  for (const name of GATE) {
+    const c = runs.filter((r) => r.name === name).sort((a, b) => String(b.started_at).localeCompare(String(a.started_at)))[0];
+    if (!c || c.status !== "completed") return "pending";
+    if (c.conclusion !== "success") bad.push(name);
+  }
+  return bad.length ? `red (${bad.join(", ")})` : "green";
+};
+let target = opt("sha");
+if (target) { const v = verdict(target); if (v !== "green") { console.log(`stop  ${target.slice(0, 7)} is ${v} on flisk-sh/gel`); process.exit(1); } }
+else {
+  for (const c of api("repos/flisk-sh/gel/commits?sha=main&per_page=20")) {
+    const v = verdict(c.sha);
+    if (v === "green") { target = c.sha; break; }
+    console.log(`pass over ${c.sha.slice(0, 7)}: ${v}`);
+  }
+  if (!target) { console.log("stop  none of the last 20 main commits is green"); process.exit(1); }
+}
+const short = target.slice(0, 7);
+const title = `chore(gel): bump pin to ${short}`;
+const body = `Moves the GEL pin in \`${PATH}\` to [flisk-sh/gel@${short}](https://github.com/flisk-sh/gel/commit/${target}), the newest \`main\` commit, so CI runs the current guards. \`uses\` and \`gel_ref\` get the same SHA.\n\nOpened by \`scripts/bump-pins.mjs\` (the Bump GEL pins workflow in flisk-sh/gel). A later run moves this PR forward instead of opening another. If the GEL check fails here, it found something real in this repo: fix it rather than lowering a guard.`;
+
+const repos = JSON.parse(gh("repo", "list", org, "--limit", "400", "--no-archived", "--json", "name,defaultBranchRef"))
+  .filter((r) => r.name !== "gel" && (!only || only.includes(r.name)));
+const tally = { pr: 0, updated: 0, skip: 0, fail: 0 };
+
+for (const r of repos) {
+  const repo = `${org}/${r.name}`;
+  try {
+    const base = r.defaultBranchRef?.name;
+    if (!base) { tally.skip++; continue; }
+    let file;
+    try { file = api(`repos/${repo}/contents/${PATH}?ref=${base}`); } catch { tally.skip++; continue; }
+    const text = Buffer.from(file.content, "base64").toString("utf8");
+    const pins = pinsIn(text);
+    if (!pins.length || (pins.length === 1 && pins[0] === target)) { tally.skip++; console.log(`skip  ${repo} (${pins.length ? "on target" : "no pin"})`); continue; }
+    const next = bumpPin(text, target);
+    if (!apply) { console.log(`would ${repo} ${pins.map((p) => p.slice(0, 7)).join("+")} -> ${short}`); continue; }
+
+    // the bump branch starts from the default branch every run, so it never carries an old bump or a stale base
+    const head = api(`repos/${repo}/git/ref/heads/${base}`).object.sha;
+    try { gh("api", "-X", "POST", `repos/${repo}/git/refs`, "-f", `ref=refs/heads/${BRANCH}`, "-f", `sha=${head}`); }
+    catch { gh("api", "-X", "PATCH", `repos/${repo}/git/refs/heads/${BRANCH}`, "-f", `sha=${head}`, "-F", "force=true"); }
+    gh("api", "-X", "PUT", `repos/${repo}/contents/${PATH}`, "-f", `message=${title}`, "-f", `content=${b64(next)}`, "-f", `branch=${BRANCH}`, "-f", `sha=${file.sha}`);
+
+    const open = JSON.parse(gh("pr", "list", "-R", repo, "--head", BRANCH, "--state", "open", "--json", "url"));
+    if (open.length) {
+      gh("pr", "edit", open[0].url, "--title", title, "--body", body);
+      tally.updated++; console.log(`moved ${repo} ${open[0].url}`);
+    } else {
+      const url = gh("pr", "create", "-R", repo, "--base", base, "--head", BRANCH, "--title", title, "--body", body).trim();
+      tally.pr++; console.log(`pr    ${repo} ${url}`);
+    }
+  } catch (e) { tally.fail++; console.log(`FAIL  ${repo} ${String(e.stderr ?? e.message).split("\n")[0]}`); }
+}
+console.log(`\ntarget ${short}: ${tally.pr} opened, ${tally.updated} moved, ${tally.skip} skipped, ${tally.fail} failed${apply ? "" : " (dry run, pass --apply)"}`);
+if (tally.fail) process.exit(1);
