@@ -1,7 +1,6 @@
 import assert from "node:assert/strict";
 import childProcess from "node:child_process";
 import { mkdtempSync, rmSync, writeFileSync } from "node:fs";
-import { syncBuiltinESMExports } from "node:module";
 import { tmpdir } from "node:os";
 import { join } from "node:path";
 import { test } from "node:test";
@@ -38,19 +37,14 @@ test("git diff keeps renames, deletions and both names of a rename", (t) => {
   assert.equal(readBase("new name.txt"), null);
 });
 
-test("git diff maps copy, type-change and unmerged status records", (t) => {
+test("git diff maps copy, type-change and unmerged status records", () => {
   // The committed diff requests rename detection only. Supply Git's record
   // format directly for statuses it need not emit for the repository above.
-  t.mock.method(childProcess, "execFileSync", () => [
+  const exec = () => [
     "C100", "source.txt", "copy.txt", "T", "changed-type.txt", "U", "unmerged.txt", "",
-  ].join("\0"));
-  syncBuiltinESMExports();
-  t.after(() => {
-    t.mock.restoreAll();
-    syncBuiltinESMExports();
-  });
+  ].join("\0");
 
-  assert.deepEqual(diffChanges(".", "base"), [
+  assert.deepEqual(diffChanges(".", "base", exec), [
     { status: "A", from: "source.txt", file: "copy.txt" },
     { status: "M", file: "changed-type.txt" },
     { status: "M", file: "unmerged.txt" },

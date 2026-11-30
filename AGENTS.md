@@ -32,3 +32,7 @@ node bin/gel.mjs selftest --json > scores.json
 ```
 
 `scores.json` must match `gel selftest` or the `scores-sync` test fails.
+
+## Running tests
+
+Run the tests with real Node and check `node --version` first: in some environments the `node` on PATH is Bun.
