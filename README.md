@@ -80,6 +80,7 @@ Planted defects are ones the bench inserted itself, so "caught" measures recall 
 | `migrations-append-only` | a PR edits, renames or deletes a migration already on the base branch |
 | `api-contract` | a PR changes an OpenAPI spec so an existing client breaks |
 | `tests-with-change` | a PR changes product code and no test file |
+| `repeat-fix` | a PR that fixes a file git already remembers as fixed twice or more adds no new test file (the third fix is where a bug becomes a repeat regression) |
 | `stale-base` | a PR branch was cut before the base changed its CI or scoring files |
 | `release-integrity` | a release has a non-SemVer tag, no CHANGELOG entry, a red check or assets without checksums |
 | `repo-health` | the repo has no LICENSE, SECURITY.md, CONTRIBUTING.md or CODEOWNERS |

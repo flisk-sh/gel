@@ -9,6 +9,7 @@
     "migrations-append-only": "report",
     "api-contract": "report",
     "tests-with-change": "report",
+    "repeat-fix": "report",
     "adr-required": "report",
     "repo-health": "report",
     "package-metadata": "report",

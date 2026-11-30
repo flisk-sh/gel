@@ -52,6 +52,7 @@ export const GROUPS = [
     ["tests-with-change", "flask", "Product code changed and no test did"],
     ["stale-base", "merge", "The branch predates a change to CI or scoring on main"],
     ["risk-history", "chart", "A touched file with a history of trouble"],
+    ["repeat-fix", "flask", "A repeat fix on a file that adds no new test"],
     ["perf-budget", "bolt", "A named benchmark got worse than its budget"],
   ]],
   ["Contracts and data", "db", "Changes that break what others rely on.", [

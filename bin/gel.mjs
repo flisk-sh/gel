@@ -10,7 +10,7 @@ import { walk, readText } from "../lib/fs.mjs";
 import { NS_BRANCH, northStarArgs, publish as publishNorthStar } from "../lib/north-star-branch.mjs";
 import { GUARD_NAMES, WHOLE_TREE, loadGuard } from "../lib/guards.mjs";
 import { selftest } from "../lib/selftest.mjs";
-import { diffChanges, movedOnBase, baseReader } from "../lib/diff.mjs";
+import { diffChanges, movedOnBase, baseReader, branchSubjects } from "../lib/diff.mjs";
 import { readRecords, metrics, metricsMarkdown } from "../lib/metrics.mjs";
 import { plan as promotePlan, apply as promoteApply, warnings as promoteWarnings, promoteMarkdown } from "../lib/promote.mjs";
 import { factory, factoryMarkdown, fromGh } from "../lib/factory.mjs";
@@ -491,7 +491,10 @@ async function main() {
   if (changed && ctx.baseMoved === undefined) { const moved = movedOnBase(root, opt("base")); if (moved) ctx.baseMoved = moved; }
 
   // risk-history reads what git remembers about the files this pull request changes (pull requests only)
-  if (changes && cfg.guards["risk-history"] !== "off" && ctx.history === undefined) ctx.history = collectHistory(root);
+  if (changes && (cfg.guards["risk-history"] !== "off" || cfg.guards["repeat-fix"] !== "off") && ctx.history === undefined) ctx.history = collectHistory(root);
+
+  // repeat-fix reads the commit subjects of this pull request (pull requests only)
+  if (changes && cfg.guards["repeat-fix"] !== "off" && ctx.subjects === undefined) { const subjects = branchSubjects(root, opt("base")); if (subjects) ctx.subjects = subjects; }
 
   const started = Date.now();
   const results = [];
