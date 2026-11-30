@@ -123,7 +123,7 @@ const enableAutoMerge = (repo, prUrl) => autoMergeWithFallback({
 
 const repos = JSON.parse(gh("repo", "list", org, "--limit", "400", "--no-archived", "--json", "name,defaultBranchRef"))
   .filter((r) => r.name !== "gel" && (!only || only.includes(r.name)));
-const tally = { pr: 0, updated: 0, skip: 0, fail: 0, noAuto: 0, healedAuto: 0, rerun: 0, merged: 0, mergedNoAuto: 0, current: 0, capped: 0 };
+const tally = { pr: 0, updated: 0, skip: 0, fail: 0, noAuto: 0, healedAuto: 0, rerun: 0, merged: 0, mergedNoAuto: 0, current: 0, capped: 0, unreadable: 0 };
 const mergedNoAuto = [];
 // what one enableAutoMerge call came to, for the log and the tally; returns true when the PR now merges itself or is merged
 const settle = (repo, { outcome, err }, existing) => {
@@ -211,10 +211,15 @@ if (apply && automerge) {
       for (const r of runs.filter((x) => x.conclusion === "cancelled")) {
         try { gh("run", "rerun", String(r.id), "-R", repo); tally.rerun++; console.log(`rerun ${repo} ${r.name}`); } catch { /* not re-runnable: leave it */ }
       }
-    } catch (e) { tally.fail++; console.log(`FAIL  ${repo} heal: ${String(e.stderr ?? e.message).split("\n")[0]}`); }
+    } catch (e) {
+      const msg = String(e.stderr ?? e.message).split("\n")[0];
+      // the token is not allowed to read checks in some private repos: not a failure of the bump, the PR is merged by hand
+      if (/Resource not accessible by personal access token/.test(msg)) { tally.unreadable++; console.log(`manual ${repo} token cannot read its checks: merge by hand`); }
+      else { tally.fail++; console.log(`FAIL  ${repo} heal: ${msg}`); }
+    }
   }
 }
 if (mergedNoAuto.length) console.log(`\nMerged directly where auto-merge is unavailable (${mergedNoAuto.length}):\n${mergedNoAuto.map((x) => `  ${x}`).join("\n")}`);
 if (tally.capped) console.log(`\n--max ${max} reached: ${tally.capped} repos not looked at this run; the next run continues (use --max all for no cap)`);
-console.log(`\ntarget ${short}: ${tally.pr} opened, ${tally.updated} moved, ${tally.skip} skipped, ${tally.current} bump PRs already current, ${tally.capped} left for the next run, ${tally.fail} failed, ${tally.noAuto} without auto-merge, ${tally.healedAuto} existing PRs given auto-merge, ${tally.mergedNoAuto} merged green without auto-merge, ${tally.rerun} cancelled runs re-run, ${tally.merged} merged green (no required checks)${apply ? "" : " (dry run, pass --apply)"}`);
+console.log(`\ntarget ${short}: ${tally.pr} opened, ${tally.updated} moved, ${tally.skip} skipped, ${tally.current} bump PRs already current, ${tally.capped} left for the next run, ${tally.fail} failed, ${tally.noAuto} without auto-merge, ${tally.healedAuto} existing PRs given auto-merge, ${tally.mergedNoAuto} merged green without auto-merge, ${tally.rerun} cancelled runs re-run, ${tally.merged} merged green (no required checks), ${tally.unreadable} with checks the token cannot read${apply ? "" : " (dry run, pass --apply)"}`);
 if (tally.fail) process.exit(1);
