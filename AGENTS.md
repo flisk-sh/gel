@@ -5,7 +5,7 @@
 Every flisk-sh repo pins GEL to a commit SHA in `.github/workflows/gel.yml`. The `Bump GEL pins` workflow (`.github/workflows/bump-pins.yml`, `scripts/bump-pins.mjs`) moves them for you:
 
 - It runs on every push to `main` (and daily as a backstop). It waits for gel's own `selftest` and `GEL guards` checks on the new commit, then opens or updates one PR per repo on the branch `gel/bump-pin`.
-- Each PR has squash auto-merge switched on, so it lands once that repo's required checks pass. A repo that does not allow auto-merge is logged as `manual` in the run summary.
+- Each PR has squash auto-merge switched on, so it lands once that repo's required checks pass. If a repo has "Allow auto-merge" off, the script turns the setting on for it and retries. A repo where GitHub still refuses (a private repo on a plan without the feature) is logged as `manual` in the run summary.
 - Every run also heals the open bump PRs: it turns on auto-merge on any that lack it and re-runs checks that were cancelled (a busy org cancels queued runs, and a cancelled required check blocks auto-merge for good). A check that failed is left alone: it is a real finding in that repo.
 - In a repo with `"mode": "block"`, guards new to it are listed in `docs/gel.json` as `"report"`, so a bump does not turn CI red by itself.
 

@@ -78,6 +78,20 @@ const signoff = `Signed-off-by: ${me.name || me.login} <${me.id}+${me.login}@use
 const title = `chore(gel): bump pin to ${short}`;
 const bodyFor = (added) => `Moves the GEL pin in \`${PATH}\` to [flisk-sh/gel@${short}](https://github.com/flisk-sh/gel/commit/${target}), the newest \`main\` commit, so CI runs the current guards. \`uses\` and \`gel_ref\` get the same SHA.\n\nOpened by \`scripts/bump-pins.mjs\` (the Bump GEL pins workflow in flisk-sh/gel). A later run moves this PR forward instead of opening another. If the GEL check fails here, it found something real in this repo: fix it rather than lowering a guard.${added.length ? `\n\nThis repo runs GEL in \`"mode": "block"\`, where every guard \`docs/gel.json\` does not list blocks. These guards did not block at the old pin, so they are listed as \`"report"\` and only warn: ${added.map((g) => `\`${g}\``).join(", ")}. Promote one to \`"block"\` once its findings here are fixed.` : ""}`;
 
+// Squash auto-merge on a PR. A repo with "Allow auto-merge" off refuses ("Auto merge is not allowed"): turn the setting on once
+// for that repo and retry. It only lets a PR merge itself after the repo's required checks pass. A private repo on a plan without
+// the feature ignores the setting; that stays a manual merge. Returns "" on success, else the reason.
+const settingTried = new Set();
+const enableAutoMerge = (repo, prUrl) => {
+  const attempt = () => { try { gh("pr", "merge", prUrl, "--auto", "--squash"); return ""; } catch (e) { return String(e.stderr ?? e.message).split("\n")[0]; } };
+  let err = attempt();
+  if (err && /auto merge is not allowed/i.test(err) && !settingTried.has(repo)) {
+    settingTried.add(repo);
+    try { post(`repos/${repo}`, { allow_auto_merge: true }, "PATCH"); console.log(`set   ${repo} allow_auto_merge on`); err = attempt(); } catch (e) { err = String(e.stderr ?? e.message).split("\n")[0]; }
+  }
+  return err;
+};
+
 const repos = JSON.parse(gh("repo", "list", org, "--limit", "400", "--no-archived", "--json", "name,defaultBranchRef"))
   .filter((r) => r.name !== "gel" && (!only || only.includes(r.name)));
 const tally = { pr: 0, updated: 0, skip: 0, fail: 0, noAuto: 0, healedAuto: 0, rerun: 0 };
@@ -121,8 +135,8 @@ for (const r of repos) {
     }
     if (automerge) {
       const prUrl = open.length ? open[0].url : gh("pr", "list", "-R", repo, "--head", BRANCH, "--state", "open", "--json", "url", "--jq", ".[0].url").trim();
-      try { gh("pr", "merge", prUrl, "--auto", "--squash"); console.log(`auto  ${repo} merges when its checks pass`); }
-      catch (e) { tally.noAuto++; console.log(`manual ${repo} auto-merge not on: ${String(e.stderr ?? e.message).split("\n")[0]}`); }
+      const err = enableAutoMerge(repo, prUrl);
+      if (err) { tally.noAuto++; console.log(`manual ${repo} auto-merge not on: ${err}`); } else console.log(`auto  ${repo} merges when its checks pass`);
     }
   } catch (e) { tally.fail++; console.log(`FAIL  ${repo} ${String(e.stderr ?? e.message).split("\n")[0]}`); }
 }
@@ -138,8 +152,8 @@ if (apply && automerge) {
     try {
       const v = JSON.parse(gh("pr", "view", String(pr.number), "-R", repo, "--json", "autoMergeRequest,headRefOid,mergeStateStatus"));
       if (!v.autoMergeRequest && v.mergeStateStatus !== "DIRTY") {
-        try { gh("pr", "merge", pr.url, "--auto", "--squash"); tally.healedAuto++; console.log(`auto  ${repo} (existing PR) merges when its checks pass`); }
-        catch (e) { tally.noAuto++; console.log(`manual ${repo} auto-merge not on: ${String(e.stderr ?? e.message).split("\n")[0]}`); }
+        const err = enableAutoMerge(repo, pr.url);
+        if (err) { tally.noAuto++; console.log(`manual ${repo} auto-merge not on: ${err}`); } else { tally.healedAuto++; console.log(`auto  ${repo} (existing PR) merges when its checks pass`); }
       }
       const runs = api(`repos/${repo}/actions/runs?head_sha=${v.headRefOid}&per_page=50`).workflow_runs ?? [];
       for (const r of runs.filter((x) => x.conclusion === "cancelled")) {
