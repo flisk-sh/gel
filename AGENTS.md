@@ -7,6 +7,8 @@ Every flisk-sh repo pins GEL to a commit SHA in `.github/workflows/gel.yml`. The
 - It runs on every push to `main` (and daily as a backstop). It waits for gel's own `selftest` and `GEL guards` checks on the new commit, then opens or updates one PR per repo on the branch `gel/bump-pin`.
 - Each PR has squash auto-merge switched on, so it lands once that repo's required checks pass. If a repo has "Allow auto-merge" off, the script turns the setting on for it and retries. A repo where GitHub still refuses (a private repo on a plan without the feature) is logged as `manual` in the run summary.
 - Every run also heals the open bump PRs: it turns on auto-merge on any that lack it and re-runs checks that were cancelled (a busy org cancels queued runs, and a cancelled required check blocks auto-merge for good). A check that failed is left alone: it is a real finding in that repo.
+- One run opens or moves at most 25 PRs (`--max N`, `--max all` for no cap); the daily run and the next push continue where it left off. A repo whose bump PR is already on the target with auto-merge on is skipped and does not count against the cap.
+- Where auto-merge cannot be turned on even after the setting retry, the script merges the bump PR directly once every check on its head commit is green and it has no conflict. The run summary lists those repos under "Merged directly where auto-merge is unavailable".
 - In a repo with `"mode": "block"`, guards new to it are listed in `docs/gel.json` as `"report"`, so a bump does not turn CI red by itself.
 
 To bump now, dispatch the workflow instead of opening PRs yourself:
@@ -15,6 +17,14 @@ To bump now, dispatch the workflow instead of opening PRs yourself:
 gh workflow run "Bump GEL pins" -R flisk-sh/gel                    # every repo
 gh workflow run "Bump GEL pins" -R flisk-sh/gel -f only=flisk-cli  # some repos
 gh workflow run "Bump GEL pins" -R flisk-sh/gel -f dry_run=true    # report only
+```
+
+Local fallback when the workflow does not start (the org queue is busy, or a newer push replaced the waiting run): run the script by hand with a `gh` that is logged in with access to the org. Without `--apply` it only reports.
+
+```bash
+node scripts/bump-pins.mjs --only flisk-cli          # dry run
+node scripts/bump-pins.mjs --apply --wait            # every repo, up to --max PRs
+node scripts/bump-pins.mjs --apply --max all
 ```
 
 Set the repository variable `GEL_PAUSE` to `1` to stop it.

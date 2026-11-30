@@ -1,6 +1,6 @@
 import { test } from "node:test";
 import assert from "node:assert/strict";
-import { bumpPin, pinsIn, reportNewGuards, guardNamesIn } from "../lib/bump-pin.mjs";
+import { bumpPin, pinsIn, reportNewGuards, guardNamesIn, parseMax, DEFAULT_MAX, prAlreadyCurrent, allChecksGreen, canMergeGreen, autoMergeWithFallback } from "../lib/bump-pin.mjs";
 
 test("a bump lists as report every guard that would start blocking, and nothing else", () => {
   const cfg = JSON.stringify({ mode: "block", guards: { "secret-scan": "block", "repo-health": "block" } }, null, 2);
@@ -58,4 +58,81 @@ test("only a full SHA is accepted as the target", () => {
 test("with a release, the comment is the version a `# vN` check expects", () => {
   const out = bumpPin(`uses: flisk-sh/gel/.github/workflows/gel.yml@${"a".repeat(40)} # v1.8.0\n`, "9380890ea907a1bab0c8434a50146af27c8805a4", "v1.17.0");
   assert.match(out, /@9380890ea907a1bab0c8434a50146af27c8805a4 # v1\.17\.0 \(\+9380890\)\n$/);
+});
+
+test("parseMax: default 25, a positive integer, all lifts the cap, junk falls back", () => {
+  assert.equal(parseMax(undefined), DEFAULT_MAX);
+  assert.equal(DEFAULT_MAX, 25);
+  assert.equal(parseMax("3"), 3);
+  assert.equal(parseMax("all"), Infinity);
+  for (const bad of ["0", "-1", "x", "1.5", ""]) assert.equal(parseMax(bad), DEFAULT_MAX);
+});
+
+test("prAlreadyCurrent: only a PR on the target with auto-merge on is skipped", () => {
+  assert.equal(prAlreadyCurrent(null, NEW, true), false);
+  assert.equal(prAlreadyCurrent({ pins: [NEW], autoMergeRequest: { enabledAt: "x" } }, NEW, true), true);
+  assert.equal(prAlreadyCurrent({ pins: [NEW], autoMergeRequest: null }, NEW, true), false);
+  assert.equal(prAlreadyCurrent({ pins: [NEW], autoMergeRequest: null }, NEW, false), true);
+  assert.equal(prAlreadyCurrent({ pins: [OLD], autoMergeRequest: {} }, NEW, true), false);
+  assert.equal(prAlreadyCurrent({ pins: [NEW, OLD], autoMergeRequest: {} }, NEW, true), false);
+});
+
+test("allChecksGreen and canMergeGreen", () => {
+  const ok = { status: "completed", conclusion: "success" };
+  assert.equal(allChecksGreen([]), false);
+  assert.equal(allChecksGreen([ok, { status: "completed", conclusion: "skipped" }]), true);
+  assert.equal(allChecksGreen([ok, { status: "in_progress", conclusion: null }]), false);
+  assert.equal(allChecksGreen([ok, { status: "completed", conclusion: "failure" }]), false);
+  assert.equal(canMergeGreen([ok], "CLEAN"), true);
+  assert.equal(canMergeGreen([ok], "DIRTY"), false);
+  assert.equal(canMergeGreen([{ status: "completed", conclusion: "cancelled" }], "CLEAN"), false);
+});
+
+const NOT_ALLOWED = "GraphQL: Pull request Auto merge is not allowed for this repository";
+const fake = (attempts, { setting = () => {}, merge = () => true } = {}) => {
+  const calls = [];
+  const q = [...attempts];
+  return { calls, deps: {
+    attempt: () => { calls.push("attempt"); return q.shift() ?? ""; },
+    enableSetting: () => { calls.push("setting"); setting(); },
+    mergeGreen: () => { calls.push("merge"); return merge(); },
+  } };
+};
+
+test("auto-merge on at once: no setting change, no direct merge", () => {
+  const f = fake([""]);
+  assert.deepEqual(autoMergeWithFallback(f.deps), { outcome: "auto", err: "" });
+  assert.deepEqual(f.calls, ["attempt"]);
+});
+
+test("setting off: turn it on once and retry", () => {
+  const f = fake([NOT_ALLOWED, ""]);
+  assert.equal(autoMergeWithFallback(f.deps).outcome, "auto-after-setting");
+  assert.deepEqual(f.calls, ["attempt", "setting", "attempt"]);
+});
+
+test("still refused after the setting retry: merge directly when green", () => {
+  const f = fake([NOT_ALLOWED, NOT_ALLOWED]);
+  assert.equal(autoMergeWithFallback(f.deps).outcome, "merged-green");
+  assert.deepEqual(f.calls, ["attempt", "setting", "attempt", "merge"]);
+});
+
+test("refused and not green or not mergeable: stays manual, with the reason", () => {
+  const f = fake([NOT_ALLOWED, NOT_ALLOWED], { merge: () => false });
+  const r = autoMergeWithFallback(f.deps);
+  assert.equal(r.outcome, "manual");
+  assert.match(r.err, /not allowed/);
+});
+
+test("the setting call fails, or another error: falls through to merge green", () => {
+  const f = fake([NOT_ALLOWED], { setting: () => { throw new Error("403 forbidden"); } });
+  assert.equal(autoMergeWithFallback(f.deps).outcome, "merged-green");
+  const g = fake(["some other failure"]);
+  assert.equal(autoMergeWithFallback(g.deps).outcome, "merged-green");
+  assert.deepEqual(g.calls, ["attempt", "merge"]);
+});
+
+test("a merge that throws is manual", () => {
+  const f = fake([NOT_ALLOWED, NOT_ALLOWED], { merge: () => { throw Object.assign(new Error("x"), { stderr: "merge refused\nmore" }); } });
+  assert.deepEqual(autoMergeWithFallback(f.deps), { outcome: "manual", err: "merge refused" });
 });

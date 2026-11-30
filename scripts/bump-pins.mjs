@@ -6,10 +6,13 @@
 // so a bump turns on new guards as warnings and never turns CI red by itself; a person promotes them to block.
 // Each bump PR gets auto-merge (squash) switched on, so it lands as soon as the repo's required checks pass; --no-automerge opts out.
 // Every run also heals the open bump PRs: it turns on auto-merge where it is off and re-runs checks that were cancelled.
+// --max N (default 25, "all" for no cap): one run opens or moves at most N PRs, then stops; the daily run and the next push continue.
+// A repo whose bump PR is already on the target with auto-merge on is skipped and does not count against the cap.
+// Where auto-merge cannot be turned on (a private repo on a plan without the feature), the PR is merged directly once every check is green.
 // --wait: when the newest main commit's own checks are still running, wait for them (up to 20 minutes) instead of passing over it.
 import { execFileSync } from "node:child_process";
 import { existsSync } from "node:fs";
-import { bumpPin, pinsIn, reportNewGuards, guardNamesIn } from "../lib/bump-pin.mjs";
+import { bumpPin, pinsIn, reportNewGuards, guardNamesIn, parseMax, prAlreadyCurrent, canMergeGreen, autoMergeWithFallback } from "../lib/bump-pin.mjs";
 
 const argv = process.argv.slice(2);
 const opt = (k) => { const i = argv.indexOf(`--${k}`); return i >= 0 ? argv[i + 1] : undefined; };
@@ -18,6 +21,7 @@ const automerge = !argv.includes("--no-automerge");
 const wait = argv.includes("--wait");
 const org = opt("org") ?? "flisk-sh";
 const only = opt("only")?.split(",");
+const max = parseMax(opt("max"));
 const BRANCH = "gel/bump-pin";
 const PATH = ".github/workflows/gel.yml";
 // gh from a fixed install location, not whatever PATH finds first (GitHub runners have /usr/bin/gh); GH_BIN overrides
@@ -96,27 +100,42 @@ const requiredChecks = (repo, base) => {
   }
   return requiredCache.get(key);
 };
-// every check run on the commit finished, at least one ran, and none failed
-const allGreen = (repo, sha) => {
-  const runs = api(`repos/${repo}/commits/${sha}/check-runs?per_page=100`).check_runs ?? [];
-  return runs.length > 0 && runs.every((c) => c.status === "completed" && ["success", "skipped", "neutral"].includes(c.conclusion));
+const checkRuns = (repo, sha) => api(`repos/${repo}/commits/${sha}/check-runs?per_page=100`).check_runs ?? [];
+const firstLine = (e) => String(e.stderr ?? e.message).split("\n")[0];
+// Merge the bump PR now when every check on its head commit finished green and it has no conflict. True when it merged.
+const mergeIfGreen = (prUrl, repo) => {
+  const v = JSON.parse(gh("pr", "view", prUrl, "--json", "headRefOid,mergeStateStatus"));
+  if (!canMergeGreen(checkRuns(repo, v.headRefOid), v.mergeStateStatus)) return false;
+  gh("pr", "merge", prUrl, "--squash", "--delete-branch");
+  return true;
 };
-const enableAutoMerge = (repo, prUrl) => {
-  const attempt = () => { try { gh("pr", "merge", prUrl, "--auto", "--squash"); return ""; } catch (e) { return String(e.stderr ?? e.message).split("\n")[0]; } };
-  let err = attempt();
-  if (err && /auto merge is not allowed/i.test(err) && !settingTried.has(repo)) {
+// Squash auto-merge (autoMergeWithFallback in lib/bump-pin.mjs): the setting is turned on once and retried; where auto-merge is
+// still refused, the PR is merged directly when green. Returns { outcome, err }.
+const enableAutoMerge = (repo, prUrl) => autoMergeWithFallback({
+  attempt: () => { try { gh("pr", "merge", prUrl, "--auto", "--squash"); return ""; } catch (e) { return firstLine(e); } },
+  enableSetting: () => {
+    if (settingTried.has(repo)) return;
     settingTried.add(repo);
-    try { post(`repos/${repo}`, { allow_auto_merge: true }, "PATCH"); console.log(`set   ${repo} allow_auto_merge on`); err = attempt(); } catch (e) { err = String(e.stderr ?? e.message).split("\n")[0]; }
-  }
-  return err;
-};
+    post(`repos/${repo}`, { allow_auto_merge: true }, "PATCH"); console.log(`set   ${repo} allow_auto_merge on`);
+  },
+  mergeGreen: () => mergeIfGreen(prUrl, repo),
+});
 
 const repos = JSON.parse(gh("repo", "list", org, "--limit", "400", "--no-archived", "--json", "name,defaultBranchRef"))
   .filter((r) => r.name !== "gel" && (!only || only.includes(r.name)));
-const tally = { pr: 0, updated: 0, skip: 0, fail: 0, noAuto: 0, healedAuto: 0, rerun: 0, merged: 0 };
+const tally = { pr: 0, updated: 0, skip: 0, fail: 0, noAuto: 0, healedAuto: 0, rerun: 0, merged: 0, mergedNoAuto: 0, current: 0, capped: 0 };
+const mergedNoAuto = [];
+// what one enableAutoMerge call came to, for the log and the tally; returns true when the PR now merges itself or is merged
+const settle = (repo, { outcome, err }, existing) => {
+  if (outcome === "merged-green") { tally.mergedNoAuto++; mergedNoAuto.push(repo); console.log(`merge ${repo} (auto-merge unavailable, every check green)`); }
+  else if (outcome === "manual") { tally.noAuto++; console.log(`manual ${repo} auto-merge not on, not mergeable yet: ${err}`); }
+  else { if (existing) tally.healedAuto++; console.log(`auto  ${repo}${existing ? " (existing PR)" : ""} merges when its checks pass`); }
+};
+let touched = 0; // PRs opened or moved this run, against --max
 
 for (const r of repos) {
   const repo = `${org}/${r.name}`;
+  if (touched >= max) { tally.capped++; continue; }
   try {
     const base = r.defaultBranchRef?.name;
     if (!base) { tally.skip++; continue; }
@@ -130,6 +149,16 @@ for (const r of repos) {
     try { cfgFile = api(`repos/${repo}/contents/docs/gel.json?ref=${base}`); } catch { /* no gel.json: mode report, nothing blocks */ }
     const cfgNext = cfgFile ? reportNewGuards(Buffer.from(cfgFile.content, "base64").toString("utf8"), targetGuards, pins.map(infoAt)) : null;
     const note = cfgNext ? ` (+report: ${cfgNext.added.join(", ")})` : "";
+    // a bump PR already on the target with auto-merge on needs nothing: no commit, no API calls, no place under --max
+    if (apply) {
+      const [pr] = JSON.parse(gh("pr", "list", "-R", repo, "--head", BRANCH, "--state", "open", "--json", "url,autoMergeRequest"));
+      if (pr) {
+        let onBranch = [];
+        try { onBranch = pinsIn(Buffer.from(api(`repos/${repo}/contents/${PATH}?ref=${BRANCH}`).content, "base64").toString("utf8")); } catch { /* branch unreadable: treat as stale */ }
+        if (prAlreadyCurrent({ pins: onBranch, autoMergeRequest: pr.autoMergeRequest }, target, automerge && requiredChecks(repo, base).length > 0)) { tally.current++; console.log(`skip  ${repo} (bump PR already on target, auto-merge on)`); continue; }
+      }
+    }
+    touched++;
     if (!apply) { console.log(`would ${repo} ${pins.map((p) => p.slice(0, 7)).join("+")} -> ${short}${note}`); continue; }
 
     // One commit on top of the default branch with every changed file, then the branch is pointed at it in one step.
@@ -155,8 +184,7 @@ for (const r of repos) {
     if (automerge && !requiredChecks(repo, base).length) console.log(`wait  ${repo} requires no checks: merged by a later run once its checks are green`);
     else if (automerge) {
       const prUrl = open.length ? open[0].url : gh("pr", "list", "-R", repo, "--head", BRANCH, "--state", "open", "--json", "url", "--jq", ".[0].url").trim();
-      const err = enableAutoMerge(repo, prUrl);
-      if (err) { tally.noAuto++; console.log(`manual ${repo} auto-merge not on: ${err}`); } else console.log(`auto  ${repo} merges when its checks pass`);
+      settle(repo, enableAutoMerge(repo, prUrl), false);
     }
   } catch (e) { tally.fail++; console.log(`FAIL  ${repo} ${String(e.stderr ?? e.message).split("\n")[0]}`); }
 }
@@ -172,13 +200,12 @@ if (apply && automerge) {
     try {
       const v = JSON.parse(gh("pr", "view", String(pr.number), "-R", repo, "--json", "autoMergeRequest,headRefOid,mergeStateStatus,baseRefName"));
       if (!requiredChecks(repo, v.baseRefName).length) {
-        if (v.mergeStateStatus !== "DIRTY" && allGreen(repo, v.headRefOid)) {
+        if (canMergeGreen(checkRuns(repo, v.headRefOid), v.mergeStateStatus)) {
           try { gh("pr", "merge", pr.url, "--squash", "--delete-branch"); tally.merged++; console.log(`merge ${repo} (no required checks, all green)`); }
-          catch (e) { console.log(`manual ${repo} merge refused: ${String(e.stderr ?? e.message).split("\n")[0]}`); }
+          catch (e) { console.log(`manual ${repo} merge refused: ${firstLine(e)}`); }
         }
       } else if (!v.autoMergeRequest && v.mergeStateStatus !== "DIRTY") {
-        const err = enableAutoMerge(repo, pr.url);
-        if (err) { tally.noAuto++; console.log(`manual ${repo} auto-merge not on: ${err}`); } else { tally.healedAuto++; console.log(`auto  ${repo} (existing PR) merges when its checks pass`); }
+        settle(repo, enableAutoMerge(repo, pr.url), true);
       }
       const runs = api(`repos/${repo}/actions/runs?head_sha=${v.headRefOid}&per_page=50`).workflow_runs ?? [];
       for (const r of runs.filter((x) => x.conclusion === "cancelled")) {
@@ -187,5 +214,7 @@ if (apply && automerge) {
     } catch (e) { tally.fail++; console.log(`FAIL  ${repo} heal: ${String(e.stderr ?? e.message).split("\n")[0]}`); }
   }
 }
-console.log(`\ntarget ${short}: ${tally.pr} opened, ${tally.updated} moved, ${tally.skip} skipped, ${tally.fail} failed, ${tally.noAuto} without auto-merge, ${tally.healedAuto} existing PRs given auto-merge, ${tally.rerun} cancelled runs re-run, ${tally.merged} merged green${apply ? "" : " (dry run, pass --apply)"}`);
+if (mergedNoAuto.length) console.log(`\nMerged directly where auto-merge is unavailable (${mergedNoAuto.length}):\n${mergedNoAuto.map((x) => `  ${x}`).join("\n")}`);
+if (tally.capped) console.log(`\n--max ${max} reached: ${tally.capped} repos not looked at this run; the next run continues (use --max all for no cap)`);
+console.log(`\ntarget ${short}: ${tally.pr} opened, ${tally.updated} moved, ${tally.skip} skipped, ${tally.current} bump PRs already current, ${tally.capped} left for the next run, ${tally.fail} failed, ${tally.noAuto} without auto-merge, ${tally.healedAuto} existing PRs given auto-merge, ${tally.mergedNoAuto} merged green without auto-merge, ${tally.rerun} cancelled runs re-run, ${tally.merged} merged green (no required checks)${apply ? "" : " (dry run, pass --apply)"}`);
 if (tally.fail) process.exit(1);
