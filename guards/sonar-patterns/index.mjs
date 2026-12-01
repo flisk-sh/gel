@@ -24,7 +24,8 @@ const BARE_SORT = /\.(?:sort|toSorted)\(\s*\)/;
 const WRAPPED_EXPECT = /(^|[^\w$.])[A-Za-z_$][\w$]*\s*\.expect\b|^\s*\.expect\(/;
 const isTest = (f) => /\.(test|spec)\.[cm]?[jt]sx?$/.test(f) && !SKIP_DIR.test(f);
 
-const SKIP_DIR = /(^|\/)(node_modules|vendor|dist|build)\//;
+// Built output is not source: a bundle's `.sort()` comes from the libraries inside it and a person cannot fix it there.
+const SKIP_DIR = /(^|\/)(node_modules|vendor|dist|build|public\/_app)\/|\.(min|generated)\.[cm]?js$/;
 const isTs = (f) => /\.ts$/.test(f) && !/\.d\.ts$/.test(f) && !/\.(test|spec)\.ts$/.test(f) && !/(^|\/)__tests__\//.test(f) && !SKIP_DIR.test(f);
 const isJs = (f) => /\.[cm]?js$/.test(f) && !/\.(test|spec)\.[cm]?js$/.test(f) && !/(^|\/)__tests__\//.test(f) && !SKIP_DIR.test(f);
 const maybeShell = (f) => /\.(sh|bash)$/.test(f) || !/\.[^/]*$/.test(f.slice(f.lastIndexOf("/") + 1));

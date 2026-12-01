@@ -203,5 +203,26 @@
   "files": {
    "src/a.test.ts": "expect([3,1].sort()).toEqual([1,3]);\n"
   }
+ },
+ {
+  "name": "bare sort inside the built bundle",
+  "label": "good",
+  "files": {
+   "public/_app/app.1a2b3c.js": "const k=[...e.attributeFilter].sort();\n"
+  }
+ },
+ {
+  "name": "bare sort inside a generated bundle file",
+  "label": "good",
+  "files": {
+   "src/app.generated.js": "const k=[...e].sort();\n"
+  }
+ },
+ {
+  "name": "bare sort in our own source",
+  "label": "bad",
+  "files": {
+   "src/list.js": "export const k = (e) => [...e].sort();\n"
+  }
  }
 ]

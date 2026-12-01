@@ -342,9 +342,9 @@
  },
  {
   "guard": "sonar-patterns",
-  "cases": 26,
-  "good": 12,
-  "bad": 14,
+  "cases": 29,
+  "good": 14,
+  "bad": 15,
   "recall": 1,
   "precision": 1,
   "falseBlocks": 0,
