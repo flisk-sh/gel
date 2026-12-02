@@ -19,6 +19,7 @@ import { meta, metaMarkdown, metaSelftest } from "../lib/meta.mjs";
 import { collectRuns } from "../evals/ci-reliability/collect.mjs";
 import { fixPinned, lsRemoteResolver } from "../lib/fix-pinned.mjs";
 import { fixSonar, collectHits } from "../lib/fix-sonar.mjs";
+import { fixCrawlTrap } from "../lib/fix-crawl-trap.mjs";
 import { collectRelease } from "../lib/release-ctx.mjs";
 import { collectHistory } from "../lib/history.mjs";
 import { run as northStar, ratioOf } from "../guards/north-star/index.mjs";
@@ -103,7 +104,7 @@ async function fixSonarPatterns(root) {
 
 async function fix() {
   const what = args[1];
-  if (what !== "pinned-actions" && what !== "sonar-patterns") { console.log("usage: gel fix pinned-actions|sonar-patterns [--root .] [--repo owner/name] [--max-files 15] [--json]"); process.exit(2); }
+  if (!["pinned-actions", "sonar-patterns", "crawl-trap"].includes(what)) { console.log("usage: gel fix pinned-actions|sonar-patterns|crawl-trap [--root .] [--repo owner/name] [--max-files 15] [--json]"); process.exit(2); }
   if (what === "sonar-patterns") return fixSonarPatterns(resolve(opt("root", ".")));
   const root = resolve(opt("root", "."));
   // the repo's own owner is trusted (its actions may stay on a tag), as in CI, so the fixer needs to know the repo
@@ -115,17 +116,20 @@ async function fix() {
     process.env.GITHUB_REPOSITORY = repo;
   }
   const before = await scanTree(root);
-  const res = fixPinned(root, before[what]?.findings ?? [], lsRemoteResolver());
+  const res = what === "crawl-trap" ? fixCrawlTrap(root, before[what]?.findings ?? []) : fixPinned(root, before[what]?.findings ?? [], lsRemoteResolver());
+  if (what === "crawl-trap") res.pinned = res.fixed;
   const after = await scanTree(root);
   const counts = (s) => Object.fromEntries(Object.entries(s).map(([k, v]) => [k, v.count]));
   const worse = Object.keys(after).filter((k) => after[k].count > (before[k]?.count ?? 0));
   // the target guard must drop, no guard may rise, and only workflow or action files may change (never policy or cases)
-  const outside = res.files.filter((f) => !(/^\.github\/(workflows|actions)\/.+\.ya?ml$/.test(f) || /(^|\/)action\.ya?ml$/.test(f)));
+  // crawl-trap may touch only a robots.txt or the source file that serves one
+  const outside = what === "crawl-trap" ? res.files.filter((f) => !(/(^|\/)robots\.txt$/.test(f) || /\.(m?[jt]s|[jt]sx)$/.test(f)))
+    : res.files.filter((f) => !(/^\.github\/(workflows|actions)\/.+\.ya?ml$/.test(f) || /(^|\/)action\.ya?ml$/.test(f)));
   const better = (after[what]?.count ?? 0) < (before[what]?.count ?? 0) && !worse.length && !outside.length;
   const report = { fixer: what, better, before: counts(before), after: counts(after), worse, outside, files: res.files, pinned: res.pinned, unresolved: res.unresolved };
   if (args.includes("--json")) console.log(JSON.stringify(report));
   else {
-    console.log(`${what}: ${before[what]?.count ?? 0} -> ${after[what]?.count ?? 0} findings, ${res.pinned} pinned in ${res.files.length} files${better ? "" : " (not better: do not open a PR)"}`);
+    console.log(`${what}: ${before[what]?.count ?? 0} -> ${after[what]?.count ?? 0} findings, ${res.pinned} ${what === "crawl-trap" ? "closed" : "pinned"} in ${res.files.length} files${better ? "" : " (not better: do not open a PR)"}`);
     if (worse.length) console.log(`worse: ${worse.join(", ")}`);
     for (const u of res.unresolved) console.log(`unresolved ${u.file}:${u.line} ${u.why}`);
   }

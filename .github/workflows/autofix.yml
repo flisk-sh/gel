@@ -55,3 +55,18 @@ jobs:
           REPO: ${{ inputs.repo || 'flisk-sh/flisk-cli' }}
           DRY: ${{ inputs.dry_run && '--dry-run' || '' }}
         run: node scripts/autofix.mjs --fixer sonar-patterns --max "$MAX" --wip "$WIP" --repo "$REPO" $DRY
+  # A robots.txt that lets crawlers into pages a Worker proxies from another API (crawl-trap): one PR per repo, never auto-merged.
+  crawl-trap:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      - name: Fix and open PRs
+        env:
+          GH_TOKEN: ${{ secrets.GEL_AUTOFIX_GITHUB_TOKEN }}
+          MAX: ${{ inputs.max || '5' }}
+          WIP: ${{ inputs.wip || '3' }}
+          GEL_PAUSE: ${{ vars.GEL_PAUSE }}
+          REPO: ${{ inputs.repo }}
+          DRY: ${{ inputs.dry_run && '--dry-run' || '' }}
+        run: node scripts/autofix.mjs --fixer crawl-trap --max "$MAX" --wip "$WIP" ${REPO:+--repo "$REPO"} $DRY

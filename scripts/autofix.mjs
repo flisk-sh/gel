@@ -21,7 +21,7 @@ const opt = (k, d) => { const i = args.indexOf(`--${k}`); return i >= 0 ? args[i
 const MAX = Number(opt("max", 5));
 const WIP = Number(opt("wip", 3));
 const FIXER = opt("fixer", "pinned-actions");
-if (!["pinned-actions", "sonar-patterns"].includes(FIXER)) { console.error(`unknown fixer ${FIXER}`); process.exit(2); }
+if (!["pinned-actions", "sonar-patterns", "crawl-trap"].includes(FIXER)) { console.error(`unknown fixer ${FIXER}`); process.exit(2); }
 const BRANCH = `gel/fix-${FIXER}`;
 // gel-e2e keeps planted defects on purpose: Cilytics checks they stay visible (scripts/e2e-gel.mjs there)
 const SKIP = new Set(["gel-e2e"]);
@@ -85,7 +85,7 @@ for (const repo of repos) {
     if (dry) { log(`- ${repo}: would open a PR, ${b} -> ${a} findings in ${report.files.join(", ")}`); opened++; continue; }
     const g = (...a) => sh("git", ["-C", dir, ...a]);
     g("checkout", "-q", "-b", BRANCH);
-    const title = FIXER === "sonar-patterns" ? `fix(sonar): ${report.fixed} mechanical fixes in ${report.files.length} files (GEL)` : `ci: pin ${report.pinned} actions to commit SHAs`;
+    const title = FIXER === "crawl-trap" ? `fix(robots): stop crawlers walking pages proxied from ${report.files.join(", ")}` : FIXER === "sonar-patterns" ? `fix(sonar): ${report.fixed} mechanical fixes in ${report.files.length} files (GEL)` : `ci: pin ${report.pinned} actions to commit SHAs`;
     g("add", "--", ...report.files);
     g("-c", "user.name=GEL autofix", "-c", "user.email=noreply@flisk.sh", "commit", "-q", "-s", "-m",
       `${title}\n\nOpened by the GEL autofix (flisk-sh/gel scripts/autofix.mjs). The ${FIXER}\nguard went from ${b} to ${a} findings and no other guard rose.`);
@@ -96,11 +96,13 @@ for (const repo of repos) {
     const what = FIXER === "sonar-patterns"
       ? `Rewrites ${report.fixed} SonarCloud findings the sonar-patterns guard reports: \`[ ]\` becomes \`[[ ]]\` in bash scripts (bash:S7688) and a bare \`.sort()\` gets a compare function (typescript:S2871). Only lines the guard named were edited; a test that could mean something else in \`[[ ]]\` (\`-a\`, \`-o\`, globs, two tests on a line) was left alone. The frozen baseline in docs/gel.json was lowered for ${report.lowered} files.`
       : `Pins ${report.pinned}`;
-    const body = FIXER === "sonar-patterns" ? `${what}\n\n| guard | before | after |\n|---|---|---|\n${Object.keys(report.before).map((k) => `| ${k} | ${report.before[k]} | ${report.after[k]} |`).join("\n")}\n\nThe guards decided this is better; nothing here was judged by a model. Check the sort calls: a compare function keeps string order, but an array of numbers now sorts as numbers.${unresolved}\n\nOpened by the [GEL autofix](https://github.com/flisk-sh/gel/blob/main/scripts/autofix.mjs).` : `Pins ${report.pinned} GitHub Actions to the commit their tag points at today, with the tag kept as a comment, so a moved tag cannot change what runs.\n\n| guard | before | after |\n|---|---|---|\n${Object.keys(report.before).map((k) => `| ${k} | ${report.before[k]} | ${report.after[k]} |`).join("\n")}\n\nOnly the lines the pinned-actions guard reported were edited. The guards decided this is better; nothing here was judged by a model.${unresolved}\n\nOpened by the [GEL autofix](https://github.com/flisk-sh/gel/blob/main/scripts/autofix.mjs).`;
+    const crawlBody = `Changes \`Allow:\` to \`Disallow:\` for ${report.pinned} path prefix(es) in ${report.files.map((f) => `\`${f}\``).join(", ")}.\n\nThis Worker builds pages from another site's API for every address, and its robots.txt invites crawlers into them. A crawler never runs out of links, so it spends the account's 100,000 Worker requests a day (GPTBot did this to library.flisk.si on 2026-12-01 and took every Worker on the account down).\n\n| guard | before | after |\n|---|---|---|\n${Object.keys(report.before).map((k) => `| ${k} | ${report.before[k]} | ${report.after[k]} |`).join("\n")}\n\nOnly the lines the crawl-trap guard reported were edited. **A person merges this**: it changes what crawlers may read. If a prefix is open on purpose (a bounded set of pages), close this PR and list it in \`docs/gel.json\` as \`"crawl_trap": { "allow": ["/prefix/"] }\`.${unresolved}\n\nOpened by the [GEL autofix](https://github.com/flisk-sh/gel/blob/main/scripts/autofix.mjs).`;
+    const body = FIXER === "crawl-trap" ? crawlBody : FIXER === "sonar-patterns" ? `${what}\n\n| guard | before | after |\n|---|---|---|\n${Object.keys(report.before).map((k) => `| ${k} | ${report.before[k]} | ${report.after[k]} |`).join("\n")}\n\nThe guards decided this is better; nothing here was judged by a model. Check the sort calls: a compare function keeps string order, but an array of numbers now sorts as numbers.${unresolved}\n\nOpened by the [GEL autofix](https://github.com/flisk-sh/gel/blob/main/scripts/autofix.mjs).` : `Pins ${report.pinned} GitHub Actions to the commit their tag points at today, with the tag kept as a comment, so a moved tag cannot change what runs.\n\n| guard | before | after |\n|---|---|---|\n${Object.keys(report.before).map((k) => `| ${k} | ${report.before[k]} | ${report.after[k]} |`).join("\n")}\n\nOnly the lines the pinned-actions guard reported were edited. The guards decided this is better; nothing here was judged by a model.${unresolved}\n\nOpened by the [GEL autofix](https://github.com/flisk-sh/gel/blob/main/scripts/autofix.mjs).`;
     const url = sh("gh", ["pr", "create", "-R", repo, "--head", BRANCH, "--title", title, "--body", body]).trim();
     log(`- ${repo}: opened ${url} (${b} -> ${a})`);
     // Without auto-merge a PR waits for a person and counts against the --wip cap forever: three of them stop the loop.
-    const m = enableAutoMerge(repo, url);
+    // A robots.txt change decides what search and AI crawlers may read: a person merges it, so no auto-merge for crawl-trap.
+    const m = FIXER === "crawl-trap" ? { outcome: "manual", err: "it changes crawler policy" } : enableAutoMerge(repo, url);
     log(`  ${m.outcome === "manual" ? `auto-merge unavailable, left for a person (${m.err})` : `merge: ${m.outcome}`}`);
     opened++;
   } catch (e) {
