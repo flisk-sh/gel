@@ -19,3 +19,9 @@ test("autofix turns on auto-merge for every PR it opens, so open PRs cannot fill
   assert.ok(created > 0 && merge > created, "enableAutoMerge runs right after gh pr create");
   assert.match(s, /"pr", "merge", url, "--auto", "--squash"/);
 });
+
+test("autofix overwrites a leftover branch of a merged PR instead of failing the push (flisk-cli, 2026-12-02)", () => {
+  const s = src("autofix.mjs");
+  assert.match(s, /"push", "-q", "--force", "origin", BRANCH/);
+  assert.ok(s.indexOf("openPr(r)") > 0 && s.indexOf('"--force"') > s.indexOf("const waiting"), "the existing-PR check comes first");
+});
