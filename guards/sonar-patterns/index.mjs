@@ -26,6 +26,8 @@ const isTest = (f) => /\.(test|spec)\.[cm]?[jt]sx?$/.test(f) && !SKIP_DIR.test(f
 
 // Built output is not source: a bundle's `.sort()` comes from the libraries inside it and a person cannot fix it there.
 const SKIP_DIR = /(^|\/)(node_modules|vendor|dist|build|public\/_app)\/|\.(min|generated)\.[cm]?js$/;
+// Shell scripts are never emitted by a bundler, and `scripts/build/*.sh` is hand-written source: only skip vendored and dist folders.
+const SKIP_SHELL_DIR = /(^|\/)(node_modules|vendor|dist)\//;
 const isTs = (f) => /\.ts$/.test(f) && !/\.d\.ts$/.test(f) && !/\.(test|spec)\.ts$/.test(f) && !/(^|\/)__tests__\//.test(f) && !SKIP_DIR.test(f);
 const isJs = (f) => /\.[cm]?js$/.test(f) && !/\.(test|spec)\.[cm]?js$/.test(f) && !/(^|\/)__tests__\//.test(f) && !SKIP_DIR.test(f);
 const maybeShell = (f) => /\.(sh|bash)$/.test(f) || !/\.[^/]*$/.test(f.slice(f.lastIndexOf("/") + 1));
@@ -67,7 +69,7 @@ function testHits(file, text) {
 
 // Every hit in one file, ignoring the baseline. The fixer uses this; run() applies the baseline.
 export function hitsFor(file, text) {
-  const check = isTest(file) ? testHits : isTs(file) || isJs(file) ? regexHits : maybeShell(file) && !SKIP_DIR.test(file) ? shellHits : null;
+  const check = isTest(file) ? testHits : isTs(file) || isJs(file) ? regexHits : maybeShell(file) && !SKIP_SHELL_DIR.test(file) ? shellHits : null;
   return check ? check(file, text) : [];
 }
 

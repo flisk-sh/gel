@@ -224,5 +224,12 @@
   "files": {
    "src/list.js": "export const k = (e) => [...e].sort();\n"
   }
+ },
+ {
+  "name": "bash single bracket in a build scripts folder",
+  "label": "bad",
+  "files": {
+   "scripts/build/detect.sh": "#!/usr/bin/env bash\nif [ -f pubspec.yaml ]; then echo flutter; fi\n"
+  }
  }
 ]
