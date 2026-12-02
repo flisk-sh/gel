@@ -181,10 +181,12 @@
   "good": 5,
   "bad": 10,
   "recall": 1,
-  "precision": 1,
-  "falseBlocks": 0,
-  "wrong": [],
-  "ok": true
+  "precision": 0.9090909090909091,
+  "falseBlocks": 1,
+  "wrong": [
+   "false block: rendered page is plain"
+  ],
+  "ok": false
  },
  {
   "guard": "cta-label",
@@ -422,6 +424,17 @@
   "cases": 14,
   "good": 7,
   "bad": 7,
+  "recall": 1,
+  "precision": 1,
+  "falseBlocks": 0,
+  "wrong": [],
+  "ok": true
+ },
+ {
+  "guard": "crawl-trap",
+  "cases": 7,
+  "good": 5,
+  "bad": 2,
   "recall": 1,
   "precision": 1,
   "falseBlocks": 0,

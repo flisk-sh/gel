@@ -80,6 +80,7 @@ export const GROUPS = [
   ]],
   ["Cloudflare Workers", "cloud", "Free plan limits and silent logs.", [
     ["worker-request-budget", "bolt", "A Worker eating the 100,000 requests a day free limit"],
+    ["crawl-trap", "bolt", "robots.txt invites crawlers into pages proxied from another API"],
     ["worker-site-hygiene", "cloud", "Too many fonts, no touch icon, or a page over its byte budget"],
     ["wrangler-observability", "eye", "Production Worker logs are switched off"],
   ]],
