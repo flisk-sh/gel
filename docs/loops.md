@@ -86,3 +86,7 @@ The north star of the software factory: **human touch points per merged PR** (lo
 ## Release gate and deploy health
 
 The shared [flisk-sh/.github](https://github.com/flisk-sh/.github) workflows cover the stages after GEL: `release-gate.yml` waits for every check on the release commit and fails on a red or missing required one, and `deploy-health.yml` checks the deployed URL. The `flisk-release` starter wires both around a publish job.
+
+## Fix a failing pull request (opt in)
+
+The shared `gel.yml` only reads, so a failed guard turns CI red and stops there. A repo can opt in to `gel-fix.yml` (caller: `templates/gel-fix-caller.yml`): when a pull request **from the same repository** fails a guard GEL can fix (`pinned-actions`, `sonar-patterns`, `crawl-trap`), `scripts/fix-pr.mjs` runs those fixers on the PR branch and pushes **one commit** (`fix(gel): ... [gel-fix]`) to it. It edits only files the pull request already changes: a defect elsewhere in the tree is left for the nightly loop, so the PR never grows by code it did not touch. It pushes with the secret `GEL_AUTOFIX_GITHUB_TOKEN` (contents: write), because a commit pushed with the job's own token starts no workflow and CI would never run again on the fix; without the secret it reports and stops. It never runs on a fork, and it is safe to repeat: the commit starts the job again, the fixers find nothing better, and nothing is pushed. Kill switch: repository variable `GEL_PAUSE=1`. Dry run: `node scripts/fix-pr.mjs --base <sha> --repo owner/name --dry-run`.

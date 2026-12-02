@@ -1,0 +1,65 @@
+# GEL fix, opt in. A repo calls it from a pull_request workflow (templates/gel-fix-caller.yml). When a pull request from the
+# same repository fails a guard GEL can fix (pinned-actions, sonar-patterns, crawl-trap), it pushes the fix to the PR branch:
+# one commit, only files the pull request already changes. The shared gel.yml stays read-only; this is the only write path.
+# Needs the secret GEL_AUTOFIX_GITHUB_TOKEN (contents: write): a commit pushed with the job's own token starts no workflow, so
+# CI would never run again on the fix. Without it the job reports and stops. Kill switch: repository variable GEL_PAUSE=1.
+name: GEL fix
+
+on:
+  workflow_call:
+    inputs:
+      gel_ref:
+        description: Tag or commit of flisk-sh/gel to run. The caller pins this.
+        type: string
+        default: v1
+    secrets:
+      token:
+        description: GEL_AUTOFIX_GITHUB_TOKEN, a token that may push to the PR branch
+        required: false
+
+permissions:
+  contents: read
+
+jobs:
+  fix:
+    name: GEL fix
+    # Never a fork: its code is not ours to push to, and it gets no secrets. No loop either: the fix commit starts this job
+    # again, finds nothing better, and pushes nothing.
+    if: >-
+      github.event_name == 'pull_request' &&
+      github.event.pull_request.head.repo.full_name == github.repository
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    permissions:
+      contents: read
+    steps:
+      - name: Check the token
+        id: token
+        env:
+          TOKEN: ${{ secrets.token }}
+        run: |
+          if [ -z "$TOKEN" ]; then echo "No GEL_AUTOFIX_GITHUB_TOKEN passed: nothing to push with." >> "$GITHUB_STEP_SUMMARY"; echo "have=0" >> "$GITHUB_OUTPUT"; else echo "have=1" >> "$GITHUB_OUTPUT"; fi
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        if: steps.token.outputs.have == '1'
+        with:
+          ref: ${{ github.event.pull_request.head.ref }}
+          fetch-depth: 0
+          token: ${{ secrets.token }}
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        if: steps.token.outputs.have == '1'
+        with:
+          repository: flisk-sh/gel
+          ref: ${{ inputs.gel_ref }}
+          path: .gel-engine
+          persist-credentials: false
+      - name: Fix and push
+        if: steps.token.outputs.have == '1'
+        env:
+          BASE_SHA: ${{ github.event.pull_request.base.sha }}
+          BRANCH: ${{ github.event.pull_request.head.ref }}
+          REPO: ${{ github.repository }}
+          GEL_PAUSE: ${{ vars.GEL_PAUSE }}
+        run: |
+          # the head may have moved since the event: fix what is on the branch now
+          git fetch -q origin "$BRANCH" && git checkout -q -B "$BRANCH" "origin/$BRANCH"
+          node .gel-engine/scripts/fix-pr.mjs --base "$BASE_SHA" --repo "$REPO" --branch "$BRANCH"

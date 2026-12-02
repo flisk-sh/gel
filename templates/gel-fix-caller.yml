@@ -1,0 +1,16 @@
+# Opt in to GEL fix: when a pull request from this repo fails a guard GEL can fix (pinned-actions, sonar-patterns, crawl-trap),
+# push the fix to the PR branch. Add the secret GEL_AUTOFIX_GITHUB_TOKEN (contents: write on this repo).
+name: GEL fix
+on:
+  pull_request:
+permissions:
+  contents: read
+concurrency:
+  group: gel-fix-${{ github.repository }}-${{ github.ref }}
+  cancel-in-progress: true
+jobs:
+  fix:
+    permissions: { contents: read }
+    uses: flisk-sh/gel/.github/workflows/gel-fix.yml@b46390e8ab7ffaa4921ab5c9bff5cc0605fee925 # v1.14.0
+    with: { gel_ref: b46390e8ab7ffaa4921ab5c9bff5cc0605fee925 }
+    secrets: { token: "${{ secrets.GEL_AUTOFIX_GITHUB_TOKEN }}" }
