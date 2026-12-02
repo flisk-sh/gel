@@ -86,6 +86,7 @@
  {
   "name": "rendered page is plain",
   "label": "good",
+  "ctx": {"now": "2026-11-02T00:00:00Z"},
   "files": {
    "bench/five-second.json": "{\"measuredAt\": \"2026-11-01T00:00:00Z\", \"entries\": [{\"page\": \"https://x.example/\", \"width\": 375, \"height\": 812, \"html\": \"<h1>A free AI model for your apps.</h1><p>Get a free key in one minute and call it from any app.</p><a href=\\\"#go\\\">Get a key</a>\"}]}"
   },

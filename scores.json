@@ -181,12 +181,10 @@
   "good": 5,
   "bad": 10,
   "recall": 1,
-  "precision": 0.9090909090909091,
-  "falseBlocks": 1,
-  "wrong": [
-   "false block: rendered page is plain"
-  ],
-  "ok": false
+  "precision": 1,
+  "falseBlocks": 0,
+  "wrong": [],
+  "ok": true
  },
  {
   "guard": "cta-label",
