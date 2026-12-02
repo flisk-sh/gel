@@ -430,8 +430,8 @@
  },
  {
   "guard": "crawl-trap",
-  "cases": 7,
-  "good": 5,
+  "cases": 8,
+  "good": 6,
   "bad": 2,
   "recall": 1,
   "precision": 1,

@@ -33,3 +33,16 @@ test("a fixed URL with no ${} is one page, not a corpus", () => {
 test("an archived repo is not checked", () => {
   assert.equal(check({ "wrangler.toml": "", "public/robots.txt": "User-agent: *\nAllow: /wiki/\n", "src/wiki.js": WIKI }, { status: "archived" }).pass, true);
 });
+
+test("Allow: /ja/$ ends the match: it opens that page only, in a source string and a robots.txt", () => {
+  const src = { "wrangler.toml": "", "src/a.js": "new Response('User-agent: *\\nAllow: /$\\nAllow: /ja/$\\nAllow: /de/$\\n');\n", "src/w.js": WIKI };
+  assert.equal(check(src).pass, true);
+  assert.equal(check({ "wrangler.toml": "", "public/robots.txt": "User-agent: *\nAllow: /ja/$\n", "src/w.js": WIKI }).pass, true);
+});
+
+test("Allow: /wiki/ without a $ is still a prefix, even next to Allow: /ja/$", () => {
+  const r = check({ "wrangler.toml": "", "src/a.js": "new Response('User-agent: *\\nAllow: /ja/$\\nAllow: /wiki/\\n');\n", "src/w.js": WIKI });
+  assert.equal(r.pass, false);
+  assert.equal(r.findings.length, 1);
+  assert.match(r.findings[0].message, /\/wiki\//);
+});

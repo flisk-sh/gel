@@ -14,8 +14,9 @@ const SOURCE = /\.(m?[jt]s|[jt]sx)$/;
 const SKIP = /(?:(?:^|\/)(?:node_modules|dist|build|tests?|__tests__|\.wrangler|scripts)\/)|(?:\.(?:test|spec)\.[jt]s$)/;
 // A template URL whose host or path is filled in per request: `https://${lang}.wikipedia.org/...` or `https://api.x.com/page/${id}`.
 const UPSTREAM = /`https?:\/\/([^`/\s]*)(?:\/[^`]*)?`/g;
-// Allow lines with a real prefix: "Allow: /" and "Allow: /$" only open the home.
-const ALLOW = /^\s*allow\s*:\s*(\/[^\s$*]+)/gim;
+// Allow lines with a real prefix: "Allow: /" and "Allow: /$" only open the home, and "Allow: /ja/$" opens that one page (a `$`
+// ends the match), so none of them is a way into a corpus. In a source string the line ends at a quote or an escaped newline.
+const ALLOW = /^\s*allow\s*:\s*(\/[^\s$*'"`\\]+)(?![^\s'"`\\]*\$)/gim;
 
 const code = (text) => text.replace(/\/\*[\s\S]*?\*\//g, " ").replace(/(^|\s)\/\/.*$/gm, "$1");
 
