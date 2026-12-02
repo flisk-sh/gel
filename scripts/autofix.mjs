@@ -7,6 +7,7 @@
 // docs/gel.json. It runs on every repo that has the guard, even when the baseline hides the hits from Cilytics.
 // Brakes: GEL_PAUSE=1 stops the run (kill switch); --wip caps how many loop PRs may be open at once across the org.
 // GH_TOKEN must be able to push branches and open PRs in the target repos. Without it the run is a dry run.
+import { autoMergeWithFallback } from "../lib/bump-pin.mjs";
 import { execFileSync } from "node:child_process";
 import { appendFileSync, mkdtempSync } from "node:fs";
 import { tmpdir } from "node:os";
@@ -43,6 +44,21 @@ const openPr = (repo) => {
 };
 
 let opened = 0;
+const settingTried = new Set();
+const firstLine = (e) => String(e?.stderr ?? e?.message ?? e).split("\n")[0];
+// Squash auto-merge, as bump-pins does: turn the repo setting on once and retry; where auto-merge is still refused (no required
+// checks, so there is nothing to wait for) merge directly when every check on the PR is green.
+const enableAutoMerge = (repo, url) => autoMergeWithFallback({
+  attempt: () => { try { sh("gh", ["pr", "merge", url, "--auto", "--squash"]); return ""; } catch (e) { return firstLine(e); } },
+  enableSetting: () => { if (settingTried.has(repo)) return; settingTried.add(repo); sh("gh", ["api", "-X", "PATCH", `repos/${repo}`, "-F", "allow_auto_merge=true"]); },
+  mergeGreen: () => {
+    const v = JSON.parse(sh("gh", ["pr", "view", url, "--json", "mergeStateStatus,statusCheckRollup"]));
+    const ok = (c) => ["SUCCESS", "SKIPPED", "NEUTRAL"].includes(c.conclusion ?? c.state);
+    if (v.mergeStateStatus !== "CLEAN" || !(v.statusCheckRollup ?? []).every(ok)) return false;
+    sh("gh", ["pr", "merge", url, "--squash", "--delete-branch"]);
+    return true;
+  },
+});
 // `gh repo clone` leaves a plain https remote and git has no credentials of its own: without this every push fails
 // with "could not read Username". The gh credential helper hands git the GH_TOKEN.
 if (!dry) sh("gh", ["auth", "setup-git"]);
@@ -81,6 +97,9 @@ for (const repo of repos) {
     const body = FIXER === "sonar-patterns" ? `${what}\n\n| guard | before | after |\n|---|---|---|\n${Object.keys(report.before).map((k) => `| ${k} | ${report.before[k]} | ${report.after[k]} |`).join("\n")}\n\nThe guards decided this is better; nothing here was judged by a model. Check the sort calls: a compare function keeps string order, but an array of numbers now sorts as numbers.${unresolved}\n\nOpened by the [GEL autofix](https://github.com/flisk-sh/gel/blob/main/scripts/autofix.mjs).` : `Pins ${report.pinned} GitHub Actions to the commit their tag points at today, with the tag kept as a comment, so a moved tag cannot change what runs.\n\n| guard | before | after |\n|---|---|---|\n${Object.keys(report.before).map((k) => `| ${k} | ${report.before[k]} | ${report.after[k]} |`).join("\n")}\n\nOnly the lines the pinned-actions guard reported were edited. The guards decided this is better; nothing here was judged by a model.${unresolved}\n\nOpened by the [GEL autofix](https://github.com/flisk-sh/gel/blob/main/scripts/autofix.mjs).`;
     const url = sh("gh", ["pr", "create", "-R", repo, "--head", BRANCH, "--title", title, "--body", body]).trim();
     log(`- ${repo}: opened ${url} (${b} -> ${a})`);
+    // Without auto-merge a PR waits for a person and counts against the --wip cap forever: three of them stop the loop.
+    const m = enableAutoMerge(repo, url);
+    log(`  ${m.outcome === "manual" ? `auto-merge unavailable, left for a person (${m.err})` : `merge: ${m.outcome}`}`);
     opened++;
   } catch (e) {
     log(`- ${repo}: failed: ${String(e.stderr || e.message).split("\n")[0]}`);

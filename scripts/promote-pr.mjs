@@ -53,6 +53,9 @@ const g = (...a) => sh("git", ["-C", here, ...a]);
 g("checkout", "-q", "-b", BRANCH);
 g("add", "--", "docs/gel.json");
 g("-c", "user.name=GEL promote", "-c", "user.email=noreply@flisk.sh", "commit", "-q", "-s", "-m", `chore(gel): change level of ${out.changes.map((c) => c.guard).join(", ")}\n\nProposed by the GEL promote loop (scripts/promote-pr.mjs) from gel metrics advice.`);
-g("push", "-q", "origin", BRANCH);
+// actions/checkout leaves the job's read-only GITHUB_TOKEN in git's config, and that beat GH_TOKEN: the push got a 403 on 2026-11-30.
+// Hand git the GH_TOKEN (the GEL_AUTOFIX_GITHUB_TOKEN secret) through gh instead, and drop the checkout's header for this push.
+sh("gh", ["auth", "setup-git"]);
+g("-c", "http.https://github.com/.extraheader=", "push", "-q", "origin", BRANCH);
 const body = `Proposed by the [GEL promote loop](https://github.com/flisk-sh/gel/blob/main/scripts/promote-pr.mjs) from \`gel metrics\`:\n\n| guard | from | to | why |\n|---|---|---|---|\n${out.changes.map((c) => `| ${c.guard} | ${c.from} | **${c.to}** | ${c.why} |`).join("\n")}\n\nEditing \`docs/gel.json\` is lane C: a person approves. Close it to keep the level as it is.`;
 log(`Opened ${sh("gh", ["pr", "create", "-R", REPO, "--head", BRANCH, "--title", `chore(gel): change level of ${out.changes.map((c) => c.guard).join(", ")}`, "--body", body]).trim()}`);
