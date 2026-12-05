@@ -220,6 +220,17 @@
   "ok": true
  },
  {
+  "guard": "agent-surface",
+  "cases": 14,
+  "good": 6,
+  "bad": 8,
+  "recall": 1,
+  "precision": 1,
+  "falseBlocks": 0,
+  "wrong": [],
+  "ok": true
+ },
+ {
   "guard": "north-star",
   "cases": 40,
   "good": 12,

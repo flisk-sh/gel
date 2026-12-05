@@ -98,6 +98,7 @@ export const GROUPS = [
     ["site-files", "globe", "No robots.txt, sitemap or llms.txt"],
     ["legal-pages", "shield", "No privacy policy, terms or contact address"],
     ["agent-readiness", "bot", "llms.txt promises an MCP server the site does not describe"],
+    ["agent-surface", "bot", "The OpenAPI, JSON-LD, llms.txt or trust pages an agent reads are missing or hollow"],
   ]],
   ["LLM and product", "bot", "Where models touch the code, and what the product is for.", [
     ["llm-surface", "bot", "Every prompt and outside text that reaches a model, tracked"],
