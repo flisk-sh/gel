@@ -48,7 +48,7 @@ export function run({ files, read }) {
 
   // 1. A published OpenAPI spec must be self-describing: every operation needs an operationId, a description
   //    and responses, or an agent cannot turn it into a function call.
-  const specs = files.filter((f) => /(^|\/)(openapi|swagger)\.json$/i.test(f));
+  const specs = files.filter((f) => /(^|\/)(openapi|swagger)\.json$/i.test(f) && !isBuild(f));
   for (const f of specs) {
     const text = read(f);
     if (text === null) continue;
@@ -69,7 +69,7 @@ export function run({ files, read }) {
   }
   // An API in code with no spec anywhere counts the published spec however the site serves it: a static file,
   // a link from llms.txt, or a route that serves openapi.json from source (fleet builds it in src/openapi.js).
-  const llms = files.filter((f) => /(^|\/)llms(?:-full)?\.txt$/.test(f));
+  const llms = files.filter((f) => /(^|\/)llms(?:-full)?\.txt$/.test(f) && !isBuild(f));
   const linksSpec = llms.some((f) => /openapi|swagger/i.test(read(f) ?? ""))
     || src.some((f) => /\bopenapi\b/i.test(read(f) ?? ""));
   if (!specs.length && !linksSpec) {
@@ -94,7 +94,7 @@ export function run({ files, read }) {
 
   // 3. llms.txt must say when to use the site, in words specific to the jobs it is right for. A stub under 200
   //    characters has nothing to guide with, so it is left alone.
-  for (const f of files.filter((x) => /(^|\/)llms\.txt$/.test(x))) {
+  for (const f of files.filter((x) => /(^|\/)llms\.txt$/.test(x) && !isBuild(x))) {
     const text = read(f) ?? "";
     if (text.trim().length < 200) continue;
     if (!/^#{1,3}\s+when to use\b/im.test(text)) add(f, "has no 'When to use' section: name the jobs this site is the right tool for, and how an agent should call it");
@@ -130,7 +130,7 @@ export function run({ files, read }) {
   //    site publishes contact or privacy pages at all.
   const trust = {};
   for (const [kind, re] of Object.entries(TRUST)) {
-    const f = files.find((x) => re.test(x));
+    const f = files.find((x) => !isBuild(x) && !isSupport(x) && re.test(x));
     if (!f) continue;
     trust[kind] = f;
     const chars = visibleText(read(f)).length;
