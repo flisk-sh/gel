@@ -180,7 +180,7 @@ export const server = http.createServer((req, res) => {
       if (path === "/api/cancel") {
         const cur = runs[b.id];
         if (cur?.mode === "actions" && cur.state === "working") { cur.cancelled = true; if (cur.runId) ghRun("run", "cancel", String(cur.runId)).catch(() => {}); return send(res, 200, { ok: true }); }
-        const c = children.get(b.id); if (!c) return send(res, 404, { error: "no running agent" });
+        const c = children.get(b.id); if (!c) return send(res, 404, { error: "no running agent", code: "not_found", hint: "Start a run from the board for this issue first." });
         runs[b.id].cancelled = true; c.kill("SIGTERM"); return send(res, 200, { ok: true });
       }
       if (runs[b.id] && ["working", "checking"].includes(runs[b.id].state)) return send(res, 409, { error: "already running" });
@@ -195,7 +195,7 @@ export const server = http.createServer((req, res) => {
     });
     return;
   }
-  send(res, 404, { error: "not found" });
+  send(res, 404, { error: "not found", code: "not_found", hint: "See board/README.md for the board's routes." });
 });
 
 if (process.argv[1] === fileURLToPath(import.meta.url)) {
