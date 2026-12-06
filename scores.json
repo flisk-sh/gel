@@ -67,9 +67,9 @@
  },
  {
   "guard": "done-without-green",
-  "cases": 5,
-  "good": 3,
-  "bad": 2,
+  "cases": 7,
+  "good": 4,
+  "bad": 3,
   "recall": 1,
   "precision": 1,
   "falseBlocks": 0,
