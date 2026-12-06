@@ -4,6 +4,7 @@ import { execFileSync } from "node:child_process";
 import { mkdtempSync, writeFileSync, mkdirSync } from "node:fs";
 import { tmpdir } from "node:os";
 import { join } from "node:path";
+import { fileURLToPath } from "node:url";
 import { lanePlan } from "../lib/lane.mjs";
 
 test("lane A: docs only runs lint and typecheck, no tests, no build, no CodeQL", () => {
@@ -37,7 +38,7 @@ test("gel lane reads the git diff and writes the plan to GITHUB_OUTPUT", () => {
   const base = git("rev-parse", "HEAD");
   writeFileSync(join(dir, "README.md"), "b\n"); git("commit", "-qam", "b");
   const out = join(dir, "out.txt");
-  const bin = new URL("../bin/gel.mjs", import.meta.url).pathname;
+  const bin = fileURLToPath(new URL("../bin/gel.mjs", import.meta.url));
   const run = () => JSON.parse(execFileSync(process.execPath, [bin, "lane", "--root", dir, "--base", base, "--json"], { encoding: "utf8", env: { ...process.env, GITHUB_OUTPUT: out } }));
   assert.equal(run().lane, "A");
   mkdirSync(join(dir, "src")); writeFileSync(join(dir, "src/app.js"), "x\n"); git("add", "."); git("commit", "-qm", "c");

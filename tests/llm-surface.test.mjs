@@ -3,6 +3,7 @@ import assert from "node:assert/strict";
 import { readFileSync, mkdtempSync, mkdirSync, writeFileSync, rmSync } from "node:fs";
 import { tmpdir } from "node:os";
 import { join, dirname } from "node:path";
+import { fileURLToPath } from "node:url";
 import { execFileSync } from "node:child_process";
 import { run, inventory, toInventory } from "../guards/llm-surface/index.mjs";
 
@@ -95,7 +96,7 @@ test("gel llm-surface --write saves the inventory and a second run is clean", ()
   try {
     mkdirSync(join(root, "src"));
     writeFileSync(join(root, "src/a.js"), CODE());
-    const gel = (...a) => execFileSync("node", [new URL("../bin/gel.mjs", import.meta.url).pathname, ...a, "--root", root], { encoding: "utf8", stdio: ["ignore", "pipe", "pipe"] });
+    const gel = (...a) => execFileSync(process.execPath, [fileURLToPath(new URL("../bin/gel.mjs", import.meta.url)), ...a, "--root", root], { encoding: "utf8", stdio: ["ignore", "pipe", "pipe"] });
     assert.match(gel("llm-surface", "--write"), /1 prompts, 1 inputs, 1 model calls, 1 answer sinks; 0 findings/);
     const saved = JSON.parse(readFileSync(join(root, "docs/llm-surface.json"), "utf8"));
     assert.equal(saved.entries.length, 4);
