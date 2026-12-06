@@ -166,7 +166,7 @@ Each guard has `guards/<name>/cases.json`, labelled good and bad. `node bin/gel.
 ## What GEL does not do
 
 - It does not replace a code scanner, dependency review or a test suite. It checks the repo and PR facts those tools do not look at.
-- It reads files and PR metadata. The guards themselves never run your code, and GEL cannot judge whether a change is correct in general. The opt-in `gel verify` and `gel perf` steps do run the build, the tests and the benchmark you name in `docs/gel.json`, and `change-verified` then asks the one question a machine can answer: do the tests notice this change.
+- It reads files and PR metadata. The guards themselves never run your code, and GEL cannot judge whether a change is correct in general. The opt-in `gel verify` and `gel perf` steps do run the build, the tests and the benchmark you name in `docs/gel.json`, and `change-verified` then asks the one question a machine can answer: do the tests notice this change. On Windows these commands use the POSIX shell from a standard Git for Windows installation.
 - It never promotes a guard to `block` on its own. A person edits `docs/gel.json`, and that edit is lane C.
 - The five-second and phone-input guards read a committed browser measurement, because layout cannot be read from source.
 
