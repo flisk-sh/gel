@@ -1,14 +1,35 @@
 {
   "mode": "block",
-  "guards": { "north-star": "block", "sonar-patterns": "report", "install-ignore-scripts": "report", "curl-https-only": "report", "log-injection": "report", "workflow-checkout-safety": "report", "llm-surface": "report", "grasp": "report", "repo-health": "report", "status-declared": "report", "dependabot-config": "report", "product-brief": "report", "public-env-secrets": "report", "seo-meta": "report", "site-files": "report" },
+  "guards": {
+    "north-star": "block",
+    "sonar-patterns": "report",
+    "install-ignore-scripts": "report",
+    "curl-https-only": "report",
+    "log-injection": "report",
+    "workflow-checkout-safety": "report",
+    "llm-surface": "report",
+    "grasp": "report",
+    "repo-health": "block",
+    "status-declared": "block",
+    "dependabot-config": "block",
+    "product-brief": "report",
+    "public-env-secrets": "report",
+    "seo-meta": "report",
+    "site-files": "report"
+  },
   "north_star": {
     "metric": "planted defects GEL catches (keys, unpinned actions, open workflow tokens, dead links, false 'all green' claims), hard cases included, on 30 public repos",
     "baseline": "the same repos' own CI, counted generously (any named tool counts as catching every defect of its kind)",
-    "target": { "ratio": 5, "better": "higher" },
+    "target": {
+      "ratio": 5,
+      "better": "higher"
+    },
     "result": "docs/north-star/result.json",
     "evidence": "docs/north-star/README.md",
     "measure": "node bench/north-star.mjs --work ~/.gel-bench-work",
     "max_age_days": 90
   },
-  "ignore": ["**/cases.json"]
+  "ignore": [
+    "**/cases.json"
+  ]
 }
