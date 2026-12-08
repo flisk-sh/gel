@@ -516,6 +516,8 @@ async function main() {
   }
   const blocked = results.filter((r) => !r.pass && r.level === "block");
   const record = {
+    // what CI inputs changed: they can come from a repo or org variable, so no commit shows them
+    ...(cfg.inputs && { inputs: cfg.inputs }),
     ts: new Date().toISOString(),
     repo: process.env.GITHUB_REPOSITORY ?? null,
     sha: process.env.GITHUB_SHA ?? null,

@@ -50,7 +50,7 @@ test("block, report and off win over the file, config and mode report", () => {
 test("the report names every changed guard and marks the lowered ones", () => {
   const { inputs } = loadConfig(repo({ mode: "block" }), { GEL_OFF: "dead-links", GEL_CONFIG: '{"ignore":["a"]}' });
   assert.deepEqual(inputs.changes, [{ guard: "dead-links", from: "block", to: "off", lowered: true }]);
-  assert.deepEqual(inputsReport(inputs), ["CI inputs applied: off, config (ignore)", "- dead-links: block -> off (LOWERED)"]);
+  assert.deepEqual(inputsReport(inputs), ["CI inputs applied: off, config (ignore)", "", '    {"ignore":["a"]}', "", "- dead-links: block -> off (LOWERED)"]);
   const raised = loadConfig(repo(null), { GEL_BLOCK: "grasp" }).inputs;
   assert.deepEqual(raised.changes, [{ guard: "grasp", from: "report", to: "block", lowered: false }]);
 });
@@ -71,6 +71,8 @@ for (const [name, env, message] of [
   ["bad config mode", { GEL_CONFIG: '{"mode":"strict"}' }, /"mode" in the config input/],
   ["guards not an object", { GEL_CONFIG: '{"guards":["grasp"]}' }, /must be an object/],
   ["unknown config guard", { GEL_CONFIG: '{"guards":{"grap":"off"}}' }, /unknown guard "grap"/],
+  ["ignore not an array", { GEL_CONFIG: '{"ignore":".github/**"}' }, /"ignore" in the config input must be an array/],
+  ["ignore with a non-string", { GEL_CONFIG: '{"ignore":[1]}' }, /"ignore" in the config input must be an array/],
   ["bad level", { GEL_CONFIG: '{"guards":{"grasp":"warn"}}' }, /has level "warn"/],
 ]) {
   test(`fails loudly: ${name}`, () => {
@@ -112,3 +114,33 @@ for (const file of ["action.yml", ".github/workflows/gel.yml"]) {
     for (const line of text.split("\n").filter((l) => /\$\{\{\s*inputs\.(mode|block|report|off|config)\b/.test(l))) assert.match(line, /^\s+(GEL_[A-Z]+|if): /);
   });
 }
+
+test("the run record keeps the inputs, the config values and the level changes", () => {
+  const root = repo(null);
+  const record = (env) => {
+    const file = join(mkdtempSync(join(tmpdir(), "gel-rec-")), "r.jsonl");
+    cli("bin/gel.mjs", ["run", "--root", ".", "--record", file], root, env);
+    return JSON.parse(readFileSync(file, "utf8"));
+  };
+  assert.deepEqual(record({ GEL_OFF: "secret-scan", GEL_CONFIG: '{"ignore":["**"]}' }).inputs, {
+    applied: ["off", "config"], levels: { "secret-scan": "off" }, config: { ignore: ["**"] },
+    changes: [{ guard: "secret-scan", from: "block", to: "off", lowered: true }],
+  });
+  assert.equal("inputs" in record({}), false);
+});
+
+test("a config input that changes no level still shows its values", () => {
+  const r = cli("bin/gel.mjs", ["run", "--root", "."], repo(null), { GEL_CONFIG: '{"ignore":["**"]}' });
+  assert.match(r.stdout, /^ {4}\{"ignore":\["\*\*"\]\}$/m);
+  assert.match(r.stdout, /no guard level differs .*can still weaken/);
+});
+
+test("asking for block in the config input never lowers a default-blocking guard", () => {
+  const env = { GEL_CONFIG: '{"guards":{"pinned-actions":"block","secret-scan":"block"}}' };
+  for (const file of [null, { guards: { "secret-scan": "report" } }]) {
+    const cfg = loadConfig(repo(file), env);
+    assert.deepEqual([cfg.guards["pinned-actions"], cfg.guards["secret-scan"]], ["block", "block"]);
+    assert.deepEqual(cfg.inputs.changes.filter((c) => c.lowered), []);
+  }
+  assert.equal(loadConfig(repo({ mode: "report" }), env).guards["secret-scan"], "report");
+});

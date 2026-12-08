@@ -1,6 +1,7 @@
+import { readFileSync } from "node:fs";
 import { test } from "node:test";
 import assert from "node:assert/strict";
-import { bumpPin, pinsIn, reportNewGuards, guardNamesIn, parseMax, DEFAULT_MAX, prAlreadyCurrent, allChecksGreen, canMergeGreen, autoMergeWithFallback, callerInputs } from "../lib/bump-pin.mjs";
+import { bumpPin, pinsIn, reportNewGuards, guardNamesIn, parseMax, DEFAULT_MAX, prAlreadyCurrent, allChecksGreen, canMergeGreen, autoMergeWithFallback, callerInputs, readsInputs } from "../lib/bump-pin.mjs";
 
 test("a bump lists as report every guard that would start blocking, and nothing else", () => {
   const cfg = JSON.stringify({ mode: "block", guards: { "secret-scan": "block", "repo-health": "block" } }, null, 2);
@@ -157,4 +158,26 @@ test("mode block from the caller's inputs also keeps new guards as warnings", ()
   assert.equal(reportNewGuards(null, target, old, [{ gel_ref: OLD }]), null);
   const fresh = reportNewGuards(null, ["grasp", "status-declared", "north-star"], [{ guards: ["status-declared", "north-star"], unlistedBlocks: true }], [{ mode: "block" }]);
   assert.deepEqual(JSON.parse(fresh.text), { guards: { grasp: "report", "status-declared": "report", "north-star": "report" } });
+});
+
+test("a caller's mode block never lists a default-blocking guard of the old pin as report", () => {
+  const guards = ["secret-scan", "pinned-actions", "grasp", "legal-pages"];
+  const out = reportNewGuards(null, guards, [{ guards: ["secret-scan", "pinned-actions", "grasp"], unlistedBlocks: false }], [{ mode: "block" }]);
+  assert.deepEqual(out.added.filter((g) => ["secret-scan", "pinned-actions"].includes(g)), []);
+  // legal-pages did not run at the old pin, so it starts as a warning
+  assert.deepEqual(["grasp", "legal-pages"].filter((g) => out.added.includes(g)), ["grasp", "legal-pages"]);
+});
+
+test("an old pin that ignored inputs did not block unlisted guards for a caller's mode", () => {
+  const guards = ["secret-scan", "grasp"];
+  const old = (readsInputs) => [{ guards, unlistedBlocks: true, readsInputs }];
+  assert.deepEqual(reportNewGuards(null, guards, old(false), [{ mode: "block" }]).added, ["grasp"]);
+  assert.equal(reportNewGuards(null, guards, old(true), [{ mode: "block" }]), null);
+  // the file's own mode did apply there
+  assert.equal(reportNewGuards('{"mode":"block"}', guards, old(false), [{ mode: "block" }]), null);
+});
+
+test("readsInputs tells an engine with CI inputs from an older one", () => {
+  assert.equal(readsInputs(readFileSync(new URL("../lib/config.mjs", import.meta.url), "utf8")), true);
+  assert.equal(readsInputs("export const DEFAULT_BLOCK = [];"), false);
 });

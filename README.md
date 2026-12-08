@@ -60,9 +60,9 @@ The action and the reusable workflow take the same optional inputs, so a repo ca
 ```
 
 - Order: `config` is merged over the file (objects merge key by key, arrays and single values replace), then `mode` replaces the mode, then `block`, `report` and `off` set those guards. The three lists win over everything, including `"mode": "report"`.
-- `config` follows the same level rules as the file. Without a `mode`, a guard listed as `"block"` under `"guards"` only reports, so set `mode` too or use the `block` input.
+- `config` follows the same level rules as the file. Without a `mode`, a guard listed as `"block"` under `"guards"` only reports (except the guards that block by default, which keep blocking), so set `mode` too or use the `block` input.
 - The run fails on an unknown guard name or `config` key, a guard in two lists, a bad mode or level, or a `config` that is not a JSON object.
-- The run prints which inputs apply and every guard whose level differs from what the file alone gives, marking the lowered ones.
+- The run prints which inputs apply, the whole `config` value, and every guard whose level differs from what the file alone gives, marking the lowered ones. The run record keeps the same under `inputs`.
 - **The pinned commit must contain this feature, in both `uses` and `gel_ref`.** An older engine ignores the inputs without a word.
 - Locally the same settings are the env vars `GEL_MODE`, `GEL_BLOCK`, `GEL_REPORT`, `GEL_OFF` and `GEL_CONFIG`.
 
