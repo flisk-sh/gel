@@ -12,7 +12,7 @@
 // --wait: when the newest main commit's own checks are still running, wait for them (up to 20 minutes) instead of passing over it.
 import { execFileSync } from "node:child_process";
 import { existsSync } from "node:fs";
-import { bumpPin, pinsIn, reportNewGuards, guardNamesIn, parseMax, prAlreadyCurrent, canMergeGreen, autoMergeWithFallback } from "../lib/bump-pin.mjs";
+import { bumpPin, pinsIn, reportNewGuards, callerInputs, guardNamesIn, parseMax, prAlreadyCurrent, canMergeGreen, autoMergeWithFallback } from "../lib/bump-pin.mjs";
 
 const argv = process.argv.slice(2);
 const opt = (k) => { const i = argv.indexOf(`--${k}`); return i >= 0 ? argv[i + 1] : undefined; };
@@ -146,8 +146,10 @@ for (const r of repos) {
     if (!pins.length || (pins.length === 1 && pins[0] === target)) { tally.skip++; console.log(`skip  ${repo} (${pins.length ? "on target" : "no pin"})`); continue; }
     const next = bumpPin(text, target, version);
     let cfgFile = null;
-    try { cfgFile = api(`repos/${repo}/contents/docs/gel.json?ref=${base}`); } catch { /* no gel.json: mode report, nothing blocks */ }
-    const cfgNext = cfgFile ? reportNewGuards(Buffer.from(cfgFile.content, "base64").toString("utf8"), targetGuards, pins.map(infoAt)) : null;
+    // only "not found" means there is no file; any other error must not end in a fresh file over the repo's own
+    try { cfgFile = api(`repos/${repo}/contents/docs/gel.json?ref=${base}`); } catch (e) { if (!/404|Not Found/.test(String(e.stderr ?? e.message))) throw e; }
+    const cfgText = cfgFile ? Buffer.from(cfgFile.content, "base64").toString("utf8") : null;
+    const cfgNext = reportNewGuards(cfgText, targetGuards, pins.map(infoAt), callerInputs(text));
     const note = cfgNext ? ` (+report: ${cfgNext.added.join(", ")})` : "";
     // a bump PR already on the target with auto-merge on needs nothing: no commit, no API calls, no place under --max
     if (apply) {

@@ -9,7 +9,7 @@ Every flisk-sh repo pins GEL to a commit SHA in `.github/workflows/gel.yml`. The
 - Every run also heals the open bump PRs: it turns on auto-merge on any that lack it and re-runs checks that were cancelled (a busy org cancels queued runs, and a cancelled required check blocks auto-merge for good). A check that failed is left alone: it is a real finding in that repo.
 - One run opens or moves at most 25 PRs (`--max N`, `--max all` for no cap); the daily run and the next push continue where it left off. A repo whose bump PR is already on the target with auto-merge on is skipped and does not count against the cap.
 - Where auto-merge cannot be turned on even after the setting retry, the script merges the bump PR directly once every check on its head commit is green and it has no conflict. The run summary lists those repos under "Merged directly where auto-merge is unavailable".
-- In a repo with `"mode": "block"`, guards new to it are listed in `docs/gel.json` as `"report"`, so a bump does not turn CI red by itself.
+- In a repo with `"mode": "block"`, guards new to it are listed in `docs/gel.json` as `"report"`, so a bump does not turn CI red by itself. The same holds when `mode` comes from the caller's `with:` inputs.
 
 To bump now, dispatch the workflow instead of opening PRs yourself:
 

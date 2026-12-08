@@ -40,6 +40,32 @@ jobs:
     with: { gel_ref: v1.12.0 }
 ```
 
+### Settings from CI inputs
+
+The action and the reusable workflow take the same optional inputs, so a repo can set GEL up without `docs/gel.json`, or change it for one workflow:
+
+| Input | Value |
+| --- | --- |
+| `mode` | `report` or `block`; overrides `mode` in the file |
+| `block`, `report`, `off` | guard names, separated by commas, spaces or newlines |
+| `config` | a JSON object with any `docs/gel.json` keys |
+
+```yaml
+    uses: flisk-sh/gel/.github/workflows/gel.yml@<sha>
+    with:
+      gel_ref: <sha>
+      mode: block
+      off: "dead-links, ice-score"
+      config: '{"ignore": ["vendor/**"]}'
+```
+
+- Order: `config` is merged over the file (objects merge key by key, arrays and single values replace), then `mode` replaces the mode, then `block`, `report` and `off` set those guards. The three lists win over everything, including `"mode": "report"`.
+- `config` follows the same level rules as the file. Without a `mode`, a guard listed as `"block"` under `"guards"` only reports, so set `mode` too or use the `block` input.
+- The run fails on an unknown guard name or `config` key, a guard in two lists, a bad mode or level, or a `config` that is not a JSON object.
+- The run prints which inputs apply and every guard whose level differs from what the file alone gives, marking the lowered ones.
+- **The pinned commit must contain this feature, in both `uses` and `gel_ref`.** An older engine ignores the inputs without a word.
+- Locally the same settings are the env vars `GEL_MODE`, `GEL_BLOCK`, `GEL_REPORT`, `GEL_OFF` and `GEL_CONFIG`.
+
 **Across an org**, one pull request per repo (needs `gh` signed in):
 
 ```bash
@@ -114,7 +140,7 @@ The exact rules, options and edge cases for all 34 guards are in [docs/guards.md
 
 ## Configure
 
-Optional. GEL runs on any repo without a config file, with every guard in `report` mode. To tune a guard or promote it to `block`, add `docs/gel.json`:
+Optional. GEL runs on any repo without a config file, with every guard in `report` mode. To tune a guard or promote it to `block`, add `docs/gel.json` (or pass [CI inputs](#settings-from-ci-inputs)):
 
 ```json
 {

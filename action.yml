@@ -14,6 +14,26 @@ inputs:
     description: File to append the JSON run record to
     required: false
     default: gel-record.jsonl
+  mode:
+    description: '"report" or "block"; overrides "mode" in docs/gel.json'
+    required: false
+    default: ""
+  block:
+    description: 'Guards that must block, separated by commas, spaces or newlines'
+    required: false
+    default: ""
+  report:
+    description: 'Guards that only report, separated by commas, spaces or newlines'
+    required: false
+    default: ""
+  off:
+    description: 'Guards that do not run, separated by commas, spaces or newlines'
+    required: false
+    default: ""
+  config:
+    description: 'JSON object with any docs/gel.json keys, merged over the file'
+    required: false
+    default: ""
 
 outputs:
   lane:
@@ -28,6 +48,11 @@ runs:
       shell: bash
       env:
         GITHUB_TOKEN: ${{ github.token }}
+        GEL_MODE: ${{ inputs.mode }}
+        GEL_BLOCK: ${{ inputs.block }}
+        GEL_REPORT: ${{ inputs.report }}
+        GEL_OFF: ${{ inputs.off }}
+        GEL_CONFIG: ${{ inputs.config }}
       run: node "$GITHUB_ACTION_PATH/bin/gel-ctx.mjs" "$RUNNER_TEMP/gel-ctx.json"
     - name: Run guards
       id: run
@@ -38,6 +63,11 @@ runs:
         PUSH_BEFORE: ${{ github.event.before }}
         ON_DEFAULT: ${{ github.ref == format('refs/heads/{0}', github.event.repository.default_branch) }}
         RECORD: ${{ inputs.record }}
+        GEL_MODE: ${{ inputs.mode }}
+        GEL_BLOCK: ${{ inputs.block }}
+        GEL_REPORT: ${{ inputs.report }}
+        GEL_OFF: ${{ inputs.off }}
+        GEL_CONFIG: ${{ inputs.config }}
       run: |
         # a push to the default branch scans the whole tree, so the record says whether main is clean
         [ "$ON_DEFAULT" = true ] && [ -z "$PR_BASE" ] && PUSH_BEFORE=""

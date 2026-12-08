@@ -1,6 +1,6 @@
 import { test } from "node:test";
 import assert from "node:assert/strict";
-import { bumpPin, pinsIn, reportNewGuards, guardNamesIn, parseMax, DEFAULT_MAX, prAlreadyCurrent, allChecksGreen, canMergeGreen, autoMergeWithFallback } from "../lib/bump-pin.mjs";
+import { bumpPin, pinsIn, reportNewGuards, guardNamesIn, parseMax, DEFAULT_MAX, prAlreadyCurrent, allChecksGreen, canMergeGreen, autoMergeWithFallback, callerInputs } from "../lib/bump-pin.mjs";
 
 test("a bump lists as report every guard that would start blocking, and nothing else", () => {
   const cfg = JSON.stringify({ mode: "block", guards: { "secret-scan": "block", "repo-health": "block" } }, null, 2);
@@ -135,4 +135,26 @@ test("the setting call fails, or another error: falls through to merge green", (
 test("a merge that throws is manual", () => {
   const f = fake([NOT_ALLOWED, NOT_ALLOWED], { merge: () => { throw Object.assign(new Error("x"), { stderr: "merge refused\nmore" }); } });
   assert.deepEqual(autoMergeWithFallback(f.deps), { outcome: "manual", err: "merge refused" });
+});
+
+test("a caller with CI inputs in `with:` still has both pins moved and its inputs kept", () => {
+  const line = (sha) => `jobs:\n  gel:\n    uses: flisk-sh/gel/.github/workflows/gel.yml@${sha} # main ${sha.slice(0, 7)}\n    with: { gel_ref: ${sha}, mode: block, off: "dead-links, ice-score", config: '{"ignore":["a/**"]}' }\n`;
+  const block = (sha) => `jobs:\n  gel:\n    uses: flisk-sh/gel/.github/workflows/gel.yml@${sha} # main ${sha.slice(0, 7)}\n    with:\n      mode: block\n      off: |\n        dead-links\n        ice-score\n      config: '{"ignore":["a/**"]}'\n      gel_ref: ${sha}\n`;
+  for (const form of [line, block]) {
+    assert.equal(bumpPin(form(OLD), NEW), form(NEW));
+    assert.deepEqual(pinsIn(form(OLD)), [OLD]);
+    assert.equal(callerInputs(form(OLD))[0].mode, "block");
+  }
+});
+
+test("mode block from the caller's inputs also keeps new guards as warnings", () => {
+  const old = [{ guards: [], unlistedBlocks: true }];
+  const target = ["grasp", "north-star"];
+  assert.deepEqual(reportNewGuards("{}", target, old, [{ mode: "block" }]).added, target);
+  assert.deepEqual(reportNewGuards("{}", target, old, [{ config: '{"mode":"block"}' }]).added, target);
+  assert.deepEqual(reportNewGuards("{}", target, old, [{ mode: "${{ vars.GEL }}" }]).added, target);
+  assert.equal(reportNewGuards('{"mode":"block"}', target, old, [{ mode: "report" }]), null);
+  assert.equal(reportNewGuards(null, target, old, [{ gel_ref: OLD }]), null);
+  const fresh = reportNewGuards(null, ["grasp", "status-declared", "north-star"], [{ guards: ["status-declared", "north-star"], unlistedBlocks: true }], [{ mode: "block" }]);
+  assert.deepEqual(JSON.parse(fresh.text), { guards: { grasp: "report", "status-declared": "report", "north-star": "report" } });
 });
