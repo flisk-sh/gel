@@ -1,5 +1,7 @@
 {
   "mode": "block",
+  "status": "production",
+  "owner": "@odykyi",
   "guards": {
     "north-star": "block",
     "sonar-patterns": "report",
