@@ -43,6 +43,30 @@ test("a spec served from source counts as published", () => {
   assert.equal(res.pass, true);
 });
 
+const routesAnApi = (files) => grade(files).findings.some((f) => /publishes no OpenAPI spec/.test(f.message));
+
+test("a path string with no routing is not an API", () => {
+  for (const text of [
+    "const HEALTH = '/v1/models';\nspec.health = HEALTH;\n",
+    "axios.get('/api/x', { params });\n",
+    "const u = ok ? '/v1/a' : '/v1/b';\n",
+    "const c = { health: '/v1/models' };\nstart(c.health);\n",
+  ]) assert.equal(routesAnApi({ "src/a.ts": text }), false, text);
+});
+
+test("every usual way to route a path is an API", () => {
+  for (const text of [
+    "app.use('/api/', router);\n",
+    "app.route('/api/x').get(h);\n",
+    "fastify.route({ method: 'GET', url: '/v1/x', handler: h });\n",
+    "new URLPattern({ pathname: '/v1/:id' });\n",
+    "@Controller('/api/x')\nclass A {}\n",
+    "if (['/api/a', '/api/b'].includes(path)) go();\n",
+    "const P = { pods: '/v1/pods' };\nif (path === P.pods) go();\n",
+  ]) assert.equal(routesAnApi({ "src/a.ts": text }), true, text);
+  assert.equal(routesAnApi({ "src/app/api/x/route.ts": "const next = '/api/x/';\nexport const GET = h;\n" }), true);
+});
+
 test("bench scripts are not mistaken for API routes", () => {
   const res = grade({
     "scripts/bench.mjs": "fetch('https://fleet.flisk.si/v1/pods');\n",
