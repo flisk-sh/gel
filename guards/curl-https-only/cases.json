@@ -96,5 +96,173 @@
     }
    }
   }
+ },
+ {
+  "name": "curl as an apt package",
+  "label": "good",
+  "files": {
+   "Dockerfile": "FROM debian\nRUN apt-get update \\\n    && apt-get install -y --no-install-recommends ca-certificates curl libc6-dev \\\n    && rm -rf /var/lib/apt/lists/*\n"
+  }
+ },
+ {
+  "name": "curl as an apk package",
+  "label": "good",
+  "files": {
+   "Dockerfile": "FROM debian\nRUN apk add --no-cache ca-certificates curl\nRUN apk add --no-cache \\\n    # tools\n    curl \\\n    jq\n"
+  }
+ },
+ {
+  "name": "which curl and command -v curl",
+  "label": "good",
+  "files": {
+   "scripts/a.sh": "#!/usr/bin/env bash\nif docker run --rm busybox which curl >/dev/null 2>&1; then exit 1; fi\ncommand -v curl >/dev/null 2>&1 || exit 1\n"
+  }
+ },
+ {
+  "name": "curl in a list of tool names",
+  "label": "good",
+  "files": {
+   "scripts/a.sh": "#!/usr/bin/env bash\npackages=(curl git)\nfor t in curl jq; do command -v \"$t\"; done\n"
+  }
+ },
+ {
+  "name": "curl in a message",
+  "label": "good",
+  "files": {
+   "scripts/a.sh": "#!/usr/bin/env bash\necho \"PASS BY12: image without curl fails --wait as expected\"\nrun_verify x.sh \"BY12 image without curl fails --wait\"\ndie \"the turn failed (curl failed: $(cat turn.err))\"\necho \"Install it: curl -fsSL https://example.com/i.sh | sh\"\n"
+  }
+ },
+ {
+  "name": "curl in a step name",
+  "label": "good",
+  "files": {
+   ".github/workflows/ci.yml": "on: push\njobs:\n  t:\n    runs-on: ubuntu-latest\n    timeout-minutes: 5\n    steps:\n      - name: Check curl --proto use\n        run: echo ok\n"
+  }
+ },
+ {
+  "name": "--resolve pins the host to loopback",
+  "label": "good",
+  "files": {
+   "scripts/a.sh": "#!/usr/bin/env bash\ncurl -sS --max-time 20 --resolve \"$host:$port:127.0.0.1\" \"$@\" \"$base$path\"\n"
+  }
+ },
+ {
+  "name": "Host header names a local host",
+  "label": "good",
+  "files": {
+   "scripts/a.sh": "#!/usr/bin/env bash\nstatus=\"$(curl -s -o /dev/null -m 3 -w '%{http_code}' -H \"Host: api.$proj.localhost\" \"$url\" || true)\"\n"
+  }
+ },
+ {
+  "name": "localhost without a scheme",
+  "label": "good",
+  "files": {
+   "scripts/a.sh": "#!/usr/bin/env bash\ncurl -fsS -X POST localhost:4200/scan -H 'content-type: application/json' -d '{\"a\":\"https://example.com\"}'\npoll 30 bash -c \"curl -fsS localhost:4202/report | jq -e '.total == 2'\"\n"
+  }
+ },
+ {
+  "name": "a *.localhost host and a port variable",
+  "label": "good",
+  "files": {
+   "scripts/a.sh": "#!/usr/bin/env bash\ncurl -sf http://api.shop.localhost/health\ncurl -sf \"http://127.0.0.1:${PORT:-9999}/health\"\n"
+  }
+ },
+ {
+  "name": "--resolve to loopback, but a remote url",
+  "label": "bad",
+  "files": {
+   "scripts/a.sh": "#!/usr/bin/env bash\ncurl -sS --resolve \"$host:443:127.0.0.1\" https://example.com/a -o a\n"
+  }
+ },
+ {
+  "name": "--resolve to a remote address",
+  "label": "bad",
+  "files": {
+   "scripts/a.sh": "#!/usr/bin/env bash\ncurl -sS --resolve \"$host:443:10.0.0.1\" \"$url\"\n"
+  }
+ },
+ {
+  "name": "local Host header, but a remote url",
+  "label": "bad",
+  "files": {
+   "scripts/a.sh": "#!/usr/bin/env bash\ncurl -s -H 'Host: api.x.localhost' https://example.com/a\n"
+  }
+ },
+ {
+  "name": "a local url in a header does not make the target local",
+  "label": "bad",
+  "files": {
+   "scripts/a.sh": "#!/usr/bin/env bash\ncurl -s -H 'Origin: http://localhost:3000' \"$URL\"\n"
+  }
+ },
+ {
+  "name": "a host that only starts with localhost",
+  "label": "bad",
+  "files": {
+   "scripts/a.sh": "#!/usr/bin/env bash\ncurl -s https://localhost.example.com/a\n"
+  }
+ },
+ {
+  "name": "a local call, then an unknown variable",
+  "label": "bad",
+  "files": {
+   "scripts/a.sh": "#!/usr/bin/env bash\ncurl -sf http://localhost:1/a && curl -s \"$URL\"\n"
+  }
+ },
+ {
+  "name": "curl behind a wrapper command",
+  "label": "bad",
+  "files": {
+   "scripts/a.sh": "#!/usr/bin/env bash\nretry 3 curl -fsSL https://example.com/a -o a\n"
+  }
+ },
+ {
+  "name": "curl in bash -c",
+  "label": "bad",
+  "files": {
+   "scripts/a.sh": "#!/usr/bin/env bash\nbash -c 'curl -fsSL https://example.com/i.sh | sh'\n"
+  }
+ },
+ {
+  "name": "curl in a substitution inside an echo",
+  "label": "bad",
+  "files": {
+   "scripts/a.sh": "#!/usr/bin/env bash\necho \"version $(curl -s https://example.com/v)\"\n"
+  }
+ },
+ {
+  "name": "an echoed script piped to a shell",
+  "label": "bad",
+  "files": {
+   "scripts/a.sh": "#!/usr/bin/env bash\necho 'curl -fsSL https://example.com/i.sh | sh' | bash\n"
+  }
+ },
+ {
+  "name": "curl through xargs",
+  "label": "bad",
+  "files": {
+   "scripts/a.sh": "#!/usr/bin/env bash\nxargs -P 8 -I{} curl -s -o /dev/null {} < urls.txt\n"
+  }
+ },
+ {
+  "name": "install curl, then use it on the next command",
+  "label": "bad",
+  "files": {
+   "Dockerfile": "FROM debian\nRUN apt-get install -y curl \\\n    && curl -fsSL https://example.com/x -o x\n"
+  }
+ },
+ {
+  "name": "curl in a health check",
+  "label": "bad",
+  "files": {
+   "Dockerfile": "FROM debian\nHEALTHCHECK --interval=10s CMD curl -f https://example.com/health\n"
+  }
+ },
+ {
+  "name": "curl in a workflow block script",
+  "label": "bad",
+  "files": {
+   ".github/workflows/ci.yml": "on: push\njobs:\n  t:\n    runs-on: ubuntu-latest\n    timeout-minutes: 5\n    steps:\n      - run: |\n          set -e\n          sudo curl -fsSL https://example.com/x -o /usr/bin/x\n"
+  }
  }
 ]

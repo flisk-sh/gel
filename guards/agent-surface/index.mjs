@@ -19,7 +19,53 @@ const isSupport = (f) => /(^|\/)(?:tests?|__tests__|node_modules|dist|scripts|be
 const isBuild = (f) => /(^|\/)(?:_site|dist|build|coverage|vendor|node_modules)\//.test(f);
 const METHODS = ["get", "put", "post", "delete", "options", "head", "patch", "trace"];
 // A source file that routes /v1/... or /api/... is an API a client program calls. /mcp is left to agent-readiness.
-const API_ROUTE = /["'`]\/(?:v\d+|api)\//;
+// The path alone proves nothing (a CLI holds the health path of a service it starts, a page fetches its own API), so
+// the file must also route it: a comparison with the request path, a router call, a route table, or a file under
+// app/api or pages/api. A path kept in a constant counts where that constant is routed.
+const API_PATH = /["'`]\/(?:v\d+|api)\//;
+const re = String.raw; // \x60 below is a backtick
+const PATH_LITERAL = re`["'\x60]\/(?:v\d+|api)\/[^"'\x60\n]*["'\x60]`;
+const PATH_CONST = new RegExp(re`(export\s+)?\b(?:const|let|var)\s+([\w$]+)\s*(?::[^=\n]+)?=\s*${PATH_LITERAL}`, "g");
+const PATH_MEMBER = new RegExp(re`\b(\w+)\s*:\s*${PATH_LITERAL}`, "g");
+const HTTP_CLIENT = re`\b(?:axios|client|https?|ky|got|superagent|jQuery|request|fetcher|session)|\$`;
+const HTTP_METHOD = re`(?:["'\x60][A-Z]+["'\x60]\s*,\s*)?`;
+const ROUTE_FILE = /(^|\/)(?:app|pages)\/api\//;
+// `p` is the source of a pattern for the path: a literal, or the name of a constant that holds one.
+const routing = (p) => new RegExp([
+  // comparisons with the request path
+  re`[!=]==?\s*${p}`,
+  re`${p}\s*[!=]==?`,
+  re`\bcase\s+${p}`,
+  re`\.startsWith\(\s*${p}`,
+  re`\b(?:path|pathname|url)\.(?:includes|endsWith|match)\(\s*${p}`,
+  re`${p}[^\]\n]*\]\s*\.includes\(`,
+  // router calls: app.get(path, handler), app.use(path), route("GET", path), @Get(path)
+  re`(?<!${HTTP_CLIENT})\.(?:get|post|put|patch|delete|options|head|all|any)\(\s*${p}\s*,`,
+  re`\.(?:use|route|on|mount|basePath|register|group)\(\s*${HTTP_METHOD}\[?\s*${p}`,
+  re`(?<![.\w])(?:route|addRoute|defineRoute|createRoute|createFileRoute|Route)\(\s*${HTTP_METHOD}${p}`,
+  re`@(?:Controller|Get|Post|Put|Patch|Delete|All)\(\s*${p}`,
+  // route tables: { "/api/x": handler } (not a proxy target or a plain value), { method, path, handler }
+  re`(?:^|[{,])\s*(?:${p}|\[${p}\])\s*:(?!\s*(?:["'\x60\d]|(?:true|false|null)\b|\{\s*target\b))`,
+  re`\bpathname\s*:\s*${p}`,
+  re`\b(?:path|route|pattern)\s*:\s*${p}[^{}]*\b(?:method|handler|handle)\b`,
+  re`\bmethod\s*:[^{}]*\b(?:path|route|pattern)\s*:\s*${p}`,
+  re`\burl\s*:\s*${p}[^{}]*\bhandler\b`,
+].join("|"), "m");
+const ROUTES_LITERAL = routing(PATH_LITERAL);
+
+// The first source file that routes an API path, or undefined.
+function findApi(files, read) {
+  const src = files.filter((f) => SRC.test(f) && !isSupport(f));
+  const exported = src.flatMap((f) => [...(read(f) ?? "").matchAll(PATH_CONST)].filter((m) => m[1]).map((m) => m[2]));
+  return src.find((f) => {
+    const text = read(f) ?? "";
+    if (API_PATH.test(text) && (ROUTE_FILE.test(f) || ROUTES_LITERAL.test(text))) return true;
+    const consts = [...exported.filter((n) => text.includes(n)), ...[...text.matchAll(PATH_CONST)].map((m) => m[2])];
+    const names = [...new Set(consts)].map((n) => re`(?<![.\w$])${n.replace(/\$/g, "\\$&")}(?![\w$])`);
+    const members = [...new Set([...text.matchAll(PATH_MEMBER)].map((m) => m[1]))].map((n) => re`\b[\w$]+\.${n}\b`);
+    return names.length + members.length > 0 && routing(`(?:${[...names, ...members].join("|")})`).test(text);
+  });
+}
 const TRUST = {
   about: /(^|\/)about(?:[-_]us)?(?:\.(?:html?|md|mdx)|\/index\.html?)$/i,
   contact: /(^|\/)contact(?:[-_]us)?(?:\.(?:html?|md|mdx)|\/index\.html?)$/i,
@@ -72,9 +118,9 @@ export function run({ files, read }) {
   const llms = files.filter((f) => /(^|\/)llms(?:-full)?\.txt$/.test(f) && !isBuild(f));
   const linksSpec = llms.some((f) => /openapi|swagger/i.test(read(f) ?? ""))
     || src.some((f) => /\bopenapi\b/i.test(read(f) ?? ""));
+  const apiFile = findApi(files, read);
   if (!specs.length && !linksSpec) {
-    const api = files.filter((f) => SRC.test(f) && !isSupport(f)).find((f) => API_ROUTE.test(read(f) ?? ""));
-    if (api) add(api, "routes an API but publishes no OpenAPI spec (openapi.json) and llms.txt does not link one: agents cannot discover the API surface");
+    if (apiFile) add(apiFile, "routes an API but publishes no OpenAPI spec (openapi.json) and llms.txt does not link one: agents cannot discover the API surface");
   }
 
   // 2. An Organization in JSON-LD needs a contact and an address, or an agent cannot verify the business.
@@ -117,7 +163,6 @@ export function run({ files, read }) {
   }
 
   // 5. API errors must carry a machine-readable code and a hint, so an agent can act on them.
-  const apiFile = files.filter((f) => SRC.test(f) && !isSupport(f)).find((f) => API_ROUTE.test(read(f) ?? ""));
   if (apiFile) {
     const structured = src.some((f) => {
       const t = read(f) ?? "";

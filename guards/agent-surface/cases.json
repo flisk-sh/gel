@@ -101,5 +101,62 @@
    "about.md": "# About\n\nAcme makes publishing a folder one command. That is all.\n",
    "privacy.md": "# Privacy\n\nAcme stores the folder you publish and the time you published it, and nothing else. There is no account and no form. Visits are counted without cookies: the totals show which pages were read and which site sent the visitor. The site is served by a CDN that sees the visitor's IP address and browser details, as every CDN does. Links to other sites follow their own rules. Write to hi@acme.dev to ask what is stored about you or to have it removed.\n"
   }
+ },
+ {
+  "name": "a CLI holds the health path of a service it starts",
+  "label": "good",
+  "files": {
+   "cli/src/resource.ts": "// GET /v1/models works with every inference server.\nconst INFERENCE_HEALTH_PATH = \"/v1/models\";\nexport const spec = (o: Opts) => ({ health: o.health ?? INFERENCE_HEALTH_PATH });\n"
+  }
+ },
+ {
+  "name": "a page that calls an API but routes none",
+  "label": "good",
+  "files": {
+   "public/app.js": "const r = await fetch('/api/reports', { method: 'POST' });\nawait axios.post('/api/reports', body);\nconst s = await call('POST', '/v1/pods', { cpu: 2 });\n"
+  }
+ },
+ {
+  "name": "a dev proxy to an API elsewhere",
+  "label": "good",
+  "files": {
+   "vite.config.js": "export default { server: { proxy: { '/api/': 'http://localhost:3000' } } };\n"
+  }
+ },
+ {
+  "name": "a router call with no OpenAPI spec",
+  "label": "bad",
+  "files": {
+   "src/app.ts": "app.get(\"/api/products\", async (c) => c.json(await products()));\n"
+  }
+ },
+ {
+  "name": "a path constant compared with the request path",
+  "label": "bad",
+  "files": {
+   "src/index.ts": "const TRIAL_KEY_ROUTE = \"/v1/trial-key\";\nif (url.pathname === TRIAL_KEY_ROUTE) return trialKey(request);\n"
+  }
+ },
+ {
+  "name": "a path constant routed in another file",
+  "label": "bad",
+  "files": {
+   "src/paths.ts": "export const PODS = \"/v1/pods\";\n",
+   "src/index.ts": "import { PODS } from './paths';\nrouter.post(PODS, createPod);\n"
+  }
+ },
+ {
+  "name": "a route table",
+  "label": "bad",
+  "files": {
+   "src/app.ts": "const routes = {\n  \"/api/check\": async (url) => respond(await check(url)),\n};\n"
+  }
+ },
+ {
+  "name": "a switch on the request path",
+  "label": "bad",
+  "files": {
+   "src/index.js": "switch (path) {\n  case '/api/search': return search(q);\n}\n"
+  }
  }
 ]
