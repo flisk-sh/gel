@@ -14,7 +14,8 @@ export const name = "curl-https-only";
 
 const LOCAL_HOST = /^(?:(?:[^\s/]*\.)?localhost|127\.\d+\.\d+\.\d+|\[::1\]|0\.0\.0\.0)$/i;
 const LOOPBACK_PIN = /^[+-]?(.+):(?:127\.\d+\.\d+\.\d+|\[?::1\]?)$/;
-const ONLY_VARS = /^(?:\$\w+|\$\{[^}]*\}?|\$\(\)|\$[@*])+$/;
+// In this and in hostOf each character has one way to match, so a crafted line cannot make the match backtrack.
+const ONLY_VARS = /^(?:\$\w+|\$\{[^}]*\}+|\$\(\)|\$[@*])+$/;
 // Commands that take the word curl as data: package managers, lookups, searches and prints.
 const DATA = /^(?:apt|apt-get|aptitude|apk|yum|dnf|microdnf|zypper|pacman|brew|pip3?|conda|choco|winget|scoop|which|type|whereis|grep|egrep|rg|sed|echo|printf)$/;
 // Script helpers that print their text. Their quoted text is a message; `log curl -fsSL ...` still runs curl.
@@ -131,8 +132,8 @@ function parse(s) {
 // The host a target names, without scheme, user, port and path. `${VAR:-default}` is read as its default.
 function hostOf(target) {
   const t = target.replace(/^\$\{\w+:?-([^}]*)\}/, "$1").replace(/^[a-z][a-z0-9+.-]*:\/\//i, "");
-  const authority = /^(?:\$\{[^}]*\}|[^/?#])*/.exec(t)[0].replace(/^.*[^$]@/, "");
-  return /^(?:\$\{[^}]*\}|\[[^\]]*\]|[^:])*/.exec(authority)[0];
+  const authority = /^(?:\$\{[^}]*\}|\$(?!\{)|[^/?#$])*/.exec(t)[0].replace(/^.*[^$]@/, "");
+  return /^(?:\$\{[^}]*\}|\$(?!\{)|\[[^\]]*\]|[^:$[])*/.exec(authority)[0];
 }
 
 // The arguments of one curl call: is every target on this machine?

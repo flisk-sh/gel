@@ -41,6 +41,8 @@ test("a local target is not a hit, with or without a scheme", () => {
     "curl \"http://$name.localhost:81/\"",
     "curl \"${URL:-http://localhost:3000}/h\"",
     "curl --header=\"Host: a.localhost\" \"$url\"",
+    "curl -H 'Host: a.localhost' \"${{ env.URL }}/x\"",
+    "curl -H 'Host: a.localhost' \"${url%/}/x\"",
     "curl --resolve a.example:80:127.0.0.1 http://a.example/x",
   ]) assert.equal(hits(line), 0, line);
 });
@@ -61,4 +63,13 @@ test("a baselined file passes until it gets one more hit", () => {
   const grade = (body) => run({ files: ["a.sh"], cfg, read: () => `#!/bin/bash\n${body}` }).pass;
   assert.equal(grade("curl \"$A\"\n"), true);
   assert.equal(grade("curl \"$A\"\ncurl \"$B\"\n"), false);
+});
+
+test("a crafted target does not make the guard hang", () => {
+  for (const part of ["${{", "${a}", "${a", "$a", "[", "a@", "x:", "$("]) {
+    const start = performance.now();
+    hits(`curl "${part.repeat(500)}${"}".repeat(1000)}!x"`);
+    const ms = performance.now() - start;
+    assert.ok(ms < 1000, `${part} took ${Math.round(ms)} ms`);
+  }
 });

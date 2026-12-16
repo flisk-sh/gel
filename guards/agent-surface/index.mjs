@@ -61,7 +61,7 @@ function findApi(files, read) {
     const text = read(f) ?? "";
     if (API_PATH.test(text) && (ROUTE_FILE.test(f) || ROUTES_LITERAL.test(text))) return true;
     const consts = [...exported.filter((n) => text.includes(n)), ...[...text.matchAll(PATH_CONST)].map((m) => m[2])];
-    const names = [...new Set(consts)].map((n) => re`(?<![.\w$])${n.replace(/\$/g, "\\$&")}(?![\w$])`);
+    const names = [...new Set(consts)].map((n) => re`(?<![.\w$])${n.replace(/\W/g, "\\$&")}(?![\w$])`);
     const members = [...new Set([...text.matchAll(PATH_MEMBER)].map((m) => m[1]))].map((n) => re`\b[\w$]+\.${n}\b`);
     return names.length + members.length > 0 && routing(`(?:${[...names, ...members].join("|")})`).test(text);
   });
