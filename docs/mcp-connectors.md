@@ -8,7 +8,8 @@ A directory saying "cannot verify this MCP endpoint" does not mean the endpoint 
 
 1. Find the client it scans with. Tedix is open source ([tedix-hq/tedix](https://github.com/tedix-hq/tedix)): its scanner is `apps/api/src/lib/mcp-client-connect.ts`, built on `@modelcontextprotocol/client` with `versionNegotiation: { mode: "auto" }`, user agent `tedix-mcp-scanner/1.0`, and every GET answered locally with 405.
 2. Install that client at the same version (Tedix pins it in its root `package.json`) in a scratch folder and connect to `https://<host>/mcp`. Print each request's `MCP-Protocol-Version` and `Mcp-Method` headers and the status code, then call `listTools()`.
-3. If that connects and lists the tools, the server is fine. Look for the cause in the directory's data, not in the server.
+3. Also call every list the server advertises in `capabilities` (`resources/list`, `resources/templates/list`, `prompts/list`). Tedix reads each advertised list, and one that errors is recorded as a failed method even when `tools/list` works.
+4. If the connection, `tools/list` and every advertised list succeed, the transport and the lists are fine: look for the cause in the directory's data. This rules out only what the client checked. It says nothing about tool calls, rate limits under real traffic, or a WAF rule that treats the directory's IP addresses differently from yours.
 
 ## Read the status before the score
 
@@ -35,7 +36,9 @@ The parts the publisher controls:
 - **Endpoint health** (10 points): see the table above.
 - **Logo** (8 points): an https image URL (`.svg`, `.png`, ...). An icon URL that is a web page falls back to a Google favicon.
 
-A single-tool connector with good descriptions lands around 63/100 on Tedix once it has been scanned. That is the ceiling for a Claude-only listing until the directory imports more fields.
+Two more parts score without any work: **category** (5 points, set by the directory) and **freshness** (15 points while the listing was synced in the last 7 days).
+
+Tedix adds the eight parts, out of 125 (20 description, 20 example prompts, 15 keywords, 5 category, 20 tool metadata, 20 visual assets, 10 health, 15 freshness), and shows the share as the score out of 100. Before a scan, a Claude-only listing with one tool has 20 + 5 + 0 + 8 + 5 + 15 = 53 of 125, which shows as 42. After a healthy scan it has 20 + 5 + 16 + 8 + 10 + 15 = 74 of 125, about 59. With five or more described tools it is 78, about 62. That is the ceiling for a Claude-only listing until the directory imports more fields.
 
 ## Server behavior that passes every scanner we tested
 
