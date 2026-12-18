@@ -204,6 +204,8 @@ Each guard has `guards/<name>/cases.json`, labelled good and bad. `node bin/gel.
 
 [docs/loops.md](docs/loops.md) covers the parts that run around the guards: a scheduled north star measurement, per-guard precision and promote/demote advice, nightly fix PRs, the factory metrics, the [Cilytics](https://cilytics.flisk.si/) org view, and the release gate and deploy health workflows in [flisk-sh/.github](https://github.com/flisk-sh/.github).
 
+[docs/mcp-connectors.md](docs/mcp-connectors.md) covers MCP connectors: how to tell a broken endpoint from one a directory has not scanned yet, what a Claude-directory listing can score on Tedix, and the server behavior that passes every scanner we tested.
+
 ## Status
 
 Version v1.12.0, built and run by [flisk-sh](https://github.com/flisk-sh) on its own repos. It is not published to npm (`package.json` has `"private": true`); use it as an Action or from a clone. Releases: [GitHub releases](https://github.com/flisk-sh/gel/releases).
