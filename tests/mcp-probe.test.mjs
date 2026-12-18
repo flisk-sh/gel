@@ -1,6 +1,6 @@
 import { test } from "node:test";
 import assert from "node:assert/strict";
-import { probe, parseBody, wafOf, toolFacts } from "../lib/mcp-probe.mjs";
+import { probe, parseBody, wafOf, toolFacts, keyFor } from "../lib/mcp-probe.mjs";
 
 const TOOL = { name: "check_packages", title: "Check packages", description: "Use before installing dependencies: says whether each name exists.", inputSchema: { type: "object" }, annotations: { readOnlyHint: true } };
 // A fake MCP server: `opts` turns its faults on.
@@ -73,4 +73,22 @@ test("helpers read event streams, tell a WAF from the server, and summarise tool
   assert.equal(wafOf(403, "cloudflare", "Ray ID: 123"), "Cloudflare");
   assert.equal(wafOf(403, "cloudflare", '{"error":"forbidden"}'), undefined);
   assert.deepEqual(toolFacts([{ name: "a", description: " short ", annotations: { title: "A" } }]), [{ name: "a", title: "A", descriptionLength: 5, annotations: true, readOnlyHint: null }]);
+});
+
+test("a server behind a key gets the key from GEL_MCP_KEYS, and the result never holds it", async () => {
+  const url = "https://x.example/mcp";
+  const env = { GEL_MCP_KEYS: JSON.stringify({ [url]: "gelp_0123456789abcdef0123456789abcdef" }) };
+  assert.equal(keyFor(url, env), "gelp_0123456789abcdef0123456789abcdef");
+  assert.equal(keyFor("https://other/mcp", env), "");
+  assert.equal(keyFor(url, { GEL_MCP_KEYS: "not json" }), "");
+  const { fetchFn, calls } = server();
+  const gate = async (u, init) => init.headers.authorization === "Bearer gelp_0123456789abcdef0123456789abcdef" ? fetchFn(u, init) : new Response('{"error":"send Authorization"}', { status: 401 });
+  const r = await probe({ url, fetchFn: gate, key: keyFor(url, env) });
+  assert.equal(r.ok, true);
+  assert.equal(r.auth, "key");
+  assert.ok(calls.length > 0);
+  assert.doesNotMatch(JSON.stringify(r), /gelp_/);
+  const no = await probe({ url, fetchFn: gate, key: "" });
+  assert.equal(no.ok, false);
+  assert.equal(no.auth, "none");
 });

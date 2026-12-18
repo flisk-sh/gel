@@ -69,4 +69,6 @@ The rules above are the [`mcp-server` guard](guards.md). In a repo with an MCP s
 3. Each night the GEL autofix (`gel/fix-mcp-server`) probes again when the probe is a week old, takes out lists nothing answers, and has a model write missing tool titles, short descriptions and annotations. The PR merges itself once its checks are green, but only when step 1 and 2 are done and the probe got through `initialize`: otherwise GEL could not tell a broken fix from today's answer, so a person merges it.
 4. Each hour after a fix merges, `scripts/mcp-verify.mjs` waits for the deploy and probes the live server. If a step that passed now fails, it reverts the fix, merges the revert and files an issue, and GEL leaves that repo alone until a person closes the issue.
 
+A server whose `/mcp` needs a key: give it a probe key that answers the handshake and `tools/list` and refuses `tools/call`, so a leak shows only the public tool list. flisk-sh/secrets makes the key (`mcpProbeKeys` in its `targets.json`), puts it on the Worker, and writes `GEL_MCP_KEYS` (a JSON map of URL to key) in flisk-sh/gel. `gel mcp-probe` sends the key for its URL from that variable, and the result records `"auth": "key"` but never the key.
+
 Kill switch for all of it: the repository variable `GEL_PAUSE` set to `1` in flisk-sh/gel.

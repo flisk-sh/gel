@@ -123,6 +123,7 @@ jobs:
       - name: Fix and open PRs
         env:
           GH_TOKEN: ${{ steps.token.outputs.token }}
+          GEL_MCP_KEYS: ${{ secrets.GEL_MCP_KEYS }} # URL -> key for servers whose /mcp needs one, written by flisk-sh/secrets
           FLISK_INFERENCE_KEY: ${{ secrets.FLISK_INFERENCE_KEY }}
           ANTHROPIC_API_KEY: ${{ secrets.ANTHROPIC_API_KEY }}
           MAX: ${{ inputs.max || '5' }}
@@ -149,6 +150,7 @@ jobs:
       - name: Check merged MCP fixes on the live servers
         env:
           GH_TOKEN: ${{ steps.token.outputs.token }}
+          GEL_MCP_KEYS: ${{ secrets.GEL_MCP_KEYS }} # URL -> key for servers whose /mcp needs one, written by flisk-sh/secrets
           GEL_PAUSE: ${{ vars.GEL_PAUSE }}
           REPO: ${{ inputs.repo }}
           DRY: ${{ inputs.dry_run && '--dry-run' || '' }}
