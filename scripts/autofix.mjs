@@ -2,7 +2,7 @@
 // and open a PR only where the guards score the result better. No model judges anything; the guards decide.
 // Loops may not touch policy: the fixer edits only workflow and action files (bin/gel.mjs refuses anything else).
 //
-//   node scripts/autofix.mjs [--fixer pinned-actions|sonar-patterns] [--max 5] [--wip 3] [--repo owner/name] [--dry-run]
+//   node scripts/autofix.mjs [--fixer pinned-actions|sonar-patterns|crawl-trap|mcp-server] [--max 5] [--wip 3] [--repo owner/name] [--dry-run]
 // sonar-patterns rewrites `[ ]` to `[[ ]]` and bare `.sort()` calls (at most 15 files per PR) and lowers the frozen baseline in
 // docs/gel.json. It runs on every repo that has the guard, even when the baseline hides the hits from Cilytics.
 // Brakes: GEL_PAUSE=1 stops the run (kill switch); --wip caps how many loop PRs may be open at once across the org.
@@ -14,6 +14,7 @@ import { tmpdir } from "node:os";
 import { join, dirname } from "node:path";
 import { fileURLToPath } from "node:url";
 import { isPaused, budget } from "../lib/brakes.mjs";
+import { FIXERS, FIXER_NAMES, isFixer } from "../lib/fixers.mjs";
 
 const here = dirname(fileURLToPath(import.meta.url));
 const args = process.argv.slice(2);
@@ -21,7 +22,7 @@ const opt = (k, d) => { const i = args.indexOf(`--${k}`); return i >= 0 ? args[i
 const MAX = Number(opt("max", 5));
 const WIP = Number(opt("wip", 3));
 const FIXER = opt("fixer", "pinned-actions");
-if (!["pinned-actions", "sonar-patterns", "crawl-trap"].includes(FIXER)) { console.error(`unknown fixer ${FIXER}`); process.exit(2); }
+if (!isFixer(FIXER)) { console.error(`unknown fixer ${FIXER} (known: ${FIXER_NAMES.join(", ")})`); process.exit(2); }
 const BRANCH = `gel/fix-${FIXER}`;
 // gel-e2e keeps planted defects on purpose: Cilytics checks they stay visible (scripts/e2e-gel.mjs there)
 const SKIP = new Set(["gel-e2e"]);
@@ -30,9 +31,21 @@ const dry = args.includes("--dry-run") || !process.env.GH_TOKEN;
 const sh = (cmd, a, o = {}) => execFileSync(cmd, a, { encoding: "utf8", stdio: ["ignore", "pipe", "pipe"], ...o });
 const log = (s) => { console.log(s); if (process.env.GITHUB_STEP_SUMMARY) appendFileSync(process.env.GITHUB_STEP_SUMMARY, s + "\n"); };
 
+// mcp-server: the repos whose docs/gel.json declares "mcp_server", found by code search, plus those Cilytics shows with findings.
+// A repo new to GEL is not on Cilytics yet, so the search is what lets a pilot repo get its first fix.
+function declaredMcpRepos() {
+  try {
+    return [...new Set(JSON.parse(sh("gh", ["search", "code", "mcp_server", "--owner", "flisk-sh", "--filename", "gel.json", "--json", "repository", "--limit", "100"])).map((r) => r.repository.nameWithOwner))];
+  } catch { return []; }
+}
+
 async function candidates() {
   if (opt("repo")) return [opt("repo")];
   const d = await (await fetch(DATA)).json();
+  if (FIXER === "mcp-server") {
+    const shown = d.repos.filter((r) => !SKIP.has(r.name) && !r.archived && !r.fork && r.gel?.guards?.some((g) => g.guard === FIXER && g.findings > 0)).map((r) => `${d.org}/${r.name}`);
+    return [...new Set([...shown, ...declaredMcpRepos()])].filter((r) => !SKIP.has(r.split("/")[1]));
+  }
   return d.repos
     .filter((r) => !SKIP.has(r.name) && !r.archived && !r.fork && r.gel?.guards?.some((g) => g.guard === FIXER && (FIXER === "sonar-patterns" || g.findings > 0)))
     .sort((a, b) => b.gel.guards.find((g) => g.guard === FIXER).findings - a.gel.guards.find((g) => g.guard === FIXER).findings)
@@ -42,6 +55,19 @@ async function candidates() {
 const openPr = (repo) => {
   try { return sh("gh", ["pr", "list", "-R", repo, "--head", BRANCH, "--state", "open", "--json", "url", "-q", ".[0].url"]).trim(); } catch { return ""; }
 };
+
+/** True when the newest finished run of a deploy workflow on the default branch failed. */
+function deployRed(repo) {
+  try {
+    const runs = JSON.parse(sh("gh", ["run", "list", "-R", repo, "--branch", sh("gh", ["repo", "view", repo, "--json", "defaultBranchRef", "-q", ".defaultBranchRef.name"]).trim(), "--status", "completed", "--limit", "20", "--json", "workflowName,conclusion"]));
+    const deploy = runs.find((r) => /deploy|release|publish/i.test(r.workflowName));
+    return deploy ? deploy.conclusion === "failure" : false;
+  } catch { return false; }
+}
+
+function revertOpen(repo) {
+  try { return JSON.parse(sh("gh", ["issue", "list", "-R", repo, "--state", "open", "--search", "\"GEL reverted an MCP fix\" in:title", "--json", "number"])).length > 0; } catch { return false; }
+}
 
 let opened = 0;
 const settingTried = new Set();
@@ -74,6 +100,10 @@ for (const repo of repos) {
   if (opened >= allow) break;
   const existing = waiting.get(repo);
   if (existing) { log(`- ${repo}: already open ${existing}`); continue; }
+  // a fix that changes a live server waits while the repo cannot deploy: it would merge and never go live
+  if (FIXER === "mcp-server" && deployRed(repo)) { log(`- ${repo}: the last deploy on the default branch failed, no MCP fix until it is green`); continue; }
+  // scripts/mcp-verify.mjs reverted an earlier fix here and opened an issue: a person looks first
+  if (FIXER === "mcp-server" && revertOpen(repo)) { log(`- ${repo}: an open "GEL reverted an MCP fix" issue, no MCP fix until it is closed`); continue; }
   const dir = mkdtempSync(join(tmpdir(), "gel-fly-"));
   try {
     sh("gh", ["repo", "clone", repo, dir, "--", "-q", "--depth", "1"]);
@@ -85,24 +115,25 @@ for (const repo of repos) {
     if (dry) { log(`- ${repo}: would open a PR, ${b} -> ${a} findings in ${report.files.join(", ")}`); opened++; continue; }
     const g = (...a) => sh("git", ["-C", dir, ...a]);
     g("checkout", "-q", "-b", BRANCH);
-    const title = FIXER === "crawl-trap" ? `fix(robots): stop crawlers walking pages proxied from ${report.files.join(", ")}` : FIXER === "sonar-patterns" ? `fix(sonar): ${report.fixed} mechanical fixes in ${report.files.length} files (GEL)` : `ci: pin ${report.pinned} actions to commit SHAs`;
+    const title = FIXER === "mcp-server" ? `fix(mcp): ${report.fixed} MCP listing fixes from GEL (${b} -> ${a} findings)` : FIXER === "crawl-trap" ? `fix(robots): stop crawlers walking pages proxied from ${report.files.join(", ")}` : FIXER === "sonar-patterns" ? `fix(sonar): ${report.fixed} mechanical fixes in ${report.files.length} files (GEL)` : `ci: pin ${report.pinned} actions to commit SHAs`;
     g("add", "--", ...report.files);
     g("-c", "user.name=GEL autofix", "-c", "user.email=noreply@flisk.sh", "commit", "-q", "-s", "-m",
       `${title}\n\nOpened by the GEL autofix (flisk-sh/gel scripts/autofix.mjs). The ${FIXER}\nguard went from ${b} to ${a} findings and no other guard rose.`);
     // No PR is open on BRANCH here (openPr above), so a branch of that name on the remote is the leftover of a merged or closed PR:
     // overwrite it. A plain push was rejected on flisk-cli ("fetch first") and that repo got no sonar fixes.
     try { g("push", "-q", "--force", "origin", BRANCH); } catch (e) { log(`- ${repo}: push of ${BRANCH} failed, skipped: ${String(e.stderr || e.message).trim().split("\n").slice(0, 3).join(" | ")}`); continue; }
-    const unresolved = report.unresolved.length ? `\n\nLeft for a person (${FIXER === "sonar-patterns" ? "not safe to rewrite mechanically" : "no tag or branch found"}):\n${report.unresolved.map((u) => `- \`${u.file}:${u.line}\` ${u.why}`).join("\n")}` : "";
+    const unresolved = report.unresolved.length ? `\n\nLeft for a person (${FIXER === "sonar-patterns" ? "not safe to rewrite mechanically" : FIXER === "mcp-server" ? "not fixed automatically" : "no tag or branch found"}):\n${report.unresolved.map((u) => `- \`${u.file}:${u.line}\` ${u.why}`).join("\n")}` : "";
     const what = FIXER === "sonar-patterns"
       ? `Rewrites ${report.fixed} SonarCloud findings the sonar-patterns guard reports: \`[ ]\` becomes \`[[ ]]\` in bash scripts (bash:S7688) and a bare \`.sort()\` gets a compare function (typescript:S2871). Only lines the guard named were edited; a test that could mean something else in \`[[ ]]\` (\`-a\`, \`-o\`, globs, two tests on a line) was left alone. The frozen baseline in docs/gel.json was lowered for ${report.lowered} files.`
       : `Pins ${report.pinned}`;
     const crawlBody = `Changes \`Allow:\` to \`Disallow:\` for ${report.pinned} path prefix(es) in ${report.files.map((f) => `\`${f}\``).join(", ")}.\n\nThis Worker builds pages from another site's API for every address, and its robots.txt invites crawlers into them. A crawler never runs out of links, so it spends the account's 100,000 Worker requests a day (GPTBot did this to library.flisk.si on 2026-12-01 and took every Worker on the account down).\n\n| guard | before | after |\n|---|---|---|\n${Object.keys(report.before).map((k) => `| ${k} | ${report.before[k]} | ${report.after[k]} |`).join("\n")}\n\nOnly the lines the crawl-trap guard reported were edited. **A person merges this**: it changes what crawlers may read. If a prefix is open on purpose (a bounded set of pages), close this PR and list it in \`docs/gel.json\` as \`"crawl_trap": { "allow": ["/prefix/"] }\`.${unresolved}\n\nOpened by the [GEL autofix](https://github.com/flisk-sh/gel/blob/main/scripts/autofix.mjs).`;
-    const body = FIXER === "crawl-trap" ? crawlBody : FIXER === "sonar-patterns" ? `${what}\n\n| guard | before | after |\n|---|---|---|\n${Object.keys(report.before).map((k) => `| ${k} | ${report.before[k]} | ${report.after[k]} |`).join("\n")}\n\nThe guards decided this is better; nothing here was judged by a model. Check the sort calls: a compare function keeps string order, but an array of numbers now sorts as numbers.${unresolved}\n\nOpened by the [GEL autofix](https://github.com/flisk-sh/gel/blob/main/scripts/autofix.mjs).` : `Pins ${report.pinned} GitHub Actions to the commit their tag points at today, with the tag kept as a comment, so a moved tag cannot change what runs.\n\n| guard | before | after |\n|---|---|---|\n${Object.keys(report.before).map((k) => `| ${k} | ${report.before[k]} | ${report.after[k]} |`).join("\n")}\n\nOnly the lines the pinned-actions guard reported were edited. The guards decided this is better; nothing here was judged by a model.${unresolved}\n\nOpened by the [GEL autofix](https://github.com/flisk-sh/gel/blob/main/scripts/autofix.mjs).`;
+    const mcpBody = `Fixes what the [mcp-server guard](https://github.com/flisk-sh/gel/blob/main/docs/mcp-connectors.md) reports, so directories and clients can verify this MCP server:\n\n- a missing or stale \`bench/mcp-probe.json\` is probed again (\`gel mcp-probe\`, the steps a directory scanner takes);\n- a list advertised in \`capabilities\` that nothing answers is taken out;\n- tools with no title, a description under 20 characters or no annotations get them. **A model wrote that text** from the tool's own code and the README: read it before you trust it, and edit it in a later PR if it is wrong.\n\n| guard | before | after |\n|---|---|---|\n${Object.keys(report.before).map((k) => `| ${k} | ${report.before[k]} | ${report.after[k]} |`).join("\n")}\n\nFiles: ${report.files.map((f) => `\`${f}\``).join(", ")}. After this merges and deploys, the GEL loop probes the live server again and reverts this PR if a step that passed now fails.${unresolved}\n\nOpened by the [GEL autofix](https://github.com/flisk-sh/gel/blob/main/scripts/autofix.mjs).`;
+    const body = FIXER === "mcp-server" ? mcpBody : FIXER === "crawl-trap" ? crawlBody : FIXER === "sonar-patterns" ? `${what}\n\n| guard | before | after |\n|---|---|---|\n${Object.keys(report.before).map((k) => `| ${k} | ${report.before[k]} | ${report.after[k]} |`).join("\n")}\n\nThe guards decided this is better; nothing here was judged by a model. Check the sort calls: a compare function keeps string order, but an array of numbers now sorts as numbers.${unresolved}\n\nOpened by the [GEL autofix](https://github.com/flisk-sh/gel/blob/main/scripts/autofix.mjs).` : `Pins ${report.pinned} GitHub Actions to the commit their tag points at today, with the tag kept as a comment, so a moved tag cannot change what runs.\n\n| guard | before | after |\n|---|---|---|\n${Object.keys(report.before).map((k) => `| ${k} | ${report.before[k]} | ${report.after[k]} |`).join("\n")}\n\nOnly the lines the pinned-actions guard reported were edited. The guards decided this is better; nothing here was judged by a model.${unresolved}\n\nOpened by the [GEL autofix](https://github.com/flisk-sh/gel/blob/main/scripts/autofix.mjs).`;
     const url = sh("gh", ["pr", "create", "-R", repo, "--head", BRANCH, "--title", title, "--body", body]).trim();
     log(`- ${repo}: opened ${url} (${b} -> ${a})`);
     // Without auto-merge a PR waits for a person and counts against the --wip cap forever: three of them stop the loop.
     // A robots.txt change decides what search and AI crawlers may read: a person merges it, so no auto-merge for crawl-trap.
-    const m = FIXER === "crawl-trap" ? { outcome: "manual", err: "it changes crawler policy" } : enableAutoMerge(repo, url);
+    const m = !FIXERS[FIXER].autoMerge ? { outcome: "manual", err: "it changes crawler policy" } : enableAutoMerge(repo, url);
     log(`  ${m.outcome === "manual" ? `auto-merge unavailable, left for a person (${m.err})` : `merge: ${m.outcome}`}`);
     opened++;
   } catch (e) {

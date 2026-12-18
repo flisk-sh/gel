@@ -1,0 +1,250 @@
+[
+ {
+  "name": "healthy server with a fresh probe",
+  "label": "good",
+  "files": {
+   "src/worker.ts": "// A stateless MCP server\nexport async function route(request) {\n  const url = new URL(request.url);\n  if (url.pathname === \"/mcp\") {\n    if (request.method !== \"POST\") return new Response(null, { status: 405 });\n    const m = await request.json();\n    switch (m.method) {\n      case \"initialize\": return ok({ protocolVersion: \"2025-06-18\", capabilities: { tools: {} } });\n      case \"server/discover\": return ok({ supportedVersions: [\"2026-07-28\"], capabilities: { tools: {} } });\n      case \"tools/list\": return ok({ tools: [TOOL] });\n    }\n  }\n}\n",
+   "src/tools.ts": "export const TOOL = {\n  name: \"check_packages\",\n  title: \"Check that packages are real\",\n  description: \"Use before installing dependencies. Returns whether each npm or PyPI name exists, its age and a 0-100 score.\",\n  inputSchema: { type: \"object\", properties: { names: { type: \"array\", description: \"names\" } } },\n  annotations: { readOnlyHint: true, openWorldHint: true },\n};\n",
+   "bench/mcp-probe.json": "{\"measuredAt\": \"2026-12-17T10:00:00Z\", \"url\": \"https://x.example/mcp\", \"ok\": true, \"tools\": [{\"name\": \"check_packages\", \"descriptionLength\": 110, \"title\": \"Check\", \"annotations\": true}], \"steps\": [{\"step\": \"discover\", \"required\": false, \"ok\": true, \"status\": 200}, {\"step\": \"initialize\", \"required\": true, \"ok\": true, \"status\": 200}, {\"step\": \"initialized\", \"required\": true, \"ok\": true, \"status\": 202}, {\"step\": \"tools/list\", \"required\": true, \"ok\": true, \"status\": 200}, {\"step\": \"GET\", \"required\": true, \"ok\": true, \"status\": 405}]}"
+  },
+  "cfg": {
+   "mcp_server": {
+    "url": "https://x.example/mcp"
+   }
+  },
+  "ctx": {
+   "now": "2026-12-18T00:00:00Z"
+  }
+ },
+ {
+  "name": "repo without an MCP endpoint",
+  "label": "good",
+  "files": {
+   "src/index.ts": "export default { fetch() { return new Response('hi'); } };\n"
+  },
+  "cfg": {}
+ },
+ {
+  "name": "archived MCP repo needs nothing",
+  "label": "good",
+  "files": {
+   "src/worker.ts": "// A stateless MCP server\nexport async function route(request) {\n  const url = new URL(request.url);\n  if (url.pathname === \"/mcp\") {\n    if (request.method !== \"POST\") return new Response(null, { status: 405 });\n    const m = await request.json();\n    switch (m.method) {\n      case \"initialize\": return ok({ protocolVersion: \"2025-06-18\", capabilities: { tools: {} } });\n      case \"server/discover\": return ok({ supportedVersions: [\"2026-07-28\"], capabilities: { tools: {} } });\n      case \"tools/list\": return ok({ tools: [TOOL] });\n    }\n  }\n}\n"
+  },
+  "cfg": {
+   "status": "archived"
+  }
+ },
+ {
+  "name": "SDK server registers tools with title and annotations",
+  "label": "good",
+  "files": {
+   "package.json": "{\"dependencies\":{\"@modelcontextprotocol/server\":\"2.5.0\"}}",
+   "src/index.ts": "app.post(\"/mcp\", handle);\nserver.registerTool(\"search_docs\", { title: \"Search the docs\", description: \"Full-text search of the help center, with snippets and sources.\", inputSchema: { query: z.string() }, annotations: { readOnlyHint: true } }, run);\n",
+   "bench/mcp-probe.json": "{\"measuredAt\": \"2026-12-17T10:00:00Z\", \"url\": \"https://x.example/mcp\", \"ok\": true, \"tools\": [{\"name\": \"check_packages\", \"descriptionLength\": 110, \"title\": \"Check\", \"annotations\": true}], \"steps\": [{\"step\": \"discover\", \"required\": false, \"ok\": true, \"status\": 200}, {\"step\": \"initialize\", \"required\": true, \"ok\": true, \"status\": 200}, {\"step\": \"initialized\", \"required\": true, \"ok\": true, \"status\": 202}, {\"step\": \"tools/list\", \"required\": true, \"ok\": true, \"status\": 200}, {\"step\": \"GET\", \"required\": true, \"ok\": true, \"status\": 405}]}"
+  },
+  "cfg": {
+   "mcp_server": {
+    "url": "https://x.example/mcp"
+   }
+  },
+  "ctx": {
+   "now": "2026-12-18T00:00:00Z"
+  }
+ },
+ {
+  "name": "a property named name in a schema is not a tool",
+  "label": "good",
+  "files": {
+   "src/worker.ts": "// A stateless MCP server\nexport async function route(request) {\n  const url = new URL(request.url);\n  if (url.pathname === \"/mcp\") {\n    if (request.method !== \"POST\") return new Response(null, { status: 405 });\n    const m = await request.json();\n    switch (m.method) {\n      case \"initialize\": return ok({ protocolVersion: \"2025-06-18\", capabilities: { tools: {} } });\n      case \"server/discover\": return ok({ supportedVersions: [\"2026-07-28\"], capabilities: { tools: {} } });\n      case \"tools/list\": return ok({ tools: [TOOL] });\n    }\n  }\n}\n",
+   "src/tools.ts": "export const TOOL = {\n  name: \"check_packages\",\n  title: \"Check that packages are real\",\n  description: \"Use before installing dependencies. Returns whether each npm or PyPI name exists, its age and a 0-100 score.\",\n  inputSchema: { type: \"object\", properties: { names: { type: \"array\", description: \"names\" } } },\n  annotations: { readOnlyHint: true, openWorldHint: true },\n};\n",
+   "bench/mcp-probe.json": "{\"measuredAt\": \"2026-12-17T10:00:00Z\", \"url\": \"https://x.example/mcp\", \"ok\": true, \"tools\": [{\"name\": \"check_packages\", \"descriptionLength\": 110, \"title\": \"Check\", \"annotations\": true}], \"steps\": [{\"step\": \"discover\", \"required\": false, \"ok\": true, \"status\": 200}, {\"step\": \"initialize\", \"required\": true, \"ok\": true, \"status\": 200}, {\"step\": \"initialized\", \"required\": true, \"ok\": true, \"status\": 202}, {\"step\": \"tools/list\", \"required\": true, \"ok\": true, \"status\": 200}, {\"step\": \"GET\", \"required\": true, \"ok\": true, \"status\": 405}]}",
+   "src/schema.ts": "export const S = { name: { type: \"string\" }, inputSchema: {} };\n"
+  },
+  "cfg": {
+   "mcp_server": {
+    "url": "https://x.example/mcp"
+   }
+  },
+  "ctx": {
+   "now": "2026-12-18T00:00:00Z"
+  }
+ },
+ {
+  "name": "a GET that fails but is optional in the probe",
+  "label": "good",
+  "files": {
+   "src/worker.ts": "// A stateless MCP server\nexport async function route(request) {\n  const url = new URL(request.url);\n  if (url.pathname === \"/mcp\") {\n    if (request.method !== \"POST\") return new Response(null, { status: 405 });\n    const m = await request.json();\n    switch (m.method) {\n      case \"initialize\": return ok({ protocolVersion: \"2025-06-18\", capabilities: { tools: {} } });\n      case \"server/discover\": return ok({ supportedVersions: [\"2026-07-28\"], capabilities: { tools: {} } });\n      case \"tools/list\": return ok({ tools: [TOOL] });\n    }\n  }\n}\n",
+   "src/tools.ts": "export const TOOL = {\n  name: \"check_packages\",\n  title: \"Check that packages are real\",\n  description: \"Use before installing dependencies. Returns whether each npm or PyPI name exists, its age and a 0-100 score.\",\n  inputSchema: { type: \"object\", properties: { names: { type: \"array\", description: \"names\" } } },\n  annotations: { readOnlyHint: true, openWorldHint: true },\n};\n",
+   "bench/mcp-probe.json": "{\"measuredAt\": \"2026-12-17T10:00:00Z\", \"url\": \"https://x.example/mcp\", \"ok\": true, \"tools\": [{\"name\": \"check_packages\", \"descriptionLength\": 110, \"title\": \"Check\", \"annotations\": true}], \"steps\": [{\"step\": \"discover\", \"required\": false, \"ok\": false, \"status\": 404}, {\"step\": \"initialize\", \"required\": true, \"ok\": true, \"status\": 200}, {\"step\": \"tools/list\", \"required\": true, \"ok\": true, \"status\": 200}]}"
+  },
+  "cfg": {
+   "mcp_server": {
+    "url": "https://x.example/mcp"
+   }
+  },
+  "ctx": {
+   "now": "2026-12-18T00:00:00Z"
+  }
+ },
+ {
+  "name": "tool with a short description",
+  "label": "bad",
+  "files": {
+   "src/worker.ts": "// A stateless MCP server\nexport async function route(request) {\n  const url = new URL(request.url);\n  if (url.pathname === \"/mcp\") {\n    if (request.method !== \"POST\") return new Response(null, { status: 405 });\n    const m = await request.json();\n    switch (m.method) {\n      case \"initialize\": return ok({ protocolVersion: \"2025-06-18\", capabilities: { tools: {} } });\n      case \"server/discover\": return ok({ supportedVersions: [\"2026-07-28\"], capabilities: { tools: {} } });\n      case \"tools/list\": return ok({ tools: [TOOL] });\n    }\n  }\n}\n",
+   "src/tools.ts": "export const TOOL = {\n  name: \"check_packages\",\n  title: \"Check that packages are real\",\n  description: \"Checks names.\",\n  inputSchema: { type: \"object\", properties: { names: { type: \"array\", description: \"names\" } } },\n  annotations: { readOnlyHint: true, openWorldHint: true },\n};\n",
+   "bench/mcp-probe.json": "{\"measuredAt\": \"2026-12-17T10:00:00Z\", \"url\": \"https://x.example/mcp\", \"ok\": true, \"tools\": [{\"name\": \"check_packages\", \"descriptionLength\": 110, \"title\": \"Check\", \"annotations\": true}], \"steps\": [{\"step\": \"discover\", \"required\": false, \"ok\": true, \"status\": 200}, {\"step\": \"initialize\", \"required\": true, \"ok\": true, \"status\": 200}, {\"step\": \"initialized\", \"required\": true, \"ok\": true, \"status\": 202}, {\"step\": \"tools/list\", \"required\": true, \"ok\": true, \"status\": 200}, {\"step\": \"GET\", \"required\": true, \"ok\": true, \"status\": 405}]}"
+  },
+  "cfg": {
+   "mcp_server": {
+    "url": "https://x.example/mcp"
+   }
+  },
+  "ctx": {
+   "now": "2026-12-18T00:00:00Z"
+  }
+ },
+ {
+  "name": "tool with no title and no annotations",
+  "label": "bad",
+  "files": {
+   "src/worker.ts": "// A stateless MCP server\nexport async function route(request) {\n  const url = new URL(request.url);\n  if (url.pathname === \"/mcp\") {\n    if (request.method !== \"POST\") return new Response(null, { status: 405 });\n    const m = await request.json();\n    switch (m.method) {\n      case \"initialize\": return ok({ protocolVersion: \"2025-06-18\", capabilities: { tools: {} } });\n      case \"server/discover\": return ok({ supportedVersions: [\"2026-07-28\"], capabilities: { tools: {} } });\n      case \"tools/list\": return ok({ tools: [TOOL] });\n    }\n  }\n}\n",
+   "src/tools.ts": "export const T = {\n  name: \"check_actions\",\n  description: \"Says whether GitHub Actions are pinned to commit SHAs, and the SHA for each tag.\",\n  inputSchema: { type: \"object\" },\n};\n",
+   "bench/mcp-probe.json": "{\"measuredAt\": \"2026-12-17T10:00:00Z\", \"url\": \"https://x.example/mcp\", \"ok\": true, \"tools\": [{\"name\": \"check_packages\", \"descriptionLength\": 110, \"title\": \"Check\", \"annotations\": true}], \"steps\": [{\"step\": \"discover\", \"required\": false, \"ok\": true, \"status\": 200}, {\"step\": \"initialize\", \"required\": true, \"ok\": true, \"status\": 200}, {\"step\": \"initialized\", \"required\": true, \"ok\": true, \"status\": 202}, {\"step\": \"tools/list\", \"required\": true, \"ok\": true, \"status\": 200}, {\"step\": \"GET\", \"required\": true, \"ok\": true, \"status\": 405}]}"
+  },
+  "cfg": {
+   "mcp_server": {
+    "url": "https://x.example/mcp"
+   }
+  },
+  "ctx": {
+   "now": "2026-12-18T00:00:00Z"
+  }
+ },
+ {
+  "name": "resources advertised but never answered",
+  "label": "bad",
+  "files": {
+   "src/worker.ts": "// A stateless MCP server\nexport async function route(request) {\n  const url = new URL(request.url);\n  if (url.pathname === \"/mcp\") {\n    if (request.method !== \"POST\") return new Response(null, { status: 405 });\n    const m = await request.json();\n    switch (m.method) {\n      case \"initialize\": return ok({ protocolVersion: \"2025-06-18\", capabilities: { tools: {}, resources: {} } });\n      case \"server/discover\": return ok({ supportedVersions: [\"2026-07-28\"], capabilities: { tools: {} } });\n      case \"tools/list\": return ok({ tools: [TOOL] });\n    }\n  }\n}\n",
+   "src/tools.ts": "export const TOOL = {\n  name: \"check_packages\",\n  title: \"Check that packages are real\",\n  description: \"Use before installing dependencies. Returns whether each npm or PyPI name exists, its age and a 0-100 score.\",\n  inputSchema: { type: \"object\", properties: { names: { type: \"array\", description: \"names\" } } },\n  annotations: { readOnlyHint: true, openWorldHint: true },\n};\n",
+   "bench/mcp-probe.json": "{\"measuredAt\": \"2026-12-17T10:00:00Z\", \"url\": \"https://x.example/mcp\", \"ok\": true, \"tools\": [{\"name\": \"check_packages\", \"descriptionLength\": 110, \"title\": \"Check\", \"annotations\": true}], \"steps\": [{\"step\": \"discover\", \"required\": false, \"ok\": true, \"status\": 200}, {\"step\": \"initialize\", \"required\": true, \"ok\": true, \"status\": 200}, {\"step\": \"initialized\", \"required\": true, \"ok\": true, \"status\": 202}, {\"step\": \"tools/list\", \"required\": true, \"ok\": true, \"status\": 200}, {\"step\": \"GET\", \"required\": true, \"ok\": true, \"status\": 405}]}"
+  },
+  "cfg": {
+   "mcp_server": {
+    "url": "https://x.example/mcp"
+   }
+  },
+  "ctx": {
+   "now": "2026-12-18T00:00:00Z"
+  }
+ },
+ {
+  "name": "only the legacy handshake",
+  "label": "bad",
+  "files": {
+   "src/worker.ts": "// A stateless MCP server\nexport async function route(request) {\n  const url = new URL(request.url);\n  if (url.pathname === \"/mcp\") {\n    if (request.method !== \"POST\") return new Response(null, { status: 405 });\n    const m = await request.json();\n    switch (m.method) {\n      case \"initialize\": return ok({ protocolVersion: \"2025-06-18\", capabilities: { tools: {} } });\n      case \"tools/list\": return ok({ tools: [TOOL] });\n    }\n  }\n}\n",
+   "src/tools.ts": "export const TOOL = {\n  name: \"check_packages\",\n  title: \"Check that packages are real\",\n  description: \"Use before installing dependencies. Returns whether each npm or PyPI name exists, its age and a 0-100 score.\",\n  inputSchema: { type: \"object\", properties: { names: { type: \"array\", description: \"names\" } } },\n  annotations: { readOnlyHint: true, openWorldHint: true },\n};\n",
+   "bench/mcp-probe.json": "{\"measuredAt\": \"2026-12-17T10:00:00Z\", \"url\": \"https://x.example/mcp\", \"ok\": true, \"tools\": [{\"name\": \"check_packages\", \"descriptionLength\": 110, \"title\": \"Check\", \"annotations\": true}], \"steps\": [{\"step\": \"discover\", \"required\": false, \"ok\": true, \"status\": 200}, {\"step\": \"initialize\", \"required\": true, \"ok\": true, \"status\": 200}, {\"step\": \"initialized\", \"required\": true, \"ok\": true, \"status\": 202}, {\"step\": \"tools/list\", \"required\": true, \"ok\": true, \"status\": 200}, {\"step\": \"GET\", \"required\": true, \"ok\": true, \"status\": 405}]}"
+  },
+  "cfg": {
+   "mcp_server": {
+    "url": "https://x.example/mcp"
+   }
+  },
+  "ctx": {
+   "now": "2026-12-18T00:00:00Z"
+  }
+ },
+ {
+  "name": "MCP route with no mcp_server in docs/gel.json",
+  "label": "bad",
+  "files": {
+   "src/worker.ts": "// A stateless MCP server\nexport async function route(request) {\n  const url = new URL(request.url);\n  if (url.pathname === \"/mcp\") {\n    if (request.method !== \"POST\") return new Response(null, { status: 405 });\n    const m = await request.json();\n    switch (m.method) {\n      case \"initialize\": return ok({ protocolVersion: \"2025-06-18\", capabilities: { tools: {} } });\n      case \"server/discover\": return ok({ supportedVersions: [\"2026-07-28\"], capabilities: { tools: {} } });\n      case \"tools/list\": return ok({ tools: [TOOL] });\n    }\n  }\n}\n",
+   "src/tools.ts": "export const TOOL = {\n  name: \"check_packages\",\n  title: \"Check that packages are real\",\n  description: \"Use before installing dependencies. Returns whether each npm or PyPI name exists, its age and a 0-100 score.\",\n  inputSchema: { type: \"object\", properties: { names: { type: \"array\", description: \"names\" } } },\n  annotations: { readOnlyHint: true, openWorldHint: true },\n};\n"
+  },
+  "cfg": {}
+ },
+ {
+  "name": "declared URL but no probe file",
+  "label": "bad",
+  "files": {
+   "src/worker.ts": "// A stateless MCP server\nexport async function route(request) {\n  const url = new URL(request.url);\n  if (url.pathname === \"/mcp\") {\n    if (request.method !== \"POST\") return new Response(null, { status: 405 });\n    const m = await request.json();\n    switch (m.method) {\n      case \"initialize\": return ok({ protocolVersion: \"2025-06-18\", capabilities: { tools: {} } });\n      case \"server/discover\": return ok({ supportedVersions: [\"2026-07-28\"], capabilities: { tools: {} } });\n      case \"tools/list\": return ok({ tools: [TOOL] });\n    }\n  }\n}\n",
+   "src/tools.ts": "export const TOOL = {\n  name: \"check_packages\",\n  title: \"Check that packages are real\",\n  description: \"Use before installing dependencies. Returns whether each npm or PyPI name exists, its age and a 0-100 score.\",\n  inputSchema: { type: \"object\", properties: { names: { type: \"array\", description: \"names\" } } },\n  annotations: { readOnlyHint: true, openWorldHint: true },\n};\n"
+  },
+  "cfg": {
+   "mcp_server": {
+    "url": "https://x.example/mcp"
+   }
+  },
+  "ctx": {
+   "now": "2026-12-18T00:00:00Z"
+  }
+ },
+ {
+  "name": "stale probe",
+  "label": "bad",
+  "files": {
+   "src/worker.ts": "// A stateless MCP server\nexport async function route(request) {\n  const url = new URL(request.url);\n  if (url.pathname === \"/mcp\") {\n    if (request.method !== \"POST\") return new Response(null, { status: 405 });\n    const m = await request.json();\n    switch (m.method) {\n      case \"initialize\": return ok({ protocolVersion: \"2025-06-18\", capabilities: { tools: {} } });\n      case \"server/discover\": return ok({ supportedVersions: [\"2026-07-28\"], capabilities: { tools: {} } });\n      case \"tools/list\": return ok({ tools: [TOOL] });\n    }\n  }\n}\n",
+   "src/tools.ts": "export const TOOL = {\n  name: \"check_packages\",\n  title: \"Check that packages are real\",\n  description: \"Use before installing dependencies. Returns whether each npm or PyPI name exists, its age and a 0-100 score.\",\n  inputSchema: { type: \"object\", properties: { names: { type: \"array\", description: \"names\" } } },\n  annotations: { readOnlyHint: true, openWorldHint: true },\n};\n",
+   "bench/mcp-probe.json": "{\"measuredAt\": \"2026-11-01T00:00:00Z\", \"url\": \"https://x.example/mcp\", \"ok\": true, \"tools\": [{\"name\": \"check_packages\", \"descriptionLength\": 110, \"title\": \"Check\", \"annotations\": true}], \"steps\": [{\"step\": \"discover\", \"required\": false, \"ok\": true, \"status\": 200}, {\"step\": \"initialize\", \"required\": true, \"ok\": true, \"status\": 200}, {\"step\": \"initialized\", \"required\": true, \"ok\": true, \"status\": 202}, {\"step\": \"tools/list\", \"required\": true, \"ok\": true, \"status\": 200}, {\"step\": \"GET\", \"required\": true, \"ok\": true, \"status\": 405}]}"
+  },
+  "cfg": {
+   "mcp_server": {
+    "url": "https://x.example/mcp"
+   }
+  },
+  "ctx": {
+   "now": "2026-12-18T00:00:00Z"
+  }
+ },
+ {
+  "name": "probe shows the endpoint blocked by a WAF",
+  "label": "bad",
+  "files": {
+   "src/worker.ts": "// A stateless MCP server\nexport async function route(request) {\n  const url = new URL(request.url);\n  if (url.pathname === \"/mcp\") {\n    if (request.method !== \"POST\") return new Response(null, { status: 405 });\n    const m = await request.json();\n    switch (m.method) {\n      case \"initialize\": return ok({ protocolVersion: \"2025-06-18\", capabilities: { tools: {} } });\n      case \"server/discover\": return ok({ supportedVersions: [\"2026-07-28\"], capabilities: { tools: {} } });\n      case \"tools/list\": return ok({ tools: [TOOL] });\n    }\n  }\n}\n",
+   "src/tools.ts": "export const TOOL = {\n  name: \"check_packages\",\n  title: \"Check that packages are real\",\n  description: \"Use before installing dependencies. Returns whether each npm or PyPI name exists, its age and a 0-100 score.\",\n  inputSchema: { type: \"object\", properties: { names: { type: \"array\", description: \"names\" } } },\n  annotations: { readOnlyHint: true, openWorldHint: true },\n};\n",
+   "bench/mcp-probe.json": "{\"measuredAt\": \"2026-12-17T10:00:00Z\", \"url\": \"https://x.example/mcp\", \"ok\": true, \"tools\": [{\"name\": \"check_packages\", \"descriptionLength\": 110, \"title\": \"Check\", \"annotations\": true}], \"steps\": [{\"step\": \"initialize\", \"required\": true, \"ok\": false, \"status\": 403, \"waf\": \"Cloudflare\"}]}"
+  },
+  "cfg": {
+   "mcp_server": {
+    "url": "https://x.example/mcp"
+   }
+  },
+  "ctx": {
+   "now": "2026-12-18T00:00:00Z"
+  }
+ },
+ {
+  "name": "probe shows an advertised list failing",
+  "label": "bad",
+  "files": {
+   "src/worker.ts": "// A stateless MCP server\nexport async function route(request) {\n  const url = new URL(request.url);\n  if (url.pathname === \"/mcp\") {\n    if (request.method !== \"POST\") return new Response(null, { status: 405 });\n    const m = await request.json();\n    switch (m.method) {\n      case \"initialize\": return ok({ protocolVersion: \"2025-06-18\", capabilities: { tools: {} } });\n      case \"server/discover\": return ok({ supportedVersions: [\"2026-07-28\"], capabilities: { tools: {} } });\n      case \"tools/list\": return ok({ tools: [TOOL] });\n    }\n  }\n}\n",
+   "src/tools.ts": "export const TOOL = {\n  name: \"check_packages\",\n  title: \"Check that packages are real\",\n  description: \"Use before installing dependencies. Returns whether each npm or PyPI name exists, its age and a 0-100 score.\",\n  inputSchema: { type: \"object\", properties: { names: { type: \"array\", description: \"names\" } } },\n  annotations: { readOnlyHint: true, openWorldHint: true },\n};\n",
+   "bench/mcp-probe.json": "{\"measuredAt\": \"2026-12-17T10:00:00Z\", \"url\": \"https://x.example/mcp\", \"ok\": true, \"tools\": [{\"name\": \"check_packages\", \"descriptionLength\": 110, \"title\": \"Check\", \"annotations\": true}], \"steps\": [{\"step\": \"initialize\", \"required\": true, \"ok\": true, \"status\": 200}, {\"step\": \"tools/list\", \"required\": true, \"ok\": true, \"status\": 200}, {\"step\": \"prompts/list\", \"required\": true, \"ok\": false, \"status\": 200, \"error\": \"-32601: Method not found\"}]}"
+  },
+  "cfg": {
+   "mcp_server": {
+    "url": "https://x.example/mcp"
+   }
+  },
+  "ctx": {
+   "now": "2026-12-18T00:00:00Z"
+  }
+ },
+ {
+  "name": "live tools/list answers no tools",
+  "label": "bad",
+  "files": {
+   "src/worker.ts": "// A stateless MCP server\nexport async function route(request) {\n  const url = new URL(request.url);\n  if (url.pathname === \"/mcp\") {\n    if (request.method !== \"POST\") return new Response(null, { status: 405 });\n    const m = await request.json();\n    switch (m.method) {\n      case \"initialize\": return ok({ protocolVersion: \"2025-06-18\", capabilities: { tools: {} } });\n      case \"server/discover\": return ok({ supportedVersions: [\"2026-07-28\"], capabilities: { tools: {} } });\n      case \"tools/list\": return ok({ tools: [TOOL] });\n    }\n  }\n}\n",
+   "src/tools.ts": "export const TOOL = {\n  name: \"check_packages\",\n  title: \"Check that packages are real\",\n  description: \"Use before installing dependencies. Returns whether each npm or PyPI name exists, its age and a 0-100 score.\",\n  inputSchema: { type: \"object\", properties: { names: { type: \"array\", description: \"names\" } } },\n  annotations: { readOnlyHint: true, openWorldHint: true },\n};\n",
+   "bench/mcp-probe.json": "{\"measuredAt\": \"2026-12-17T10:00:00Z\", \"url\": \"https://x.example/mcp\", \"ok\": true, \"tools\": [], \"steps\": [{\"step\": \"discover\", \"required\": false, \"ok\": true, \"status\": 200}, {\"step\": \"initialize\", \"required\": true, \"ok\": true, \"status\": 200}, {\"step\": \"initialized\", \"required\": true, \"ok\": true, \"status\": 202}, {\"step\": \"tools/list\", \"required\": true, \"ok\": true, \"status\": 200}, {\"step\": \"GET\", \"required\": true, \"ok\": true, \"status\": 405}]}"
+  },
+  "cfg": {
+   "mcp_server": {
+    "url": "https://x.example/mcp"
+   }
+  },
+  "ctx": {
+   "now": "2026-12-18T00:00:00Z"
+  }
+ }
+]

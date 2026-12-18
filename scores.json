@@ -440,6 +440,17 @@
   "ok": true
  },
  {
+  "guard": "mcp-server",
+  "cases": 16,
+  "good": 6,
+  "bad": 10,
+  "recall": 1,
+  "precision": 1,
+  "falseBlocks": 0,
+  "wrong": [],
+  "ok": true
+ },
+ {
   "guard": "crawl-trap",
   "cases": 8,
   "good": 6,

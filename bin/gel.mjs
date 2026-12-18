@@ -20,6 +20,9 @@ import { collectRuns } from "../evals/ci-reliability/collect.mjs";
 import { fixPinned, lsRemoteResolver } from "../lib/fix-pinned.mjs";
 import { fixSonar, collectHits } from "../lib/fix-sonar.mjs";
 import { fixCrawlTrap } from "../lib/fix-crawl-trap.mjs";
+import { fixMcp } from "../lib/fix-mcp.mjs";
+import { probe as mcpProbe } from "../lib/mcp-probe.mjs";
+import { FIXER_NAMES, isFixer, outsideOf } from "../lib/fixers.mjs";
 import { collectRelease } from "../lib/release-ctx.mjs";
 import { collectHistory } from "../lib/history.mjs";
 import { run as northStar, ratioOf } from "../guards/north-star/index.mjs";
@@ -89,7 +92,7 @@ async function fixSonarPatterns(root) {
   const after = await scanTree(root);
   const counts = (s) => Object.fromEntries(Object.entries(s).map(([k, v]) => [k, v.count]));
   const worse = Object.keys(after).filter((k) => after[k].count > (before[k]?.count ?? 0));
-  const outside = res.files.filter((f) => f !== "docs/gel.json" && !/\.(sh|bash|[cm]?js|ts)$/.test(f) && /\.[^/]*$/.test(f.slice(f.lastIndexOf("/") + 1)));
+  const outside = outsideOf("sonar-patterns", res.files);
   const better = hitsAfter < hitsBefore && !worse.length && !outside.length;
   const b = counts(before), a = counts(after);
   b["sonar-patterns"] = hitsBefore; a["sonar-patterns"] = hitsAfter;
@@ -102,10 +105,33 @@ async function fixSonarPatterns(root) {
   process.exit(better ? 0 : 1);
 }
 
+// gel fix mcp-server: probe again when the probe is missing or stale, drop advertised lists nothing answers, and have a model
+// write missing tool titles, short descriptions and annotations (lib/fix-mcp.mjs). The guards score the result.
+async function fixMcpServer(root) {
+  const cfg = loadConfig(root);
+  const files = walk(root).filter((f) => !matchAny(cfg.ignore, f));
+  const before = await scanTree(root);
+  const res = await fixMcp(root, { cfg, files });
+  const after = await scanTree(root);
+  const counts = (s) => Object.fromEntries(Object.entries(s).map(([k, v]) => [k, v.count]));
+  const worse = Object.keys(after).filter((k) => after[k].count > (before[k]?.count ?? 0));
+  const outside = outsideOf("mcp-server", res.files);
+  const better = (after["mcp-server"]?.count ?? 0) < (before["mcp-server"]?.count ?? 0) && !worse.length && !outside.length;
+  const report = { fixer: "mcp-server", better, before: counts(before), after: counts(after), worse, outside, files: res.files, pinned: res.fixed, fixed: res.fixed, unresolved: res.unresolved };
+  if (args.includes("--json")) console.log(JSON.stringify(report));
+  else {
+    console.log(`mcp-server: ${before["mcp-server"]?.count ?? 0} -> ${after["mcp-server"]?.count ?? 0} findings, ${res.fixed} edits in ${res.files.length} files${better ? "" : " (not better: do not open a PR)"}`);
+    if (worse.length) console.log(`worse: ${worse.join(", ")}`);
+    for (const u of res.unresolved) console.log(`left ${u.file}:${u.line} ${u.why}`);
+  }
+  process.exit(better ? 0 : 1);
+}
+
 async function fix() {
   const what = args[1];
-  if (!["pinned-actions", "sonar-patterns", "crawl-trap"].includes(what)) { console.log("usage: gel fix pinned-actions|sonar-patterns|crawl-trap [--root .] [--repo owner/name] [--max-files 15] [--json]"); process.exit(2); }
+  if (!isFixer(what)) { console.log(`usage: gel fix ${FIXER_NAMES.join("|")} [--root .] [--repo owner/name] [--max-files 15] [--json]`); process.exit(2); }
   if (what === "sonar-patterns") return fixSonarPatterns(resolve(opt("root", ".")));
+  if (what === "mcp-server") return fixMcpServer(resolve(opt("root", ".")));
   const root = resolve(opt("root", "."));
   // the repo's own owner is trusted (its actions may stay on a tag), as in CI, so the fixer needs to know the repo
   if (!process.env.GITHUB_REPOSITORY) {
@@ -123,8 +149,7 @@ async function fix() {
   const worse = Object.keys(after).filter((k) => after[k].count > (before[k]?.count ?? 0));
   // the target guard must drop, no guard may rise, and only workflow or action files may change (never policy or cases)
   // crawl-trap may touch only a robots.txt or the source file that serves one
-  const outside = what === "crawl-trap" ? res.files.filter((f) => !(/(^|\/)robots\.txt$/.test(f) || /\.(m?[jt]s|[jt]sx)$/.test(f)))
-    : res.files.filter((f) => !(/^\.github\/(workflows|actions)\/.+\.ya?ml$/.test(f) || /(^|\/)action\.ya?ml$/.test(f)));
+  const outside = outsideOf(what, res.files);
   const better = (after[what]?.count ?? 0) < (before[what]?.count ?? 0) && !worse.length && !outside.length;
   const report = { fixer: what, better, before: counts(before), after: counts(after), worse, outside, files: res.files, pinned: res.pinned, unresolved: res.unresolved };
   if (args.includes("--json")) console.log(JSON.stringify(report));
@@ -385,6 +410,20 @@ async function main() {
     }
     process.exit(v.problems.length ? 1 : 0);
   }
+  if (cmd === "mcp-probe") {
+    // gel mcp-probe --url https://host/mcp [--user-agent "..."] [--write bench/mcp-probe.json] [--json]
+    // Connect as a directory scanner does (server/discover, initialize, tools/list, every advertised list, GET). Exit 1 when a required step fails.
+    if (!opt("url")) { console.log("usage: gel mcp-probe --url https://host/mcp [--user-agent ua] [--write bench/mcp-probe.json] [--json]"); process.exit(2); }
+    let result;
+    try { result = await mcpProbe({ url: opt("url"), ...(opt("user-agent") ? { userAgent: opt("user-agent") } : {}) }); } catch (e) { console.error(`gel mcp-probe: ${e.message}`); process.exit(2); }
+    if (opt("write")) { mkdirSync(dirname(resolve(opt("write"))), { recursive: true }); writeFileSync(resolve(opt("write")), JSON.stringify(result, null, 1) + "\n"); }
+    if (args.includes("--json")) console.log(JSON.stringify(result));
+    else {
+      console.log(`${result.url}: ${result.ok ? "ok" : "FAILING"} (2026-07-28 ${result.protocol.modern ? "yes" : "no"}, legacy ${result.protocol.legacy ? "yes" : "no"}), ${result.tools.length} tools`);
+      for (const s of result.steps) console.log(`  ${s.ok ? "ok  " : s.required === false ? "skip" : "FAIL"} ${s.step.padEnd(24)} HTTP ${s.status || "-"} ${s.ms} ms${s.error ? `  ${s.error}` : ""}`);
+    }
+    process.exit(result.ok ? 0 : 1);
+  }
   if (cmd === "worker-usage") {
     // gel worker-usage --account <id> [--day 1] [--limit 100000] [--tool-calls citable=100,flisk-tools=40] [--write bench/worker-usage.json] [--json]
     // Requests per Worker script for one UTC day (default yesterday) from Cloudflare analytics. Exit 1 when one script or the account crosses the free-plan budget.
@@ -479,7 +518,7 @@ async function main() {
     if (process.env.GITHUB_OUTPUT) appendFileSync(process.env.GITHUB_OUTPUT, [`lane=${plan.lane}`, `lane_reason=${plan.reason}`, `scripts=${plan.scripts.join(" ")}`, `python_tests=${plan.pythonTests}`, `codeql=${plan.codeql}`].join("\n") + "\n");
     process.exit(0);
   }
-  if (cmd !== "run") { console.log("usage: gel init [--root .] [--mode block|report] [--strict] [--force] [--dry-run] | gel queue-ready [--root .] [--repo o/n | --snapshot queue.json] [--json] | gel five-second (--url u | --file f) [--write f] | gel click-map (--url u | --file f) [--merge] [--write f] | gel input-viewport (--url u | --file f) [--size WxH,..] [--write f] | gel worker-usage --account id [--day 1] [--tool-calls s=n,..] [--write f] | gel north-star [--root .] [--measure] [--json] | gel brief [--root .] [--json] | gel llm-surface [--root .] [--write] [--json] | gel lane [--root .] [--base <sha>] [--min A|B|C] [--json] | gel verify [--root .] [--base <sha>] [--ctx ctx.json] | gel perf [--root .] [--ctx ctx.json] [--update-baseline] | gel run [--root .] [--base <sha>] [--ctx ctx.json] [--record gel-record.jsonl] | gel selftest [--json] | gel factory (<prs.json> | --repo o/n [--limit 100]) [--json] | gel promote <gel-record.jsonl ...> [--labels f] [--root .] [--write] [--json] | gel metrics <gel-record.jsonl ...> [--labels gel-labels.json] [--json] | gel eval [selftest|collect --repo o/n] [--only a,b] [--runs runs.json] [--baseline b.json] [--record f] [--strict] [--json] | gel meta <gel-record.jsonl ...> [--evals f] [--outcomes f] | gel meta selftest | gel fix pinned-actions|sonar-patterns [--root .] [--repo owner/name] [--max-files 15] [--json] | gel release-ctx --repo owner/name --tag v1.2.3 [--sha s] [--phase pre|post]"); process.exit(2); }
+  if (cmd !== "run") { console.log("usage: gel init [--root .] [--mode block|report] [--strict] [--force] [--dry-run] | gel queue-ready [--root .] [--repo o/n | --snapshot queue.json] [--json] | gel five-second (--url u | --file f) [--write f] | gel click-map (--url u | --file f) [--merge] [--write f] | gel input-viewport (--url u | --file f) [--size WxH,..] [--write f] | gel worker-usage --account id [--day 1] [--tool-calls s=n,..] [--write f] | gel mcp-probe --url https://host/mcp [--write f] | gel north-star [--root .] [--measure] [--json] | gel brief [--root .] [--json] | gel llm-surface [--root .] [--write] [--json] | gel lane [--root .] [--base <sha>] [--min A|B|C] [--json] | gel verify [--root .] [--base <sha>] [--ctx ctx.json] | gel perf [--root .] [--ctx ctx.json] [--update-baseline] | gel run [--root .] [--base <sha>] [--ctx ctx.json] [--record gel-record.jsonl] | gel selftest [--json] | gel factory (<prs.json> | --repo o/n [--limit 100]) [--json] | gel promote <gel-record.jsonl ...> [--labels f] [--root .] [--write] [--json] | gel metrics <gel-record.jsonl ...> [--labels gel-labels.json] [--json] | gel eval [selftest|collect --repo o/n] [--only a,b] [--runs runs.json] [--baseline b.json] [--record f] [--strict] [--json] | gel meta <gel-record.jsonl ...> [--evals f] [--outcomes f] | gel meta selftest | gel fix pinned-actions|sonar-patterns|crawl-trap|mcp-server [--root .] [--repo owner/name] [--max-files 15] [--json] | gel release-ctx --repo owner/name --tag v1.2.3 [--sha s] [--phase pre|post]"); process.exit(2); }
 
   const root = resolve(opt("root", "."));
   const cfg = loadConfig(root);

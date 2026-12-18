@@ -1,10 +1,13 @@
 # Nightly autofix: fix what a guard reports in the org's repos and open a PR where the guards score it better.
 # Kill switch: set the repository variable GEL_PAUSE to 1 and the loop does nothing. Cap: at most 3 loop PRs open at once.
-# Without the GEL_AUTOFIX_GITHUB_TOKEN secret (contents and pull requests: write on the target repos) it is a dry run.
+# It writes with the flisk-gel App token (secrets GEL_APP_ID and GEL_APP_PRIVATE_KEY, owned by flisk-sh/secrets), or while the App
+# is not set up the personal GEL_AUTOFIX_GITHUB_TOKEN. With neither it is a dry run.
+# mcp-verify runs every hour: it probes servers again after an MCP fix deploys and reverts a fix that made one worse.
 name: Autofix
 on:
   schedule:
     - cron: "41 4 * * *"
+    - cron: "23 * * * *"
   workflow_dispatch:
     inputs:
       max:
@@ -27,13 +30,23 @@ concurrency:
   cancel-in-progress: false
 jobs:
   pinned-actions:
+    if: github.event_name != 'schedule' || github.event.schedule == '41 4 * * *'
     runs-on: ubuntu-latest
     timeout-minutes: 30
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - name: GEL token
+        id: token
+        uses: ./.github/actions/gel-token
+        with:
+          app-id: ${{ secrets.GEL_APP_ID }}
+          private-key: ${{ secrets.GEL_APP_PRIVATE_KEY }}
+          fallback: ${{ secrets.GEL_AUTOFIX_GITHUB_TOKEN }}
       - name: Fix and open PRs
         env:
-          GH_TOKEN: ${{ secrets.GEL_AUTOFIX_GITHUB_TOKEN }}
+          GH_TOKEN: ${{ steps.token.outputs.token }}
           MAX: ${{ inputs.max || '5' }}
           WIP: ${{ inputs.wip || '3' }}
           GEL_PAUSE: ${{ vars.GEL_PAUSE }}
@@ -42,13 +55,23 @@ jobs:
         run: node scripts/autofix.mjs --max "$MAX" --wip "$WIP" ${REPO:+--repo "$REPO"} $DRY
   # SonarCloud findings the sonar-patterns guard knows (`[ ]` in bash, bare `.sort()`): fix up to 15 files per PR in flisk-sh/flisk-cli.
   sonar-patterns:
+    if: github.event_name != 'schedule' || github.event.schedule == '41 4 * * *'
     runs-on: ubuntu-latest
     timeout-minutes: 30
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - name: GEL token
+        id: token
+        uses: ./.github/actions/gel-token
+        with:
+          app-id: ${{ secrets.GEL_APP_ID }}
+          private-key: ${{ secrets.GEL_APP_PRIVATE_KEY }}
+          fallback: ${{ secrets.GEL_AUTOFIX_GITHUB_TOKEN }}
       - name: Fix and open PRs
         env:
-          GH_TOKEN: ${{ secrets.GEL_AUTOFIX_GITHUB_TOKEN }}
+          GH_TOKEN: ${{ steps.token.outputs.token }}
           MAX: ${{ inputs.max || '5' }}
           WIP: ${{ inputs.wip || '3' }}
           GEL_PAUSE: ${{ vars.GEL_PAUSE }}
@@ -57,16 +80,76 @@ jobs:
         run: node scripts/autofix.mjs --fixer sonar-patterns --max "$MAX" --wip "$WIP" --repo "$REPO" $DRY
   # A robots.txt that lets crawlers into pages a Worker proxies from another API (crawl-trap): one PR per repo, never auto-merged.
   crawl-trap:
+    if: github.event_name != 'schedule' || github.event.schedule == '41 4 * * *'
     runs-on: ubuntu-latest
     timeout-minutes: 30
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - name: GEL token
+        id: token
+        uses: ./.github/actions/gel-token
+        with:
+          app-id: ${{ secrets.GEL_APP_ID }}
+          private-key: ${{ secrets.GEL_APP_PRIVATE_KEY }}
+          fallback: ${{ secrets.GEL_AUTOFIX_GITHUB_TOKEN }}
       - name: Fix and open PRs
         env:
-          GH_TOKEN: ${{ secrets.GEL_AUTOFIX_GITHUB_TOKEN }}
+          GH_TOKEN: ${{ steps.token.outputs.token }}
           MAX: ${{ inputs.max || '5' }}
           WIP: ${{ inputs.wip || '3' }}
           GEL_PAUSE: ${{ vars.GEL_PAUSE }}
           REPO: ${{ inputs.repo }}
           DRY: ${{ inputs.dry_run && '--dry-run' || '' }}
         run: node scripts/autofix.mjs --fixer crawl-trap --max "$MAX" --wip "$WIP" ${REPO:+--repo "$REPO"} $DRY
+  # An MCP server that directories cannot verify (mcp-server guard): probe it again, drop advertised lists nothing answers, and
+  # have a model write missing tool titles, descriptions and annotations. Auto-merged; mcp-verify reverts it if the live server gets worse.
+  mcp-server:
+    if: github.event_name != 'schedule' || github.event.schedule == '41 4 * * *'
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - name: GEL token
+        id: token
+        uses: ./.github/actions/gel-token
+        with:
+          app-id: ${{ secrets.GEL_APP_ID }}
+          private-key: ${{ secrets.GEL_APP_PRIVATE_KEY }}
+          fallback: ${{ secrets.GEL_AUTOFIX_GITHUB_TOKEN }}
+      - name: Fix and open PRs
+        env:
+          GH_TOKEN: ${{ steps.token.outputs.token }}
+          FLISK_INFERENCE_KEY: ${{ secrets.FLISK_INFERENCE_KEY }}
+          ANTHROPIC_API_KEY: ${{ secrets.ANTHROPIC_API_KEY }}
+          MAX: ${{ inputs.max || '5' }}
+          WIP: ${{ inputs.wip || '3' }}
+          GEL_PAUSE: ${{ vars.GEL_PAUSE }}
+          REPO: ${{ inputs.repo }}
+          DRY: ${{ inputs.dry_run && '--dry-run' || '' }}
+        run: node scripts/autofix.mjs --fixer mcp-server --max "$MAX" --wip "$WIP" ${REPO:+--repo "$REPO"} $DRY
+  # After an MCP fix merges and deploys: probe the live server again, and revert the fix (auto-merged) if a step that passed now fails.
+  mcp-verify:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - name: GEL token
+        id: token
+        uses: ./.github/actions/gel-token
+        with:
+          app-id: ${{ secrets.GEL_APP_ID }}
+          private-key: ${{ secrets.GEL_APP_PRIVATE_KEY }}
+          fallback: ${{ secrets.GEL_AUTOFIX_GITHUB_TOKEN }}
+      - name: Check merged MCP fixes on the live servers
+        env:
+          GH_TOKEN: ${{ steps.token.outputs.token }}
+          GEL_PAUSE: ${{ vars.GEL_PAUSE }}
+          REPO: ${{ inputs.repo }}
+          DRY: ${{ inputs.dry_run && '--dry-run' || '' }}
+        run: node scripts/mcp-verify.mjs ${REPO:+--repo "$REPO"} $DRY

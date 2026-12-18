@@ -1,0 +1,37 @@
+import { test } from "node:test";
+import assert from "node:assert/strict";
+import { readFileSync } from "node:fs";
+import { FIXERS, FIXER_NAMES, PR_FIXERS, outsideOf } from "../lib/fixers.mjs";
+import { GUARD_NAMES } from "../lib/guards.mjs";
+
+const src = (f) => readFileSync(new URL(`../${f}`, import.meta.url), "utf8");
+
+test("every fixer fixes a guard GEL has", () => {
+  for (const n of FIXER_NAMES) assert.ok(GUARD_NAMES.includes(n), n);
+});
+
+test("no script keeps its own copy of the fixer list", () => {
+  for (const f of ["bin/gel.mjs", "scripts/autofix.mjs", "scripts/fix-pr.mjs"]) {
+    assert.doesNotMatch(src(f), /\["pinned-actions", "sonar-patterns", "crawl-trap"\]/, f);
+    assert.match(src(f), /lib\/fixers\.mjs/, f);
+  }
+});
+
+test("fixers that need the network or a model stay out of pull requests", () => {
+  assert.deepEqual(PR_FIXERS, ["pinned-actions", "sonar-patterns", "crawl-trap"]);
+  assert.equal(FIXERS["crawl-trap"].autoMerge, false, "crawler policy is merged by a person");
+});
+
+test("each fixer may touch only its own kind of file", () => {
+  assert.deepEqual(outsideOf("pinned-actions", [".github/workflows/ci.yml", "src/a.ts"]), ["src/a.ts"]);
+  assert.deepEqual(outsideOf("mcp-server", ["bench/mcp-probe.json", "src/core/mcp.ts", "tests/mcp.test.ts", "docs/gel.json"]), ["tests/mcp.test.ts", "docs/gel.json"]);
+  assert.deepEqual(outsideOf("sonar-patterns", ["docs/gel.json", "scripts/install", "a.py"]), ["a.py"]);
+});
+
+test("every write workflow gets its token from the gel-token action, never the personal token alone", () => {
+  for (const f of ["autofix.yml", "bump-pins.yml", "promote.yml", "board-agent.yml"]) {
+    const w = src(`.github/workflows/${f}`);
+    assert.match(w, /uses: \.\/\.github\/actions\/gel-token/, f);
+    assert.doesNotMatch(w, /GH_TOKEN: \$\{\{ secrets\.GEL_AUTOFIX_GITHUB_TOKEN/, f);
+  }
+});

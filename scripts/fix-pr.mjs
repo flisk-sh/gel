@@ -1,4 +1,4 @@
-// Fix a failing pull request in place: run the fixers GEL has (pinned-actions, sonar-patterns, crawl-trap) on the checkout
+// Fix a failing pull request in place: run the offline fixers GEL has (pinned-actions, sonar-patterns, crawl-trap) on the checkout
 // of the PR branch, keep only edits to files the PR already changes, and push one commit to the PR branch.
 //
 //   node scripts/fix-pr.mjs --base <base sha> --repo owner/name [--branch name] [--remote origin] [--dry-run]
@@ -11,8 +11,10 @@ import { appendFileSync } from "node:fs";
 import { dirname, join } from "node:path";
 import { fileURLToPath } from "node:url";
 import { isPaused } from "../lib/brakes.mjs";
+import { PR_FIXERS } from "../lib/fixers.mjs";
 
-export const FIXERS = ["pinned-actions", "sonar-patterns", "crawl-trap"];
+// The fixers that run offline (lib/fixers.mjs): mcp-server needs the network and a model, so only the nightly loop runs it.
+export const FIXERS = PR_FIXERS;
 // A commit this script made says so, so a later run (or a person) can tell it apart.
 export const MARK = "[gel-fix]";
 

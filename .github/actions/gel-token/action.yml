@@ -1,0 +1,48 @@
+# The token GEL writes with: an hour-long GitHub App installation token when the flisk-gel App's ID and key are set (flisk-sh/secrets
+# owns and copies them, ADR-0024 there), else the old personal token GEL_AUTOFIX_GITHUB_TOKEN, else nothing (callers then run dry).
+# The App token is revoked when the job ends. Pass the secrets as inputs: a composite action cannot read `secrets` itself.
+name: GEL token
+description: Mint the GEL App token, or fall back to the personal token
+inputs:
+  app-id:
+    description: secrets.GEL_APP_ID
+    default: ""
+  private-key:
+    description: secrets.GEL_APP_PRIVATE_KEY
+    default: ""
+  fallback:
+    description: secrets.GEL_AUTOFIX_GITHUB_TOKEN, used while the App is not set up
+    default: ""
+  repositories:
+    description: Repositories the App token may reach (empty for every repo the App is installed on)
+    default: ""
+outputs:
+  token:
+    description: The token to use, or empty
+    value: ${{ steps.app.outputs.token || inputs.fallback }}
+  source:
+    description: app, personal or none
+    value: ${{ steps.app.outputs.token && 'app' || (inputs.fallback && 'personal' || 'none') }}
+  bot-login:
+    description: The App's bot login (slug[bot]) for sign-offs, empty with the personal token
+    value: ${{ steps.app.outputs.app-slug && format('{0}[bot]', steps.app.outputs.app-slug) || '' }}
+runs:
+  using: composite
+  steps:
+    - id: app
+      if: inputs.app-id != '' && inputs.private-key != ''
+      uses: actions/create-github-app-token@acaece7d8da19e4b5d04e168913c70a76932682e # v3.5.0
+      with:
+        app-id: ${{ inputs.app-id }}
+        private-key: ${{ inputs.private-key }}
+        owner: flisk-sh
+        repositories: ${{ inputs.repositories }}
+    - name: Say which token
+      shell: bash
+      env:
+        HAVE_APP: ${{ steps.app.outputs.token != '' }}
+        HAVE_PAT: ${{ inputs.fallback != '' }}
+      run: |
+        if [[ "$HAVE_APP" == "true" ]]; then echo "GEL writes with the flisk-gel App token." >> "$GITHUB_STEP_SUMMARY"
+        elif [[ "$HAVE_PAT" == "true" ]]; then echo "GEL writes with the personal token GEL_AUTOFIX_GITHUB_TOKEN (the App is not set up yet: see flisk-sh/secrets AGENTS.md)." >> "$GITHUB_STEP_SUMMARY"
+        else echo "No GEL token: this run writes nothing." >> "$GITHUB_STEP_SUMMARY"; fi

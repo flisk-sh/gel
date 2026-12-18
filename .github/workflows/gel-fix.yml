@@ -1,8 +1,9 @@
 # GEL fix, opt in. A repo calls it from a pull_request workflow (templates/gel-fix-caller.yml). When a pull request from the
 # same repository fails a guard GEL can fix (pinned-actions, sonar-patterns, crawl-trap), it pushes the fix to the PR branch:
 # one commit, only files the pull request already changes. The shared gel.yml stays read-only; this is the only write path.
-# Needs the secret GEL_AUTOFIX_GITHUB_TOKEN (contents: write): a commit pushed with the job's own token starts no workflow, so
-# CI would never run again on the fix. Without it the job reports and stops. Kill switch: repository variable GEL_PAUSE=1.
+# Needs a token that may push: the flisk-gel App (secrets GEL_APP_ID and GEL_APP_PRIVATE_KEY, copied by flisk-sh/secrets) or the
+# personal GEL_AUTOFIX_GITHUB_TOKEN. A commit pushed with the job's own token starts no workflow, so CI would never run again on
+# the fix. Without either the job reports and stops. Kill switch: repository variable GEL_PAUSE=1.
 name: GEL fix
 
 on:
@@ -13,8 +14,14 @@ on:
         type: string
         default: v1
     secrets:
+      app_id:
+        description: GEL_APP_ID of the flisk-gel App (flisk-sh/secrets copies it); with app_private_key the push uses an App token
+        required: false
+      app_private_key:
+        description: GEL_APP_PRIVATE_KEY of the flisk-gel App
+        required: false
       token:
-        description: GEL_AUTOFIX_GITHUB_TOKEN, a token that may push to the PR branch
+        description: GEL_AUTOFIX_GITHUB_TOKEN, a personal token that may push to the PR branch, used while the App is not set up
         required: false
 
 permissions:
@@ -33,18 +40,32 @@ jobs:
     permissions:
       contents: read
     steps:
+      - name: Check the App
+        id: app_check
+        env:
+          APP_ID: ${{ secrets.app_id }}
+          APP_KEY: ${{ secrets.app_private_key }}
+        run: |
+          if [[ -n "$APP_ID" && -n "$APP_KEY" ]]; then echo "have=1" >> "$GITHUB_OUTPUT"; else echo "have=0" >> "$GITHUB_OUTPUT"; fi
+      # an hour-long token for this repo only, revoked when the job ends
+      - id: app
+        if: steps.app_check.outputs.have == '1'
+        uses: actions/create-github-app-token@acaece7d8da19e4b5d04e168913c70a76932682e # v3.5.0
+        with:
+          app-id: ${{ secrets.app_id }}
+          private-key: ${{ secrets.app_private_key }}
       - name: Check the token
         id: token
         env:
-          TOKEN: ${{ secrets.token }}
+          TOKEN: ${{ steps.app.outputs.token || secrets.token }}
         run: |
-          if [ -z "$TOKEN" ]; then echo "No GEL_AUTOFIX_GITHUB_TOKEN passed: nothing to push with." >> "$GITHUB_STEP_SUMMARY"; echo "have=0" >> "$GITHUB_OUTPUT"; else echo "have=1" >> "$GITHUB_OUTPUT"; fi
+          if [ -z "$TOKEN" ]; then echo "No GEL token (the flisk-gel App or GEL_AUTOFIX_GITHUB_TOKEN): nothing to push with." >> "$GITHUB_STEP_SUMMARY"; echo "have=0" >> "$GITHUB_OUTPUT"; else echo "have=1" >> "$GITHUB_OUTPUT"; fi
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         if: steps.token.outputs.have == '1'
         with:
           ref: ${{ github.event.pull_request.head.ref }}
           fetch-depth: 0
-          token: ${{ secrets.token }}
+          token: ${{ steps.app.outputs.token || secrets.token }}
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         if: steps.token.outputs.have == '1'
         with:
