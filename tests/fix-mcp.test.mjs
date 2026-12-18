@@ -3,7 +3,7 @@ import assert from "node:assert/strict";
 import { mkdtempSync, mkdirSync, writeFileSync, readFileSync } from "node:fs";
 import { tmpdir } from "node:os";
 import { join, dirname } from "node:path";
-import { dropCapability, parseReply, applyTool, fixMcp, promptFor } from "../lib/fix-mcp.mjs";
+import { dropCapability, parseReply, applyTool, fixMcp, promptFor, escapeRegExp } from "../lib/fix-mcp.mjs";
 import { toolsIn } from "../guards/mcp-server/index.mjs";
 
 const put = (root, files) => { for (const [f, t] of Object.entries(files)) { mkdirSync(dirname(join(root, f)), { recursive: true }); writeFileSync(join(root, f), t); } };
@@ -79,4 +79,10 @@ test("without a model key the text is left for a person and says why", async () 
   const res = await fixMcp(root, { files: ["src/tools.ts"], describe: async () => { throw new Error("no model key (FLISK_INFERENCE_KEY or ANTHROPIC_API_KEY)"); } });
   assert.deepEqual(res.files, []);
   assert.match(res.unresolved[0].why, /no model key/);
+});
+
+test("escapeRegExp escapes every special character, backslash included", () => {
+  const s = "a.b-c\\d*e+f?g^h$i(j)k[l]m{n}o|p/q";
+  assert.ok(new RegExp(`^${escapeRegExp(s)}$`).test(s));
+  assert.ok(!new RegExp(`^${escapeRegExp("a.b")}$`).test("axb"));
 });
