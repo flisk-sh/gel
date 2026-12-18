@@ -1,5 +1,6 @@
-# Opt in to GEL fix: when a pull request from this repo fails a guard GEL can fix (pinned-actions, sonar-patterns, crawl-trap),
-# push the fix to the PR branch. Add the secret GEL_AUTOFIX_GITHUB_TOKEN (contents: write on this repo).
+# Opt in to GEL fix: when a pull request from this repo fails a guard GEL can fix offline (pinned-actions, sonar-patterns, crawl-trap),
+# push the fix to the PR branch. It pushes with the flisk-gel App (GEL_APP_ID and GEL_APP_PRIVATE_KEY, copied here by
+# flisk-sh/secrets), or with GEL_AUTOFIX_GITHUB_TOKEN while the App is not set up.
 name: GEL fix
 on:
   pull_request:
@@ -11,6 +12,9 @@ concurrency:
 jobs:
   fix:
     permissions: { contents: read }
-    uses: flisk-sh/gel/.github/workflows/gel-fix.yml@b46390e8ab7ffaa4921ab5c9bff5cc0605fee925 # v1.14.0
-    with: { gel_ref: b46390e8ab7ffaa4921ab5c9bff5cc0605fee925 }
-    secrets: { token: "${{ secrets.GEL_AUTOFIX_GITHUB_TOKEN }}" }
+    uses: flisk-sh/gel/.github/workflows/gel-fix.yml@3cbc1f16d58f83d7d0df27fd102c1a75d225d032 # main
+    with: { gel_ref: 3cbc1f16d58f83d7d0df27fd102c1a75d225d032 }
+    secrets:
+      app_id: ${{ secrets.GEL_APP_ID }}
+      app_private_key: ${{ secrets.GEL_APP_PRIVATE_KEY }}
+      token: ${{ secrets.GEL_AUTOFIX_GITHUB_TOKEN }}
