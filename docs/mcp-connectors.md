@@ -66,7 +66,7 @@ The rules above are the [`mcp-server` guard](guards.md). In a repo with an MCP s
 
 1. Declare the endpoint in `docs/gel.json`: `"mcp_server": {"url": "https://host/mcp"}`.
 2. Commit a probe: `gel mcp-probe --url https://host/mcp --write bench/mcp-probe.json`. It takes the steps a directory scanner takes and never calls a tool.
-3. Each night the GEL autofix (`gel/fix-mcp-server`) probes again when the probe is a week old, takes out lists nothing answers, and has a model write missing tool titles, short descriptions and annotations. The PR merges itself once its checks are green.
+3. Each night the GEL autofix (`gel/fix-mcp-server`) probes again when the probe is a week old, takes out lists nothing answers, and has a model write missing tool titles, short descriptions and annotations. The PR merges itself once its checks are green, but only when step 1 and 2 are done and the probe got through `initialize`: otherwise GEL could not tell a broken fix from today's answer, so a person merges it.
 4. Each hour after a fix merges, `scripts/mcp-verify.mjs` waits for the deploy and probes the live server. If a step that passed now fails, it reverts the fix, merges the revert and files an issue, and GEL leaves that repo alone until a person closes the issue.
 
 Kill switch for all of it: the repository variable `GEL_PAUSE` set to `1` in flisk-sh/gel.

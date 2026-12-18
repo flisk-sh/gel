@@ -9,12 +9,15 @@
 // GH_TOKEN must be able to push branches and open PRs in the target repos. Without it the run is a dry run.
 import { autoMergeWithFallback } from "../lib/bump-pin.mjs";
 import { execFileSync } from "node:child_process";
-import { appendFileSync, mkdtempSync } from "node:fs";
+import { appendFileSync, mkdtempSync, readFileSync } from "node:fs";
 import { tmpdir } from "node:os";
 import { join, dirname } from "node:path";
 import { fileURLToPath } from "node:url";
 import { isPaused, budget } from "../lib/brakes.mjs";
-import { FIXERS, FIXER_NAMES, isFixer } from "../lib/fixers.mjs";
+import { FIXERS, FIXER_NAMES, isFixer, mcpNotSelfMerging } from "../lib/fixers.mjs";
+
+// a file in the cloned repo as JSON, or null when it is missing or not JSON
+const readJson = (f) => { try { return JSON.parse(readFileSync(f, "utf8")); } catch { return null; } };
 
 const here = dirname(fileURLToPath(import.meta.url));
 const args = process.argv.slice(2);
@@ -111,8 +114,9 @@ for (const repo of repos) {
     try { report = JSON.parse(sh("node", [join(here, "../bin/gel.mjs"), "fix", FIXER, "--root", dir, "--repo", repo, "--json"], { env: { ...process.env, GITHUB_REPOSITORY: "" } })); }
     catch (e) { report = JSON.parse(e.stdout || "{}"); }
     const b = report.before?.[FIXER], a = report.after?.[FIXER];
+    const selfMergeBlock = FIXER === "mcp-server" ? mcpNotSelfMerging(readJson(join(dir, "docs/gel.json")), readJson(join(dir, readJson(join(dir, "docs/gel.json"))?.mcp_server?.result ?? "bench/mcp-probe.json"))) : null;
     if (!report.better) { log(`- ${repo}: not better (${b} -> ${a}${report.worse?.length ? `, worse: ${report.worse.join(",")}` : ""}), no PR`); continue; }
-    if (dry) { log(`- ${repo}: would open a PR, ${b} -> ${a} findings in ${report.files.join(", ")}`); opened++; continue; }
+    if (dry) { log(`- ${repo}: would open a PR, ${b} -> ${a} findings in ${report.files.join(", ")}${selfMergeBlock ? ` (a person merges it: ${selfMergeBlock})` : ""}`); opened++; continue; }
     const g = (...a) => sh("git", ["-C", dir, ...a]);
     g("checkout", "-q", "-b", BRANCH);
     const title = FIXER === "mcp-server" ? `fix(mcp): ${report.fixed} MCP listing fixes from GEL (${b} -> ${a} findings)` : FIXER === "crawl-trap" ? `fix(robots): stop crawlers walking pages proxied from ${report.files.join(", ")}` : FIXER === "sonar-patterns" ? `fix(sonar): ${report.fixed} mechanical fixes in ${report.files.length} files (GEL)` : `ci: pin ${report.pinned} actions to commit SHAs`;
@@ -129,11 +133,13 @@ for (const repo of repos) {
     const crawlBody = `Changes \`Allow:\` to \`Disallow:\` for ${report.pinned} path prefix(es) in ${report.files.map((f) => `\`${f}\``).join(", ")}.\n\nThis Worker builds pages from another site's API for every address, and its robots.txt invites crawlers into them. A crawler never runs out of links, so it spends the account's 100,000 Worker requests a day (GPTBot did this to library.flisk.si on 2026-12-01 and took every Worker on the account down).\n\n| guard | before | after |\n|---|---|---|\n${Object.keys(report.before).map((k) => `| ${k} | ${report.before[k]} | ${report.after[k]} |`).join("\n")}\n\nOnly the lines the crawl-trap guard reported were edited. **A person merges this**: it changes what crawlers may read. If a prefix is open on purpose (a bounded set of pages), close this PR and list it in \`docs/gel.json\` as \`"crawl_trap": { "allow": ["/prefix/"] }\`.${unresolved}\n\nOpened by the [GEL autofix](https://github.com/flisk-sh/gel/blob/main/scripts/autofix.mjs).`;
     const mcpBody = `Fixes what the [mcp-server guard](https://github.com/flisk-sh/gel/blob/main/docs/mcp-connectors.md) reports, so directories and clients can verify this MCP server:\n\n- a missing or stale \`bench/mcp-probe.json\` is probed again (\`gel mcp-probe\`, the steps a directory scanner takes);\n- a list advertised in \`capabilities\` that nothing answers is taken out;\n- tools with no title, a description under 20 characters or no annotations get them. **A model wrote that text** from the tool's own code and the README: read it before you trust it, and edit it in a later PR if it is wrong.\n\n| guard | before | after |\n|---|---|---|\n${Object.keys(report.before).map((k) => `| ${k} | ${report.before[k]} | ${report.after[k]} |`).join("\n")}\n\nFiles: ${report.files.map((f) => `\`${f}\``).join(", ")}. After this merges and deploys, the GEL loop probes the live server again and reverts this PR if a step that passed now fails.${unresolved}\n\nOpened by the [GEL autofix](https://github.com/flisk-sh/gel/blob/main/scripts/autofix.mjs).`;
     const body = FIXER === "mcp-server" ? mcpBody : FIXER === "crawl-trap" ? crawlBody : FIXER === "sonar-patterns" ? `${what}\n\n| guard | before | after |\n|---|---|---|\n${Object.keys(report.before).map((k) => `| ${k} | ${report.before[k]} | ${report.after[k]} |`).join("\n")}\n\nThe guards decided this is better; nothing here was judged by a model. Check the sort calls: a compare function keeps string order, but an array of numbers now sorts as numbers.${unresolved}\n\nOpened by the [GEL autofix](https://github.com/flisk-sh/gel/blob/main/scripts/autofix.mjs).` : `Pins ${report.pinned} GitHub Actions to the commit their tag points at today, with the tag kept as a comment, so a moved tag cannot change what runs.\n\n| guard | before | after |\n|---|---|---|\n${Object.keys(report.before).map((k) => `| ${k} | ${report.before[k]} | ${report.after[k]} |`).join("\n")}\n\nOnly the lines the pinned-actions guard reported were edited. The guards decided this is better; nothing here was judged by a model.${unresolved}\n\nOpened by the [GEL autofix](https://github.com/flisk-sh/gel/blob/main/scripts/autofix.mjs).`;
-    const url = sh("gh", ["pr", "create", "-R", repo, "--head", BRANCH, "--title", title, "--body", body]).trim();
+    const url = sh("gh", ["pr", "create", "-R", repo, "--head", BRANCH, "--title", title, "--body", selfMergeBlock ? `${body}\n\n**A person merges this:** ${selfMergeBlock}. Declare the URL in \`docs/gel.json\` and commit \`gel mcp-probe --url <url> --write bench/mcp-probe.json\` to let GEL merge its MCP fixes here.` : body]).trim();
     log(`- ${repo}: opened ${url} (${b} -> ${a})`);
     // Without auto-merge a PR waits for a person and counts against the --wip cap forever: three of them stop the loop.
     // A robots.txt change decides what search and AI crawlers may read: a person merges it, so no auto-merge for crawl-trap.
-    const m = !FIXERS[FIXER].autoMerge ? { outcome: "manual", err: "it changes crawler policy" } : enableAutoMerge(repo, url);
+    // An MCP fix merges itself only where GEL can probe the live server afterwards and revert it (lib/fixers.mjs).
+    const m = !FIXERS[FIXER].autoMerge ? { outcome: "manual", err: "it changes crawler policy" }
+      : selfMergeBlock ? { outcome: "manual", err: selfMergeBlock } : enableAutoMerge(repo, url);
     log(`  ${m.outcome === "manual" ? `auto-merge unavailable, left for a person (${m.err})` : `merge: ${m.outcome}`}`);
     opened++;
   } catch (e) {

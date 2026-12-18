@@ -1,7 +1,7 @@
 import { test } from "node:test";
 import assert from "node:assert/strict";
 import { readFileSync } from "node:fs";
-import { FIXERS, FIXER_NAMES, PR_FIXERS, outsideOf } from "../lib/fixers.mjs";
+import { FIXERS, FIXER_NAMES, PR_FIXERS, outsideOf, mcpNotSelfMerging } from "../lib/fixers.mjs";
 import { GUARD_NAMES } from "../lib/guards.mjs";
 
 const src = (f) => readFileSync(new URL(`../${f}`, import.meta.url), "utf8");
@@ -34,4 +34,15 @@ test("every write workflow gets its token from the gel-token action, never the p
     assert.match(w, /uses: \.\/\.github\/actions\/gel-token/, f);
     assert.doesNotMatch(w, /GH_TOKEN: \$\{\{ secrets\.GEL_AUTOFIX_GITHUB_TOKEN/, f);
   }
+});
+
+test("an MCP fix merges itself only where GEL can probe the live server afterwards", () => {
+  const url = "https://x.flisk.si/mcp";
+  const cfg = { mcp_server: { url } };
+  const probe = (status, ok) => ({ url, steps: [{ step: "initialize", ok, status }] });
+  assert.equal(mcpNotSelfMerging(cfg, probe(200, true)), null);
+  assert.match(mcpNotSelfMerging({}, probe(200, true)), /declares no mcp_server\.url/);
+  assert.match(mcpNotSelfMerging(cfg, null), /no committed probe/);
+  assert.match(mcpNotSelfMerging(cfg, { ...probe(200, true), url: "https://other/mcp" }), /no committed probe/);
+  assert.match(mcpNotSelfMerging(cfg, probe(401, false)), /did not get through initialize \(HTTP 401\)/);
 });
