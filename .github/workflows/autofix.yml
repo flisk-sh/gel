@@ -248,3 +248,30 @@ jobs:
           REPO: ${{ inputs.repo }}
           DRY: ${{ inputs.dry_run && '--dry-run' || '' }}
         run: node scripts/mcp-verify.mjs ${REPO:+--repo "$REPO"} $DRY
+  # Keeps each MCP repo's probe fresh and, after a clean week, makes its mcp-server guard block (scripts/mcp-promote.mjs).
+  mcp-promote:
+    if: github.event_name != 'schedule' || github.event.schedule == '41 4 * * *'
+    permissions: { contents: read, issues: write }
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - name: GEL token
+        id: token
+        uses: ./.github/actions/gel-token
+        with:
+          app-id: ${{ secrets.GEL_APP_ID }}
+          private-key: ${{ secrets.GEL_APP_PRIVATE_KEY }}
+          fallback: ${{ secrets.GEL_AUTOFIX_GITHUB_TOKEN }}
+      - name: Refresh probes and promote clean guards
+        env:
+          GH_TOKEN: ${{ steps.token.outputs.token }}
+          ISSUES_TOKEN: ${{ github.token }} # alarms as issues in this repo (lib/stuck.mjs), and reading public run records
+          GEL_BOT_LOGIN: ${{ steps.token.outputs.bot-login }}
+          GEL_MCP_KEYS: ${{ secrets.GEL_MCP_KEYS }} # URL -> key for servers whose /mcp needs one, written by flisk-sh/secrets
+          GEL_PAUSE: ${{ vars.GEL_PAUSE }}
+          REPO: ${{ inputs.repo }}
+          DRY: ${{ inputs.dry_run && '--dry-run' || '' }}
+        run: node scripts/mcp-promote.mjs ${REPO:+--repo "$REPO"} $DRY
