@@ -11,7 +11,8 @@
 import { execFileSync } from "node:child_process";
 import { existsSync } from "node:fs";
 import { ensureTeam, pickPath, teamRejected, CODEOWNERS_PATHS, DEFAULT_TEAM } from "../lib/codeowners.mjs";
-import { parseMax, canMergeGreen, autoMergeWithFallback } from "../lib/bump-pin.mjs";
+import { parseMax } from "../lib/bump-pin.mjs";
+import { makeSettle } from "../lib/fleet-pr.mjs";
 
 const argv = process.argv.slice(2);
 const opt = (k) => { const i = argv.indexOf(`--${k}`); return i >= 0 ? argv[i + 1] : undefined; };
@@ -40,43 +41,9 @@ const signoff = me ? `Signed-off-by: ${me.name || me.login} <${me.id}+${me.login
 const title = `chore(gel): ask ${team} to review every PR`;
 const bodyFor = (path) => `Makes \`${team}\` a code owner in \`${path}\`, so GitHub asks the team to review each new pull request and its members get the email. Every rule that names owners gets the team, because in CODEOWNERS the last matching line wins. Rules with no owners are left alone.\n\nThis only requests reviews: an approval is required only where this repo's ruleset turns on "Require review from Code Owners".\n\nOpened by \`scripts/codeowners.mjs\` (the Ensure reviewers CODEOWNERS workflow in flisk-sh/gel), which runs daily on every public repo that runs GEL. A later run moves this PR forward instead of opening another.`;
 
-const requiredCache = new Map();
-const requiredChecks = (repo, base) => {
-  const key = `${repo}@${base}`;
-  if (!requiredCache.has(key)) {
-    const names = new Set();
-    try { for (const r of api(`repos/${repo}/rules/branches/${base}`)) for (const c of r.parameters?.required_status_checks ?? []) names.add(c.context); } catch { /* no rulesets */ }
-    try { for (const c of api(`repos/${repo}/branches/${base}/protection/required_status_checks`).contexts ?? []) names.add(c); } catch { /* not protected */ }
-    requiredCache.set(key, [...names]);
-  }
-  return requiredCache.get(key);
-};
-const mergeIfGreen = (prUrl, repo) => {
-  const v = JSON.parse(gh("pr", "view", prUrl, "--json", "headRefOid,mergeStateStatus"));
-  const runs = api(`repos/${repo}/commits/${v.headRefOid}/check-runs?per_page=100`).check_runs ?? [];
-  if (!canMergeGreen(runs, v.mergeStateStatus)) return false;
-  gh("pr", "merge", prUrl, "--squash", "--delete-branch");
-  return true;
-};
 const tally = { pr: 0, moved: 0, done: 0, noAccess: 0, auto: 0, merged: 0, waiting: 0, manual: 0, capped: 0, fail: 0 };
 const noAccess = [];
-// auto-merge where the repo requires checks; where it requires none, auto-merge would land the PR before any check ran, so a
-// later run merges it once every check is green
-const settle = (repo, base, prUrl) => {
-  if (!requiredChecks(repo, base).length) {
-    if (mergeIfGreen(prUrl, repo)) { tally.merged++; console.log(`merge ${repo} (no required checks, all green)`); }
-    else { tally.waiting++; console.log(`wait  ${repo} requires no checks: a later run merges it once its checks are green`); }
-    return;
-  }
-  const { outcome, err } = autoMergeWithFallback({
-    attempt: () => { try { gh("pr", "merge", prUrl, "--auto", "--squash"); return ""; } catch (e) { return firstLine(e); } },
-    enableSetting: () => { post(`repos/${repo}`, { allow_auto_merge: true }, "PATCH"); console.log(`set   ${repo} allow_auto_merge on`); },
-    mergeGreen: () => mergeIfGreen(prUrl, repo),
-  });
-  if (outcome === "merged-green") { tally.merged++; console.log(`merge ${repo} (auto-merge unavailable, every check green)`); }
-  else if (outcome === "manual") { tally.manual++; console.log(`manual ${repo} auto-merge not on, not mergeable yet: ${err}`); }
-  else { tally.auto++; console.log(`auto  ${repo} merges when its checks pass`); }
-};
+const settle = makeSettle({ gh, api, post, firstLine, tally });
 
 const repos = JSON.parse(gh("repo", "list", org, "--limit", "400", "--no-archived", "--visibility", "public", "--json", "name,defaultBranchRef"))
   .filter((r) => r.defaultBranchRef?.name && (!only || only.includes(r.name)));
