@@ -441,9 +441,9 @@
  },
  {
   "guard": "mcp-server",
-  "cases": 16,
-  "good": 6,
-  "bad": 10,
+  "cases": 18,
+  "good": 7,
+  "bad": 11,
   "recall": 1,
   "precision": 1,
   "falseBlocks": 0,
