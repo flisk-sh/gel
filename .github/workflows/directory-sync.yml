@@ -1,0 +1,46 @@
+# Directory sync: the daily directory watcher (it reads claude.ai/directory/manage in the owner's browser, which CI cannot)
+# dispatches this with what it read. Per listing: one issue labelled directory-finding, an Autofix run for the repo, and a
+# verdict comment (all fixed or not, and what to do: wait, resubmit or appeal) that the watcher reads back.
+# All GitHub writes happen here, so the watcher needs no GitHub permissions of its own. Kill switch: variable GEL_PAUSE=1.
+name: Directory sync
+on:
+  workflow_dispatch:
+    inputs:
+      listings:
+        description: JSON array of listings as the watcher read them (see lib/directory-sync.mjs)
+        required: true
+        type: string
+      dry_run:
+        description: Report only, write nothing
+        type: boolean
+        default: false
+permissions:
+  contents: read
+concurrency:
+  group: directory-sync
+  cancel-in-progress: false
+jobs:
+  sync:
+    permissions: { contents: read, issues: write, actions: write }
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - name: GEL token
+        id: token
+        uses: ./.github/actions/gel-token
+        with:
+          app-id: ${{ secrets.GEL_APP_ID }}
+          private-key: ${{ secrets.GEL_APP_PRIVATE_KEY }}
+          fallback: ${{ secrets.GEL_AUTOFIX_GITHUB_TOKEN }}
+      - name: Sync listings
+        env:
+          GH_TOKEN: ${{ steps.token.outputs.token || github.token }}
+          ISSUES_TOKEN: ${{ github.token }}
+          GEL_REPO: ${{ github.repository }}
+          GEL_PAUSE: ${{ vars.GEL_PAUSE }}
+          LISTINGS: ${{ inputs.listings }}
+          DRY: ${{ inputs.dry_run && '--dry-run' || '' }}
+        run: node scripts/directory-sync.mjs $DRY | tee -a "$GITHUB_STEP_SUMMARY"
