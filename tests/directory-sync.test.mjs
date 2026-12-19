@@ -1,6 +1,6 @@
 import { test } from "node:test";
 import assert from "node:assert/strict";
-import { verdict, fixerFor, issueBody, verdictComment, parseVerdict, issueTitle } from "../lib/directory-sync.mjs";
+import { verdict, fixerFor, informational, issueBody, verdictComment, parseVerdict, issueTitle } from "../lib/directory-sync.mjs";
 
 const plugin = { name: "AI Search Checker", kind: "plugin", repo: "flisk-sh/citable", pluginDir: "plugins/ai-search-checker", checkedSha: "21e0d20", status: "Update failed",
   findings: [{ title: "Text changed in a plugin with commands", text: "Files include skills/get-found-by-ai/SKILL.md" }], appeal: { open: true, case: "CASE-35FA4B9C" } };
@@ -48,4 +48,15 @@ test("issue body and verdict comment round-trip", () => {
   const v = verdict(plugin, clean);
   assert.equal(parseVerdict(verdictComment(v, "2026-12-19")).action, "none-appeal-open");
   assert.equal(parseVerdict("no marker"), null);
+});
+
+test("a note that only names privacyPolicyUrl is not a privacy finding, and informational notes never block or reach the appeal", () => {
+  const note = { title: "Unrecognized field in plugin.json", text: "documentationUrl, privacyPolicyUrl, supportUrl: ... No action needed." };
+  assert.equal(fixerFor(note), null);
+  assert.equal(informational(note), true);
+  const p = { ...plugin, appeal: undefined, findings: [{ title: "Needs a person\u2019s approval", text: "runs a little-known package" }, note] };
+  const v = verdict(p, { ...clean, hasPrivacyPage: false });
+  assert.equal(v.allFixed, true);
+  assert.equal(v.action, "appeal");
+  assert.deepEqual(v.explainInAppeal, ["Needs a person\u2019s approval"]);
 });
