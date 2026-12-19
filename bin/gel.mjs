@@ -65,7 +65,7 @@ async function scanTree(root) {
 }
 
 // gel fix <guard>: fix what the guard reports, then let the guards score the result
-// gel fix sonar-patterns: rewrite `[ ]` to `[[ ]]` and bare `.sort()` in up to --max-files files, then lower the frozen baseline
+// gel fix sonar-patterns: rewrite `[ ]` to `[[ ]]`, bare `.sort()` and `.replace(/x.*$/gm, "")` in up to --max-files files, then lower the frozen baseline
 async function fixSonarPatterns(root) {
   const cfg = loadConfig(root);
   const files = walk(root).filter((f) => !matchAny(cfg.ignore, f));
@@ -79,16 +79,19 @@ async function fixSonarPatterns(root) {
   // lower the baseline of the files that got cleaner; it never rises
   const cfgPath = join(root, "docs/gel.json");
   const raw = existsSync(cfgPath) ? JSON.parse(readFileSync(cfgPath, "utf8")) : null;
-  const base = raw?.sonar_patterns?.baseline;
+  // each guard keeps its own baseline: sonar-patterns for .ts and shell, js-regex-backtracking for .js/.mjs/.cjs
   let lowered = 0;
-  if (base) {
+  const jsHits = (f) => collectHits(root, [f]).filter((h) => h.message.includes("javascript:S5852")).length;
+  for (const [key, count] of [["sonar_patterns", (f) => collectHits(root, [f]).length - jsHits(f)], ["js_regex_backtracking", jsHits]]) {
+    const base = raw?.[key]?.baseline;
+    if (!base) continue;
     for (const [f] of picked) {
       if (!(f in base)) continue;
-      const now = collectHits(root, [f]).length;
+      const now = count(f);
       if (now < base[f]) { if (now === 0) delete base[f]; else base[f] = now; lowered++; }
     }
-    if (lowered) { writeFileSync(cfgPath, JSON.stringify(raw, null, 2) + "\n"); res.files.push("docs/gel.json"); }
   }
+  if (lowered) { writeFileSync(cfgPath, JSON.stringify(raw, null, 2) + "\n"); res.files.push("docs/gel.json"); }
   const after = await scanTree(root);
   const counts = (s) => Object.fromEntries(Object.entries(s).map(([k, v]) => [k, v.count]));
   const worse = Object.keys(after).filter((k) => after[k].count > (before[k]?.count ?? 0));

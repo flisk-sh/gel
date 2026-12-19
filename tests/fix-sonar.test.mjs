@@ -3,7 +3,7 @@ import assert from "node:assert/strict";
 import { mkdtempSync, writeFileSync, readFileSync, mkdirSync } from "node:fs";
 import { tmpdir } from "node:os";
 import { join } from "node:path";
-import { bracketLine, sortLine, fixSonar, collectHits } from "../lib/fix-sonar.mjs";
+import { bracketLine, sortLine, cutLine, fixSonar, collectHits } from "../lib/fix-sonar.mjs";
 import { run as guard } from "../guards/sonar-patterns/index.mjs";
 
 test("bracketLine wraps a plain test in [[ ]]", () => {
@@ -44,4 +44,34 @@ test("fixSonar edits only reported lines and the guard then passes", () => {
   assert.match(read(js), /xs\.sort\(\(a, b\)/);
   const after = guard({ files: [sh, js], cfg: {}, read });
   assert.equal(after.findings.length, 1);
+});
+
+test("cutLine rewrites a per-line .*$ strip into indexOf and keeps what the regex kept", () => {
+  const line = '  const code = sql.replace(/--.*$/gm, "");';
+  const next = cutLine(line);
+  assert.equal(next, '  const code = sql.split("\\n").map((l) => (l.includes("--") ? l.slice(0, l.indexOf("--")) + (l.endsWith("\\r") ? "\\r" : "") : l)).join("\\n");');
+  const viaRegex = (sql) => sql.replace(/--.*$/gm, "");
+  const viaCut = new Function("sql", `${next.trim().replace(/^const code = /, "return ")}`);
+  for (const sql of ["SELECT 1; -- note\nALTER TABLE t ADD c; --x\n-- whole line\nno comment", "a -- b\r\nc\r\n", "", "----"]) assert.equal(viaCut(sql), viaRegex(sql));
+});
+
+test("cutLine leaves a regex it cannot prove the same", () => {
+  assert.equal(cutLine('s.replace(/a.b.*$/gm, "")'), null); // metacharacter in the literal
+  assert.equal(cutLine('s.replace(/--.*$/m, "")'), null); // no g: only the first line
+  assert.equal(cutLine('s.replace(/--.*$/gim, "")'), null);
+  assert.equal(cutLine('s.replace(/--.*$/gm, " ")'), null); // a replacement
+});
+
+test("the fixer rewrites the js-regex-backtracking finding in an .mjs file and lowers its baseline", () => {
+  const root = mkdtempSync(join(tmpdir(), "gel-fix-js-"));
+  mkdirSync(join(root, "scripts"));
+  writeFileSync(join(root, "scripts/m.mjs"), 'export const strip = (sql) => sql.replace(/--.*$/gm, "");\n');
+  const hits = collectHits(root, ["scripts/m.mjs"]);
+  assert.equal(hits.length, 1);
+  assert.match(hits[0].message, /javascript:S5852/);
+  const res = fixSonar(root, hits);
+  assert.equal(res.fixed, 1);
+  assert.deepEqual(collectHits(root, ["scripts/m.mjs"]), []);
+  const strip = new Function("sql", readFileSync(join(root, "scripts/m.mjs"), "utf8").replace(/^export const strip = \(sql\) => /, "return ").replace(/;\n$/, ""));
+  assert.equal(strip("a -- b\nc"), "a \nc");
 });
