@@ -6,39 +6,17 @@
 // --only a,b limits the repos. --max N (default 25, "all" for no cap) limits the PRs one run opens or moves.
 // The text change is lib/deploy-event.mjs. Each PR gets squash auto-merge, or is merged by a later run once every check is
 // green (lib/fleet-pr.mjs).
-import { execFileSync } from "node:child_process";
-import { existsSync } from "node:fs";
 import { ensureDeployEvent, skipReason, testsEventInShell, EVENT } from "../lib/deploy-event.mjs";
 import { parseMax } from "../lib/bump-pin.mjs";
-import { makeSettle } from "../lib/fleet-pr.mjs";
+import { fleetGh, makeSettle } from "../lib/fleet-pr.mjs";
 
-const argv = process.argv.slice(2);
-const opt = (k) => { const i = argv.indexOf(`--${k}`); return i >= 0 ? argv[i + 1] : undefined; };
-const apply = argv.includes("--apply");
-const org = opt("org") ?? "flisk-sh";
-const only = opt("only")?.split(",").filter(Boolean);
-const max = parseMax(opt("max"));
+const { gh, api, post, firstLine, notFound, read, apply, signoff, org, only, max } = fleetGh(process.argv.slice(2), parseMax);
 const BRANCH = "gel/deploy-event";
-const GH = process.env.GH_BIN || ["/usr/bin/gh", "/usr/local/bin/gh", "/opt/homebrew/bin/gh"].find((p) => existsSync(p));
-if (!GH) { console.log("stop  gh not found in /usr/bin, /usr/local/bin or /opt/homebrew/bin (set GH_BIN)"); process.exit(1); }
-const gh = (...a) => execFileSync(GH, a, { encoding: "utf8", stdio: ["ignore", "pipe", "pipe"], maxBuffer: 1 << 26 });
-const api = (...a) => JSON.parse(gh("api", ...a) || "null");
-const post = (path, body, method = "POST") => JSON.parse(execFileSync(GH, ["api", "-X", method, path, "--input", "-"], { input: JSON.stringify(body), encoding: "utf8", stdio: ["pipe", "pipe", "pipe"], maxBuffer: 1 << 26 }));
-const firstLine = (e) => String(e.stderr ?? e.message).split("\n")[0];
-const notFound = (e) => /404|Not Found/.test(String(e.stderr ?? e.message));
-const read = (repo, path, ref) => {
-  try { return Buffer.from(api(`repos/${repo}/contents/${path}?ref=${ref}`).content, "base64").toString("utf8"); }
-  catch (e) { if (notFound(e)) return null; throw e; } // only "not found" means no file: never write over one we could not read
-};
 const workflows = (repo, ref) => {
   try { return api(`repos/${repo}/contents/.github/workflows?ref=${ref}`).filter((f) => f.type === "file" && /\.ya?ml$/.test(f.name)).map((f) => f.path); }
   catch (e) { if (notFound(e)) return []; throw e; }
 };
 
-if (["1", "true", "on", "yes"].includes(String(process.env.GEL_PAUSE ?? "").toLowerCase())) { console.log("GEL_PAUSE is set: nothing to do"); process.exit(0); }
-
-const me = apply ? (process.env.GEL_BOT_LOGIN ? api(`users/${encodeURIComponent(process.env.GEL_BOT_LOGIN)}`) : api("user")) : null;
-const signoff = me ? `Signed-off-by: ${me.name || me.login} <${me.id}+${me.login}@users.noreply.github.com>` : "";
 const title = "ci(gel): deploy when flisk-sh/secrets stores a new token";
 const bodyFor = (paths, shell) => `After it stores a new \`CLOUDFLARE_API_TOKEN\`, flisk-sh/secrets sends this repo \`repository_dispatch\` \`${EVENT}\` and waits for the deploy. A red deploy turns the rotation red, so a token with a missing permission shows up within minutes instead of at the next push ([ADR-0028](https://github.com/flisk-sh/secrets/blob/main/docs/adr/0028-a-new-token-starts-its-deploy.md)).\n\nIn ${paths.map((p) => `\`${p}\``).join(", ")}:\n\n- \`repository_dispatch: types: [${EVENT}]\` at the end of \`on:\`.\n- The event deploys the way a manual run does: each \`github.event_name == 'workflow_dispatch'\` condition also accepts it (\`'push'\` where there is no manual run).${shell.length ? `\n- Left as they are: the shell tests of the event name in ${shell.map((p) => `\`${p}\``).join(", ")}. The event takes the path a push takes there, never the one of a manual run.` : ""}\n\nOpened by \`scripts/deploy-event.mjs\` (the Ensure deploy event workflow in flisk-sh/gel), which runs daily on every repo. A later run moves this PR forward instead of opening another.`;
 
