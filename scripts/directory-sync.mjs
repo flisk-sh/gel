@@ -22,7 +22,7 @@ try { listings = JSON.parse(process.env.LISTINGS || "[]"); } catch (e) { console
 if (!Array.isArray(listings)) listings = listings.listings || [];
 const date = new Date().toISOString().slice(0, 10);
 
-const treeOf = (repo, sha, dir) => { const t = api(`repos/${repo}/contents/${dir}?ref=${sha}`); return Array.isArray(t) ? t.map((x) => `${x.path}:${x.sha}`).sort().join(",") : null; };
+const treeOf = (repo, sha, dir) => { const t = api(`repos/${repo}/contents/${dir}?ref=${sha}`); return Array.isArray(t) ? t.map((x) => `${x.path}:${x.sha}`).sort((a, b) => a.localeCompare(b)).join(",") : null; };
 const out = [];
 if (!dry) try { gh(["label", "create", LABEL, "-R", HOME, "--color", "d93f0b", "--description", "A Claude directory finding the GEL bot works on"], ISSUES); } catch { /* exists */ }
 
