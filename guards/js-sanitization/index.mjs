@@ -28,9 +28,17 @@ export function backslashEscape(m) {
   return one != null && !/[a-z0-9]/i.test(one) && lit === one;
 }
 // a replace on the same line whose regex matches a backslash: `/\\/g`, `/[\\"]/g`
-const ESCAPES_BACKSLASH = /\.replace(?:All)?\(\s*\/(?:[^/\n]*\\\\[^/\n]*)\/[a-z]*\s*,/;
+const REPLACE_RE = /\.replace(?:All)?\(\s*\/([^/\n]*)\/[a-z]*\s*,/g;
+const escapesBackslash = (line) => [...line.matchAll(REPLACE_RE)].some((m) => m[1].includes("\\\\"));
 // the CodeQL target shape: an http(s) URL of a host and an optional port, nothing after it
-export const URL_CHECK = /\.(startsWith|endsWith|includes|indexOf)\(\s*(["'`])(https?:\/\/(?:[a-z0-9-]+\.)+[a-z]+)\2\s*\)/i;
+const URL_CALL = /\.(startsWith|endsWith|includes|indexOf)\(\s*(["'`])(https?:\/\/[a-z0-9.-]+)\2\s*\)/i;
+// one match on the line, or null: dots only between labels, and a letters-only last label (no nested quantifier, no backtracking)
+export const URL_CHECK = { exec(line) {
+  const m = URL_CALL.exec(line);
+  if (!m) return null;
+  const labels = m[3].replace(/^https?:\/\//i, "").split(".");
+  return labels.length > 1 && labels.every(Boolean) && /^[a-z]+$/i.test(labels[labels.length - 1]) ? m : null;
+} };
 export const TAG_STRIP = /\.replace(?:All)?\(\s*\/<\[\^>\]\s*[*+]\??>\/[a-z]*\s*,\s*(["'`])\1\s*\)/;
 
 export function hitsFor(file, text) {
@@ -39,7 +47,7 @@ export function hitsFor(file, text) {
   text.split("\n").forEach((line, i) => {
     if (/^\s*(\/\/|\*|\/\*)/.test(line)) return;
     const e = ESCAPE.exec(line);
-    if (backslashEscape(e) && !ESCAPES_BACKSLASH.test(line)) out.push({ file, line: i + 1, message: "escapes with a backslash but not the backslash itself (js/incomplete-sanitization)" });
+    if (backslashEscape(e) && !escapesBackslash(line)) out.push({ file, line: i + 1, message: "escapes with a backslash but not the backslash itself (js/incomplete-sanitization)" });
     const u = URL_CHECK.exec(line);
     if (u) out.push({ file, line: i + 1, message: `'${u[3]}' may be followed or preceded by another host name (js/incomplete-url-substring-sanitization)` });
     if (TAG_STRIP.test(line)) out.push({ file, line: i + 1, message: "strips tags once, `<scr<b>ipt>` becomes `<script>` (js/incomplete-multi-character-sanitization)" });
