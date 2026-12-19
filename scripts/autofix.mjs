@@ -115,7 +115,13 @@ for (const repo of repos) {
     catch (e) { report = JSON.parse(e.stdout || "{}"); }
     const b = report.before?.[FIXER], a = report.after?.[FIXER];
     const selfMergeBlock = FIXER === "mcp-server" ? mcpNotSelfMerging(readJson(join(dir, "docs/gel.json")), readJson(join(dir, readJson(join(dir, "docs/gel.json"))?.mcp_server?.result ?? "bench/mcp-probe.json"))) : null;
-    if (!report.better) { log(`- ${repo}: not better (${b} -> ${a}${report.worse?.length ? `, worse: ${report.worse.join(",")}` : ""}), no PR`); continue; }
+    if (!report.better) {
+      log(`- ${repo}: not better (${b} -> ${a}${report.worse?.length ? `, worse: ${report.worse.join(",")}` : ""}), no PR`);
+      // why: the fixer's own reasons (a model or probe error, a line it would not touch), so a red loop is never a guess
+      for (const u of (report.unresolved ?? []).slice(0, 5)) log(`  left: \`${u.file}:${u.line}\` ${u.why}`);
+      if (report.error) log(`  error: ${String(report.error).split("\n")[0]}`);
+      continue;
+    }
     if (dry) { log(`- ${repo}: would open a PR, ${b} -> ${a} findings in ${report.files.join(", ")}${selfMergeBlock ? ` (a person merges it: ${selfMergeBlock})` : ""}`); opened++; continue; }
     const g = (...a) => sh("git", ["-C", dir, ...a]);
     g("checkout", "-q", "-b", BRANCH);
