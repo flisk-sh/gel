@@ -83,4 +83,7 @@ jobs:
         run: |
           # the head may have moved since the event: fix what is on the branch now
           git fetch -q origin "$BRANCH" && git checkout -q -B "$BRANCH" "origin/$BRANCH"
+          # the engine is checked out inside this repo: hide it from git, or fix-pr.mjs sees a dirty checkout (and git add -A
+          # would commit it)
+          echo ".gel-engine/" >> .git/info/exclude
           node .gel-engine/scripts/fix-pr.mjs --base "$BASE_SHA" --repo "$REPO" --branch "$BRANCH"

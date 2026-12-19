@@ -3,7 +3,7 @@ import assert from "node:assert/strict";
 import { mkdtempSync, mkdirSync, writeFileSync, readFileSync } from "node:fs";
 import { tmpdir } from "node:os";
 import { join, dirname } from "node:path";
-import { dropCapability, parseReply, applyTool, fixMcp, promptFor, escapeRegExp } from "../lib/fix-mcp.mjs";
+import { dropCapability, parseReply, applyTool, fixMcp, promptFor, escapeRegExp, withRetry } from "../lib/fix-mcp.mjs";
 import { toolsIn } from "../guards/mcp-server/index.mjs";
 
 const put = (root, files) => { for (const [f, t] of Object.entries(files)) { mkdirSync(dirname(join(root, f)), { recursive: true }); writeFileSync(join(root, f), t); } };
@@ -85,4 +85,16 @@ test("escapeRegExp escapes every special character, backslash included", () => {
   const s = "a.b-c\\d*e+f?g^h$i(j)k[l]m{n}o|p/q";
   assert.ok(new RegExp(`^${escapeRegExp(s)}$`).test(s));
   assert.ok(!new RegExp(`^${escapeRegExp("a.b")}$`).test("axb"));
+});
+
+test("withRetry waits out a rate limit or a server error, and gives up on anything else", async () => {
+  const waited = [];
+  const wait = async (ms) => { waited.push(ms); };
+  let n = 0;
+  assert.equal(await withRetry(async () => { if (++n < 3) throw new Error("inference returned HTTP 429"); return "ok"; }, { wait }), "ok");
+  assert.deepEqual(waited, [15000, 30000]);
+  await assert.rejects(withRetry(async () => { throw new Error("inference returned HTTP 401"); }, { wait }), /401/);
+  assert.equal(waited.length, 2, "a 401 is not retried");
+  await assert.rejects(withRetry(async () => { throw new Error("inference returned HTTP 503"); }, { wait, waits: [1, 2] }), /503/);
+  assert.deepEqual(waited.slice(2), [1, 2]);
 });

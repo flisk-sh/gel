@@ -6,12 +6,13 @@
 //
 //   node scripts/mcp-verify.mjs [--days 3] [--repo owner/name] [--dry-run]
 //
-// GH_TOKEN must be able to comment, open PRs and issues in the target repos. Kill switch: GEL_PAUSE=1.
+// GH_TOKEN must be able to comment and open PRs in the target repos; ISSUES_TOKEN files the issue in the repo that runs this. Kill switch: GEL_PAUSE=1.
 import { execFileSync } from "node:child_process";
 import { appendFileSync } from "node:fs";
 import { autoMergeWithFallback } from "../lib/bump-pin.mjs";
 import { isPaused } from "../lib/brakes.mjs";
 import { probe } from "../lib/mcp-probe.mjs";
+import { revertTitle } from "../lib/stuck.mjs";
 
 export const MARK = "<!-- gel-mcp-verify -->";
 export const BRANCH = "gel/fix-mcp-server";
@@ -100,8 +101,10 @@ if (isMain) {
           return true;
         },
       });
-      const issue = gh("issue", "create", "-R", repo, "--title", `GEL reverted an MCP fix: ${found[0].slice(0, 80)}`, "--body",
-        `${pr.url} merged an MCP fix, and the live server got worse:\n\n${found.map((f) => `- ${f}`).join("\n")}${table}\n\nThe revert is ${revUrl} (merge: ${m.outcome}). Fix the cause by hand; the GEL loop opens no new MCP fix here until this issue is closed.\n\nOpened by [scripts/mcp-verify.mjs](https://github.com/flisk-sh/gel/blob/main/scripts/mcp-verify.mjs).`).trim();
+      // in the repo that runs the loop, with its workflow token: the flisk-gel App has no issues permission (lib/stuck.mjs)
+      const home = process.env.GITHUB_REPOSITORY || "flisk-sh/gel";
+      const issue = execFileSync("gh", ["issue", "create", "-R", home, "--title", `${revertTitle(repo)}: ${found[0].slice(0, 80)}`, "--body",
+        `${pr.url} merged an MCP fix, and the live server got worse:\n\n${found.map((f) => `- ${f}`).join("\n")}${table}\n\nThe revert is ${revUrl} (merge: ${m.outcome}). The GEL loop opens no new MCP fix in that repo while this issue is open; close it once the cause is fixed.\n\nOpened by [scripts/mcp-verify.mjs](https://github.com/flisk-sh/gel/blob/main/scripts/mcp-verify.mjs).`], { encoding: "utf8", env: { ...process.env, GH_TOKEN: process.env.ISSUES_TOKEN || process.env.GH_TOKEN } }).trim();
       gh("pr", "comment", pr.url, "--body", `${MARK}\nGEL found a regression after this merged and reverted it in ${revUrl}: ${found.join("; ")}. Issue: ${issue}.${table}`);
     } catch (e) {
       log(`- ${pr.url}: failed: ${String(e.stderr || e.message).split("\n")[0]}`);
