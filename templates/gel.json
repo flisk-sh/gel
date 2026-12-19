@@ -44,6 +44,7 @@
     "seo-meta": "report",
     "site-files": "report",
     "directory-policy": "report",
+    "privacy-page": "report",
     "legal-pages": "report",
     "stale-base": "block"
   }
