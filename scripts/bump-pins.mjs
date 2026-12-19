@@ -24,6 +24,8 @@ const only = opt("only")?.split(",");
 const max = parseMax(opt("max"));
 const BRANCH = "gel/bump-pin";
 const PATH = ".github/workflows/gel.yml";
+// The fix caller moves with it: left behind, a repo keeps running an old fixer and its bugs long after gel fixed them.
+const FIX_PATH = ".github/workflows/gel-fix.yml";
 // gh from a fixed install location, not whatever PATH finds first (GitHub runners have /usr/bin/gh); GH_BIN overrides
 const GH = process.env.GH_BIN || ["/usr/bin/gh", "/usr/local/bin/gh", "/opt/homebrew/bin/gh"].find((p) => existsSync(p));
 if (!GH) { console.log("stop  gh not found in /usr/bin, /usr/local/bin or /opt/homebrew/bin (set GH_BIN)"); process.exit(1); }
@@ -82,7 +84,7 @@ const version = api("repos/flisk-sh/gel/releases?per_page=30").filter((r) => !r.
 const me = process.env.GEL_BOT_LOGIN ? api(`users/${encodeURIComponent(process.env.GEL_BOT_LOGIN)}`) : api("user");
 const signoff = `Signed-off-by: ${me.name || me.login} <${me.id}+${me.login}@users.noreply.github.com>`;
 const title = `chore(gel): bump pin to ${short}`;
-const bodyFor = (added) => `Moves the GEL pin in \`${PATH}\` to [flisk-sh/gel@${short}](https://github.com/flisk-sh/gel/commit/${target}), the newest \`main\` commit, so CI runs the current guards. \`uses\` and \`gel_ref\` get the same SHA.\n\nOpened by \`scripts/bump-pins.mjs\` (the Bump GEL pins workflow in flisk-sh/gel). A later run moves this PR forward instead of opening another. If the GEL check fails here, it found something real in this repo: fix it rather than lowering a guard.${added.length ? `\n\nThis repo runs GEL in \`"mode": "block"\`, where every guard \`docs/gel.json\` does not list blocks. These guards did not block at the old pin, so they are listed as \`"report"\` and only warn: ${added.map((g) => `\`${g}\``).join(", ")}. Promote one to \`"block"\` once its findings here are fixed.` : ""}`;
+const bodyFor = (added) => `Moves the GEL pin in \`${PATH}\` (and \`${FIX_PATH}\`, where the repo has it) to [flisk-sh/gel@${short}](https://github.com/flisk-sh/gel/commit/${target}), the newest \`main\` commit, so CI runs the current guards. \`uses\` and \`gel_ref\` get the same SHA.\n\nOpened by \`scripts/bump-pins.mjs\` (the Bump GEL pins workflow in flisk-sh/gel). A later run moves this PR forward instead of opening another. If the GEL check fails here, it found something real in this repo: fix it rather than lowering a guard.${added.length ? `\n\nThis repo runs GEL in \`"mode": "block"\`, where every guard \`docs/gel.json\` does not list blocks. These guards did not block at the old pin, so they are listed as \`"report"\` and only warn: ${added.map((g) => `\`${g}\``).join(", ")}. Promote one to \`"block"\` once its findings here are fixed.` : ""}`;
 
 // Squash auto-merge on a PR. A repo with "Allow auto-merge" off refuses ("Auto merge is not allowed"): turn the setting on once
 // for that repo and retry. It only lets a PR merge itself after the repo's required checks pass. A private repo on a plan without
@@ -145,8 +147,14 @@ for (const r of repos) {
     try { file = api(`repos/${repo}/contents/${PATH}?ref=${base}`); } catch { tally.skip++; continue; }
     const text = Buffer.from(file.content, "base64").toString("utf8");
     const pins = pinsIn(text);
-    if (!pins.length || (pins.length === 1 && pins[0] === target)) { tally.skip++; console.log(`skip  ${repo} (${pins.length ? "on target" : "no pin"})`); continue; }
+    // "not found" means the repo has no fix caller; any other error must not silently leave it behind
+    let fixText = null;
+    try { fixText = Buffer.from(api(`repos/${repo}/contents/${FIX_PATH}?ref=${base}`).content, "base64").toString("utf8"); } catch (e) { if (!/404|Not Found/.test(String(e.stderr ?? e.message))) throw e; }
+    const fixPins = fixText === null ? [] : pinsIn(fixText);
+    const allPins = [...new Set([...pins, ...fixPins])];
+    if (!pins.length || (allPins.length === 1 && allPins[0] === target)) { tally.skip++; console.log(`skip  ${repo} (${pins.length ? "on target" : "no pin"})`); continue; }
     const next = bumpPin(text, target, version);
+    const fixNext = fixPins.length ? bumpPin(fixText, target, version) : null;
     let cfgFile = null;
     // only "not found" means there is no file; any other error must not end in a fresh file over the repo's own
     try { cfgFile = api(`repos/${repo}/contents/docs/gel.json?ref=${base}`); } catch (e) { if (!/404|Not Found/.test(String(e.stderr ?? e.message))) throw e; }
@@ -158,18 +166,21 @@ for (const r of repos) {
       const [pr] = JSON.parse(gh("pr", "list", "-R", repo, "--head", BRANCH, "--state", "open", "--json", "url,autoMergeRequest"));
       if (pr) {
         let onBranch = [];
-        try { onBranch = pinsIn(Buffer.from(api(`repos/${repo}/contents/${PATH}?ref=${BRANCH}`).content, "base64").toString("utf8")); } catch { /* branch unreadable: treat as stale */ }
+        try {
+          const pinsAt = (path) => pinsIn(Buffer.from(api(`repos/${repo}/contents/${path}?ref=${BRANCH}`).content, "base64").toString("utf8"));
+          onBranch = [...new Set([...pinsAt(PATH), ...(fixNext === null ? [] : pinsAt(FIX_PATH))])];
+        } catch { /* branch unreadable: treat as stale */ }
         if (prAlreadyCurrent({ pins: onBranch, autoMergeRequest: pr.autoMergeRequest }, target, automerge && requiredChecks(repo, base).length > 0)) { tally.current++; console.log(`skip  ${repo} (bump PR already on target, auto-merge on)`); continue; }
       }
     }
     touched++;
-    if (!apply) { console.log(`would ${repo} ${pins.map((p) => p.slice(0, 7)).join("+")} -> ${short}${note}`); continue; }
+    if (!apply) { console.log(`would ${repo} ${allPins.map((p) => p.slice(0, 7)).join("+")} -> ${short}${note}`); continue; }
 
     // One commit on top of the default branch with every changed file, then the branch is pointed at it in one step.
     // The branch never sits on the default branch itself: GitHub closes a PR whose branch has no commits left.
     const head = api(`repos/${repo}/git/ref/heads/${base}`).object.sha;
     const baseTree = api(`repos/${repo}/git/commits/${head}`).tree.sha;
-    const files = [[PATH, next], ...(cfgNext ? [["docs/gel.json", cfgNext.text]] : [])];
+    const files = [[PATH, next], ...(fixNext === null ? [] : [[FIX_PATH, fixNext]]), ...(cfgNext ? [["docs/gel.json", cfgNext.text]] : [])];
     const tree = post(`repos/${repo}/git/trees`, { base_tree: baseTree, tree: files.map(([path, content]) => ({ path, mode: "100644", type: "blob", content })) }).sha;
     const message = `${title}${cfgNext ? `\n\nLists guards that did not block at the old pin as "report": ${cfgNext.added.join(", ")}.` : ""}\n\n${signoff}`;
     const commit = post(`repos/${repo}/git/commits`, { message, tree, parents: [head] }).sha;
