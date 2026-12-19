@@ -64,6 +64,14 @@ test("dockerfile-safety: a lockfile copied by name is frozen, a glob is not", ()
   assert.equal(dockerHits("a/Dockerfile", readFileSync(join(root, "a/Dockerfile"), "utf8")).length, 0);
 });
 
+test("a Dockerfile fix merges itself only when every changed image builds", async () => {
+  const { dockerNotSelfMerging } = await import("../lib/fix-codescan.mjs");
+  assert.equal(dockerNotSelfMerging(["Dockerfile", "web/Dockerfile"], () => {}), null);
+  // web/Dockerfile builds from the repo root, not its own folder: still fine
+  assert.equal(dockerNotSelfMerging(["web/Dockerfile"], (f, ctx) => { if (ctx !== ".") throw new Error("COPY failed"); }), null);
+  assert.match(dockerNotSelfMerging(["Dockerfile"], () => { throw Object.assign(new Error("x"), { stderr: "step 3\nerror: lockfile had changes" }); }), /did not build.*lockfile had changes/);
+});
+
 test("js-sanitization: the fixed lines are clean, the tag strip is left with a reason", () => {
   const root = repo({ "src/a.ts": 'const c = (s) => s.replace(/\\|/g, "\\\\|");\nif (u.startsWith("https://x.example")) go();\nconst t = h.replace(/<[^>]+>/g, "");\n' });
   const res = fixCodeScan("js-sanitization", root, jsHits("src/a.ts", readFileSync(join(root, "src/a.ts"), "utf8")));

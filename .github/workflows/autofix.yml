@@ -169,7 +169,7 @@ jobs:
           DRY: ${{ inputs.dry_run && '--dry-run' || '' }}
         run: node scripts/autofix.mjs --fixer mcp-server --max "$MAX" --wip "$WIP" ${REPO:+--repo "$REPO"} $DRY
   # Code-scanning alerts GEL fixes with a fixed rule (lib/fix-codescan.mjs): repos come from their open SonarCloud and CodeQL
-  # alerts and from Cilytics. One PR per fixer per repo; dockerfile-safety PRs wait for a person, the rest merge on green CI.
+  # alerts and from Cilytics. One PR per fixer per repo, merged on green CI; a dockerfile-safety PR only once the job built each changed image.
   code-scanning:
     if: github.event_name != 'schedule' || github.event.schedule == '41 4 * * *'
     permissions: { contents: read, issues: write }

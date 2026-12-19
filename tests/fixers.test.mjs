@@ -19,7 +19,6 @@ test("no script keeps its own copy of the fixer list", () => {
 
 test("fixers that need the network or a model stay out of pull requests", () => {
   assert.deepEqual(PR_FIXERS, ["pinned-actions", "sonar-patterns", "crawl-trap", "directory-policy", "install-ignore-scripts", "frozen-install", "dockerfile-safety", "js-sanitization"]);
-  assert.equal(FIXERS["dockerfile-safety"].autoMerge, false, "an image change no CI builds is merged by a person");
   assert.equal(FIXERS["crawl-trap"].autoMerge, false, "crawler policy is merged by a person");
 });
 
