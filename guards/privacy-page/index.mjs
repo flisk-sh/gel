@@ -17,7 +17,8 @@ const hasSite = (files) => SITE_ROOTS.some((r) => files.includes(r === "." ? "in
 
 // Small stable hash (FNV-1a, 32 bit): the marker only has to change when the facts do.
 const hash = (s) => { let h = 0x811c9dc5; for (let i = 0; i < s.length; i++) { h ^= s.charCodeAt(i); h = Math.imul(h, 0x01000193) >>> 0; } return h.toString(16).padStart(8, "0"); };
-const uniq = (a) => [...new Set(a)].sort();
+const byName = (a, b) => a.localeCompare(b, "en");
+const uniq = (a) => [...new Set(a)].sort(byName);
 const NOISE_HOSTS = /(^|\.)(w3\.org|schema\.org|sitemaps\.org|example\.(com|org|net)|localhost|modelcontextprotocol\.io|json-schema\.org|cloudflare\.com|ogp\.me)$/i;
 
 // Tables and columns from the SQL migrations (D1): CREATE TABLE and ALTER TABLE ... ADD COLUMN.
@@ -38,7 +39,7 @@ function tablesOf(sqlFiles, read) {
     }
     for (const m of sql.matchAll(/ALTER\s+TABLE\s+[`"']?(\w+)[`"']?\s+ADD\s+(?:COLUMN\s+)?[`"']?(\w+)[`"']?/gi)) t[m[1]] = [...(t[m[1]] ?? []), m[2]];
   }
-  return Object.fromEntries(Object.keys(t).sort().map((k) => [k, uniq(t[k])]));
+  return Object.fromEntries(Object.keys(t).sort(byName).map((k) => [k, uniq(t[k])]));
 }
 
 // What the code does, as plain data. Only things found in the text; nothing is guessed.
@@ -53,7 +54,7 @@ export function collectFacts(files, read) {
 
   const names = [];
   for (const m of all.matchAll(/['"`]((?:__Host-|__Secure-)[\w-]+)['"`]/g)) names.push(m[1]);
-  for (const line of all.split("\n")) if (/set-?cookie|cookies?\.set|cookie\s*[:=]/i.test(line)) for (const m of line.matchAll(/['"`]([A-Za-z][\w-]*[_-][\w-]*)['"`]/g)) if (!/^(set-cookie|content-type|cache-control)$/i.test(m[1]) && /[_]|^__/.test(m[1])) names.push(m[1]);
+  for (const line of all.split("\n")) if (/set-?cookie|cookies?\.set|cookie\s*[:=]/i.test(line)) for (const m of line.matchAll(/['"`]([A-Za-z][\w-]*)['"`]/g)) if (!/^(set-cookie|content-type|cache-control)$/i.test(m[1]) && /[_]|^__/.test(m[1])) names.push(m[1]);
   for (const m of all.matchAll(/['"`]([\w-]+)=(?:\$\{|[^'"`;]*;\s*(?:Path|HttpOnly|Max-Age))/g)) if (/[_-]/.test(m[1])) names.push(m[1]);
   const lifetimes = [];
   const consts = Object.fromEntries([...all.matchAll(/\bconst\s+([A-Z_]+)\s*=\s*(\d+)\b/g)].map((m) => [m[1], Number(m[2])]));
@@ -67,7 +68,7 @@ export function collectFacts(files, read) {
   }
 
   const hosts = [];
-  for (const m of all.matchAll(/\bfetch\(\s*[^)]*?['"`]https?:\/\/([a-z0-9.-]+\.[a-z]{2,})/gi)) hosts.push(m[1].toLowerCase());
+  for (const m of all.matchAll(/\bfetch\([^)'"`]*['"`]https?:\/\/([a-z0-9.-]+\.[a-z]{2,})/gi)) hosts.push(m[1].toLowerCase());
   for (const m of all.matchAll(/<script\b[^>]*\bsrc\s*=\s*["']https?:\/\/([a-z0-9.-]+\.[a-z]{2,})/gi)) hosts.push(m[1].toLowerCase());
   for (const m of all.matchAll(/<(?:link|img|iframe)\b[^>]*\b(?:href|src)\s*=\s*["']https?:\/\/([a-z0-9.-]+\.[a-z]{2,})/gi)) if (/\b(?:rel\s*=\s*["']stylesheet|<img|<iframe)/i.test(m[0])) hosts.push(m[1].toLowerCase());
   const thirdParty = uniq(hosts.filter((h) => !NOISE_HOSTS.test(h)));
