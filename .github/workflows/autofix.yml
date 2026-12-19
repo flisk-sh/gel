@@ -31,6 +31,7 @@ concurrency:
 jobs:
   pinned-actions:
     if: github.event_name != 'schedule' || github.event.schedule == '41 4 * * *'
+    permissions: { contents: read, issues: write }
     runs-on: ubuntu-latest
     timeout-minutes: 30
     steps:
@@ -47,6 +48,7 @@ jobs:
       - name: Fix and open PRs
         env:
           GH_TOKEN: ${{ steps.token.outputs.token }}
+          ISSUES_TOKEN: ${{ github.token }} # alarms as issues in this repo (lib/stuck.mjs); the App has no issues permission
           MAX: ${{ inputs.max || '5' }}
           WIP: ${{ inputs.wip || '3' }}
           GEL_PAUSE: ${{ vars.GEL_PAUSE }}
@@ -56,6 +58,7 @@ jobs:
   # SonarCloud findings the sonar-patterns guard knows (`[ ]` in bash, bare `.sort()`): fix up to 15 files per PR in flisk-sh/flisk-cli.
   sonar-patterns:
     if: github.event_name != 'schedule' || github.event.schedule == '41 4 * * *'
+    permissions: { contents: read, issues: write }
     runs-on: ubuntu-latest
     timeout-minutes: 30
     steps:
@@ -72,6 +75,7 @@ jobs:
       - name: Fix and open PRs
         env:
           GH_TOKEN: ${{ steps.token.outputs.token }}
+          ISSUES_TOKEN: ${{ github.token }} # alarms as issues in this repo (lib/stuck.mjs); the App has no issues permission
           MAX: ${{ inputs.max || '5' }}
           WIP: ${{ inputs.wip || '3' }}
           GEL_PAUSE: ${{ vars.GEL_PAUSE }}
@@ -81,6 +85,7 @@ jobs:
   # A robots.txt that lets crawlers into pages a Worker proxies from another API (crawl-trap): one PR per repo, never auto-merged.
   crawl-trap:
     if: github.event_name != 'schedule' || github.event.schedule == '41 4 * * *'
+    permissions: { contents: read, issues: write }
     runs-on: ubuntu-latest
     timeout-minutes: 30
     steps:
@@ -97,6 +102,7 @@ jobs:
       - name: Fix and open PRs
         env:
           GH_TOKEN: ${{ steps.token.outputs.token }}
+          ISSUES_TOKEN: ${{ github.token }} # alarms as issues in this repo (lib/stuck.mjs); the App has no issues permission
           MAX: ${{ inputs.max || '5' }}
           WIP: ${{ inputs.wip || '3' }}
           GEL_PAUSE: ${{ vars.GEL_PAUSE }}
@@ -107,6 +113,7 @@ jobs:
   # have a model write missing tool titles, descriptions and annotations. Auto-merged; mcp-verify reverts it if the live server gets worse.
   mcp-server:
     if: github.event_name != 'schedule' || github.event.schedule == '41 4 * * *'
+    permissions: { contents: read, issues: write }
     runs-on: ubuntu-latest
     timeout-minutes: 30
     steps:
@@ -123,6 +130,7 @@ jobs:
       - name: Fix and open PRs
         env:
           GH_TOKEN: ${{ steps.token.outputs.token }}
+          ISSUES_TOKEN: ${{ github.token }} # alarms as issues in this repo (lib/stuck.mjs); the App has no issues permission
           GEL_MCP_KEYS: ${{ secrets.GEL_MCP_KEYS }} # URL -> key for servers whose /mcp needs one, written by flisk-sh/secrets
           FLISK_INFERENCE_KEY: ${{ secrets.FLISK_INFERENCE_KEY }}
           ANTHROPIC_API_KEY: ${{ secrets.ANTHROPIC_API_KEY }}
@@ -134,6 +142,7 @@ jobs:
         run: node scripts/autofix.mjs --fixer mcp-server --max "$MAX" --wip "$WIP" ${REPO:+--repo "$REPO"} $DRY
   # After an MCP fix merges and deploys: probe the live server again, and revert the fix (auto-merged) if a step that passed now fails.
   mcp-verify:
+    permissions: { contents: read, issues: write }
     runs-on: ubuntu-latest
     timeout-minutes: 15
     steps:
@@ -150,6 +159,7 @@ jobs:
       - name: Check merged MCP fixes on the live servers
         env:
           GH_TOKEN: ${{ steps.token.outputs.token }}
+          ISSUES_TOKEN: ${{ github.token }} # alarms as issues in this repo (lib/stuck.mjs); the App has no issues permission
           GEL_MCP_KEYS: ${{ secrets.GEL_MCP_KEYS }} # URL -> key for servers whose /mcp needs one, written by flisk-sh/secrets
           GEL_PAUSE: ${{ vars.GEL_PAUSE }}
           REPO: ${{ inputs.repo }}

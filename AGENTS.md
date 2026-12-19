@@ -32,6 +32,18 @@ Set the repository variable `GEL_PAUSE` to `1` to stop it.
 ## Do not commit MCP bench files by hand
 
 `bench/mcp-probe.json` and `bench/worker-usage.json` in a repo with an MCP server go stale after 7 days. The `Refresh MCP bench files` workflow (`.github/workflows/bench-refresh.yml`, `scripts/bench-refresh.mjs`) measures every repo whose `docs/gel.json` names `"mcp_server": {"url"}` each Monday and Thursday, and opens one self-merging PR per repo on the branch `gel/bench-refresh`. A new MCP repo needs only that `mcp_server.url`; if its `/mcp` needs a key, add the server to `mcpProbeKeys` in flisk-sh/secrets.
+## Do not add CODEOWNERS by hand
+
+The `Ensure reviewers CODEOWNERS` workflow (`.github/workflows/codeowners.yml`, `scripts/codeowners.mjs`, text logic in `lib/codeowners.mjs`) runs daily. In every public, non-archived flisk-sh repo that runs GEL, it makes `@flisk-sh/reviewers` a code owner, so GitHub asks that team to review each new PR. It opens one PR per repo on the branch `gel/codeowners`, with auto-merge on.
+
+- Every CODEOWNERS rule that names owners gets the team, and a `*` rule is added if there is none (the last matching line wins). Rules with no owners stay unowned.
+- A repo where the team has no write access is skipped, because GitHub ignores such an owner. The run log lists those repos. Giving the team access is a person's decision; the next run picks the repo up.
+- It only requests reviews. It never turns on "Require review from Code Owners".
+
+```bash
+gh workflow run "Ensure reviewers CODEOWNERS" -R flisk-sh/gel -f dry_run=true   # report only
+gh workflow run "Ensure reviewers CODEOWNERS" -R flisk-sh/gel -f only=fleet     # some repos
+```
 
 ## Default levels
 
