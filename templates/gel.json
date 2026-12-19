@@ -2,6 +2,7 @@
   "mode": "block",
   "guards": {
     "secret-scan": "block",
+    "conflict-markers": "block",
     "pinned-actions": "report",
     "workflow-permissions": "report",
     "dead-links": "report",

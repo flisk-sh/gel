@@ -3,6 +3,7 @@
   "status": "production",
   "owner": "@odykyi",
   "guards": {
+    "conflict-markers": "block",
     "north-star": "block",
     "sonar-patterns": "report",
     "install-ignore-scripts": "report",
