@@ -33,8 +33,11 @@
     "log-injection": "report",
     "os-command-path": "report",
     "js-regex-backtracking": "report",
-    "dockerfile-safety": "report",
-    "js-sanitization": "report",
+    "docker-hardening": "report",
+    "workflow-global-install": "report",
+    "workflow-job-permissions": "report",
+    "bidi-chars": "report",
+    "html-sanitization": "report",
     "workflow-checkout-safety": "report",
     "llm-surface": "report",
     "grasp": "report",
@@ -47,6 +50,7 @@
     "seo-meta": "report",
     "site-files": "report",
     "directory-policy": "report",
+    "privacy-page": "report",
     "legal-pages": "report",
     "stale-base": "block"
   }

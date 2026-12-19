@@ -5,8 +5,8 @@ import { mkdtempSync, mkdirSync, writeFileSync, readFileSync } from "node:fs";
 import { tmpdir } from "node:os";
 import { join, dirname } from "node:path";
 import { addIgnoreScripts, freezeInstall, nonRootUser, escapeBackslashFirst, urlWithSlash, fixCodeScan } from "../lib/fix-codescan.mjs";
-import { hitsFor as dockerHits } from "../guards/dockerfile-safety/index.mjs";
-import { hitsFor as jsHits } from "../guards/js-sanitization/index.mjs";
+import { hitsFor as dockerHits } from "../guards/docker-hardening/index.mjs";
+import { hitsFor as jsHits } from "../guards/html-sanitization/index.mjs";
 
 test("--ignore-scripts goes right after the install, before other flags and &&", () => {
   assert.equal(addIgnoreScripts("      - run: bun install"), "      - run: bun install --ignore-scripts");
@@ -51,16 +51,17 @@ function repo(files) {
   return root;
 }
 
-test("dockerfile-safety: a lockfile copied by name is frozen, a glob is not", () => {
+test("docker-hardening: a lockfile copied by name is frozen, a glob is not", () => {
   const root = repo({
     "a/Dockerfile": "FROM oven/bun:1.4\nCOPY package.json bun.lock ./\nRUN bun install\nCMD [\"bun\", \"x\"]\n",
     "b/Dockerfile": "FROM oven/bun:1.4\nCOPY package.json bun.lock* ./\nRUN bun install\nCMD [\"bun\", \"x\"]\n",
   });
   const findings = ["a/Dockerfile", "b/Dockerfile"].flatMap((f) => dockerHits(f, readFileSync(join(root, f), "utf8")));
-  const res = fixCodeScan("dockerfile-safety", root, findings);
+  const res = fixCodeScan("docker-hardening", root, findings);
   assert.equal(readFileSync(join(root, "a/Dockerfile"), "utf8"), "FROM oven/bun:1.4\nCOPY package.json bun.lock ./\nRUN bun install --frozen-lockfile --ignore-scripts\nUSER bun\nCMD [\"bun\", \"x\"]\n");
   assert.match(readFileSync(join(root, "b/Dockerfile"), "utf8"), /RUN bun install --ignore-scripts\nUSER bun/);
-  assert.deepEqual(res.unresolved.map((u) => u.file), ["b/Dockerfile"]);
+  // b: the glob is reported twice, no frozen install and the glob COPY itself
+  assert.deepEqual(res.unresolved.map((u) => u.file), ["b/Dockerfile", "b/Dockerfile"]);
   assert.equal(dockerHits("a/Dockerfile", readFileSync(join(root, "a/Dockerfile"), "utf8")).length, 0);
 });
 
@@ -72,9 +73,9 @@ test("a Dockerfile fix merges itself only when every changed image builds", asyn
   assert.match(dockerNotSelfMerging(["Dockerfile"], () => { throw Object.assign(new Error("x"), { stderr: "step 3\nerror: lockfile had changes" }); }), /did not build.*lockfile had changes/);
 });
 
-test("js-sanitization: the fixed lines are clean, the tag strip is left with a reason", () => {
+test("html-sanitization: the fixed lines are clean, the tag strip is left with a reason", () => {
   const root = repo({ "src/a.ts": 'const c = (s) => s.replace(/\\|/g, "\\\\|");\nif (u.startsWith("https://x.example")) go();\nconst t = h.replace(/<[^>]+>/g, "");\n' });
-  const res = fixCodeScan("js-sanitization", root, jsHits("src/a.ts", readFileSync(join(root, "src/a.ts"), "utf8")));
+  const res = fixCodeScan("html-sanitization", root, jsHits("src/a.ts", readFileSync(join(root, "src/a.ts"), "utf8")));
   assert.equal(res.fixed, 2);
   assert.equal(res.unresolved.length, 1);
   assert.equal(jsHits("src/a.ts", readFileSync(join(root, "src/a.ts"), "utf8")).length, 1);

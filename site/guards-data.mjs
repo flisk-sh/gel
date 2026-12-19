@@ -37,7 +37,6 @@ export const GROUPS = [
     ["install-ignore-scripts", "pkg", "Package installs in CI that still run lifecycle scripts"],
     ["frozen-install", "pkg", "Installs that can drift from the lockfile"],
     ["curl-https-only", "term", "curl calls that do not force HTTPS"],
-    ["dockerfile-safety", "pkg", "Images that install with scripts, without a lockfile, or run as root"],
   ]],
   ["Workflow safety", "lock", "The files that run with your token.", [
     ["workflow-permissions", "lock", "No token scope, write-all, or a fork's code under pull_request_target"],
@@ -45,7 +44,6 @@ export const GROUPS = [
     ["workflow-timeouts", "clock", "Jobs with no timeout-minutes, so a hang runs six hours"],
     ["log-injection", "bug", "Log calls that print unchecked outside input"],
     ["sonar-patterns", "bug", "Bash tests and regexes that SonarCloud flags"],
-    ["js-sanitization", "bug", "Escapes, URL checks and tag strips that CodeQL flags as incomplete"],
   ]],
   ["Honest pull requests", "check", "What a PR says against what the checks say.", [
     ["done-without-green", "check", "The PR says all checks pass while one is red"],

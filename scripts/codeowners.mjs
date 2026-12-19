@@ -8,36 +8,14 @@
 // read team permissions with the App token, so it asks GitHub's own CODEOWNERS check about the new file, on a commit no branch
 // points to (no push event, no CI). Granting the team access stays a person's choice; the next run picks the repo up.
 // Each PR gets squash auto-merge, or is merged by a later run once every check is green (lib/bump-pin.mjs helpers).
-import { execFileSync } from "node:child_process";
-import { existsSync } from "node:fs";
 import { ensureTeam, pickPath, teamRejected, CODEOWNERS_PATHS, DEFAULT_TEAM } from "../lib/codeowners.mjs";
 import { parseMax } from "../lib/bump-pin.mjs";
-import { makeSettle } from "../lib/fleet-pr.mjs";
+import { fleetGh, makeSettle } from "../lib/fleet-pr.mjs";
 
-const argv = process.argv.slice(2);
-const opt = (k) => { const i = argv.indexOf(`--${k}`); return i >= 0 ? argv[i + 1] : undefined; };
-const apply = argv.includes("--apply");
-const org = opt("org") ?? "flisk-sh";
+const { opt, gh, api, post, firstLine, notFound, read, apply, signoff, org, only, max } = fleetGh(process.argv.slice(2), parseMax);
 const team = opt("team") ?? DEFAULT_TEAM;
-const only = opt("only")?.split(",").filter(Boolean);
-const max = parseMax(opt("max"));
 const BRANCH = "gel/codeowners";
-const GH = process.env.GH_BIN || ["/usr/bin/gh", "/usr/local/bin/gh", "/opt/homebrew/bin/gh"].find((p) => existsSync(p));
-if (!GH) { console.log("stop  gh not found in /usr/bin, /usr/local/bin or /opt/homebrew/bin (set GH_BIN)"); process.exit(1); }
-const gh = (...a) => execFileSync(GH, a, { encoding: "utf8", stdio: ["ignore", "pipe", "pipe"], maxBuffer: 1 << 26 });
-const api = (...a) => JSON.parse(gh("api", ...a) || "null");
-const post = (path, body, method = "POST") => JSON.parse(execFileSync(GH, ["api", "-X", method, path, "--input", "-"], { input: JSON.stringify(body), encoding: "utf8", stdio: ["pipe", "pipe", "pipe"], maxBuffer: 1 << 26 }));
-const firstLine = (e) => String(e.stderr ?? e.message).split("\n")[0];
-const notFound = (e) => /404|Not Found/.test(String(e.stderr ?? e.message));
-const read = (repo, path, ref) => {
-  try { return Buffer.from(api(`repos/${repo}/contents/${path}?ref=${ref}`).content, "base64").toString("utf8"); }
-  catch (e) { if (notFound(e)) return null; throw e; } // only "not found" means no file: never write over one we could not read
-};
 
-if (["1", "true", "on", "yes"].includes(String(process.env.GEL_PAUSE ?? "").toLowerCase())) { console.log("GEL_PAUSE is set: nothing to do"); process.exit(0); }
-
-const me = apply ? (process.env.GEL_BOT_LOGIN ? api(`users/${encodeURIComponent(process.env.GEL_BOT_LOGIN)}`) : api("user")) : null;
-const signoff = me ? `Signed-off-by: ${me.name || me.login} <${me.id}+${me.login}@users.noreply.github.com>` : "";
 const title = `chore(gel): ask ${team} to review every PR`;
 const bodyFor = (path) => `Makes \`${team}\` a code owner in \`${path}\`, so GitHub asks the team to review each new pull request and its members get the email. Every rule that names owners gets the team, because in CODEOWNERS the last matching line wins. Rules with no owners are left alone.\n\nThis only requests reviews: an approval is required only where this repo's ruleset turns on "Require review from Code Owners".\n\nOpened by \`scripts/codeowners.mjs\` (the Ensure reviewers CODEOWNERS workflow in flisk-sh/gel), which runs daily on every public repo that runs GEL. A later run moves this PR forward instead of opening another.`;
 

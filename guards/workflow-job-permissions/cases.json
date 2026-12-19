@@ -1,0 +1,51 @@
+[
+ {
+  "name": "block at the top",
+  "label": "bad",
+  "files": {
+   ".github/workflows/ci.yml": "on: push\npermissions:\n  contents: write\njobs: {}\n"
+  }
+ },
+ {
+  "name": "write-all",
+  "label": "bad",
+  "files": {
+   ".github/workflows/ci.yml": "permissions: write-all\n"
+  }
+ },
+ {
+  "name": "flow map",
+  "label": "bad",
+  "files": {
+   ".github/workflows/ci.yml": "permissions: { contents: read, issues: write }\n"
+  }
+ },
+ {
+  "name": "read only",
+  "label": "good",
+  "files": {
+   ".github/workflows/ci.yml": "permissions:\n  contents: read\njobs: {}\n"
+  }
+ },
+ {
+  "name": "on the job",
+  "label": "good",
+  "files": {
+   ".github/workflows/ci.yml": "jobs:\n  a:\n    permissions:\n      contents: write\n"
+  }
+ },
+ {
+  "name": "baseline holds a known hit",
+  "label": "good",
+  "files": {
+   ".github/workflows/ci.yml": "on: push\npermissions:\n  contents: write\njobs: {}\n"
+  },
+  "cfg": {
+   "workflow_job_permissions": {
+    "baseline": {
+     ".github/workflows/ci.yml": 9
+    }
+   }
+  }
+ }
+]

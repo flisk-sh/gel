@@ -1,0 +1,58 @@
+[
+ {
+  "name": "global without flag",
+  "label": "bad",
+  "files": {
+   ".github/workflows/ci.yml": "    - run: npm install --global npm@12.2.0\n"
+  }
+ },
+ {
+  "name": "global latest",
+  "label": "bad",
+  "files": {
+   ".github/workflows/ci.yml": "    - run: npm i -g --ignore-scripts @flisk-sh/flisk@latest\n"
+  }
+ },
+ {
+  "name": "bun x unpinned",
+  "label": "bad",
+  "files": {
+   ".github/workflows/ci.yml": "    - run: bun x tsc -p .\n"
+  }
+ },
+ {
+  "name": "pinned and ignored",
+  "label": "good",
+  "files": {
+   ".github/workflows/ci.yml": "    - run: npm install --global --ignore-scripts npm@12.2.0\n"
+  }
+ },
+ {
+  "name": "local install is another guard",
+  "label": "good",
+  "files": {
+   ".github/workflows/ci.yml": "    - run: npm ci\n"
+  }
+ },
+ {
+  "name": "bun x pinned",
+  "label": "good",
+  "files": {
+   ".github/workflows/ci.yml": "    - run: bun x wrangler@4 deploy\n"
+  }
+ },
+ {
+  "name": "baseline holds a known hit",
+  "label": "good",
+  "files": {
+   ".github/workflows/ci.yml": "    - run: npm install --global npm@12.2.0\n"
+  },
+  "cfg": {
+   "workflow_global_install": {
+    "baseline": {
+     ".github/workflows/ci.yml": 9
+    }
+   }
+  }
+ }
+]

@@ -137,6 +137,33 @@ jobs:
           REPO: ${{ inputs.repo }}
           DRY: ${{ inputs.dry_run && '--dry-run' || '' }}
         run: node scripts/autofix.mjs --fixer workflow-checkout-safety --max "$MAX" --wip "$WIP" ${REPO:+--repo "$REPO"} $DRY
+  # Write scopes on the whole workflow (workflow-job-permissions, S8233): move them to the jobs. Auto-merged.
+  workflow-job-permissions:
+    if: github.event_name != 'schedule' || github.event.schedule == '41 4 * * *'
+    permissions: { contents: read, issues: write }
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - name: GEL token
+        id: token
+        uses: ./.github/actions/gel-token
+        with:
+          app-id: ${{ secrets.GEL_APP_ID }}
+          private-key: ${{ secrets.GEL_APP_PRIVATE_KEY }}
+          fallback: ${{ secrets.GEL_AUTOFIX_GITHUB_TOKEN }}
+      - name: Fix and open PRs
+        env:
+          GH_TOKEN: ${{ steps.token.outputs.token }}
+          ISSUES_TOKEN: ${{ github.token }} # alarms as issues in this repo (lib/stuck.mjs); the App has no issues permission
+          MAX: ${{ inputs.max || '5' }}
+          WIP: ${{ inputs.wip || '3' }}
+          GEL_PAUSE: ${{ vars.GEL_PAUSE }}
+          REPO: ${{ inputs.repo }}
+          DRY: ${{ inputs.dry_run && '--dry-run' || '' }}
+        run: node scripts/autofix.mjs --fixer workflow-job-permissions --max "$MAX" --wip "$WIP" ${REPO:+--repo "$REPO"} $DRY
   # Plugin text the Claude plugin directory would hold for a person (directory-policy guard): reword what is safe to reword, one PR per repo,
   # auto-merged. Target: every org repo with GEL and a plugin folder. Code, commands, packages and real addresses are reported, never changed.
   directory-policy:
@@ -165,6 +192,33 @@ jobs:
           REPO: ${{ inputs.repo }}
           DRY: ${{ inputs.dry_run && '--dry-run' || '' }}
         run: node scripts/autofix.mjs --fixer directory-policy --max "$MAX" --wip "$WIP" ${REPO:+--repo "$REPO"} $DRY
+  # A public Worker repo with no privacy page (privacy-page guard): write PRIVACY.md from facts found in the repo, one PR per repo, auto-merged.
+  privacy-page:
+    if: github.event_name != 'schedule' || github.event.schedule == '41 4 * * *'
+    permissions: { contents: read, issues: write }
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - name: GEL token
+        id: token
+        uses: ./.github/actions/gel-token
+        with:
+          app-id: ${{ secrets.GEL_APP_ID }}
+          private-key: ${{ secrets.GEL_APP_PRIVATE_KEY }}
+          fallback: ${{ secrets.GEL_AUTOFIX_GITHUB_TOKEN }}
+      - name: Fix and open PRs
+        env:
+          GH_TOKEN: ${{ steps.token.outputs.token }}
+          ISSUES_TOKEN: ${{ github.token }} # alarms as issues in this repo (lib/stuck.mjs); the App has no issues permission
+          MAX: ${{ inputs.max || '5' }}
+          WIP: ${{ inputs.wip || '3' }}
+          GEL_PAUSE: ${{ vars.GEL_PAUSE }}
+          REPO: ${{ inputs.repo }}
+          DRY: ${{ inputs.dry_run && '--dry-run' || '' }}
+        run: node scripts/autofix.mjs --fixer privacy-page --max "$MAX" --wip "$WIP" ${REPO:+--repo "$REPO"} $DRY
   # An MCP server that directories cannot verify (mcp-server guard): probe it again, drop advertised lists nothing answers, and
   # have a model write missing tool titles, descriptions and annotations. Auto-merged; mcp-verify reverts it if the live server gets worse.
   mcp-server:
@@ -197,7 +251,7 @@ jobs:
           DRY: ${{ inputs.dry_run && '--dry-run' || '' }}
         run: node scripts/autofix.mjs --fixer mcp-server --max "$MAX" --wip "$WIP" ${REPO:+--repo "$REPO"} $DRY
   # Code-scanning alerts GEL fixes with a fixed rule (lib/fix-codescan.mjs): repos come from their open SonarCloud and CodeQL
-  # alerts and from Cilytics. One PR per fixer per repo, merged on green CI; a dockerfile-safety PR only once the job built each changed image.
+  # alerts and from Cilytics. One PR per fixer per repo, merged on green CI; a docker-hardening PR only once the job built each changed image.
   code-scanning:
     if: github.event_name != 'schedule' || github.event.schedule == '41 4 * * *'
     permissions: { contents: read, issues: write }
@@ -207,7 +261,7 @@ jobs:
       fail-fast: false
       max-parallel: 1
       matrix:
-        fixer: [install-ignore-scripts, frozen-install, dockerfile-safety, js-sanitization]
+        fixer: [install-ignore-scripts, frozen-install, docker-hardening, html-sanitization]
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:

@@ -119,6 +119,12 @@ export function run({ cfg, files, read, ctx }) {
     if (s.waf) at(`${s.step}: blocked by ${s.waf} (HTTP 403). Scanners and Claude call from cloud addresses; take /mcp out of bot and WAF rules`);
     else if (!s.ok && s.required !== false) at(`${s.step} failed${s.status ? ` (HTTP ${s.status})` : ""}: ${s.error ?? "no answer"}`);
   }
+  // A client in auto mode tries server/discover first; a server that answers only initialize is "legacy only" to
+  // directories that score the 2026-07-28 handshake (docs/mcp-connectors.md, "Speak both eras").
+  if (r?.protocol?.legacy && r.protocol.modern === false) {
+    const d = steps.find((s) => s.step === "discover");
+    at(`the live server speaks only the legacy initialize handshake${d?.error ? ` (server/discover: ${d.error})` : ""}: answer server/discover with supportedVersions ["2026-07-28", ...] as well`);
+  }
   const tools = Array.isArray(r?.tools) ? r.tools : [];
   if (steps.some((s) => s.step === "tools/list" && s.ok) && tools.length === 0) at(`tools/list answered no tools: directories show "0 tools" and score no tool metadata`);
   for (const t of tools) if (Number(t.descriptionLength) < minDesc) at(`the live tool "${t.name}" has a ${t.descriptionLength}-character description (at least ${minDesc})`);

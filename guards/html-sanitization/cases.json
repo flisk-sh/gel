@@ -1,0 +1,65 @@
+[
+ {
+  "name": "script regex",
+  "label": "bad",
+  "files": {
+   "a.js": "const v = html.replace(/<script[\\s\\S]*?<\\/script>/gi, ' ');\n"
+  }
+ },
+ {
+  "name": "one pass strip",
+  "label": "bad",
+  "files": {
+   "a.ts": "const t = s.replace(/<[^>]+>/g, '');\n"
+  }
+ },
+ {
+  "name": "host by includes",
+  "label": "bad",
+  "files": {
+   "a.ts": "if (href.includes('registry.npmjs.org')) {}\n"
+  }
+ },
+ {
+  "name": "prefix without slash",
+  "label": "bad",
+  "files": {
+   "a.js": "if (u.startsWith('https://api.github.com')) {}\n"
+  }
+ },
+ {
+  "name": "hostname compared",
+  "label": "good",
+  "files": {
+   "a.ts": "if (new URL(u).hostname === 'registry.npmjs.org') {}\n"
+  }
+ },
+ {
+  "name": "prefix with slash",
+  "label": "good",
+  "files": {
+   "a.js": "if (u.startsWith('https://api.github.com/')) {}\n"
+  }
+ },
+ {
+  "name": "file name",
+  "label": "good",
+  "files": {
+   "a.js": "if (f.includes('package.json')) {}\n"
+  }
+ },
+ {
+  "name": "baseline holds a known hit",
+  "label": "good",
+  "files": {
+   "a.js": "const v = html.replace(/<script[\\s\\S]*?<\\/script>/gi, ' ');\n"
+  },
+  "cfg": {
+   "html_sanitization": {
+    "baseline": {
+     "a.js": 9
+    }
+   }
+  }
+ }
+]

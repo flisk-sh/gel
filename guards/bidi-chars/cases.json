@@ -1,0 +1,44 @@
+[
+ {
+  "name": "override in a test",
+  "label": "bad",
+  "files": {
+   "test/a.js": "const s = 'a\u202eb';\n"
+  }
+ },
+ {
+  "name": "isolate in yaml",
+  "label": "bad",
+  "files": {
+   "a.yml": "k: \u2066x\n"
+  }
+ },
+ {
+  "name": "escaped",
+  "label": "good",
+  "files": {
+   "test/a.js": "const s = 'a\\u202eb';\n"
+  }
+ },
+ {
+  "name": "plain unicode",
+  "label": "good",
+  "files": {
+   "a.js": "const s = 'h\u00e9llo \u2713';\n"
+  }
+ },
+ {
+  "name": "baseline holds a known hit",
+  "label": "good",
+  "files": {
+   "test/a.js": "const s = 'a\u202eb';\n"
+  },
+  "cfg": {
+   "bidi_chars": {
+    "baseline": {
+     "test/a.js": 9
+    }
+   }
+  }
+ }
+]
