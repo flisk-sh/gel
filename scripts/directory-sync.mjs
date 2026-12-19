@@ -4,7 +4,7 @@
 // in flisk-sh/gel (label directory-finding), starts Autofix for the repo, works out whether everything GEL can fix
 // is fixed, and posts that verdict as a comment the watcher reads back. Kill switch: GEL_PAUSE=1.
 import { execFileSync } from "node:child_process";
-import { existsSync, mkdtempSync, rmSync } from "node:fs";
+import { existsSync, mkdtempSync, readFileSync, rmSync } from "node:fs";
 import { tmpdir } from "node:os";
 import { join } from "node:path";
 import { LABEL, issueTitle, issueBody, verdict, verdictComment } from "../lib/directory-sync.mjs";
@@ -44,19 +44,19 @@ for (const l of listings) {
   if (!dry) try { gh(["workflow", "run", "Autofix", "-R", HOME, "-f", `repo=${repo}`], ISSUES); } catch (e) { console.log(`warn  Autofix dispatch for ${repo}: ${e.stderr || e.message}`); }
   // 3. facts
   const prs = JSON.parse(gh(["pr", "list", "-R", repo, "--state", "open", "--json", "headRefName,title"]) || "[]");
-  const openBotPrs = prs.filter((p) => p.headRefName.startsWith("gel/") || /directory-policy|privacy-page/i.test(p.title)).length;
+  const openBotPrs = prs.filter((p) => /^gel\/fix-(directory-policy|privacy-page)$/.test(p.headRefName)).length; // only the fixes this verdict waits for, not pin bumps
+  // "Fixed" means the bot has nothing left it can fix: lines fixText would still rewrite. What it can never rewrite (the
+  // product's own commands, packages, real addresses) is for the appeal, not a reason to wait forever.
   let guardFindings = null;
-  const guardFile = join(process.cwd(), "guards", "directory-policy", "index.mjs");
-  if (existsSync(guardFile) && l.kind === "plugin") {
+  const fixerFile = join(process.cwd(), "lib", "fix-directory-policy.mjs");
+  if (existsSync(fixerFile) && l.kind === "plugin") {
     const dir = mkdtempSync(join(tmpdir(), "dirsync-"));
     try {
       run("git", ["clone", "--depth", "1", "-q", `https://github.com/${repo}.git`, dir]);
-      const { loadGuard } = await import("../lib/guards.mjs");
-      const files = run("git", ["-C", dir, "ls-files"]).split("\n").filter((f) => f && (!l.pluginDir || f.startsWith(l.pluginDir + "/")));
-      const g = await loadGuard("directory-policy");
-      const r = await g.run({ root: dir, files, cfg: {} });
-      guardFindings = (r.findings || []).filter((f) => !/report only|left alone/i.test(f.message || "")).length;
-    } catch (e) { console.log(`warn  guard on ${repo}: ${e.message}`); }
+      const { fixText } = await import("../lib/fix-directory-policy.mjs");
+      const files = run("git", ["-C", dir, "ls-files"]).split("\n").filter((f) => f && f.endsWith(".md") && (!l.pluginDir || f.startsWith(l.pluginDir + "/")));
+      guardFindings = files.reduce((n, f) => n + fixText(readFileSync(join(dir, f), "utf8")).fixed, 0);
+    } catch (e) { console.log(`warn  fixer on ${repo}: ${e.message}`); }
     finally { rmSync(dir, { recursive: true, force: true }); }
   } else if (l.kind === "connector") guardFindings = 0;
   const hasPrivacyPage = !!api(`repos/${repo}/contents/PRIVACY.md?ref=${branch}`)?.sha;
