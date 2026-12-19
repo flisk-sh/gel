@@ -1,0 +1,52 @@
+# Twice a week: measure every flisk-sh MCP server (the repos whose docs/gel.json names "mcp_server": {"url"}) and its Worker's
+# requests, and commit bench/mcp-probe.json and bench/worker-usage.json to that repo in one PR on the branch gel/bench-refresh,
+# with auto-merge on. The mcp-server and worker-request-budget guards call those files stale after 7 days; Monday and Thursday
+# keep every repo under 4 days. Nobody runs `gel mcp-probe` or `gel worker-usage` by hand.
+# Secrets, all owned by flisk-sh/secrets: GEL_APP_ID and GEL_APP_PRIVATE_KEY (the flisk-gel App writes), GEL_MCP_KEYS (probe
+# keys for servers whose /mcp needs one) and CLOUDFLARE_ANALYTICS_TOKEN (Account Analytics Read). CLOUDFLARE_ACCOUNT_ID is an
+# organization secret. Kill switch: set the repository variable GEL_PAUSE to 1.
+name: Refresh MCP bench files
+on:
+  schedule:
+    - cron: "29 6 * * 1,4"
+  workflow_dispatch:
+    inputs:
+      only:
+        description: Repo names, comma separated (empty for every MCP repo)
+        default: ""
+      dry_run:
+        description: Measure and report only, open nothing
+        type: boolean
+        default: false
+permissions:
+  contents: read
+concurrency:
+  group: bench-refresh
+  cancel-in-progress: false
+jobs:
+  refresh:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - name: GEL token
+        id: token
+        uses: ./.github/actions/gel-token
+        with:
+          app-id: ${{ secrets.GEL_APP_ID }}
+          private-key: ${{ secrets.GEL_APP_PRIVATE_KEY }}
+          fallback: ${{ secrets.GEL_AUTOFIX_GITHUB_TOKEN }}
+      - name: Measure and open one PR per repo
+        env:
+          GH_TOKEN: ${{ steps.token.outputs.token }}
+          GEL_BOT_LOGIN: ${{ steps.token.outputs.bot-login }}
+          GEL_PAUSE: ${{ vars.GEL_PAUSE }}
+          GEL_MCP_KEYS: ${{ secrets.GEL_MCP_KEYS }}
+          CLOUDFLARE_ANALYTICS_TOKEN: ${{ secrets.CLOUDFLARE_ANALYTICS_TOKEN }}
+          CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
+          ONLY: ${{ inputs.only }}
+          # a schedule has no inputs, so it applies; only a manual run can ask for a dry run
+          APPLY: ${{ !inputs.dry_run && '--apply' || '' }}
+        run: node scripts/bench-refresh.mjs ${ONLY:+--only "$ONLY"} ${APPLY:+"$APPLY"}
