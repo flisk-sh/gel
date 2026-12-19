@@ -1,4 +1,4 @@
-# Weekly: which open code-scanning alerts in the org does GEL miss? The answer is one issue in this repo.
+# Weekly: which open SonarCloud security issues in the org does GEL miss? The answer is one issue in this repo.
 name: Sonar parity
 on:
   schedule: [{ cron: "23 5 * * 1" }]
@@ -16,7 +16,6 @@ jobs:
           persist-credentials: false
       - name: Compare and report
         env:
-          # the flisk-gel App has no code scanning permission, so this reads with the personal token
-          GH_TOKEN: ${{ secrets.GEL_AUTOFIX_GITHUB_TOKEN }}
+          GH_TOKEN: ${{ github.token }} # public repos; SonarCloud's own API needs no token for them
           ISSUES_TOKEN: ${{ github.token }}
         run: node scripts/sonar-parity.mjs --issue

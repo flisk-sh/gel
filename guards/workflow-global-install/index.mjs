@@ -6,15 +6,15 @@
 export const name = "workflow-global-install";
 
 const isWorkflow = (f) => /^\.github\/workflows\/[^/]+\.ya?ml$/.test(f) || /^\.github\/actions\/.+\/action\.ya?ml$/.test(f);
-const GLOBAL_INSTALL = /(?:^|[\s;&|(`'"])(?:npm|pnpm|bun|yarn\s+global)\s+(?:install|add|i)\s+((?:[^\s;&|)`]+\s*)*)/;
-const BUNX = /(?:^|[\s;&|(`'"])bun\s+x\s+((?:--?[\w-]+\s+)*)([^\s;&|)`'"-][^\s;&|)`'"]*)/;
+const GLOBAL_INSTALL = /(?:^|[\s;&|(`'"])(?:npm|pnpm|bun|yarn\s+global)\s+(?:install|add|i)\s+([^;&|)`]*)/;
+const BUNX = /(?:^|[\s;&|(`'"])bun\s+x\s+((?:-[\w-]+\s+)*)([^\s;&|)`'"-][^\s;&|)`'"]*)/;
 
 export function hitsFor(file, text) {
   if (!isWorkflow(file)) return [];
   const out = [];
   text.split("\n").forEach((raw, i) => {
     if (/^\s*#/.test(raw)) return;
-    const line = raw.replace(/\s+#.*$/, "");
+    const line = raw.split(" #")[0];
     const g = GLOBAL_INSTALL.exec(line);
     if (g && /(^|\s)(-g|--global)(\s|$)/.test(g[1])) {
       if (!/--ignore-scripts/.test(line)) out.push({ file, line: i + 1, message: "global install runs package scripts, add --ignore-scripts (S6505)" });

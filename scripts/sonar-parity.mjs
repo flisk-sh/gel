@@ -1,9 +1,9 @@
-// Which open code-scanning alerts in the org does GEL miss? For every open alert, fetch the file at its commit, run
+// Which open SonarCloud security issues in the org does GEL miss? For every open issue, fetch the file, run
 // every guard on it, and count it caught when a guard reports that file within 2 lines. The misses are grouped by rule
 // into one issue in flisk-sh/gel, updated each week, so a new Sonar rule GEL does not cover is seen without anyone
 // comparing by hand.
 //
-//   node scripts/sonar-parity.mjs [--issue]      needs GH_TOKEN with code scanning alert read on the org
+//   node scripts/sonar-parity.mjs [--issue]      needs GH_TOKEN that can read the repos' files
 import { execFileSync } from "node:child_process";
 import { readdirSync } from "node:fs";
 import { dirname, join } from "node:path";
@@ -11,7 +11,7 @@ import { fileURLToPath, pathToFileURL } from "node:url";
 import { raise } from "../lib/stuck.mjs";
 
 const ORG = "flisk-sh";
-export const TITLE = "GEL misses these code-scanning rules";
+export const TITLE = "GEL misses these SonarCloud rules";
 
 export async function loadGuards(root) {
   const out = [];
@@ -41,36 +41,42 @@ export function report(rows) {
     e.n++; byRule.set(k, e);
   }
   const top = [...byRule.values()].sort((a, b) => b.n - a.n);
-  return `GEL catches ${rows.length - missed.length} of ${rows.length} open code-scanning alerts in ${ORG}. Misses, by rule:\n\n| alerts | rule | what | example |\n|---|---|---|---|\n${top.map((e) => `| ${e.n} | ${e.k} | ${String(e.desc ?? "").replace(/\|/g, "/")} | [alert](${e.ex}) |`).join("\n")}\n\nWritten weekly by \`scripts/sonar-parity.mjs\`. Data-flow (taint) rules cannot be matched line by line; SonarCloud and CodeQL keep checking those.`;
+  return `GEL catches ${rows.length - missed.length} of ${rows.length} open SonarCloud security issues in ${ORG}. Misses, by rule:\n\n| alerts | rule | what | example |\n|---|---|---|---|\n${top.map((e) => `| ${e.n} | ${e.k} | ${String(e.desc ?? "").replace(/\|/g, "/")} | [alert](${e.ex}) |`).join("\n")}\n\nWritten weekly by \`scripts/sonar-parity.mjs\`. Data-flow (taint) rules cannot be matched line by line; SonarCloud keeps checking those.`;
+}
+
+// SonarCloud's API answers without a token for public projects; a project key is `<org>_<repo>`.
+export async function sonarIssues(fetchFn = fetch) {
+  const out = [];
+  // the API serves at most 10,000 results
+  for (let p = 1; p <= 20; p++) {
+    const res = await fetchFn(`https://sonarcloud.io/api/issues/search?organization=${ORG}&resolved=false&impactSoftwareQualities=SECURITY&ps=500&p=${p}`, { signal: AbortSignal.timeout(60_000) });
+    if (!res.ok) throw new Error(`SonarCloud answered ${res.status}`);
+    const body = await res.json();
+    for (const i of body.issues ?? []) {
+      const at = i.component.indexOf(":");
+      out.push({ repo: i.component.slice(0, at).replace(`${ORG}_`, ""), path: i.component.slice(at + 1), line: i.line ?? 1, rule: i.rule, desc: i.message, url: `https://sonarcloud.io/project/issues?id=${i.component.slice(0, at)}&open=${i.key}` });
+    }
+    if (p * 500 >= body.total) break;
+  }
+  return out;
 }
 
 async function main() {
   const gh = (args) => execFileSync(process.env.GH_BIN || "gh", args, { encoding: "utf8", maxBuffer: 1 << 28, stdio: ["ignore", "pipe", "pipe"] });
-  const root = dirname(dirname(fileURLToPath(import.meta.url)));
-  const guards = await loadGuards(root);
-  const repos = gh(["repo", "list", ORG, "--limit", "500", "--no-archived", "--json", "name", "-q", ".[].name"]).trim().split("\n");
+  const guards = await loadGuards(dirname(dirname(fileURLToPath(import.meta.url))));
+  const cache = new Map();
   const rows = [];
-  let read = 0;
-  for (const repo of repos) {
-    let alerts;
-    try { alerts = JSON.parse(gh(["api", "--paginate", "--slurp", `repos/${ORG}/${repo}/code-scanning/alerts?state=open&per_page=100`])).flat(); } catch { continue; }
-    read++;
-    const cache = new Map();
-    for (const a of alerts) {
-      const loc = a.most_recent_instance?.location ?? {};
-      if (!loc.path) continue;
-      const ref = a.most_recent_instance.commit_sha || "HEAD";
-      const key = `${ref}:${loc.path}`;
-      if (!cache.has(key)) {
-        try { cache.set(key, Buffer.from(JSON.parse(gh(["api", `repos/${ORG}/${repo}/contents/${encodeURI(loc.path)}?ref=${ref}`])).content, "base64").toString("utf8")); } catch { cache.set(key, null); }
-      }
-      const text = cache.get(key);
-      if (text == null) continue;
-      rows.push({ tool: a.tool?.name, rule: a.rule?.id, desc: a.rule?.description, url: a.html_url, caught: caughtBy(guards, loc.path, loc.start_line, text) });
+  for (const i of await sonarIssues()) {
+    const key = `${i.repo}:${i.path}`;
+    if (!cache.has(key)) {
+      try { cache.set(key, Buffer.from(JSON.parse(gh(["api", `repos/${ORG}/${i.repo}/contents/${encodeURI(i.path)}`])).content, "base64").toString("utf8")); } catch { cache.set(key, null); }
     }
+    const text = cache.get(key);
+    if (text == null) continue;
+    rows.push({ tool: "SonarCloud", rule: i.rule, desc: i.desc, url: i.url, caught: caughtBy(guards, i.path, i.line, text) });
   }
-  // a token without the scope answers 403 everywhere: that is a failure, not "nothing missed"
-  if (!read || !rows.length) throw new Error(`read alerts from ${read} repos and ${rows.length} alerts: the token cannot read code scanning`);
+  // no readable file at all is a broken run, not "nothing missed"
+  if (!rows.length) throw new Error("no SonarCloud issue with a readable file");
   const body = report(rows);
   console.log(body);
   if (process.argv.includes("--issue")) {

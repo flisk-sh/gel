@@ -12,7 +12,7 @@ export function hitsFor(file, text) {
   const lines = text.split("\n");
   const i = lines.findIndex((l) => /^permissions\s*:/.test(l));
   if (i < 0) return [];
-  const inline = lines[i].replace(/^permissions\s*:/, "").replace(/\s#.*$/, "").trim();
+  const inline = lines[i].replace(/^permissions\s*:/, "").split(" #")[0].trim();
   const msg = (scope) => `workflow-level ${scope} reaches every job: grant it on the job that needs it (S8233)`;
   if (inline === "write-all") return [{ file, line: i + 1, message: msg("write-all") }];
   if (inline.startsWith("{")) return [...inline.matchAll(/([\w-]+)\s*:\s*write\b/g)].map((m) => ({ file, line: i + 1, message: msg(`${m[1]}: write`) }));

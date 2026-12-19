@@ -11,7 +11,7 @@ const INSTALL = /(^|[\s;&|(`'"])(?:bun\s+(?:install|add|i)|npm\s+(?:ci|install|a
 const FROZEN = /--frozen-lockfile|--immutable|--locked|\bnpm\s+ci\b/;
 // an install that names a package (or is global) does not install from the lockfile
 const ADDS = /\s(?:-g|--global)(?=\s|$)|\b(?:install|add|i)\s+(?:-\S+\s+)*[@\w]/;
-const RUNNER = /(?:^|[\s;&|(])(?:npx|bunx|bun\s+x)\s+((?:-{1,2}[\w-]+\s+)*)([^\s;&|)-][^\s;&|)]*)/;
+const RUNNER = /(?:^|[\s;&|(])(?:npx|bunx|bun\s+x)\s+((?:-[\w-]+\s+)*)([^\s;&|)-][^\s;&|)]*)/;
 
 // Instructions with `\` continuations joined, each with its first line number.
 function instructions(text) {
@@ -21,8 +21,10 @@ function instructions(text) {
     const line = raw.replace(/\r$/, "");
     if (/^\s*#/.test(line)) return;
     if (!cur) cur = { line: i + 1, text: "" };
-    cur.text += line.replace(/\\\s*$/, " ");
-    if (!/\\\s*$/.test(line)) { if (cur.text.trim()) out.push(cur); cur = null; }
+    const trimmed = line.trimEnd();
+    const continues = trimmed.endsWith("\\");
+    cur.text += continues ? `${trimmed.slice(0, -1)} ` : line;
+    if (!continues) { if (cur.text.trim()) out.push(cur); cur = null; }
   });
   if (cur?.text.trim()) out.push(cur);
   return out;
@@ -33,7 +35,7 @@ export function hitsFor(file, text) {
   const out = [];
   let from = null, user = null;
   for (const { line, text: t } of instructions(text)) {
-    const [, op, rest = ""] = /^\s*(\w+)\s+([\s\S]*)$/.exec(t) ?? [];
+    const [, op, rest = ""] = /^\s*(\w+)\s(.*)$/s.exec(t) ?? [];
     const kw = op?.toUpperCase();
     if (kw === "FROM") { from = { line, image: rest }; user = null; }
     if (kw === "USER") user = rest.trim();
