@@ -3,7 +3,7 @@ import assert from "node:assert/strict";
 import { mkdtempSync, writeFileSync, readFileSync, mkdirSync } from "node:fs";
 import { tmpdir } from "node:os";
 import { join } from "node:path";
-import { bracketLine, sortLine, cutLine, fixSonar, collectHits } from "../lib/fix-sonar.mjs";
+import { bracketLine, sortLine, cutLine, execPathLine, runtimeOf, fixSonar, collectHits } from "../lib/fix-sonar.mjs";
 import { run as guard } from "../guards/sonar-patterns/index.mjs";
 
 test("bracketLine wraps a plain test in [[ ]]", () => {
@@ -74,4 +74,61 @@ test("the fixer rewrites the js-regex-backtracking finding in an .mjs file and l
   assert.deepEqual(collectHits(root, ["scripts/m.mjs"]), []);
   const strip = new Function("sql", readFileSync(join(root, "scripts/m.mjs"), "utf8").replace(/^export const strip = \(sql\) => /, "return ").replace(/;\n$/, ""));
   assert.equal(strip("a -- b\nc"), "a \nc");
+});
+
+const repo = (files) => {
+  const root = mkdtempSync(join(tmpdir(), "gel-fix-path-"));
+  for (const [f, text] of Object.entries(files)) { mkdirSync(join(root, f, ".."), { recursive: true }); writeFileSync(join(root, f), text); }
+  return root;
+};
+const SCRIPT = '#!/usr/bin/env node\nimport { execFileSync } from "node:child_process";\nconst wrangler = (...args) => execFileSync("bunx", ["wrangler@4", ...args], { encoding: "utf8" });\n';
+const DEPLOY = "on: push\njobs:\n  d:\n    steps:\n      - run: bun scripts/d1-migrate.mjs\n";
+
+test("runtimeOf trusts only what every start of the file agrees on", () => {
+  assert.equal(runtimeOf(repo({ "scripts/d1-migrate.mjs": SCRIPT, ".github/workflows/deploy.yml": DEPLOY }), "scripts/d1-migrate.mjs"), "bun");
+  // started by bun in CI and by node from package.json: two runtimes, so nothing is rewritten
+  assert.equal(runtimeOf(repo({ "scripts/d1-migrate.mjs": SCRIPT, ".github/workflows/deploy.yml": DEPLOY, "package.json": '{"scripts":{"m":"node scripts/d1-migrate.mjs"}}' }), "scripts/d1-migrate.mjs"), null);
+  // imported by app code: it runs under whatever runs the importer
+  assert.equal(runtimeOf(repo({ "scripts/d1-migrate.mjs": SCRIPT, ".github/workflows/deploy.yml": DEPLOY, "src/a.js": 'import { x } from "../scripts/d1-migrate.mjs";\n' }), "scripts/d1-migrate.mjs"), null);
+  // imported by tests: counts only when the tests run under bun
+  const tested = { "scripts/d1-migrate.mjs": SCRIPT, ".github/workflows/deploy.yml": DEPLOY, "test/m.test.js": 'import { adopt } from "../scripts/d1-migrate.mjs";\n' };
+  assert.equal(runtimeOf(repo({ ...tested, "package.json": '{"scripts":{"test":"bun test"}}' }), "scripts/d1-migrate.mjs"), "bun");
+  assert.equal(runtimeOf(repo({ ...tested, "package.json": '{"scripts":{"test":"node --test"}}' }), "scripts/d1-migrate.mjs"), null);
+  // nothing starts it: the shebang says
+  assert.equal(runtimeOf(repo({ "scripts/d1-migrate.mjs": SCRIPT }), "scripts/d1-migrate.mjs"), "node");
+});
+
+test("execPathLine swaps a bare bunx, bun or node for process.execPath only under that runtime", () => {
+  const line = 'const w = (...a) => execFileSync("bunx", ["wrangler@4", ...a], { encoding: "utf8" });';
+  assert.equal(execPathLine(line, "bun"), 'const w = (...a) => execFileSync(process.execPath, ["x", "wrangler@4", ...a], { encoding: "utf8" });');
+  assert.equal(execPathLine('spawnSync("bunx", args, o)', "bun"), 'spawnSync(process.execPath, ["x", ...args], o)');
+  assert.equal(execPathLine('spawn("bun", ["run", "x"])', "bun"), 'spawn(process.execPath, ["run", "x"])');
+  assert.equal(execPathLine('execFileSync("node", ["x.js"])', "node"), 'execFileSync(process.execPath, ["x.js"])');
+  assert.equal(execPathLine(line, "node"), null); // process.execPath is node there: `node x wrangler` would fail
+  assert.equal(execPathLine(line, null), null);
+  assert.equal(execPathLine('execFileSync("git", ["status"])', "bun"), null); // no binary GEL can name for git
+  assert.equal(execPathLine('execSync("bunx wrangler")', "bun"), null); // a shell line
+});
+
+test("the fixer rewrites bunx in a script only bun starts and gives it a bun shebang", () => {
+  const root = repo({ "scripts/d1-migrate.mjs": SCRIPT, ".github/workflows/deploy.yml": DEPLOY });
+  const hits = collectHits(root, ["scripts/d1-migrate.mjs"]);
+  assert.equal(hits.length, 1);
+  assert.equal(hits[0].guard, "os-command-path");
+  assert.equal(fixSonar(root, hits).fixed, 1);
+  const text = readFileSync(join(root, "scripts/d1-migrate.mjs"), "utf8");
+  assert.match(text, /^#!\/usr\/bin\/env bun\n/);
+  assert.match(text, /execFileSync\(process\.execPath, \["x", "wrangler@4", \.\.\.args\]/);
+  assert.deepEqual(collectHits(root, ["scripts/d1-migrate.mjs"]), []);
+});
+
+test("the fixer gives a bun shebang to a file already on `bun x` that only bun starts, and leaves it when node may", () => {
+  const ON_BUN_X = '#!/usr/bin/env node\nimport { execFileSync } from "node:child_process";\nconst w = (...a) => execFileSync(process.execPath, ["x", "wrangler@4", ...a]);\n';
+  const root = repo({ "scripts/d1-migrate.mjs": ON_BUN_X, ".github/workflows/deploy.yml": DEPLOY });
+  const hits = collectHits(root, ["scripts/d1-migrate.mjs"]);
+  assert.equal(hits.length, 1);
+  assert.equal(fixSonar(root, hits).fixed, 1);
+  assert.match(readFileSync(join(root, "scripts/d1-migrate.mjs"), "utf8"), /^#!\/usr\/bin\/env bun\n/);
+  const mixed = repo({ "scripts/d1-migrate.mjs": ON_BUN_X, ".github/workflows/deploy.yml": DEPLOY, "package.json": '{"scripts":{"m":"node scripts/d1-migrate.mjs"}}' });
+  assert.equal(fixSonar(mixed, collectHits(mixed, ["scripts/d1-migrate.mjs"])).fixed, 0);
 });

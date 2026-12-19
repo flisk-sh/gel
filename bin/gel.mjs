@@ -65,7 +65,7 @@ async function scanTree(root) {
 }
 
 // gel fix <guard>: fix what the guard reports, then let the guards score the result
-// gel fix sonar-patterns: rewrite `[ ]` to `[[ ]]`, bare `.sort()` and `.replace(/x.*$/gm, "")` in up to --max-files files, then lower the frozen baseline
+// gel fix sonar-patterns: rewrite `[ ]` to `[[ ]]`, bare `.sort()`, `.replace(/x.*$/gm, "")` and bare bunx/bun/node child processes in up to --max-files files, then lower the frozen baseline
 async function fixSonarPatterns(root) {
   const cfg = loadConfig(root);
   const files = walk(root).filter((f) => !matchAny(cfg.ignore, f));
@@ -79,10 +79,10 @@ async function fixSonarPatterns(root) {
   // lower the baseline of the files that got cleaner; it never rises
   const cfgPath = join(root, "docs/gel.json");
   const raw = existsSync(cfgPath) ? JSON.parse(readFileSync(cfgPath, "utf8")) : null;
-  // each guard keeps its own baseline: sonar-patterns for .ts and shell, js-regex-backtracking for .js/.mjs/.cjs
+  // each guard keeps its own baseline: sonar-patterns, js-regex-backtracking and os-command-path
   let lowered = 0;
-  const jsHits = (f) => collectHits(root, [f]).filter((h) => h.message.includes("javascript:S5852")).length;
-  for (const [key, count] of [["sonar_patterns", (f) => collectHits(root, [f]).length - jsHits(f)], ["js_regex_backtracking", jsHits]]) {
+  const ofGuard = (g) => (f) => collectHits(root, [f]).filter((h) => h.guard === g).length;
+  for (const [key, count] of [["sonar_patterns", ofGuard("sonar-patterns")], ["js_regex_backtracking", ofGuard("js-regex-backtracking")], ["os_command_path", ofGuard("os-command-path")]]) {
     const base = raw?.[key]?.baseline;
     if (!base) continue;
     for (const [f] of picked) {
