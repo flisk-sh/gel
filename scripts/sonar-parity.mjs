@@ -1,0 +1,82 @@
+// Which open code-scanning alerts in the org does GEL miss? For every open alert, fetch the file at its commit, run
+// every guard on it, and count it caught when a guard reports that file within 2 lines. The misses are grouped by rule
+// into one issue in flisk-sh/gel, updated each week, so a new Sonar rule GEL does not cover is seen without anyone
+// comparing by hand.
+//
+//   node scripts/sonar-parity.mjs [--issue]      needs GH_TOKEN with code scanning alert read on the org
+import { execFileSync } from "node:child_process";
+import { readdirSync } from "node:fs";
+import { dirname, join } from "node:path";
+import { fileURLToPath, pathToFileURL } from "node:url";
+import { raise } from "../lib/stuck.mjs";
+
+const ORG = "flisk-sh";
+export const TITLE = "GEL misses these code-scanning rules";
+
+export async function loadGuards(root) {
+  const out = [];
+  for (const name of readdirSync(join(root, "guards"))) {
+    const m = await import(pathToFileURL(join(root, "guards", name, "index.mjs")).href);
+    if (m.hitsFor || m.run) out.push({ name, m });
+  }
+  return out;
+}
+
+export function caughtBy(guards, path, line, text) {
+  const hits = [];
+  for (const { name, m } of guards) {
+    let found = [];
+    try { found = (m.hitsFor ? m.hitsFor(path, text) : m.run({ files: [path], read: (f) => (f === path ? text : null), cfg: {} })?.findings) ?? []; } catch { continue; }
+    if (found.some((h) => h.file === path && Math.abs((h.line ?? -99) - line) <= 2)) hits.push(name);
+  }
+  return hits;
+}
+
+export function report(rows) {
+  const missed = rows.filter((r) => !r.caught.length);
+  const byRule = new Map();
+  for (const r of missed) {
+    const k = `${r.tool} ${r.rule}`;
+    const e = byRule.get(k) ?? { k, desc: r.desc, n: 0, ex: r.url };
+    e.n++; byRule.set(k, e);
+  }
+  const top = [...byRule.values()].sort((a, b) => b.n - a.n);
+  return `GEL catches ${rows.length - missed.length} of ${rows.length} open code-scanning alerts in ${ORG}. Misses, by rule:\n\n| alerts | rule | what | example |\n|---|---|---|---|\n${top.map((e) => `| ${e.n} | ${e.k} | ${String(e.desc ?? "").replace(/\|/g, "/")} | [alert](${e.ex}) |`).join("\n")}\n\nWritten weekly by \`scripts/sonar-parity.mjs\`. Data-flow (taint) rules cannot be matched line by line; SonarCloud and CodeQL keep checking those.`;
+}
+
+async function main() {
+  const gh = (args) => execFileSync(process.env.GH_BIN || "gh", args, { encoding: "utf8", maxBuffer: 1 << 28, stdio: ["ignore", "pipe", "pipe"] });
+  const root = dirname(dirname(fileURLToPath(import.meta.url)));
+  const guards = await loadGuards(root);
+  const repos = gh(["repo", "list", ORG, "--limit", "500", "--no-archived", "--json", "name", "-q", ".[].name"]).trim().split("\n");
+  const rows = [];
+  let read = 0;
+  for (const repo of repos) {
+    let alerts;
+    try { alerts = JSON.parse(gh(["api", "--paginate", "--slurp", `repos/${ORG}/${repo}/code-scanning/alerts?state=open&per_page=100`])).flat(); } catch { continue; }
+    read++;
+    const cache = new Map();
+    for (const a of alerts) {
+      const loc = a.most_recent_instance?.location ?? {};
+      if (!loc.path) continue;
+      const ref = a.most_recent_instance.commit_sha || "HEAD";
+      const key = `${ref}:${loc.path}`;
+      if (!cache.has(key)) {
+        try { cache.set(key, Buffer.from(JSON.parse(gh(["api", `repos/${ORG}/${repo}/contents/${encodeURI(loc.path)}?ref=${ref}`])).content, "base64").toString("utf8")); } catch { cache.set(key, null); }
+      }
+      const text = cache.get(key);
+      if (text == null) continue;
+      rows.push({ tool: a.tool?.name, rule: a.rule?.id, desc: a.rule?.description, url: a.html_url, caught: caughtBy(guards, loc.path, loc.start_line, text) });
+    }
+  }
+  // a token without the scope answers 403 everywhere: that is a failure, not "nothing missed"
+  if (!read || !rows.length) throw new Error(`read alerts from ${read} repos and ${rows.length} alerts: the token cannot read code scanning`);
+  const body = report(rows);
+  console.log(body);
+  if (process.argv.includes("--issue")) {
+    const home = (args) => execFileSync(process.env.GH_BIN || "gh", args, { encoding: "utf8", env: { ...process.env, GH_TOKEN: process.env.ISSUES_TOKEN || process.env.GH_TOKEN } });
+    console.log(raise(home, `${ORG}/gel`, TITLE, body.slice(0, 60000)));
+  }
+}
+
+if (process.argv[1] === fileURLToPath(import.meta.url)) await main();

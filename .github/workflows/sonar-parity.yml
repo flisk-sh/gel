@@ -1,0 +1,22 @@
+# Weekly: which open code-scanning alerts in the org does GEL miss? The answer is one issue in this repo.
+name: Sonar parity
+on:
+  schedule: [{ cron: "23 5 * * 1" }]
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  parity:
+    permissions: { contents: read, issues: write }
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - name: Compare and report
+        env:
+          # the flisk-gel App has no code scanning permission, so this reads with the personal token
+          GH_TOKEN: ${{ secrets.GEL_AUTOFIX_GITHUB_TOKEN }}
+          ISSUES_TOKEN: ${{ github.token }}
+        run: node scripts/sonar-parity.mjs --issue
