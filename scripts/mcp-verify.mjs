@@ -44,8 +44,10 @@ if (isMain) {
   const args = process.argv.slice(2);
   const opt = (k, d) => { const i = args.indexOf(`--${k}`); return i >= 0 ? args[i + 1] : d; };
   const dry = args.includes("--dry-run") || !process.env.GH_TOKEN;
-  const sh = (cmd, a) => execFileSync(cmd, a, { encoding: "utf8", stdio: ["ignore", "pipe", "pipe"] });
+  const sh = (cmd, a, o = {}) => execFileSync(cmd, a, { encoding: "utf8", stdio: ["ignore", "pipe", "pipe"], ...o });
   const gh = (...a) => sh("gh", a);
+  // issues go to the repo that runs this, with its workflow token (lib/stuck.mjs)
+  const ghIssues = (...a) => sh("gh", a, { env: { ...process.env, GH_TOKEN: process.env.ISSUES_TOKEN || process.env.GH_TOKEN } });
   const api = (path) => JSON.parse(gh("api", path));
   const log = (s) => { console.log(s); if (process.env.GITHUB_STEP_SUMMARY) appendFileSync(process.env.GITHUB_STEP_SUMMARY, s + "\n"); };
   const fileAt = (repo, path, ref) => { try { return Buffer.from(api(`repos/${repo}/contents/${path}?ref=${ref}`).content, "base64").toString("utf8"); } catch { return null; } };
@@ -103,8 +105,8 @@ if (isMain) {
       });
       // in the repo that runs the loop, with its workflow token: the flisk-gel App has no issues permission (lib/stuck.mjs)
       const home = process.env.GITHUB_REPOSITORY || "flisk-sh/gel";
-      const issue = execFileSync("gh", ["issue", "create", "-R", home, "--title", `${revertTitle(repo)}: ${found[0].slice(0, 80)}`, "--body",
-        `${pr.url} merged an MCP fix, and the live server got worse:\n\n${found.map((f) => `- ${f}`).join("\n")}${table}\n\nThe revert is ${revUrl} (merge: ${m.outcome}). The GEL loop opens no new MCP fix in that repo while this issue is open; close it once the cause is fixed.\n\nOpened by [scripts/mcp-verify.mjs](https://github.com/flisk-sh/gel/blob/main/scripts/mcp-verify.mjs).`], { encoding: "utf8", env: { ...process.env, GH_TOKEN: process.env.ISSUES_TOKEN || process.env.GH_TOKEN } }).trim();
+      const issue = ghIssues("issue", "create", "-R", home, "--title", `${revertTitle(repo)}: ${found[0].slice(0, 80)}`, "--body",
+        `${pr.url} merged an MCP fix, and the live server got worse:\n\n${found.map((f) => `- ${f}`).join("\n")}${table}\n\nThe revert is ${revUrl} (merge: ${m.outcome}). The GEL loop opens no new MCP fix in that repo while this issue is open; close it once the cause is fixed.\n\nOpened by [scripts/mcp-verify.mjs](https://github.com/flisk-sh/gel/blob/main/scripts/mcp-verify.mjs).`).trim();
       gh("pr", "comment", pr.url, "--body", `${MARK}\nGEL found a regression after this merged and reverted it in ${revUrl}: ${found.join("; ")}. Issue: ${issue}.${table}`);
     } catch (e) {
       log(`- ${pr.url}: failed: ${String(e.stderr || e.message).split("\n")[0]}`);
