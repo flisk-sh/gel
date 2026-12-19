@@ -1,0 +1,58 @@
+[
+ {
+  "name": "markers left in a doc",
+  "label": "bad",
+  "files": {
+   "docs/loops.md": "intro\n<<<<<<< HEAD\nours\n=======\ntheirs\n>>>>>>> origin/main\n"
+  }
+ },
+ {
+  "name": "markers left in code",
+  "label": "bad",
+  "files": {
+   "src/a.js": "export const a = 1;\n<<<<<<< HEAD\nexport const b = 2;\n=======\nexport const b = 3;\n>>>>>>> 90c2512 (feat: x)\n"
+  }
+ },
+ {
+  "name": "diff3 style markers",
+  "label": "bad",
+  "files": {
+   "lib/x.mjs": "<<<<<<< ours\na\n||||||| base\nb\n=======\nc\n>>>>>>> theirs\n"
+  }
+ },
+ {
+  "name": "CRLF markers in a workflow",
+  "label": "bad",
+  "files": {
+   ".github/workflows/ci.yml": "on: push\r\n<<<<<<< HEAD\r\njobs: {}\r\n=======\r\njobs: []\r\n>>>>>>> main\r\n"
+  }
+ },
+ {
+  "name": "SEARCH/REPLACE edit format in a prompt",
+  "label": "good",
+  "files": {
+   "board/agent.mjs": "const p = `FILE: <path>\n<<<<<<< SEARCH\n<old>\n=======\n<new>\n>>>>>>> REPLACE\n`;\n"
+  }
+ },
+ {
+  "name": "a conflict shown inside a Markdown fence",
+  "label": "good",
+  "files": {
+   "docs/git.md": "A conflict looks like:\n\n```\n<<<<<<< HEAD\nours\n=======\ntheirs\n>>>>>>> main\n```\n"
+  }
+ },
+ {
+  "name": "a lone separator line",
+  "label": "good",
+  "files": {
+   "README.md": "Title\n=======\ntext\n"
+  }
+ },
+ {
+  "name": "markers under node_modules",
+  "label": "good",
+  "files": {
+   "node_modules/x/a.js": "<<<<<<< HEAD\na\n=======\nb\n>>>>>>> main\n"
+  }
+ }
+]

@@ -2,6 +2,7 @@
   "mode": "block",
   "guards": {
     "secret-scan": "block",
+    "conflict-markers": "block",
     "pinned-actions": "report",
     "workflow-permissions": "report",
     "dead-links": "report",
@@ -43,6 +44,7 @@
     "env-example-parity": "report",
     "seo-meta": "report",
     "site-files": "report",
+    "directory-policy": "report",
     "legal-pages": "report",
     "stale-base": "block"
   }

@@ -11,6 +11,17 @@
   "ok": true
  },
  {
+  "guard": "conflict-markers",
+  "cases": 8,
+  "good": 4,
+  "bad": 4,
+  "recall": 1,
+  "precision": 1,
+  "falseBlocks": 0,
+  "wrong": [],
+  "ok": true
+ },
+ {
   "guard": "pinned-actions",
   "cases": 10,
   "good": 6,
@@ -653,6 +664,17 @@
   "cases": 12,
   "good": 7,
   "bad": 5,
+  "recall": 1,
+  "precision": 1,
+  "falseBlocks": 0,
+  "wrong": [],
+  "ok": true
+ },
+ {
+  "guard": "directory-policy",
+  "cases": 14,
+  "good": 4,
+  "bad": 10,
   "recall": 1,
   "precision": 1,
   "falseBlocks": 0,

@@ -1,4 +1,4 @@
-# Opt in to GEL fix: when a pull request from this repo fails a guard GEL can fix offline (pinned-actions, sonar-patterns, crawl-trap),
+# Opt in to GEL fix: when a pull request from this repo fails a guard GEL can fix offline (pinned-actions, sonar-patterns, crawl-trap, directory-policy),
 # push the fix to the PR branch. It pushes with the flisk-gel App (GEL_APP_ID and GEL_APP_PRIVATE_KEY, copied here by
 # flisk-sh/secrets), or with GEL_AUTOFIX_GITHUB_TOKEN while the App is not set up.
 name: GEL fix
