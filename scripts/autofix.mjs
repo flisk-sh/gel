@@ -14,6 +14,7 @@ import { tmpdir } from "node:os";
 import { join, dirname } from "node:path";
 import { fileURLToPath } from "node:url";
 import { isPaused, budget } from "../lib/brakes.mjs";
+import { stuckReasons, stuckTitle, revertTitle, findIssue, raise, resolve } from "../lib/stuck.mjs";
 import { FIXERS, FIXER_NAMES, isFixer, mcpNotSelfMerging } from "../lib/fixers.mjs";
 
 // a file in the cloned repo as JSON, or null when it is missing or not JSON
@@ -42,8 +43,8 @@ function declaredMcpRepos() {
   } catch { return []; }
 }
 
-// directory-policy: every repo with a plugin folder (.claude-plugin/plugin.json) and GEL's workflow, found by code search, plus those
-// Cilytics shows with findings. A repo new to GEL is not on Cilytics yet; the fixer itself decides whether anything is fixable.
+// directory-policy: every repo with a plugin folder (.claude-plugin/plugin.json), found by code search, plus those Cilytics shows with
+// findings. A repo new to GEL is not on Cilytics yet; the fixer itself decides whether anything is fixable.
 function pluginRepos() {
   try {
     return [...new Set(JSON.parse(sh("gh", ["search", "code", "name", "--owner", "flisk-sh", "--filename", "plugin.json", "--json", "repository,path", "--limit", "100"])).filter((r) => /(^|\/)\.claude-plugin\/plugin\.json$/.test(r.path)).map((r) => r.repository.nameWithOwner))];
@@ -81,8 +82,21 @@ function deployRed(repo) {
   } catch { return false; }
 }
 
+// Alarms live as issues in the repo that runs this loop, written with its workflow token (lib/stuck.mjs).
+const HOME = process.env.GITHUB_REPOSITORY || "flisk-sh/gel";
+const issuesGh = (a) => sh("gh", a, { env: { ...process.env, GH_TOKEN: process.env.ISSUES_TOKEN || process.env.GH_TOKEN } });
 function revertOpen(repo) {
-  try { return JSON.parse(sh("gh", ["issue", "list", "-R", repo, "--state", "open", "--search", "\"GEL reverted an MCP fix\" in:title", "--json", "number"])).length > 0; } catch { return false; }
+  try { return findIssue(issuesGh, HOME, `${revertTitle(repo)}:`) !== null; } catch { return false; }
+}
+// Raise or clear the stuck alarm for one repo. Never fails the loop: an alarm that cannot be written is logged.
+function alarm(repo, reasons, detail = "") {
+  if (dry) { if (reasons.length) log(`  would raise "${stuckTitle(FIXER, repo)}"`); return; }
+  try {
+    if (reasons.length) {
+      const url = raise(issuesGh, HOME, stuckTitle(FIXER, repo), `The nightly GEL autofix (\`${FIXER}\`) could not fix ${repo}, for a reason a retry or a code change must clear:\n\n${reasons.map((r) => `- ${r}`).join("\n")}${detail}\n\nLast seen: ${new Date().toISOString()} in ${process.env.GITHUB_SERVER_URL ?? "https://github.com"}/${HOME}/actions/runs/${process.env.GITHUB_RUN_ID ?? ""}. The loop tries again each night and closes this issue itself once the fix lands.\n\nOpened by [scripts/autofix.mjs](https://github.com/flisk-sh/gel/blob/main/scripts/autofix.mjs).`);
+      log(`  stuck: ${url}`);
+    } else if (resolve(issuesGh, HOME, stuckTitle(FIXER, repo), `Cleared: the ${FIXER} fix for ${repo} went through, or nothing is left to fix (${process.env.GITHUB_SERVER_URL ?? "https://github.com"}/${HOME}/actions/runs/${process.env.GITHUB_RUN_ID ?? ""}).`)) log(`  cleared the stuck alarm`);
+  } catch (e) { log(`  could not write the stuck alarm: ${firstLine(e)}`); }
 }
 
 let opened = 0;
@@ -133,6 +147,9 @@ for (const repo of repos) {
       // why: the fixer's own reasons (a model or probe error, a line it would not touch), so a red loop is never a guess
       for (const u of (report.unresolved ?? []).slice(0, 5)) log(`  left: \`${u.file}:${u.line}\` ${u.why}`);
       if (report.error) log(`  error: ${String(report.error).split("\n")[0]}`);
+      // stuck on an error: raise the alarm; nothing left to fix: clear it
+      const reasons = stuckReasons(report);
+      if (reasons.length || b === 0) alarm(repo, reasons, ` (${b} -> ${a} findings)`);
       continue;
     }
     if (dry) { log(`- ${repo}: would open a PR, ${b} -> ${a} findings in ${report.files.join(", ")}${selfMergeBlock ? ` (a person merges it: ${selfMergeBlock})` : ""}`); opened++; continue; }
@@ -144,7 +161,7 @@ for (const repo of repos) {
       `${title}\n\nOpened by the GEL autofix (flisk-sh/gel scripts/autofix.mjs). The ${FIXER}\nguard went from ${b} to ${a} findings and no other guard rose.`);
     // No PR is open on BRANCH here (openPr above), so a branch of that name on the remote is the leftover of a merged or closed PR:
     // overwrite it. A plain push was rejected on flisk-cli ("fetch first") and that repo got no sonar fixes.
-    try { g("push", "-q", "--force", "origin", BRANCH); } catch (e) { log(`- ${repo}: push of ${BRANCH} failed, skipped: ${String(e.stderr || e.message).trim().split("\n").slice(0, 3).join(" | ")}`); continue; }
+    try { g("push", "-q", "--force", "origin", BRANCH); } catch (e) { log(`- ${repo}: push of ${BRANCH} failed, skipped: ${String(e.stderr || e.message).trim().split("\n").slice(0, 3).join(" | ")}`); alarm(repo, [`push of ${BRANCH} failed: ${firstLine(e)}`]); continue; }
     const unresolved = report.unresolved.length ? `\n\nLeft for a person (${FIXER === "sonar-patterns" ? "not safe to rewrite mechanically" : FIXER === "mcp-server" ? "not fixed automatically" : FIXER === "directory-policy" ? "the directory may still hold it for a person; GEL does not rewrite code, commands, packages or real addresses" : "no tag or branch found"}):\n${report.unresolved.map((u) => `- \`${u.file}:${u.line}\` ${u.why}`).join("\n")}` : "";
     const what = FIXER === "sonar-patterns"
       ? `Rewrites ${report.fixed} SonarCloud findings the sonar-patterns guard reports: \`[ ]\` becomes \`[[ ]]\` in bash scripts (bash:S7688) a bare \`.sort()\` gets a compare function (typescript:S2871), and a \`.replace(/x.*$/gm, "")\` line strip becomes an \`indexOf\` cut (S5852). Only lines the guard named were edited; a test that could mean something else in \`[[ ]]\` (\`-a\`, \`-o\`, globs, two tests on a line) was left alone. The frozen baseline in docs/gel.json was lowered for ${report.lowered} files.`
@@ -161,9 +178,11 @@ for (const repo of repos) {
     const m = !FIXERS[FIXER].autoMerge ? { outcome: "manual", err: "it changes crawler policy" }
       : selfMergeBlock ? { outcome: "manual", err: selfMergeBlock } : enableAutoMerge(repo, url);
     log(`  ${m.outcome === "manual" ? `auto-merge unavailable, left for a person (${m.err})` : `merge: ${m.outcome}`}`);
+    alarm(repo, []);
     opened++;
   } catch (e) {
     log(`- ${repo}: failed: ${String(e.stderr || e.message).split("\n")[0]}`);
+    alarm(repo, [`the run failed: ${String(e.stderr || e.message).split("\n")[0]}`]);
   }
 }
 log(`${opened} ${dry ? "would be opened" : "opened"} (max ${MAX}, cap ${WIP} open)`);
