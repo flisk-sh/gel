@@ -1,7 +1,8 @@
 // No node imports here: this file also runs in a browser. Two SonarCloud findings that keep coming back:
 //   shell: `[ ... ]` instead of `[[ ... ]]` (bash:S7688) in files whose first line is a bash shebang. POSIX `#!/bin/sh`
 //          files are skipped, `[[` is invalid there. Comments and heredoc bodies are skipped.
-//   regex: backtracking-prone expressions (typescript:S5852) in non-test .ts files, of the shapes below.
+//   regex: backtracking-prone expressions (typescript:S5852) in non-test .ts files, of the shapes below. The same shapes in
+//          .js/.mjs/.cjs files are the js-regex-backtracking guard, so a repo that blocks on this one is not made stricter.
 //   sort:  `.sort()` / `.toSorted()` with no compare function (typescript:S2871), in .ts, .js, .mjs and .cjs files.
 //   tests: an assertion reached through a wrapper object, `native.expect(...)` (typescript:S2699, "add at least one
 //          assertion"): SonarCloud only counts a bare `expect(` call, so import `expect` from the test runner instead.
@@ -11,7 +12,9 @@ export const name = "sonar-patterns";
 
 // A test command opened with a single bracket: at line start or after whitespace, `&&`, `||`, `;`, `(`, `{`, `!` or a quote.
 const SINGLE_BRACKET = /(^|[\s;&|({!"'])\[ /;
-const REGEX_SHAPES = [
+// One finding per line: the first shape that matches names it.
+export const REGEX_SHAPES = [
+  [/\.(?:replace|replaceAll|match|matchAll|split)\(\/[^/\n]*\.\*\$\/[a-z]*m[a-z]*[,)]/, "`/x.*$/m` on every line (cut each line at `indexOf(x)` instead)"],
   [/\\s\*\$\/[a-z]*[),.;]/, "trailing `\\s*$` (trim the input and drop it)"],
   [/\.replace\(\/[^/\n]*[+*]\$\/[a-z]*,/, "`.replace(/x+$/, ...)` (trim the end with a loop or a helper)"],
   [/\.replace\(\/\^[^/\n]*[+*]\/[a-z]*,/, "`.replace(/^x+/, ...)` (trim the start with a loop or a helper)"],
@@ -53,7 +56,8 @@ function regexHits(file, text) {
   text.split("\n").forEach((line, i) => {
     if (/^\s*(\/\/|\*|\/\*)/.test(line)) return;
     if (BARE_SORT.test(line)) out.push({ file, line: i + 1, message: "sort without a compare function, pass one (typescript:S2871)" });
-    if (ts) for (const [re, why] of REGEX_SHAPES) if (re.test(line)) out.push({ file, line: i + 1, message: `${why} (typescript:S5852)` });
+    const shape = ts && REGEX_SHAPES.find(([re]) => re.test(line));
+    if (shape) out.push({ file, line: i + 1, message: `${shape[1]} (typescript:S5852)` });
   });
   return out;
 }

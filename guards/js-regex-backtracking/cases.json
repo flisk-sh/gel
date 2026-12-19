@@ -1,0 +1,86 @@
+[
+ {
+  "name": "line comment stripped with .*$ in mjs",
+  "label": "bad",
+  "files": {
+   "scripts/d1-migrate.mjs": "export const strip = (sql) => sql.replace(/--.*$/gm, \"\");\n"
+  }
+ },
+ {
+  "name": "trailing x+$ in plain js",
+  "label": "bad",
+  "files": {
+   "src/a.js": "export const t = (s) => s.replace(/-+$/, \"\");\n"
+  }
+ },
+ {
+  "name": "match .*$ per line in cjs",
+  "label": "bad",
+  "files": {
+   "lib/x.cjs": "module.exports = (s) => s.match(/#.*$/gm);\n"
+  }
+ },
+ {
+  "name": "line comment cut with indexOf in mjs",
+  "label": "good",
+  "files": {
+   "scripts/d1-migrate.mjs": "export const strip = (sql) => sql.split(\"\\n\").map((l) => (l.includes(\"--\") ? l.slice(0, l.indexOf(\"--\")) : l)).join(\"\\n\");\n"
+  }
+ },
+ {
+  "name": ".*$ without the m flag is one match, not every line",
+  "label": "good",
+  "files": {
+   "src/a.js": "export const tail = (s) => s.replace(/^.*: /, \"\");\n"
+  }
+ },
+ {
+  "name": "ts file is left to sonar-patterns",
+  "label": "good",
+  "files": {
+   "src/a.ts": "export const t = (s: string) => s.replace(/-+$/, \"\");\n"
+  }
+ },
+ {
+  "name": "shape in a test file",
+  "label": "good",
+  "files": {
+   "test/a.test.mjs": "const t = s.replace(/-+$/, \"\");\n"
+  }
+ },
+ {
+  "name": "shape inside the built bundle",
+  "label": "good",
+  "files": {
+   "dist/app.js": "const t = s.replace(/-+$/, \"\");\n"
+  }
+ },
+ {
+  "name": "baseline holds a known hit",
+  "label": "good",
+  "files": {
+   "src/a.js": "export const t = (s) => s.replace(/-+$/, \"\");\n"
+  },
+  "cfg": {
+   "js_regex_backtracking": {
+    "baseline": {
+     "src/a.js": 1
+    }
+   }
+  }
+ },
+ {
+  "name": "baseline exceeded",
+  "label": "bad",
+  "files": {
+   "src/a.js": "export const t = (s) => s.replace(/-+$/, \"\");\nexport const u = (s) => s.replace(/^-+/, \"\");\n"
+  },
+  "cfg": {
+   "js_regex_backtracking": {
+    "baseline": {
+     "src/a.js": 1
+    }
+   }
+  }
+ }
+]

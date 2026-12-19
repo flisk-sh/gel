@@ -1,0 +1,44 @@
+// No node imports here: this file also runs in a browser. `read(file)` returns the file text or null.
+//
+// Mirrors SonarCloud S4036 (OS commands should not rely on PATH resolution). A child process started by bare name,
+// `execFileSync("bunx", ...)`, runs whatever comes first on PATH, so a writable PATH entry can swap the binary.
+// Flags a non-test .ts/.js/.mjs/.cjs file that uses node:child_process and calls exec, execSync, execFile,
+// execFileSync, spawn or spawnSync with a string literal command that is not an absolute path (for exec/execSync:
+// the first word of the command line). `process.execPath`, a variable or an absolute path passes.
+// A line heuristic, so it reports by default. Existing hits are frozen in docs/gel.json as
+// "os_command_path": {"baseline": {"<file>": <count>}}: a file may only get cleaner.
+export const name = "os-command-path";
+
+const SKIP_DIR = /(^|\/)(node_modules|vendor|dist|build|public\/_app)\/|\.(min|generated)\.[cm]?js$/;
+const isCode = (f) => /\.[cm]?[jt]sx?$/.test(f) && !/\.d\.ts$/.test(f) && !/\.(test|spec)\.[cm]?[jt]sx?$/.test(f) && !/(^|\/)(__tests__|tests?)\//.test(f) && !SKIP_DIR.test(f);
+const USES_CP = /\b(?:from|require\()\s*["'](?:node:)?child_process["']/;
+// The call: a bare function name or one reached through a child_process namespace (`cp.spawn`, `childProcess.exec`).
+// A `.exec(` on anything else (a RegExp) is not a process.
+const CALL = /(?:^|[^\w$.]|\b(?:cp|childProcess|child_process|child)\.)(execFileSync|execFile|execSync|exec|spawnSync|spawn)\s*\(\s*(["'`])([^"'`$\\]*)\2/g;
+
+export function hitsFor(file, text) {
+  if (!isCode(file) || !USES_CP.test(text)) return [];
+  const out = [];
+  text.split("\n").forEach((line, i) => {
+    if (/^\s*(\/\/|\*|\/\*)/.test(line)) return;
+    for (const m of line.matchAll(CALL)) {
+      const cmd = /^(?:exec|execSync)$/.test(m[1]) ? m[3].trim().split(/\s+/)[0] : m[3];
+      if (!cmd || cmd.startsWith("/")) continue;
+      out.push({ file, line: i + 1, message: `\`${m[1]}("${cmd}", ...)\` finds "${cmd}" through PATH: give an absolute path, or process.execPath for node/bun (S4036)` });
+    }
+  });
+  return out;
+}
+
+export function run({ files, cfg, read }) {
+  const baseline = cfg?.os_command_path?.baseline ?? {};
+  const findings = [];
+  for (const f of files) {
+    if (!isCode(f)) continue;
+    const text = read(f);
+    if (text == null) continue;
+    const hits = hitsFor(f, text);
+    if (hits.length > Number(baseline[f] ?? 0)) findings.push(...hits);
+  }
+  return { pass: findings.length === 0, findings };
+}

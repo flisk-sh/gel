@@ -231,5 +231,19 @@
   "files": {
    "scripts/build/detect.sh": "#!/usr/bin/env bash\nif [ -f pubspec.yaml ]; then echo flutter; fi\n"
   }
+ },
+ {
+  "name": ".*$ per line in ts",
+  "label": "bad",
+  "files": {
+   "src/a.ts": "export const strip = (sql: string) => sql.replace(/--.*$/gm, \"\");\n"
+  }
+ },
+ {
+  "name": "regex shape in mjs belongs to js-regex-backtracking",
+  "label": "good",
+  "files": {
+   "scripts/a.mjs": "export const strip = (sql) => sql.replace(/--.*$/gm, \"\");\n"
+  }
  }
 ]

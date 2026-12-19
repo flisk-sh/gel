@@ -1,0 +1,86 @@
+[
+ {
+  "name": "execFileSync by bare name",
+  "label": "bad",
+  "files": {
+   "scripts/d1-migrate.mjs": "import { execFileSync } from \"node:child_process\";\nconst wrangler = (...a) => execFileSync(\"bunx\", [\"wrangler@4\", ...a]);\n"
+  }
+ },
+ {
+  "name": "execSync with a command line",
+  "label": "bad",
+  "files": {
+   "src/x.js": "const { execSync } = require(\"child_process\");\nexecSync(\"git rev-parse HEAD\");\n"
+  }
+ },
+ {
+  "name": "spawn through a namespace",
+  "label": "bad",
+  "files": {
+   "src/x.ts": "import * as cp from \"node:child_process\";\ncp.spawn('gh', ['pr', 'list']);\n"
+  }
+ },
+ {
+  "name": "baseline exceeded",
+  "label": "bad",
+  "files": {
+   "src/x.mjs": "import { execFileSync } from \"node:child_process\";\nexecFileSync(\"git\", []);\nexecFileSync(\"gh\", []);\n"
+  },
+  "cfg": {
+   "os_command_path": {
+    "baseline": {
+     "src/x.mjs": 1
+    }
+   }
+  }
+ },
+ {
+  "name": "absolute path",
+  "label": "good",
+  "files": {
+   "src/x.mjs": "import { execFileSync } from \"node:child_process\";\nexecFileSync(\"/usr/bin/git\", [\"status\"]);\n"
+  }
+ },
+ {
+  "name": "process.execPath",
+  "label": "good",
+  "files": {
+   "src/x.mjs": "import { execFileSync } from \"node:child_process\";\nexecFileSync(process.execPath, [\"x\", \"wrangler@4\"]);\n"
+  }
+ },
+ {
+  "name": "RegExp exec is not a process",
+  "label": "good",
+  "files": {
+   "src/x.mjs": "import { execFileSync } from \"node:child_process\";\nconst m = /a/.exec(\"abc\");\nconst n = re.exec('x');\n"
+  }
+ },
+ {
+  "name": "no child_process import",
+  "label": "good",
+  "files": {
+   "src/x.mjs": "const exec = (s) => s;\nexec(\"git\");\n"
+  }
+ },
+ {
+  "name": "test file is skipped",
+  "label": "good",
+  "files": {
+   "test/x.test.mjs": "import { execFileSync } from \"node:child_process\";\nexecFileSync(\"git\", []);\n"
+  }
+ },
+ {
+  "name": "baseline holds a known hit",
+  "label": "good",
+  "files": {
+   "src/x.mjs": "import { execFileSync } from \"node:child_process\";\nexecFileSync(\"git\", []);\n"
+  },
+  "cfg": {
+   "os_command_path": {
+    "baseline": {
+     "src/x.mjs": 1
+    }
+   }
+  }
+ }
+]
