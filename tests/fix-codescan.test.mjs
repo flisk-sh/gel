@@ -4,7 +4,7 @@ import assert from "node:assert/strict";
 import { mkdtempSync, mkdirSync, writeFileSync, readFileSync } from "node:fs";
 import { tmpdir } from "node:os";
 import { join, dirname } from "node:path";
-import { addIgnoreScripts, freezeInstall, nonRootUser, escapeBackslashFirst, urlWithSlash, fixCodeScan } from "../lib/fix-codescan.mjs";
+import { addIgnoreScripts, freezeInstall, nonRootUser, escapeBackslashFirst, urlWithSlash, stripEveryTag, fixCodeScan } from "../lib/fix-codescan.mjs";
 import { hitsFor as dockerHits } from "../guards/docker-hardening/index.mjs";
 import { hitsFor as jsHits } from "../guards/html-sanitization/index.mjs";
 
@@ -45,6 +45,14 @@ test("startsWith a bare origin gets a slash; includes and endsWith are left for 
   assert.equal(urlWithSlash("u.includes('https://a.example.com')"), null);
 });
 
+test("a one-pass tag strip also takes every lone <, so no tag can survive it", () => {
+  const fixed = stripEveryTag('s.replace(/<[^>]+>/g, "")');
+  assert.equal(fixed, 's.replace(/<[^>]+>|</g, "")');
+  assert.equal("<scr<b>ipt>x<".replace(/<[^>]+>|</g, "").includes("<"), false);
+  assert.equal(jsHits("a.js", `const t = ${fixed};`).length, 0);
+  assert.equal(stripEveryTag('s.replace(/<[^>]+>/g, "<br>")'), null);
+});
+
 function repo(files) {
   const root = mkdtempSync(join(tmpdir(), "gel-cs-"));
   for (const [f, t] of Object.entries(files)) { mkdirSync(dirname(join(root, f)), { recursive: true }); writeFileSync(join(root, f), t); }
@@ -73,10 +81,10 @@ test("a Dockerfile fix merges itself only when every changed image builds", asyn
   assert.match(dockerNotSelfMerging(["Dockerfile"], () => { throw Object.assign(new Error("x"), { stderr: "step 3\nerror: lockfile had changes" }); }), /did not build.*lockfile had changes/);
 });
 
-test("html-sanitization: the fixed lines are clean, the tag strip is left with a reason", () => {
+test("html-sanitization: the fixed lines are clean, the tag strip is closed too", () => {
   const root = repo({ "src/a.ts": 'const c = (s) => s.replace(/\\|/g, "\\\\|");\nif (u.startsWith("https://x.example")) go();\nconst t = h.replace(/<[^>]+>/g, "");\n' });
   const res = fixCodeScan("html-sanitization", root, jsHits("src/a.ts", readFileSync(join(root, "src/a.ts"), "utf8")));
-  assert.equal(res.fixed, 2);
-  assert.equal(res.unresolved.length, 1);
-  assert.equal(jsHits("src/a.ts", readFileSync(join(root, "src/a.ts"), "utf8")).length, 1);
+  assert.equal(res.fixed, 3);
+  assert.equal(res.unresolved.length, 0);
+  assert.equal(jsHits("src/a.ts", readFileSync(join(root, "src/a.ts"), "utf8")).length, 0);
 });
