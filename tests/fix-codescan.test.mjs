@@ -1,0 +1,73 @@
+// The code-scanning fixers (lib/fix-codescan.mjs): each rewrite on its own, and the whole run on a small repo.
+import { test } from "node:test";
+import assert from "node:assert/strict";
+import { mkdtempSync, mkdirSync, writeFileSync, readFileSync } from "node:fs";
+import { tmpdir } from "node:os";
+import { join, dirname } from "node:path";
+import { addIgnoreScripts, freezeInstall, nonRootUser, escapeBackslashFirst, urlWithSlash, fixCodeScan } from "../lib/fix-codescan.mjs";
+import { hitsFor as dockerHits } from "../guards/dockerfile-safety/index.mjs";
+import { hitsFor as jsHits } from "../guards/js-sanitization/index.mjs";
+
+test("--ignore-scripts goes right after the install, before other flags and &&", () => {
+  assert.equal(addIgnoreScripts("      - run: bun install"), "      - run: bun install --ignore-scripts");
+  assert.equal(addIgnoreScripts("RUN npm ci --omit=dev && npm cache clean"), "RUN npm ci --ignore-scripts --omit=dev && npm cache clean");
+  assert.equal(addIgnoreScripts("run: cd web && pnpm i"), "run: cd web && pnpm i --ignore-scripts");
+  assert.equal(addIgnoreScripts("run: bun install --ignore-scripts"), null);
+  assert.equal(addIgnoreScripts("run: npm install -g pnpm"), null);
+});
+
+test("an install is frozen only with a lockfile for its tool and no package named", () => {
+  const all = { bun: true, npm: true, pnpm: true, yarn: true };
+  assert.equal(freezeInstall("- run: bun install", all), "- run: bun install --frozen-lockfile");
+  assert.equal(freezeInstall("- run: npm install", all), "- run: npm ci");
+  assert.equal(freezeInstall("- run: npm i --no-audit", all), "- run: npm ci --no-audit");
+  assert.equal(freezeInstall("- run: bun install", { bun: false }), null);
+  assert.equal(freezeInstall("- run: npm install left-pad", all), null);
+  assert.equal(freezeInstall("- run: npm ci", all), null);
+});
+
+test("USER goes before CMD in the final stage, only for images with a known user", () => {
+  assert.equal(nonRootUser("FROM oven/bun:1.4\nRUN bun install\nCMD [\"bun\", \"x\"]\n"), "FROM oven/bun:1.4\nRUN bun install\nUSER bun\nCMD [\"bun\", \"x\"]\n");
+  assert.match(nonRootUser("FROM node:22 AS b\nRUN x\nFROM node:22-slim\nENTRYPOINT [\"node\"]\n"), /USER node\nENTRYPOINT/);
+  assert.equal(nonRootUser("FROM python:3.12\nCMD [\"python\"]\n"), null);
+  assert.equal(nonRootUser("FROM node:22\nRUN a\n"), null, "no CMD: nowhere safe to put it");
+});
+
+test("a backslash escape gets the backslash escaped first; other escapes are left alone", () => {
+  assert.equal(escapeBackslashFirst('s.replace(/\\|/g, "\\\\|")'), 's.replace(/\\\\/g, "\\\\\\\\").replace(/\\|/g, "\\\\|")');
+  assert.equal(escapeBackslashFirst('s.replace(/["]/g, "\\\\$&")'), 's.replace(/\\\\/g, "\\\\\\\\").replace(/["]/g, "\\\\$&")');
+  assert.equal(escapeBackslashFirst('x.replace(/</g, "\\\\u003c")'), null);
+  assert.equal(escapeBackslashFirst('x.replace(/\\n/g, "\\\\n")'), null);
+});
+
+test("startsWith a bare origin gets a slash; includes and endsWith are left for a person", () => {
+  assert.equal(urlWithSlash('u.startsWith("https://public.example")'), 'u.startsWith("https://public.example/")');
+  assert.equal(urlWithSlash("u.includes('https://a.example.com')"), null);
+});
+
+function repo(files) {
+  const root = mkdtempSync(join(tmpdir(), "gel-cs-"));
+  for (const [f, t] of Object.entries(files)) { mkdirSync(dirname(join(root, f)), { recursive: true }); writeFileSync(join(root, f), t); }
+  return root;
+}
+
+test("dockerfile-safety: a lockfile copied by name is frozen, a glob is not", () => {
+  const root = repo({
+    "a/Dockerfile": "FROM oven/bun:1.4\nCOPY package.json bun.lock ./\nRUN bun install\nCMD [\"bun\", \"x\"]\n",
+    "b/Dockerfile": "FROM oven/bun:1.4\nCOPY package.json bun.lock* ./\nRUN bun install\nCMD [\"bun\", \"x\"]\n",
+  });
+  const findings = ["a/Dockerfile", "b/Dockerfile"].flatMap((f) => dockerHits(f, readFileSync(join(root, f), "utf8")));
+  const res = fixCodeScan("dockerfile-safety", root, findings);
+  assert.equal(readFileSync(join(root, "a/Dockerfile"), "utf8"), "FROM oven/bun:1.4\nCOPY package.json bun.lock ./\nRUN bun install --frozen-lockfile --ignore-scripts\nUSER bun\nCMD [\"bun\", \"x\"]\n");
+  assert.match(readFileSync(join(root, "b/Dockerfile"), "utf8"), /RUN bun install --ignore-scripts\nUSER bun/);
+  assert.deepEqual(res.unresolved.map((u) => u.file), ["b/Dockerfile"]);
+  assert.equal(dockerHits("a/Dockerfile", readFileSync(join(root, "a/Dockerfile"), "utf8")).length, 0);
+});
+
+test("js-sanitization: the fixed lines are clean, the tag strip is left with a reason", () => {
+  const root = repo({ "src/a.ts": 'const c = (s) => s.replace(/\\|/g, "\\\\|");\nif (u.startsWith("https://x.example")) go();\nconst t = h.replace(/<[^>]+>/g, "");\n' });
+  const res = fixCodeScan("js-sanitization", root, jsHits("src/a.ts", readFileSync(join(root, "src/a.ts"), "utf8")));
+  assert.equal(res.fixed, 2);
+  assert.equal(res.unresolved.length, 1);
+  assert.equal(jsHits("src/a.ts", readFileSync(join(root, "src/a.ts"), "utf8")).length, 1);
+});

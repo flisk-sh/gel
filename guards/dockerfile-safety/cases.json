@@ -1,0 +1,51 @@
+[
+ {
+  "name": "bun install as root",
+  "label": "bad",
+  "files": {
+   "Dockerfile": "FROM oven/bun:1.4\nWORKDIR /app\nCOPY package.json bun.lock ./\nRUN bun install\nCOPY . .\nCMD [\"bun\", \"src/index.ts\"]\n"
+  }
+ },
+ {
+  "name": "npm install over two lines",
+  "label": "bad",
+  "files": {
+   "app/Dockerfile": "FROM node:22\nUSER node\nRUN apt-get update && \\\n  npm install\nCMD [\"node\", \"index.js\"]\n"
+  }
+ },
+ {
+  "name": "no USER in the final stage",
+  "label": "bad",
+  "files": {
+   "Dockerfile": "FROM node:22 AS build\nUSER node\nFROM node:22-slim\nCMD [\"node\", \"index.js\"]\n"
+  }
+ },
+ {
+  "name": "frozen, no scripts, non-root",
+  "label": "good",
+  "files": {
+   "Dockerfile": "FROM oven/bun:1.4\nCOPY package.json bun.lock ./\nRUN bun install --frozen-lockfile --ignore-scripts\nUSER bun\nCMD [\"bun\", \"src/index.ts\"]\n"
+  }
+ },
+ {
+  "name": "npm ci and distroless nonroot",
+  "label": "good",
+  "files": {
+   "Dockerfile": "FROM node:22 AS build\nRUN npm ci --ignore-scripts\nFROM gcr.io/distroless/nodejs22-debian12:nonroot\nCMD [\"index.js\"]\n"
+  }
+ },
+ {
+  "name": "global install and comments",
+  "label": "good",
+  "files": {
+   "Dockerfile": "FROM scratch\n# RUN npm install\nRUN npm install -g pnpm\n"
+  }
+ },
+ {
+  "name": "not a Dockerfile",
+  "label": "good",
+  "files": {
+   "docs/Dockerfile.md": "RUN npm install\n"
+  }
+ }
+]

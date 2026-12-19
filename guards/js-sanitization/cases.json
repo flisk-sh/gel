@@ -1,0 +1,59 @@
+[
+ {
+  "name": "escape without backslash",
+  "label": "bad",
+  "files": {
+   "src/cli.ts": "const cell = (s: string) => s.replace(/\\|/g, \"\\\\|\");\n"
+  }
+ },
+ {
+  "name": "startsWith a bare origin",
+  "label": "bad",
+  "files": {
+   "src/net.ts": "if (url.startsWith(\"https://api.example.com\")) ok();\n"
+  }
+ },
+ {
+  "name": "includes a bare origin",
+  "label": "bad",
+  "files": {
+   "src/net.js": "if (url.includes('https://api.example.com')) ok();\n"
+  }
+ },
+ {
+  "name": "tags stripped once",
+  "label": "bad",
+  "files": {
+   "tests/a.test.ts": "const t = html.replace(/<[^>]+>/g, \"\");\n"
+  }
+ },
+ {
+  "name": "backslash escaped first",
+  "label": "good",
+  "files": {
+   "src/cli.ts": "const cell = (s: string) => s.replace(/\\\\/g, \"\\\\\\\\\").replace(/\\|/g, \"\\\\|\");\n"
+  }
+ },
+ {
+  "name": "unicode escape is not a backslash escape",
+  "label": "good",
+  "files": {
+   "src/seo.ts": "return JSON.stringify(x).replace(/</g, \"\\\\u003c\");\n"
+  }
+ },
+ {
+  "name": "origin with a slash or a port",
+  "label": "good",
+  "files": {
+   "src/net.ts": "a.startsWith(\"https://api.example.com/\"); b.startsWith(\"http://localhost:8787\");\n"
+  }
+ },
+ {
+  "name": "built output and comments",
+  "label": "good",
+  "files": {
+   "dist/a.js": "s.replace(/\\|/g, \"\\\\|\")\n",
+   "src/b.ts": "// url.startsWith(\"https://api.example.com\")\n"
+  }
+ }
+]

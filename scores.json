@@ -528,6 +528,28 @@
   "ok": true
  },
  {
+  "guard": "dockerfile-safety",
+  "cases": 7,
+  "good": 4,
+  "bad": 3,
+  "recall": 1,
+  "precision": 1,
+  "falseBlocks": 0,
+  "wrong": [],
+  "ok": true
+ },
+ {
+  "guard": "js-sanitization",
+  "cases": 8,
+  "good": 4,
+  "bad": 4,
+  "recall": 1,
+  "precision": 1,
+  "falseBlocks": 0,
+  "wrong": [],
+  "ok": true
+ },
+ {
   "guard": "model-deprecation",
   "cases": 12,
   "good": 6,

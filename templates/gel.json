@@ -32,6 +32,8 @@
     "log-injection": "report",
     "os-command-path": "report",
     "js-regex-backtracking": "report",
+    "dockerfile-safety": "report",
+    "js-sanitization": "report",
     "workflow-checkout-safety": "report",
     "llm-surface": "report",
     "grasp": "report",
