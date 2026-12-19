@@ -21,6 +21,7 @@ import { fixPinned, lsRemoteResolver } from "../lib/fix-pinned.mjs";
 import { fixSonar, collectHits } from "../lib/fix-sonar.mjs";
 import { fixCrawlTrap } from "../lib/fix-crawl-trap.mjs";
 import { fixDirectoryPolicy } from "../lib/fix-directory-policy.mjs";
+import { regenerate, syncGenerated } from "../lib/fix-generated.mjs";
 import { fixCheckout } from "../lib/fix-checkout.mjs";
 import { fixMcp } from "../lib/fix-mcp.mjs";
 import { probe as mcpProbe } from "../lib/mcp-probe.mjs";
@@ -146,8 +147,10 @@ async function fix() {
     if (!repo) { console.log("gel fix: pass --repo owner/name (no GitHub origin found)"); process.exit(2); }
     process.env.GITHUB_REPOSITORY = repo;
   }
+  if (what === "directory-policy" && args.includes("--regenerate")) syncGenerated(root);
   const before = await scanTree(root);
-  const res = what === "directory-policy" ? fixDirectoryPolicy(root, before[what]?.findings ?? []) : what === "crawl-trap" ? fixCrawlTrap(root, before[what]?.findings ?? []) : what === "workflow-checkout-safety" ? fixCheckout(root, before[what]?.findings ?? []) : fixPinned(root, before[what]?.findings ?? [], lsRemoteResolver());
+  let res = what === "directory-policy" ? fixDirectoryPolicy(root, before[what]?.findings ?? []) : what === "crawl-trap" ? fixCrawlTrap(root, before[what]?.findings ?? []) : what === "workflow-checkout-safety" ? fixCheckout(root, before[what]?.findings ?? []) : fixPinned(root, before[what]?.findings ?? [], lsRemoteResolver());
+  if (what === "directory-policy" && args.includes("--regenerate")) res = regenerate(root, res);
   if (what === "crawl-trap" || what === "directory-policy" || what === "workflow-checkout-safety") res.pinned = res.fixed;
   const after = await scanTree(root);
   const counts = (s) => Object.fromEntries(Object.entries(s).map(([k, v]) => [k, v.count]));
