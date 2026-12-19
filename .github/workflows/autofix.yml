@@ -103,6 +103,32 @@ jobs:
           REPO: ${{ inputs.repo }}
           DRY: ${{ inputs.dry_run && '--dry-run' || '' }}
         run: node scripts/autofix.mjs --fixer crawl-trap --max "$MAX" --wip "$WIP" ${REPO:+--repo "$REPO"} $DRY
+  # Plugin text the Claude plugin directory would hold for a person (directory-policy guard): reword what is safe to reword, one PR per repo,
+  # auto-merged. Target: every org repo with GEL and a plugin folder. Code, commands, packages and real addresses are reported, never changed.
+  directory-policy:
+    if: github.event_name != 'schedule' || github.event.schedule == '41 4 * * *'
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - name: GEL token
+        id: token
+        uses: ./.github/actions/gel-token
+        with:
+          app-id: ${{ secrets.GEL_APP_ID }}
+          private-key: ${{ secrets.GEL_APP_PRIVATE_KEY }}
+          fallback: ${{ secrets.GEL_AUTOFIX_GITHUB_TOKEN }}
+      - name: Fix and open PRs
+        env:
+          GH_TOKEN: ${{ steps.token.outputs.token }}
+          MAX: ${{ inputs.max || '5' }}
+          WIP: ${{ inputs.wip || '3' }}
+          GEL_PAUSE: ${{ vars.GEL_PAUSE }}
+          REPO: ${{ inputs.repo }}
+          DRY: ${{ inputs.dry_run && '--dry-run' || '' }}
+        run: node scripts/autofix.mjs --fixer directory-policy --max "$MAX" --wip "$WIP" ${REPO:+--repo "$REPO"} $DRY
   # An MCP server that directories cannot verify (mcp-server guard): probe it again, drop advertised lists nothing answers, and
   # have a model write missing tool titles, descriptions and annotations. Auto-merged; mcp-verify reverts it if the live server gets worse.
   mcp-server:

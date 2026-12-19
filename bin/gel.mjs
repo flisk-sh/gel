@@ -20,6 +20,7 @@ import { collectRuns } from "../evals/ci-reliability/collect.mjs";
 import { fixPinned, lsRemoteResolver } from "../lib/fix-pinned.mjs";
 import { fixSonar, collectHits } from "../lib/fix-sonar.mjs";
 import { fixCrawlTrap } from "../lib/fix-crawl-trap.mjs";
+import { fixDirectoryPolicy } from "../lib/fix-directory-policy.mjs";
 import { fixMcp } from "../lib/fix-mcp.mjs";
 import { probe as mcpProbe } from "../lib/mcp-probe.mjs";
 import { FIXER_NAMES, isFixer, outsideOf } from "../lib/fixers.mjs";
@@ -142,8 +143,8 @@ async function fix() {
     process.env.GITHUB_REPOSITORY = repo;
   }
   const before = await scanTree(root);
-  const res = what === "crawl-trap" ? fixCrawlTrap(root, before[what]?.findings ?? []) : fixPinned(root, before[what]?.findings ?? [], lsRemoteResolver());
-  if (what === "crawl-trap") res.pinned = res.fixed;
+  const res = what === "directory-policy" ? fixDirectoryPolicy(root, before[what]?.findings ?? []) : what === "crawl-trap" ? fixCrawlTrap(root, before[what]?.findings ?? []) : fixPinned(root, before[what]?.findings ?? [], lsRemoteResolver());
+  if (what === "crawl-trap" || what === "directory-policy") res.pinned = res.fixed;
   const after = await scanTree(root);
   const counts = (s) => Object.fromEntries(Object.entries(s).map(([k, v]) => [k, v.count]));
   const worse = Object.keys(after).filter((k) => after[k].count > (before[k]?.count ?? 0));
@@ -154,7 +155,7 @@ async function fix() {
   const report = { fixer: what, better, before: counts(before), after: counts(after), worse, outside, files: res.files, pinned: res.pinned, unresolved: res.unresolved };
   if (args.includes("--json")) console.log(JSON.stringify(report));
   else {
-    console.log(`${what}: ${before[what]?.count ?? 0} -> ${after[what]?.count ?? 0} findings, ${res.pinned} ${what === "crawl-trap" ? "closed" : "pinned"} in ${res.files.length} files${better ? "" : " (not better: do not open a PR)"}`);
+    console.log(`${what}: ${before[what]?.count ?? 0} -> ${after[what]?.count ?? 0} findings, ${res.pinned} ${what === "crawl-trap" || what === "directory-policy" ? "closed" : "pinned"} in ${res.files.length} files${better ? "" : " (not better: do not open a PR)"}`);
     if (worse.length) console.log(`worse: ${worse.join(", ")}`);
     for (const u of res.unresolved) console.log(`unresolved ${u.file}:${u.line} ${u.why}`);
   }
