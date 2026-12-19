@@ -1,7 +1,7 @@
 import { test } from "node:test";
 import assert from "node:assert/strict";
 import { readFileSync } from "node:fs";
-import { stuckReasons, stuckTitle, revertTitle, raise, resolve, findIssue } from "../lib/stuck.mjs";
+import { stuckReasons, stuckTitle, revertTitle, raise, resolve, findIssue, createIssue } from "../lib/stuck.mjs";
 
 test("a fix is stuck on errors to clear, not on lines the fixer chose to leave", () => {
   assert.deepEqual(stuckReasons({ unresolved: [
@@ -53,4 +53,14 @@ test("every autofix job may write issues, and the alarms use the workflow token"
     assert.match(j, /permissions: \{ contents: read, issues: write \}/, j.split("\n")[0]);
     assert.match(j, /ISSUES_TOKEN: \$\{\{ github\.token \}\}/, j.split("\n")[0]);
   }
+});
+
+test("createIssue posts the title and body with the token, and fails loudly on an error", async () => {
+  let seen;
+  const fetchFn = async (url, init) => { seen = { url, init }; return new Response(JSON.stringify({ html_url: "https://github.com/flisk-sh/gel/issues/9" }), { status: 201 }); };
+  assert.equal(await createIssue({ home: "flisk-sh/gel", title: "t", body: "b", token: "tok", fetchFn }), "https://github.com/flisk-sh/gel/issues/9");
+  assert.equal(seen.url, "https://api.github.com/repos/flisk-sh/gel/issues");
+  assert.equal(seen.init.headers.authorization, "Bearer tok");
+  assert.deepEqual(JSON.parse(seen.init.body), { title: "t", body: "b" });
+  await assert.rejects(createIssue({ home: "flisk-sh/gel", title: "t", body: "b", token: "x", fetchFn: async () => new Response("", { status: 403 }) }), /answered 403/);
 });

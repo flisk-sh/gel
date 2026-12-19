@@ -4,7 +4,8 @@
 // `execFileSync("bunx", ...)`, runs whatever comes first on PATH, so a writable PATH entry can swap the binary.
 // Flags a non-test .ts/.js/.mjs/.cjs file that uses node:child_process and calls exec, execSync, execFile,
 // execFileSync, spawn or spawnSync with a string literal command that is not an absolute path (for exec/execSync:
-// the first word of the command line). `process.execPath`, a variable or an absolute path passes.
+// the first word of the command line). `process.execPath`, a variable or an absolute path passes, except
+// `process.execPath, ["x", ...]` (bun's `bun x`) in a file whose shebang runs node, where it would run `node x`.
 // A line heuristic, so it reports by default. Existing hits are frozen in docs/gel.json as
 // "os_command_path": {"baseline": {"<file>": <count>}}: a file may only get cleaner.
 export const name = "os-command-path";
@@ -19,8 +20,10 @@ const CALL = /(?:^|[^\w$.]|\b(?:cp|childProcess|child_process|child)\.)(execFile
 export function hitsFor(file, text) {
   if (!isCode(file) || !USES_CP.test(text)) return [];
   const out = [];
+  const nodeBang = /^#!.*\bnode\b/.test(text.split("\n")[0]);
   text.split("\n").forEach((line, i) => {
     if (/^\s*(\/\/|\*|\/\*)/.test(line)) return;
+    if (nodeBang && /\bprocess\.execPath\s*,\s*\[\s*["'`]x["'`]/.test(line)) out.push({ file, line: i + 1, message: "`process.execPath` with `x` is `bun x`, but the shebang runs node: make it `#!/usr/bin/env bun` (S4036)" });
     for (const m of line.matchAll(CALL)) {
       const cmd = /^(?:exec|execSync)$/.test(m[1]) ? m[3].trim().split(/\s+/)[0] : m[3];
       if (!cmd || cmd.startsWith("/")) continue;

@@ -82,5 +82,19 @@
     }
    }
   }
+ },
+ {
+  "name": "bun x form under a node shebang",
+  "label": "bad",
+  "files": {
+   "scripts/m.mjs": "#!/usr/bin/env node\nimport { execFileSync } from \"node:child_process\";\nconst w = (...a) => execFileSync(process.execPath, [\"x\", \"wrangler@4\", ...a]);\n"
+  }
+ },
+ {
+  "name": "bun x form under a bun shebang",
+  "label": "good",
+  "files": {
+   "scripts/m.mjs": "#!/usr/bin/env bun\nimport { execFileSync } from \"node:child_process\";\nconst w = (...a) => execFileSync(process.execPath, [\"x\", \"wrangler@4\", ...a]);\n"
+  }
  }
 ]
