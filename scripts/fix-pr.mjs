@@ -1,4 +1,4 @@
-// Fix a failing pull request in place: run the offline fixers GEL has (pinned-actions, sonar-patterns, crawl-trap) on the checkout
+// Fix a failing pull request in place: run the offline fixers GEL has (pinned-actions, sonar-patterns, crawl-trap, workflow-checkout-safety) on the checkout
 // of the PR branch, keep only edits to files the PR already changes, and push one commit to the PR branch.
 //
 //   node scripts/fix-pr.mjs --base <base sha> --repo owner/name [--branch name] [--remote origin] [--dry-run]
