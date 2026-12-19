@@ -1,5 +1,5 @@
 # GEL fix, opt in. A repo calls it from a pull_request workflow (templates/gel-fix-caller.yml). When a pull request from the
-# same repository fails a guard GEL can fix (pinned-actions, sonar-patterns, crawl-trap, directory-policy), it pushes the fix to the PR branch:
+# same repository fails a guard GEL can fix (pinned-actions, sonar-patterns, crawl-trap, directory-policy, workflow-checkout-safety), it pushes the fix to the PR branch:
 # one commit, only files the pull request already changes. The shared gel.yml stays read-only; this is the only write path.
 # Needs a token that may push: the flisk-gel App (secrets GEL_APP_ID and GEL_APP_PRIVATE_KEY, copied by flisk-sh/secrets) or the
 # personal GEL_AUTOFIX_GITHUB_TOKEN. A commit pushed with the job's own token starts no workflow, so CI would never run again on

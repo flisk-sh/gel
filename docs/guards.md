@@ -8,6 +8,7 @@ How `gel run` treats findings, borrowed from the top three rows of [agent-ice.md
 
 | Guard | Fails when |
 | --- | --- |
+| `conflict-markers` | a file still has git's merge conflict markers (`<<<<<<<`, `=======`, `>>>>>>>` in order at line starts), as `docs/loops.md` on GEL main did after #200. The `<<<<<<< SEARCH` / `>>>>>>> REPLACE` edit format and conflicts shown in a Markdown fence pass. Blocks by default; no baseline |
 | `secret-scan` | an AWS, GitHub, Anthropic, OpenAI, Stripe live or Slack key, or a private key block, is in a file (test files, sample TLS keys and doc placeholders are skipped) |
 | `pinned-actions` | a workflow uses another org's action by tag or branch instead of a commit SHA |
 | `workflow-permissions` | a workflow job has no `permissions` (and no top-level one), uses `write-all`, or checks out the fork's code under `pull_request_target` |

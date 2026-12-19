@@ -21,7 +21,7 @@ git clone https://github.com/flisk-sh/gel && cd gel
 node bin/gel.mjs run --root /path/to/your/repo
 ```
 
-It prints a table with one row per guard (`pass` or findings, and its level), then the first findings of each guard that failed. Most guards are in `report` mode until you say otherwise. Five block with no config: `secret-scan`, `public-env-secrets`, `pinned-actions`, `workflow-permissions` and `legal-pages`. Set one to `report` or `off` in `docs/gel.json` to opt out, or set `"mode": "report"` to keep everything advisory.
+It prints a table with one row per guard (`pass` or findings, and its level), then the first findings of each guard that failed. Most guards are in `report` mode until you say otherwise. Six block with no config: `secret-scan`, `conflict-markers`, `public-env-secrets`, `pinned-actions`, `workflow-permissions` and `legal-pages`. Set one to `report` or `off` in `docs/gel.json` to opt out, or set `"mode": "report"` to keep everything advisory.
 
 Pin to a tag or a commit if you want a fixed version. `@v1` is a moving tag that follows `main`, so it picks up new guards without a change on your side.
 
@@ -73,9 +73,11 @@ node scripts/rollout.mjs --org your-org            # dry run
 node scripts/rollout.mjs --org your-org --apply
 ```
 
-**Fixing a failing pull request**: opt in with `templates/gel-fix-caller.yml`. When a pull request from the same repo fails `pinned-actions`, `sonar-patterns` or `crawl-trap`, `gel-fix.yml` pushes one fix commit to the PR branch, touching only files the PR already changes (details in [docs/loops.md](docs/loops.md)). The shared GEL workflow stays read-only.
+**Fixing a failing pull request**: opt in with `templates/gel-fix-caller.yml`. When a pull request from the same repo fails `pinned-actions`, `sonar-patterns`, `crawl-trap` or `workflow-checkout-safety`, `gel-fix.yml` pushes one fix commit to the PR branch, touching only files the PR already changes (details in [docs/loops.md](docs/loops.md)). The shared GEL workflow stays read-only.
 
 **Keeping pins current**: the `Bump GEL pins` workflow runs on every push to `main` (and daily as a backstop). It waits for gel's own checks on the new commit, then opens one PR per repo with auto-merge on, so the pin lands by itself once the repo's required checks pass. Each PR moves the pin in `gel.yml` (both `uses` and `gel_ref`) to the newest `main` commit whose `selftest` and GEL checks passed. The next run updates that PR instead of opening another. In a repo with `"mode": "block"`, guards that did not block at the old pin go into `docs/gel.json` as `"report"`, so a bump never turns CI red by itself. It runs with the `GEL_AUTOFIX_GITHUB_TOKEN` secret, which needs write access to contents, pull requests and workflows. Set the variable `GEL_PAUSE` to 1 to stop it. To run it by hand: `node scripts/bump-pins.mjs --org your-org [--only a,b] [--sha <full sha>] [--apply]`.
+
+**Deploys prove new tokens**: the `Ensure deploy event` workflow runs daily. It makes every deploy workflow that reads `CLOUDFLARE_API_TOKEN` also run on `repository_dispatch` `deploy-token-rotated`, which flisk-sh/secrets sends after it stores a new token. One self-merging PR per repo on `gel/deploy-event`. Dry run: `node scripts/deploy-event.mjs [--only a,b]`.
 
 **Reviewers on every PR**: the `Ensure reviewers CODEOWNERS` workflow runs daily. It makes `@flisk-sh/reviewers` a code owner in every public repo that runs GEL, so GitHub asks that team to review each new PR. It opens one PR per repo on `gel/codeowners`, with auto-merge on, and skips repos where the team has no write access. To run it by hand: `node scripts/codeowners.mjs [--only a,b] [--team @org/team] [--apply]`.
 
@@ -98,6 +100,7 @@ Planted defects are ones the bench inserted itself, so "caught" measures recall 
 
 | Guard | Fails when |
 | --- | --- |
+| `conflict-markers` | a file still has git's merge conflict markers (`<<<<<<<`, `=======`, `>>>>>>>` in order at line starts), as `docs/loops.md` on GEL main did after #200. The `<<<<<<< SEARCH` / `>>>>>>> REPLACE` edit format and conflicts shown in a Markdown fence pass. Blocks by default; no baseline |
 | `secret-scan` | an AWS, GitHub, Anthropic, OpenAI, Stripe live or Slack key, or a private key block, is in a file |
 | `pinned-actions` | a workflow uses another org's action by tag or branch instead of a commit SHA |
 | `workflow-permissions` | a job has no `permissions`, uses `write-all`, or checks out a fork's code under `pull_request_target` |

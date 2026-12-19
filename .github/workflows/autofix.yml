@@ -109,6 +109,34 @@ jobs:
           REPO: ${{ inputs.repo }}
           DRY: ${{ inputs.dry_run && '--dry-run' || '' }}
         run: node scripts/autofix.mjs --fixer crawl-trap --max "$MAX" --wip "$WIP" ${REPO:+--repo "$REPO"} $DRY
+  # A privileged checkout (workflow-checkout-safety, S7631): add persist-credentials: false, and swap a push-gated workflow_run
+  # head_sha ref for github.sha with a same-commit check in the job's if. Auto-merged; a PR head is left for a person.
+  workflow-checkout-safety:
+    if: github.event_name != 'schedule' || github.event.schedule == '41 4 * * *'
+    permissions: { contents: read, issues: write }
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - name: GEL token
+        id: token
+        uses: ./.github/actions/gel-token
+        with:
+          app-id: ${{ secrets.GEL_APP_ID }}
+          private-key: ${{ secrets.GEL_APP_PRIVATE_KEY }}
+          fallback: ${{ secrets.GEL_AUTOFIX_GITHUB_TOKEN }}
+      - name: Fix and open PRs
+        env:
+          GH_TOKEN: ${{ steps.token.outputs.token }}
+          ISSUES_TOKEN: ${{ github.token }} # alarms as issues in this repo (lib/stuck.mjs); the App has no issues permission
+          MAX: ${{ inputs.max || '5' }}
+          WIP: ${{ inputs.wip || '3' }}
+          GEL_PAUSE: ${{ vars.GEL_PAUSE }}
+          REPO: ${{ inputs.repo }}
+          DRY: ${{ inputs.dry_run && '--dry-run' || '' }}
+        run: node scripts/autofix.mjs --fixer workflow-checkout-safety --max "$MAX" --wip "$WIP" ${REPO:+--repo "$REPO"} $DRY
   # Plugin text the Claude plugin directory would hold for a person (directory-policy guard): reword what is safe to reword, one PR per repo,
   # auto-merged. Target: every org repo with GEL and a plugin folder. Code, commands, packages and real addresses are reported, never changed.
   directory-policy:
