@@ -85,7 +85,7 @@ The north star of the software factory: **human touch points per merged PR** (lo
 
 ## Keeping pins current
 
-`.github/workflows/bump-pins.yml` moves the GEL pin in every flisk-sh repo to the newest green `main` commit. It runs on every push to `main` (waiting for gel's own selftest and GEL checks first) and once a day as a backstop. It opens one PR per repo on `gel/bump-pin` and turns on squash auto-merge, so the pin lands once the repo's required checks pass. Under `"mode": "block"`, guards new to a repo are listed as `"report"` so a bump never turns CI red by itself. Kill switch: the repository variable `GEL_PAUSE`. Details and manual runs: [AGENTS.md](../AGENTS.md).
+`.github/workflows/bump-pins.yml` moves the GEL pin in every flisk-sh repo to the newest green `main` commit. It runs every 6 hours (waiting for gel's own selftest and GEL checks first), not on every push, so merges are batched. It opens one PR per repo on `gel/bump-pin` and turns on squash auto-merge, so the pin lands once the repo's required checks pass. Under `"mode": "block"`, guards new to a repo are listed as `"report"` so a bump never turns CI red by itself. Kill switch: the repository variable `GEL_PAUSE`. Details and manual runs: [AGENTS.md](../AGENTS.md).
 
 ## Nightly meta-eval
 
