@@ -14,6 +14,13 @@ test("a fix is stuck on errors to clear, not on lines the fixer chose to leave",
   assert.deepEqual(stuckReasons({}), []);
 });
 
+test("an mcp-server finding with no fix raises the alarm", () => {
+  const report = { fixer: "mcp-server", better: false, after: { "mcp-server": 1 }, unresolved: [] };
+  assert.match(stuckReasons(report)[0], /^1 mcp-server finding\(s\) left/);
+  assert.deepEqual(stuckReasons({ ...report, after: { "mcp-server": 0 } }), []);
+  assert.deepEqual(stuckReasons({ ...report, better: true }), []);
+});
+
 // a fake `gh` over a list of issues
 function fakeGh(issues = []) {
   const calls = [];
