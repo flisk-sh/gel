@@ -15,7 +15,7 @@ import { tmpdir } from "node:os";
 import { join, dirname } from "node:path";
 import { fileURLToPath } from "node:url";
 import { isPaused, budget } from "../lib/brakes.mjs";
-import { stuckReasons, stuckTitle, revertTitle, findIssue, raise, resolve } from "../lib/stuck.mjs";
+import { stuckReasons, stuckTitle, stuckRepos, revertTitle, findIssue, raise, resolve } from "../lib/stuck.mjs";
 import { isRebuildable, isRed, rebuildChangesNothing, isRejected, askAgain } from "../lib/stale-pr.mjs";
 import { readinessLines } from "../lib/pr-body.mjs";
 import { dockerLeaveOut } from "../lib/fix-codescan.mjs";
@@ -63,6 +63,8 @@ const CODESCAN = {
   "install-ignore-scripts": { title: (r) => `ci: install without lifecycle scripts in ${r.files.length} workflow files (GEL)`, what: "Adds `--ignore-scripts` to each workflow install the install-ignore-scripts guard reported (SonarCloud githubactions:S6505), so a dependency's install script cannot run with the job's token. Where the tool has a lockfile in the repo, the same line also installs from it (`--frozen-lockfile`, `npm ci`; githubactions:S8543). If a dependency needs its script (a native build), CI on this PR goes red: close it and freeze that line in `docs/gel.json`." },
   "frozen-install": { title: (r) => `ci: install from the lockfile in ${r.files.length} workflow files (GEL)`, what: "Makes each workflow install the frozen-install guard reported use the committed lockfile (SonarCloud githubactions:S8543): `bun install --frozen-lockfile`, `npm ci`, `pnpm|yarn install --frozen-lockfile`. Only lines whose tool has a lockfile in the repo and that name no package were changed." },
   "docker-hardening": { title: (r) => `fix(docker): no install scripts, frozen installs, non-root user in ${r.files.length} Dockerfiles (GEL)`, what: "Rewrites what the docker-hardening guard reported (SonarCloud docker:S6505, docker:S8543, docker:S6471): `--ignore-scripts` on each `RUN` install, a frozen install where a `COPY` brings the lockfile in by its exact name, and `USER bun`/`node`/`deno` before `CMD` in the final stage. It merges itself only after GEL built every changed image with the fix; if a build failed, the reason is below and a person merges it. A build does not start the app: if it writes files where only root could, it fails at start and the deploy shows it." },
+  "curl-https-only": { title: (r) => `fix(security): keep downloads on https in ${r.files.length} files (GEL)`, what: "Adds `--proto =https` to each `curl` the curl-https-only guard reported (SonarCloud S6506), so a redirect cannot drop the download to plain http. Only commands whose URL is a literal https address were changed." },
+  "shell-install-scripts": { title: (r) => `fix(security): install without lifecycle scripts in ${r.files.length} shell scripts (GEL)`, what: "Adds `--ignore-scripts` to each install the shell-install-scripts guard reported (SonarCloud shell:S6505). If a dependency needs its script (a native build), close this PR and mark that line `# NOSONAR`." },
   "html-sanitization": { title: (r) => `fix(security): ${r.fixed} CodeQL sanitization fixes in ${r.files.length} files (GEL)`, what: "Rewrites what the html-sanitization guard reported (CodeQL js/incomplete-sanitization, js/incomplete-url-substring-sanitization): an escape like `.replace(/\\|/g, \"\\\\|\")` now escapes the backslash first, and `startsWith(\"https://host\")` checks `\"https://host/\"`, so `https://host.evil.example` no longer passes." },
 };
 
@@ -157,6 +159,10 @@ if (!dry) sh("gh", ["auth", "setup-git"]);
 log(`## GEL autofix: ${FIXER}${dry ? " (dry run: no GH_TOKEN or --dry-run)" : ""}`);
 if (isPaused(process.env.GEL_PAUSE)) { log("Paused: GEL_PAUSE is set, nothing was done."); process.exit(0); }
 const repos = await candidates();
+if (!opt("repo")) {
+  try { for (const r of stuckRepos(issuesGh, HOME, FIXER)) if (!repos.includes(r)) repos.push(r); }
+  catch (e) { log(`  could not list the stuck alarms: ${firstLine(e)}`); }
+}
 const waiting = new Map(repos.map((r) => [r, openPr(r)]));
 // a PR a reviewer rejected is built again with today's rules; it waits for its reviewer, so it does not use up the cap
 const view = (url) => { try { return JSON.parse(sh("gh", ["pr", "view", url, "--json", "statusCheckRollup,commits,reviewDecision,latestReviews,files"])); } catch { return null; } };
@@ -219,9 +225,10 @@ for (const repo of repos) {
       // why: the fixer's own reasons (a model or probe error, a line it would not touch), so a red loop is never a guess
       for (const u of (report.unresolved ?? []).slice(0, 5)) log(`  left: \`${u.file}:${u.line}\` ${u.why}`);
       if (report.error) log(`  error: ${String(report.error).split("\n")[0]}`);
-      // stuck on an error: raise the alarm; nothing left to fix: clear it
+      // stuck on an error: raise the alarm
       const reasons = stuckReasons(report);
-      if (reasons.length || b === 0) alarm(repo, reasons, ` (${b} -> ${a} findings)`);
+      // nothing to fix mechanically and no red PR waiting: an old alarm is over (b is unknown when the fixer crashed)
+      if (reasons.length || ((!rebuild || redo) && b !== undefined)) alarm(repo, reasons, ` (${b} -> ${a} findings)`);
       // the reviewer said no, and today's rules have nothing better to offer: take the PR back
       if (redo && !dry && !reasons.length) { sh("gh", ["pr", "close", existing, "--delete-branch", "--comment", "GEL's current rules no longer make this change, so GEL closes it."]); log(`  closed ${existing}: rejected, and nothing left to change`); }
       continue;

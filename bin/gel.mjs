@@ -115,12 +115,16 @@ async function fixSonarPatterns(root) {
 }
 
 // gel fix mcp-server: probe again when the probe is missing or stale, drop advertised lists nothing answers, and have a model
+// git by a fixed path, not by PATH (S4036)
+const GIT_BIN = ["/usr/bin/git", "/opt/homebrew/bin/git", "/usr/local/bin/git"].find((p) => existsSync(p)) ?? "/usr/bin/git";
 // write missing tool titles, short descriptions and annotations (lib/fix-mcp.mjs). The guards score the result.
 async function fixMcpServer(root) {
   const cfg = loadConfig(root);
   const files = walk(root).filter((f) => !matchAny(cfg.ignore, f));
   const before = await scanTree(root);
   const res = await fixMcp(root, { cfg, files });
+  // the guards read tracked files: a probe file the fix just wrote has to be visible to the after-score
+  if (res.files.length) try { execFileSync(GIT_BIN, ["-C", root, "add", "-N", "--", ...res.files], { stdio: "ignore" }); } catch {}
   const after = await scanTree(root);
   const counts = (s) => Object.fromEntries(Object.entries(s).map(([k, v]) => [k, v.count]));
   const worse = Object.keys(after).filter((k) => after[k].count > (before[k]?.count ?? 0));
@@ -152,7 +156,7 @@ async function fix() {
   }
   if (what === "directory-policy" && args.includes("--regenerate")) syncGenerated(root);
   const before = await scanTree(root);
-  const CODESCAN = ["install-ignore-scripts", "frozen-install", "docker-hardening", "html-sanitization"];
+  const CODESCAN = ["install-ignore-scripts", "frozen-install", "docker-hardening", "html-sanitization", "curl-https-only", "shell-install-scripts"];
   let res = CODESCAN.includes(what) ? fixCodeScan(what, root, before[what]?.findings ?? [], walk(root)) : what === "privacy-page" ? fixPrivacyPage(root, before[what]?.findings ?? []) : what === "directory-policy" ? fixDirectoryPolicy(root, before[what]?.findings ?? []) : what === "crawl-trap" ? fixCrawlTrap(root, before[what]?.findings ?? []) : what === "workflow-job-permissions" ? fixPermissions(root, before[what]?.findings ?? []) : what === "workflow-checkout-safety" ? fixCheckout(root, before[what]?.findings ?? []) : fixPinned(root, before[what]?.findings ?? [], lsRemoteResolver());
   if (what === "directory-policy" && args.includes("--regenerate")) res = regenerate(root, res);
   if (what === "crawl-trap" || what === "directory-policy" || what === "workflow-checkout-safety" || what === "privacy-page" || what === "workflow-job-permissions" || CODESCAN.includes(what)) res.pinned = res.fixed;
@@ -539,6 +543,8 @@ async function main() {
   const scope = (changed ?? all).filter((f) => existsSync(resolve(root, f)) && !matchAny(cfg.ignore, f));
   const { lane, reason } = pickLane(changed ?? all, { laneC: cfg.laneC ?? undefined, laneA: cfg.laneA ?? undefined });
   const ctx = opt("ctx") && existsSync(opt("ctx")) ? JSON.parse(readFileSync(opt("ctx"), "utf8")) : {};
+  // shared-ci judges the org's own repos only, so it needs to know which repo this is
+  if (ctx.repo === undefined && process.env.GITHUB_REPOSITORY) ctx.repo = process.env.GITHUB_REPOSITORY;
   // before-and-after guards (migrations, API specs) see what this branch changed; a scan of the whole tree has no "before"
   const changes = changed ? diffChanges(root, opt("base"))?.filter((c) => !matchAny(cfg.ignore, c.from ?? c.file)) ?? null : null;
   const readBase = changes ? baseReader(root, opt("base")) : null;

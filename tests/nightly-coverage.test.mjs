@@ -1,6 +1,6 @@
 import { test } from "node:test";
 import assert from "node:assert/strict";
-import { jobLog, expectedSince, reachedIn, plan, marker } from "../lib/nightly-coverage.mjs";
+import { missedTitle, jobLog, expectedSince, reachedIn, plan, marker } from "../lib/nightly-coverage.mjs";
 
 const repos = ["flisk-sh/flisk-cli", "flisk-sh/analytics"];
 const since = new Date("2026-12-21T04:41:00Z");
@@ -35,4 +35,9 @@ test("a job log is asked for with the flag a new gh needs, and without it from o
   const old = (a) => { if (a.length > 2) throw Object.assign(new Error("x"), { stderr: "unknown flag: --allow-escape-sequences" }); return "old"; };
   assert.equal(jobLog(old, "o/r", 7), "old");
   assert.throws(() => jobLog(() => { throw new Error("HTTP 403"); }, "o/r", 7), /403/);
+});
+
+test("a miss is raised under the title the daily fixer reads, apart from the fixer's own stuck alarm", () => {
+  assert.ok(missedTitle("o/r").startsWith("GEL autofix stuck:"));
+  assert.ok(!missedTitle("o/r").startsWith("GEL autofix stuck: mcp-server in"));
 });

@@ -1,0 +1,51 @@
+[
+ {
+  "name": "script cdn",
+  "label": "bad",
+  "files": {
+   "index.html": "<html><script src=\"https://cdn.acme.dev/a.js\"></script></html>\n"
+  }
+ },
+ {
+  "name": "stylesheet cdn multi-line",
+  "label": "bad",
+  "files": {
+   "index.html": "<head>\n<link\n rel=\"stylesheet\"\n href=\"https://cdn.acme.dev/a.css\">\n</head>\n"
+  }
+ },
+ {
+  "name": "protocol relative",
+  "label": "bad",
+  "files": {
+   "a.htm": "<script src='//cdn.acme.dev/a.js'></script>\n"
+  }
+ },
+ {
+  "name": "with integrity",
+  "label": "good",
+  "files": {
+   "index.html": "<script src=\"https://cdn.acme.dev/a.js\" integrity=\"sha384-abc\" crossorigin=\"anonymous\"></script>\n"
+  }
+ },
+ {
+  "name": "same origin",
+  "label": "good",
+  "files": {
+   "index.html": "<script src=\"/a.js\"></script><link rel=\"stylesheet\" href=\"a.css\">\n"
+  }
+ },
+ {
+  "name": "preconnect link",
+  "label": "good",
+  "files": {
+   "index.html": "<link rel=\"preconnect\" href=\"https://fonts.acme.dev\">\n"
+  }
+ },
+ {
+  "name": "inline script",
+  "label": "good",
+  "files": {
+   "index.html": "<script>var a = 1;</script>\n"
+  }
+ }
+]

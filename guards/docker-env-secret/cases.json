@@ -1,0 +1,51 @@
+[
+ {
+  "name": "env password",
+  "label": "bad",
+  "files": {
+   "Dockerfile": "FROM node:22\nENV DB_PASSWORD=hunter2\n"
+  }
+ },
+ {
+  "name": "arg token old form",
+  "label": "bad",
+  "files": {
+   "Dockerfile": "FROM node:22\nARG NPM_TOKEN abc\n"
+  }
+ },
+ {
+  "name": "several vars on one line",
+  "label": "bad",
+  "files": {
+   "app/Dockerfile.prod": "FROM node:22\nENV A=1 API_KEY=xyz\n"
+  }
+ },
+ {
+  "name": "plain env",
+  "label": "good",
+  "files": {
+   "Dockerfile": "FROM node:22\nENV NODE_ENV=production\nARG VERSION=1\n"
+  }
+ },
+ {
+  "name": "path to a secret",
+  "label": "good",
+  "files": {
+   "Dockerfile": "FROM node:22\nENV DB_PASSWORD_FILE=/run/secrets/db\n"
+  }
+ },
+ {
+  "name": "comment and nosonar",
+  "label": "good",
+  "files": {
+   "Dockerfile": "FROM node:22\n# ENV TOKEN=x\nENV SECRET=x # NOSONAR\n"
+  }
+ },
+ {
+  "name": "not a dockerfile",
+  "label": "good",
+  "files": {
+   "notes.txt": "ENV TOKEN=x\n"
+  }
+ }
+]

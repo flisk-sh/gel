@@ -42,3 +42,27 @@ test("key-holding repositories, drafts, holds, forks, other branches, old and di
 test("gel and .github merge like any other repository", () => {
   for (const repo of ["gel", ".github"]) assert.equal(ask({ repo }).verdict, "merge", repo);
 });
+
+const dep = {
+  ...pr, author: { login: "app/dependabot" }, headRefName: "dependabot/npm/x", createdAt: "2026-12-01T00:00:00Z",
+  title: "chore(deps): bump x from 1.2.0 to 1.3.0", commits: [{ committedDate: "2027-01-01T00:00:00Z", authors: [{ login: "dependabot[bot]" }] }],
+};
+const tests = [run("test", "success", "completed", "2027-01-02T01:00:00Z")];
+const bot = (over = {}, rest = {}) => verdict({ pr: { ...dep, ...over }, repo: "chat", base: "main", runs: tests, now, ...rest }).verdict;
+
+test("a tested Dependabot minor merges, backlog included", () => {
+  assert.equal(bot(), "merge");
+  assert.equal(bot({ title: "chore(deps-dev): bump vitest from 1.6.1 to 5.1.2" }), "merge");
+});
+
+test("runtime majors, untested, hand-edited and pages updates stay", () => {
+  for (const title of ["chore(deps): bump x from 1.2.0 to 2.0.0", "chore(deps): bump x from 0.3.0 to 0.4.0", "chore(deps): bump the all group with 2 updates"]) assert.equal(bot({ title }), "skip", title);
+  assert.equal(bot({ title: "chore(deps): bump the all group with 2 updates", body: "Updates `a` from 1.0.0 to 1.0.1\nUpdates `b` from 2.0.0 to 3.0.0" }), "skip");
+  assert.equal(bot({}, { runs: [run("codeql / Analyze", "success")] }), "skip");
+  assert.equal(bot({}, { repo: "pages" }), "skip");
+  assert.equal(bot({ commits: [{ committedDate: "2027-01-01T00:00:00Z", authors: [{ login: "x" }] }] }), "skip");
+});
+
+test("week-old checks run again before a merge", () => {
+  assert.equal(bot({}, { runs: [run("test", "success", "completed", "2026-12-01T00:00:00Z")] }), "update");
+});
