@@ -1,0 +1,24 @@
+import { test } from "node:test";
+import assert from "node:assert/strict";
+import { redRuns } from "../lib/red-defaults.mjs";
+
+const run = (name, conclusion, extra = {}) => ({ name, status: "completed", conclusion, started_at: "2026-12-20T10:00:00Z", app: { slug: "github-actions" }, ...extra });
+
+test("a failed or timed out check makes the branch red", () => {
+  assert.deepEqual(redRuns([run("ci", "failure"), run("lint", "timed_out"), run("ok", "success")], { isPrivate: false }), ["ci", "lint"]);
+});
+
+test("only the newest run of a name counts", () => {
+  assert.deepEqual(redRuns([run("ci", "failure"), run("ci", "success", { started_at: "2026-12-20T11:00:00Z" })], { isPrivate: false }), []);
+});
+
+test("cancelled, skipped and unfinished runs are not red", () => {
+  assert.deepEqual(redRuns([run("a", "cancelled"), run("b", "skipped"), { name: "c", status: "in_progress", conclusion: null }], { isPrivate: false }), []);
+});
+
+test("a check that never started (billing) and SonarCloud on a private repository are not red", () => {
+  const billing = run("ci", "failure", { output: { summary: "The job was not started because of billing" } });
+  const sonar = run("SonarCloud Code Analysis", "failure", { app: { slug: "sonarqubecloud" } });
+  assert.deepEqual(redRuns([billing, sonar], { isPrivate: true }), []);
+  assert.deepEqual(redRuns([sonar], { isPrivate: false }), ["SonarCloud Code Analysis"]);
+});

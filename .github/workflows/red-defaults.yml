@@ -1,0 +1,50 @@
+# Lists the flisk-sh repositories whose default branch has a failed check and publishes it as red-defaults.json on the
+# `red-defaults` branch of this repository. The cloud task "Flisk: fix red default branches" reads it, adds those
+# repositories to its session and opens a fix pull request in each; the merge job merges it. A red default branch also
+# keeps the merge job from merging the old backlog into that repository (lib/merge-green.mjs backlogStep).
+# Kill switch: set the repository variable GEL_PAUSE to 1.
+name: Red default branches
+on:
+  schedule:
+    - cron: "50 */3 * * *"
+  workflow_dispatch:
+permissions:
+  contents: read
+concurrency:
+  group: red-defaults
+  cancel-in-progress: false
+jobs:
+  list:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - name: GEL token
+        id: token
+        uses: ./.github/actions/gel-token
+        with:
+          app-id: ${{ secrets.GEL_APP_ID }}
+          private-key: ${{ secrets.GEL_APP_PRIVATE_KEY }}
+          fallback: ${{ secrets.GEL_AUTOFIX_GITHUB_TOKEN }}
+      - name: List the red repositories
+        env:
+          GH_TOKEN: ${{ steps.token.outputs.token }}
+          GEL_PAUSE: ${{ vars.GEL_PAUSE }}
+        run: node scripts/red-defaults.mjs > red-defaults.json
+      - name: Publish on the red-defaults branch
+        env:
+          GH_TOKEN: ${{ steps.token.outputs.token }}
+          REPO: ${{ github.repository }}
+        run: |
+          set -euo pipefail
+          sha=$(git hash-object -w red-defaults.json)
+          cur=$(gh api "repos/$REPO/contents/red-defaults.json?ref=red-defaults" --jq .sha 2>/dev/null || true)
+          [ "$cur" = "$sha" ] && { echo "unchanged"; exit 0; }
+          b64=$(base64 -w0 red-defaults.json)
+          if [ -z "$cur" ]; then
+            gh api "repos/$REPO/git/refs" -f ref=refs/heads/red-defaults -f sha="$(gh api repos/$REPO/commits/main --jq .sha)" >/dev/null 2>&1 || true
+            cur=$(gh api "repos/$REPO/contents/red-defaults.json?ref=red-defaults" --jq .sha 2>/dev/null || true)
+          fi
+          gh api -X PUT "repos/$REPO/contents/red-defaults.json" -f message="chore: red default branches" -f content="$b64" -f branch=red-defaults ${cur:+-f sha="$cur"} >/dev/null
