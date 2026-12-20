@@ -17,7 +17,7 @@ test("cancelled, skipped and unfinished runs are not red", () => {
 });
 
 test("a check that never started (billing) and SonarCloud on a private repository are not red", () => {
-  const billing = run("ci", "failure", { output: { summary: "The job was not started because of billing" } });
+  const billing = run("ci", "failure", { annotations: [{ message: "The job was not started because recent account payments have failed" }] });
   const sonar = run("SonarCloud Code Analysis", "failure", { app: { slug: "sonarqubecloud" } });
   assert.deepEqual(redRuns([billing, sonar], { isPrivate: true }), []);
   assert.deepEqual(redRuns([sonar], { isPrivate: false }), ["SonarCloud Code Analysis"]);
@@ -43,4 +43,17 @@ test("the report lists fixed and still red repositories", () => {
   assert.match(md, /1 fixed, 1 still red/);
   assert.match(md, /\| o\/a \| ci \|.*https:\/\/x\/1/);
   assert.match(md, /\| o\/b \| sonar \|/);
+});
+
+import { billingBlocked } from "../lib/red-defaults.mjs";
+
+test("a job GitHub never started because of billing is blocked, not red", () => {
+  const run = { name: "build-test", status: "completed", conclusion: "failure", started_at: "2026-12-20T10:00:00Z", annotations: [{ message: "The job was not started because recent account payments have failed or your spending limit needs to be increased." }] };
+  assert.equal(billingBlocked(run), true);
+  assert.deepEqual(redRuns([run], { isPrivate: false }), []);
+  assert.equal(billingBlocked({ ...run, annotations: [{ message: "tests failed" }] }), false);
+});
+
+test("the report names the repositories blocked by billing", () => {
+  assert.match(reportMarkdown({}, "2026-12-20T14:00:00Z", [{ repo: "o/x", checks: ["build-test"] }]), /Blocked by GitHub billing[\s\S]*o\/x: build-test/);
 });
