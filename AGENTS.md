@@ -109,3 +109,15 @@ gh workflow run "Ensure safe deploy" -R flisk-sh/gel -f dry_run=true   # report 
 ## Do not close rejected autofix pull requests by hand
 
 `scripts/autofix.mjs` builds a PR with requested changes again with today's rules, asks that reviewer to review it again, and closes it when nothing is left to change. A change to `lib/fix*.mjs` or `scripts/autofix.mjs` on `main` runs the `Autofix` workflow at once. A review the rules cannot answer raises the stuck issue in this repo: fix the rule.
+
+## Do not work through the issue backlog by hand
+
+The `Open issues` workflow (`.github/workflows/open-issues.yml`, `scripts/open-issues.mjs`, ranking in `lib/open-issues.mjs`) runs every 3 hours. It lists the open issues of every public, non-archived flisk-sh repository that an agent can work on, and publishes them as `open-issues.json` (the queue per repository, lowest priority number first, at most 20 each) and `open-issues.md` (the report) on this repository's `open-issues` branch. The cloud tasks "Flisk: close open issues" read that file, open a pull request that says `Closes #N` in the repository, and the merge-green job merges it once every check passed.
+
+- Left out: pull requests, `Find 10 bugs` hunts, issues an open `claude/` pull request already closes, issues labelled `hold`, `needs-info`, `needs: owner decision`, `blocked: external`, `wontfix`, `duplicate`, `invalid` or `question`, private repositories, and flisk-sh/secrets (its own task).
+- A `Find N bugs` hunt is not a bug. Once ten issues say `Found in bug hunt #<its number>`, it is listed under `hunts` and the cloud task closes it with a comment.
+- To stop an issue being worked on, label it `hold`.
+
+```bash
+gh workflow run "Open issues" -R flisk-sh/gel    # list now
+```

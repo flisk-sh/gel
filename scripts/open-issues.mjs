@@ -1,0 +1,31 @@
+#!/usr/bin/env node
+// Writes the open issues of the public repositories of --org that an agent can work on, as JSON on stdout.
+// The cloud tasks that close issues read it. Pull requests, bug hunts, issues an open claude/ PR already closes and
+// issues labelled for a person (hold, needs-info, wontfix ...) are left out. A repository GitHub blocks, flisk-sh/secrets
+// (it has its own task) and private repositories (their CI may be billing-blocked) are skipped.
+import { queue, finishedHunts, reportMarkdown } from "../lib/open-issues.mjs";
+import { fleetGh } from "../lib/fleet-pr.mjs";
+
+const { opt, gh, api, firstLine, org, only } = fleetGh(process.argv.slice(2), () => Infinity);
+const SKIP = new Set(["secrets", ...(process.env.OPEN_ISSUES_SKIP ?? "").split(",").filter(Boolean)]);
+const repos = JSON.parse(gh("api", "--paginate", `orgs/${org}/repos?per_page=100&type=public`, "--jq", "[.[]|select(.archived==false and .fork==false and .has_issues==true and .open_issues_count>0)|{name,branch:.default_branch,count:.open_issues_count}]").replace(/\]\s*\[/g, ","));
+const out = [];
+const lists = [];
+for (const r of repos.filter((x) => !SKIP.has(x.name) && (!only || only.includes(x.name)))) {
+  try {
+    const issues = JSON.parse(gh("api", "--paginate", `repos/${org}/${r.name}/issues?state=open&per_page=100`).replace(/\]\s*\[/g, ","));
+    const pulls = api(`repos/${org}/${r.name}/pulls?state=open&per_page=100`);
+    const open = issues.filter((i) => !i.pull_request);
+    if (!open.length) continue;
+    const work = queue(issues, pulls);
+    const hunts = finishedHunts(issues);
+    const taken = open.filter((i) => pulls.some((p) => p.head.ref.startsWith("claude/") && new RegExp(`(?:close[sd]?|fix(?:e[sd])?|resolve[sd]?)\\s+#${i.number}\\b`, "i").test(`${p.title}\n${p.body ?? ""}`))).length;
+    lists.push({ repo: `${org}/${r.name}`, open: open.length, queued: work.length, taken, hunts });
+    if (work.length || hunts.length) out.push({ repo: `${org}/${r.name}`, branch: r.branch, open: open.length, taken, hunts, queue: work });
+  } catch (e) { console.error(`skip ${r.name} ${firstLine(e)}`); }
+}
+const at = new Date().toISOString();
+if (opt("report")) (await import("node:fs")).writeFileSync(opt("report"), reportMarkdown(lists, at));
+// most work first, so a task that handles the first repositories takes the biggest backlogs
+out.sort((a, b) => b.queue.length - a.queue.length || b.open - a.open);
+console.log(JSON.stringify({ at, repos: out }, null, 2));
