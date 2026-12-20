@@ -17,10 +17,17 @@ const out = [];
 const lists = [];
 for (const r of repos.filter((x) => !SKIP.has(x.name) && (!only || only.includes(x.name)))) {
   try {
-    const issues = JSON.parse(gh("api", "--paginate", `repos/${org}/${r.name}/issues?state=open&per_page=100`).replace(/\]\s*\[/g, ","));
+    // The GEL App has no Issues permission, and without it /issues answers with the pull requests only (the first CI run listed 0 issues).
+    // ISSUES_TOKEN is the workflow's own token, which has issues: read and reads any public repository.
+    const appToken = process.env.GH_TOKEN;
+    if (process.env.ISSUES_TOKEN) process.env.GH_TOKEN = process.env.ISSUES_TOKEN;
+    let issues;
+    try { issues = JSON.parse(gh("api", "--paginate", `repos/${org}/${r.name}/issues?state=open&per_page=100`).replace(/\]\s*\[/g, ",")); }
+    finally { process.env.GH_TOKEN = appToken; }
     const pulls = api(`repos/${org}/${r.name}/pulls?state=open&per_page=100`);
     const open = issues.filter((i) => !i.pull_request);
     console.error(`${r.name}: ${open.length} open issues (API count ${r.count})`);
+    if (!open.length && issues.length === r.count && r.count > 0) console.error(`warn ${r.name}: every item is a pull request; the token may lack the issues permission`);
     if (!open.length) continue;
     const work = queue(issues, pulls);
     const hunts = finishedHunts(issues);

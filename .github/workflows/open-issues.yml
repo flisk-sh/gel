@@ -17,6 +17,7 @@ on:
   workflow_dispatch:
 permissions:
   contents: read
+  issues: read
 concurrency:
   group: open-issues
   cancel-in-progress: false
@@ -38,6 +39,7 @@ jobs:
       - name: List the open issues
         env:
           GH_TOKEN: ${{ steps.token.outputs.token }}
+          ISSUES_TOKEN: ${{ github.token }}
           GEL_PAUSE: ${{ vars.GEL_PAUSE }}
         run: |
           node scripts/open-issues.mjs --report open-issues.md > open-issues.json
@@ -56,5 +58,7 @@ jobs:
           for f in open-issues.json open-issues.md open-prs.json open-prs.md; do
             cur=$(gh api "repos/$REPO/contents/$f?ref=open-issues" --jq .sha 2>/dev/null || true)
             [ "$cur" = "$(git hash-object "$f")" ] && continue
-            gh api -X PUT "repos/$REPO/contents/$f" -f message="chore: open issues" -f content="$(base64 -w0 "$f")" -f branch=open-issues ${cur:+-f sha="$cur"} >/dev/null
+            # the file goes in on stdin: open-prs.json is too big for an argument
+            jq -n --arg m "chore: open issues" --arg c "$(base64 -w0 "$f")" --arg s "$cur" '{message:$m,content:$c,branch:"open-issues"} + (if $s == "" then {} else {sha:$s} end)' \
+              | gh api -X PUT "repos/$REPO/contents/$f" --input - >/dev/null
           done
