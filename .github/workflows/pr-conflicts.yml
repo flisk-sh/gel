@@ -1,0 +1,43 @@
+# Open pull requests in the org that conflict with their base branch get the base merged in and the conflict resolved
+# (scripts/pr-conflicts.mjs). It writes with the flisk-gel App token, so the PR's checks run again on the result.
+# Kill switch: repository variable GEL_PAUSE=1.
+name: PR conflicts
+on:
+  push:
+    branches: [main]
+  schedule:
+    - cron: "7,37 * * * *"
+  workflow_dispatch:
+    inputs:
+      dry_run:
+        description: Report only, push nothing
+        type: boolean
+        default: false
+permissions:
+  contents: read
+concurrency:
+  group: pr-conflicts
+  cancel-in-progress: false
+jobs:
+  resolve:
+    name: Resolve conflicts
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - name: GEL token
+        id: token
+        uses: ./.github/actions/gel-token
+        with:
+          app-id: ${{ secrets.GEL_APP_ID }}
+          private-key: ${{ secrets.GEL_APP_PRIVATE_KEY }}
+          fallback: ${{ secrets.GEL_AUTOFIX_GITHUB_TOKEN }}
+      - name: Resolve
+        env:
+          GH_TOKEN: ${{ steps.token.outputs.token }}
+          FLISK_INFERENCE_KEY: ${{ secrets.FLISK_INFERENCE_KEY }}
+          GEL_PAUSE: ${{ vars.GEL_PAUSE }}
+          DRY: ${{ inputs.dry_run && '--dry-run' || '' }}
+        run: node scripts/pr-conflicts.mjs $DRY
