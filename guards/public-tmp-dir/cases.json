@@ -1,0 +1,58 @@
+[
+ {
+  "name": "tmp literal",
+  "label": "bad",
+  "files": {
+   "src/a.ts": "const f = \"/tmp/out.json\";\n"
+  }
+ },
+ {
+  "name": "os tmpdir",
+  "label": "bad",
+  "files": {
+   "src/a.mjs": "const d = os.tmpdir();\n"
+  }
+ },
+ {
+  "name": "python gettempdir",
+  "label": "bad",
+  "files": {
+   "tool.py": "p = tempfile.gettempdir()\n"
+  }
+ },
+ {
+  "name": "var tmp",
+  "label": "bad",
+  "files": {
+   "a.js": "const d = '/var/tmp';\n"
+  }
+ },
+ {
+  "name": "private dir",
+  "label": "good",
+  "files": {
+   "src/a.ts": "const d = await fs.mkdtemp(join(base, \"x-\"));\n"
+  }
+ },
+ {
+  "name": "test file",
+  "label": "good",
+  "files": {
+   "src/a.test.ts": "const f = \"/tmp/x\";\n"
+  }
+ },
+ {
+  "name": "comment",
+  "label": "good",
+  "files": {
+   "src/a.ts": "// writes to /tmp/x\n"
+  }
+ },
+ {
+  "name": "path that only starts with tmp",
+  "label": "good",
+  "files": {
+   "src/a.ts": "const f = \"/tmpl/x\";\n"
+  }
+ }
+]
