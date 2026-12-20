@@ -3,10 +3,13 @@
 // The cloud tasks that close issues read it. Pull requests, bug hunts, issues an open claude/ PR already closes and
 // issues labelled for a person (hold, needs-info, wontfix ...) are left out. A repository GitHub blocks, flisk-sh/secrets
 // (it has its own task) and private repositories (their CI may be billing-blocked) are skipped.
-import { queue, finishedHunts, reportMarkdown } from "../lib/open-issues.mjs";
+import { queue, finishedHunts, reportMarkdown, retry } from "../lib/open-issues.mjs";
 import { fleetGh } from "../lib/fleet-pr.mjs";
 
-const { opt, gh, api, firstLine, org, only } = fleetGh(process.argv.slice(2), () => Infinity);
+const g = fleetGh(process.argv.slice(2), () => Infinity);
+const { opt, firstLine, org, only } = g;
+const gh = (...a) => retry(() => g.gh(...a));
+const api = (...a) => retry(() => g.api(...a));
 const SKIP = new Set(["secrets", ...(process.env.OPEN_ISSUES_SKIP ?? "").split(",").filter(Boolean)]);
 const repos = JSON.parse(gh("api", "--paginate", `orgs/${org}/repos?per_page=100&type=public`, "--jq", "[.[]|select(.archived==false and .fork==false and .has_issues==true and .open_issues_count>0)|{name,branch:.default_branch,count:.open_issues_count}]").replace(/\]\s*\[/g, ","));
 console.error(`${repos.length} repositories with open issues or pull requests`);

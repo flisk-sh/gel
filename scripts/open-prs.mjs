@@ -3,9 +3,13 @@
 // failing checks, merge state, size, whether it comes from a fork. The cloud tasks that review and unstick pull requests
 // read it. flisk-sh/secrets (a person merges there) and private repositories are skipped.
 import { describe, needsAgent, rank, reportMarkdown } from "../lib/open-prs.mjs";
+import { retry } from "../lib/open-issues.mjs";
 import { fleetGh } from "../lib/fleet-pr.mjs";
 
-const { opt, gh, api, firstLine, org, only } = fleetGh(process.argv.slice(2), () => Infinity);
+const g = fleetGh(process.argv.slice(2), () => Infinity);
+const { opt, firstLine, org, only } = g;
+const gh = (...a) => retry(() => g.gh(...a));
+const api = (...a) => retry(() => g.api(...a));
 const SKIP = new Set(["secrets", ...(process.env.OPEN_PRS_SKIP ?? "").split(",").filter(Boolean)]);
 const repos = JSON.parse(gh("api", "--paginate", `orgs/${org}/repos?per_page=100&type=public`, "--jq", "[.[]|select(.archived==false and .fork==false and .open_issues_count>0)|{name,branch:.default_branch}]").replace(/\]\s*\[/g, ","));
 const now = Date.now();

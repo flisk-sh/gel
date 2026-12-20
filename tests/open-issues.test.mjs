@@ -1,6 +1,6 @@
 import { test } from "node:test";
 import assert from "node:assert/strict";
-import { queue, claimed, finishedHunts, priority, isHunt, reportMarkdown } from "../lib/open-issues.mjs";
+import { queue, claimed, finishedHunts, priority, isHunt, reportMarkdown, retry } from "../lib/open-issues.mjs";
 
 const issue = (number, labels = [], extra = {}) => ({ number, title: `issue ${number}`, labels: labels.map((name) => ({ name })), user: { login: "odykyi" }, created_at: "2026-12-10T10:00:00Z", ...extra });
 
@@ -49,4 +49,16 @@ test("the limit caps the queue and the report counts every repository", () => {
   const md = reportMarkdown([{ repo: "o/a", open: 5, queued: 3, taken: 1, hunts: [] }, { repo: "o/b", open: 9, queued: 9, taken: 0, hunts: [{ number: 1 }] }], "2026-12-20T22:00:00Z");
   assert.match(md, /14 open issues in 2 repositories; 12 are in the queues below \(at most 20 each\)\./);
   assert.ok(md.indexOf("o/b") < md.indexOf("o/a"));
+});
+
+test("retry runs again after a 502, stops on a 404 and gives up after the last try", () => {
+  let n = 0;
+  assert.equal(retry(() => { if (++n < 3) throw Object.assign(new Error("x"), { stderr: "gh: Server Error (HTTP 502)" }); return "ok"; }, { wait: () => {} }), "ok");
+  assert.equal(n, 3);
+  n = 0;
+  assert.throws(() => retry(() => { n++; throw Object.assign(new Error("x"), { stderr: "gh: Not Found (HTTP 404)" }); }, { wait: () => {} }));
+  assert.equal(n, 1);
+  n = 0;
+  assert.throws(() => retry(() => { n++; throw Object.assign(new Error("x"), { stderr: "HTTP 503" }); }, { tries: 3, wait: () => {} }));
+  assert.equal(n, 3);
 });
