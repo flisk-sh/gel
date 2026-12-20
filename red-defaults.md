@@ -1,6 +1,6 @@
-# Red default branches (2026-12-20 22:15 UTC)
+# Red default branches (2026-12-20 22:22 UTC)
 
-0 fixed, 18 still red.
+1 fixed, 17 still red.
 
 ## Blocked by GitHub billing (only the account owner can clear this: no code change helps)
 
@@ -10,6 +10,7 @@
 
 | Repository | Was failing | Red since | Fixed | Pull request |
 |---|---|---|---|---|
+| flisk-sh/gel | SonarCloud Code Analysis | 2026-12-20 22:15 | 2026-12-20 22:22 | https://github.com/flisk-sh/gel/pull/360 |
 
 ## Still red
 
@@ -26,7 +27,6 @@
 | flisk-sh/flisk-model | gel / GEL guards | 2026-12-20 22:15 |
 | flisk-sh/run-my-agents | Mac app compiles, Board, Web, deploy / Deploy | 2026-12-20 22:15 |
 | flisk-sh/host | SonarCloud Code Analysis | 2026-12-20 22:15 |
-| flisk-sh/gel | SonarCloud Code Analysis | 2026-12-20 22:15 |
 | flisk-sh/bot | SonarCloud Code Analysis, deploy / Deploy | 2026-12-20 22:15 |
 | flisk-sh/failedci2claude | SonarCloud Code Analysis | 2026-12-20 22:15 |
 | flisk-sh/cogito | SonarCloud Code Analysis | 2026-12-20 22:15 |
