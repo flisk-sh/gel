@@ -10,6 +10,8 @@
     "install-ignore-scripts": "report",
     "shell-install-scripts": "report",
     "hardcoded-ip": "report",
+    "cleartext-url": "report",
+    "insecure-random": "report",
     "curl-https-only": "report",
     "log-injection": "report",
     "os-command-path": "report",

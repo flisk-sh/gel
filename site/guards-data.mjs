@@ -48,6 +48,8 @@ export const GROUPS = [
     ["workflow-timeouts", "clock", "Jobs with no timeout-minutes, so a hang runs six hours"],
     ["log-injection", "bug", "Log calls that print unchecked outside input"],
     ["hardcoded-ip", "eye", "IP addresses written into the code"],
+    ["cleartext-url", "eye", "http:// URLs in code and workflows"],
+    ["insecure-random", "eye", "Predictable random numbers where a secret may be needed"],
     ["sonar-patterns", "bug", "Bash tests and regexes that SonarCloud flags"],
     ["workflow-job-permissions", "lock", "Write scopes granted to the whole workflow"],
     ["os-command-path", "term", "Commands that PATH picks, by bare name"],

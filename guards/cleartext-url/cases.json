@@ -1,0 +1,59 @@
+[
+ {
+  "name": "api url",
+  "label": "bad",
+  "files": {
+   "src/api.ts": "const API = \"http://api.acme-corp.io/v1\";\n"
+  }
+ },
+ {
+  "name": "fetch",
+  "label": "bad",
+  "files": {
+   "app.js": "fetch('http://data.acme.dev/x');\n"
+  }
+ },
+ {
+  "name": "workflow curl",
+  "label": "bad",
+  "files": {
+   ".github/workflows/ci.yml": "jobs:\n  a:\n    steps:\n      - run: curl -o x http://dl.acme.dev/x.tgz\n"
+  }
+ },
+ {
+  "name": "template literal",
+  "label": "bad",
+  "files": {
+   "lib/u.mjs": "export const U = `http://cdn.acme.dev/${v}`;\n"
+  }
+ },
+ {
+  "name": "https and loopback",
+  "label": "good",
+  "files": {
+   "src/a.ts": "const A = \"https://api.acme.dev\"; const B = \"http://localhost:3000\"; const C = \"http://127.0.0.1:8787/x\";\n"
+  }
+ },
+ {
+  "name": "namespaces",
+  "label": "good",
+  "files": {
+   "src/svg.ts": "const NS = \"http://www.w3.org/2000/svg\"; const X = 'http://schemas.xmlsoap.org/soap/envelope/';\n"
+  }
+ },
+ {
+  "name": "comment test and variable",
+  "label": "good",
+  "files": {
+   "src/b.ts": "// see \"http://old.acme.dev\"\nconst u = `http://${host}/x`; const e = \"http://example.com\";\n",
+   "src/b.test.ts": "const u = \"http://acme.dev\";\n"
+  }
+ },
+ {
+  "name": "workflow local and comment",
+  "label": "good",
+  "files": {
+   ".github/workflows/ci.yml": "jobs:\n  a:\n    steps:\n      # http://acme.dev docs\n      - run: curl http://localhost:8787/health\n"
+  }
+ }
+]

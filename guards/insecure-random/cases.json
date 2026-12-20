@@ -1,0 +1,59 @@
+[
+ {
+  "name": "token",
+  "label": "bad",
+  "files": {
+   "src/id.ts": "export const token = Math.random().toString(36).slice(2);\n"
+  }
+ },
+ {
+  "name": "spaced call",
+  "label": "bad",
+  "files": {
+   "app.js": "const n = Math . random() * 10;\n"
+  }
+ },
+ {
+  "name": "mjs",
+  "label": "bad",
+  "files": {
+   "lib/x.mjs": "const pick = (a) => a[Math.floor(Math.random() * a.length)];\n"
+  }
+ },
+ {
+  "name": "jsx",
+  "label": "bad",
+  "files": {
+   "src/App.jsx": "const key = \"k\" + Math.random();\n"
+  }
+ },
+ {
+  "name": "crypto",
+  "label": "good",
+  "files": {
+   "src/id.ts": "export const id = crypto.randomUUID();\nconst b = crypto.getRandomValues(new Uint8Array(8));\n"
+  }
+ },
+ {
+  "name": "comment and nosonar",
+  "label": "good",
+  "files": {
+   "src/a.ts": "// Math.random() is not used\nconst j = Math.random(); // NOSONAR jitter only\n"
+  }
+ },
+ {
+  "name": "test and dist",
+  "label": "good",
+  "files": {
+   "src/a.test.ts": "const x = Math.random();\n",
+   "dist/a.js": "Math.random();\n"
+  }
+ },
+ {
+  "name": "lookalike",
+  "label": "good",
+  "files": {
+   "src/b.ts": "const r = seeded.Math.random2(); const m = myMath.random();\n"
+  }
+ }
+]
