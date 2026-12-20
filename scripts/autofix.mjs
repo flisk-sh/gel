@@ -246,7 +246,7 @@ for (const repo of repos) {
       // nothing to fix mechanically and no red PR waiting: an old alarm is over (b is unknown when the fixer crashed)
       if (reasons.length || ((!rebuild || redo) && b !== undefined)) alarm(repo, reasons, ` (${b} -> ${a} findings)`);
       // the reviewer said no, and today's rules have nothing better to offer: take the PR back
-      if (redo && !dry && !reasons.length) { sh("gh", ["pr", "close", existing, "--delete-branch", "--comment", "GEL's current rules no longer make this change, so GEL closes it."]); log(`  closed ${existing}: rejected, and nothing left to change`); }
+      if ((redo || rebuild) && !dry && !reasons.length) { sh("gh", ["pr", "close", existing, "--delete-branch", "--comment", "GEL's current rules no longer make this change, so GEL closes it."]); log(`  closed ${existing}: rejected, and nothing left to change`); }
       continue;
     }
     if (dry) { log(`- ${repo}: would ${rebuild ? "rebuild the PR" : "open a PR"}, ${b} -> ${a} findings in ${report.files.join(", ")}${selfMergeBlock ? ` (a person merges it: ${selfMergeBlock})` : ""}`); opened++; continue; }

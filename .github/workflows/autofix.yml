@@ -283,6 +283,9 @@ jobs:
           app-id: ${{ secrets.GEL_APP_ID }}
           private-key: ${{ secrets.GEL_APP_PRIVATE_KEY }}
           fallback: ${{ secrets.GEL_AUTOFIX_GITHUB_TOKEN }}
+      - uses: oven-sh/setup-bun@0c5077e51419868618aeaa5fe8019c62421857d6 # v2.2.0
+        with:
+          bun-version: 1.4.5 # lib/fix-codescan.mjs asks bun whether a lockfile is in sync before it freezes an install
       - name: Fix and open PRs
         env:
           GH_TOKEN: ${{ steps.token.outputs.token }}
