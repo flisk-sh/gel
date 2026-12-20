@@ -1,5 +1,5 @@
 {
-  "at": "2026-12-20T22:22:41.869Z",
+  "at": "2026-12-20T22:37:12.938Z",
   "red": [
     {
       "repo": "flisk-sh/flisk-cli-extensions",
@@ -7,14 +7,6 @@
       "private": true,
       "failing": [
         "release"
-      ]
-    },
-    {
-      "repo": "flisk-sh/flisk-ecommerce-example",
-      "branch": "main",
-      "private": false,
-      "failing": [
-        "storefront-build"
       ]
     },
     {
@@ -78,6 +70,16 @@
       ]
     },
     {
+      "repo": "flisk-sh/fleet",
+      "branch": "main",
+      "private": false,
+      "failing": [
+        "deploy / Deploy",
+        "Worker bundle",
+        "Test"
+      ]
+    },
+    {
       "repo": "flisk-sh/host",
       "branch": "main",
       "private": false,
@@ -133,6 +135,14 @@
       "failing": [
         "SonarCloud Code Analysis"
       ]
+    },
+    {
+      "repo": "flisk-sh/secrets",
+      "branch": "main",
+      "private": false,
+      "failing": [
+        "SonarCloud Code Analysis"
+      ]
     }
   ],
   "blocked": [
@@ -154,7 +164,9 @@
       "since": "2026-12-20T22:15:43.582Z",
       "failing": [
         "storefront-build"
-      ]
+      ],
+      "fixedAt": "2026-12-20T22:37:12.938Z",
+      "pr": "https://github.com/flisk-sh/flisk-ecommerce-example/pull/68"
     },
     "flisk-sh/fliskos": {
       "since": "2026-12-20T22:15:43.582Z",
@@ -215,12 +227,10 @@
       ]
     },
     "flisk-sh/gel": {
-      "since": "2026-12-20T22:15:43.582Z",
+      "since": "2026-12-20T22:37:12.938Z",
       "failing": [
         "SonarCloud Code Analysis"
-      ],
-      "fixedAt": "2026-12-20T22:22:41.869Z",
-      "pr": "https://github.com/flisk-sh/gel/pull/360"
+      ]
     },
     "flisk-sh/bot": {
       "since": "2026-12-20T22:15:43.582Z",
@@ -255,6 +265,20 @@
     },
     "flisk-sh/code": {
       "since": "2026-12-20T22:15:43.582Z",
+      "failing": [
+        "SonarCloud Code Analysis"
+      ]
+    },
+    "flisk-sh/fleet": {
+      "since": "2026-12-20T22:37:12.938Z",
+      "failing": [
+        "deploy / Deploy",
+        "Worker bundle",
+        "Test"
+      ]
+    },
+    "flisk-sh/secrets": {
+      "since": "2026-12-20T22:37:12.938Z",
       "failing": [
         "SonarCloud Code Analysis"
       ]
