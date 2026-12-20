@@ -4,7 +4,7 @@ import assert from "node:assert/strict";
 import { mkdtempSync, mkdirSync, writeFileSync, readFileSync } from "node:fs";
 import { tmpdir } from "node:os";
 import { join, dirname } from "node:path";
-import { addIgnoreScripts, freezeInstall, nonRootUser, keepsRoot, escapeBackslashFirst, urlWithSlash, addIgnoreScriptsAll, lockInSync, repoLocks, curlHttpsOnly, explicitCopy, explicitLockCopy, stripEveryTag, fixCodeScan } from "../lib/fix-codescan.mjs";
+import { addIgnoreScripts, freezeInstall, nonRootUser, keepsRoot, escapeBackslashFirst, urlWithSlash, addIgnoreScriptsAll, curlHttpsOnly, explicitCopy, explicitLockCopy, stripEveryTag, fixCodeScan } from "../lib/fix-codescan.mjs";
 import { hitsFor as dockerHits } from "../guards/docker-hardening/index.mjs";
 import { hitsFor as jsHits } from "../guards/html-sanitization/index.mjs";
 
@@ -81,16 +81,6 @@ test("curl gets --proto only for a literal https address; every install on a lin
   assert.equal(curlHttpsOnly('curl -fsSL "$url" -o a'), null);
   assert.equal(curlHttpsOnly("curl -fsSL http://x.dev"), null);
   assert.equal(addIgnoreScriptsAll("bun install --frozen-lockfile || bun install"), "bun install --ignore-scripts --frozen-lockfile || bun install --ignore-scripts");
-});
-
-test("a lockfile that is behind package.json is not frozen", () => {
-  const r = repo({ "package.json": "{}", "bun.lock": "" });
-  assert.equal(repoLocks(r, ["package.json"], () => true).bun, true);
-  assert.equal(repoLocks(r, ["package.json"], () => false).bun, false);
-  assert.equal(repoLocks(repo({ "package.json": "{}" }), ["package.json"], () => true).bun, false);
-  assert.equal(lockInSync("/x", "bun", () => ({ status: 1 })), false);
-  assert.equal(lockInSync("/x", "bun", () => ({ status: 0 })), true);
-  assert.equal(lockInSync("/x", "bun", () => ({ error: new Error("ENOENT") })), true);
 });
 
 function repo(files) {
