@@ -2,7 +2,7 @@
 // Squash merges agent pull requests (branch claude/*, by --author) and GEL's fleet pull requests (FLEET) across --org once every check passed, so nobody has to
 // click merge. Dry run unless --apply. Stays while a pull request's checks run, up to --wait minutes.
 // The rules are lib/merge-green.mjs. Why a job and not `gh pr merge --auto`: docs/adr/0006.
-import { verdict, newest, backlogStep, readStatuses, retryDue, cannotPass, RETRY, FLEET, SINCE, BACKLOG, DEPENDABOT } from "../lib/merge-green.mjs";
+import { verdict, newest, backlogStep, capped, readStatuses, retryDue, cannotPass, RETRY, FLEET, SINCE, BACKLOG, DEPENDABOT } from "../lib/merge-green.mjs";
 import { fleetGh } from "../lib/fleet-pr.mjs";
 
 const argv = process.argv.slice(2);
@@ -65,6 +65,8 @@ async function pass() {
         const behind = api(`repos/${repo}/compare/${baseOf(repo)}...${pr.headRefOid}`).behind_by;
         v = backlogStep({ used: used.size, repoTaken: [...backlog].some(([u, r]) => r === repo && u !== url), red: redBase(repo), behind });
       }
+      const bot = pr.author?.login === DEPENDABOT;
+      v = capped(v, { bot, repo, bumped, max: MAX_BUMPS });
       console.log(`${v.verdict.padEnd(5)} ${url} ${v.why}`);
       if (old && v.verdict !== "hold") backlog.set(url, repo);
       if (old && apply && v.verdict === "update") { post(`repos/${repo}/pulls/${url.split("/").pop()}/update-branch`, { expected_head_sha: pr.headRefOid }, "PUT"); waiting++; }
@@ -82,8 +84,6 @@ async function pass() {
         }
       }
       // --match-head-commit: merge exactly the commit whose checks were read.
-      const bot = pr.author?.login === DEPENDABOT;
-      if (bot && v.verdict !== "skip" && v.verdict !== "wait" && (bumped.has(repo) || bumped.size >= MAX_BUMPS)) continue;
       if (bot && v.verdict === "update" && apply) { bumped.add(repo); post(`repos/${repo}/pulls/${url.split("/").pop()}/update-branch`, { expected_head_sha: pr.headRefOid }, "PUT"); }
       if (v.verdict === "merge" && apply) { if (bot) bumped.add(repo); gh("pr", "merge", url, "--squash", "--match-head-commit", pr.headRefOid); }
     } catch (e) {

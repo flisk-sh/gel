@@ -18,6 +18,7 @@
     "public-tmp-dir": "report",
     "sri-integrity": "report",
     "docker-pip-binary": "report",
+    "vite-client-types": "report",
     "curl-https-only": "report",
     "log-injection": "report",
     "os-command-path": "report",
