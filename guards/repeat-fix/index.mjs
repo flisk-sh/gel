@@ -6,7 +6,9 @@
 // request that is not a fix or one with no subjects passes: it never guesses. gel.json can tune it:
 //   "repeat_fix": { "min_fixes": 2, "tests": [globs that count as tests], "exempt": [globs never asked for a test] }
 import { matchAny } from "../../lib/glob.mjs";
-import { TESTS, EXEMPT } from "../tests-with-change/index.mjs";
+// a GEL autofix PR (gel/fix-<fixer>) rewrites a flagged line by rule: it has no new behaviour a test could pin, and
+// the repo's own CI judges it (flisk-sh/sdd#27 was held on install.sh's fix history)
+import { TESTS, EXEMPT, isLoopBranch } from "../tests-with-change/index.mjs";
 
 export const name = "repeat-fix";
 
@@ -16,7 +18,7 @@ const FIX = /^(fix|hotfix|bugfix)(\(.+\))?!?:|^fix\b|\bhotfix\b/i;
 export function run({ changes, ctx, cfg }) {
   const c = cfg?.repeat_fix ?? {};
   const h = ctx?.history;
-  if (!changes || !h || h.shallow || !ctx?.subjects?.some((s) => FIX.test(s))) return { pass: true, findings: [] };
+  if (!changes || isLoopBranch(ctx?.prHead) || !h || h.shallow || !ctx?.subjects?.some((s) => FIX.test(s))) return { pass: true, findings: [] };
   const tests = c.tests ?? TESTS;
   const exempt = [...EXEMPT, ...(c.exempt ?? [])];
   if (changes.some((x) => x.status === "A" && matchAny(tests, x.file))) return { pass: true, findings: [] };

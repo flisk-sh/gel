@@ -5,7 +5,9 @@
 // gel.json can tune it:
 //   "risk_history": { "threshold": 60, "min_commits": 20, "weights": { "fixes": 60, "recent": 15, "churn": 15, "untested": 10 } }
 import { matchAny } from "../../lib/glob.mjs";
-import { TESTS, EXEMPT } from "../tests-with-change/index.mjs";
+// a GEL autofix PR (gel/fix-<fixer>) rewrites a flagged line by rule: it has no new behaviour a test could pin, and
+// the repo's own CI judges it (flisk-sh/sdd#27 was held on install.sh's fix history)
+import { TESTS, EXEMPT, isLoopBranch } from "../tests-with-change/index.mjs";
 
 export const name = "risk-history";
 
@@ -30,7 +32,7 @@ export function scoreFile(h, { weights = WEIGHTS, now, hasTest }) {
 export function run({ changes, ctx, cfg }) {
   const c = cfg?.risk_history ?? {};
   const h = ctx?.history;
-  if (!changes || !h || h.shallow || (h.commits ?? 0) < (c.min_commits ?? 20)) return { pass: true, findings: [] };
+  if (!changes || isLoopBranch(ctx?.prHead) || !h || h.shallow || (h.commits ?? 0) < (c.min_commits ?? 20)) return { pass: true, findings: [] };
   const tests = TESTS;
   const exempt = [...EXEMPT, ...(c.exempt ?? [])];
   const touched = changes.filter((x) => x.status !== "D");
