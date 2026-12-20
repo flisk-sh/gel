@@ -17,7 +17,7 @@ import { fileURLToPath } from "node:url";
 import { isPaused, budget } from "../lib/brakes.mjs";
 import { stuckReasons, stuckTitle, revertTitle, findIssue, raise, resolve } from "../lib/stuck.mjs";
 import { isRebuildable, isRed, rebuildChangesNothing } from "../lib/stale-pr.mjs";
-import { dockerUnbuilt } from "../lib/fix-codescan.mjs";
+import { dockerLeaveOut } from "../lib/fix-codescan.mjs";
 import { FIXERS, FIXER_NAMES, ALERT_RULES, isFixer, mcpNotSelfMerging } from "../lib/fixers.mjs";
 
 // a file in the cloned repo as JSON, or null when it is missing or not JSON
@@ -193,11 +193,11 @@ for (const repo of repos) {
     let dropped = 0;
     const broke = []; // images that built before the fix and not after: the fixer's fault, so worth an alarm
     if (FIXER === "docker-hardening" && report.better && !dry) {
-      for (const { file, why } of dockerUnbuilt(report.files, dockerBuild)) {
-        sh("git", ["-C", dir, "checkout", "-q", "--", file]);
+      const restore = (file) => sh("git", ["-C", dir, "checkout", "-q", "--", file]);
+      for (const { file, why, broke: ours } of dockerLeaveOut(report.files, dockerBuild, restore)) {
         report.files = report.files.filter((f) => f !== file);
-        const before = dockerUnbuilt([file], dockerBuild).length ? "nor without it" : "but did without it";
-        if (before === "but did without it") broke.push(`\`${file}\` built before the fix and not with it (docker build: ${why})`);
+        const before = ours ? "but did without it" : "nor without it";
+        if (ours) broke.push(`\`${file}\` built before the fix and not with it (docker build: ${why})`);
         report.unresolved.push({ file, line: 1, why: `left as it was, it did not build with the fix, ${before} (docker build: ${why})` });
         dropped++;
       }
