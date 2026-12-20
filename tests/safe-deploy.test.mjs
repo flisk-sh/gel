@@ -88,5 +88,6 @@ test("the address is the first custom domain, in toml, table and jsonc form", ()
   assert.equal(siteUrl('name = "a"\nroutes = [{ pattern = "flisk.sh/a*", zone_name = "flisk.sh" }, { pattern = "a.flisk.si", custom_domain = true }]\n'), "https://a.flisk.si");
   assert.equal(siteUrl('[[routes]]\npattern = "b.flisk.si"\ncustom_domain = true\n'), "https://b.flisk.si");
   assert.equal(siteUrl('// c\n{ "name": "c", "routes": [{ "pattern": "c.flisk.si", "custom_domain": true }] }'), "https://c.flisk.si");
+  assert.equal(siteUrl('/* a */\n// b\n{ "env": { "x": {} }, "routes": [{ "pattern": "e.flisk.si", "custom_domain": true }] }'), null, "json with env sections");
   assert.equal(siteUrl('name = "d"\n# routes = [{ pattern = "no.flisk.si", custom_domain = true }]\n[env.staging]\nroutes = [{ pattern = "s.flisk.si", custom_domain = true }]\n'), null);
 });
