@@ -11,7 +11,8 @@
 // --wait: when the newest main commit's own checks are still running, wait for them (up to 20 minutes) instead of passing over it.
 import { execFileSync } from "node:child_process";
 import { existsSync } from "node:fs";
-import { bumpPin, pinsIn, reportNewGuards, callerInputs, guardNamesIn, parseMax, prAlreadyCurrent, readsInputs } from "../lib/bump-pin.mjs";
+import { run as sharedCi } from "../guards/shared-ci/index.mjs";
+import { heldBySharedCi, bumpPin, pinsIn, reportNewGuards, callerInputs, guardNamesIn, parseMax, prAlreadyCurrent, readsInputs } from "../lib/bump-pin.mjs";
 import { heldByHand, disarm } from "../lib/fleet-pr.mjs";
 import { signoffFor } from "../lib/credit.mjs";
 
@@ -115,6 +116,10 @@ for (const r of repos) {
     // only "not found" means there is no file; any other error must not end in a fresh file over the repo's own
     try { cfgFile = api(`repos/${repo}/contents/docs/gel.json?ref=${base}`); } catch (e) { if (!/404|Not Found/.test(String(e.stderr ?? e.message))) throw e; }
     const cfgText = cfgFile ? Buffer.from(cfgFile.content, "base64").toString("utf8") : null;
+    // ADR-0009: a repo with its own deploy or release workflow cannot take the pin until it uses the shared CI.
+    const workflows = (() => { try { return api(`repos/${repo}/contents/.github/workflows?ref=${base}`).filter((f) => /\.ya?ml$/.test(f.name)).map((f) => f.path); } catch { return []; } })();
+    const sharedFindings = (await sharedCi({ files: workflows, read: async (p) => { try { return Buffer.from(api(`repos/${repo}/contents/${p}?ref=${base}`).content, "base64").toString("utf8"); } catch { return null; } }, ctx: { repo } })).findings;
+    if (heldBySharedCi(sharedFindings, cfgText)) { tally.skip++; console.log(`skip  ${repo} (own deploy or release workflow: ${sharedFindings[0].file}, shared-ci would block the new pin)`); continue; }
     const cfgNext = reportNewGuards(cfgText, targetGuards, pins.map(infoAt), callerInputs(text));
     const note = cfgNext ? ` (+report: ${cfgNext.added.join(", ")})` : "";
     // a bump PR already on the target needs nothing: no commit, no API calls, no place under --max
