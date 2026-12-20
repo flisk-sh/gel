@@ -10,14 +10,15 @@ on:
     workflows: [GEL dogfood]
     types: [completed]
   workflow_dispatch:
-permissions:
-  contents: read
-  issues: write
+permissions: {}
 concurrency:
   group: ruleset-watch
   cancel-in-progress: false
 jobs:
   watch:
+    permissions:
+      contents: read
+      issues: write
     runs-on: ubuntu-latest
     timeout-minutes: 10
     steps:
