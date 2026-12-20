@@ -17,6 +17,7 @@ import { fileURLToPath } from "node:url";
 import { isPaused, budget } from "../lib/brakes.mjs";
 import { stuckReasons, stuckTitle, stuckRepos, revertTitle, findIssue, raise, resolve } from "../lib/stuck.mjs";
 import { isRebuildable, isRed, rebuildChangesNothing, isRejected, askAgain } from "../lib/stale-pr.mjs";
+import { redBecauseOfBase } from "../lib/inherited-red.mjs";
 import { readinessLines } from "../lib/pr-body.mjs";
 import { dockerLeaveOut } from "../lib/fix-codescan.mjs";
 import { FIXERS, FIXER_NAMES, ALERT_RULES, isFixer, mcpNotSelfMerging } from "../lib/fixers.mjs";
@@ -37,6 +38,11 @@ const SKIP = new Set(["gel-e2e"]);
 const DATA = opt("data", "https://cilytics.flisk.si/data.json");
 const dry = args.includes("--dry-run") || !process.env.GH_TOKEN;
 const sh = (cmd, a, o = {}) => execFileSync(cmd, a, { encoding: "utf8", stdio: ["ignore", "pipe", "pipe"], ...o });
+// the names of the checks that failed on a commit; [] when they cannot be read, so an unknown never reads as "inherited"
+const failedChecks = (repo, sha) => {
+  try { return JSON.parse(sh("gh", ["api", `repos/${repo}/commits/${sha.trim()}/check-runs?per_page=100`])).check_runs.filter((c) => ["failure", "timed_out"].includes(c.conclusion)).map((c) => c.name); }
+  catch { return []; }
+};
 const log = (s) => { console.log(s); if (process.env.GITHUB_STEP_SUMMARY) appendFileSync(process.env.GITHUB_STEP_SUMMARY, s + "\n"); };
 
 // mcp-server: the repos that declare a server (lib/nightly-coverage.mjs), plus those Cilytics shows with findings. A repo new
@@ -251,7 +257,11 @@ for (const repo of repos) {
       // after a change request only a different change is worth a second review: a moved default branch is not
       const had = views.get(repo)?.files?.map((x) => x.path) ?? [];
       if (redo && sameFiles && had.length === report.files.length) { log(`- ${repo}: ${existing} was rejected and today's rules give the same files`); alarm(repo, [`${existing} has a change request that today's rules do not answer`]); continue; }
-      if (!redo && rebuildChangesNothing({ sameFiles, oldBase: g("rev-parse", "FETCH_HEAD^"), newBase: g("rev-parse", "HEAD^") })) { log(`- ${repo}: ${existing} is red and a rebuild gives the same files`); alarm(repo, [`${existing} is red and a rebuild gives the same files`]); continue; }
+      if (!redo && rebuildChangesNothing({ sameFiles, oldBase: g("rev-parse", "FETCH_HEAD^"), newBase: g("rev-parse", "HEAD^") })) {
+        const inherited = redBecauseOfBase(failedChecks(repo, g("rev-parse", "FETCH_HEAD")), failedChecks(repo, g("rev-parse", "HEAD^")));
+        const why = inherited ? `${existing} is red only because the default branch is red too (${inherited.join(", ")}): the fix is not the cause, and the loop tries again once those pass` : `${existing} is red and a rebuild gives the same files`;
+        log(`- ${repo}: ${why}`); alarm(repo, [why]); continue;
+      }
     }
     // Either no PR is open on BRANCH or it is the loop's own red one, so a branch of that name on the remote is the leftover of a merged or closed PR:
     // overwrite it. A plain push was rejected on flisk-cli ("fetch first") and that repo got no sonar fixes.
