@@ -3,7 +3,7 @@
 // names "mcp_server": {"url"}. The mcp-server and worker-request-budget guards call those files stale after 7 days, and
 // nobody should have to re-run `gel mcp-probe` and `gel worker-usage` by hand: this script measures each server the way
 // those commands do and puts both files in one commit on the branch gel/bench-refresh, one PR per repo, with squash
-// auto-merge on so it lands once the repo's required checks pass. A later run moves the same branch and PR forward.
+// GEL's merge job landing it once every check passed. A later run moves the same branch and PR forward.
 // Dry run unless --apply. --only a,b limits the repos.
 // Env: GH_TOKEN (contents and pull requests write), GEL_MCP_KEYS (probe keys, from flisk-sh/secrets), CLOUDFLARE_ANALYTICS_TOKEN
 // (Account Analytics Read, from flisk-sh/secrets) and CLOUDFLARE_ACCOUNT_ID. Without the Cloudflare token only the probe file
@@ -11,6 +11,7 @@
 import { execFileSync } from "node:child_process";
 import { existsSync } from "node:fs";
 import { probe } from "../lib/mcp-probe.mjs";
+import { heldByHand, disarm } from "../lib/fleet-pr.mjs";
 import { measure } from "../lib/worker-usage.mjs";
 import { benchTargets, usageFor, asFile } from "../lib/bench-refresh.mjs";
 import { signoffFor } from "../lib/credit.mjs";
@@ -68,20 +69,21 @@ for (const t of targets) {
     const failed = JSON.parse(files[0].content).steps.filter((s) => !s.ok && s.required !== false).map((s) => s.step);
     console.log(`probe ${t.repo} ${t.url}: ${failed.length ? `failed ${failed.join(", ")}` : "ok"}${files[1] ? `; ${t.script} ${JSON.parse(files[1].content).scripts[0].requests} requests` : ""}`);
     if (!apply) { tally.dry++; continue; }
+    const title = "chore(gel): refresh MCP probe and Worker usage";
+    const [open] = JSON.parse(gh("pr", "list", "-R", t.repo, "--head", BRANCH, "--state", "open", "--json", "url"));
+    if (open && heldByHand(api, t.repo, open.url, me.login, title)) { console.log(`left  ${open.url} has commits this job did not make, not overwritten`); continue; }
     const head = api(`repos/${t.repo}/git/ref/heads/${t.base}`).object.sha;
     const baseTree = api(`repos/${t.repo}/git/commits/${head}`).tree.sha;
     const tree = send(`repos/${t.repo}/git/trees`, { base_tree: baseTree, tree: files.map((f) => ({ path: f.path, mode: "100644", type: "blob", content: f.content })) });
-    const title = "chore(gel): refresh MCP probe and Worker usage";
     const commit = send(`repos/${t.repo}/git/commits`, { message: `${title}\n\nMeasured by flisk-sh/gel scripts/bench-refresh.mjs, so the mcp-server and worker-request-budget guards judge this week's numbers.${signoff}`, tree: tree.sha, parents: [head] });
     // the branch is always one commit on top of the default branch: force-move it, or make it
     try { send(`repos/${t.repo}/git/refs/heads/${BRANCH}`, { sha: commit.sha, force: true }, "PATCH"); }
     catch { send(`repos/${t.repo}/git/refs`, { ref: `refs/heads/${BRANCH}`, sha: commit.sha }); }
-    const [open] = JSON.parse(gh("pr", "list", "-R", t.repo, "--head", BRANCH, "--state", "open", "--json", "url"));
     const url = open?.url ?? gh("pr", "create", "-R", t.repo, "--base", t.base, "--head", BRANCH, "--title", title, "--body",
-      `Fresh \`${files.map((f) => f.path).join("` and `")}\`, measured against ${t.url}${files[1] ? ` and Cloudflare's request count for \`${t.script}\` on ${usage.day}` : ""}. The mcp-server and worker-request-budget guards call these files stale after 7 days; [flisk-sh/gel bench-refresh](https://github.com/flisk-sh/gel/blob/main/.github/workflows/bench-refresh.yml) refreshes them twice a week and this PR merges itself once the required checks pass.`).trim();
+      `Fresh \`${files.map((f) => f.path).join("` and `")}\`, measured against ${t.url}${files[1] ? ` and Cloudflare's request count for \`${t.script}\` on ${usage.day}` : ""}. The mcp-server and worker-request-budget guards call these files stale after 7 days; [flisk-sh/gel bench-refresh](https://github.com/flisk-sh/gel/blob/main/.github/workflows/bench-refresh.yml) refreshes them twice a week and GEL's merge job merges this PR once every check passed.`).trim();
     if (open) tally.moved++; else tally.pr++;
-    try { gh("pr", "merge", url, "--auto", "--squash"); console.log(`${open ? "moved" : "pr   "} ${url} (auto-merge on)`); }
-    catch (e) { console.log(`${open ? "moved" : "pr   "} ${url} (auto-merge not on: ${firstLine(e)})`); }
+    disarm(gh, url);
+    console.log(`${open ? "moved" : "pr   "} ${url}`);
   } catch (e) { tally.fail++; console.log(`fail  ${t.repo}: ${firstLine(e)}`); }
 }
 console.log(`done  ${JSON.stringify(tally)}`);
