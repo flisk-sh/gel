@@ -262,7 +262,7 @@ jobs:
     if: (github.event_name != 'schedule' || github.event.schedule == '41 4 * * *') && !inputs.fixer
     permissions: { contents: read, issues: write }
     runs-on: ubuntu-latest
-    timeout-minutes: 30
+    timeout-minutes: 45
     strategy:
       fail-fast: false
       max-parallel: 1
@@ -284,8 +284,8 @@ jobs:
           GH_TOKEN: ${{ steps.token.outputs.token }}
           ISSUES_TOKEN: ${{ github.token }} # alarms as issues in this repo (lib/stuck.mjs); the App has no issues permission
           FIXER: ${{ matrix.fixer }}
-          MAX: ${{ inputs.max || '5' }}
-          WIP: ${{ inputs.wip || '3' }}
+          MAX: ${{ inputs.max || '15' }} # higher than the other fixers: these have a backlog across the org
+          WIP: ${{ inputs.wip || '10' }}
           GEL_PAUSE: ${{ vars.GEL_PAUSE }}
           REPO: ${{ inputs.repo }}
           DRY: ${{ inputs.dry_run && '--dry-run' || '' }}
