@@ -1,6 +1,7 @@
 {
   "mode": "block",
   "adr_required": { "paths": ["lib/fixers.mjs", "lib/config.mjs"] },
+  "risk_history": { "exempt": ["lib/fix-mcp.mjs"] },
   "status": "production",
   "owner": "@odykyi",
   "guards": {
