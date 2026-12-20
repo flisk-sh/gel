@@ -15,7 +15,7 @@ import { tmpdir } from "node:os";
 import { join, dirname } from "node:path";
 import { fileURLToPath } from "node:url";
 import { isPaused, budget } from "../lib/brakes.mjs";
-import { stuckReasons, stuckTitle, revertTitle, findIssue, raise, resolve } from "../lib/stuck.mjs";
+import { stuckReasons, stuckTitle, stuckRepos, revertTitle, findIssue, raise, resolve } from "../lib/stuck.mjs";
 import { isRebuildable, isRed, rebuildChangesNothing, isRejected, askAgain } from "../lib/stale-pr.mjs";
 import { readinessLines } from "../lib/pr-body.mjs";
 import { dockerLeaveOut } from "../lib/fix-codescan.mjs";
@@ -157,6 +157,10 @@ if (!dry) sh("gh", ["auth", "setup-git"]);
 log(`## GEL autofix: ${FIXER}${dry ? " (dry run: no GH_TOKEN or --dry-run)" : ""}`);
 if (isPaused(process.env.GEL_PAUSE)) { log("Paused: GEL_PAUSE is set, nothing was done."); process.exit(0); }
 const repos = await candidates();
+if (!opt("repo")) {
+  try { for (const r of stuckRepos(issuesGh, HOME, FIXER)) if (!repos.includes(r)) repos.push(r); }
+  catch (e) { log(`  could not list the stuck alarms: ${firstLine(e)}`); }
+}
 const waiting = new Map(repos.map((r) => [r, openPr(r)]));
 // a PR a reviewer rejected is built again with today's rules; it waits for its reviewer, so it does not use up the cap
 const view = (url) => { try { return JSON.parse(sh("gh", ["pr", "view", url, "--json", "statusCheckRollup,commits,reviewDecision,latestReviews,files"])); } catch { return null; } };
@@ -219,9 +223,10 @@ for (const repo of repos) {
       // why: the fixer's own reasons (a model or probe error, a line it would not touch), so a red loop is never a guess
       for (const u of (report.unresolved ?? []).slice(0, 5)) log(`  left: \`${u.file}:${u.line}\` ${u.why}`);
       if (report.error) log(`  error: ${String(report.error).split("\n")[0]}`);
-      // stuck on an error: raise the alarm; nothing left to fix: clear it
+      // stuck on an error: raise the alarm
       const reasons = stuckReasons(report);
-      if (reasons.length || b === 0) alarm(repo, reasons, ` (${b} -> ${a} findings)`);
+      // nothing to fix mechanically and no red PR waiting: an old alarm is over (b is unknown when the fixer crashed)
+      if (reasons.length || ((!rebuild || redo) && b !== undefined)) alarm(repo, reasons, ` (${b} -> ${a} findings)`);
       // the reviewer said no, and today's rules have nothing better to offer: take the PR back
       if (redo && !dry && !reasons.length) { sh("gh", ["pr", "close", existing, "--delete-branch", "--comment", "GEL's current rules no longer make this change, so GEL closes it."]); log(`  closed ${existing}: rejected, and nothing left to change`); }
       continue;
