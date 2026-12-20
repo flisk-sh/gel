@@ -6,7 +6,8 @@
 // Wrangler config names no custom domain, or that address does not answer 200 today (a rollback could never fire there).
 // A PR is merged by this or a later run once every check on it is green. It then checks that each repo's deploys still get
 // through, and fails when one does not.
-import { findDeploy, repin, siteUrl, land, stuck, ACTION } from "../lib/safe-deploy.mjs";
+import { findDeploy, siteUrl, ACTION } from "../lib/safe-deploy.mjs";
+import { repin, land, stuck } from "../lib/safe-deploy-land.mjs";
 import { skipReason } from "../lib/deploy-event.mjs";
 import { parseMax, canMergeGreen } from "../lib/bump-pin.mjs";
 import { fleetGh } from "../lib/fleet-pr.mjs";
@@ -78,7 +79,7 @@ for (const r of repos) {
       const url = wrangler && siteUrl(wrangler);
       const why = !url ? "its Wrangler config names no custom domain" : await answers(url);
       if (why) { left.push(`${path}: ${why}`); continue; }
-      changes.push({ path, url, content: deploy.apply(url, pin) });
+      changes.push({ path, url, content: repin(deploy.apply(url), pin) });
     }
     for (const why of left) console.log(`left  ${repo} ${why}`);
     tally.left += left.length;

@@ -1,7 +1,8 @@
 // The first rollout merged a PR with a failing check into flisk-sh/pin-check and its deploys stopped. These fail without the fix.
 import { test } from "node:test";
 import assert from "node:assert/strict";
-import { land, stuck, repin } from "../lib/safe-deploy.mjs";
+import { land, stuck, repin } from "../lib/safe-deploy-land.mjs";
+import { findDeploy } from "../lib/safe-deploy.mjs";
 
 const fake = ({ mergeError } = {}) => {
   const calls = [];
@@ -39,4 +40,19 @@ test("a failed deploy, or one skipped by a red default branch, counts as stuck",
 
 test("a workflow still on the branch name is moved to a commit, which a repo's own pin check accepts", () => {
   assert.match(repin("      - uses: flisk-sh/.github/actions/safe-deploy@main\n", "b".repeat(40)), /safe-deploy@b{40} # main\n/);
+});
+
+const SHA = "a".repeat(40);
+
+test("a fresh rewrite comes out pinned, with the comment naming the branch", () => {
+  const before = "on:\n  push:\njobs:\n  d:\n    steps:\n      - run: npx wrangler deploy\n";
+  assert.match(repin(findDeploy(before).apply("https://x.flisk.si"), SHA), new RegExp(`safe-deploy@${SHA} # main\\n`));
+});
+
+test("a current pin stays, and a cut wrangler line is completed", () => {
+  const old = "      - uses: flisk-sh/.github/actions/safe-deploy@main\n        with:\n          wrangler: wrangler@4.1.0\n          deploy: |\n            npx --yes --ignore-scripts wrangler@4.1.0 deploy\n";
+  const out = repin(old, SHA);
+  assert.match(out, /wrangler: npx --yes --ignore-scripts wrangler@4\.1\.0\n/);
+  assert.equal(repin(out, SHA), null);
+  assert.equal(repin("      - run: npx wrangler deploy\n", SHA), null);
 });
