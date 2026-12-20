@@ -7,7 +7,7 @@ import { execFileSync } from "node:child_process";
 import { existsSync, mkdtempSync, readFileSync, rmSync } from "node:fs";
 import { tmpdir } from "node:os";
 import { join } from "node:path";
-import { LABEL, issueTitle, issueBody, verdict, verdictComment } from "../lib/directory-sync.mjs";
+import { LABEL, issueTitle, issueBody, verdict, verdictComment, fixerFor, informational } from "../lib/directory-sync.mjs";
 
 if (["1", "true", "on", "yes"].includes(String(process.env.GEL_PAUSE ?? "").toLowerCase())) { console.log("GEL_PAUSE is set: nothing to do"); process.exit(0); }
 const HOME = process.env.GEL_REPO || "flisk-sh/gel";
@@ -41,7 +41,9 @@ for (const l of listings) {
     else num = Number(gh(["issue", "create", "-R", HOME, "--title", issueTitle(l), "--label", LABEL, "--body-file", "-"], ISSUES, body).trim().split("/").pop());
   }
   // 2. ask the bot for a fix
-  if (!dry) try { gh(["workflow", "run", "Autofix", "-R", HOME, "-f", `repo=${repo}`], ISSUES); } catch (e) { console.log(`warn  Autofix dispatch for ${repo}: ${e.stderr || e.message}`); }
+  // Only the fixers this listing's findings need: a dispatch with no fixer queues every job and fills the org's runners.
+  const fixers = [...new Set((l.findings || []).filter((f) => !informational(f)).map(fixerFor).filter(Boolean))];
+  if (!dry) for (const fixer of fixers) try { gh(["workflow", "run", "Autofix", "-R", HOME, "-f", `repo=${repo}`, "-f", `fixer=${fixer}`], ISSUES); } catch (e) { console.log(`warn  Autofix dispatch for ${repo}: ${e.stderr || e.message}`); }
   // 3. facts
   const prs = JSON.parse(gh(["pr", "list", "-R", repo, "--state", "open", "--json", "headRefName,title"]) || "[]");
   const openBotPrs = prs.filter((p) => /^gel\/fix-(directory-policy|privacy-page)$/.test(p.headRefName)).length; // only the fixes this verdict waits for, not pin bumps
