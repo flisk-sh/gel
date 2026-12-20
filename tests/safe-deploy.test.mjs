@@ -2,7 +2,6 @@ import { test } from "node:test";
 import assert from "node:assert/strict";
 import { findDeploy, siteUrl, OFF } from "../lib/safe-deploy.mjs";
 
-const SHA = "a".repeat(40);
 const workflow = (steps, job = "") => `name: deploy
 on:
   push:
@@ -26,10 +25,10 @@ test("a run step keeps its name, condition, commands and env, and the steps arou
         run: |
           bunx wrangler@4 d1 migrations apply x --remote
           bunx wrangler@4 deploy`));
-  assert.equal(found.apply("https://x.flisk.si", SHA), workflow(`      - name: Deploy
+  assert.equal(found.apply("https://x.flisk.si"), workflow(`      - name: Deploy
         if: github.ref == 'refs/heads/main'
         # Checks the live site and rolls back a deploy that broke it (flisk-sh/.github ADR-0001). Added by flisk-sh/gel.
-        uses: flisk-sh/.github/actions/safe-deploy@${SHA} # main
+        uses: flisk-sh/.github/actions/safe-deploy@main
         with:
           url: https://x.flisk.si
           wrangler: bunx wrangler@4
@@ -43,19 +42,19 @@ test("a run step keeps its name, condition, commands and env, and the steps arou
 test("a one-line step without a name, and a job's default working directory", () => {
   const found = findDeploy(workflow("      - run: npx wrangler deploy", "    defaults:\n      run:\n        working-directory: services/web\n"));
   assert.equal(found.directory, "services/web");
-  const out = found.apply("https://x.flisk.si", SHA);
+  const out = found.apply("https://x.flisk.si");
   assert.match(out, /      - name: Deploy, check and roll back if broken\n/);
   assert.match(out, /          working-directory: services\/web\n          wrangler: npx wrangler\n          deploy: \|\n            npx wrangler deploy\n      # after the deploy\n/);
 });
 
 test("a comment inside the step is kept, once", () => {
-  const out = findDeploy(workflow("      - name: Deploy\n        # pinned on purpose\n        run: npx wrangler@4.1.0 deploy")).apply("https://x.flisk.si", SHA);
+  const out = findDeploy(workflow("      - name: Deploy\n        # pinned on purpose\n        run: npx wrangler@4.1.0 deploy")).apply("https://x.flisk.si");
   assert.equal(out.split("# pinned on purpose").length, 2);
   assert.match(out, /wrangler: npx wrangler@4\.1\.0\n/);
 });
 
 test("the runner keeps its own flags, so the action can run the same Wrangler to roll back", () => {
-  const out = findDeploy(workflow("      - run: npx --yes --ignore-scripts wrangler@4.1.0 deploy")).apply("https://x.flisk.si", SHA);
+  const out = findDeploy(workflow("      - run: npx --yes --ignore-scripts wrangler@4.1.0 deploy")).apply("https://x.flisk.si");
   assert.match(out, /  wrangler: npx --yes --ignore-scripts wrangler@4\.1\.0\n/);
   assert.match(findDeploy(workflow("      - run: corepack wrangler@4 deploy")).skip, /how Wrangler is run/);
 });
@@ -66,7 +65,7 @@ test("wrangler-action becomes the same deploy, with its token in env", () => {
         with:
           apiToken: \${{ secrets.CLOUDFLARE_API_TOKEN }}
           accountId: \${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
-          command: deploy`)).apply("https://x.flisk.si", SHA);
+          command: deploy`)).apply("https://x.flisk.si");
   assert.doesNotMatch(out, /wrangler-action/);
   assert.match(out, /if: env\.CLOUDFLARE_API_TOKEN != ''\n/);
   assert.match(out, /deploy: \|\n            npx --yes wrangler@4 deploy\n        env:\n          CLOUDFLARE_API_TOKEN: \$\{\{ secrets\.CLOUDFLARE_API_TOKEN \}\}\n          CLOUDFLARE_ACCOUNT_ID: /);
@@ -87,7 +86,7 @@ test("what it does not fully understand is left to a person", () => {
 });
 
 test("a workflow that already uses the action is done", () => {
-  const once = findDeploy(workflow("      - run: npx wrangler deploy")).apply("https://x.flisk.si", SHA);
+  const once = findDeploy(workflow("      - run: npx wrangler deploy")).apply("https://x.flisk.si");
   assert.equal(findDeploy(once), null);
 });
 

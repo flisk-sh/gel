@@ -4,13 +4,15 @@
 // --only a,b limits the repos. --max N (default 25, "all" for no cap) limits the PRs one run opens or moves.
 // A repo is left alone, with the reason in the log, when its deploy is not fully understood (lib/safe-deploy.mjs), its
 // Wrangler config names no custom domain, or that address does not answer 200 today (a rollback could never fire there).
-// Each PR gets squash auto-merge, or is merged by a later run once every check is green (lib/fleet-pr.mjs).
-import { askAgain } from "../lib/stale-pr.mjs";
+// A PR is merged by this or a later run once every check on it is green. It then checks that each repo's deploys still get
+// through, and fails when one does not.
 import { findDeploy, siteUrl, ACTION } from "../lib/safe-deploy.mjs";
-import { skipReason } from "../lib/deploy-event.mjs";
-import { parseMax } from "../lib/bump-pin.mjs";
+import { repin, land, stuck } from "../lib/safe-deploy-land.mjs";
+import { askAgain } from "../lib/stale-pr.mjs";
 import { readinessLines } from "../lib/pr-body.mjs";
-import { fleetGh, makeSettle } from "../lib/fleet-pr.mjs";
+import { skipReason } from "../lib/deploy-event.mjs";
+import { parseMax, canMergeGreen } from "../lib/bump-pin.mjs";
+import { fleetGh } from "../lib/fleet-pr.mjs";
 
 const { gh, api, post, firstLine, notFound, read, apply, signoff, org, only, max } = fleetGh(process.argv.slice(2), parseMax);
 const BRANCH = "gel/safe-deploy";
@@ -33,16 +35,26 @@ const answers = async (url) => {
 };
 
 const title = "ci(gel): roll a deploy back by itself when it breaks the site";
-const bodyFor = (changes) => `The deploy now goes through [\`${ACTION}\`](https://github.com/flisk-sh/.github/blob/main/docs/adr/0001-release-and-rollback.md): it checks the live site, deploys, checks again and rolls the Worker back when the site worked before and is broken after. Nobody has to notice or run anything.\n\n${changes.map((c) => `- \`${c.path}\` checks ${c.url}`).join("\n")}\n\nThe deploy commands are unchanged. Rollback returns the Worker only, not D1, KV or R2 data. To check more than the front page, give the step a \`checks\` input. To opt out, add a \`# safe-deploy: off\` comment to the workflow.\n\nOpened by \`scripts/safe-deploy.mjs\` (the Ensure safe deploy workflow in flisk-sh/gel), which runs daily on every repo.\n\n${readinessLines("mechanical CI change by GEL", `${changes.map((c) => `${c.url} answered 200`).join(", ")} when GEL wrote this PR.`)}`;
+const bodyFor = (changes) => `The deploy now goes through [\`${ACTION}\`](https://github.com/flisk-sh/.github/blob/main/docs/adr/0001-release-and-rollback.md): it checks the live site, deploys, checks again and rolls the Worker back when the site worked before and is broken after. Nobody has to notice or run anything.\n\n${changes.map((c) => (c.url ? `- \`${c.path}\` checks ${c.url}` : `- \`${c.path}\`: the action is pinned to its current commit`)).join("\n")}\n\nThe deploy commands are unchanged. Rollback returns the Worker only, not D1, KV or R2 data. To check more than the front page, give the step a \`checks\` input. To opt out, add a \`# safe-deploy: off\` comment to the workflow.\n\nOpened by \`scripts/safe-deploy.mjs\` (the Ensure safe deploy workflow in flisk-sh/gel), which runs daily on every repo.\n\n${readinessLines("mechanical CI change by GEL", "GEL opens this only for a deploy it fully understands, and only where each checked address answered 200.")}`;
 
-const tally = { pr: 0, moved: 0, done: 0, none: 0, left: 0, auto: 0, merged: 0, waiting: 0, manual: 0, capped: 0, fail: 0 };
-const settle = makeSettle({ gh, api, post, firstLine, tally });
+// The newest commit that changed the action or its script: only such a change moves the pins.
+const pin = ["actions/safe-deploy", "scripts/safe-deploy.mjs"]
+  .map((path) => api(`repos/${org}/.github/commits?path=${path}&per_page=1`)[0])
+  .sort((a, b) => a.commit.committer.date.localeCompare(b.commit.committer.date))
+  .at(-1).sha;
+
+const tally = { pr: 0, moved: 0, done: 0, none: 0, left: 0, merged: 0, waiting: 0, held: 0, capped: 0, stuck: 0, fail: 0 };
+const settle = (repo, prUrl) => {
+  const { state, why } = land({ gh, api, green: canMergeGreen, repo, prUrl });
+  tally[state]++;
+  console.log(`${state.padEnd(5)} ${repo} ${prUrl} ${why}`.trimEnd());
+};
+const failedChecks = (repo, ref) => [...new Set((api(`repos/${repo}/commits/${ref}/check-runs?per_page=100`).check_runs ?? []).filter((c) => c.conclusion === "failure").map((c) => c.name))];
+const lastRun = (repo, path, ref) => api(`repos/${repo}/actions/workflows/${path.split("/").pop()}/runs?branch=${ref}&status=completed&per_page=1`).workflow_runs?.[0];
 
 const repos = JSON.parse(gh("repo", "list", org, "--limit", "400", "--no-archived", "--json", "name,defaultBranchRef,isFork"))
   .filter((r) => r.defaultBranchRef?.name && !r.isFork && r.name !== ".github" && (!only || only.includes(r.name)));
 let touched = 0;
-// a job that holds deploy credentials runs only reviewed code: the last commit that changed the action, not @main
-const sha = api(`repos/${org}/.github/commits?path=actions/safe-deploy&per_page=1`)[0].sha;
 
 for (const r of repos) {
   const repo = `${org}/${r.name}`;
@@ -56,13 +68,20 @@ for (const r of repos) {
       const text = read(repo, path, base);
       if (text == null || skipReason(text)) continue;
       const deploy = findDeploy(text);
-      if (deploy === null) { done++; continue; }
+      if (deploy === null) {
+        const next = repin(text, pin);
+        if (next !== null) { changes.push({ path, content: next }); continue; }
+        done++;
+        const why = stuck(lastRun(repo, path, base), failedChecks(repo, base));
+        if (why) { tally.stuck++; console.log(`stuck ${repo} ${why}`); }
+        continue;
+      }
       if (deploy.skip) { left.push(`${path}: ${deploy.skip}`); continue; }
       const wrangler = config(repo, base, deploy.directory);
       const url = wrangler && siteUrl(wrangler);
       const why = !url ? "its Wrangler config names no custom domain" : await answers(url);
       if (why) { left.push(`${path}: ${why}`); continue; }
-      changes.push({ path, url, content: deploy.apply(url, sha) });
+      changes.push({ path, url, content: repin(deploy.apply(url), pin) });
     }
     for (const why of left) console.log(`left  ${repo} ${why}`);
     tally.left += left.length;
@@ -71,9 +90,9 @@ for (const r of repos) {
       if (done) tally.done++; else tally.none++;
       continue;
     }
-    if (pr && changes.every((c) => read(repo, c.path, BRANCH) === c.content)) { console.log(`have  ${repo} ${pr.url}`); settle(repo, base, pr.url); continue; }
+    if (pr && changes.every((c) => read(repo, c.path, BRANCH) === c.content)) { console.log(`have  ${repo} ${pr.url}`); settle(repo, pr.url); continue; }
     touched++;
-    if (!apply) { console.log(`would ${repo} ${changes.map((c) => `${c.path} → ${c.url}`).join(", ")}`); continue; }
+    if (!apply) { console.log(`would ${repo} ${changes.map((c) => `${c.path} → ${c.url ?? "new pin"}`).join(", ")}`); continue; }
 
     const head = api(`repos/${repo}/git/ref/heads/${base}`).object.sha;
     const baseTree = api(`repos/${repo}/git/commits/${head}`).tree.sha;
@@ -84,10 +103,10 @@ for (const r of repos) {
     let url;
     if (pr) { gh("pr", "edit", pr.url, "--title", title, "--body", bodyFor(changes)); url = pr.url; tally.moved++; console.log(`moved ${repo} ${url}`); console.log(`      ${askAgain((a) => gh(...a), repo, url, pr)}`); }
     else { url = gh("pr", "create", "-R", repo, "--base", base, "--head", BRANCH, "--title", title, "--body", bodyFor(changes)).trim(); tally.pr++; console.log(`pr    ${repo} ${url}`); }
-    settle(repo, base, url);
+    settle(repo, url);
   } catch (e) { tally.fail++; console.log(`FAIL  ${repo} ${firstLine(e)}`); }
 }
 
 if (tally.capped) console.log(`\n--max ${max} reached: ${tally.capped} repos left for the next run`);
-console.log(`\nsafe deploy: ${tally.pr} opened, ${tally.moved} moved, ${tally.done} already done, ${tally.left} deploys left to a person, ${tally.none} without one, ${tally.auto} on auto-merge, ${tally.merged} merged, ${tally.waiting} waiting for green, ${tally.manual} manual, ${tally.capped} capped, ${tally.fail} failed${apply ? "" : " (dry run, pass --apply)"}`);
-if (tally.fail) process.exit(1);
+console.log(`\nsafe deploy: ${tally.pr} opened, ${tally.moved} moved, ${tally.done} already done, ${tally.left} deploys left to a person, ${tally.none} without one, ${tally.merged} merged, ${tally.waiting} waiting for green, ${tally.held} held by branch rules, ${tally.stuck} with stuck deploys, ${tally.capped} capped, ${tally.fail} failed${apply ? "" : " (dry run, pass --apply)"}`);
+if (tally.fail || tally.stuck) process.exit(1);
