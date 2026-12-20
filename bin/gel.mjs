@@ -546,7 +546,7 @@ async function main() {
   if (changed && ctx.baseMoved === undefined) { const moved = movedOnBase(root, opt("base")); if (moved) ctx.baseMoved = moved; }
 
   // risk-history reads what git remembers about the files this pull request changes (pull requests only)
-  if (changes && (cfg.guards["risk-history"] !== "off" || cfg.guards["repeat-fix"] !== "off") && ctx.history === undefined) ctx.history = collectHistory(root);
+  if (changes && (cfg.guards["risk-history"] !== "off" || cfg.guards["repeat-fix"] !== "off") && ctx.history === undefined) ctx.history = collectHistory(root, { base: opt("base") });
 
   // repeat-fix reads the commit subjects of this pull request (pull requests only)
   if (changes && cfg.guards["repeat-fix"] !== "off" && ctx.subjects === undefined) { const subjects = branchSubjects(root, opt("base")); if (subjects) ctx.subjects = subjects; }
@@ -583,7 +583,7 @@ async function main() {
   };
   if (opt("record")) appendFileSync(opt("record"), JSON.stringify(record) + "\n");
 
-  const lines = [`## GEL  lane ${lane}`, `${reason}${lane === "C" ? ". A person approves this one." : ""}`, "", ...(cfg.inputs ? [...inputsReport(cfg.inputs), ""] : []), "| Guard | Level | Result |", "| --- | --- | --- |"];
+  const lines = [`## GEL  lane ${lane}`, `${reason}${lane === "C" ? ". Sensitive change." : ""}`, "", ...(cfg.inputs ? [...inputsReport(cfg.inputs), ""] : []), "| Guard | Level | Result |", "| --- | --- | --- |"];
   for (const r of results) lines.push(`| ${r.guard} | ${r.level} | ${r.pass ? "pass" : `${r.findings.length} finding(s)`} |`);
   for (const r of results.filter((x) => !x.pass)) {
     lines.push("", `### ${r.guard}`);
