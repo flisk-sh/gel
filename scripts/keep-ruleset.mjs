@@ -28,5 +28,8 @@ try {
   const why = String(e.stderr || e.message).trim().split("\n")[0];
   say(`failed: ${why}`);
   if (apply) raise(issues, repo, TITLE, `\`scripts/keep-ruleset.mjs\` could not put back \`.github/rulesets/gel-required.json\`: ${why}`);
+  // A token without Administration cannot be fixed by retrying: the alarm issue says so, and the run stays green so it does
+  // not turn every pull request's checks red. Anything else is a real failure.
+  if (/HTTP 403|HTTP 404/.test(why)) process.exit(0);
   process.exit(1);
 }
