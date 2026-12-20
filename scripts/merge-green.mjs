@@ -2,7 +2,7 @@
 // Squash merges agent pull requests (branch claude/*, by --author) and GEL's fleet pull requests (FLEET) across --org once every check passed, so nobody has to
 // click merge. Dry run unless --apply. Stays while a pull request's checks run, up to --wait minutes.
 // The rules are lib/merge-green.mjs. Why a job and not `gh pr merge --auto`: docs/adr/0006.
-import { verdict, readStatuses, retryDue, cannotPass, RETRY, FLEET, SINCE, BACKLOG, DEPENDABOT } from "../lib/merge-green.mjs";
+import { verdict, newest, backlogStep, readStatuses, retryDue, cannotPass, RETRY, FLEET, SINCE, BACKLOG, DEPENDABOT } from "../lib/merge-green.mjs";
 import { fleetGh } from "../lib/fleet-pr.mjs";
 
 const argv = process.argv.slice(2);
@@ -13,6 +13,10 @@ const FIELDS = "url,createdAt,isDraft,labels,isCrossRepository,headRefName,headR
 // each merge deploys: one Dependabot merge per repo and ten in all per run, so a bad one is easy to find
 const bumped = new Set();
 const MAX_BUMPS = 10;
+// backlog pull requests this run merged or updated: url -> repository
+const backlog = new Map();
+const mergedOld = () => JSON.parse(gh("search", "prs", "--owner", org, "--author", author, "--created", `<${SINCE}`, "--merged", "--merged-at", `>=${new Date(Date.now() - 3600_000).toISOString().slice(0, 19)}Z`, "--limit", "50", "--json", "url")).map((p) => p.url);
+const redBase = (repo) => newest(api(`repos/${repo}/commits/${baseOf(repo)}/check-runs?per_page=100`).check_runs).filter((r) => r.conclusion === "failure").map((r) => r.name);
 
 // gh reads GH_TOKEN from the environment, and every call here is synchronous.
 const withToken = (token, run) => {
@@ -38,7 +42,7 @@ async function withoutImpossible(repo, runs) {
 
 async function pass() {
   const search = (...a) => JSON.parse(gh("search", "prs", "--owner", org, "--state", "open", "--limit", "200", "--json", "url,repository", ...a));
-  const found = [...search("--author", author, "--created", `>=${SINCE}`), ...search("--author", DEPENDABOT)];
+  const found = [...search("--author", author, "--created", `>=${SINCE}`), ...search("--author", author, "--created", `<${SINCE}`), ...search("--author", DEPENDABOT)];
   for (const branch of FLEET) found.push(...search("--head", branch));
   for (const url of BACKLOG) found.push({ url, repository: { name: url.split("/")[4] } });
   let waiting = 0;
@@ -53,8 +57,17 @@ async function pass() {
       if (checks.total_count > checks.check_runs.length) { console.log(`skip  ${url} more than 100 check runs`); continue; }
       const readStatus = () => api(`repos/${repo}/commits/${pr.headRefOid}/status?per_page=100`);
       const { statuses } = readStatuses(readStatus, process.env.STATUS_TOKEN && (() => withToken(process.env.STATUS_TOKEN, readStatus)));
-      const v = verdict({ pr, repo: name, base: baseOf(repo), runs: await withoutImpossible(repo, checks.check_runs), statuses });
+      let v = verdict({ pr, repo: name, base: baseOf(repo), runs: await withoutImpossible(repo, checks.check_runs), statuses });
+      const old = v.backlog;
+      if (old) {
+        const used = new Set([...mergedOld(), ...backlog.keys()]);
+        used.delete(url);
+        const behind = api(`repos/${repo}/compare/${baseOf(repo)}...${pr.headRefOid}`).behind_by;
+        v = backlogStep({ used: used.size, repoTaken: [...backlog].some(([u, r]) => r === repo && u !== url), red: redBase(repo), behind });
+      }
       console.log(`${v.verdict.padEnd(5)} ${url} ${v.why}`);
+      if (old && v.verdict !== "hold") backlog.set(url, repo);
+      if (old && apply && v.verdict === "update") { post(`repos/${repo}/pulls/${url.split("/").pop()}/update-branch`, { expected_head_sha: pr.headRefOid }, "PUT"); waiting++; }
       if (v.verdict === "wait") waiting++;
       if (v.failedRuns) {
         const notes = Object.fromEntries(v.failedRuns.map((r) => [r.id, api(`repos/${repo}/check-runs/${r.id}/annotations`).map((a) => a.message ?? "")]));

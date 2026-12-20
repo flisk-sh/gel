@@ -31,11 +31,11 @@ test("a red or cancelled check blocks, unless a newer run of it passed", () => {
   assert.equal(ask({ runs: [run("test", "success"), run("test", "failure", "completed", "2027-01-01T02:00:00Z")] }).verdict, "skip");
 });
 
-test("key-holding repositories, drafts, holds, forks, other branches, old and disputed pull requests stay", () => {
+test("key-holding repositories, drafts, holds, forks, other branches, disputed pull requests stay", () => {
   assert.equal(ask({ repo: "secrets" }).verdict, "skip");
   for (const over of [
     { isDraft: true }, { labels: [{ name: "hold" }] }, { isCrossRepository: true }, { headRefName: "dependabot/npm/x" },
-    { baseRefName: "claude/other" }, { reviewDecision: "CHANGES_REQUESTED" }, { mergeable: "CONFLICTING" }, { createdAt: "2026-12-19T00:00:00Z" },
+    { baseRefName: "claude/other" }, { reviewDecision: "CHANGES_REQUESTED" }, { mergeable: "CONFLICTING" },
   ]) assert.equal(ask({ pr: { ...pr, ...over } }).verdict, "skip", JSON.stringify(over));
 });
 
