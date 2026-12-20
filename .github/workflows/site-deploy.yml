@@ -34,4 +34,4 @@ jobs:
         run: |
           [ -n "$CLOUDFLARE_API_TOKEN" ] || { echo "::error::No CLOUDFLARE_API_TOKEN. See https://github.com/flisk-sh/secrets/blob/main/AGENTS.md"; exit 1; }
           cd site
-          npx --yes wrangler@4 deploy
+          npx --yes --ignore-scripts wrangler@4 deploy
