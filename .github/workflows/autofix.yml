@@ -28,7 +28,8 @@ permissions:
 # One queue per target. GitHub keeps only one waiting run per group, so with a single group each dispatch for another
 # repo cancelled the one already waiting (the directory watcher's repos were dropped this way on 2026-12-19).
 concurrency:
-  group: autofix-${{ inputs.repo || 'all' }}
+  # The hourly and nightly schedules queue apart too: an hourly run replaced a nightly one still waiting for a runner.
+  group: autofix-${{ inputs.repo || github.event.schedule || 'all' }}
   cancel-in-progress: false
 jobs:
   pinned-actions:
@@ -288,6 +289,7 @@ jobs:
         run: node scripts/autofix.mjs --fixer "$FIXER" --max "$MAX" --wip "$WIP" ${REPO:+--repo "$REPO"} $DRY
   # After an MCP fix merges and deploys: probe the live server again, and revert the fix (auto-merged) if a step that passed now fails.
   mcp-verify:
+    concurrency: { group: autofix-mcp-verify, cancel-in-progress: false } # two at once could revert a PR twice
     permissions: { contents: read, issues: write }
     runs-on: ubuntu-latest
     timeout-minutes: 15
@@ -338,3 +340,29 @@ jobs:
           REPO: ${{ inputs.repo }}
           DRY: ${{ inputs.dry_run && '--dry-run' || '' }}
         run: node scripts/mcp-promote.mjs ${REPO:+--repo "$REPO"} $DRY
+  # A crashed job would otherwise be seen only by whoever reads the run list: keep one issue open for it.
+  alarm:
+    needs: [pinned-actions, sonar-patterns, crawl-trap, workflow-checkout-safety, workflow-job-permissions, directory-policy, privacy-page, mcp-server, code-scanning, mcp-verify, mcp-promote]
+    if: always()
+    permissions: { contents: read, issues: write }
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - name: Open or close the crash issue
+        env:
+          ISSUES_TOKEN: ${{ github.token }}
+          FAILED: ${{ contains(needs.*.result, 'failure') }}
+          NIGHTLY: ${{ github.event.schedule == '41 4 * * *' }}
+          RUN: ${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}
+          GH_REPO: ${{ github.repository }}
+        run: |
+          set -euo pipefail
+          export GH_TOKEN="$ISSUES_TOKEN"
+          title="GEL autofix job failed"
+          open=$(gh issue list --state open --search "\"$title\" in:title" --json number --jq '.[0].number // empty')
+          if [[ "$FAILED" == "true" ]]; then
+            body="A job of the autofix workflow failed: $RUN. This issue closes itself after the next nightly run that passes."
+            if [[ -n "$open" ]]; then gh issue comment "$open" --body "$body"; else gh issue create --title "$title" --body "$body"; fi
+          elif [[ -n "$open" && "$NIGHTLY" == "true" ]]; then
+            gh issue close "$open" --comment "The nightly run passed: $RUN"
+          fi
