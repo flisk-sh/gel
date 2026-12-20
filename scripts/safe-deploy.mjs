@@ -12,9 +12,9 @@ import { askAgain } from "../lib/stale-pr.mjs";
 import { readinessLines } from "../lib/pr-body.mjs";
 import { skipReason } from "../lib/deploy-event.mjs";
 import { parseMax, canMergeGreen } from "../lib/bump-pin.mjs";
-import { fleetGh } from "../lib/fleet-pr.mjs";
+import { fleetGh, handMade } from "../lib/fleet-pr.mjs";
 
-const { gh, api, post, firstLine, notFound, read, apply, signoff, org, only, max } = fleetGh(process.argv.slice(2), parseMax);
+const { gh, api, post, firstLine, notFound, read, apply, me, signoff, org, only, max } = fleetGh(process.argv.slice(2), parseMax);
 const BRANCH = "gel/safe-deploy";
 const workflows = (repo, ref) => {
   try { return api(`repos/${repo}/contents/.github/workflows?ref=${ref}`).filter((f) => f.type === "file" && /\.ya?ml$/.test(f.name)).map((f) => f.path); }
@@ -91,6 +91,7 @@ for (const r of repos) {
       continue;
     }
     if (pr && changes.every((c) => read(repo, c.path, BRANCH) === c.content)) { console.log(`have  ${repo} ${pr.url}`); settle(repo, pr.url); continue; }
+    if (pr && handMade(api(`repos/${repo}/pulls/${pr.number}/commits?per_page=100`), me.login, title)) { console.log(`left  ${repo} ${pr.url} has commits this job did not make, not overwritten`); tally.left++; continue; }
     touched++;
     if (!apply) { console.log(`would ${repo} ${changes.map((c) => `${c.path} → ${c.url ?? "new pin"}`).join(", ")}`); continue; }
 

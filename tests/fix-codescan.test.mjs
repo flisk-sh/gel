@@ -4,7 +4,7 @@ import assert from "node:assert/strict";
 import { mkdtempSync, mkdirSync, writeFileSync, readFileSync } from "node:fs";
 import { tmpdir } from "node:os";
 import { join, dirname } from "node:path";
-import { addIgnoreScripts, freezeInstall, nonRootUser, escapeBackslashFirst, urlWithSlash, explicitCopy, explicitLockCopy, stripEveryTag, fixCodeScan } from "../lib/fix-codescan.mjs";
+import { addIgnoreScripts, freezeInstall, nonRootUser, keepsRoot, escapeBackslashFirst, urlWithSlash, explicitCopy, explicitLockCopy, stripEveryTag, fixCodeScan } from "../lib/fix-codescan.mjs";
 import { hitsFor as dockerHits } from "../guards/docker-hardening/index.mjs";
 import { hitsFor as jsHits } from "../guards/html-sanitization/index.mjs";
 
@@ -114,4 +114,14 @@ test("html-sanitization: the fixed lines are clean, the tag strip is closed too"
   assert.equal(res.fixed, 3);
   assert.equal(res.unresolved.length, 0);
   assert.equal(jsHits("src/a.ts", readFileSync(join(root, "src/a.ts"), "utf8")).length, 0);
+});
+
+test("docker-hardening: root declared on purpose, or needed for the Docker socket, is left alone", () => {
+  const socket = "FROM oven/bun:1.4\n# drives the host through /var/run/docker.sock\nENTRYPOINT [\"flisk\"]\n";
+  const declared = "FROM oven/bun:1.4\nUSER 0\nENTRYPOINT [\"flisk\"]\n";
+  for (const text of [socket, declared, declared.replace("USER 0", "USER root:root")]) assert.equal(nonRootUser(text), null, text);
+  assert.match(keepsRoot(socket), /Docker socket/);
+  assert.match(keepsRoot(declared), /declares USER root/);
+  // root in a build stage says nothing about the final image
+  assert.match(nonRootUser("FROM node:22 AS b\nUSER root\nRUN x\nFROM node:22\nCMD [\"node\"]\n"), /USER node\nCMD/);
 });

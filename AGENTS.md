@@ -95,6 +95,7 @@ The `Ensure safe deploy` workflow (`.github/workflows/safe-deploy.yml`, `scripts
 
 - It leaves a deploy alone, and says why in the run log, when it picks an environment or config, when several steps deploy, when the config names no custom domain, or when that address does not answer 200.
 - A `# safe-deploy: off` comment in a workflow keeps it out.
+- An open PR with a commit the job did not make is left alone and logged, so a fix pushed by hand stays.
 
 ```bash
 gh workflow run "Ensure safe deploy" -R flisk-sh/gel -f dry_run=true   # report only
