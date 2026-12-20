@@ -8,6 +8,10 @@ name: Open issues
 on:
   schedule:
     - cron: "20 */3 * * *"
+  # a merged change to the lister runs it at once, so the first list does not wait for the schedule
+  push:
+    branches: [main]
+    paths: [scripts/open-issues.mjs, lib/open-issues.mjs, .github/workflows/open-issues.yml]
   workflow_dispatch:
 permissions:
   contents: read
