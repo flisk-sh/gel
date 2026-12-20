@@ -17,9 +17,9 @@ export const name = "mcp-server";
 const SOURCE = /\.(m?[jt]s|[jt]sx)$/;
 const SKIP = /(?:(?:^|\/)(?:node_modules|dist|build|tests?|__tests__|e2e|\.wrangler)\/)|(?:\.(?:test|spec|d)\.[jt]s$)/;
 // The way a server routes its endpoint (the same rule as agent-readiness).
-const MCP_ROUTE = /(?:\b(?:pathname|path|url)\s*={2,3}\s*["'`]\/mcp["'`]|\.(?:all|post|get|use|route)\(\s*["'`]\/mcp["'`])/;
+export const MCP_ROUTE = /(?:\b(?:pathname|path|url)\s*={2,3}\s*["'`]\/mcp["'`]|\.(?:all|post|get|use|route)\(\s*["'`]\/mcp["'`])/;
 const SDK = /"@modelcontextprotocol\/(?:sdk|server)"/;
-const code = (text) => text.replace(/\/\*[\s\S]*?\*\//g, (m) => m.replace(/[^\n]/g, " ")).replace(/(^|[^:"'`\\])\/\/.*$/gm, "$1");
+export const code = (text) => text.replace(/\/\*[\s\S]*?\*\//g, (m) => m.replace(/[^\n]/g, " ")).replace(/(^|[^:"'`\\])\/\/.*$/gm, "$1");
 const lineAt = (text, i) => text.slice(0, i).split("\n").length;
 // `name: "check_packages"`: a string-valued name. A property `name: { type: "string" }` in a schema does not match.
 const NAME = /\bname\s*:\s*(["'`])([A-Za-z][\w.-]*)\1/g;
