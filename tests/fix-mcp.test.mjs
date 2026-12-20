@@ -98,3 +98,17 @@ test("withRetry waits out a rate limit or a server error, and gives up on anythi
   await assert.rejects(withRetry(async () => { throw new Error("inference returned HTTP 503"); }, { wait, waits: [1, 2] }), /503/);
   assert.deepEqual(waited.slice(2), [1, 2]);
 });
+
+test("fixMcp probes again a fresh probe that records a legacy-only server", async () => {
+  const root = mkdtempSync(join(tmpdir(), "gel-mcp-legacy-"));
+  mkdirSync(join(root, "bench"));
+  writeFileSync(join(root, "bench/mcp-probe.json"), JSON.stringify({ measuredAt: "2026-12-19T00:00:00Z", url: "https://x.example/mcp", ok: true, protocol: { modern: false, legacy: true } }));
+  const probed = [];
+  await fixMcp(root, {
+    cfg: { mcp_server: { url: "https://x.example/mcp" } },
+    files: ["bench/mcp-probe.json"],
+    now: () => new Date("2026-12-20T00:00:00Z"),
+    probeFn: async ({ url }) => { probed.push(url); return { measuredAt: "2026-12-20T00:00:00Z", url, ok: true, steps: [] }; },
+  });
+  assert.deepEqual(probed, ["https://x.example/mcp"]);
+});
