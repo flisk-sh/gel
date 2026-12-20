@@ -37,6 +37,9 @@ export const GROUPS = [
     ["install-ignore-scripts", "pkg", "Package installs in CI that still run lifecycle scripts"],
     ["frozen-install", "pkg", "Installs that can drift from the lockfile"],
     ["curl-https-only", "term", "curl calls that do not force HTTPS"],
+    ["docker-hardening", "pkg", "Dockerfiles that run install scripts, copy everything or run as root"],
+    ["workflow-global-install", "pkg", "Global installs in CI with scripts on or no fixed version"],
+    ["bidi-chars", "eye", "Hidden direction characters that make code read differently"],
   ]],
   ["Workflow safety", "lock", "The files that run with your token.", [
     ["workflow-permissions", "lock", "No token scope, write-all, or a fork's code under pull_request_target"],
@@ -44,6 +47,10 @@ export const GROUPS = [
     ["workflow-timeouts", "clock", "Jobs with no timeout-minutes, so a hang runs six hours"],
     ["log-injection", "bug", "Log calls that print unchecked outside input"],
     ["sonar-patterns", "bug", "Bash tests and regexes that SonarCloud flags"],
+    ["workflow-job-permissions", "lock", "Write scopes granted to the whole workflow"],
+    ["os-command-path", "term", "Commands that PATH picks, by bare name"],
+    ["html-sanitization", "bug", "Tag filters and URL checks that are easy to get around"],
+    ["js-regex-backtracking", "bug", "Slow backtracking regexes in JavaScript files"],
   ]],
   ["Honest pull requests", "check", "What a PR says against what the checks say.", [
     ["done-without-green", "check", "The PR says all checks pass while one is red"],
@@ -71,6 +78,7 @@ export const GROUPS = [
     ["env-example-parity", "file", "Code reads a variable the .env.example does not list"],
     ["release-integrity", "rocket", "A release with no changelog entry, red check or checksums"],
     ["deploy-delivered", "rocket", "A deploy workflow that can go green without deploying"],
+    ["conflict-markers", "merge", "Git conflict markers left in a file"],
   ]],
   ["Merge queue", "merge", "Queues that cost too much or never merge.", [
     ["queue-merge-group-parity", "merge", "A required check that does not run on merge_group"],
@@ -99,6 +107,8 @@ export const GROUPS = [
     ["legal-pages", "shield", "No privacy policy, terms or contact address"],
     ["agent-readiness", "bot", "llms.txt promises an MCP server the site does not describe"],
     ["agent-surface", "bot", "The OpenAPI, JSON-LD, llms.txt or trust pages an agent reads are missing or hollow"],
+    ["mcp-server", "plug", "MCP servers that directories cannot verify"],
+    ["privacy-page", "file", "A Worker with no privacy page, or a stale one"],
   ]],
   ["LLM and product", "bot", "Where models touch the code, and what the product is for.", [
     ["llm-surface", "bot", "Every prompt and outside text that reaches a model, tracked"],
@@ -106,5 +116,6 @@ export const GROUPS = [
     ["north-star", "target", "The one headline metric is missing, stale or not met"],
     ["product-brief", "target", "What, who, why, how, where, when: unanswered or without a number"],
     ["ice-score", "chart", "An ICE table whose scores or math do not hold up"],
+    ["directory-policy", "bot", "Plugin text the Claude plugin directory would hold back"],
   ]],
 ];

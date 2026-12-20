@@ -59,6 +59,8 @@ With no `mode` in `docs/gel.json`, `secret-scan`, `conflict-markers`, `public-en
 
 ## Adding a guard
 
+The full checklist, also for fixers, scheduled jobs and ADRs, is in [docs/adding.md](docs/adding.md). Decisions are in `docs/adr/`, terms in `GLOSSARY.md`.
+
 A guard is `guards/<name>/index.mjs` (no node imports, takes `{ files, read, cfg }`) and `guards/<name>/cases.json` (at least 2 good and 2 bad). Then add the name to `GUARD_NAMES` in `lib/guards.mjs` (and to `WHOLE_TREE` if it judges the whole repo), a row to `README.md` and `docs/guards.md`, an entry in `templates/gel.json`, and regenerate the scores:
 
 ```bash

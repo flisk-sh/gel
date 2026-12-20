@@ -1,0 +1,38 @@
+# Adding things to GEL
+
+Run tests with real Node (`node --version`; the `node` on PATH may be Bun): `npm test`.
+
+## A guard
+
+A new or stricter check is its own guard (ADR-0001).
+
+1. `guards/<name>/index.mjs`: export `name`, `run({ files, cfg, read })` and, so a fixer and the parity job can use it, `hitsFor(file, text)`. No `node:` imports (ADR-0004).
+2. `guards/<name>/cases.json`: at least 2 good and 2 bad cases. A baseline case too, if it takes a baseline.
+3. `lib/guards.mjs`: add to `GUARD_NAMES`, and to `WHOLE_TREE` if it judges the whole repo.
+4. `lib/config.mjs`: add any new `gel.json` key to `CONFIG_KEYS`. Add to `DEFAULT_BLOCK` only if it must block with no config.
+5. `templates/gel.json` and `docs/gel.json`: give its level.
+6. `README.md` and `docs/guards.md`: a row each.
+7. `site/guards-data.mjs`: a card in one group (`tests/site-guards.test.mjs` fails without it). Then `node site/build.mjs`.
+8. `node bin/gel.mjs selftest --json > scores.json` (`scores-sync` test).
+
+## A fixer
+
+Read ADR-0002 first.
+
+1. `lib/fix-<name>.mjs`: return `{ files, fixed, unresolved }`.
+2. `lib/fixers.mjs`: `allowed` (the only files it may change), `autoMerge`, `inPr` (false if it needs the network or a model).
+3. `bin/gel.mjs`: dispatch it in `fix()`.
+4. `scripts/autofix.mjs`: PR title and body.
+5. `.github/workflows/autofix.yml`: a job with `permissions: { contents: read, issues: write }` and `ISSUES_TOKEN`.
+6. `tests/fix-<name>.test.mjs`, including what it refuses; update the fixer list in `tests/fixers.test.mjs`.
+7. `docs/loops.md`: a paragraph.
+
+`gel-fix.yml` (failing pull requests) picks up every `inPr` fixer from `lib/fixers.mjs`.
+
+## A scheduled job
+
+A script in `scripts/` with its logic exported for tests, and a workflow in `.github/workflows/` with actions pinned to SHAs, `permissions` on the job and a `timeout-minutes`. Alarms go to issues through `lib/stuck.mjs`.
+
+## An ADR
+
+`docs/adr/NNNN-<slug>.md` with the sections Context, Decision, Alternatives, Consequences. Write one when the choice is hard to reverse, surprising without context and had a real alternative. The `adr-required` guard asks for one on a change to `lib/fixers.mjs` or `lib/config.mjs`.

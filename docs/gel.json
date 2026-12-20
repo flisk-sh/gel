@@ -1,5 +1,6 @@
 {
   "mode": "block",
+  "adr_required": { "paths": ["lib/fixers.mjs", "lib/config.mjs"] },
   "status": "production",
   "owner": "@odykyi",
   "guards": {
