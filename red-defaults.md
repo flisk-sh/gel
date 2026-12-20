@@ -1,6 +1,6 @@
-# Red default branches (2026-12-20 22:37 UTC)
+# Red default branches (2026-12-20 22:43 UTC)
 
-1 fixed, 19 still red.
+1 fixed, 20 still red.
 
 ## Blocked by GitHub billing (only the account owner can clear this: no code change helps)
 
@@ -35,3 +35,4 @@
 | flisk-sh/gel | SonarCloud Code Analysis | 2026-12-20 22:37 |
 | flisk-sh/fleet | deploy / Deploy, Worker bundle, Test | 2026-12-20 22:37 |
 | flisk-sh/secrets | SonarCloud Code Analysis | 2026-12-20 22:37 |
+| flisk-sh/chat | Dependabot | 2026-12-20 22:43 |
