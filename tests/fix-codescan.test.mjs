@@ -42,7 +42,7 @@ test("a backslash escape gets the backslash escaped first; other escapes are lef
 });
 
 test("startsWith a bare origin gets a slash; includes and endsWith are left for a person", () => {
-  assert.equal(urlWithSlash('u.startsWith("https://public.example/")'), 'u.startsWith("https://public.example/")');
+  assert.equal(urlWithSlash('u.startsWith("https://public.example")'), 'u.startsWith("https://public.example/")');
   assert.equal(urlWithSlash("u.includes('https://a.example.com')"), null);
 });
 
@@ -52,12 +52,12 @@ test("a one-pass tag strip becomes a split with no regex, and no < can come out"
     assert.equal(fixed, 'const t = s.split("<").map((part, i) => (!i ? part : /^[\\s\\d=-]/.test(part) ? "<" + part : part.slice(part.indexOf(">") + 1))).join("");');
     assert.equal(jsHits("a.js", fixed).length, 0);
   }
-  const strip = new Function("s", `return ${stripEveryTag('s.split("<").map((part, i) => (!i ? part : /^[\s\d=-]/.test(part) ? "<" + part : part.slice(part.indexOf(">") + 1))).join("")')}`);
+  const strip = new Function("s", `return ${stripEveryTag('s.replace(/<[^>]+>/g, "")')}`);
   assert.equal(strip("a <b>bold</b> c"), "a bold c");
   assert.equal(strip("<scr<b>ipt>x<").includes("<"), false);
   assert.equal(strip("<<b>script>x"), "script>x");
   assert.equal(strip("Build in < 5 minutes, <= 3 and <-"), "Build in < 5 minutes, <= 3 and <-");
-  const spaced = new Function("s", `return ${stripEveryTag('s.split("<").map((part, i) => (!i ? part : /^[\s\d=-]/.test(part) ? "<" + part : " " + part.slice(part.indexOf(">") + 1))).join("")')}`);
+  const spaced = new Function("s", `return ${stripEveryTag('s.replace(/<[^>]+>/g, " ")')}`);
   assert.equal(spaced("a<br>b < 5"), "a b < 5");
   assert.equal(stripEveryTag('s.replace(/<[^>]+>/g, "<br>")'), null);
 });
@@ -116,7 +116,7 @@ test("Dockerfiles that do not build with the fix are named, so they leave the PR
 });
 
 test("html-sanitization: the fixed lines are clean, the tag strip is closed too", () => {
-  const root = repo({ "src/a.ts": 'const c = (s) => s.replace(/\\|/g, "\\\\|");\nif (u.startsWith("https://x.example/")) go();\nconst t = h.split("<").map((part, i) => (!i ? part : /^[\s\d=-]/.test(part) ? "<" + part : part.slice(part.indexOf(">") + 1))).join("");\n' });
+  const root = repo({ "src/a.ts": 'const c = (s) => s.replace(/\\|/g, "\\\\|");\nif (u.startsWith("https://x.example")) go();\nconst t = h.replace(/<[^>]+>/g, "");\n' });
   const res = fixCodeScan("html-sanitization", root, jsHits("src/a.ts", readFileSync(join(root, "src/a.ts"), "utf8")));
   assert.equal(res.fixed, 3);
   assert.equal(res.unresolved.length, 0);
@@ -131,4 +131,13 @@ test("docker-hardening: root declared on purpose, or needed for the Docker socke
   assert.match(keepsRoot(declared), /declares USER root/);
   // root in a build stage says nothing about the final image
   assert.match(nonRootUser("FROM node:22 AS b\nUSER root\nRUN x\nFROM node:22\nCMD [\"node\"]\n"), /USER node\nCMD/);
+});
+
+test("a test file's fixture lines are left for a person, never rewritten (#303)", () => {
+  const body = 'const t = h.replace(/<[^>]+>/g, "");\n';
+  const root = repo({ "tests/a.test.mjs": body, "src/b.test.js": body });
+  const res = fixCodeScan("html-sanitization", root, [...jsHits("tests/a.test.mjs", body), ...jsHits("src/b.test.js", body)]);
+  assert.equal(res.fixed, 0);
+  assert.equal(res.unresolved.length, 2);
+  assert.equal(readFileSync(join(root, "tests/a.test.mjs"), "utf8"), body);
 });

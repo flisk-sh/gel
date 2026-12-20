@@ -97,3 +97,25 @@ test("the address is the first custom domain, in toml, table and jsonc form", ()
   assert.equal(siteUrl('/* a */\n// b\n{ "env": { "x": {} }, "routes": [{ "pattern": "e.flisk.si", "custom_domain": true }] }'), null, "json with env sections");
   assert.equal(siteUrl('name = "d"\n# routes = [{ pattern = "no.flisk.si", custom_domain = true }]\n[env.staging]\nroutes = [{ pattern = "s.flisk.si", custom_domain = true }]\n'), null);
 });
+
+test("S8786: long inputs parse in linear time and give the same answers", () => {
+  // [[routes]] tables end at the next table, a commented route does not count, and an [env.*] table cuts the config.
+  assert.equal(siteUrl('[[routes]]\npattern = "x.flisk.sh/*"\nzone_name = "flisk.sh"\n\n[[routes]]\npattern = "y.flisk.si"\ncustom_domain = true\n'), "https://y.flisk.si");
+  assert.equal(siteUrl('[[routes]]\npattern = "a.flisk.si"\n[vars]\ncustom_domain = true\n'), null, "a later table is not part of the route");
+  assert.equal(siteUrl('  [[routes]]\n  pattern = "i.flisk.si"\n  custom_domain = true\n'), "https://i.flisk.si", "indented tables");
+  assert.equal(siteUrl('name = "a"\n  [env.prod]\n[[routes]]\npattern = "p.flisk.si"\ncustom_domain = true\n'), null);
+  const spaces = " ".repeat(50_000);
+  const started = performance.now();
+  assert.equal(siteUrl(`[[routes]]\n${spaces}\n${"\n".repeat(50_000)}${spaces}x`), null);
+  assert.equal(siteUrl(`${"\n ".repeat(50_000)}#`), null);
+  assert.equal(findDeploy(`jobs:\n${"\n \t".repeat(50_000)}x`).skip, "no step runs wrangler deploy");
+  assert.ok(performance.now() - started < 1000, "parsing took over a second");
+});
+
+test("S8786: a container job and with: inputs are still read", () => {
+  const job = (extra, step) => `jobs:\n  deploy:\n${extra}    runs-on: ubuntu-latest\n    steps:\n${step}`;
+  assert.equal(findDeploy(job("    container:\n      image: node\n", "      - run: npx wrangler deploy\n")).skip, "the job runs in a container or a matrix");
+  const found = findDeploy(job("", "      - uses: cloudflare/wrangler-action@v3\n        with:\n          apiToken:   ${{ secrets.T }}\n          command:deploy\n"));
+  assert.ok(found.apply, "wrangler-action with a deploy command is rewritten");
+  assert.match(found.apply("https://x.flisk.si"), /CLOUDFLARE_API_TOKEN: \$\{\{ secrets\.T \}\}/);
+});
