@@ -46,3 +46,11 @@ test("an MCP fix merges itself only where GEL can probe the live server afterwar
   assert.match(mcpNotSelfMerging(cfg, { ...probe(200, true), url: "https://other/mcp" }), /no committed probe/);
   assert.match(mcpNotSelfMerging(cfg, probe(401, false)), /did not get through initialize \(HTTP 401\)/);
 });
+
+test("the autofix's own branch is not asked for a test", async () => {
+  const { run } = await import("../guards/tests-with-change/index.mjs");
+  const changes = [{ status: "M", file: "src/a.ts" }];
+  assert.equal(run({ changes, cfg: {}, ctx: { prHead: "gel/fix-html-sanitization" } }).pass, true);
+  assert.equal(run({ changes, cfg: {}, ctx: { prHead: "feature/x" } }).pass, false);
+  assert.equal(run({ changes, cfg: {} }).pass, false);
+});

@@ -29,6 +29,7 @@ try {
   const repo = process.env.GITHUB_REPOSITORY;
   if (pr) {
     ctx.claim = `${pr.title ?? ""}\n${pr.body ?? ""}`;
+    ctx.prHead = pr.head?.ref ?? ""; // the branch: the GEL autofix opens gel/fix-<fixer>
     Object.assign(ctx, await collectChecks(get, { repo, sha: pr.head.sha, ignore, waitS: Number(process.env.GEL_WAIT_SECONDS ?? DEFAULT_WAIT_SECONDS) }));
     ctx.deployRuns = await collectDeployRuns(get, { repo, branch: ev.repository?.default_branch ?? pr.base.ref });
   }

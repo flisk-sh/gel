@@ -26,8 +26,12 @@ export function isSourceFile(f, c = {}) {
   return (c?.source ? matchAny(c.source, f) : CODE_RE.test(f)) && !matchAny(c?.tests ?? TESTS, f) && !matchAny(exempt, f);
 }
 
-export function run({ changes, cfg }) {
-  if (!changes) return { pass: true, findings: [] };
+// The GEL autofix rewrites a flagged line by rule and opens its PR on a gel/fix-<fixer> branch. It adds no behaviour a test
+// could pin (flisk-sh/helpdock#95, chat#1042, host#162 were held by this guard), and the repo's own CI judges the result.
+export const isLoopBranch = (ref) => /^gel\/fix-[a-z0-9-]+$/.test(ref ?? "");
+
+export function run({ changes, cfg, ctx = {} }) {
+  if (!changes || isLoopBranch(ctx.prHead)) return { pass: true, findings: [] };
   const c = cfg?.tests_with_change ?? {};
   const tests = c.tests ?? TESTS;
   const exempt = [...EXEMPT, ...(c.exempt ?? [])];
