@@ -30,6 +30,12 @@ test("a green PR is merged, and a branch rule that refuses it is reported, not t
   assert.deepEqual(land({ gh: no.gh, api: no.api, green: () => true, repo: "o/r", prUrl: "u" }), { state: "held", why: "policy prohibits the merge" });
 });
 
+test("a green PR with a change request waits for its reviewer", () => {
+  const f = fake();
+  const gh = (...a) => (a[1] === "view" ? JSON.stringify({ headRefOid: "h", mergeStateStatus: "CLEAN", reviewDecision: "CHANGES_REQUESTED" }) : f.gh(...a));
+  assert.equal(land({ gh, api: f.api, green: (_runs, _state, review) => review !== "CHANGES_REQUESTED", repo: "o/r", prUrl: "u" }).state, "waiting");
+});
+
 test("a failed deploy, or one skipped by a red default branch, counts as stuck", () => {
   assert.match(stuck({ conclusion: "failure", html_url: "u" }, []), /failed: u/);
   assert.match(stuck({ conclusion: "skipped" }, ["action"]), /action/);

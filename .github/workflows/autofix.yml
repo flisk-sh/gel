@@ -5,6 +5,10 @@
 # mcp-verify runs every hour: it probes servers again after an MCP fix deploys and reverts a fix that made one worse.
 name: Autofix
 on:
+  # a changed rule runs at once: PRs a reviewer rejected are built again without anybody closing them
+  push:
+    branches: [main]
+    paths: [lib/fix*.mjs, lib/stale-pr.mjs, scripts/autofix.mjs]
   schedule:
     - cron: "41 4 * * *"
     - cron: "23 * * * *"

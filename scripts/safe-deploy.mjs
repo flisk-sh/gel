@@ -8,6 +8,8 @@
 // through, and fails when one does not.
 import { findDeploy, siteUrl, ACTION } from "../lib/safe-deploy.mjs";
 import { repin, land, stuck } from "../lib/safe-deploy-land.mjs";
+import { askAgain } from "../lib/stale-pr.mjs";
+import { readinessLines } from "../lib/pr-body.mjs";
 import { skipReason } from "../lib/deploy-event.mjs";
 import { parseMax, canMergeGreen } from "../lib/bump-pin.mjs";
 import { fleetGh } from "../lib/fleet-pr.mjs";
@@ -33,7 +35,7 @@ const answers = async (url) => {
 };
 
 const title = "ci(gel): roll a deploy back by itself when it breaks the site";
-const bodyFor = (changes) => `The deploy now goes through [\`${ACTION}\`](https://github.com/flisk-sh/.github/blob/main/docs/adr/0001-release-and-rollback.md): it checks the live site, deploys, checks again and rolls the Worker back when the site worked before and is broken after. Nobody has to notice or run anything.\n\n${changes.map((c) => (c.url ? `- \`${c.path}\` checks ${c.url}` : `- \`${c.path}\`: the action is pinned to its current commit`)).join("\n")}\n\nThe deploy commands are unchanged. Rollback returns the Worker only, not D1, KV or R2 data. To check more than the front page, give the step a \`checks\` input. To opt out, add a \`# safe-deploy: off\` comment to the workflow.\n\nOpened by \`scripts/safe-deploy.mjs\` (the Ensure safe deploy workflow in flisk-sh/gel), which runs daily on every repo.`;
+const bodyFor = (changes) => `The deploy now goes through [\`${ACTION}\`](https://github.com/flisk-sh/.github/blob/main/docs/adr/0001-release-and-rollback.md): it checks the live site, deploys, checks again and rolls the Worker back when the site worked before and is broken after. Nobody has to notice or run anything.\n\n${changes.map((c) => (c.url ? `- \`${c.path}\` checks ${c.url}` : `- \`${c.path}\`: the action is pinned to its current commit`)).join("\n")}\n\nThe deploy commands are unchanged. Rollback returns the Worker only, not D1, KV or R2 data. To check more than the front page, give the step a \`checks\` input. To opt out, add a \`# safe-deploy: off\` comment to the workflow.\n\nOpened by \`scripts/safe-deploy.mjs\` (the Ensure safe deploy workflow in flisk-sh/gel), which runs daily on every repo.\n\n${readinessLines("mechanical CI change by GEL", "GEL opens this only for a deploy it fully understands, and only where each checked address answered 200.")}`;
 
 // The newest commit that changed the action or its script: only such a change moves the pins.
 const pin = ["actions/safe-deploy", "scripts/safe-deploy.mjs"]
@@ -83,7 +85,7 @@ for (const r of repos) {
     }
     for (const why of left) console.log(`left  ${repo} ${why}`);
     tally.left += left.length;
-    const [pr] = apply ? JSON.parse(gh("pr", "list", "-R", repo, "--head", BRANCH, "--state", "open", "--json", "url")) : [];
+    const [pr] = apply ? JSON.parse(gh("pr", "list", "-R", repo, "--head", BRANCH, "--state", "open", "--json", "url,latestReviews")) : [];
     if (!changes.length) {
       if (done) tally.done++; else tally.none++;
       continue;
@@ -99,7 +101,7 @@ for (const r of repos) {
     try { post(`repos/${repo}/git/refs`, { ref: `refs/heads/${BRANCH}`, sha: commit }); }
     catch { post(`repos/${repo}/git/refs/heads/${BRANCH}`, { sha: commit, force: true }, "PATCH"); }
     let url;
-    if (pr) { gh("pr", "edit", pr.url, "--title", title, "--body", bodyFor(changes)); url = pr.url; tally.moved++; console.log(`moved ${repo} ${url}`); }
+    if (pr) { gh("pr", "edit", pr.url, "--title", title, "--body", bodyFor(changes)); url = pr.url; tally.moved++; console.log(`moved ${repo} ${url}`); console.log(`      ${askAgain((a) => gh(...a), repo, url, pr)}`); }
     else { url = gh("pr", "create", "-R", repo, "--base", base, "--head", BRANCH, "--title", title, "--body", bodyFor(changes)).trim(); tally.pr++; console.log(`pr    ${repo} ${url}`); }
     settle(repo, url);
   } catch (e) { tally.fail++; console.log(`FAIL  ${repo} ${firstLine(e)}`); }

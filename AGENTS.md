@@ -65,7 +65,7 @@ The `Ensure deploy event` workflow (`.github/workflows/deploy-event.yml`, `scrip
 The `Merge green agent PRs` workflow (`.github/workflows/merge-green.yml`, `scripts/merge-green.mjs`, rules in `lib/merge-green.mjs`) squash merges `claude/*` pull requests across flisk-sh once every check passed. Never ask a person to merge one.
 
 - A pull request that needs a person's decision is opened as a **draft**, or labelled `hold`.
-- It never merges `secrets` or `.github`, or a pull request from a fork. In `gel` it merges only a `claude/gel-guard-*` branch that touches guard files (`guardOnly` in `lib/merge-green.mjs`). An agent adding a guard opens the pull request and leaves the merge to this job.
+- It never merges `secrets`, or a pull request from a fork. It does merge `gel` and `.github`. An agent opens the pull request and leaves the merge to this job.
 - To merge at once instead of waiting for the schedule: `gh workflow run "Merge green agent PRs" -R flisk-sh/gel`.
 - `GEL_PAUSE` set to `1` stops it, as for the other fleet jobs.
 
@@ -99,3 +99,7 @@ The `Ensure safe deploy` workflow (`.github/workflows/safe-deploy.yml`, `scripts
 ```bash
 gh workflow run "Ensure safe deploy" -R flisk-sh/gel -f dry_run=true   # report only
 ```
+
+## Do not close rejected autofix pull requests by hand
+
+`scripts/autofix.mjs` builds a PR with requested changes again with today's rules, asks that reviewer to review it again, and closes it when nothing is left to change. A change to `lib/fix*.mjs` or `scripts/autofix.mjs` on `main` runs the `Autofix` workflow at once. A review the rules cannot answer raises the stuck issue in this repo: fix the rule.
