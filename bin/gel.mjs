@@ -115,6 +115,8 @@ async function fixSonarPatterns(root) {
 }
 
 // gel fix mcp-server: probe again when the probe is missing or stale, drop advertised lists nothing answers, and have a model
+// git by a fixed path, not by PATH (S4036)
+const GIT_BIN = ["/usr/bin/git", "/opt/homebrew/bin/git", "/usr/local/bin/git"].find((p) => existsSync(p)) ?? "/usr/bin/git";
 // write missing tool titles, short descriptions and annotations (lib/fix-mcp.mjs). The guards score the result.
 async function fixMcpServer(root) {
   const cfg = loadConfig(root);
@@ -122,7 +124,7 @@ async function fixMcpServer(root) {
   const before = await scanTree(root);
   const res = await fixMcp(root, { cfg, files });
   // the guards read tracked files: a probe file the fix just wrote has to be visible to the after-score
-  if (res.files.length) try { execFileSync("git", ["-C", root, "add", "-N", "--", ...res.files], { stdio: "ignore" }); } catch {}
+  if (res.files.length) try { execFileSync(GIT_BIN, ["-C", root, "add", "-N", "--", ...res.files], { stdio: "ignore" }); } catch {}
   const after = await scanTree(root);
   const counts = (s) => Object.fromEntries(Object.entries(s).map(([k, v]) => [k, v.count]));
   const worse = Object.keys(after).filter((k) => after[k].count > (before[k]?.count ?? 0));

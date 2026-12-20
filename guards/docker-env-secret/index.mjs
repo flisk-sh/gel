@@ -10,7 +10,7 @@ export const name = "docker-env-secret";
 const isDockerfile = (f) => /(^|\/)(Dockerfile|Containerfile)(\.[\w.-]+)?$|\.(dockerfile|containerfile)$/i.test(f) && !/(^|\/)node_modules\//.test(f);
 const SECRETISH = /PASSWORD|PASSWD|SECRET|TOKEN|API[_-]?KEY|PRIVATE[_-]?KEY|CREDENTIAL/i;
 const PATHISH = /(_FILE|_PATH|_DIR|_URL|_NAME|_ID)$/i;
-const INSTR = /^\s*(ENV|ARG)\s+(.*)$/i;
+const INSTR = /^\s*(ENV|ARG)\s+(\S.*)$/i;
 
 export function hitsFor(file, text) {
   if (!isDockerfile(file)) return [];
