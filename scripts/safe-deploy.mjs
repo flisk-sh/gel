@@ -4,11 +4,12 @@
 // --only a,b limits the repos. --max N (default 25, "all" for no cap) limits the PRs one run opens or moves.
 // A repo is left alone, with the reason in the log, when its deploy is not fully understood (lib/safe-deploy.mjs), its
 // Wrangler config names no custom domain, or that address does not answer 200 today (a rollback could never fire there).
-// Each PR gets squash auto-merge, or is merged by a later run once every check is green (lib/fleet-pr.mjs).
-import { findDeploy, repin, siteUrl, ACTION } from "../lib/safe-deploy.mjs";
+// A PR is merged by this or a later run once every check on it is green. It then checks that each repo's deploys still get
+// through, and fails when one does not.
+import { findDeploy, repin, siteUrl, land, stuck, ACTION } from "../lib/safe-deploy.mjs";
 import { skipReason } from "../lib/deploy-event.mjs";
-import { parseMax } from "../lib/bump-pin.mjs";
-import { fleetGh, makeSettle } from "../lib/fleet-pr.mjs";
+import { parseMax, canMergeGreen } from "../lib/bump-pin.mjs";
+import { fleetGh } from "../lib/fleet-pr.mjs";
 
 const { gh, api, post, firstLine, notFound, read, apply, signoff, org, only, max } = fleetGh(process.argv.slice(2), parseMax);
 const BRANCH = "gel/safe-deploy";
@@ -39,8 +40,14 @@ const pin = ["actions/safe-deploy", "scripts/safe-deploy.mjs"]
   .sort((a, b) => a.commit.committer.date.localeCompare(b.commit.committer.date))
   .at(-1).sha;
 
-const tally = { pr: 0, moved: 0, done: 0, none: 0, left: 0, auto: 0, merged: 0, waiting: 0, manual: 0, capped: 0, fail: 0 };
-const settle = makeSettle({ gh, api, post, firstLine, tally });
+const tally = { pr: 0, moved: 0, done: 0, none: 0, left: 0, merged: 0, waiting: 0, held: 0, capped: 0, stuck: 0, fail: 0 };
+const settle = (repo, prUrl) => {
+  const { state, why } = land({ gh, api, green: canMergeGreen, repo, prUrl });
+  tally[state]++;
+  console.log(`${state.padEnd(5)} ${repo} ${prUrl} ${why}`.trimEnd());
+};
+const failedChecks = (repo, ref) => [...new Set((api(`repos/${repo}/commits/${ref}/check-runs?per_page=100`).check_runs ?? []).filter((c) => c.conclusion === "failure").map((c) => c.name))];
+const lastRun = (repo, path, ref) => api(`repos/${repo}/actions/workflows/${path.split("/").pop()}/runs?branch=${ref}&status=completed&per_page=1`).workflow_runs?.[0];
 
 const repos = JSON.parse(gh("repo", "list", org, "--limit", "400", "--no-archived", "--json", "name,defaultBranchRef,isFork"))
   .filter((r) => r.defaultBranchRef?.name && !r.isFork && r.name !== ".github" && (!only || only.includes(r.name)));
@@ -60,8 +67,10 @@ for (const r of repos) {
       const deploy = findDeploy(text);
       if (deploy === null) {
         const next = repin(text, pin);
-        if (next === null) done++;
-        else changes.push({ path, content: next });
+        if (next !== null) { changes.push({ path, content: next }); continue; }
+        done++;
+        const why = stuck(lastRun(repo, path, base), failedChecks(repo, base));
+        if (why) { tally.stuck++; console.log(`stuck ${repo} ${why}`); }
         continue;
       }
       if (deploy.skip) { left.push(`${path}: ${deploy.skip}`); continue; }
@@ -78,7 +87,7 @@ for (const r of repos) {
       if (done) tally.done++; else tally.none++;
       continue;
     }
-    if (pr && changes.every((c) => read(repo, c.path, BRANCH) === c.content)) { console.log(`have  ${repo} ${pr.url}`); settle(repo, base, pr.url); continue; }
+    if (pr && changes.every((c) => read(repo, c.path, BRANCH) === c.content)) { console.log(`have  ${repo} ${pr.url}`); settle(repo, pr.url); continue; }
     touched++;
     if (!apply) { console.log(`would ${repo} ${changes.map((c) => `${c.path} → ${c.url ?? "new pin"}`).join(", ")}`); continue; }
 
@@ -91,10 +100,10 @@ for (const r of repos) {
     let url;
     if (pr) { gh("pr", "edit", pr.url, "--title", title, "--body", bodyFor(changes)); url = pr.url; tally.moved++; console.log(`moved ${repo} ${url}`); }
     else { url = gh("pr", "create", "-R", repo, "--base", base, "--head", BRANCH, "--title", title, "--body", bodyFor(changes)).trim(); tally.pr++; console.log(`pr    ${repo} ${url}`); }
-    settle(repo, base, url);
+    settle(repo, url);
   } catch (e) { tally.fail++; console.log(`FAIL  ${repo} ${firstLine(e)}`); }
 }
 
 if (tally.capped) console.log(`\n--max ${max} reached: ${tally.capped} repos left for the next run`);
-console.log(`\nsafe deploy: ${tally.pr} opened, ${tally.moved} moved, ${tally.done} already done, ${tally.left} deploys left to a person, ${tally.none} without one, ${tally.auto} on auto-merge, ${tally.merged} merged, ${tally.waiting} waiting for green, ${tally.manual} manual, ${tally.capped} capped, ${tally.fail} failed${apply ? "" : " (dry run, pass --apply)"}`);
-if (tally.fail) process.exit(1);
+console.log(`\nsafe deploy: ${tally.pr} opened, ${tally.moved} moved, ${tally.done} already done, ${tally.left} deploys left to a person, ${tally.none} without one, ${tally.merged} merged, ${tally.waiting} waiting for green, ${tally.held} held by branch rules, ${tally.stuck} with stuck deploys, ${tally.capped} capped, ${tally.fail} failed${apply ? "" : " (dry run, pass --apply)"}`);
+if (tally.fail || tally.stuck) process.exit(1);

@@ -84,7 +84,7 @@ Run the tests with real Node and check `node --version` first: in some environme
 
 ## Do not add rollback to a deploy by hand
 
-The `Ensure safe deploy` workflow (`.github/workflows/safe-deploy.yml`, `scripts/safe-deploy.mjs`, text logic in `lib/safe-deploy.mjs`) runs daily and on every change to those files. In every non-archived flisk-sh repo, the step that runs `wrangler deploy` goes through `flisk-sh/.github/actions/safe-deploy`, which checks the live site and rolls the Worker back when the deploy broke it. The action is pinned to the commit that last changed it, and the job moves the pin ([ADR-0001](https://github.com/flisk-sh/.github/blob/main/docs/adr/0001-release-and-rollback.md)). One PR per repo on the branch `gel/safe-deploy`, merged when green.
+The `Ensure safe deploy` workflow (`.github/workflows/safe-deploy.yml`, `scripts/safe-deploy.mjs`, text logic in `lib/safe-deploy.mjs`) runs daily and on every change to those files. In every non-archived flisk-sh repo, the step that runs `wrangler deploy` goes through `flisk-sh/.github/actions/safe-deploy`, which checks the live site and rolls the Worker back when the deploy broke it. The action is pinned to the commit that last changed it, and the job moves the pin ([ADR-0001](https://github.com/flisk-sh/.github/blob/main/docs/adr/0001-release-and-rollback.md)). One PR per repo on the branch `gel/safe-deploy`, merged only when every check on it is green. The job runs every 6 hours and fails when a repo it covers cannot deploy.
 
 - It leaves a deploy alone, and says why in the run log, when it picks an environment or config, when several steps deploy, when the config names no custom domain, or when that address does not answer 200.
 - A `# safe-deploy: off` comment in a workflow keeps it out.
