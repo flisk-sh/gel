@@ -9,6 +9,7 @@ import { fleetGh } from "../lib/fleet-pr.mjs";
 const { opt, gh, api, firstLine, org, only } = fleetGh(process.argv.slice(2), () => Infinity);
 const SKIP = new Set(["secrets", ...(process.env.OPEN_ISSUES_SKIP ?? "").split(",").filter(Boolean)]);
 const repos = JSON.parse(gh("api", "--paginate", `orgs/${org}/repos?per_page=100&type=public`, "--jq", "[.[]|select(.archived==false and .fork==false and .has_issues==true and .open_issues_count>0)|{name,branch:.default_branch,count:.open_issues_count}]").replace(/\]\s*\[/g, ","));
+console.error(`${repos.length} repositories with open issues or pull requests`);
 const out = [];
 const lists = [];
 for (const r of repos.filter((x) => !SKIP.has(x.name) && (!only || only.includes(x.name)))) {
@@ -16,6 +17,7 @@ for (const r of repos.filter((x) => !SKIP.has(x.name) && (!only || only.includes
     const issues = JSON.parse(gh("api", "--paginate", `repos/${org}/${r.name}/issues?state=open&per_page=100`).replace(/\]\s*\[/g, ","));
     const pulls = api(`repos/${org}/${r.name}/pulls?state=open&per_page=100`);
     const open = issues.filter((i) => !i.pull_request);
+    console.error(`${r.name}: ${open.length} open issues (API count ${r.count})`);
     if (!open.length) continue;
     const work = queue(issues, pulls);
     const hunts = finishedHunts(issues);

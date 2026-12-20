@@ -2,6 +2,8 @@
 # on the `open-issues` branch of this repository. The cloud tasks "Flisk: close open issues" read it, add the repository to
 # their session and open a pull request that closes the issue; the merge job merges it. open-issues.md on that branch is the
 # report: how many issues are open in each repository. Bug hunts that produced ten bugs are listed under "hunts" to be closed.
+# The same run lists the open pull requests that need an agent (open-prs.json and open-prs.md, scripts/open-prs.mjs): outside
+# contributors' PRs (the merge job never merges a fork) and our own or bot PRs that sat a day without merging.
 # Left out: flisk-sh/secrets (own task), private repositories, issues an open claude/ pull request already closes.
 # Kill switch: set the repository variable GEL_PAUSE to 1.
 name: Open issues
@@ -11,7 +13,7 @@ on:
   # a merged change to the lister runs it at once, so the first list does not wait for the schedule
   push:
     branches: [main]
-    paths: [scripts/open-issues.mjs, lib/open-issues.mjs, .github/workflows/open-issues.yml]
+    paths: [scripts/open-issues.mjs, lib/open-issues.mjs, scripts/open-prs.mjs, lib/open-prs.mjs, .github/workflows/open-issues.yml]
   workflow_dispatch:
 permissions:
   contents: read
@@ -40,16 +42,18 @@ jobs:
         run: |
           node scripts/open-issues.mjs --report open-issues.md > open-issues.json
           cat open-issues.md >> "$GITHUB_STEP_SUMMARY"
+          node scripts/open-prs.mjs --report open-prs.md > open-prs.json
+          cat open-prs.md >> "$GITHUB_STEP_SUMMARY"
       - name: Publish on the open-issues branch
         env:
           GH_TOKEN: ${{ steps.token.outputs.token }}
           REPO: ${{ github.repository }}
         run: |
           set -euo pipefail
-          [ -s open-issues.json ] || { echo "no output (GEL_PAUSE?): nothing to publish"; exit 0; }
+          [ -s open-issues.json ] && [ -s open-prs.json ] || { echo "no output (GEL_PAUSE?): nothing to publish"; exit 0; }
           # the first run makes the branch from the default branch
           gh api "repos/$REPO/git/ref/heads/open-issues" >/dev/null 2>&1 || gh api -X POST "repos/$REPO/git/refs" -f ref=refs/heads/open-issues -f sha="$(gh api "repos/$REPO/git/ref/heads/main" --jq .object.sha)" >/dev/null
-          for f in open-issues.json open-issues.md; do
+          for f in open-issues.json open-issues.md open-prs.json open-prs.md; do
             cur=$(gh api "repos/$REPO/contents/$f?ref=open-issues" --jq .sha 2>/dev/null || true)
             [ "$cur" = "$(git hash-object "$f")" ] && continue
             gh api -X PUT "repos/$REPO/contents/$f" -f message="chore: open issues" -f content="$(base64 -w0 "$f")" -f branch=open-issues ${cur:+-f sha="$cur"} >/dev/null

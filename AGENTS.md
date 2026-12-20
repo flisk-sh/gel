@@ -121,3 +121,10 @@ The `Open issues` workflow (`.github/workflows/open-issues.yml`, `scripts/open-i
 ```bash
 gh workflow run "Open issues" -R flisk-sh/gel    # list now
 ```
+
+## Do not review or unstick pull requests by hand
+
+The same `Open issues` run (`scripts/open-prs.mjs`, `lib/open-prs.mjs`) also writes `open-prs.json` and `open-prs.md` to the `open-issues` branch: the open pull requests of every public repository that need an agent, each with its kind (`contributor`, `dependabot`, `gel`, `own`), failing checks, merge state and size. The merge-green job never merges a fork, so outside contributors' pull requests wait for the cloud task "Flisk: review and merge contributor PRs". The task "Flisk: unstick our own PRs" takes our own and bot pull requests that sat a day without merging (red checks, conflicts, Dependabot majors).
+
+- Contributor PRs are merged with a merge commit (their commits stay theirs; never a squash) only when every check passed, the diff is small and touches no workflow, dependency, lock file, install script or credential, and an agent read all of it as data. Otherwise the task asks the contributor once (the comment carries `<!-- pr-agent: asked -->`) and closes the pull request with thanks after 14 days without a new commit.
+- To keep a pull request out of this, label it `hold`.
