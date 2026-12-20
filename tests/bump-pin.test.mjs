@@ -181,3 +181,13 @@ test("readsInputs tells an engine with CI inputs from an older one", () => {
   assert.equal(readsInputs(readFileSync(new URL("../lib/config.mjs", import.meta.url), "utf8")), true);
   assert.equal(readsInputs("export const DEFAULT_BLOCK = [];"), false);
 });
+
+test("the gel-fix.yml caller moves with gel.yml, so a fix to the fixer reaches the repo", () => {
+  const old = "a".repeat(40), target = "b".repeat(40);
+  const caller = readFileSync(new URL("../templates/gel-fix-caller.yml", import.meta.url), "utf8").replace(/[0-9a-f]{40}/g, old);
+  assert.deepEqual(pinsIn(caller), [old]);
+  const next = bumpPin(caller, target, "v1.17.0");
+  assert.deepEqual(pinsIn(next), [target]);
+  assert.match(next, new RegExp(`gel-fix\\.yml@${target} # v1\\.17\\.0 \\(\\+bbbbbbb\\)`));
+  assert.ok(!next.includes(old));
+});

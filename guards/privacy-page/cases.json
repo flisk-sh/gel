@@ -1,0 +1,85 @@
+[
+ {
+  "name": "not a Worker",
+  "label": "good",
+  "files": {
+   "package.json": "{}\n",
+   "src/a.ts": "export default { fetch() { return new Response(\"<h1>hi</h1>\"); } };\n"
+  }
+ },
+ {
+  "name": "a Worker with a static site is left to legal-pages",
+  "label": "good",
+  "files": {
+   "wrangler.toml": "name = \"flisk-jobs\"\nmain = \"src/worker.ts\"\n",
+   "public/index.html": "<html></html>",
+   "src/worker.ts": "export default { fetch() { return new Response(\"<h1>hi</h1>\"); } };\n"
+  }
+ },
+ {
+  "name": "PRIVACY.md at the root",
+  "label": "good",
+  "files": {
+   "wrangler.toml": "name = \"flisk-jobs\"\nmain = \"src/worker.ts\"\n",
+   "src/worker.ts": "export default { fetch() { return new Response(\"<h1>hi</h1>\"); } };\n",
+   "PRIVACY.md": "# Privacy\nWe store nothing.\n"
+  }
+ },
+ {
+  "name": "docs/privacy.md",
+  "label": "good",
+  "files": {
+   "wrangler.jsonc": "{\"name\":\"x\"}\n",
+   "src/worker.ts": "export default { fetch() { return new Response(\"<h1>hi</h1>\"); } };\n",
+   "docs/privacy.md": "# Privacy\n"
+  }
+ },
+ {
+  "name": "a /privacy route in the code",
+  "label": "good",
+  "files": {
+   "wrangler.toml": "name = \"flisk-jobs\"\nmain = \"src/worker.ts\"\n",
+   "src/worker.ts": "if (path === '/privacy') return page();\n"
+  }
+ },
+ {
+  "name": "skipped for a private repo",
+  "label": "good",
+  "files": {
+   "wrangler.toml": "name = \"flisk-jobs\"\nmain = \"src/worker.ts\"\n",
+   "src/worker.ts": "export default { fetch() { return new Response(\"<h1>hi</h1>\"); } };\n"
+  },
+  "cfg": {
+   "privacy_page": {
+    "skip": true
+   }
+  }
+ },
+ {
+  "name": "a Worker with no privacy page",
+  "label": "bad",
+  "files": {
+   "wrangler.toml": "name = \"flisk-jobs\"\nmain = \"src/worker.ts\"\n",
+   "src/worker.ts": "export default { fetch() { return new Response(\"<h1>hi</h1>\"); } };\n",
+   "migrations/0001.sql": "CREATE TABLE IF NOT EXISTS jobs ( id TEXT PRIMARY KEY, title TEXT NOT NULL);\n"
+  }
+ },
+ {
+  "name": "a wrangler.jsonc Worker with no privacy page",
+  "label": "bad",
+  "files": {
+   "wrangler.jsonc": "{\"name\":\"x\"}\n",
+   "src/index.ts": "export default { fetch() { return new Response(\"<h1>hi</h1>\"); } };\n"
+  }
+ },
+ {
+  "name": "a generated PRIVACY.md whose facts changed",
+  "label": "bad",
+  "files": {
+   "wrangler.toml": "name = \"flisk-jobs\"\nmain = \"src/worker.ts\"\n",
+   "src/worker.ts": "export default { fetch() { return new Response(\"<h1>hi</h1>\"); } };\n",
+   "migrations/0001.sql": "CREATE TABLE IF NOT EXISTS jobs ( id TEXT PRIMARY KEY, title TEXT NOT NULL);\n",
+   "PRIVACY.md": "# Privacy\n\n<!-- gel:privacy facts=00000000 -->\n"
+  }
+ }
+]

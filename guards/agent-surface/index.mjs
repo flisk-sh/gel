@@ -69,6 +69,7 @@ function findApi(files, read) {
 const TRUST = {
   about: /(^|\/)about(?:[-_]us)?(?:\.(?:html?|md|mdx)|\/index\.html?)$/i,
   contact: /(^|\/)contact(?:[-_]us)?(?:\.(?:html?|md|mdx)|\/index\.html?)$/i,
+  // an upper-case PRIVACY.md is the repo's own document (GEL writes one for a Worker), not a page the site serves
   privacy: /(^|\/)privacy(?:[-_]policy)?(?:\.(?:html?|md|mdx)|\/index\.html?)$/i,
 };
 
@@ -175,7 +176,7 @@ export function run({ files, read }) {
   //    site publishes contact or privacy pages at all.
   const trust = {};
   for (const [kind, re] of Object.entries(TRUST)) {
-    const f = files.find((x) => !isBuild(x) && !isSupport(x) && re.test(x));
+    const f = files.find((x) => !isBuild(x) && !isSupport(x) && re.test(x) && !/(^|\/)PRIVACY\.md$/.test(x));
     if (!f) continue;
     trust[kind] = f;
     const chars = visibleText(read(f)).length;

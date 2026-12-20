@@ -2,7 +2,7 @@
 // Builds ctx.json for the guards that read GitHub facts: done-without-green (the PR text), checks-green (the other checks on
 // the head commit, after waiting for them to finish) and deploy-delivered (the latest deploy runs). Reads the event file, never a shell string.
 import { readFileSync, writeFileSync, existsSync } from "node:fs";
-import { collectChecks, collectDeployRuns } from "../lib/ctx-collect.mjs";
+import { collectChecks, collectDeployRuns, DEFAULT_WAIT_SECONDS } from "../lib/ctx-collect.mjs";
 import { loadConfig, InputError } from "../lib/config.mjs";
 
 const out = process.argv[2] ?? "gel-ctx.json";
@@ -22,7 +22,7 @@ try {
   const repo = process.env.GITHUB_REPOSITORY;
   if (pr) {
     ctx.claim = `${pr.title ?? ""}\n${pr.body ?? ""}`;
-    Object.assign(ctx, await collectChecks(get, { repo, sha: pr.head.sha, ignore, waitS: Number(process.env.GEL_WAIT_SECONDS ?? 600) }));
+    Object.assign(ctx, await collectChecks(get, { repo, sha: pr.head.sha, ignore, waitS: Number(process.env.GEL_WAIT_SECONDS ?? DEFAULT_WAIT_SECONDS) }));
     ctx.deployRuns = await collectDeployRuns(get, { repo, branch: ev.repository?.default_branch ?? pr.base.ref });
   }
 } catch (e) { console.error(`gel-ctx: ${e.message}`); }
