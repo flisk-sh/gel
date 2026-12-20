@@ -1,11 +1,11 @@
 #!/usr/bin/env node
-// North star: share of planted defects GEL catches, on 30 public repos (bench/run.mjs).
-//   node bench/north-star.mjs [--work <dir>]
+// North star: share of planted defects GEL catches, on 30 public repos (docs/bench/run.mjs).
+//   node docs/bench/north-star.mjs [--work <dir>]
 // Runs the bench into a temp file, then prints {"value": defects GEL caught, "baseline": defects the repos' own CI
 // would catch, ...}. The baseline is generous: a repo counts as catching EVERY planted defect of a kind when its
 // workflows name a tool for that kind (it only reads workflow text, so it ignores push protection and hooks).
 // "Planted" includes the hard cases GEL is not built for, so the rate is not 100% by choice.
-// Needs git and network on the first run (it clones the 30 repos pinned in bench/corpus.json).
+// Needs git and network on the first run (it clones the 30 repos pinned in docs/bench/corpus.json).
 import { mkdtempSync, readFileSync, rmSync } from "node:fs";
 import { tmpdir } from "node:os";
 import { join, dirname } from "node:path";

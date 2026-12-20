@@ -87,7 +87,7 @@ test("markup inside comments and scripts is ignored", async () => {
 });
 test("rendered mode judges the DOM a browser drew (rules 1-4)", async () => {
   const cfg = { next_cta: { rendered: {} } };
-  const run = (html) => judge({ "bench/five-second.json": JSON.stringify({ entries: [{ page: "p", html }] }) }, cfg);
+  const run = (html) => judge({ "docs/bench/five-second.json": JSON.stringify({ entries: [{ page: "p", html }] }) }, cfg);
   assert.equal((await run(GOOD)).pass, true);
   const r = await run(page('<h1>X</h1><a href="#">A</a>'));
   assert.equal(r.pass, false);

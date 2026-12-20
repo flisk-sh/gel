@@ -6,11 +6,11 @@
    "now": "2026-11-17T00:00:00Z"
   },
   "files": {
-   "bench/input-viewport.json": "{\"measuredAt\": \"2026-11-10T00:00:00Z\", \"entries\": [{\"page\": \"/\", \"width\": 375, \"height\": 812, \"top\": 790, \"bottom\": 870}]}"
+   "docs/bench/input-viewport.json": "{\"measuredAt\": \"2026-11-10T00:00:00Z\", \"entries\": [{\"page\": \"/\", \"width\": 375, \"height\": 812, \"top\": 790, \"bottom\": 870}]}"
   },
   "cfg": {
    "input_in_viewport": {
-    "result": "bench/input-viewport.json"
+    "result": "docs/bench/input-viewport.json"
    }
   }
  },
@@ -21,11 +21,11 @@
    "now": "2026-11-17T00:00:00Z"
   },
   "files": {
-   "bench/input-viewport.json": "{\"measuredAt\": \"2026-11-10T00:00:00Z\", \"entries\": [{\"page\": \"/\", \"width\": 375, \"height\": 812, \"top\": null, \"bottom\": null}]}"
+   "docs/bench/input-viewport.json": "{\"measuredAt\": \"2026-11-10T00:00:00Z\", \"entries\": [{\"page\": \"/\", \"width\": 375, \"height\": 812, \"top\": null, \"bottom\": null}]}"
   },
   "cfg": {
    "input_in_viewport": {
-    "result": "bench/input-viewport.json"
+    "result": "docs/bench/input-viewport.json"
    }
   }
  },
@@ -36,11 +36,11 @@
    "now": "2026-11-17T00:00:00Z"
   },
   "files": {
-   "bench/input-viewport.json": "{\"measuredAt\": \"2026-08-01T00:00:00Z\", \"entries\": [{\"page\": \"/\", \"width\": 375, \"height\": 812, \"top\": 560, \"bottom\": 640}]}"
+   "docs/bench/input-viewport.json": "{\"measuredAt\": \"2026-08-01T00:00:00Z\", \"entries\": [{\"page\": \"/\", \"width\": 375, \"height\": 812, \"top\": 560, \"bottom\": 640}]}"
   },
   "cfg": {
    "input_in_viewport": {
-    "result": "bench/input-viewport.json"
+    "result": "docs/bench/input-viewport.json"
    }
   }
  },
@@ -55,7 +55,7 @@
   },
   "cfg": {
    "input_in_viewport": {
-    "result": "bench/input-viewport.json"
+    "result": "docs/bench/input-viewport.json"
    }
   }
  },
@@ -77,7 +77,7 @@
   },
   "files": {
    "index.html": "<html><body><input name=q></body></html>",
-   "bench/input-viewport.json": "{\"measuredAt\": \"2026-11-10T00:00:00Z\", \"entries\": [{\"page\": \"/\", \"width\": 375, \"height\": 812, \"top\": 100, \"bottom\": 140}, {\"page\": \"/\", \"width\": 320, \"height\": 568, \"top\": 520, \"bottom\": 600}]}"
+   "docs/bench/input-viewport.json": "{\"measuredAt\": \"2026-11-10T00:00:00Z\", \"entries\": [{\"page\": \"/\", \"width\": 375, \"height\": 812, \"top\": 100, \"bottom\": 140}, {\"page\": \"/\", \"width\": 320, \"height\": 568, \"top\": 520, \"bottom\": 600}]}"
   }
  },
  {
@@ -87,11 +87,11 @@
    "now": "2026-11-17T00:00:00Z"
   },
   "files": {
-   "bench/input-viewport.json": "{\"measuredAt\": \"2026-11-10T00:00:00Z\", \"entries\": [{\"page\": \"/\", \"width\": 375, \"height\": 812, \"top\": 560, \"bottom\": 640}]}"
+   "docs/bench/input-viewport.json": "{\"measuredAt\": \"2026-11-10T00:00:00Z\", \"entries\": [{\"page\": \"/\", \"width\": 375, \"height\": 812, \"top\": 560, \"bottom\": 640}]}"
   },
   "cfg": {
    "input_in_viewport": {
-    "result": "bench/input-viewport.json"
+    "result": "docs/bench/input-viewport.json"
    }
   }
  },
@@ -103,7 +103,7 @@
   },
   "files": {
    "index.html": "<html><body><h1>Hi</h1><textarea></textarea></body></html>",
-   "bench/input-viewport.json": "{\"measuredAt\": \"2026-11-10T00:00:00Z\", \"entries\": [{\"page\": \"/\", \"width\": 375, \"height\": 812, \"top\": 560, \"bottom\": 640}]}"
+   "docs/bench/input-viewport.json": "{\"measuredAt\": \"2026-11-10T00:00:00Z\", \"entries\": [{\"page\": \"/\", \"width\": 375, \"height\": 812, \"top\": 560, \"bottom\": 640}]}"
   }
  },
  {

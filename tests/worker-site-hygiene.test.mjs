@@ -30,7 +30,7 @@ test("worker-site-hygiene passes clean page and valid measurement", () => {
   });
   const res = run({
     cfg: {},
-    files: ["index.html", "bench/site-hygiene.json"],
+    files: ["index.html", "docs/bench/site-hygiene.json"],
     read: (p) => (p === "index.html" ? html : measurement),
     ctx: { now: "2026-11-17T00:00:00Z" },
   });

@@ -206,7 +206,7 @@ async function main() {
     const r = perf({ root, cfg, log });
     if (args.includes("--update-baseline")) {
       if (r.value === null) { console.log(`gel perf: the benchmark gave no number (exit ${r.exit}): ${r.tail}`); process.exit(1); }
-      const file = join(root, cfg.perf_budget.baseline ?? "bench/perf-baseline.json");
+      const file = join(root, cfg.perf_budget.baseline ?? "docs/bench/perf-baseline.json");
       mkdirSync(dirname(file), { recursive: true });
       writeFileSync(file, JSON.stringify({ value: r.value, unit: r.unit, measuredAt: new Date().toISOString(), command: r.command }, null, 2) + "\n");
       console.log(`gel perf: baseline ${r.value}${r.unit ?? ""} written to ${file}`);
@@ -389,10 +389,10 @@ async function main() {
     process.exit(p.ok ? 0 : 1);
   }
   if (cmd === "input-viewport") {
-    // gel input-viewport (--url https://site | --file index.html) [--size 375x667,320x568] [--cookie 'a=b'] [--write bench/input-viewport.json] [--json]
+    // gel input-viewport (--url https://site | --file index.html) [--size 375x667,320x568] [--cookie 'a=b'] [--write docs/bench/input-viewport.json] [--json]
     // Measures where the first visible input or textarea sits at phone sizes (headless Chrome). Exit 1 when it ends below the first screen.
     const target = opt("url") ? { url: opt("url") } : opt("file") ? { file: opt("file") } : null;
-    if (!target) { console.log("usage: gel input-viewport (--url https://site | --file index.html) [--size 375x667,320x568] [--cookie 'a=b'] [--write bench/input-viewport.json] [--json]"); process.exit(2); }
+    if (!target) { console.log("usage: gel input-viewport (--url https://site | --file index.html) [--size 375x667,320x568] [--cookie 'a=b'] [--write docs/bench/input-viewport.json] [--json]"); process.exit(2); }
     const entries = [];
     for (const sz of opt("size", "375x667,320x568").split(",")) {
       const [width, height] = sz.split("x").map(Number);
@@ -427,9 +427,9 @@ async function main() {
     process.exit(v.problems.length ? 1 : 0);
   }
   if (cmd === "mcp-probe") {
-    // gel mcp-probe --url https://host/mcp [--user-agent "..."] [--write bench/mcp-probe.json] [--json]
+    // gel mcp-probe --url https://host/mcp [--user-agent "..."] [--write docs/bench/mcp-probe.json] [--json]
     // Connect as a directory scanner does (server/discover, initialize, tools/list, every advertised list, GET). Exit 1 when a required step fails.
-    if (!opt("url")) { console.log("usage: gel mcp-probe --url https://host/mcp [--user-agent ua] [--write bench/mcp-probe.json] [--json]"); process.exit(2); }
+    if (!opt("url")) { console.log("usage: gel mcp-probe --url https://host/mcp [--user-agent ua] [--write docs/bench/mcp-probe.json] [--json]"); process.exit(2); }
     let result;
     try { result = await mcpProbe({ url: opt("url"), ...(opt("user-agent") ? { userAgent: opt("user-agent") } : {}) }); } catch (e) { console.error(`gel mcp-probe: ${e.message}`); process.exit(2); }
     if (opt("write")) { mkdirSync(dirname(resolve(opt("write"))), { recursive: true }); writeFileSync(resolve(opt("write")), JSON.stringify(result, null, 1) + "\n"); }
@@ -441,9 +441,9 @@ async function main() {
     process.exit(result.ok ? 0 : 1);
   }
   if (cmd === "worker-usage") {
-    // gel worker-usage --account <id> [--day 1] [--limit 100000] [--tool-calls citable=100,flisk-tools=40] [--write bench/worker-usage.json] [--json]
+    // gel worker-usage --account <id> [--day 1] [--limit 100000] [--tool-calls citable=100,flisk-tools=40] [--write docs/bench/worker-usage.json] [--json]
     // Requests per Worker script for one UTC day (default yesterday) from Cloudflare analytics. Exit 1 when one script or the account crosses the free-plan budget.
-    if (!opt("account")) { console.log("usage: gel worker-usage --account <id> [--day 1] [--limit 100000] [--tool-calls script=n,..] [--write bench/worker-usage.json] [--json] (CLOUDFLARE_API_TOKEN)"); process.exit(2); }
+    if (!opt("account")) { console.log("usage: gel worker-usage --account <id> [--day 1] [--limit 100000] [--tool-calls script=n,..] [--write docs/bench/worker-usage.json] [--json] (CLOUDFLARE_API_TOKEN)"); process.exit(2); }
     const toolCalls = Object.fromEntries((opt("tool-calls", "") || "").split(",").filter(Boolean).map((p) => { const [k, v] = p.split("="); return [k, Number(v)]; }));
     let result;
     try { result = await measureWorkers({ account: opt("account"), dayOffset: Number(opt("day", "1")), dailyLimit: Number(opt("limit", "100000")), toolCalls }); } catch (e) { console.error(`gel worker-usage: ${e.message}`); process.exit(2); }
@@ -454,9 +454,9 @@ async function main() {
     process.exit(result.scripts.some((s) => s.requests / result.dailyLimit > 0.25) || total / result.dailyLimit > 0.6 ? 1 : 0);
   }
   if (cmd === "five-second") {
-    // gel five-second (--url https://site | --file index.html) [--size 375x812] [--merge] [--write bench/five-second.json] [--json]
+    // gel five-second (--url https://site | --file index.html) [--size 375x812] [--merge] [--write docs/bench/five-second.json] [--json]
     const target = opt("url") ?? opt("file");
-    if (!target) { console.log("usage: gel five-second (--url https://site | --file index.html) [--size 375x812] [--merge] [--write bench/five-second.json] [--json]"); process.exit(2); }
+    if (!target) { console.log("usage: gel five-second (--url https://site | --file index.html) [--size 375x812] [--merge] [--write docs/bench/five-second.json] [--json]"); process.exit(2); }
     const e = await measureFirstScreen({ url: opt("url"), file: opt("file"), size: opt("size", "375x812") });
     const out = opt("write");
     let entries = [e];

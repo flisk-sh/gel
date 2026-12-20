@@ -1,5 +1,5 @@
 // Daily, for every repo that declares "mcp_server" in docs/gel.json:
-//  1. keep its committed probe fresh (a PR with a new bench/mcp-probe.json two days before it goes stale), so a
+//  1. keep its committed probe fresh (a PR with a new docs/bench/mcp-probe.json two days before it goes stale), so a
 //     blocking guard never turns a repo red only because time passed;
 //  2. once the guard has been clean for a week (lib/mcp-promote.mjs), open a PR that makes it block.
 // Both PRs merge themselves once their checks pass. A promotion is proposed once: a person who closes or undoes it
@@ -96,7 +96,7 @@ async function one(repo) {
   if (!url || effectiveLevel(cfg) === "off") return;
   log(`- ${repo}: ${GUARD} is ${effectiveLevel(cfg)}`);
 
-  const resultFile = cfg.mcp_server.result ?? "bench/mcp-probe.json";
+  const resultFile = cfg.mcp_server.result ?? "docs/bench/mcp-probe.json";
   const open = (branch) => prs(repo, branch).find((p) => p.state === "OPEN");
   if (open(REFRESH)) settle(repo, base, open(REFRESH).url);
   else if (probeNeedsRefresh(fileAt(resultFile), cfg) && !open("gel/fix-mcp-server")) {

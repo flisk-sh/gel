@@ -3,8 +3,8 @@
 Every number on the GEL site comes from `results.json` in this folder. Run it yourself:
 
 ```bash
-node bench/run.mjs       # 30 public repos, clean and planted (about 2 minutes, needs git)
-node bench/claims.mjs    # real public pull requests (needs gh signed in)
+node docs/bench/run.mjs       # 30 public repos, clean and planted (about 2 minutes, needs git)
+node docs/bench/claims.mjs    # real public pull requests (needs gh signed in)
 ```
 
 ## The repos
@@ -59,4 +59,4 @@ Recall on planted defects did not drop. `results-v1.0.json` is the first run, ke
 
 ## Ratchet
 
-`bench/check.mjs` compares a run with `baseline.json` and fails when a kind's caught share drops or a guard's clean-repo findings rise. The nightly meta-eval runs it. `node bench/check.mjs --write` sets a new baseline; that change is lane C.
+`docs/bench/check.mjs` compares a run with `baseline.json` and fails when a kind's caught share drops or a guard's clean-repo findings rise. The nightly meta-eval runs it. `node docs/bench/check.mjs --write` sets a new baseline; that change is lane C.

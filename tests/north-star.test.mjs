@@ -9,10 +9,10 @@ import { GUARD_NAMES } from "../lib/guards.mjs";
 const gel = join(import.meta.dirname, "..", "bin", "gel.mjs");
 function repo(value) {
   const d = mkdtempSync(join(tmpdir(), "ns-"));
-  mkdirSync(join(d, "bench"));
-  writeFileSync(join(d, "bench", "README.md"), "how\n");
-  writeFileSync(join(d, "bench", "m.mjs"), `console.log(JSON.stringify({ value: ${value}, baseline: 26.1, unit: "s" }))\n`);
-  mkdirSync(join(d, "docs"), { recursive: true }); writeFileSync(join(d, "docs", "gel.json"), JSON.stringify({ mode: "block", guards: { ...Object.fromEntries(GUARD_NAMES.map((g) => [g, "off"])), "north-star": "block" }, north_star: { metric: "first start to healthy", baseline: "Docker Compose", target: { ratio: 8, better: "lower" }, result: "bench/north-star.json", evidence: "bench/README.md", measure: "node bench/m.mjs" } }));
+  mkdirSync(join(d, "docs", "bench"), { recursive: true });
+  writeFileSync(join(d, "docs", "bench", "README.md"), "how\n");
+  writeFileSync(join(d, "docs", "bench", "m.mjs"), `console.log(JSON.stringify({ value: ${value}, baseline: 26.1, unit: "s" }))\n`);
+  mkdirSync(join(d, "docs"), { recursive: true }); writeFileSync(join(d, "docs", "gel.json"), JSON.stringify({ mode: "block", guards: { ...Object.fromEntries(GUARD_NAMES.map((g) => [g, "off"])), "north-star": "block" }, north_star: { metric: "first start to healthy", baseline: "Docker Compose", target: { ratio: 8, better: "lower" }, result: "docs/bench/north-star.json", evidence: "docs/bench/README.md", measure: "node docs/bench/m.mjs" } }));
   return d;
 }
 const gelRun = (args) => spawnSync(process.execPath, [gel, ...args], { encoding: "utf8" });
@@ -48,16 +48,16 @@ test("on a pull request that touches an unrelated file the result and evidence f
 
 test("a measure that exits non-zero with a number that meets the target: published, but the run is not green", () => {
   const d = repo(2.5);
-  writeFileSync(join(d, "bench", "m.mjs"), `console.log(JSON.stringify({ value: 2.5, baseline: 26.1, unit: "s", problem: "the page scrolls sideways" })); process.exit(1)\n`);
+  writeFileSync(join(d, "docs", "bench", "m.mjs"), `console.log(JSON.stringify({ value: 2.5, baseline: 26.1, unit: "s", problem: "the page scrolls sideways" })); process.exit(1)\n`);
   const r = gelRun(["north-star", "--root", d, "--measure"]);
   assert.equal(r.status, 1, r.stdout + r.stderr);
   assert.match(r.stdout, /the measure exited 1: the page scrolls sideways/);
-  assert.match(readFileSync(join(d, "bench", "north-star.json"), "utf8"), /"value": 2.5/);
+  assert.match(readFileSync(join(d, "docs", "bench", "north-star.json"), "utf8"), /"value": 2.5/);
 });
 
 test("a measure that finds nothing says why: its problem is printed, exit 2", () => {
   const d = repo(2.5);
-  writeFileSync(join(d, "bench", "m.mjs"), `console.log(JSON.stringify({ value: null, problem: "no button a visitor can press (Start: covered by div.cookie)" })); process.exit(2)\n`);
+  writeFileSync(join(d, "docs", "bench", "m.mjs"), `console.log(JSON.stringify({ value: null, problem: "no button a visitor can press (Start: covered by div.cookie)" })); process.exit(2)\n`);
   const r = gelRun(["north-star", "--root", d, "--measure"]);
   assert.equal(r.status, 2);
   assert.match(r.stderr, /covered by div\.cookie/);

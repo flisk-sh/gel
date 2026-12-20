@@ -114,14 +114,14 @@
   "label": "good",
   "cfg": {
    "click_map": {
-    "result": "bench/clicks.json"
+    "result": "docs/bench/clicks.json"
    }
   },
   "ctx": {
    "now": "2026-11-22T12:00:00Z"
   },
   "files": {
-   "bench/clicks.json": "{\"measuredAt\":\"2026-11-20T10:00:00Z\",\"entries\":[{\"page\":\"home\",\"dev\":\"desktop\",\"days\":30,\"clicks\":100,\"dead\":10,\"targets\":[{\"target\":\"Make my plan\",\"kind\":\"ctl\",\"n\":40},{\"target\":\"span\",\"kind\":\"dead\",\"n\":8}]}]}"
+   "docs/bench/clicks.json": "{\"measuredAt\":\"2026-11-20T10:00:00Z\",\"entries\":[{\"page\":\"home\",\"dev\":\"desktop\",\"days\":30,\"clicks\":100,\"dead\":10,\"targets\":[{\"target\":\"Make my plan\",\"kind\":\"ctl\",\"n\":40},{\"target\":\"span\",\"kind\":\"dead\",\"n\":8}]}]}"
   }
  },
  {

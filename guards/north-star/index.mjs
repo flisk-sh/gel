@@ -4,9 +4,9 @@
 //     "metric": "first start to healthy on a 10-part shop",
 //     "baseline": "Docker Compose 5.1.3",
 //     "target": { "ratio": 8, "better": "lower" },      // baseline / value must be >= 8 (use "higher" for value / baseline)
-//     "result": "bench/north-star.json",                // {"value": 3.1, "baseline": 26.1, "unit": "s", "measuredAt": "...", "run": "https://..."}
-//     "evidence": "bench/README.md",                    // how it is measured: a repo file or an https link
-//     "measure": "node bench/north-star.mjs",           // optional: `gel north-star --measure` runs it and writes `result`
+//     "result": "docs/bench/north-star.json",                // {"value": 3.1, "baseline": 26.1, "unit": "s", "measuredAt": "...", "run": "https://..."}
+//     "evidence": "docs/bench/README.md",                    // how it is measured: a repo file or an https link
+//     "measure": "node docs/bench/north-star.mjs",           // optional: `gel north-star --measure` runs it and writes `result`
 //     "max_age_days": 30                                // optional, default 30: an old number does not count
 //   }
 // An archived repo needs none. Missing result, stale result, or ratio under target = finding (a failure in block mode).
@@ -19,7 +19,7 @@
 //     "state": "not-measured",                          // or "measured" (then "result" is required)
 //     "declared": "2026-11-22", "review_by": "2027-02-20", "owner": "github-login",
 //     "promote_when": ["4 weeks of real telemetry, not a proxy", "four-week retention is computable"],
-//     "result": "bench/candidate.json"                   // only when measured: {"value", "measuredAt", "proxy": true|false}
+//     "result": "docs/bench/candidate.json"                   // only when measured: {"value", "measuredAt", "proxy": true|false}
 //   }
 export const name = "north-star";
 
@@ -69,7 +69,7 @@ export function run({ cfg, files, read, ctx }) {
   checkCandidate(cfg?.north_star_candidate, { files, read, now: ctx?.now ? Date.parse(ctx.now) : Date.now(), at });
   const ns = cfg?.north_star;
   if (ns == null || typeof ns !== "object") {
-    at(`docs/gel.json has no "north_star" (a measured metric: {"metric","baseline","target":{"ratio":8,"better":"lower"},"result":"bench/north-star.json","evidence"})`);
+    at(`docs/gel.json has no "north_star" (a measured metric: {"metric","baseline","target":{"ratio":8,"better":"lower"},"result":"docs/bench/north-star.json","evidence"})`);
     return { pass: false, findings };
   }
   if (typeof ns.metric !== "string" || words(ns.metric) < 3) at(`north_star.metric must say what is measured, in at least three words`);

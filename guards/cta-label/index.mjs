@@ -1,5 +1,6 @@
 import { readText } from "../../lib/fs.mjs";
 import { firstControl } from "../five-second-test/index.mjs";
+import { benchFile } from "../../lib/bench-dir.mjs";
 
 export const name = "cta-label";
 // five-second-test only asks that SOME link or button sits under the headline. This guard reads what it SAYS: the first
@@ -38,11 +39,11 @@ export function run({ root, files, cfg, read, ctx }) {
     if (html == null) continue;
     checkLabel(html, (message) => findings.push({ file: f, line: 1, message: `cta-label: ${message}` }), opts);
   }
-  // Pages drawn by script: the same measurement five-second-test reads (cfg.five_second.rendered, bench/five-second.json).
+  // Pages drawn by script: the same measurement five-second-test reads (cfg.five_second.rendered, docs/bench/five-second.json).
   // A missing, stale or malformed file is five-second-test's finding; here it is skipped.
   const r = cfg?.five_second?.rendered;
   if (r != null && typeof r === "object") {
-    const file = typeof r.result === "string" && r.result.trim() ? r.result.trim() : "bench/five-second.json";
+    const file = benchFile(typeof r.result === "string" && r.result.trim() ? r.result.trim() : "docs/bench/five-second.json", files);
     const raw = files.includes(file) ? (read ? read(file) : readText(root, file)) : null;
     let m = null;
     try { m = raw == null ? null : JSON.parse(raw); } catch { m = null; }

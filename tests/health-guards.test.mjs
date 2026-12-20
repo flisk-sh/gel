@@ -78,7 +78,7 @@ test("cta-label judges the first button under the h1, offline and rendered", asy
   assert.equal(judge('<a href="#">Sign in with GitHub</a>'), false);
   assert.equal(judge(""), true);
   const rendered = { five_second: { rendered: {} } };
-  const run = (html) => m.run({ files: ["bench/five-second.json"], cfg: rendered, read: () => JSON.stringify({ entries: [{ page: "p", html }] }) });
+  const run = (html) => m.run({ files: ["docs/bench/five-second.json"], cfg: rendered, read: () => JSON.stringify({ entries: [{ page: "p", html }] }) });
   assert.equal(run(page("<button>Sign in with GitHub</button>")).pass, false);
   assert.equal(run(page("<button>Start free with GitHub</button>")).pass, true);
 });

@@ -6,9 +6,9 @@ import { stuckReasons, stuckTitle, revertTitle, raise, resolve, findIssue, creat
 test("a fix is stuck on errors to clear, not on lines the fixer chose to leave", () => {
   assert.deepEqual(stuckReasons({ unresolved: [
     { file: "src/mcp.js", line: 10, why: 'tool "list_sites": inference returned HTTP 429' },
-    { file: "bench/mcp-probe.json", line: 0, why: "probe failed: fetch failed" },
+    { file: "docs/bench/mcp-probe.json", line: 0, why: "probe failed: fetch failed" },
     { file: "a.sh", line: 3, why: "two tests on one line, not safe to rewrite" },
-  ] }), ['`src/mcp.js:10` tool "list_sites": inference returned HTTP 429', "`bench/mcp-probe.json:0` probe failed: fetch failed"]);
+  ] }), ['`src/mcp.js:10` tool "list_sites": inference returned HTTP 429', "`docs/bench/mcp-probe.json:0` probe failed: fetch failed"]);
   assert.deepEqual(stuckReasons({ unresolved: [{ file: "a", line: 1, why: "no model key (FLISK_INFERENCE_KEY or ANTHROPIC_API_KEY)" }] }).length, 1);
   assert.deepEqual(stuckReasons({ error: "boom\nstack" }), ["boom"]);
   assert.deepEqual(stuckReasons({}), []);

@@ -1,4 +1,5 @@
 import { readText } from "../../lib/fs.mjs";
+import { benchFile } from "../../lib/bench-dir.mjs";
 
 export const name = "five-second-test";
 // A stranger on a phone decides in five seconds whether a project is alive and for them. This guard reads the
@@ -53,13 +54,13 @@ export function run({ root, files, cfg, read, ctx }) {
     checkFirstScreen(html, (message) => findings.push({ file: f, line: 1, message: `five-second test: ${message}` }), opts);
   }
   // Pages drawn by script (a single-page app, a worker that fills the page in the browser) have no headline in their source.
-  // Declare them: "five_second": { "rendered": { "result": "bench/five-second.json", "max_age_days": 30 } }, and measure with
-  // `gel five-second --url <page> --write bench/five-second.json` (headless Chrome, phone size). The first screen the browser
+  // Declare them: "five_second": { "rendered": { "result": "docs/bench/five-second.json", "max_age_days": 30 } }, and measure with
+  // `gel five-second --url <page> --write docs/bench/five-second.json` (headless Chrome, phone size). The first screen the browser
   // drew is judged by the same rules as an offline page, counting only what a visitor can see (hidden and off-screen text is
   // dropped when measuring), and a headline covered by a cookie wall or popup fails. The offline read cannot see CSS.
   const r = c.rendered;
   if (r != null && typeof r === "object") {
-    const file = typeof r.result === "string" && r.result.trim() ? r.result.trim() : "bench/five-second.json";
+    const file = benchFile(typeof r.result === "string" && r.result.trim() ? r.result.trim() : "docs/bench/five-second.json", files);
     const at = (message) => findings.push({ file, line: 1, message: `five-second test (rendered): ${message}` });
     const raw = files.includes(file) ? (read ? read(file) : readText(root, file)) : null;
     if (raw == null) at(`"${file}" is missing: run \`gel five-second --url <page> --write ${file}\` and commit it`);

@@ -7,7 +7,7 @@
   "scripts": {
     "selftest": "node bin/gel.mjs selftest",
     "test": "node bin/gel.mjs selftest && node bin/gel.mjs eval selftest && node bin/gel.mjs meta selftest && node --test tests/*.test.mjs",
-    "bench": "node bench/run.mjs && node bench/claims.mjs"
+    "bench": "node docs/bench/run.mjs && node docs/bench/claims.mjs"
   },
   "license": "MIT",
   "engines": {

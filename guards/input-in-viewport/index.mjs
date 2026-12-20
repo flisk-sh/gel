@@ -3,13 +3,14 @@
 // an animation, most visitors leave without ever typing. The guard reads a MEASUREMENT (layout cannot be judged from
 // source), written by `gel input-viewport --url <page> --write` (headless Chrome, 375x812 by default):
 //   "input_in_viewport": {
-//     "result": "bench/input-viewport.json",   // {"measuredAt": "...", "entries": [{"page","width","height","top","bottom"}]}
+//     "result": "docs/bench/input-viewport.json",   // {"measuredAt": "...", "entries": [{"page","width","height","top","bottom"}]}
 //     "max_age_days": 30,                      // optional, default 30
 //     "pages": ["index.html"]                  // optional: static pages that are expected to have an input
 //   }
 // It applies when gel.json has "input_in_viewport", or when index.html / public/index.html / docs/index.html / site/index.html
 // contain a visible text input or textarea. Missing or stale measurement, no input found, or an input whose bottom edge
 // is below the viewport height = finding. An archived repo needs none.
+import { benchFile } from "../../lib/bench-dir.mjs";
 export const name = "input-in-viewport";
 
 const PAGES = ["index.html", "public/index.html", "docs/index.html", "site/index.html"];
@@ -33,7 +34,7 @@ export function run({ cfg, files, read, ctx }) {
   if (!declared && withInput.length === 0) return { pass: true, findings: [] };
   const findings = [];
   const at = (message) => findings.push({ file: "docs/gel.json", line: 0, message: `input in viewport: ${message}` });
-  const resultFile = typeof c?.result === "string" && c.result.trim() ? c.result.trim() : "bench/input-viewport.json";
+  const resultFile = benchFile(typeof c?.result === "string" && c.result.trim() ? c.result.trim() : "docs/bench/input-viewport.json", files);
   const raw = (files ?? []).includes(resultFile) ? read?.(resultFile) : null;
   if (raw == null) {
     at(`${withInput.length ? `${withInput[0]} has an input` : "this repo declares a page with an input"} but "${resultFile}" is missing: run \`gel input-viewport --url <page> --write ${resultFile}\` and commit it`);

@@ -317,7 +317,7 @@ lane C  .github/workflows/release.yml  <span class="c"># a person approves this 
  <h2>Who checks the checker?<span class="l2">The bench, every night.</span></h2>
  <p class="sub">A guard is promoted only on evidence, and GEL never changes your policy by itself. It writes advice; a person edits <code>gel.json</code>, and that edit is lane C.</p>
  <div class="steps">
-  <div class="step"><span class="ix">nightly</span><br><code>meta-eval</code><p>Every guard against its labelled cases, then the bench on the 30 pinned repos. Fails if a guard catches fewer planted defects or raises more findings on clean code than <code>bench/baseline.json</code>.</p></div>
+  <div class="step"><span class="ix">nightly</span><br><code>meta-eval</code><p>Every guard against its labelled cases, then the bench on the 30 pinned repos. Fails if a guard catches fewer planted defects or raises more findings on clean code than <code>docs/bench/baseline.json</code>.</p></div>
   <div class="step"><span class="ix">per guard</span><br><code>gel metrics</code><p>Reads your <code>gel-record.jsonl</code> files and your <code>gel-labels.json</code>: runs, fail rate, precision, first-pass share, p50 and p95 time.</p></div>
   <div class="step"><span class="ix">flywheel</span><br><code>promote / demote</code><p>Promote after 20 runs, 5 labelled findings and 95% precision. Demote a blocking guard on one false alarm. Each false alarm is listed as a hard case to add to <code>cases.json</code>.</p></div>
   <div class="step"><span class="ix">before release</span><br><code>release-gate</code><p>A shared workflow in <a href="https://github.com/flisk-sh/.github">flisk-sh/.github</a>: waits for every check on the release commit and fails on a red or missing required one.</p></div>
@@ -368,7 +368,7 @@ lane C  .github/workflows/release.yml  <span class="c"># a person approves this 
   "trusted_owners": ["your-org"]
 }</pre></div>
  </div>
- <p class="note">Run the bench yourself: <code>node bench/run.mjs &amp;&amp; node bench/claims.mjs</code>. Method: <a href="https://github.com/flisk-sh/gel/blob/main/bench/README.md">bench/README.md</a>.</p>
+ <p class="note">Run the bench yourself: <code>node docs/bench/run.mjs &amp;&amp; node docs/bench/claims.mjs</code>. Method: <a href="https://github.com/flisk-sh/gel/blob/main/docs/bench/README.md">docs/bench/README.md</a>.</p>
 </div></section>
 </main>
 

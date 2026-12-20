@@ -13,13 +13,13 @@ import { QUESTIONS, met } from "../guards/product-brief/index.mjs";
 const gel = join(import.meta.dirname, "..", "bin", "gel.mjs");
 const today = new Date().toISOString().slice(0, 10);
 const BRIEF = Object.fromEntries(QUESTIONS.map((q, i) => [q, { answer: `the ${q} answer of this product number ${i}`, metric: `measured ${q} number`, target: 10 }]));
-const NUMBERS = Object.fromEntries(QUESTIONS.map((q, i) => [q, { value: i * 5, measuredAt: today, source: "bench/README.md" }]));
-const NS = { metric: "first start to healthy", baseline: "Docker Compose", target: { ratio: 8, better: "lower" }, result: "bench/north-star.json", evidence: "bench/README.md" };
+const NUMBERS = Object.fromEntries(QUESTIONS.map((q, i) => [q, { value: i * 5, measuredAt: today, source: "docs/bench/README.md" }]));
+const NS = { metric: "first start to healthy", baseline: "Docker Compose", target: { ratio: 8, better: "lower" }, result: "docs/bench/north-star.json", evidence: "docs/bench/README.md" };
 
 function repo(cfg, numbers) {
   const d = mkdtempSync(join(tmpdir(), "brief-"));
-  mkdirSync(join(d, "bench")); writeFileSync(join(d, "bench", "README.md"), "how\n");
-  mkdirSync(join(d, "docs"));
+  mkdirSync(join(d, "docs", "bench"), { recursive: true }); writeFileSync(join(d, "docs", "bench", "README.md"), "how\n");
+  mkdirSync(join(d, "docs"), { recursive: true });
   if (cfg) writeFileSync(join(d, "docs", "gel.json"), JSON.stringify(cfg));
   if (numbers) writeFileSync(join(d, "docs", "brief.json"), JSON.stringify(numbers));
   return d;
@@ -34,14 +34,14 @@ test("the guard file has no node import, so it can run in a browser", () => {
 test("quiet without docs/gel.json, and for a repo that named neither a brief nor a north star", async () => {
   const guard = await loadGuard("product-brief");
   for (const d of [repo(null), repo({ status: "active" })]) {
-    assert.equal((await guard.run({ root: d, files: ["bench/README.md"], ctx: {}, cfg: loadConfig(d) })).pass, true);
+    assert.equal((await guard.run({ root: d, files: ["docs/bench/README.md"], ctx: {}, cfg: loadConfig(d) })).pass, true);
   }
 });
 
 test("a repo that names a north star is asked for its brief", async () => {
   const guard = await loadGuard("product-brief");
   const d = repo({ north_star: NS });
-  const res = await guard.run({ root: d, files: ["bench/README.md", "docs/gel.json"], ctx: {}, cfg: loadConfig(d) });
+  const res = await guard.run({ root: d, files: ["docs/bench/README.md", "docs/gel.json"], ctx: {}, cfg: loadConfig(d) });
   assert.equal(res.pass, false);
   assert.match(res.findings[0].message, /no "brief"/);
 });

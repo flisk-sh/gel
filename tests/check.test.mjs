@@ -1,6 +1,6 @@
 import { test } from "node:test";
 import assert from "node:assert/strict";
-import { compare } from "../bench/check.mjs";
+import { compare } from "../docs/bench/check.mjs";
 
 const base = { caught: { secret: { caught: 150, n: 150 } }, clean: { "secret-scan": 0 } };
 test("same numbers pass the ratchet", () => assert.deepEqual(compare(base, base), []));

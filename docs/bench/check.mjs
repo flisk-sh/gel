@@ -1,6 +1,6 @@
 #!/usr/bin/env node
-// Meta-eval ratchet: the bench must not get worse than bench/baseline.json.
-//   node bench/check.mjs [--results bench/results.json] [--write]
+// Meta-eval ratchet: the bench must not get worse than docs/bench/baseline.json.
+//   node docs/bench/check.mjs [--results docs/bench/results.json] [--write]
 // Fails when a guard catches fewer planted defects it claims to cover, or raises more findings on the clean repos.
 // --write sets the baseline from the current results; that is a lane C change a person approves.
 import { readFileSync, writeFileSync, existsSync } from "node:fs";

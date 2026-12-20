@@ -29,7 +29,7 @@ Set the repository variable `GEL_PAUSE` to `1` to stop it.
 
 ## Do not commit MCP bench files by hand
 
-`bench/mcp-probe.json` and `bench/worker-usage.json` in a repo with an MCP server go stale after 7 days. The `Refresh MCP bench files` workflow (`.github/workflows/bench-refresh.yml`, `scripts/bench-refresh.mjs`) measures every repo whose `docs/gel.json` names `"mcp_server": {"url"}` each Monday and Thursday, and opens one PR per repo on the branch `gel/bench-refresh`, which the merge-green job merges. A new MCP repo needs only that `mcp_server.url`; if its `/mcp` needs a key, add the server to `mcpProbeKeys` in flisk-sh/secrets.
+`docs/bench/mcp-probe.json` and `docs/bench/worker-usage.json` in a repo with an MCP server go stale after 7 days. The `Refresh MCP bench files` workflow (`.github/workflows/bench-refresh.yml`, `scripts/bench-refresh.mjs`) measures every repo whose `docs/gel.json` names `"mcp_server": {"url"}` each Monday and Thursday, and opens one PR per repo on the branch `gel/bench-refresh`, which the merge-green job merges. A new MCP repo needs only that `mcp_server.url`; if its `/mcp` needs a key, add the server to `mcpProbeKeys` in flisk-sh/secrets.
 ## Do not add CODEOWNERS by hand
 
 The `Ensure reviewers CODEOWNERS` workflow (`.github/workflows/codeowners.yml`, `scripts/codeowners.mjs`, text logic in `lib/codeowners.mjs`) runs daily. In every public, non-archived flisk-sh repo that runs GEL, it makes `@flisk-sh/reviewers` a code owner, so GitHub asks that team to review each new PR. It opens one PR per repo on the branch `gel/codeowners`, merged by the merge-green job.

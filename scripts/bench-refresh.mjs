@@ -1,5 +1,5 @@
 #!/usr/bin/env node
-// Keeps bench/mcp-probe.json and bench/worker-usage.json fresh in every repo of --org (default flisk-sh) whose docs/gel.json
+// Keeps docs/bench/mcp-probe.json and docs/bench/worker-usage.json fresh in every repo of --org (default flisk-sh) whose docs/gel.json
 // names "mcp_server": {"url"}. The mcp-server and worker-request-budget guards call those files stale after 7 days, and
 // nobody should have to re-run `gel mcp-probe` and `gel worker-usage` by hand: this script measures each server the way
 // those commands do and puts both files in one commit on the branch gel/bench-refresh, one PR per repo, with squash
@@ -56,7 +56,7 @@ const cfToken = process.env.CLOUDFLARE_ANALYTICS_TOKEN;
 if (cfToken && targets.some((t) => t.script)) {
   try { usage = await measure({ account: process.env.CLOUDFLARE_ACCOUNT_ID, token: cfToken }); console.log(`usage measured for ${usage.day}: ${usage.scripts.length} Worker(s)`); }
   catch (e) { console.log(`warn  worker usage not measured: ${e.message}`); }
-} else if (!cfToken) console.log("warn  CLOUDFLARE_ANALYTICS_TOKEN is not set: only bench/mcp-probe.json is refreshed");
+} else if (!cfToken) console.log("warn  CLOUDFLARE_ANALYTICS_TOKEN is not set: only docs/bench/mcp-probe.json is refreshed");
 
 // --- one PR per repo ---
 const tally = { pr: 0, moved: 0, fail: 0, dry: 0 };

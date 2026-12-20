@@ -3,9 +3,9 @@
 // an MCP connector answers a handshake (initialize, an "initialized" notice, tools/list) for every Claude session
 // that has it switched on, so a listing with 1,100 connected accounts cost 50,000 requests a day for about 100 real
 // tool calls. Traffic cannot be judged from source, so the guard reads a MEASUREMENT written by
-// `gel worker-usage --account <id> --write bench/worker-usage.json` (Cloudflare GraphQL, needs CLOUDFLARE_API_TOKEN):
+// `gel worker-usage --account <id> --write docs/bench/worker-usage.json` (Cloudflare GraphQL, needs CLOUDFLARE_API_TOKEN):
 //   "worker_budget": {
-//     "result": "bench/worker-usage.json",  // {"measuredAt","dailyLimit","day","scripts":[{"script","requests","errors","toolCalls"?}]}
+//     "result": "docs/bench/worker-usage.json",  // {"measuredAt","dailyLimit","day","scripts":[{"script","requests","errors","toolCalls"?}]}
 //     "max_age_days": 7,                    // optional, default 7
 //     "max_share": 0.25,                    // optional: one script may use at most this share of dailyLimit
 //     "max_total_share": 0.6,               // optional: all scripts together
@@ -14,6 +14,7 @@
 //   }
 // It applies when docs/gel.json has "worker_budget", or when the repo has a wrangler config and a source file that
 // serves an /mcp endpoint. Missing or stale measurement, or a limit crossed, is a finding. An archived repo needs none.
+import { benchFile } from "../../lib/bench-dir.mjs";
 export const name = "worker-request-budget";
 
 const WRANGLER = /(^|\/)wrangler\.(toml|jsonc?)$/;
@@ -36,7 +37,7 @@ export function run({ cfg, files, read, ctx }) {
   if (!declared && !mcpFile) return { pass: true, findings: [] };
   const findings = [];
   const at = (message) => findings.push({ file: "docs/gel.json", line: 0, message: `worker request budget: ${message}` });
-  const resultFile = typeof c?.result === "string" && c.result.trim() ? c.result.trim() : "bench/worker-usage.json";
+  const resultFile = benchFile(typeof c?.result === "string" && c.result.trim() ? c.result.trim() : "docs/bench/worker-usage.json", list);
   const raw = list.includes(resultFile) ? read?.(resultFile) : null;
   if (raw == null) {
     at(`${mcpFile ? `${mcpFile} serves an MCP endpoint` : "this repo declares a Worker budget"} but "${resultFile}" is missing: run \`gel worker-usage --account <id> --write ${resultFile}\` and commit it`);

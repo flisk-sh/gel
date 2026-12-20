@@ -32,7 +32,7 @@
    "now": "2026-11-17T00:00:00Z"
   },
   "files": {
-   "bench/site-hygiene.json": "{\"measuredAt\":\"2026-11-10T00:00:00Z\",\"permissionsPolicy\":false,\"httpsRedirect\":true,\"robotsCacheControl\":\"public, max-age=3600\",\"securityTxt\":true,\"llmsTxt\":false,\"notFoundBytes\":1024}"
+   "docs/bench/site-hygiene.json": "{\"measuredAt\":\"2026-11-10T00:00:00Z\",\"permissionsPolicy\":false,\"httpsRedirect\":true,\"robotsCacheControl\":\"public, max-age=3600\",\"securityTxt\":true,\"llmsTxt\":false,\"notFoundBytes\":1024}"
   }
  },
  {
@@ -42,7 +42,7 @@
    "now": "2026-11-17T00:00:00Z"
   },
   "files": {
-   "bench/site-hygiene.json": "{\"measuredAt\":\"2026-08-01T00:00:00Z\",\"permissionsPolicy\":true,\"httpsRedirect\":true,\"robotsCacheControl\":true,\"securityTxt\":true,\"llmsTxt\":true,\"notFoundBytes\":1024}"
+   "docs/bench/site-hygiene.json": "{\"measuredAt\":\"2026-08-01T00:00:00Z\",\"permissionsPolicy\":true,\"httpsRedirect\":true,\"robotsCacheControl\":true,\"securityTxt\":true,\"llmsTxt\":true,\"notFoundBytes\":1024}"
   }
  },
  {
@@ -52,7 +52,7 @@
    "now": "2026-11-17T00:00:00Z"
   },
   "files": {
-   "bench/site-hygiene.json": "{\"measuredAt\":\"2026-11-10T00:00:00Z\",\"permissionsPolicy\":true,\"httpsRedirect\":true,\"robotsCacheControl\":true,\"securityTxt\":true,\"llmsTxt\":true,\"notFoundBytes\":65536}"
+   "docs/bench/site-hygiene.json": "{\"measuredAt\":\"2026-11-10T00:00:00Z\",\"permissionsPolicy\":true,\"httpsRedirect\":true,\"robotsCacheControl\":true,\"securityTxt\":true,\"llmsTxt\":true,\"notFoundBytes\":65536}"
   }
  },
  {
@@ -70,7 +70,7 @@
   },
   "files": {
    "index.html": "<html><head><link rel=\"apple-touch-icon\" href=\"/icon.png\"></head><body>Hi</body></html>",
-   "bench/site-hygiene.json": "{\"measuredAt\":\"2026-11-10T00:00:00Z\",\"permissionsPolicy\":\"camera=(), microphone=()\",\"httpsRedirect\":true,\"robotsCacheControl\":\"public, max-age=3600\",\"securityTxt\":true,\"llmsTxt\":true,\"notFoundBytes\":2048}"
+   "docs/bench/site-hygiene.json": "{\"measuredAt\":\"2026-11-10T00:00:00Z\",\"permissionsPolicy\":\"camera=(), microphone=()\",\"httpsRedirect\":true,\"robotsCacheControl\":\"public, max-age=3600\",\"securityTxt\":true,\"llmsTxt\":true,\"notFoundBytes\":2048}"
   }
  },
  {

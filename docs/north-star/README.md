@@ -5,8 +5,8 @@ Serves the org North Star: [docs/NORTH_STAR.md](https://github.com/flisk-sh/.git
 **Claim:** GEL points at 5x or more of the planted defects the repos' own CI would catch. GEL's own rate, hard cases
 included, is the number to watch: 66.6% on the last run, and it should stay above 60%.
 
-**Measure:** `gel north-star --measure` runs `bench/run.mjs` on the 30 public repos in `bench/corpus.json`, each pinned
-to a commit, and counts planted defects GEL points at (file and line). Method: `bench/README.md`.
+**Measure:** `gel north-star --measure` runs `docs/bench/run.mjs` on the 30 public repos in `docs/bench/corpus.json`, each pinned
+to a commit, and counts planted defects GEL points at (file and line). Method: `docs/bench/README.md`.
 
 **Last result:** GEL 599 of 900 (66.6%) vs 42 for the repos' own CI (14x). The 900 include 210 "outside list" defects
 (see Limits). On GEL's own 690 alone it was 540 (78%), and seeds 0, 1, 2 gave 78.3%, 78.0%, 77.8%. With the pinned-actions guard disabled it

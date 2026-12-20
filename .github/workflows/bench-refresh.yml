@@ -1,5 +1,5 @@
 # Twice a week: measure every flisk-sh MCP server (the repos whose docs/gel.json names "mcp_server": {"url"}) and its Worker's
-# requests, and commit bench/mcp-probe.json and bench/worker-usage.json to that repo in one PR on the branch gel/bench-refresh,
+# requests, and commit docs/bench/mcp-probe.json and docs/bench/worker-usage.json to that repo in one PR on the branch gel/bench-refresh,
 # merged by the merge-green job. The mcp-server and worker-request-budget guards call those files stale after 7 days; Monday and Thursday
 # keep every repo under 4 days. Nobody runs `gel mcp-probe` or `gel worker-usage` by hand.
 # Secrets, all owned by flisk-sh/secrets: GEL_APP_ID and GEL_APP_PRIVATE_KEY (the flisk-gel App writes), GEL_MCP_KEYS (probe

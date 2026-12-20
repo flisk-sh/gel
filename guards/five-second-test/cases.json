@@ -88,12 +88,12 @@
   "label": "good",
   "ctx": {"now": "2026-11-02T00:00:00Z"},
   "files": {
-   "bench/five-second.json": "{\"measuredAt\": \"2026-11-01T00:00:00Z\", \"entries\": [{\"page\": \"https://x.example/\", \"width\": 375, \"height\": 812, \"html\": \"<h1>A free AI model for your apps.</h1><p>Get a free key in one minute and call it from any app.</p><a href=\\\"#go\\\">Get a key</a>\"}]}"
+   "docs/bench/five-second.json": "{\"measuredAt\": \"2026-11-01T00:00:00Z\", \"entries\": [{\"page\": \"https://x.example/\", \"width\": 375, \"height\": 812, \"html\": \"<h1>A free AI model for your apps.</h1><p>Get a free key in one minute and call it from any app.</p><a href=\\\"#go\\\">Get a key</a>\"}]}"
   },
   "cfg": {
    "five_second": {
     "rendered": {
-     "result": "bench/five-second.json"
+     "result": "docs/bench/five-second.json"
     }
    }
   }
@@ -102,12 +102,12 @@
   "name": "rendered page has jargon",
   "label": "bad",
   "files": {
-   "bench/five-second.json": "{\"measuredAt\": \"2026-11-01T00:00:00Z\", \"entries\": [{\"page\": \"https://x.example/\", \"width\": 375, \"height\": 812, \"html\": \"<h1>Serverless inference runtime</h1><p>Call the endpoint.</p><a href=\\\"#go\\\">Go</a>\"}]}"
+   "docs/bench/five-second.json": "{\"measuredAt\": \"2026-11-01T00:00:00Z\", \"entries\": [{\"page\": \"https://x.example/\", \"width\": 375, \"height\": 812, \"html\": \"<h1>Serverless inference runtime</h1><p>Call the endpoint.</p><a href=\\\"#go\\\">Go</a>\"}]}"
   },
   "cfg": {
    "five_second": {
     "rendered": {
-     "result": "bench/five-second.json"
+     "result": "docs/bench/five-second.json"
     }
    }
   }
@@ -116,12 +116,12 @@
   "name": "rendered page drew no headline",
   "label": "bad",
   "files": {
-   "bench/five-second.json": "{\"measuredAt\": \"2026-11-01T00:00:00Z\", \"entries\": [{\"page\": \"https://x.example/\", \"width\": 375, \"height\": 812, \"html\": \"\"}]}"
+   "docs/bench/five-second.json": "{\"measuredAt\": \"2026-11-01T00:00:00Z\", \"entries\": [{\"page\": \"https://x.example/\", \"width\": 375, \"height\": 812, \"html\": \"\"}]}"
   },
   "cfg": {
    "five_second": {
     "rendered": {
-     "result": "bench/five-second.json"
+     "result": "docs/bench/five-second.json"
     }
    }
   }
@@ -133,7 +133,7 @@
   "cfg": {
    "five_second": {
     "rendered": {
-     "result": "bench/five-second.json"
+     "result": "docs/bench/five-second.json"
     }
    }
   }

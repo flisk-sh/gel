@@ -44,8 +44,8 @@
   },
   "files": {
    "README.md": "x\n",
-   "bench/README.md": "how it is measured\n",
-   "docs/brief.json": "{\"what\":{\"value\":12.4,\"unit\":\"s\",\"measuredAt\":\"2026-11-20\",\"source\":\"bench/README.md\"},\"who\":{\"value\":0,\"measuredAt\":\"2026-11-21\",\"source\":\"https://dashboard.example.com/billing\"},\"why\":{\"value\":9,\"unit\":\"min\",\"measuredAt\":\"2026-11-18\",\"source\":\"bench/README.md\"},\"how\":{\"value\":4,\"measuredAt\":\"2026-11-20\",\"source\":\"bench/README.md#config\"},\"where\":{\"value\":212,\"measuredAt\":\"2026-11-21\",\"source\":\"https://www.npmjs.com/package/example\"},\"when\":{\"value\":0.31,\"measuredAt\":\"2026-11-15\",\"source\":\"https://analytics.example.com/day-one\"}}"
+   "docs/bench/README.md": "how it is measured\n",
+   "docs/brief.json": "{\"what\":{\"value\":12.4,\"unit\":\"s\",\"measuredAt\":\"2026-11-20\",\"source\":\"docs/bench/README.md\"},\"who\":{\"value\":0,\"measuredAt\":\"2026-11-21\",\"source\":\"https://dashboard.example.com/billing\"},\"why\":{\"value\":9,\"unit\":\"min\",\"measuredAt\":\"2026-11-18\",\"source\":\"docs/bench/README.md\"},\"how\":{\"value\":4,\"measuredAt\":\"2026-11-20\",\"source\":\"docs/bench/README.md#config\"},\"where\":{\"value\":212,\"measuredAt\":\"2026-11-21\",\"source\":\"https://www.npmjs.com/package/example\"},\"when\":{\"value\":0.31,\"measuredAt\":\"2026-11-15\",\"source\":\"https://analytics.example.com/day-one\"}}"
   }
  },
  {
@@ -92,8 +92,8 @@
   },
   "files": {
    "README.md": "x\n",
-   "bench/README.md": "how it is measured\n",
-   "docs/brief.json": "{\"what\":{\"value\":12.4,\"unit\":\"s\",\"measuredAt\":\"2026-11-20\",\"source\":\"bench/README.md\"},\"who\":{\"value\":0,\"measuredAt\":\"2026-11-21\",\"source\":\"https://dashboard.example.com/billing\"},\"why\":{\"value\":9,\"unit\":\"min\",\"measuredAt\":\"2026-11-18\",\"source\":\"bench/README.md\"},\"how\":{\"value\":4,\"measuredAt\":\"2026-11-20\",\"source\":\"bench/README.md#config\"},\"where\":{\"value\":212,\"measuredAt\":\"2026-11-21\",\"source\":\"https://www.npmjs.com/package/example\"},\"when\":{\"value\":0.31,\"measuredAt\":\"2026-11-15\",\"source\":\"https://analytics.example.com/day-one\"}}"
+   "docs/bench/README.md": "how it is measured\n",
+   "docs/brief.json": "{\"what\":{\"value\":12.4,\"unit\":\"s\",\"measuredAt\":\"2026-11-20\",\"source\":\"docs/bench/README.md\"},\"who\":{\"value\":0,\"measuredAt\":\"2026-11-21\",\"source\":\"https://dashboard.example.com/billing\"},\"why\":{\"value\":9,\"unit\":\"min\",\"measuredAt\":\"2026-11-18\",\"source\":\"docs/bench/README.md\"},\"how\":{\"value\":4,\"measuredAt\":\"2026-11-20\",\"source\":\"docs/bench/README.md#config\"},\"where\":{\"value\":212,\"measuredAt\":\"2026-11-21\",\"source\":\"https://www.npmjs.com/package/example\"},\"when\":{\"value\":0.31,\"measuredAt\":\"2026-11-15\",\"source\":\"https://analytics.example.com/day-one\"}}"
   }
  },
  {
@@ -107,7 +107,7 @@
   },
   "files": {
    "README.md": "x\n",
-   "bench/README.md": "how it is measured\n"
+   "docs/bench/README.md": "how it is measured\n"
   }
  },
  {
@@ -121,7 +121,7 @@
   },
   "files": {
    "README.md": "x\n",
-   "bench/README.md": "how it is measured\n"
+   "docs/bench/README.md": "how it is measured\n"
   }
  },
  {
@@ -136,8 +136,8 @@
      "ratio": 8,
      "better": "lower"
     },
-    "result": "bench/north-star.json",
-    "evidence": "bench/README.md"
+    "result": "docs/bench/north-star.json",
+    "evidence": "docs/bench/README.md"
    }
   },
   "ctx": {
@@ -145,7 +145,7 @@
   },
   "files": {
    "README.md": "x\n",
-   "bench/README.md": "how it is measured\n"
+   "docs/bench/README.md": "how it is measured\n"
   }
  },
  {
@@ -185,7 +185,7 @@
      "metric": "share of new users who start a stack on day one",
      "target": 0.5
     },
-    "result": "bench/brief.json",
+    "result": "docs/bench/brief.json",
     "max_age_days": 90
    }
   },
@@ -194,8 +194,8 @@
   },
   "files": {
    "README.md": "x\n",
-   "bench/README.md": "how it is measured\n",
-   "bench/brief.json": "{\"what\":{\"value\":12.4,\"unit\":\"s\",\"measuredAt\":\"2026-11-20\",\"source\":\"bench/README.md\"},\"who\":{\"value\":0,\"measuredAt\":\"2026-11-21\",\"source\":\"https://dashboard.example.com/billing\"},\"why\":{\"value\":9,\"unit\":\"min\",\"measuredAt\":\"2026-11-18\",\"source\":\"bench/README.md\"},\"how\":{\"value\":4,\"measuredAt\":\"2026-11-20\",\"source\":\"bench/README.md#config\"},\"where\":{\"value\":212,\"measuredAt\":\"2026-11-21\",\"source\":\"https://www.npmjs.com/package/example\"},\"when\":{\"value\":0.31,\"measuredAt\":\"2026-09-01\",\"source\":\"https://analytics.example.com/day-one\"}}"
+   "docs/bench/README.md": "how it is measured\n",
+   "docs/bench/brief.json": "{\"what\":{\"value\":12.4,\"unit\":\"s\",\"measuredAt\":\"2026-11-20\",\"source\":\"docs/bench/README.md\"},\"who\":{\"value\":0,\"measuredAt\":\"2026-11-21\",\"source\":\"https://dashboard.example.com/billing\"},\"why\":{\"value\":9,\"unit\":\"min\",\"measuredAt\":\"2026-11-18\",\"source\":\"docs/bench/README.md\"},\"how\":{\"value\":4,\"measuredAt\":\"2026-11-20\",\"source\":\"docs/bench/README.md#config\"},\"where\":{\"value\":212,\"measuredAt\":\"2026-11-21\",\"source\":\"https://www.npmjs.com/package/example\"},\"when\":{\"value\":0.31,\"measuredAt\":\"2026-09-01\",\"source\":\"https://analytics.example.com/day-one\"}}"
   }
  },
  {
@@ -242,8 +242,8 @@
   },
   "files": {
    "README.md": "x\n",
-   "bench/README.md": "how it is measured\n",
-   "docs/brief.json": "{\"what\":{\"value\":12.4,\"unit\":\"s\",\"measuredAt\":\"2026-11-20\",\"source\":\"bench/README.md\"},\"who\":{\"value\":0,\"measuredAt\":\"2026-11-21\",\"source\":\"https://dashboard.example.com/billing\"},\"why\":{\"value\":9,\"unit\":\"min\",\"measuredAt\":\"2026-11-18\",\"source\":\"bench/README.md\"},\"how\":{\"value\":4,\"measuredAt\":\"2026-11-20\",\"source\":\"bench/README.md#config\"},\"where\":{\"value\":0,\"measuredAt\":\"2026-11-21\",\"source\":\"https://www.npmjs.com/package/example\"},\"when\":{\"value\":0.31,\"measuredAt\":\"2026-11-15\",\"source\":\"https://analytics.example.com/day-one\"}}"
+   "docs/bench/README.md": "how it is measured\n",
+   "docs/brief.json": "{\"what\":{\"value\":12.4,\"unit\":\"s\",\"measuredAt\":\"2026-11-20\",\"source\":\"docs/bench/README.md\"},\"who\":{\"value\":0,\"measuredAt\":\"2026-11-21\",\"source\":\"https://dashboard.example.com/billing\"},\"why\":{\"value\":9,\"unit\":\"min\",\"measuredAt\":\"2026-11-18\",\"source\":\"docs/bench/README.md\"},\"how\":{\"value\":4,\"measuredAt\":\"2026-11-20\",\"source\":\"docs/bench/README.md#config\"},\"where\":{\"value\":0,\"measuredAt\":\"2026-11-21\",\"source\":\"https://www.npmjs.com/package/example\"},\"when\":{\"value\":0.31,\"measuredAt\":\"2026-11-15\",\"source\":\"https://analytics.example.com/day-one\"}}"
   }
  },
  {
@@ -258,8 +258,8 @@
      "ratio": 8,
      "better": "lower"
     },
-    "result": "bench/north-star.json",
-    "evidence": "bench/README.md"
+    "result": "docs/bench/north-star.json",
+    "evidence": "docs/bench/README.md"
    }
   },
   "ctx": {
@@ -267,7 +267,7 @@
   },
   "files": {
    "README.md": "x\n",
-   "bench/README.md": "how it is measured\n"
+   "docs/bench/README.md": "how it is measured\n"
   }
  },
  {
@@ -281,8 +281,8 @@
   },
   "files": {
    "README.md": "x\n",
-   "bench/README.md": "how it is measured\n",
-   "docs/brief.json": "{\"what\":{\"value\":12.4,\"unit\":\"s\",\"measuredAt\":\"2026-11-20\",\"source\":\"bench/README.md\"},\"who\":{\"value\":0,\"measuredAt\":\"2026-11-21\",\"source\":\"https://dashboard.example.com/billing\"},\"why\":{\"value\":9,\"unit\":\"min\",\"measuredAt\":\"2026-11-18\",\"source\":\"bench/README.md\"},\"how\":{\"value\":4,\"measuredAt\":\"2026-11-20\",\"source\":\"bench/README.md#config\"},\"where\":{\"value\":212,\"measuredAt\":\"2026-11-21\",\"source\":\"https://www.npmjs.com/package/example\"},\"when\":{\"value\":0.31,\"measuredAt\":\"2026-11-15\",\"source\":\"https://analytics.example.com/day-one\"}}"
+   "docs/bench/README.md": "how it is measured\n",
+   "docs/brief.json": "{\"what\":{\"value\":12.4,\"unit\":\"s\",\"measuredAt\":\"2026-11-20\",\"source\":\"docs/bench/README.md\"},\"who\":{\"value\":0,\"measuredAt\":\"2026-11-21\",\"source\":\"https://dashboard.example.com/billing\"},\"why\":{\"value\":9,\"unit\":\"min\",\"measuredAt\":\"2026-11-18\",\"source\":\"docs/bench/README.md\"},\"how\":{\"value\":4,\"measuredAt\":\"2026-11-20\",\"source\":\"docs/bench/README.md#config\"},\"where\":{\"value\":212,\"measuredAt\":\"2026-11-21\",\"source\":\"https://www.npmjs.com/package/example\"},\"when\":{\"value\":0.31,\"measuredAt\":\"2026-11-15\",\"source\":\"https://analytics.example.com/day-one\"}}"
   }
  },
  {
@@ -324,8 +324,8 @@
   },
   "files": {
    "README.md": "x\n",
-   "bench/README.md": "how it is measured\n",
-   "docs/brief.json": "{\"what\":{\"value\":12.4,\"unit\":\"s\",\"measuredAt\":\"2026-11-20\",\"source\":\"bench/README.md\"},\"who\":{\"value\":0,\"measuredAt\":\"2026-11-21\",\"source\":\"https://dashboard.example.com/billing\"},\"why\":{\"value\":9,\"unit\":\"min\",\"measuredAt\":\"2026-11-18\",\"source\":\"bench/README.md\"},\"how\":{\"value\":4,\"measuredAt\":\"2026-11-20\",\"source\":\"bench/README.md#config\"},\"where\":{\"value\":212,\"measuredAt\":\"2026-11-21\",\"source\":\"https://www.npmjs.com/package/example\"},\"when\":{\"value\":0.31,\"measuredAt\":\"2026-11-15\",\"source\":\"https://analytics.example.com/day-one\"}}"
+   "docs/bench/README.md": "how it is measured\n",
+   "docs/brief.json": "{\"what\":{\"value\":12.4,\"unit\":\"s\",\"measuredAt\":\"2026-11-20\",\"source\":\"docs/bench/README.md\"},\"who\":{\"value\":0,\"measuredAt\":\"2026-11-21\",\"source\":\"https://dashboard.example.com/billing\"},\"why\":{\"value\":9,\"unit\":\"min\",\"measuredAt\":\"2026-11-18\",\"source\":\"docs/bench/README.md\"},\"how\":{\"value\":4,\"measuredAt\":\"2026-11-20\",\"source\":\"docs/bench/README.md#config\"},\"where\":{\"value\":212,\"measuredAt\":\"2026-11-21\",\"source\":\"https://www.npmjs.com/package/example\"},\"when\":{\"value\":0.31,\"measuredAt\":\"2026-11-15\",\"source\":\"https://analytics.example.com/day-one\"}}"
   }
  },
  {
@@ -372,8 +372,8 @@
   },
   "files": {
    "README.md": "x\n",
-   "bench/README.md": "how it is measured\n",
-   "docs/brief.json": "{\"what\":{\"value\":12.4,\"unit\":\"s\",\"measuredAt\":\"2026-11-20\",\"source\":\"bench/README.md\"},\"who\":{\"value\":0,\"measuredAt\":\"2026-11-21\",\"source\":\"https://dashboard.example.com/billing\"},\"why\":{\"value\":9,\"unit\":\"min\",\"measuredAt\":\"2026-11-18\",\"source\":\"bench/README.md\"},\"how\":{\"value\":4,\"measuredAt\":\"2026-11-20\",\"source\":\"bench/README.md#config\"},\"where\":{\"value\":212,\"measuredAt\":\"2026-11-21\",\"source\":\"https://www.npmjs.com/package/example\"},\"when\":{\"value\":0.31,\"measuredAt\":\"2026-11-15\",\"source\":\"https://analytics.example.com/day-one\"}}"
+   "docs/bench/README.md": "how it is measured\n",
+   "docs/brief.json": "{\"what\":{\"value\":12.4,\"unit\":\"s\",\"measuredAt\":\"2026-11-20\",\"source\":\"docs/bench/README.md\"},\"who\":{\"value\":0,\"measuredAt\":\"2026-11-21\",\"source\":\"https://dashboard.example.com/billing\"},\"why\":{\"value\":9,\"unit\":\"min\",\"measuredAt\":\"2026-11-18\",\"source\":\"docs/bench/README.md\"},\"how\":{\"value\":4,\"measuredAt\":\"2026-11-20\",\"source\":\"docs/bench/README.md#config\"},\"where\":{\"value\":212,\"measuredAt\":\"2026-11-21\",\"source\":\"https://www.npmjs.com/package/example\"},\"when\":{\"value\":0.31,\"measuredAt\":\"2026-11-15\",\"source\":\"https://analytics.example.com/day-one\"}}"
   }
  },
  {
@@ -419,8 +419,8 @@
   },
   "files": {
    "README.md": "x\n",
-   "bench/README.md": "how it is measured\n",
-   "docs/brief.json": "{\"what\":{\"value\":12.4,\"unit\":\"s\",\"measuredAt\":\"2026-11-20\",\"source\":\"bench/README.md\"},\"who\":{\"value\":0,\"measuredAt\":\"2026-11-21\",\"source\":\"https://dashboard.example.com/billing\"},\"why\":{\"value\":9,\"unit\":\"min\",\"measuredAt\":\"2026-11-18\",\"source\":\"bench/README.md\"},\"how\":{\"value\":4,\"measuredAt\":\"2026-11-20\",\"source\":\"bench/README.md#config\"},\"where\":{\"value\":212,\"measuredAt\":\"2026-11-21\",\"source\":\"https://www.npmjs.com/package/example\"},\"when\":{\"value\":0.31,\"measuredAt\":\"2026-11-15\",\"source\":\"https://analytics.example.com/day-one\"}}"
+   "docs/bench/README.md": "how it is measured\n",
+   "docs/brief.json": "{\"what\":{\"value\":12.4,\"unit\":\"s\",\"measuredAt\":\"2026-11-20\",\"source\":\"docs/bench/README.md\"},\"who\":{\"value\":0,\"measuredAt\":\"2026-11-21\",\"source\":\"https://dashboard.example.com/billing\"},\"why\":{\"value\":9,\"unit\":\"min\",\"measuredAt\":\"2026-11-18\",\"source\":\"docs/bench/README.md\"},\"how\":{\"value\":4,\"measuredAt\":\"2026-11-20\",\"source\":\"docs/bench/README.md#config\"},\"where\":{\"value\":212,\"measuredAt\":\"2026-11-21\",\"source\":\"https://www.npmjs.com/package/example\"},\"when\":{\"value\":0.31,\"measuredAt\":\"2026-11-15\",\"source\":\"https://analytics.example.com/day-one\"}}"
   }
  },
  {
@@ -466,8 +466,8 @@
   },
   "files": {
    "README.md": "x\n",
-   "bench/README.md": "how it is measured\n",
-   "docs/brief.json": "{\"what\":{\"value\":12.4,\"unit\":\"s\",\"measuredAt\":\"2026-11-20\",\"source\":\"bench/README.md\"},\"who\":{\"value\":0,\"measuredAt\":\"2026-11-21\",\"source\":\"https://dashboard.example.com/billing\"},\"why\":{\"value\":9,\"unit\":\"min\",\"measuredAt\":\"2026-11-18\",\"source\":\"bench/README.md\"},\"how\":{\"value\":4,\"measuredAt\":\"2026-11-20\",\"source\":\"bench/README.md#config\"},\"where\":{\"value\":212,\"measuredAt\":\"2026-11-21\",\"source\":\"https://www.npmjs.com/package/example\"},\"when\":{\"value\":0.31,\"measuredAt\":\"2026-11-15\",\"source\":\"https://analytics.example.com/day-one\"}}"
+   "docs/bench/README.md": "how it is measured\n",
+   "docs/brief.json": "{\"what\":{\"value\":12.4,\"unit\":\"s\",\"measuredAt\":\"2026-11-20\",\"source\":\"docs/bench/README.md\"},\"who\":{\"value\":0,\"measuredAt\":\"2026-11-21\",\"source\":\"https://dashboard.example.com/billing\"},\"why\":{\"value\":9,\"unit\":\"min\",\"measuredAt\":\"2026-11-18\",\"source\":\"docs/bench/README.md\"},\"how\":{\"value\":4,\"measuredAt\":\"2026-11-20\",\"source\":\"docs/bench/README.md#config\"},\"where\":{\"value\":212,\"measuredAt\":\"2026-11-21\",\"source\":\"https://www.npmjs.com/package/example\"},\"when\":{\"value\":0.31,\"measuredAt\":\"2026-11-15\",\"source\":\"https://analytics.example.com/day-one\"}}"
   }
  },
  {
@@ -514,8 +514,8 @@
   },
   "files": {
    "README.md": "x\n",
-   "bench/README.md": "how it is measured\n",
-   "docs/brief.json": "{\"what\":{\"value\":12.4,\"unit\":\"s\",\"measuredAt\":\"2026-11-20\",\"source\":\"bench/README.md\"},\"who\":{\"value\":0,\"measuredAt\":\"2026-11-21\",\"source\":\"https://dashboard.example.com/billing\"},\"why\":{\"value\":9,\"unit\":\"min\",\"measuredAt\":\"2026-11-18\",\"source\":\"bench/README.md\"},\"how\":{\"value\":4,\"measuredAt\":\"2026-11-20\",\"source\":\"bench/README.md#config\"},\"where\":{\"value\":212,\"measuredAt\":\"2026-11-21\",\"source\":\"https://www.npmjs.com/package/example\"},\"when\":{\"value\":0.31,\"measuredAt\":\"2026-11-15\",\"source\":\"https://analytics.example.com/day-one\"}}"
+   "docs/bench/README.md": "how it is measured\n",
+   "docs/brief.json": "{\"what\":{\"value\":12.4,\"unit\":\"s\",\"measuredAt\":\"2026-11-20\",\"source\":\"docs/bench/README.md\"},\"who\":{\"value\":0,\"measuredAt\":\"2026-11-21\",\"source\":\"https://dashboard.example.com/billing\"},\"why\":{\"value\":9,\"unit\":\"min\",\"measuredAt\":\"2026-11-18\",\"source\":\"docs/bench/README.md\"},\"how\":{\"value\":4,\"measuredAt\":\"2026-11-20\",\"source\":\"docs/bench/README.md#config\"},\"where\":{\"value\":212,\"measuredAt\":\"2026-11-21\",\"source\":\"https://www.npmjs.com/package/example\"},\"when\":{\"value\":0.31,\"measuredAt\":\"2026-11-15\",\"source\":\"https://analytics.example.com/day-one\"}}"
   }
  },
  {
@@ -562,8 +562,8 @@
   },
   "files": {
    "README.md": "x\n",
-   "bench/README.md": "how it is measured\n",
-   "docs/brief.json": "{\"what\":{\"value\":12.4,\"unit\":\"s\",\"measuredAt\":\"2026-11-20\",\"source\":\"bench/README.md\"},\"who\":{\"value\":0,\"measuredAt\":\"2026-11-21\",\"source\":\"https://dashboard.example.com/billing\"},\"why\":{\"value\":9,\"unit\":\"min\",\"measuredAt\":\"2026-11-18\",\"source\":\"bench/README.md\"},\"how\":{\"value\":4,\"measuredAt\":\"2026-11-20\",\"source\":\"bench/README.md#config\"},\"where\":{\"value\":212,\"measuredAt\":\"2026-11-21\",\"source\":\"https://www.npmjs.com/package/example\"},\"when\":{\"value\":0.31,\"measuredAt\":\"2026-11-15\",\"source\":\"https://analytics.example.com/day-one\"}}"
+   "docs/bench/README.md": "how it is measured\n",
+   "docs/brief.json": "{\"what\":{\"value\":12.4,\"unit\":\"s\",\"measuredAt\":\"2026-11-20\",\"source\":\"docs/bench/README.md\"},\"who\":{\"value\":0,\"measuredAt\":\"2026-11-21\",\"source\":\"https://dashboard.example.com/billing\"},\"why\":{\"value\":9,\"unit\":\"min\",\"measuredAt\":\"2026-11-18\",\"source\":\"docs/bench/README.md\"},\"how\":{\"value\":4,\"measuredAt\":\"2026-11-20\",\"source\":\"docs/bench/README.md#config\"},\"where\":{\"value\":212,\"measuredAt\":\"2026-11-21\",\"source\":\"https://www.npmjs.com/package/example\"},\"when\":{\"value\":0.31,\"measuredAt\":\"2026-11-15\",\"source\":\"https://analytics.example.com/day-one\"}}"
   }
  },
  {
@@ -610,7 +610,7 @@
   },
   "files": {
    "README.md": "x\n",
-   "bench/README.md": "how it is measured\n"
+   "docs/bench/README.md": "how it is measured\n"
   }
  },
  {
@@ -657,7 +657,7 @@
   },
   "files": {
    "README.md": "x\n",
-   "bench/README.md": "how it is measured\n",
+   "docs/bench/README.md": "how it is measured\n",
    "docs/brief.json": "what: 12.4\n"
   }
  },
@@ -705,8 +705,8 @@
   },
   "files": {
    "README.md": "x\n",
-   "bench/README.md": "how it is measured\n",
-   "docs/brief.json": "{\"what\":{\"value\":12.4,\"unit\":\"s\",\"measuredAt\":\"2026-11-20\",\"source\":\"bench/README.md\"},\"who\":{\"value\":0,\"measuredAt\":\"2026-11-21\",\"source\":\"https://dashboard.example.com/billing\"},\"why\":{\"value\":9,\"unit\":\"min\",\"measuredAt\":\"2026-11-18\",\"source\":\"bench/README.md\"},\"how\":{\"value\":4,\"measuredAt\":\"2026-11-20\",\"source\":\"bench/README.md#config\"},\"where\":{\"value\":212,\"measuredAt\":\"2026-11-21\",\"source\":\"https://www.npmjs.com/package/example\"}}"
+   "docs/bench/README.md": "how it is measured\n",
+   "docs/brief.json": "{\"what\":{\"value\":12.4,\"unit\":\"s\",\"measuredAt\":\"2026-11-20\",\"source\":\"docs/bench/README.md\"},\"who\":{\"value\":0,\"measuredAt\":\"2026-11-21\",\"source\":\"https://dashboard.example.com/billing\"},\"why\":{\"value\":9,\"unit\":\"min\",\"measuredAt\":\"2026-11-18\",\"source\":\"docs/bench/README.md\"},\"how\":{\"value\":4,\"measuredAt\":\"2026-11-20\",\"source\":\"docs/bench/README.md#config\"},\"where\":{\"value\":212,\"measuredAt\":\"2026-11-21\",\"source\":\"https://www.npmjs.com/package/example\"}}"
   }
  },
  {
@@ -753,8 +753,8 @@
   },
   "files": {
    "README.md": "x\n",
-   "bench/README.md": "how it is measured\n",
-   "docs/brief.json": "{\"what\":{\"value\":12.4,\"unit\":\"s\",\"measuredAt\":\"2026-11-20\",\"source\":\"bench/README.md\"},\"who\":{\"value\":\"a few\",\"measuredAt\":\"2026-11-21\",\"source\":\"https://dashboard.example.com/billing\"},\"why\":{\"value\":9,\"unit\":\"min\",\"measuredAt\":\"2026-11-18\",\"source\":\"bench/README.md\"},\"how\":{\"value\":4,\"measuredAt\":\"2026-11-20\",\"source\":\"bench/README.md#config\"},\"where\":{\"value\":212,\"measuredAt\":\"2026-11-21\",\"source\":\"https://www.npmjs.com/package/example\"},\"when\":{\"value\":0.31,\"measuredAt\":\"2026-11-15\",\"source\":\"https://analytics.example.com/day-one\"}}"
+   "docs/bench/README.md": "how it is measured\n",
+   "docs/brief.json": "{\"what\":{\"value\":12.4,\"unit\":\"s\",\"measuredAt\":\"2026-11-20\",\"source\":\"docs/bench/README.md\"},\"who\":{\"value\":\"a few\",\"measuredAt\":\"2026-11-21\",\"source\":\"https://dashboard.example.com/billing\"},\"why\":{\"value\":9,\"unit\":\"min\",\"measuredAt\":\"2026-11-18\",\"source\":\"docs/bench/README.md\"},\"how\":{\"value\":4,\"measuredAt\":\"2026-11-20\",\"source\":\"docs/bench/README.md#config\"},\"where\":{\"value\":212,\"measuredAt\":\"2026-11-21\",\"source\":\"https://www.npmjs.com/package/example\"},\"when\":{\"value\":0.31,\"measuredAt\":\"2026-11-15\",\"source\":\"https://analytics.example.com/day-one\"}}"
   }
  },
  {
@@ -801,8 +801,8 @@
   },
   "files": {
    "README.md": "x\n",
-   "bench/README.md": "how it is measured\n",
-   "docs/brief.json": "{\"what\":{\"value\":12.4,\"unit\":\"s\",\"source\":\"bench/README.md\"},\"who\":{\"value\":0,\"measuredAt\":\"2026-11-21\",\"source\":\"https://dashboard.example.com/billing\"},\"why\":{\"value\":9,\"unit\":\"min\",\"measuredAt\":\"2026-11-18\",\"source\":\"bench/README.md\"},\"how\":{\"value\":4,\"measuredAt\":\"2026-11-20\",\"source\":\"bench/README.md#config\"},\"where\":{\"value\":212,\"measuredAt\":\"2026-11-21\",\"source\":\"https://www.npmjs.com/package/example\"},\"when\":{\"value\":0.31,\"measuredAt\":\"2026-11-15\",\"source\":\"https://analytics.example.com/day-one\"}}"
+   "docs/bench/README.md": "how it is measured\n",
+   "docs/brief.json": "{\"what\":{\"value\":12.4,\"unit\":\"s\",\"source\":\"docs/bench/README.md\"},\"who\":{\"value\":0,\"measuredAt\":\"2026-11-21\",\"source\":\"https://dashboard.example.com/billing\"},\"why\":{\"value\":9,\"unit\":\"min\",\"measuredAt\":\"2026-11-18\",\"source\":\"docs/bench/README.md\"},\"how\":{\"value\":4,\"measuredAt\":\"2026-11-20\",\"source\":\"docs/bench/README.md#config\"},\"where\":{\"value\":212,\"measuredAt\":\"2026-11-21\",\"source\":\"https://www.npmjs.com/package/example\"},\"when\":{\"value\":0.31,\"measuredAt\":\"2026-11-15\",\"source\":\"https://analytics.example.com/day-one\"}}"
   }
  },
  {
@@ -849,8 +849,8 @@
   },
   "files": {
    "README.md": "x\n",
-   "bench/README.md": "how it is measured\n",
-   "docs/brief.json": "{\"what\":{\"value\":12.4,\"unit\":\"s\",\"measuredAt\":\"2026-11-20\",\"source\":\"bench/README.md\"},\"who\":{\"value\":0,\"measuredAt\":\"2026-11-21\",\"source\":\"https://dashboard.example.com/billing\"},\"why\":{\"value\":9,\"unit\":\"min\",\"measuredAt\":\"2026-11-18\",\"source\":\"bench/README.md\"},\"how\":{\"value\":4,\"measuredAt\":\"2026-11-20\",\"source\":\"bench/README.md#config\"},\"where\":{\"value\":212,\"measuredAt\":\"2026-09-23\",\"source\":\"https://www.npmjs.com/package/example\"},\"when\":{\"value\":0.31,\"measuredAt\":\"2026-11-15\",\"source\":\"https://analytics.example.com/day-one\"}}"
+   "docs/bench/README.md": "how it is measured\n",
+   "docs/brief.json": "{\"what\":{\"value\":12.4,\"unit\":\"s\",\"measuredAt\":\"2026-11-20\",\"source\":\"docs/bench/README.md\"},\"who\":{\"value\":0,\"measuredAt\":\"2026-11-21\",\"source\":\"https://dashboard.example.com/billing\"},\"why\":{\"value\":9,\"unit\":\"min\",\"measuredAt\":\"2026-11-18\",\"source\":\"docs/bench/README.md\"},\"how\":{\"value\":4,\"measuredAt\":\"2026-11-20\",\"source\":\"docs/bench/README.md#config\"},\"where\":{\"value\":212,\"measuredAt\":\"2026-09-23\",\"source\":\"https://www.npmjs.com/package/example\"},\"when\":{\"value\":0.31,\"measuredAt\":\"2026-11-15\",\"source\":\"https://analytics.example.com/day-one\"}}"
   }
  },
  {
@@ -897,8 +897,8 @@
   },
   "files": {
    "README.md": "x\n",
-   "bench/README.md": "how it is measured\n",
-   "docs/brief.json": "{\"what\":{\"value\":12.4,\"unit\":\"s\",\"measuredAt\":\"2026-11-20\",\"source\":\"bench/README.md\"},\"who\":{\"value\":0,\"measuredAt\":\"2026-11-21\"},\"why\":{\"value\":9,\"unit\":\"min\",\"measuredAt\":\"2026-11-18\",\"source\":\"bench/README.md\"},\"how\":{\"value\":4,\"measuredAt\":\"2026-11-20\",\"source\":\"bench/README.md#config\"},\"where\":{\"value\":212,\"measuredAt\":\"2026-11-21\",\"source\":\"https://www.npmjs.com/package/example\"},\"when\":{\"value\":0.31,\"measuredAt\":\"2026-11-15\",\"source\":\"https://analytics.example.com/day-one\"}}"
+   "docs/bench/README.md": "how it is measured\n",
+   "docs/brief.json": "{\"what\":{\"value\":12.4,\"unit\":\"s\",\"measuredAt\":\"2026-11-20\",\"source\":\"docs/bench/README.md\"},\"who\":{\"value\":0,\"measuredAt\":\"2026-11-21\"},\"why\":{\"value\":9,\"unit\":\"min\",\"measuredAt\":\"2026-11-18\",\"source\":\"docs/bench/README.md\"},\"how\":{\"value\":4,\"measuredAt\":\"2026-11-20\",\"source\":\"docs/bench/README.md#config\"},\"where\":{\"value\":212,\"measuredAt\":\"2026-11-21\",\"source\":\"https://www.npmjs.com/package/example\"},\"when\":{\"value\":0.31,\"measuredAt\":\"2026-11-15\",\"source\":\"https://analytics.example.com/day-one\"}}"
   }
  },
  {
@@ -945,8 +945,8 @@
   },
   "files": {
    "README.md": "x\n",
-   "bench/README.md": "how it is measured\n",
-   "docs/brief.json": "{\"what\":{\"value\":12.4,\"unit\":\"s\",\"measuredAt\":\"2026-11-20\",\"source\":\"bench/missing.md\"},\"who\":{\"value\":0,\"measuredAt\":\"2026-11-21\",\"source\":\"https://dashboard.example.com/billing\"},\"why\":{\"value\":9,\"unit\":\"min\",\"measuredAt\":\"2026-11-18\",\"source\":\"bench/README.md\"},\"how\":{\"value\":4,\"measuredAt\":\"2026-11-20\",\"source\":\"bench/README.md#config\"},\"where\":{\"value\":212,\"measuredAt\":\"2026-11-21\",\"source\":\"https://www.npmjs.com/package/example\"},\"when\":{\"value\":0.31,\"measuredAt\":\"2026-11-15\",\"source\":\"https://analytics.example.com/day-one\"}}"
+   "docs/bench/README.md": "how it is measured\n",
+   "docs/brief.json": "{\"what\":{\"value\":12.4,\"unit\":\"s\",\"measuredAt\":\"2026-11-20\",\"source\":\"docs/bench/missing.md\"},\"who\":{\"value\":0,\"measuredAt\":\"2026-11-21\",\"source\":\"https://dashboard.example.com/billing\"},\"why\":{\"value\":9,\"unit\":\"min\",\"measuredAt\":\"2026-11-18\",\"source\":\"docs/bench/README.md\"},\"how\":{\"value\":4,\"measuredAt\":\"2026-11-20\",\"source\":\"docs/bench/README.md#config\"},\"where\":{\"value\":212,\"measuredAt\":\"2026-11-21\",\"source\":\"https://www.npmjs.com/package/example\"},\"when\":{\"value\":0.31,\"measuredAt\":\"2026-11-15\",\"source\":\"https://analytics.example.com/day-one\"}}"
   }
  },
  {
@@ -993,8 +993,8 @@
   },
   "files": {
    "README.md": "x\n",
-   "bench/README.md": "how it is measured\n",
-   "docs/brief.json": "{\"what\":{\"value\":12.4,\"unit\":\"s\",\"measuredAt\":\"2026-11-20\",\"source\":\"bench/README.md\"},\"who\":{\"value\":0,\"measuredAt\":\"2026-11-21\",\"source\":\"https://dashboard.example.com/billing\"},\"why\":{\"value\":9,\"unit\":\"min\",\"measuredAt\":\"2026-11-18\",\"source\":\"bench/README.md\"},\"how\":{\"value\":4,\"measuredAt\":\"2026-11-20\",\"source\":\"bench/README.md#config\"},\"where\":{\"value\":212,\"measuredAt\":\"2026-11-21\",\"source\":\"https://www.npmjs.com/package/example\"},\"when\":{\"value\":0.31,\"measuredAt\":\"2026-11-15\",\"source\":\"https://analytics.example.com/day-one\"}}"
+   "docs/bench/README.md": "how it is measured\n",
+   "docs/brief.json": "{\"what\":{\"value\":12.4,\"unit\":\"s\",\"measuredAt\":\"2026-11-20\",\"source\":\"docs/bench/README.md\"},\"who\":{\"value\":0,\"measuredAt\":\"2026-11-21\",\"source\":\"https://dashboard.example.com/billing\"},\"why\":{\"value\":9,\"unit\":\"min\",\"measuredAt\":\"2026-11-18\",\"source\":\"docs/bench/README.md\"},\"how\":{\"value\":4,\"measuredAt\":\"2026-11-20\",\"source\":\"docs/bench/README.md#config\"},\"where\":{\"value\":212,\"measuredAt\":\"2026-11-21\",\"source\":\"https://www.npmjs.com/package/example\"},\"when\":{\"value\":0.31,\"measuredAt\":\"2026-11-15\",\"source\":\"https://analytics.example.com/day-one\"}}"
   }
  }
 ]

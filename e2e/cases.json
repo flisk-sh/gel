@@ -298,7 +298,7 @@
     },
     "result": "docs/north-star/result.json",
     "evidence": "docs/north-star/README.md",
-    "measure": "node bench/north-star.mjs --work ~/.gel-bench-work",
+    "measure": "node docs/bench/north-star.mjs --work ~/.gel-bench-work",
     "max_age_days": 90
    }
   },

@@ -4,14 +4,15 @@
 //            every list named in `capabilities` has a handler; both the 2026-07-28 `server/discover` and the legacy `initialize`
 //            are answered. Skipped where the repo depends on an MCP SDK server package, which answers the handshake itself.
 //   probe:   traffic cannot be judged from source, so the guard reads a MEASUREMENT written by
-//            `gel mcp-probe --url https://host/mcp --write bench/mcp-probe.json` (it connects as a scanner does):
+//            `gel mcp-probe --url https://host/mcp --write docs/bench/mcp-probe.json` (it connects as a scanner does):
 //   "mcp_server": {
 //     "url": "https://host/mcp",          // the live endpoint; with it the probe file is required
-//     "result": "bench/mcp-probe.json",   // optional, default bench/mcp-probe.json
+//     "result": "docs/bench/mcp-probe.json",   // optional, default docs/bench/mcp-probe.json
 //     "max_age_days": 7,                  // optional, default 7
 //     "min_description": 20               // optional, default 20
 //   }
 // It applies when docs/gel.json has "mcp_server", or when a source file routes /mcp. An archived repo needs nothing.
+import { benchFile } from "../../lib/bench-dir.mjs";
 export const name = "mcp-server";
 
 const SOURCE = /\.(m?[jt]s|[jt]sx)$/;
@@ -104,10 +105,10 @@ export function run({ cfg, files, read, ctx }) {
   // --- probe ---
   const at = (message) => add("docs/gel.json", 0, message);
   if (!declared || typeof c.url !== "string" || !c.url) {
-    at(`${routeFile ?? "this repo"} serves MCP but docs/gel.json has no "mcp_server": {"url": "https://host/mcp"}: add it and commit \`gel mcp-probe --url <it> --write bench/mcp-probe.json\``);
+    at(`${routeFile ?? "this repo"} serves MCP but docs/gel.json has no "mcp_server": {"url": "https://host/mcp"}: add it and commit \`gel mcp-probe --url <it> --write docs/bench/mcp-probe.json\``);
     return { pass: false, findings };
   }
-  const resultFile = typeof c.result === "string" && c.result.trim() ? c.result.trim() : "bench/mcp-probe.json";
+  const resultFile = benchFile(typeof c.result === "string" && c.result.trim() ? c.result.trim() : "docs/bench/mcp-probe.json", list);
   const raw = list.includes(resultFile) ? read?.(resultFile) : null;
   if (raw == null) { at(`"${resultFile}" is missing: run \`gel mcp-probe --url ${c.url} --write ${resultFile}\` and commit it`); return { pass: false, findings }; }
   let r;

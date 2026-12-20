@@ -1,7 +1,7 @@
 # Nightly meta-eval: is GEL itself still right?
 # 1. every guard against its labelled cases (recall, precision, false blocks)
 # 2. the bench on 30 pinned public repos, clean and planted
-# 3. the ratchet: fail when the bench is worse than bench/baseline.json
+# 3. the ratchet: fail when the bench is worse than docs/bench/baseline.json
 # A change to the baseline or to any cases.json is lane C: a person approves it, the loop never does.
 name: Meta-eval
 on:
@@ -30,9 +30,9 @@ jobs:
       - name: Evals on this repo (layer 1, report only)
         run: node bin/gel.mjs eval --record "$RUNNER_TEMP/eval-record.jsonl" | tee -a "$GITHUB_STEP_SUMMARY"
       - name: Bench on 30 public repos
-        run: node bench/run.mjs --out "$RUNNER_TEMP/results.json"
+        run: node docs/bench/run.mjs --out "$RUNNER_TEMP/results.json"
       - name: Not worse than the baseline
-        run: node bench/check.mjs --results "$RUNNER_TEMP/results.json"
+        run: node docs/bench/check.mjs --results "$RUNNER_TEMP/results.json"
       - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
         if: always()
         with:

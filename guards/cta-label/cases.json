@@ -148,12 +148,12 @@
   "name": "rendered good",
   "label": "good",
   "files": {
-   "bench/five-second.json": "{\"measuredAt\": \"2026-11-01T00:00:00Z\", \"entries\": [{\"page\": \"https://x.example/\", \"width\": 375, \"height\": 812, \"html\": \"<h1>Chat free</h1><p>Ask anything.</p><a>Start free with GitHub</a>\"}]}"
+   "docs/bench/five-second.json": "{\"measuredAt\": \"2026-11-01T00:00:00Z\", \"entries\": [{\"page\": \"https://x.example/\", \"width\": 375, \"height\": 812, \"html\": \"<h1>Chat free</h1><p>Ask anything.</p><a>Start free with GitHub</a>\"}]}"
   },
   "cfg": {
    "five_second": {
     "rendered": {
-     "result": "bench/five-second.json"
+     "result": "docs/bench/five-second.json"
     }
    }
   }
@@ -162,12 +162,12 @@
   "name": "rendered sign in only",
   "label": "bad",
   "files": {
-   "bench/five-second.json": "{\"measuredAt\": \"2026-11-01T00:00:00Z\", \"entries\": [{\"page\": \"https://x.example/\", \"width\": 375, \"height\": 812, \"html\": \"<h1>Chat free</h1><p>Ask anything.</p><button>Sign in with GitHub</button>\"}]}"
+   "docs/bench/five-second.json": "{\"measuredAt\": \"2026-11-01T00:00:00Z\", \"entries\": [{\"page\": \"https://x.example/\", \"width\": 375, \"height\": 812, \"html\": \"<h1>Chat free</h1><p>Ask anything.</p><button>Sign in with GitHub</button>\"}]}"
   },
   "cfg": {
    "five_second": {
     "rendered": {
-     "result": "bench/five-second.json"
+     "result": "docs/bench/five-second.json"
     }
    }
   }
@@ -179,7 +179,7 @@
   "cfg": {
    "five_second": {
     "rendered": {
-     "result": "bench/five-second.json"
+     "result": "docs/bench/five-second.json"
     }
    }
   }

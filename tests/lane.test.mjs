@@ -27,5 +27,5 @@ test("no config: only the default-block guards block", () => {
   for (const [g, v] of Object.entries(cfg.guards)) assert.equal(v, DEFAULT_BLOCK.includes(g) ? "block" : "report", g);
 });
 test("labels, guard cases and the bench baseline are lane C: the loop cannot grade itself", () => {
-  for (const f of ["docs/gel-labels.json", "guards/secret-scan/cases.json", "bench/baseline.json"]) assert.equal(pickLane([f]).lane, "C", f);
+  for (const f of ["docs/gel-labels.json", "guards/secret-scan/cases.json", "docs/bench/baseline.json"]) assert.equal(pickLane([f]).lane, "C", f);
 });

@@ -8,7 +8,7 @@
 //     "why":   { ... }, "how": { ... }, "where": { ... }, "when": { ... }
 //   }
 // and the result file holds one measured number per question, each with its date and where it came from:
-//   { "what": { "value": 12.4, "unit": "s", "measuredAt": "2026-11-20", "source": "bench/README.md" }, "who": { "value": 0, ... }, ... }
+//   { "what": { "value": 12.4, "unit": "s", "measuredAt": "2026-11-20", "source": "docs/bench/README.md" }, "who": { "value": 0, ... }, ... }
 // It applies to a repo whose docs/gel.json has "brief" or a "north_star" (a repo that names a headline number is a product).
 // Missing answer, answer with no target, no number, number with no source, or a stale number = finding. A target that is
 // not met yet is NOT a finding: zero paying teams is an honest number. `gel brief` prints which targets are met.
@@ -42,7 +42,7 @@ export function briefRows({ cfg, files, read, ctx }) {
   const now = ctx?.now ? Date.parse(ctx.now) : Date.now();
   const raw = (files ?? []).includes(resultFile) ? read?.(resultFile) : null;
   let result = null, resultProblem = null;
-  if (raw == null) resultProblem = `"${resultFile}" is not in the repo: write the six measured numbers there ({"what": {"value": 12.4, "measuredAt": "2026-11-20", "source": "bench/README.md"}, ...})`;
+  if (raw == null) resultProblem = `"${resultFile}" is not in the repo: write the six measured numbers there ({"what": {"value": 12.4, "measuredAt": "2026-11-20", "source": "docs/bench/README.md"}, ...})`;
   else { try { result = JSON.parse(raw); } catch { resultProblem = `${resultFile} is not valid JSON`; } }
   if (result != null && !obj(result)) { result = null; resultProblem = `${resultFile} must be an object with one entry per question`; }
 

@@ -1,5 +1,6 @@
 import { readText } from "../../lib/fs.mjs";
 import { dirname, posix } from "node:path";
+import { benchFile } from "../../lib/bench-dir.mjs";
 
 export const name = "next-cta";
 // A page has one most likely next action, and the visitor should see it at once. The page marks it with the attribute
@@ -7,7 +8,7 @@ export const name = "next-cta";
 // border. Offline, no browser. Fails when: nothing is marked, more than one thing is, the marked element lacks the class,
 // it is not the first link, button or input after the first <h1> (so the page cannot mark the wrong thing), or the page
 // defines no CSS for the class (an animation plus a prefers-reduced-motion rule). Copy the recipe from docs/next-cta.css.
-// Tune in docs/gel.json: "next_cta": { "pages": [...], "class": "next-cta", "rendered": { "result": "bench/five-second.json" } }.
+// Tune in docs/gel.json: "next_cta": { "pages": [...], "class": "next-cta", "rendered": { "result": "docs/bench/five-second.json" } }.
 // A page with no <h1> stays silent here (five-second-test reports it).
 const PAGES = ["index.html", "public/index.html", "docs/index.html", "site/index.html"];
 const strip = (html) => html.replace(/<!--[\s\S]*?-->/g, " ").replace(/<script[\s\S]*?<\/script>|<style[\s\S]*?<\/style>/gi, (m) => " ".repeat(m.length));
@@ -102,11 +103,11 @@ export function run({ root, files, cfg, read, ctx }) {
     const at = (message) => findings.push({ file: f, line: 1, message: `next-cta: ${message}` });
     if (checkMarkup(html, at, { cls }) !== null) checkCss(pageCss(html, f, files, rd), at, { cls });
   }
-  // Pages drawn by script: the DOM measurement five-second-test writes (bench/five-second.json). The markup rules apply;
+  // Pages drawn by script: the DOM measurement five-second-test writes (docs/bench/five-second.json). The markup rules apply;
   // the CSS rule does not (the stylesheet is not in the measurement). A missing or malformed file is five-second-test's finding.
   const r = c.rendered;
   if (r != null && typeof r === "object") {
-    const file = typeof r.result === "string" && r.result.trim() ? r.result.trim() : "bench/five-second.json";
+    const file = benchFile(typeof r.result === "string" && r.result.trim() ? r.result.trim() : "docs/bench/five-second.json", files);
     const raw = files.includes(file) ? rd(file) : null;
     let m = null;
     try { m = raw == null ? null : JSON.parse(raw); } catch { m = null; }

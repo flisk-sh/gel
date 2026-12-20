@@ -70,7 +70,7 @@ if (isMain) {
       if (verdict === "wait") { log(`- ${pr.url}: waiting (deploy ${deploy})`); continue; }
       const cfg = JSON.parse(fileAt(repo, "docs/gel.json", sha) ?? "{}");
       const url = cfg.mcp_server?.url;
-      const resultFile = cfg.mcp_server?.result ?? "bench/mcp-probe.json";
+      const resultFile = cfg.mcp_server?.result ?? "docs/bench/mcp-probe.json";
       const before = JSON.parse(fileAt(repo, resultFile, sha) ?? "{}");
       let found = [];
       let live = null;

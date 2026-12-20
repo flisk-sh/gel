@@ -64,9 +64,9 @@ test("fixMcp probes a stale server, drops a dead capability and writes tool text
     "README.md": "# pin-check\nChecks GitHub Actions pins.\n",
     "src/worker.ts": 'if (url.pathname === "/mcp") {}\nswitch (m) { case "initialize": return ok({ capabilities: { tools: {}, resources: {} } }); case "server/discover": break; case "tools/list": break; }\n',
     "src/tools.ts": 'export const T = {\n  name: "check_actions",\n  description: "Checks.",\n  inputSchema: { type: "object" },\n};\n',
-    "bench/mcp-probe.json": JSON.stringify({ measuredAt: "2026-10-01T00:00:00Z", url: "https://x.example/mcp", steps: [] }),
+    "docs/bench/mcp-probe.json": JSON.stringify({ measuredAt: "2026-10-01T00:00:00Z", url: "https://x.example/mcp", steps: [] }),
   });
-  const files = ["README.md", "src/worker.ts", "src/tools.ts", "bench/mcp-probe.json"];
+  const files = ["README.md", "src/worker.ts", "src/tools.ts", "docs/bench/mcp-probe.json"];
   const probed = [];
   const res = await fixMcp(root, {
     cfg: { mcp_server: { url: "https://x.example/mcp" } }, files,
@@ -75,7 +75,7 @@ test("fixMcp probes a stale server, drops a dead capability and writes tool text
     describe: async () => JSON.stringify(GOOD),
   });
   assert.deepEqual(probed, ["https://x.example/mcp"]);
-  assert.deepEqual(res.files.sort(), ["bench/mcp-probe.json", "src/tools.ts", "src/worker.ts"]);
+  assert.deepEqual(res.files.sort(), ["docs/bench/mcp-probe.json", "src/tools.ts", "src/worker.ts"]);
   assert.doesNotMatch(readFileSync(join(root, "src/worker.ts"), "utf8"), /resources/);
   assert.equal(toolsIn(readFileSync(join(root, "src/tools.ts"), "utf8"))[0].description, GOOD.description);
   assert.deepEqual(res.unresolved, []);
@@ -109,12 +109,12 @@ test("withRetry waits out a rate limit or a server error, and gives up on anythi
 
 test("fixMcp probes again a fresh probe that records a legacy-only server", async () => {
   const root = mkdtempSync(join(tmpdir(), "gel-mcp-legacy-"));
-  mkdirSync(join(root, "bench"));
-  writeFileSync(join(root, "bench/mcp-probe.json"), JSON.stringify({ measuredAt: "2026-12-19T00:00:00Z", url: "https://x.example/mcp", ok: true, protocol: { modern: false, legacy: true } }));
+  mkdirSync(join(root, "docs", "bench"), { recursive: true });
+  writeFileSync(join(root, "docs/bench/mcp-probe.json"), JSON.stringify({ measuredAt: "2026-12-19T00:00:00Z", url: "https://x.example/mcp", ok: true, protocol: { modern: false, legacy: true } }));
   const probed = [];
   await fixMcp(root, {
     cfg: { mcp_server: { url: "https://x.example/mcp" } },
-    files: ["bench/mcp-probe.json"],
+    files: ["docs/bench/mcp-probe.json"],
     now: () => new Date("2026-12-20T00:00:00Z"),
     probeFn: async ({ url }) => { probed.push(url); return { measuredAt: "2026-12-20T00:00:00Z", url, ok: true, steps: [] }; },
   });

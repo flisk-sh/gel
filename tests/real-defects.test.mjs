@@ -189,13 +189,13 @@ test("perf takes the median of the runs and fails on a command with no number; a
   const r = repo({ "src/a.mjs": "1\n" });
   try {
     r.put({ "bench.mjs": 'import { readFileSync, writeFileSync, existsSync } from "node:fs"; const n = existsSync("n") ? +readFileSync("n") : 0; writeFileSync("n", String(n + 1)); console.log(JSON.stringify({ value: [10, 30, 20][n % 3], unit: "s" }));\n' });
-    const cfg = { perf_budget: { command: "node bench.mjs", runs: 3, baseline: "bench/perf-baseline.json" } };
+    const cfg = { perf_budget: { command: "node bench.mjs", runs: 3, baseline: "docs/bench/perf-baseline.json" } };
     const m = perf({ root: r.root, cfg });
     assert.equal(m.value, 20);
     assert.deepEqual(m.runs, [10, 30, 20]);
     assert.equal(perf({ root: r.root, cfg: { perf_budget: { command: "echo hi", runs: 1 } } }).value, null);
     const g = await loadGuard("perf-budget");
-    const files = { "bench/perf-baseline.json": '{"value": 10, "unit": "s"}' };
+    const files = { "docs/bench/perf-baseline.json": '{"value": 10, "unit": "s"}' };
     const res = await g.run({ ctx: { perf: m }, cfg, files: [], changes: [{ status: "M", file: "src/a.mjs" }], read: (f) => files[f] ?? null });
     assert.equal(res.pass, false);
     assert.match(res.findings[0].message, /slower by 100%: 20s against a baseline of 10s/);

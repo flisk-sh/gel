@@ -11,7 +11,7 @@ test("workerName reads toml and json wrangler configs", () => {
 test("benchTargets keeps repos that name an MCP URL, with their files and Worker", () => {
   const got = benchTargets([
     { repo: "flisk-sh/analytics", gelJson: JSON.stringify({ mcp_server: { url: "https://analytics.flisk.si/mcp" } }), wrangler: 'name = "analytics"' },
-    { repo: "flisk-sh/custom", gelJson: JSON.stringify({ mcp_server: { url: "https://c.flisk.si/mcp", result: "bench/probe.json" }, worker_budget: { result: "bench/usage.json" } }), wrangler: null },
+    { repo: "flisk-sh/custom", gelJson: JSON.stringify({ mcp_server: { url: "https://c.flisk.si/mcp", result: "docs/bench/probe.json" }, worker_budget: { result: "docs/bench/usage.json" } }), wrangler: null },
     { repo: "flisk-sh/no-mcp", gelJson: JSON.stringify({ mode: "block" }), wrangler: 'name = "x"' },
     { repo: "flisk-sh/old", gelJson: JSON.stringify({ status: "archived", mcp_server: { url: "https://o.flisk.si/mcp" } }), wrangler: null },
     { repo: "flisk-sh/plain-http", gelJson: JSON.stringify({ mcp_server: { url: "http://p.flisk.si/mcp" } }), wrangler: null },
@@ -19,8 +19,8 @@ test("benchTargets keeps repos that name an MCP URL, with their files and Worker
     { repo: "flisk-sh/none", gelJson: null, wrangler: null },
   ]);
   assert.deepEqual(got, [
-    { repo: "flisk-sh/analytics", url: "https://analytics.flisk.si/mcp", probeFile: "bench/mcp-probe.json", usageFile: "bench/worker-usage.json", script: "analytics" },
-    { repo: "flisk-sh/custom", url: "https://c.flisk.si/mcp", probeFile: "bench/probe.json", usageFile: "bench/usage.json", script: "" },
+    { repo: "flisk-sh/analytics", url: "https://analytics.flisk.si/mcp", probeFile: "docs/bench/mcp-probe.json", usageFile: "docs/bench/worker-usage.json", script: "analytics" },
+    { repo: "flisk-sh/custom", url: "https://c.flisk.si/mcp", probeFile: "docs/bench/probe.json", usageFile: "docs/bench/usage.json", script: "" },
   ]);
 });
 

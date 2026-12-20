@@ -2,10 +2,11 @@
 // Checks static HTML pages for web-hygiene basics (font family count, apple-touch-icon, byte budget)
 // and optionally validates a committed site-hygiene measurement JSON (Permissions-Policy, HTTPS redirect,
 // robots.txt Cache-Control, 404 page size, /.well-known/security.txt, /llms.txt).
+import { benchFile } from "../../lib/bench-dir.mjs";
 export const name = "worker-site-hygiene";
 
 const PAGES = ["index.html", "public/index.html", "docs/index.html", "site/index.html"];
-const DEFAULT_RESULT = "bench/site-hygiene.json";
+const DEFAULT_RESULT = "docs/bench/site-hygiene.json";
 
 const countGoogleFontFamilies = (html) => {
   let count = 0;
@@ -31,7 +32,7 @@ export function run({ cfg, files, read, ctx }) {
   const declared = c != null && typeof c === "object";
   const fileList = files ?? [];
   const pages = (Array.isArray(c?.pages) ? c.pages : PAGES).filter((p) => fileList.includes(p));
-  const resultFile = typeof c?.result === "string" && c.result.trim() ? c.result.trim() : DEFAULT_RESULT;
+  const resultFile = benchFile(typeof c?.result === "string" && c.result.trim() ? c.result.trim() : DEFAULT_RESULT, fileList);
   const hasResultFile = fileList.includes(resultFile);
 
   if (!declared && pages.length === 0 && !hasResultFile) {
