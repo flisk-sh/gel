@@ -1,22 +1,6 @@
 {
-  "at": "2026-12-20T22:04:00.601Z",
+  "at": "2026-12-20T22:15:43.582Z",
   "red": [
-    {
-      "repo": "flisk-sh/flisk-sh.github.io",
-      "branch": "main",
-      "private": false,
-      "failing": [
-        "SonarCloud Code Analysis"
-      ]
-    },
-    {
-      "repo": "flisk-sh/flisk-extension-dist",
-      "branch": "main",
-      "private": true,
-      "failing": [
-        "build-test / Build and test"
-      ]
-    },
     {
       "repo": "flisk-sh/flisk-cli-extensions",
       "branch": "main",
@@ -60,6 +44,14 @@
     },
     {
       "repo": "flisk-sh/pages",
+      "branch": "main",
+      "private": false,
+      "failing": [
+        "SonarCloud Code Analysis"
+      ]
+    },
+    {
+      "repo": "flisk-sh/flisk-tools",
       "branch": "main",
       "private": false,
       "failing": [
@@ -150,5 +142,128 @@
         "SonarCloud Code Analysis"
       ]
     }
-  ]
+  ],
+  "blocked": [
+    {
+      "repo": "flisk-sh/flisk-extension-dist",
+      "checks": [
+        "build-test / Build and test"
+      ]
+    }
+  ],
+  "history": {
+    "flisk-sh/flisk-cli-extensions": {
+      "since": "2026-12-20T22:15:43.582Z",
+      "failing": [
+        "release"
+      ]
+    },
+    "flisk-sh/flisk-ecommerce-example": {
+      "since": "2026-12-20T22:15:43.582Z",
+      "failing": [
+        "storefront-build"
+      ]
+    },
+    "flisk-sh/fliskos": {
+      "since": "2026-12-20T22:15:43.582Z",
+      "failing": [
+        "SonarCloud Code Analysis",
+        "release-gate / Release gate"
+      ]
+    },
+    "flisk-sh/flisk-service-definitions": {
+      "since": "2026-12-20T22:15:43.582Z",
+      "failing": [
+        "SonarCloud Code Analysis"
+      ]
+    },
+    "flisk-sh/flisk-template-launch": {
+      "since": "2026-12-20T22:15:43.582Z",
+      "failing": [
+        "Dependabot"
+      ]
+    },
+    "flisk-sh/pages": {
+      "since": "2026-12-20T22:15:43.582Z",
+      "failing": [
+        "SonarCloud Code Analysis"
+      ]
+    },
+    "flisk-sh/flisk-marketplaces": {
+      "since": "2026-12-20T22:15:43.582Z",
+      "failing": [
+        "SonarCloud Code Analysis"
+      ]
+    },
+    "flisk-sh/flisk-tools": {
+      "since": "2026-12-20T22:15:43.582Z",
+      "failing": [
+        "SonarCloud Code Analysis"
+      ]
+    },
+    "flisk-sh/flisk-model": {
+      "since": "2026-12-20T22:15:43.582Z",
+      "failing": [
+        "gel / GEL guards"
+      ]
+    },
+    "flisk-sh/run-my-agents": {
+      "since": "2026-12-20T22:15:43.582Z",
+      "failing": [
+        "Mac app compiles",
+        "Board",
+        "Web",
+        "deploy / Deploy"
+      ]
+    },
+    "flisk-sh/host": {
+      "since": "2026-12-20T22:15:43.582Z",
+      "failing": [
+        "SonarCloud Code Analysis"
+      ]
+    },
+    "flisk-sh/gel": {
+      "since": "2026-12-20T22:15:43.582Z",
+      "failing": [
+        "SonarCloud Code Analysis"
+      ]
+    },
+    "flisk-sh/bot": {
+      "since": "2026-12-20T22:15:43.582Z",
+      "failing": [
+        "SonarCloud Code Analysis",
+        "deploy / Deploy"
+      ]
+    },
+    "flisk-sh/failedci2claude": {
+      "since": "2026-12-20T22:15:43.582Z",
+      "failing": [
+        "SonarCloud Code Analysis"
+      ]
+    },
+    "flisk-sh/cogito": {
+      "since": "2026-12-20T22:15:43.582Z",
+      "failing": [
+        "SonarCloud Code Analysis"
+      ]
+    },
+    "flisk-sh/connectors": {
+      "since": "2026-12-20T22:15:43.582Z",
+      "failing": [
+        "SonarCloud Code Analysis"
+      ]
+    },
+    "flisk-sh/videos": {
+      "since": "2026-12-20T22:15:43.582Z",
+      "failing": [
+        "SonarCloud Code Analysis"
+      ]
+    },
+    "flisk-sh/code": {
+      "since": "2026-12-20T22:15:43.582Z",
+      "failing": [
+        "SonarCloud Code Analysis"
+      ]
+    }
+  }
 }
