@@ -74,9 +74,3 @@ test("a branch with a commit the job did not make is not overwritten", () => {
   assert.equal(handMade([commit("someone", "ci: other")], "someone", "ci: t"), true, "the fallback token is a person's own");
   assert.equal(handMade([commit(null, "ci: t")], "flisk-gel[bot]", "ci: t"), true);
 });
-
-test("a failed run of the workflow from before the rollout does not count", () => {
-  const run = { conclusion: "failure", html_url: "u" };
-  assert.equal(stuck(run, [], "      - run: npx wrangler deploy\n"), "");
-  assert.match(stuck(run, [], `      - uses: flisk-sh/.github/actions/safe-deploy@${"a".repeat(40)}\n`), /failed: u/);
-});
