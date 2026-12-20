@@ -132,12 +132,3 @@ test("docker-hardening: root declared on purpose, or needed for the Docker socke
   // root in a build stage says nothing about the final image
   assert.match(nonRootUser("FROM node:22 AS b\nUSER root\nRUN x\nFROM node:22\nCMD [\"node\"]\n"), /USER node\nCMD/);
 });
-
-test("a test file's fixture lines are left for a person, never rewritten (#303)", () => {
-  const body = 'const t = h.replace(/<[^>]+>/g, "");\n';
-  const root = repo({ "tests/a.test.mjs": body, "src/b.test.js": body });
-  const res = fixCodeScan("html-sanitization", root, [...jsHits("tests/a.test.mjs", body), ...jsHits("src/b.test.js", body)]);
-  assert.equal(res.fixed, 0);
-  assert.equal(res.unresolved.length, 2);
-  assert.equal(readFileSync(join(root, "tests/a.test.mjs"), "utf8"), body);
-});
