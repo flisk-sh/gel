@@ -1,0 +1,37 @@
+# Builds gel.flisk.si from the guard list and scores, and deploys it. The token comes from flisk-sh/secrets (target gel-site).
+name: Deploy site
+
+on:
+  push:
+    branches: [main]
+    paths: ["site/**", "lib/guards.mjs", "scores.json", ".github/workflows/site-deploy.yml"]
+  workflow_dispatch:
+  # The rotator starts this after it stores a new token, and goes red if it fails (flisk-sh/secrets ADR-0028).
+  repository_dispatch:
+    types: [deploy-token-rotated]
+
+permissions:
+  contents: read
+
+concurrency:
+  group: site-deploy
+  cancel-in-progress: false
+
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - name: Build
+        run: node site/build.mjs
+      - name: Deploy
+        env:
+          CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+          CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
+        run: |
+          [ -n "$CLOUDFLARE_API_TOKEN" ] || { echo "::error::No CLOUDFLARE_API_TOKEN. See https://github.com/flisk-sh/secrets/blob/main/AGENTS.md"; exit 1; }
+          cd site
+          npx --yes wrangler@4 deploy
