@@ -26,7 +26,7 @@ export const stripMd = (s) =>
   String(s ?? "")
     .replace(/`([^`]*)`/g, "$1")
     .replace(/\[([^\]]*)\]\([^)]*\)/g, "$1")
-    .replace(/<[^>]+>/g, "")
+    .split("<").map((part, i) => (!i ? part : /^[\s\d=-]/.test(part) ? "<" + part : part.slice(part.indexOf(">") + 1))).join("")
     .replace(/[*_#>]/g, "")
     .replace(/\s+/g, " ")
     .trim();
