@@ -31,6 +31,7 @@ test("USER goes before CMD in the final stage, only for images with a known user
   assert.match(nonRootUser("FROM node:22 AS b\nRUN x\nFROM node:22-slim\nENTRYPOINT [\"node\"]\n"), /USER node\nENTRYPOINT/);
   assert.equal(nonRootUser("FROM python:3.12\nCMD [\"python\"]\n"), null);
   assert.equal(nonRootUser("FROM node:22\nRUN a\n"), null, "no CMD: nowhere safe to put it");
+  assert.equal(nonRootUser("FROM oven/bun:1.4\nUSER 0\nENTRYPOINT [\"flisk\"]\n"), null, "root on purpose stays");
 });
 
 test("a backslash escape gets the backslash escaped first; other escapes are left alone", () => {
@@ -48,12 +49,16 @@ test("startsWith a bare origin gets a slash; includes and endsWith are left for 
 test("a one-pass tag strip becomes a split with no regex, and no < can come out", () => {
   for (const re of ["/<[^>]+>/g", "/<[^>]+>|</g"]) {
     const fixed = stripEveryTag(`const t = s.replace(${re}, "");`);
-    assert.equal(fixed, 'const t = s.split("<").map((part, i) => (i ? part.slice(part.indexOf(">") + 1) : part)).join("");');
+    assert.equal(fixed, 'const t = s.split("<").map((part, i) => (!i ? part : /^[\\s\\d=-]/.test(part) ? "<" + part : part.slice(part.indexOf(">") + 1))).join("");');
     assert.equal(jsHits("a.js", fixed).length, 0);
   }
   const strip = new Function("s", `return ${stripEveryTag('s.replace(/<[^>]+>/g, "")')}`);
   assert.equal(strip("a <b>bold</b> c"), "a bold c");
   assert.equal(strip("<scr<b>ipt>x<").includes("<"), false);
+  assert.equal(strip("<<b>script>x"), "script>x");
+  assert.equal(strip("Build in < 5 minutes, <= 3 and <-"), "Build in < 5 minutes, <= 3 and <-");
+  const spaced = new Function("s", `return ${stripEveryTag('s.replace(/<[^>]+>/g, " ")')}`);
+  assert.equal(spaced("a<br>b < 5"), "a b < 5");
   assert.equal(stripEveryTag('s.replace(/<[^>]+>/g, "<br>")'), null);
 });
 

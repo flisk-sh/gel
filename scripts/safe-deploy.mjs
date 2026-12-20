@@ -8,6 +8,7 @@
 import { findDeploy, siteUrl, ACTION } from "../lib/safe-deploy.mjs";
 import { skipReason } from "../lib/deploy-event.mjs";
 import { parseMax } from "../lib/bump-pin.mjs";
+import { readinessLines } from "../lib/pr-body.mjs";
 import { fleetGh, makeSettle } from "../lib/fleet-pr.mjs";
 
 const { gh, api, post, firstLine, notFound, read, apply, signoff, org, only, max } = fleetGh(process.argv.slice(2), parseMax);
@@ -31,7 +32,7 @@ const answers = async (url) => {
 };
 
 const title = "ci(gel): roll a deploy back by itself when it breaks the site";
-const bodyFor = (changes) => `The deploy now goes through [\`${ACTION}\`](https://github.com/flisk-sh/.github/blob/main/docs/adr/0001-release-and-rollback.md): it checks the live site, deploys, checks again and rolls the Worker back when the site worked before and is broken after. Nobody has to notice or run anything.\n\n${changes.map((c) => `- \`${c.path}\` checks ${c.url}`).join("\n")}\n\nThe deploy commands are unchanged. Rollback returns the Worker only, not D1, KV or R2 data. To check more than the front page, give the step a \`checks\` input. To opt out, add a \`# safe-deploy: off\` comment to the workflow.\n\nOpened by \`scripts/safe-deploy.mjs\` (the Ensure safe deploy workflow in flisk-sh/gel), which runs daily on every repo.`;
+const bodyFor = (changes) => `The deploy now goes through [\`${ACTION}\`](https://github.com/flisk-sh/.github/blob/main/docs/adr/0001-release-and-rollback.md): it checks the live site, deploys, checks again and rolls the Worker back when the site worked before and is broken after. Nobody has to notice or run anything.\n\n${changes.map((c) => `- \`${c.path}\` checks ${c.url}`).join("\n")}\n\nThe deploy commands are unchanged. Rollback returns the Worker only, not D1, KV or R2 data. To check more than the front page, give the step a \`checks\` input. To opt out, add a \`# safe-deploy: off\` comment to the workflow.\n\nOpened by \`scripts/safe-deploy.mjs\` (the Ensure safe deploy workflow in flisk-sh/gel), which runs daily on every repo.\n\n${readinessLines("mechanical CI change by GEL", `${changes.map((c) => `${c.url} answered 200`).join(", ")} when GEL wrote this PR.`)}`;
 
 const tally = { pr: 0, moved: 0, done: 0, none: 0, left: 0, auto: 0, merged: 0, waiting: 0, manual: 0, capped: 0, fail: 0 };
 const settle = makeSettle({ gh, api, post, firstLine, tally });
@@ -39,6 +40,8 @@ const settle = makeSettle({ gh, api, post, firstLine, tally });
 const repos = JSON.parse(gh("repo", "list", org, "--limit", "400", "--no-archived", "--json", "name,defaultBranchRef,isFork"))
   .filter((r) => r.defaultBranchRef?.name && !r.isFork && r.name !== ".github" && (!only || only.includes(r.name)));
 let touched = 0;
+// a job that holds deploy credentials runs only reviewed code: the last commit that changed the action, not @main
+const sha = api(`repos/${org}/.github/commits?path=actions/safe-deploy&per_page=1`)[0].sha;
 
 for (const r of repos) {
   const repo = `${org}/${r.name}`;
@@ -58,7 +61,7 @@ for (const r of repos) {
       const url = wrangler && siteUrl(wrangler);
       const why = !url ? "its Wrangler config names no custom domain" : await answers(url);
       if (why) { left.push(`${path}: ${why}`); continue; }
-      changes.push({ path, url, content: deploy.apply(url) });
+      changes.push({ path, url, content: deploy.apply(url, sha) });
     }
     for (const why of left) console.log(`left  ${repo} ${why}`);
     tally.left += left.length;
