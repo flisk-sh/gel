@@ -13,6 +13,7 @@ import { existsSync } from "node:fs";
 import { probe } from "../lib/mcp-probe.mjs";
 import { measure } from "../lib/worker-usage.mjs";
 import { benchTargets, usageFor, asFile } from "../lib/bench-refresh.mjs";
+import { signoffFor } from "../lib/credit.mjs";
 
 const argv = process.argv.slice(2);
 const opt = (k) => { const i = argv.indexOf(`--${k}`); return i >= 0 ? argv[i + 1] : undefined; };
@@ -59,7 +60,7 @@ if (cfToken && targets.some((t) => t.script)) {
 // --- one PR per repo ---
 const tally = { pr: 0, moved: 0, fail: 0, dry: 0 };
 const me = process.env.GEL_BOT_LOGIN ? api(`users/${encodeURIComponent(process.env.GEL_BOT_LOGIN)}`) : (apply ? api("user") : null);
-const signoff = me ? `\n\nSigned-off-by: ${me.name || me.login} <${me.id}+${me.login}@users.noreply.github.com>` : "";
+const signoff = me ? `\n\n${signoffFor(me)}` : "";
 for (const t of targets) {
   try {
     const files = [{ path: t.probeFile, content: asFile(await probe({ url: t.url })) }];
