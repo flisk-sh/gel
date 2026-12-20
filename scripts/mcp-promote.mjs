@@ -20,6 +20,7 @@ import { probe } from "../lib/mcp-probe.mjs";
 import { makeSettle } from "../lib/fleet-pr.mjs";
 import { findIssue, raise, resolve, revertTitle, stuckTitle } from "../lib/stuck.mjs";
 import { GUARD, CLEAN_DAYS, effectiveLevel, promotedConfig, findingsIn, cleanWeek, probeNeedsRefresh } from "../lib/mcp-promote.mjs";
+import { CO_AUTHOR } from "../lib/credit.mjs";
 
 const args = process.argv.slice(2);
 const opt = (k) => { const i = args.indexOf(`--${k}`); return i >= 0 ? args[i + 1] : undefined; };
@@ -77,7 +78,7 @@ function openPr(repo, base, branch, path, content, title, body) {
   let sha;
   try { sha = api(`repos/${repo}/contents/${path}?ref=${branch}`).sha; } catch { sha = undefined; }
   const author = process.env.GEL_BOT_LOGIN || "GEL";
-  post(`repos/${repo}/contents/${path}`, { message: `${title}\n\nSigned-off-by: ${author} <noreply@flisk.sh>`, branch, content: Buffer.from(content).toString("base64"), ...(sha && { sha }) }, "PUT");
+  post(`repos/${repo}/contents/${path}`, { message: `${title}\n\nSigned-off-by: ${author} <noreply@flisk.sh>\n${CO_AUTHOR}`, branch, content: Buffer.from(content).toString("base64"), ...(sha && { sha }) }, "PUT");
   const url = gh("pr", "create", "-R", repo, "--base", base, "--head", branch, "--title", title, "--body", body).trim();
   log(`  opened ${url}`);
   settle(repo, base, url);

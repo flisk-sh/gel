@@ -21,6 +21,7 @@ import { redBecauseOfBase } from "../lib/inherited-red.mjs";
 import { readinessLines } from "../lib/pr-body.mjs";
 import { dockerLeaveOut } from "../lib/fix-codescan.mjs";
 import { FIXERS, FIXER_NAMES, ALERT_RULES, isFixer, mcpNotSelfMerging } from "../lib/fixers.mjs";
+import { CO_AUTHOR } from "../lib/credit.mjs";
 
 // a file in the cloned repo as JSON, or null when it is missing or not JSON
 const readJson = (f) => { try { return JSON.parse(readFileSync(f, "utf8")); } catch { return null; } };
@@ -248,7 +249,7 @@ for (const repo of repos) {
       catch (e) { log(`  biome format failed: ${firstLine(e)}`); }
     }
     g("add", "--", ...report.files);
-    g("-c", "user.name=GEL autofix", "-c", "user.email=noreply@flisk.sh", "commit", "-q", "-s", "-m",
+    g("-c", "user.name=GEL autofix", "-c", "user.email=noreply@flisk.sh", "commit", "-q", "-s", "--trailer", CO_AUTHOR, "-m",
       `${title}\n\nOpened by the GEL autofix (flisk-sh/gel scripts/autofix.mjs). The ${FIXER}\nguard went from ${b} to ${a} findings and no other guard rose.`);
     // the same files as the red PR already has: pushing again would only rerun the same red checks, so say it is stuck
     if (rebuild) {

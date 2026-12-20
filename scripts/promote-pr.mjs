@@ -10,6 +10,7 @@ import { tmpdir } from "node:os";
 import { join, dirname } from "node:path";
 import { fileURLToPath } from "node:url";
 import { isPaused, budget } from "../lib/brakes.mjs";
+import { CO_AUTHOR } from "../lib/credit.mjs";
 
 const here = join(dirname(fileURLToPath(import.meta.url)), "..");
 const args = process.argv.slice(2);
@@ -52,7 +53,7 @@ if (dry) { log("Dry run: nothing written, no PR opened."); process.exit(0); }
 const g = (...a) => sh("git", ["-C", here, ...a]);
 g("checkout", "-q", "-b", BRANCH);
 g("add", "--", "docs/gel.json");
-g("-c", "user.name=GEL promote", "-c", "user.email=noreply@flisk.sh", "commit", "-q", "-s", "-m", `chore(gel): change level of ${out.changes.map((c) => c.guard).join(", ")}\n\nProposed by the GEL promote loop (scripts/promote-pr.mjs) from gel metrics advice.`);
+g("-c", "user.name=GEL promote", "-c", "user.email=noreply@flisk.sh", "commit", "-q", "-s", "--trailer", CO_AUTHOR, "-m", `chore(gel): change level of ${out.changes.map((c) => c.guard).join(", ")}\n\nProposed by the GEL promote loop (scripts/promote-pr.mjs) from gel metrics advice.`);
 // actions/checkout leaves the job's read-only GITHUB_TOKEN in git's config, and that beat GH_TOKEN: the push got a 403 on 2026-11-30.
 // Hand git the GH_TOKEN (the GEL_AUTOFIX_GITHUB_TOKEN secret) through gh instead, and drop the checkout's header for this push.
 sh("gh", ["auth", "setup-git"]);

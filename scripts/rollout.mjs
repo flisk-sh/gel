@@ -5,6 +5,7 @@ import { readFileSync } from "node:fs";
 import { execFileSync } from "node:child_process";
 import { dirname, join } from "node:path";
 import { fileURLToPath } from "node:url";
+import { CO_AUTHOR } from "../lib/credit.mjs";
 
 const here = dirname(fileURLToPath(import.meta.url));
 const apply = process.argv.includes("--apply");
@@ -34,7 +35,7 @@ for (const r of repos) {
     for (const [path, body] of [[".github/workflows/gel.yml", caller], ["docs/gel.json", cfg]]) {
       let existing = null;
       try { existing = api(`repos/${repo}/contents/${path}?ref=${BRANCH}`).sha; } catch {}
-      gh("api", "-X", "PUT", `repos/${repo}/contents/${path}`, "-f", `message=ci: add GEL guards (report only)\n\nSigned-off-by: flisk-sh <noreply@flisk.sh>`, "-f", `content=${b64(body)}`, "-f", `branch=${BRANCH}`, ...(existing ? ["-f", `sha=${existing}`] : []));
+      gh("api", "-X", "PUT", `repos/${repo}/contents/${path}`, "-f", `message=ci: add GEL guards (report only)\n\nSigned-off-by: flisk-sh <noreply@flisk.sh>\n${CO_AUTHOR}`, "-f", `content=${b64(body)}`, "-f", `branch=${BRANCH}`, ...(existing ? ["-f", `sha=${existing}`] : []));
     }
     const out = gh("pr", "create", "-R", repo, "--base", base, "--head", BRANCH, "--title", "ci: add GEL guards (report only)",
       "--body", "Adds the 10-line GEL caller and a `docs/gel.json`. Report only: nothing blocks. It runs secret scan, pinned actions, dead links and done-without-green, and writes one record per run.\n\nSee https://github.com/flisk-sh/gel");

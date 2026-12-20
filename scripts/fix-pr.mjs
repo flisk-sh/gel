@@ -12,6 +12,7 @@ import { dirname, join } from "node:path";
 import { fileURLToPath } from "node:url";
 import { isPaused } from "../lib/brakes.mjs";
 import { PR_FIXERS } from "../lib/fixers.mjs";
+import { CO_AUTHOR } from "../lib/credit.mjs";
 
 // The fixers that run offline (lib/fixers.mjs): mcp-server needs the network and a model, so only the nightly loop runs it.
 export const FIXERS = PR_FIXERS;
@@ -70,7 +71,7 @@ export function run(argv, env = process.env) {
   if (!keep.length) { log("Nothing to push: no fix lands in a file this pull request changes."); return { pushed: false, fixed: [], log: out }; }
   if (dry) { log(`Dry run: would commit ${keep.join(", ")} to ${branch}.`); return { pushed: false, fixed, keep, log: out }; }
   git("add", "--", ...keep);
-  git("-c", "user.name=GEL fix", "-c", "user.email=noreply@flisk.sh", "commit", "-q", "-s", "-m", message(fixed));
+  git("-c", "user.name=GEL fix", "-c", "user.email=noreply@flisk.sh", "commit", "-q", "-s", "--trailer", CO_AUTHOR, "-m", message(fixed));
   git("push", "-q", remote, `HEAD:refs/heads/${branch}`);
   log(`Pushed ${keep.join(", ")} to ${branch}.`);
   return { pushed: true, fixed, keep, log: out };
