@@ -1,5 +1,5 @@
 #!/usr/bin/env node
-// Checks that the default branches of flisk-sh/gel, secrets and .github still require their checks (lib/ruleset-watch.mjs).
+// Checks that the default branches of flisk-sh/gel, secrets, .github and flisk-tools still require their checks (lib/ruleset-watch.mjs).
 // Missing ones are put back when ADMIN_TOKEN can, and an issue in flisk-sh/gel says what happened. Dry run unless --apply.
 // Reads with GH_TOKEN, writes rulesets with ADMIN_TOKEN, writes the issue with ISSUES_TOKEN (the workflow's own token).
 import { execFileSync } from "node:child_process";

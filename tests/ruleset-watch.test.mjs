@@ -100,3 +100,9 @@ test("a dry run writes nothing", () => {
   assert.equal(watchOne({ ...h.deps, apply: false }), "alarm");
   assert.equal(h.log.puts.length, 0);
 });
+
+test("flisk-tools requires its build checks, so auto-merge cannot land a red Web or Worker bundle", async () => {
+  const { WATCH } = await import("../lib/ruleset-watch.mjs");
+  const ft = WATCH.find((w) => w.repo === "flisk-tools");
+  assert.deepEqual(ft?.checks, ["gel / GEL guards", "Web", "Worker bundle"]);
+});

@@ -1,4 +1,4 @@
-# Hourly: do the default branches of gel, secrets and .github still require their checks? One was saved with no rules for over
+# Hourly: do the default branches of gel, secrets, .github and flisk-tools still require their checks? One was saved with no rules for over
 # an hour (2026-12-20) and PRs merged before any check ran. Missing checks are put back when the personal token can, and an
 # issue in this repo says what happened or what is missing. See scripts/ruleset-watch.mjs. Kill switch: repository variable GEL_PAUSE=1.
 name: Ruleset watch
