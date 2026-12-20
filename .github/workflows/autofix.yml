@@ -355,7 +355,8 @@ jobs:
       - name: Open or close the crash issue
         env:
           ISSUES_TOKEN: ${{ github.token }}
-          FAILED: ${{ contains(needs.*.result, 'failure') }}
+          # a job over its timeout-minutes ends as "cancelled", not "failure": in the nightly run that counts too
+          FAILED: ${{ contains(needs.*.result, 'failure') || (github.event.schedule == '41 4 * * *' && contains(needs.*.result, 'cancelled')) }}
           NIGHTLY: ${{ github.event.schedule == '41 4 * * *' }}
           RUN: ${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}
           GH_REPO: ${{ github.repository }}
