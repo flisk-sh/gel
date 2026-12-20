@@ -6,7 +6,7 @@ People were asked to click merge on every pull request an agent opened. `gh pr m
 
 ## Decision
 
-`scripts/merge-green.mjs` runs on a schedule and squash merges `claude/*` pull requests with the flisk-gel App once every check run and status on the head commit passed. `secrets`, `gel` and `.github` are excluded, and drafts and the `hold` label keep a pull request open.
+`scripts/merge-green.mjs` runs on a schedule and squash merges `claude/*` pull requests with the flisk-gel App once every check run and status on the head commit passed. Only `secrets` is excluded (`gel` and `.github` were too until 2026-12-20, when the owner chose no manual merges over a human look at changes that reach every repository), and drafts and the `hold` label keep a pull request open.
 
 ## Alternatives
 
@@ -15,3 +15,7 @@ Auto-merge per repo (merges before tests); a workflow in every repo (needs the A
 ## Consequences
 
 A green agent pull request reaches production with no human look. GitHub runs schedules late, so it can take hours unless the workflow is dispatched. A pull request that needs a decision must be opened as a draft.
+
+## Dependabot updates
+
+The same job merges Dependabot pull requests, the backlog included, at most one per repository and ten per run, so each deploy can be traced to one update. It needs a passing test or build check no older than a week (an older one gets the base merged in first). A runtime major version, a grouped update it cannot read, and `pages` stay open.

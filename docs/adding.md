@@ -36,3 +36,7 @@ A script in `scripts/` with its logic exported for tests, and a workflow in `.gi
 ## An ADR
 
 `docs/adr/NNNN-<slug>.md` with the sections Context, Decision, Alternatives, Consequences. Write one when the choice is hard to reverse, surprising without context and had a real alternative. The `adr-required` guard asks for one on a change to `lib/fixers.mjs` or `lib/config.mjs`.
+
+## Merging
+
+The "GEL required" ruleset holds every pull request to main until `gel / GEL guards` and `selftest` pass, admins included (only a deploy key bypasses it). `gh pr merge --squash --auto` waits for them.

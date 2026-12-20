@@ -3,7 +3,7 @@ import modelsData from "./models.json" with { type: "json" };
 export const name = "model-deprecation";
 
 const SKIP_FILE = /\.(md|mdx|txt|rst|lock|svg|png|jpe?g|gif|ico|woff2?|map)$/i;
-const isTestPath = (f) => /(^|\/)(tests?|__tests__|fixtures?|__fixtures__|testdata)(\/|$)|\.(test|spec)\.[a-z0-9_-]+$/i.test(f);
+const isTestPath = (f) => /(?:(^|\/)(tests?|__tests__|fixtures?|__fixtures__|testdata)(\/|$))|(?:\.(test|spec)\.[a-z0-9_-]+$)/i.test(f);
 
 function escapeRegex(str) {
   return str.replace(/[.*+?^${}()|[\]\\]/g, "\\$&");

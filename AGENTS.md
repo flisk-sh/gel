@@ -65,13 +65,13 @@ The `Ensure deploy event` workflow (`.github/workflows/deploy-event.yml`, `scrip
 The `Merge green agent PRs` workflow (`.github/workflows/merge-green.yml`, `scripts/merge-green.mjs`, rules in `lib/merge-green.mjs`) squash merges `claude/*` pull requests across flisk-sh once every check passed. Never ask a person to merge one.
 
 - A pull request that needs a person's decision is opened as a **draft**, or labelled `hold`.
-- It never merges `secrets`, `gel` or `.github`, or a pull request from a fork.
+- It never merges `secrets`, or a pull request from a fork. It does merge `gel` and `.github`. An agent opens the pull request and leaves the merge to this job.
 - To merge at once instead of waiting for the schedule: `gh workflow run "Merge green agent PRs" -R flisk-sh/gel`.
 - `GEL_PAUSE` set to `1` stops it, as for the other fleet jobs.
 
 ## Default levels
 
-With no `mode` in `docs/gel.json`, `secret-scan`, `conflict-markers`, `public-env-secrets`, `pinned-actions`, `workflow-permissions` and `legal-pages` block (`DEFAULT_BLOCK` in `lib/config.mjs`). Every other guard reports. A repo opts out per guard with `"report"` or `"off"`.
+With no `mode` in `docs/gel.json`, `secret-scan`, `conflict-markers`, `public-env-secrets`, `pinned-actions`, `workflow-permissions`, `legal-pages` and `shared-ci` block (`DEFAULT_BLOCK` in `lib/config.mjs`). Every other guard reports. A repo opts out per guard with `"report"` or `"off"`.
 
 ## Adding a guard
 
@@ -91,11 +91,16 @@ Run the tests with real Node and check `node --version` first: in some environme
 
 ## Do not add rollback to a deploy by hand
 
-The `Ensure safe deploy` workflow (`.github/workflows/safe-deploy.yml`, `scripts/safe-deploy.mjs`, text logic in `lib/safe-deploy.mjs`) runs daily and on every change to those files. In every non-archived flisk-sh repo, the step that runs `wrangler deploy` goes through `flisk-sh/.github/actions/safe-deploy`, which checks the live site and rolls the Worker back when the deploy broke it ([ADR-0001](https://github.com/flisk-sh/.github/blob/main/docs/adr/0001-release-and-rollback.md)). One PR per repo on the branch `gel/safe-deploy`, merged when green.
+The `Ensure safe deploy` workflow (`.github/workflows/safe-deploy.yml`, `scripts/safe-deploy.mjs`, text logic in `lib/safe-deploy.mjs`) runs daily and on every change to those files. In every non-archived flisk-sh repo, the step that runs `wrangler deploy` goes through `flisk-sh/.github/actions/safe-deploy`, which checks the live site and rolls the Worker back when the deploy broke it. The action is pinned to the commit that last changed it, and the job moves the pin ([ADR-0001](https://github.com/flisk-sh/.github/blob/main/docs/adr/0001-release-and-rollback.md)). One PR per repo on the branch `gel/safe-deploy`, merged only when every check on it is green. The job runs every 6 hours and fails when a repo it covers cannot deploy.
 
 - It leaves a deploy alone, and says why in the run log, when it picks an environment or config, when several steps deploy, when the config names no custom domain, or when that address does not answer 200.
 - A `# safe-deploy: off` comment in a workflow keeps it out.
+- An open PR with a commit the job did not make is left alone and logged, so a fix pushed by hand stays.
 
 ```bash
 gh workflow run "Ensure safe deploy" -R flisk-sh/gel -f dry_run=true   # report only
 ```
+
+## Do not close rejected autofix pull requests by hand
+
+`scripts/autofix.mjs` builds a PR with requested changes again with today's rules, asks that reviewer to review it again, and closes it when nothing is left to change. A change to `lib/fix*.mjs` or `scripts/autofix.mjs` on `main` runs the `Autofix` workflow at once. A review the rules cannot answer raises the stuck issue in this repo: fix the rule.

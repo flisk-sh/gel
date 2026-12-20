@@ -85,6 +85,7 @@ test("allChecksGreen and canMergeGreen", () => {
   assert.equal(allChecksGreen([ok, { status: "in_progress", conclusion: null }]), false);
   assert.equal(allChecksGreen([ok, { status: "completed", conclusion: "failure" }]), false);
   assert.equal(canMergeGreen([ok], "CLEAN"), true);
+  assert.equal(canMergeGreen([ok], "CLEAN", "CHANGES_REQUESTED"), false);
   assert.equal(canMergeGreen([ok], "DIRTY"), false);
   assert.equal(canMergeGreen([{ status: "completed", conclusion: "cancelled" }], "CLEAN"), false);
 });

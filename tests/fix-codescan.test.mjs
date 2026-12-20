@@ -4,7 +4,7 @@ import assert from "node:assert/strict";
 import { mkdtempSync, mkdirSync, writeFileSync, readFileSync } from "node:fs";
 import { tmpdir } from "node:os";
 import { join, dirname } from "node:path";
-import { addIgnoreScripts, freezeInstall, nonRootUser, escapeBackslashFirst, urlWithSlash, explicitLockCopy, stripEveryTag, fixCodeScan } from "../lib/fix-codescan.mjs";
+import { addIgnoreScripts, freezeInstall, nonRootUser, keepsRoot, escapeBackslashFirst, urlWithSlash, addIgnoreScriptsAll, curlHttpsOnly, explicitCopy, explicitLockCopy, stripEveryTag, fixCodeScan } from "../lib/fix-codescan.mjs";
 import { hitsFor as dockerHits } from "../guards/docker-hardening/index.mjs";
 import { hitsFor as jsHits } from "../guards/html-sanitization/index.mjs";
 
@@ -31,6 +31,7 @@ test("USER goes before CMD in the final stage, only for images with a known user
   assert.match(nonRootUser("FROM node:22 AS b\nRUN x\nFROM node:22-slim\nENTRYPOINT [\"node\"]\n"), /USER node\nENTRYPOINT/);
   assert.equal(nonRootUser("FROM python:3.12\nCMD [\"python\"]\n"), null);
   assert.equal(nonRootUser("FROM node:22\nRUN a\n"), null, "no CMD: nowhere safe to put it");
+  assert.equal(nonRootUser("FROM oven/bun:1.4\nUSER 0\nENTRYPOINT [\"flisk\"]\n"), null, "root on purpose stays");
 });
 
 test("a backslash escape gets the backslash escaped first; other escapes are left alone", () => {
@@ -48,12 +49,16 @@ test("startsWith a bare origin gets a slash; includes and endsWith are left for 
 test("a one-pass tag strip becomes a split with no regex, and no < can come out", () => {
   for (const re of ["/<[^>]+>/g", "/<[^>]+>|</g"]) {
     const fixed = stripEveryTag(`const t = s.replace(${re}, "");`);
-    assert.equal(fixed, 'const t = s.split("<").map((part, i) => (i ? part.slice(part.indexOf(">") + 1) : part)).join("");');
+    assert.equal(fixed, 'const t = s.split("<").map((part, i) => (!i ? part : /^[\\s\\d=-]/.test(part) ? "<" + part : part.slice(part.indexOf(">") + 1))).join("");');
     assert.equal(jsHits("a.js", fixed).length, 0);
   }
   const strip = new Function("s", `return ${stripEveryTag('s.replace(/<[^>]+>/g, "")')}`);
   assert.equal(strip("a <b>bold</b> c"), "a bold c");
   assert.equal(strip("<scr<b>ipt>x<").includes("<"), false);
+  assert.equal(strip("<<b>script>x"), "script>x");
+  assert.equal(strip("Build in < 5 minutes, <= 3 and <-"), "Build in < 5 minutes, <= 3 and <-");
+  const spaced = new Function("s", `return ${stripEveryTag('s.replace(/<[^>]+>/g, " ")')}`);
+  assert.equal(spaced("a<br>b < 5"), "a b < 5");
   assert.equal(stripEveryTag('s.replace(/<[^>]+>/g, "<br>")'), null);
 });
 
@@ -62,6 +67,20 @@ test("a lockfile glob becomes the lockfile that is there, or nothing", () => {
   assert.equal(explicitLockCopy("COPY package.json bun.lock* ./", without), "COPY package.json ./");
   assert.equal(explicitLockCopy("COPY . .", without), null);
   assert.equal(explicitLockCopy("COPY package.json bun.lock* ./", repo({ "package.json": "{}", "bun.lock": "" })), "COPY package.json bun.lock ./");
+});
+
+test("COPY . . becomes the tracked files of the folder, without tests", () => {
+  const files = ["a/package.json", "a/src/x.ts", "a/tests/x.test.ts", "a/Dockerfile", "a/.env", "b/c.ts"];
+  assert.equal(explicitCopy("COPY . .", "a", files), "COPY package.json ./\nCOPY src ./src");
+  assert.equal(explicitCopy("COPY . .", ".", files), null);
+  assert.equal(explicitCopy("COPY . /app", "a", files), null);
+});
+
+test("curl gets --proto only for a literal https address; every install on a line gets the flag", () => {
+  assert.equal(curlHttpsOnly("run: curl -fsSL https://x.dev/i.sh | bash"), "run: curl --proto =https -fsSL https://x.dev/i.sh | bash");
+  assert.equal(curlHttpsOnly('curl -fsSL "$url" -o a'), null);
+  assert.equal(curlHttpsOnly("curl -fsSL http://x.dev"), null);
+  assert.equal(addIgnoreScriptsAll("bun install --frozen-lockfile || bun install"), "bun install --ignore-scripts --frozen-lockfile || bun install --ignore-scripts");
 });
 
 function repo(files) {
@@ -84,12 +103,16 @@ test("docker-hardening: a lockfile copied by name is frozen, a glob is not", () 
   assert.equal(dockerHits("a/Dockerfile", readFileSync(join(root, "a/Dockerfile"), "utf8")).length, 0);
 });
 
-test("a Dockerfile fix merges itself only when every changed image builds", async () => {
-  const { dockerNotSelfMerging } = await import("../lib/fix-codescan.mjs");
-  assert.equal(dockerNotSelfMerging(["Dockerfile", "web/Dockerfile"], () => {}), null);
+test("Dockerfiles that do not build with the fix are named, so they leave the PR", async () => {
+  const { dockerUnbuilt } = await import("../lib/fix-codescan.mjs");
+  assert.deepEqual(dockerUnbuilt(["Dockerfile", "web/Dockerfile", "docs/gel.json"], () => {}), []);
   // web/Dockerfile builds from the repo root, not its own folder: still fine
-  assert.equal(dockerNotSelfMerging(["web/Dockerfile"], (f, ctx) => { if (ctx !== ".") throw new Error("COPY failed"); }), null);
-  assert.match(dockerNotSelfMerging(["Dockerfile"], () => { throw Object.assign(new Error("x"), { stderr: "step 3\nerror: lockfile had changes" }); }), /did not build.*lockfile had changes/);
+  assert.deepEqual(dockerUnbuilt(["web/Dockerfile"], (f, ctx) => { if (ctx !== ".") throw new Error("COPY failed"); }), []);
+  // one bad image does not hide the next one, and the reason comes from the Dockerfile's own folder
+  const got = dockerUnbuilt(["a/Dockerfile", "b/Dockerfile", "c/Dockerfile"], (f, ctx) => {
+    if (f !== "b/Dockerfile") throw Object.assign(new Error("x"), { stderr: `step 3\nerror: in ${ctx}` });
+  });
+  assert.deepEqual(got, [{ file: "a/Dockerfile", why: "error: in a" }, { file: "c/Dockerfile", why: "error: in c" }]);
 });
 
 test("html-sanitization: the fixed lines are clean, the tag strip is closed too", () => {
@@ -98,4 +121,14 @@ test("html-sanitization: the fixed lines are clean, the tag strip is closed too"
   assert.equal(res.fixed, 3);
   assert.equal(res.unresolved.length, 0);
   assert.equal(jsHits("src/a.ts", readFileSync(join(root, "src/a.ts"), "utf8")).length, 0);
+});
+
+test("docker-hardening: root declared on purpose, or needed for the Docker socket, is left alone", () => {
+  const socket = "FROM oven/bun:1.4\n# drives the host through /var/run/docker.sock\nENTRYPOINT [\"flisk\"]\n";
+  const declared = "FROM oven/bun:1.4\nUSER 0\nENTRYPOINT [\"flisk\"]\n";
+  for (const text of [socket, declared, declared.replace("USER 0", "USER root:root")]) assert.equal(nonRootUser(text), null, text);
+  assert.match(keepsRoot(socket), /Docker socket/);
+  assert.match(keepsRoot(declared), /declares USER root/);
+  // root in a build stage says nothing about the final image
+  assert.match(nonRootUser("FROM node:22 AS b\nUSER root\nRUN x\nFROM node:22\nCMD [\"node\"]\n"), /USER node\nCMD/);
 });

@@ -108,8 +108,8 @@ const checkRuns = (repo, sha) => api(`repos/${repo}/commits/${sha}/check-runs?pe
 const firstLine = (e) => String(e.stderr ?? e.message).split("\n")[0];
 // Merge the bump PR now when every check on its head commit finished green and it has no conflict. True when it merged.
 const mergeIfGreen = (prUrl, repo) => {
-  const v = JSON.parse(gh("pr", "view", prUrl, "--json", "headRefOid,mergeStateStatus"));
-  if (!canMergeGreen(checkRuns(repo, v.headRefOid), v.mergeStateStatus)) return false;
+  const v = JSON.parse(gh("pr", "view", prUrl, "--json", "headRefOid,mergeStateStatus,reviewDecision"));
+  if (!canMergeGreen(checkRuns(repo, v.headRefOid), v.mergeStateStatus, v.reviewDecision)) return false;
   gh("pr", "merge", prUrl, "--squash", "--delete-branch");
   return true;
 };
@@ -213,9 +213,9 @@ if (apply && automerge) {
     const repo = pr.repository.nameWithOwner;
     if (only && !only.includes(repo.split("/")[1])) continue;
     try {
-      const v = JSON.parse(gh("pr", "view", String(pr.number), "-R", repo, "--json", "autoMergeRequest,headRefOid,mergeStateStatus,baseRefName"));
+      const v = JSON.parse(gh("pr", "view", String(pr.number), "-R", repo, "--json", "autoMergeRequest,headRefOid,mergeStateStatus,baseRefName,reviewDecision"));
       if (!requiredChecks(repo, v.baseRefName).length) {
-        if (canMergeGreen(checkRuns(repo, v.headRefOid), v.mergeStateStatus)) {
+        if (canMergeGreen(checkRuns(repo, v.headRefOid), v.mergeStateStatus, v.reviewDecision)) {
           try { gh("pr", "merge", pr.url, "--squash", "--delete-branch"); tally.merged++; console.log(`merge ${repo} (no required checks, all green)`); }
           catch (e) { console.log(`manual ${repo} merge refused: ${firstLine(e)}`); }
         }

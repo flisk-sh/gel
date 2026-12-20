@@ -5,6 +5,10 @@
 # mcp-verify runs every hour: it probes servers again after an MCP fix deploys and reverts a fix that made one worse.
 name: Autofix
 on:
+  # a changed rule runs at once: PRs a reviewer rejected are built again without anybody closing them
+  push:
+    branches: [main]
+    paths: [lib/fix*.mjs, lib/stale-pr.mjs, scripts/autofix.mjs]
   schedule:
     - cron: "41 4 * * *"
     - cron: "23 * * * *"
@@ -262,12 +266,12 @@ jobs:
     if: (github.event_name != 'schedule' || github.event.schedule == '41 4 * * *') && !inputs.fixer
     permissions: { contents: read, issues: write }
     runs-on: ubuntu-latest
-    timeout-minutes: 30
+    timeout-minutes: 45
     strategy:
       fail-fast: false
       max-parallel: 1
       matrix:
-        fixer: [install-ignore-scripts, frozen-install, docker-hardening, html-sanitization]
+        fixer: [install-ignore-scripts, frozen-install, docker-hardening, html-sanitization, curl-https-only, shell-install-scripts]
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
@@ -284,8 +288,8 @@ jobs:
           GH_TOKEN: ${{ steps.token.outputs.token }}
           ISSUES_TOKEN: ${{ github.token }} # alarms as issues in this repo (lib/stuck.mjs); the App has no issues permission
           FIXER: ${{ matrix.fixer }}
-          MAX: ${{ inputs.max || '5' }}
-          WIP: ${{ inputs.wip || '3' }}
+          MAX: ${{ inputs.max || '15' }} # higher than the other fixers: these have a backlog across the org
+          WIP: ${{ inputs.wip || '10' }}
           GEL_PAUSE: ${{ vars.GEL_PAUSE }}
           REPO: ${{ inputs.repo }}
           DRY: ${{ inputs.dry_run && '--dry-run' || '' }}
@@ -294,7 +298,7 @@ jobs:
   mcp-verify:
     if: ${{ !inputs.fixer }}
     concurrency: { group: autofix-mcp-verify, cancel-in-progress: false } # two at once could revert a PR twice
-    permissions: { contents: read, issues: write }
+    permissions: { contents: read, issues: write, actions: write }
     runs-on: ubuntu-latest
     timeout-minutes: 15
     steps:
@@ -317,6 +321,15 @@ jobs:
           REPO: ${{ inputs.repo }}
           DRY: ${{ inputs.dry_run && '--dry-run' || '' }}
         run: node scripts/mcp-verify.mjs ${REPO:+--repo "$REPO"} $DRY
+      # The MCP loop goes repo by repo: re-run the repos the last nightly never got to (scripts/nightly-coverage.mjs).
+      - name: Re-run what the nightly missed
+        if: ${{ always() && !inputs.repo }}
+        env:
+          GH_TOKEN: ${{ steps.token.outputs.token }}
+          ACTIONS_TOKEN: ${{ github.token }}
+          GEL_PAUSE: ${{ vars.GEL_PAUSE }}
+          DRY: ${{ inputs.dry_run && '--dry-run' || '' }}
+        run: node scripts/nightly-coverage.mjs $DRY
   # Keeps each MCP repo's probe fresh and, after a clean week, makes its mcp-server guard block (scripts/mcp-promote.mjs).
   mcp-promote:
     if: (github.event_name != 'schedule' || github.event.schedule == '41 4 * * *') && !inputs.fixer

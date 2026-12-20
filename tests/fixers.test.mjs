@@ -18,13 +18,13 @@ test("no script keeps its own copy of the fixer list", () => {
 });
 
 test("fixers that need the network or a model stay out of pull requests", () => {
-  assert.deepEqual(PR_FIXERS, ["pinned-actions", "sonar-patterns", "crawl-trap", "directory-policy", "workflow-checkout-safety", "workflow-job-permissions", "install-ignore-scripts", "frozen-install", "docker-hardening", "html-sanitization"]);
+  assert.deepEqual(PR_FIXERS, ["pinned-actions", "sonar-patterns", "crawl-trap", "directory-policy", "workflow-checkout-safety", "workflow-job-permissions", "install-ignore-scripts", "frozen-install", "docker-hardening", "curl-https-only", "shell-install-scripts", "html-sanitization"]);
   assert.equal(FIXERS["crawl-trap"].autoMerge, false, "crawler policy is merged by a person");
 });
 
 test("each fixer may touch only its own kind of file", () => {
   assert.deepEqual(outsideOf("pinned-actions", [".github/workflows/ci.yml", "src/a.ts"]), ["src/a.ts"]);
-  assert.deepEqual(outsideOf("mcp-server", ["bench/mcp-probe.json", "src/core/mcp.ts", "tests/mcp.test.ts", "docs/gel.json"]), ["tests/mcp.test.ts", "docs/gel.json"]);
+  assert.deepEqual(outsideOf("mcp-server", ["bench/mcp-probe.json", "src/core/mcp.ts", "tests/mcp.test.ts", "docs/gel.json"]), ["tests/mcp.test.ts"]);
   assert.deepEqual(outsideOf("sonar-patterns", ["docs/gel.json", "scripts/install", "a.py"]), ["a.py"]);
 });
 
