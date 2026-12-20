@@ -1,6 +1,6 @@
 # Every 6 hours: move the GEL pin in every flisk-sh repo's .github/workflows/gel.yml to
 # the newest green flisk-sh/gel main commit, one PR per repo on the branch gel/bump-pin (a later run moves that PR forward
-# instead of opening another), with auto-merge on so it lands once the repo's required checks pass. A run waits for gel's own
+# instead of opening another), merged by the merge-green job once every check on it passed. A run waits for gel's own
 # selftest and GEL checks on the new commit before it bumps anything.
 # Writes with the flisk-gel App token (GEL_APP_ID and GEL_APP_PRIVATE_KEY, owned by flisk-sh/secrets), or while the App is not
 # set up GEL_AUTOFIX_GITHUB_TOKEN: contents, pull requests and workflows write on the org's repos (editing a workflow file is

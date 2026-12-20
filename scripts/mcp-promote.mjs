@@ -34,7 +34,7 @@ const post = (path, body, method = "POST") => JSON.parse(sh("gh", ["api", "-X", 
 const issuesGh = (a) => sh("gh", a, { env: { ...process.env, GH_TOKEN: process.env.ISSUES_TOKEN || process.env.GH_TOKEN } });
 const log = (s) => { console.log(s); if (process.env.GITHUB_STEP_SUMMARY) appendFileSync(process.env.GITHUB_STEP_SUMMARY, s + "\n"); };
 const firstLine = (e) => String(e?.stderr ?? e?.message ?? e).split("\n")[0];
-const settle = makeSettle({ gh, api, post, firstLine, tally: { auto: 0, merged: 0, waiting: 0, manual: 0 }, log });
+const settle = makeSettle({ gh, tally: { waiting: 0 }, log });
 
 /** The parsed gel-records of the default branch, newest first, back to the first one older than the window. */
 function records(repo, branch, dir) {

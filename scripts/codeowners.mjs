@@ -7,21 +7,21 @@
 // A repo where the team has no write access is skipped: GitHub ignores a code owner without write access. The script cannot
 // read team permissions with the App token, so it asks GitHub's own CODEOWNERS check about the new file, on a commit no branch
 // points to (no push event, no CI). Granting the team access stays a person's choice; the next run picks the repo up.
-// Each PR gets squash auto-merge, or is merged by a later run once every check is green (lib/bump-pin.mjs helpers).
+// GEL's merge job merges each PR once every check on it passed (lib/fleet-pr.mjs).
 import { ensureTeam, pickPath, teamRejected, CODEOWNERS_PATHS, DEFAULT_TEAM } from "../lib/codeowners.mjs";
 import { parseMax } from "../lib/bump-pin.mjs";
-import { fleetGh, makeSettle } from "../lib/fleet-pr.mjs";
+import { fleetGh, makeSettle, heldByHand } from "../lib/fleet-pr.mjs";
 
-const { opt, gh, api, post, firstLine, notFound, read, apply, signoff, org, only, max } = fleetGh(process.argv.slice(2), parseMax);
+const { opt, gh, api, post, firstLine, notFound, read, apply, me, signoff, org, only, max } = fleetGh(process.argv.slice(2), parseMax);
 const team = opt("team") ?? DEFAULT_TEAM;
 const BRANCH = "gel/codeowners";
 
 const title = `chore(gel): ask ${team} to review every PR`;
 const bodyFor = (path) => `Makes \`${team}\` a code owner in \`${path}\`, so GitHub asks the team to review each new pull request and its members get the email. Every rule that names owners gets the team, because in CODEOWNERS the last matching line wins. Rules with no owners are left alone.\n\nThis only requests reviews: an approval is required only where this repo's ruleset turns on "Require review from Code Owners".\n\nOpened by \`scripts/codeowners.mjs\` (the Ensure reviewers CODEOWNERS workflow in flisk-sh/gel), which runs daily on every public repo that runs GEL. A later run moves this PR forward instead of opening another.`;
 
-const tally = { pr: 0, moved: 0, done: 0, noAccess: 0, auto: 0, merged: 0, waiting: 0, manual: 0, capped: 0, fail: 0 };
+const tally = { pr: 0, moved: 0, done: 0, noAccess: 0, waiting: 0, left: 0, capped: 0, fail: 0 };
 const noAccess = [];
-const settle = makeSettle({ gh, api, post, firstLine, tally });
+const settle = makeSettle({ gh, tally });
 
 const repos = JSON.parse(gh("repo", "list", org, "--limit", "400", "--no-archived", "--visibility", "public", "--json", "name,defaultBranchRef"))
   .filter((r) => r.defaultBranchRef?.name && (!only || only.includes(r.name)));
@@ -44,6 +44,7 @@ for (const r of repos) {
     }
     // a PR whose branch already holds this exact file only needs merging
     if (pr && read(repo, path, BRANCH) === next) { console.log(`have  ${repo} ${pr.url}`); settle(repo, base, pr.url); continue; }
+    if (pr && heldByHand(api, repo, pr.url, me.login, title)) { console.log(`left  ${repo} ${pr.url} has commits this job did not make, not overwritten`); tally.left++; continue; }
     if (!apply) { console.log(`would ${repo} ${path}${existing[path] == null ? " (new file)" : ""} (team access is checked with --apply)`); touched++; continue; }
 
     const head = api(`repos/${repo}/git/ref/heads/${base}`).object.sha;
@@ -66,5 +67,5 @@ for (const r of repos) {
 
 if (noAccess.length) console.log(`\n${team} has no write access in ${noAccess.length} GEL repos, so they were skipped:\n${noAccess.map((x) => `  ${x}`).join("\n")}`);
 if (tally.capped) console.log(`\n--max ${max} reached: ${tally.capped} repos left for the next run`);
-console.log(`\n${team}: ${tally.pr} opened, ${tally.moved} moved, ${tally.done} already done, ${tally.noAccess} without team access, ${tally.auto} on auto-merge, ${tally.merged} merged, ${tally.waiting} waiting for green, ${tally.manual} manual, ${tally.capped} capped, ${tally.fail} failed${apply ? "" : " (dry run, pass --apply)"}`);
+console.log(`\n${team}: ${tally.pr} opened, ${tally.moved} moved, ${tally.done} already done, ${tally.noAccess} without team access, ${tally.waiting} left to the merge job, ${tally.left} left to a person, ${tally.capped} capped, ${tally.fail} failed${apply ? "" : " (dry run, pass --apply)"}`);
 if (tally.fail) process.exit(1);

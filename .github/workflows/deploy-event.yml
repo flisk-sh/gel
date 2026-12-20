@@ -1,6 +1,6 @@
 # Daily: every deploy workflow that reads CLOUDFLARE_API_TOKEN also runs on repository_dispatch deploy-token-rotated, which
 # flisk-sh/secrets sends after it stores a new token, then waits for the deploy (secrets ADR-0028). One PR per repo on the
-# branch gel/deploy-event, with auto-merge on. See scripts/deploy-event.mjs.
+# branch gel/deploy-event, merged by the merge-green job. See scripts/deploy-event.mjs.
 # Writes with the flisk-gel App token (GEL_APP_ID and GEL_APP_PRIVATE_KEY), or GEL_AUTOFIX_GITHUB_TOKEN while the App is not
 # set up. Kill switch: set the repository variable GEL_PAUSE to 1.
 name: Ensure deploy event

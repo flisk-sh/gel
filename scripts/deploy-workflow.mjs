@@ -3,14 +3,14 @@
 // itself. One PR per repo on the branch gel/deploy-workflow. flisk-sh/secrets then finds the workflow and supplies the
 // token (its ADR-0026). Dry run unless --apply. --only a,b limits the repos. --max N (default 5, "all" for no cap)
 // limits the PRs one run opens or moves: each one is a first automatic release.
-// The rules are lib/deploy-workflow.mjs. Each PR gets squash auto-merge, or is merged by a later run (lib/fleet-pr.mjs).
+// The rules are lib/deploy-workflow.mjs. Each PR is merged by GEL's merge job (lib/fleet-pr.mjs).
 import { deploysAlready, skipReason, workflow } from "../lib/deploy-workflow.mjs";
 import { siteUrl } from "../lib/safe-deploy.mjs";
 import { parseMax } from "../lib/bump-pin.mjs";
-import { fleetGh, makeSettle } from "../lib/fleet-pr.mjs";
+import { fleetGh, makeSettle, heldByHand } from "../lib/fleet-pr.mjs";
 
 const argv = process.argv.slice(2);
-const { gh, api, post, firstLine, notFound, read, apply, signoff, org, only, max } = fleetGh(argv.includes("--max") ? argv : [...argv, "--max", "5"], parseMax);
+const { gh, api, post, firstLine, notFound, read, apply, me, signoff, org, only, max } = fleetGh(argv.includes("--max") ? argv : [...argv, "--max", "5"], parseMax);
 const BRANCH = "gel/deploy-workflow";
 const PATH = ".github/workflows/deploy.yml";
 // These hand out keys or change CI in every repository, and are not sites.
@@ -27,8 +27,8 @@ const answers = async (url) => {
 const title = "ci(gel): deploy by itself after every merge";
 const bodyFor = (url) => `This Worker had no deploy workflow, so a merge did not go live until someone ran \`wrangler deploy\`. It now deploys through flisk-sh/.github \`deploy-worker.yml\`: \`bun test\`, the database, deploy, a check of ${url}, and a rollback if the deploy broke it ([ADR-0002](https://github.com/flisk-sh/.github/blob/main/docs/adr/0002-worker-deploys.md)).\n\nflisk-sh/secrets finds this workflow, adds \`CLOUDFLARE_API_TOKEN\` within three hours and starts the deploy. The first run on the default branch is red until then.\n\nTo keep deploying by hand, close this and add the file \`.github/no-auto-deploy\`.\n\nOpened by \`scripts/deploy-workflow.mjs\` (the Ensure deploy workflow in flisk-sh/gel), which runs daily on every repo.`;
 
-const tally = { pr: 0, moved: 0, done: 0, left: 0, auto: 0, merged: 0, waiting: 0, manual: 0, capped: 0, fail: 0 };
-const settle = makeSettle({ gh, api, post, firstLine, tally });
+const tally = { pr: 0, moved: 0, done: 0, left: 0, waiting: 0, capped: 0, fail: 0 };
+const settle = makeSettle({ gh, tally });
 
 const repos = JSON.parse(gh("repo", "list", org, "--visibility", "public", "--limit", "400", "--no-archived", "--json", "name,defaultBranchRef,isFork"))
   .filter((r) => r.defaultBranchRef?.name && !r.isFork && !NEVER.includes(r.name) && (!only || only.includes(r.name)));
@@ -58,6 +58,7 @@ for (const r of repos) {
     if (pr && read(repo, PATH, BRANCH) === content) { console.log(`have  ${repo} ${pr.url}`); settle(repo, base, pr.url); continue; }
     // A closed PR is an answer: it is not opened again.
     if (apply && !pr && JSON.parse(gh("pr", "list", "-R", repo, "--head", BRANCH, "--state", "closed", "--json", "url")).length) { console.log(`left  ${repo} its pull request was closed`); tally.left++; continue; }
+    if (pr && heldByHand(api, repo, pr.url, me.login, title)) { console.log(`left  ${repo} ${pr.url} has commits this job did not make, not overwritten`); tally.left++; continue; }
     touched++;
     if (!apply) { console.log(`would ${repo} ${PATH} → ${url}`); continue; }
 
@@ -75,5 +76,5 @@ for (const r of repos) {
 }
 
 if (tally.capped) console.log(`\n--max ${max} reached: ${tally.capped} repos left for the next run`);
-console.log(`\ndeploy workflow: ${tally.pr} opened, ${tally.moved} moved, ${tally.done} already deploy, ${tally.left} left alone, ${tally.auto} on auto-merge, ${tally.merged} merged, ${tally.waiting} waiting for green, ${tally.manual} manual, ${tally.capped} capped, ${tally.fail} failed${apply ? "" : " (dry run, pass --apply)"}`);
+console.log(`\ndeploy workflow: ${tally.pr} opened, ${tally.moved} moved, ${tally.done} already deploy, ${tally.left} left alone, ${tally.waiting} left to the merge job, ${tally.capped} capped, ${tally.fail} failed${apply ? "" : " (dry run, pass --apply)"}`);
 if (tally.fail) process.exit(1);

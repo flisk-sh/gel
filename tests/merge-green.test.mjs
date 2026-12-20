@@ -66,3 +66,13 @@ test("runtime majors, untested, hand-edited and pages updates stay", () => {
 test("week-old checks run again before a merge", () => {
   assert.equal(bot({}, { runs: [run("test", "success", "completed", "2026-12-01T00:00:00Z")] }), "update");
 });
+
+test("GEL's fleet pull requests merge when green, secrets and old ones included; holds and other gel branches stay", () => {
+  const fleet = { ...pr, headRefName: "gel/bump-pin", createdAt: "2026-12-01T00:00:00Z" };
+  assert.equal(ask({ pr: fleet }).verdict, "merge");
+  assert.equal(ask({ pr: fleet, repo: "secrets" }).verdict, "merge");
+  assert.equal(ask({ pr: fleet, runs: [run("test", "success"), run("pin check", "failure")] }).verdict, "skip");
+  assert.equal(ask({ pr: { ...fleet, labels: [{ name: "hold" }] } }).verdict, "skip");
+  assert.equal(ask({ pr: { ...fleet, isCrossRepository: true } }).verdict, "skip");
+  for (const headRefName of ["gel/fix-crawl-trap", "gel/add-guards", "gel/other"]) assert.equal(ask({ pr: { ...pr, headRefName } }).verdict, "skip", headRefName);
+});

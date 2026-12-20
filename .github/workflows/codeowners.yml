@@ -1,5 +1,5 @@
 # Daily: make @flisk-sh/reviewers a code owner of every public flisk-sh repo that runs GEL, so GitHub asks the team (and emails
-# its members) to review each new pull request. One PR per repo on the branch gel/codeowners, with auto-merge on. A repo where
+# its members) to review each new pull request. One PR per repo on the branch gel/codeowners, merged by the merge-green job. A repo where
 # the team has no write access is skipped and listed in the run log. See scripts/codeowners.mjs.
 # Writes with the flisk-gel App token (GEL_APP_ID and GEL_APP_PRIVATE_KEY), or GEL_AUTOFIX_GITHUB_TOKEN while the App is not
 # set up. Kill switch: set the repository variable GEL_PAUSE to 1.

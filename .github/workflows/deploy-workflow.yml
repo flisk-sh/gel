@@ -1,5 +1,5 @@
 # Daily: every Worker repository without a deploy gets the shared one (flisk-sh/.github ADR-0002), so a merge goes live by
-# itself. One PR per repo on the branch gel/deploy-workflow, with auto-merge on, at most 5 a run. A repo where an automatic
+# itself. One PR per repo on the branch gel/deploy-workflow, merged by the merge-green job, at most 5 a run. A repo where an automatic
 # release could do harm is left alone, with the reason in the log. See scripts/deploy-workflow.mjs.
 # Writes with the flisk-gel App token (GEL_APP_ID and GEL_APP_PRIVATE_KEY), or GEL_AUTOFIX_GITHUB_TOKEN while the App is not
 # set up. Kill switch: set the repository variable GEL_PAUSE to 1.
