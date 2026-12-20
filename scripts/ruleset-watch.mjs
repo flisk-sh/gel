@@ -4,7 +4,7 @@
 // Reads with GH_TOKEN, writes rulesets with ADMIN_TOKEN, writes the issue with ISSUES_TOKEN (the workflow's own token).
 import { execFileSync } from "node:child_process";
 import { existsSync } from "node:fs";
-import { WATCH, watchOne } from "../lib/ruleset-watch.mjs";
+import { WATCH, watchOne, culprit, pickRuleset } from "../lib/ruleset-watch.mjs";
 import { raise, resolve } from "../lib/stuck.mjs";
 
 const apply = process.argv.includes("--apply");
@@ -26,6 +26,7 @@ for (const { repo, checks } of WATCH) {
       repo, checks, apply,
       read: () => api(process.env.GH_TOKEN, `repos/${full}/rules/branches/${api(process.env.GH_TOKEN, `repos/${full}`).default_branch}`),
       rulesets: admin ? () => api(admin, `repos/${full}/rulesets`).map((r) => api(admin, `repos/${full}/rulesets/${r.id}`)) : null,
+      who: admin ? () => { const t = pickRuleset(api(admin, `repos/${full}/rulesets`).map((r) => api(admin, `repos/${full}/rulesets/${r.id}`))); return t ? culprit(api(admin, `repos/${full}/rulesets/${t.id}/history?per_page=30`), checks, (v) => api(admin, `repos/${full}/rulesets/${t.id}/history/${v}`)) : ""; } : null,
       put: (id, body) => run(admin, ["api", "-X", "PUT", `repos/${full}/rulesets/${id}`, "--input", "-"], JSON.stringify(body)),
       raise: (t, b) => { if (apply) console.log(`issue ${raise(issues, home, t, b)}`); else console.log(`(dry run) issue: ${t}`); },
       close: (t, why) => { if (apply && resolve(issues, home, t, why)) console.log(`closed the issue for ${repo}`); },
