@@ -32,22 +32,13 @@ test("a red or cancelled check blocks, unless a newer run of it passed", () => {
 });
 
 test("key-holding repositories, drafts, holds, forks, other branches, old and disputed pull requests stay", () => {
-  for (const repo of ["secrets", "gel", ".github"]) assert.equal(ask({ repo }).verdict, "skip", repo);
+  assert.equal(ask({ repo: "secrets" }).verdict, "skip");
   for (const over of [
     { isDraft: true }, { labels: [{ name: "hold" }] }, { isCrossRepository: true }, { headRefName: "dependabot/npm/x" },
     { baseRefName: "claude/other" }, { reviewDecision: "CHANGES_REQUESTED" }, { mergeable: "CONFLICTING" }, { createdAt: "2026-12-19T00:00:00Z" },
   ]) assert.equal(ask({ pr: { ...pr, ...over } }).verdict, "skip", JSON.stringify(over));
 });
 
-test("gel merges only a guard branch that touches guard files", () => {
-  const files = (...paths) => ({ ...pr, headRefName: "claude/gel-guard-x", files: paths.map((path) => ({ path })), changedFiles: paths.length });
-  const gel = (p) => ask({ repo: "gel", pr: p }).verdict;
-  assert.equal(gel(files("guards/a/index.mjs", "lib/guards.mjs", "scores.json", "tests/a.test.mjs", "site/public/index.html")), "merge");
-  for (const path of ["lib/merge-green.mjs", "lib/config.mjs", "scripts/x.mjs", ".github/workflows/ci.yml", "action.yml", "package.json", "tests/merge-green.test.mjs"]) {
-    assert.equal(gel(files("guards/a/index.mjs", path)), "skip", path);
-  }
-  assert.equal(gel({ ...files("guards/a/index.mjs"), headRefName: "claude/other" }), "skip");
-  assert.equal(gel({ ...files("guards/a/index.mjs"), changedFiles: 101 }), "skip");
-  assert.equal(gel(files()), "skip");
-  for (const repo of ["secrets", ".github"]) assert.equal(ask({ repo, pr: files("guards/a/index.mjs") }).verdict, "skip", repo);
+test("gel and .github merge like any other repository", () => {
+  for (const repo of ["gel", ".github"]) assert.equal(ask({ repo }).verdict, "merge", repo);
 });

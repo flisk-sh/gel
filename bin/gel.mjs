@@ -583,7 +583,7 @@ async function main() {
   };
   if (opt("record")) appendFileSync(opt("record"), JSON.stringify(record) + "\n");
 
-  const lines = [`## GEL  lane ${lane}`, `${reason}${lane === "C" ? ". A person approves this one." : ""}`, "", ...(cfg.inputs ? [...inputsReport(cfg.inputs), ""] : []), "| Guard | Level | Result |", "| --- | --- | --- |"];
+  const lines = [`## GEL  lane ${lane}`, `${reason}${lane === "C" ? ". Sensitive change." : ""}`, "", ...(cfg.inputs ? [...inputsReport(cfg.inputs), ""] : []), "| Guard | Level | Result |", "| --- | --- | --- |"];
   for (const r of results) lines.push(`| ${r.guard} | ${r.level} | ${r.pass ? "pass" : `${r.findings.length} finding(s)`} |`);
   for (const r of results.filter((x) => !x.pass)) {
     lines.push("", `### ${r.guard}`);
