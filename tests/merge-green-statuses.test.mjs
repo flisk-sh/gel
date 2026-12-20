@@ -12,7 +12,11 @@ test("the second token reads statuses only when the App is refused", () => {
   assert.throws(() => readStatuses(other, second), /502/);
 });
 
-test("without a second token, or when it is refused too, nothing counts as passed", () => {
+test("without a second token, or when it is refused too, nothing counts as passed unless the caller says what to use", () => {
   assert.throws(() => readStatuses(refused, undefined));
   assert.throws(() => readStatuses(refused, refused));
+  assert.deepEqual(readStatuses(refused, refused, () => ({ statuses: [] })), { statuses: [] });
+  assert.deepEqual(readStatuses(refused, undefined, () => ({ statuses: [] })), { statuses: [] });
+  assert.throws(() => readStatuses(other, refused, () => ({ statuses: [] })), /502/, "another error is never taken as no statuses");
+  assert.throws(() => readStatuses(refused, other, () => ({ statuses: [] })), /502/);
 });

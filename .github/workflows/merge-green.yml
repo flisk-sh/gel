@@ -5,6 +5,7 @@
 # (private repo, or no project) does not hold a pull request; a failed quality gate does.
 # Writes with the flisk-gel App token, so the merge starts the repository's deploy. See scripts/merge-green.mjs.
 # A check GitHub never started (billing) is started again with an empty commit, at most every 6 hours.
+# Commit statuses neither token can read (private repos) are taken as none: the check runs decide.
 # Kill switch: set the repository variable GEL_PAUSE to 1.
 name: Merge green agent PRs
 on:
