@@ -89,9 +89,9 @@ node bin/gel.mjs selftest --json > scores.json
 
 Run the tests with real Node and check `node --version` first: in some environments the `node` on PATH is Bun.
 
-## Do not edit gel's ruleset on GitHub
+## Do not edit the required checks on GitHub
 
-`Keep required checks` (`scripts/keep-ruleset.mjs`) puts back `.github/rulesets/gel-required.json` whenever the live ruleset is weaker. To change what `main` requires, change that file in a pull request.
+`Ruleset watch` (`scripts/ruleset-watch.mjs`, `lib/ruleset-watch.mjs`) runs hourly and after every GEL dogfood run. It puts back the required checks of gel, secrets and .github when a ruleset lost them. To change what a branch requires, change `WATCH` in `lib/ruleset-watch.mjs` in a pull request. It writes with the flisk-gel App (Administration: write).
 
 ## Do not add rollback to a deploy by hand
 

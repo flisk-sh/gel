@@ -5,6 +5,10 @@ name: Ruleset watch
 on:
   schedule:
     - cron: "17 * * * *" # GitHub often runs this late
+  # so a ruleset emptied on GitHub is put back within minutes, not at the next late schedule
+  workflow_run:
+    workflows: [GEL dogfood]
+    types: [completed]
   workflow_dispatch:
 permissions:
   contents: read
@@ -30,8 +34,8 @@ jobs:
       - name: Check the rulesets
         env:
           GH_TOKEN: ${{ steps.token.outputs.token || github.token }}
-          # rulesets can only be saved by a token with admin rights on the repository
-          ADMIN_TOKEN: ${{ secrets.GEL_AUTOFIX_GITHUB_TOKEN }}
+          # rulesets can only be saved by a token with admin rights: the flisk-gel App has Administration, the personal token does not
+          ADMIN_TOKEN: ${{ steps.token.outputs.token }}
           ISSUES_TOKEN: ${{ github.token }}
           GEL_PAUSE: ${{ vars.GEL_PAUSE }}
         run: node scripts/ruleset-watch.mjs --apply
