@@ -1,5 +1,5 @@
 {
-  "at": "2026-12-20T22:43:42.562Z",
+  "at": "2026-12-20T22:59:13.467Z",
   "red": [
     {
       "repo": "flisk-sh/flisk-cli-extensions",
@@ -36,6 +36,14 @@
     },
     {
       "repo": "flisk-sh/pages",
+      "branch": "main",
+      "private": false,
+      "failing": [
+        "SonarCloud Code Analysis"
+      ]
+    },
+    {
+      "repo": "flisk-sh/flisk-marketplaces",
       "branch": "main",
       "private": false,
       "failing": [
@@ -89,14 +97,6 @@
     },
     {
       "repo": "flisk-sh/host",
-      "branch": "main",
-      "private": false,
-      "failing": [
-        "SonarCloud Code Analysis"
-      ]
-    },
-    {
-      "repo": "flisk-sh/gel",
       "branch": "main",
       "private": false,
       "failing": [
