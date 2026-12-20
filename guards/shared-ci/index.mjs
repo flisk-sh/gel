@@ -16,7 +16,7 @@ const GATE = /^flisk-sh\/\.github\/\.github\/workflows\/(release-gate|action-rel
 
 const DEPLOY = /\bwrangler(@[\w.-]+)?\s+((pages|versions)\s+)?deploy\b|\b(npm|bun|pnpm|yarn)\s+run\s+deploy\b/;
 const RELEASE = /\b(npm|bun|pnpm|yarn)\s+publish\b|\bgh\s+release\s+create\b|\btwine\s+upload\b|\bvsce\s+publish\b|\bdocker\s+push\b/;
-const NOT_A_COMMAND = /^(#|echo\b|printf\b)|--dry-run|--help/;
+const NOT_A_COMMAND = /(?:^(?:#|echo\b|printf\b)|--dry-run|--help)/;
 
 const runs = (script, pattern) => String(script ?? "").split("\n").some((l) => pattern.test(l.trim()) && !NOT_A_COMMAND.test(l.trim()));
 
