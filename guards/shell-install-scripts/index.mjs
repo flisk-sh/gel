@@ -32,7 +32,7 @@ export function hitsFor(file, text) {
     while (/\\$/.test(cmd) && i + 1 < lines.length) cmd = `${cmd.slice(0, -1)} ${lines[++i]}`;
     end = HEREDOC.exec(cmd)?.[2] ?? null;
     if (/NOSONAR/.test(cmd)) continue;
-    const code = cmd.replace(/\s+#.*$/, "").replace(PRINTED, printed);
+    const code = cmd.replace(/\s#.*$/, "").replace(PRINTED, printed);
     // each command of a chain is judged alone, so a flag on one does not excuse the next
     const bad = code.split(/&&|\|\||;|\|/).find((c) => INSTALL.test(c) && !/--ignore-scripts/.test(c) && !GLOBAL.test(c) && !NO_INSTALL_RUN.test(c));
     if (bad) out.push({ file, line: start + 1, message: `install runs dependency scripts, add --ignore-scripts (S6505): ${bad.trim().slice(0, 80)}` });
