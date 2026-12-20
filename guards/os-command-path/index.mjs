@@ -10,7 +10,7 @@
 // "os_command_path": {"baseline": {"<file>": <count>}}: a file may only get cleaner.
 export const name = "os-command-path";
 
-const SKIP_DIR = /(^|\/)(node_modules|vendor|dist|build|public\/_app)\/|\.(min|generated)\.[cm]?js$/;
+const SKIP_DIR = /(?:(^|\/)(node_modules|vendor|dist|build|public\/_app)\/)|(?:\.(min|generated)\.[cm]?js$)/;
 const isCode = (f) => /\.[cm]?[jt]sx?$/.test(f) && !/\.d\.ts$/.test(f) && !/\.(test|spec)\.[cm]?[jt]sx?$/.test(f) && !/(^|\/)(__tests__|tests?)\//.test(f) && !SKIP_DIR.test(f);
 const USES_CP = /\b(?:from|require\()\s*["'](?:node:)?child_process["']/;
 // The call: a bare function name or one reached through a child_process namespace (`cp.spawn`, `childProcess.exec`).

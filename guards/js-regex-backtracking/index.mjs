@@ -8,7 +8,7 @@ import { REGEX_SHAPES } from "../sonar-patterns/index.mjs";
 
 export const name = "js-regex-backtracking";
 
-const SKIP_DIR = /(^|\/)(node_modules|vendor|dist|build|public\/_app)\/|\.(min|generated)\.[cm]?js$/;
+const SKIP_DIR = /(?:(^|\/)(node_modules|vendor|dist|build|public\/_app)\/)|(?:\.(min|generated)\.[cm]?js$)/;
 const isJs = (f) => /\.[cm]?js$/.test(f) && !/\.(test|spec)\.[cm]?js$/.test(f) && !/(^|\/)__tests__\//.test(f) && !SKIP_DIR.test(f);
 
 export function hitsFor(file, text) {
