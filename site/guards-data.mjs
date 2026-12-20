@@ -53,6 +53,7 @@ export const GROUPS = [
     ["docker-env-secret", "lock", "Secrets set with ENV or ARG in a Dockerfile"],
     ["public-tmp-dir", "eye", "Fixed paths in the shared temp directory"],
     ["sri-integrity", "lock", "Script and style tags from other hosts with no integrity hash"],
+    ["docker-pip-binary", "lock", "pip install in a Dockerfile that can run setup scripts"],
     ["sonar-patterns", "bug", "Bash tests and regexes that SonarCloud flags"],
     ["workflow-job-permissions", "lock", "Write scopes granted to the whole workflow"],
     ["os-command-path", "term", "Commands that PATH picks, by bare name"],

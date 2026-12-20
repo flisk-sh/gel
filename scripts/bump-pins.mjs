@@ -13,6 +13,7 @@ import { execFileSync } from "node:child_process";
 import { existsSync } from "node:fs";
 import { bumpPin, pinsIn, reportNewGuards, callerInputs, guardNamesIn, parseMax, prAlreadyCurrent, readsInputs } from "../lib/bump-pin.mjs";
 import { heldByHand, disarm } from "../lib/fleet-pr.mjs";
+import { signoffFor } from "../lib/credit.mjs";
 
 const argv = process.argv.slice(2);
 const opt = (k) => { const i = argv.indexOf(`--${k}`); return i >= 0 ? argv[i + 1] : undefined; };
@@ -81,7 +82,7 @@ const version = api("repos/flisk-sh/gel/releases?per_page=30").filter((r) => !r.
 // repos that require DCO get a Signed-off-by line for the account the token belongs to
 // An App installation token has no user (GET /user is refused): sign off for the App's bot account instead.
 const me = process.env.GEL_BOT_LOGIN ? api(`users/${encodeURIComponent(process.env.GEL_BOT_LOGIN)}`) : api("user");
-const signoff = `Signed-off-by: ${me.name || me.login} <${me.id}+${me.login}@users.noreply.github.com>`;
+const signoff = signoffFor(me);
 const title = `chore(gel): bump pin to ${short}`;
 const bodyFor = (added) => `Moves the GEL pin in \`${PATH}\` (and \`${FIX_PATH}\`, where the repo has it) to [flisk-sh/gel@${short}](https://github.com/flisk-sh/gel/commit/${target}), the newest \`main\` commit, so CI runs the current guards. \`uses\` and \`gel_ref\` get the same SHA.\n\nOpened by \`scripts/bump-pins.mjs\` (the Bump GEL pins workflow in flisk-sh/gel). A later run moves this PR forward instead of opening another. If the GEL check fails here, it found something real in this repo: fix it rather than lowering a guard.${added.length ? `\n\nThis repo runs GEL in \`"mode": "block"\`, where every guard \`docs/gel.json\` does not list blocks. These guards did not block at the old pin, so they are listed as \`"report"\` and only warn: ${added.map((g) => `\`${g}\``).join(", ")}. Promote one to \`"block"\` once its findings here are fixed.` : ""}`;
 

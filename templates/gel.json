@@ -36,6 +36,7 @@
     "docker-env-secret": "report",
     "public-tmp-dir": "report",
     "sri-integrity": "report",
+    "docker-pip-binary": "report",
     "curl-https-only": "report",
     "log-injection": "report",
     "os-command-path": "report",

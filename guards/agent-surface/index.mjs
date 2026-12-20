@@ -77,7 +77,7 @@ const visibleText = (text) =>
   String(text ?? "")
     .replace(/^---[\s\S]*?---\s*/, "")
     .replace(/<(script|style)[\s\S]*?<\/\1>/gi, " ")
-    .replace(/<[^>]+>/g, " ")
+    .split("<").map((part, i) => (!i ? part : /^[\s\d=-]/.test(part) ? "<" + part : " " + part.slice(part.indexOf(">") + 1))).join("")
     .replace(/\s+/g, " ")
     .trim();
 

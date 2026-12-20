@@ -1,0 +1,9 @@
+[
+ { "name": "plain pip install", "label": "bad", "files": { "Dockerfile": "FROM python:3.12\nRUN pip install flask\n" } },
+ { "name": "continued line with -r", "label": "bad", "files": { "e2b/Dockerfile": "FROM python:3.12\nRUN apt-get update \\\n && pip install --no-cache-dir -r requirements.txt \\\n && rm -rf /var/lib/apt/lists/*\n" } },
+ { "name": "python -m pip", "label": "bad", "files": { "Dockerfile.prod": "FROM python:3.12\nRUN python3 -m pip install requests\n" } },
+ { "name": "only-binary set", "label": "good", "files": { "Dockerfile": "FROM python:3.12\nRUN pip install --only-binary :all: flask\nRUN pip3 install --only-binary=:all: -r r.txt\n" } },
+ { "name": "comment and nosonar", "label": "good", "files": { "Dockerfile": "FROM python:3.12\n# RUN pip install x\nRUN pip install x # NOSONAR\n" } },
+ { "name": "no pip install", "label": "good", "files": { "Dockerfile": "FROM python:3.12\nRUN pip list\nRUN echo pip install\n" } },
+ { "name": "not a dockerfile", "label": "good", "files": { "setup.sh": "RUN pip install flask\n" } }
+]
