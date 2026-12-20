@@ -1,6 +1,6 @@
 import { test } from "node:test";
 import assert from "node:assert/strict";
-import { missingChecks, pickRuleset, withChecks, watchOne, title } from "../lib/ruleset-watch.mjs";
+import { missingChecks, pickRuleset, withChecks, watchOne, title, culprit } from "../lib/ruleset-watch.mjs";
 
 const rule = (...ctx) => ({ type: "required_status_checks", parameters: { do_not_enforce_on_create: true, strict_required_status_checks_policy: false, required_status_checks: ctx.map((context) => ({ context })) } });
 const GEL = ["gel / GEL guards", "selftest"];
@@ -105,4 +105,12 @@ test("flisk-tools requires its build checks, so auto-merge cannot land a red Web
   const { WATCH } = await import("../lib/ruleset-watch.mjs");
   const ft = WATCH.find((w) => w.repo === "flisk-tools");
   assert.deepEqual(ft?.checks, ["gel / GEL guards", "Web", "Worker bundle"]);
+});
+
+test("culprit names who saved the version that dropped the checks, and nobody when none did", () => {
+  const states = { 3: { rules: [] }, 2: { rules: [] }, 1: { rules: [rule(...GEL)] } };
+  const history = [3, 2, 1].map((v) => ({ version_id: v, actor: { type: "User", id: 9 }, updated_at: `t${v}` }));
+  const version = (v) => ({ state: states[v] });
+  assert.equal(culprit(history, GEL, version), "User 9 saved the version without them at t2.");
+  assert.equal(culprit(history.slice(2), GEL, version), "");
 });
