@@ -62,3 +62,9 @@ test("a current pin stays, and a cut wrangler line is completed", () => {
   assert.equal(repin(out, SHA), null);
   assert.equal(repin("      - run: npx wrangler deploy\n", SHA), null);
 });
+
+test("a failed run of the workflow from before the rollout does not count", () => {
+  const run = { conclusion: "failure", html_url: "u" };
+  assert.equal(stuck(run, [], "      - run: npx wrangler deploy\n"), "");
+  assert.match(stuck(run, [], `      - uses: flisk-sh/.github/actions/safe-deploy@${"a".repeat(40)}\n`), /failed: u/);
+});

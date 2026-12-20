@@ -72,7 +72,8 @@ for (const r of repos) {
         const next = repin(text, pin);
         if (next !== null) { changes.push({ path, content: next }); continue; }
         done++;
-        const why = stuck(lastRun(repo, path, base), failedChecks(repo, base));
+        const run = lastRun(repo, path, base);
+        const why = stuck(run, failedChecks(repo, base), run && run.conclusion !== "success" ? read(repo, path, run.head_sha) ?? "" : undefined);
         if (why) { tally.stuck++; console.log(`stuck ${repo} ${why}`); }
         continue;
       }
