@@ -114,3 +114,17 @@ test("culprit names who saved the version that dropped the checks, and nobody wh
   assert.equal(culprit(history, GEL, version), "User 9 saved the version without them at t2.");
   assert.equal(culprit(history.slice(2), GEL, version), "");
 });
+
+test("a pinned check comes back with the app it must come from (secrets: rotator)", () => {
+  const before = ruleset([{ type: "deletion" }, rule("other")]);
+  const body = withChecks(before, ["rotator"], { rotator: 15368 });
+  assert.deepEqual(body.rules[1].parameters.required_status_checks, [{ context: "other" }, { context: "rotator", integration_id: 15368 }]);
+  assert.deepEqual(withChecks(ruleset([]), ["rotator"], { rotator: 15368 }).rules[0].parameters.required_status_checks, [{ context: "rotator", integration_id: 15368 }]);
+  assert.deepEqual(withChecks(ruleset([]), ["x"]).rules[0].parameters.required_status_checks, [{ context: "x" }]);
+});
+
+test("watchOne passes the pins to the saved ruleset", () => {
+  const h = harness({ rules: [] });
+  assert.equal(watchOne({ ...h.deps, repo: "secrets", checks: ["rotator"], pins: { rotator: 15368 } }), "restored");
+  assert.deepEqual(h.log.puts[0][1].rules[0].parameters.required_status_checks, [{ context: "rotator", integration_id: 15368 }]);
+});

@@ -18,12 +18,12 @@ const run = (token, args, input) => execFileSync(GH, args, { encoding: "utf8", i
 const api = (token, ...a) => JSON.parse(run(token, ["api", ...a]) || "null");
 const issues = (args) => run(process.env.ISSUES_TOKEN || process.env.GH_TOKEN, args);
 
-for (const { repo, checks } of WATCH) {
+for (const { repo, checks, pins } of WATCH) {
   const full = `${org}/${repo}`;
   try {
     const admin = process.env.ADMIN_TOKEN;
     const result = watchOne({
-      repo, checks, apply,
+      repo, checks, pins, apply,
       read: () => api(process.env.GH_TOKEN, `repos/${full}/rules/branches/${api(process.env.GH_TOKEN, `repos/${full}`).default_branch}`),
       rulesets: admin ? () => api(admin, `repos/${full}/rulesets`).map((r) => api(admin, `repos/${full}/rulesets/${r.id}`)) : null,
       who: admin ? () => { const t = pickRuleset(api(admin, `repos/${full}/rulesets`).map((r) => api(admin, `repos/${full}/rulesets/${r.id}`))); return t ? culprit(api(admin, `repos/${full}/rulesets/${t.id}/history?per_page=30`), checks, (v) => api(admin, `repos/${full}/rulesets/${t.id}/history/${v}`)) : ""; } : null,
