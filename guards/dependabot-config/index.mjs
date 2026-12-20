@@ -34,7 +34,7 @@ function workspaceLockMisses(updates, files, cfgFile, text) {
     const dirs = [u?.directory, ...(Array.isArray(u?.directories) ? u.directories : [])].filter((d) => typeof d === "string");
     if (!JS.has(eco)) continue;
     for (const d of dirs) {
-      const dir = d.replace(/^\/+|\/+$/g, "");
+      const dir = d.split("/").filter(Boolean).join("/");
       if (!dir || /[*?]/.test(dir)) continue;
       if (files.some((f) => f.startsWith(`${dir}/`) && LOCK.test(f.slice(dir.length + 1)))) continue;
       const line = String(text ?? "").split("\n").findIndex((l) => new RegExp(`^\\s*-?\\s*directory:\\s*["']?/?${dir.replace(/[.*+?^${}()|[\]\\]/g, "\\$&")}/?["']?\\s*$`).test(l)) + 1;
