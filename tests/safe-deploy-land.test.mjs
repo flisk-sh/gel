@@ -1,8 +1,9 @@
 // The first rollout merged a PR with a failing check into flisk-sh/pin-check and its deploys stopped. These fail without the fix.
 import { test } from "node:test";
 import assert from "node:assert/strict";
-import { land, stuck, repin } from "../lib/safe-deploy-land.mjs";
+import { land, stuck, repin, actionPin } from "../lib/safe-deploy-land.mjs";
 import { findDeploy } from "../lib/safe-deploy.mjs";
+import { handMade } from "../lib/fleet-pr.mjs";
 
 const fake = ({ mergeError } = {}) => {
   const calls = [];
@@ -45,20 +46,40 @@ test("a failed deploy, or one skipped by a red default branch, counts as stuck",
 });
 
 test("a workflow still on the branch name is moved to a commit, which a repo's own pin check accepts", () => {
-  assert.match(repin("      - uses: flisk-sh/.github/actions/safe-deploy@main\n", "b".repeat(40)), /safe-deploy@b{40} # main\n/);
+  assert.match(repin("      - uses: flisk-sh/.github/actions/safe-deploy@main\n", actionPin("b".repeat(40), "v1.5.0")), /safe-deploy@b{40} # v1\.5\.0 \(\+b{7}\)\n/);
 });
 
 const SHA = "a".repeat(40);
+const PIN = actionPin(SHA, "v1.5.0");
 
-test("a fresh rewrite comes out pinned, with the comment naming the branch", () => {
+test("a fresh rewrite comes out pinned, with the comment naming the release", () => {
   const before = "on:\n  push:\njobs:\n  d:\n    steps:\n      - run: npx wrangler deploy\n";
-  assert.match(repin(findDeploy(before).apply("https://x.flisk.si"), SHA), new RegExp(`safe-deploy@${SHA} # main\\n`));
+  assert.match(repin(findDeploy(before).apply("https://x.flisk.si"), PIN), new RegExp(`safe-deploy@${SHA} # v1\\.5\\.0 \\(\\+a{7}\\)\\n`));
 });
 
 test("a current pin stays, and a cut wrangler line is completed", () => {
   const old = "      - uses: flisk-sh/.github/actions/safe-deploy@main\n        with:\n          wrangler: wrangler@4.1.0\n          deploy: |\n            npx --yes --ignore-scripts wrangler@4.1.0 deploy\n";
-  const out = repin(old, SHA);
+  const out = repin(old, PIN);
   assert.match(out, /wrangler: npx --yes --ignore-scripts wrangler@4\.1\.0\n/);
-  assert.equal(repin(out, SHA), null);
-  assert.equal(repin("      - run: npx wrangler deploy\n", SHA), null);
+  assert.equal(repin(out, PIN), null);
+  assert.equal(repin("      - run: npx wrangler deploy\n", PIN), null);
+});
+
+test("an early `# main` comment is replaced, a later release alone moves nothing, and nothing mutable is written", () => {
+  const line = `      - uses: flisk-sh/.github/actions/safe-deploy@${SHA} # main\n`;
+  const fixed = repin(line, PIN);
+  assert.match(fixed, /# v1\.5\.0 \(\+a{7}\)\n/);
+  assert.equal(repin(fixed, actionPin(SHA, "v1.6.0")), null);
+  assert.throws(() => actionPin("main", "v1.5.0"), /cannot pin/);
+  assert.throws(() => actionPin(SHA, undefined), /cannot pin/);
+});
+
+test("a branch with a commit the job did not make is not overwritten", () => {
+  const commit = (login, message) => ({ author: login && { login }, commit: { message } });
+  const own = commit("flisk-gel[bot]", "ci: t\n\nSigned-off-by: x");
+  assert.equal(handMade([own], "flisk-gel[bot]", "ci: t"), false);
+  assert.equal(handMade([own, commit("someone", "ci: pin it")], "flisk-gel[bot]", "ci: t"), true);
+  assert.equal(handMade([own, commit("someone", "Merge branch 'main'")], "flisk-gel[bot]", "ci: t"), true);
+  assert.equal(handMade([commit("someone", "ci: other")], "someone", "ci: t"), true, "the fallback token is a person's own");
+  assert.equal(handMade([commit(null, "ci: t")], "flisk-gel[bot]", "ci: t"), true);
 });

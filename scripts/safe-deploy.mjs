@@ -7,7 +7,7 @@
 // A PR is merged by this or a later run once every check on it is green. It then checks that each repo's deploys still get
 // through, and fails when one does not.
 import { findDeploy, siteUrl, ACTION } from "../lib/safe-deploy.mjs";
-import { repin, land, stuck } from "../lib/safe-deploy-land.mjs";
+import { actionPin, repin, land, stuck } from "../lib/safe-deploy-land.mjs";
 import { askAgain } from "../lib/stale-pr.mjs";
 import { readinessLines } from "../lib/pr-body.mjs";
 import { skipReason } from "../lib/deploy-event.mjs";
@@ -38,10 +38,11 @@ const title = "ci(gel): roll a deploy back by itself when it breaks the site";
 const bodyFor = (changes) => `The deploy now goes through [\`${ACTION}\`](https://github.com/flisk-sh/.github/blob/main/docs/adr/0001-release-and-rollback.md): it checks the live site, deploys, checks again and rolls the Worker back when the site worked before and is broken after. Nobody has to notice or run anything.\n\n${changes.map((c) => (c.url ? `- \`${c.path}\` checks ${c.url}` : `- \`${c.path}\`: the action is pinned to its current commit`)).join("\n")}\n\nThe deploy commands are unchanged. Rollback returns the Worker only, not D1, KV or R2 data. To check more than the front page, give the step a \`checks\` input. To opt out, add a \`# safe-deploy: off\` comment to the workflow.\n\nOpened by \`scripts/safe-deploy.mjs\` (the Ensure safe deploy workflow in flisk-sh/gel), which runs daily on every repo.\n\n${readinessLines("mechanical CI change by GEL", "GEL opens this only for a deploy it fully understands, and only where each checked address answered 200.")}`;
 
 // The newest commit that changed the action or its script: only such a change moves the pins.
-const pin = ["actions/safe-deploy", "scripts/safe-deploy.mjs"]
+const actionSha = ["actions/safe-deploy", "scripts/safe-deploy.mjs"]
   .map((path) => api(`repos/${org}/.github/commits?path=${path}&per_page=1`)[0])
   .sort((a, b) => a.commit.committer.date.localeCompare(b.commit.committer.date))
   .at(-1).sha;
+const pin = actionPin(actionSha, api(`repos/${org}/.github/releases/latest`).tag_name);
 
 const tally = { pr: 0, moved: 0, done: 0, none: 0, left: 0, merged: 0, waiting: 0, held: 0, capped: 0, stuck: 0, fail: 0 };
 const settle = (repo, prUrl) => {
@@ -85,7 +86,7 @@ for (const r of repos) {
     }
     for (const why of left) console.log(`left  ${repo} ${why}`);
     tally.left += left.length;
-    const [pr] = apply ? JSON.parse(gh("pr", "list", "-R", repo, "--head", BRANCH, "--state", "open", "--json", "url,latestReviews")) : [];
+    const [pr] = apply ? JSON.parse(gh("pr", "list", "-R", repo, "--head", BRANCH, "--state", "open", "--json", "url,number,latestReviews")) : [];
     if (!changes.length) {
       if (done) tally.done++; else tally.none++;
       continue;
