@@ -5,7 +5,7 @@
 // A repo is left alone, with the reason in the log, when its deploy is not fully understood (lib/safe-deploy.mjs), its
 // Wrangler config names no custom domain, or that address does not answer 200 today (a rollback could never fire there).
 // Each PR gets squash auto-merge, or is merged by a later run once every check is green (lib/fleet-pr.mjs).
-import { findDeploy, siteUrl, ACTION } from "../lib/safe-deploy.mjs";
+import { findDeploy, repin, siteUrl, ACTION } from "../lib/safe-deploy.mjs";
 import { skipReason } from "../lib/deploy-event.mjs";
 import { parseMax } from "../lib/bump-pin.mjs";
 import { fleetGh, makeSettle } from "../lib/fleet-pr.mjs";
@@ -31,7 +31,13 @@ const answers = async (url) => {
 };
 
 const title = "ci(gel): roll a deploy back by itself when it breaks the site";
-const bodyFor = (changes) => `The deploy now goes through [\`${ACTION}\`](https://github.com/flisk-sh/.github/blob/main/docs/adr/0001-release-and-rollback.md): it checks the live site, deploys, checks again and rolls the Worker back when the site worked before and is broken after. Nobody has to notice or run anything.\n\n${changes.map((c) => `- \`${c.path}\` checks ${c.url}`).join("\n")}\n\nThe deploy commands are unchanged. Rollback returns the Worker only, not D1, KV or R2 data. To check more than the front page, give the step a \`checks\` input. To opt out, add a \`# safe-deploy: off\` comment to the workflow.\n\nOpened by \`scripts/safe-deploy.mjs\` (the Ensure safe deploy workflow in flisk-sh/gel), which runs daily on every repo.`;
+const bodyFor = (changes) => `The deploy now goes through [\`${ACTION}\`](https://github.com/flisk-sh/.github/blob/main/docs/adr/0001-release-and-rollback.md): it checks the live site, deploys, checks again and rolls the Worker back when the site worked before and is broken after. Nobody has to notice or run anything.\n\n${changes.map((c) => (c.url ? `- \`${c.path}\` checks ${c.url}` : `- \`${c.path}\`: the action is pinned to its current commit`)).join("\n")}\n\nThe deploy commands are unchanged. Rollback returns the Worker only, not D1, KV or R2 data. To check more than the front page, give the step a \`checks\` input. To opt out, add a \`# safe-deploy: off\` comment to the workflow.\n\nOpened by \`scripts/safe-deploy.mjs\` (the Ensure safe deploy workflow in flisk-sh/gel), which runs daily on every repo.`;
+
+// The newest commit that changed the action or its script: only such a change moves the pins.
+const pin = ["actions/safe-deploy", "scripts/safe-deploy.mjs"]
+  .map((path) => api(`repos/${org}/.github/commits?path=${path}&per_page=1`)[0])
+  .sort((a, b) => a.commit.committer.date.localeCompare(b.commit.committer.date))
+  .at(-1).sha;
 
 const tally = { pr: 0, moved: 0, done: 0, none: 0, left: 0, auto: 0, merged: 0, waiting: 0, manual: 0, capped: 0, fail: 0 };
 const settle = makeSettle({ gh, api, post, firstLine, tally });
@@ -52,13 +58,18 @@ for (const r of repos) {
       const text = read(repo, path, base);
       if (text == null || skipReason(text)) continue;
       const deploy = findDeploy(text);
-      if (deploy === null) { done++; continue; }
+      if (deploy === null) {
+        const next = repin(text, pin);
+        if (next === null) done++;
+        else changes.push({ path, content: next });
+        continue;
+      }
       if (deploy.skip) { left.push(`${path}: ${deploy.skip}`); continue; }
       const wrangler = config(repo, base, deploy.directory);
       const url = wrangler && siteUrl(wrangler);
       const why = !url ? "its Wrangler config names no custom domain" : await answers(url);
       if (why) { left.push(`${path}: ${why}`); continue; }
-      changes.push({ path, url, content: deploy.apply(url) });
+      changes.push({ path, url, content: deploy.apply(url, pin) });
     }
     for (const why of left) console.log(`left  ${repo} ${why}`);
     tally.left += left.length;
@@ -69,7 +80,7 @@ for (const r of repos) {
     }
     if (pr && changes.every((c) => read(repo, c.path, BRANCH) === c.content)) { console.log(`have  ${repo} ${pr.url}`); settle(repo, base, pr.url); continue; }
     touched++;
-    if (!apply) { console.log(`would ${repo} ${changes.map((c) => `${c.path} → ${c.url}`).join(", ")}`); continue; }
+    if (!apply) { console.log(`would ${repo} ${changes.map((c) => `${c.path} → ${c.url ?? "new pin"}`).join(", ")}`); continue; }
 
     const head = api(`repos/${repo}/git/ref/heads/${base}`).object.sha;
     const baseTree = api(`repos/${repo}/git/commits/${head}`).tree.sha;
