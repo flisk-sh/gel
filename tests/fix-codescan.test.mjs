@@ -4,7 +4,7 @@ import assert from "node:assert/strict";
 import { mkdtempSync, mkdirSync, writeFileSync, readFileSync } from "node:fs";
 import { tmpdir } from "node:os";
 import { join, dirname } from "node:path";
-import { addIgnoreScripts, freezeInstall, nonRootUser, escapeBackslashFirst, urlWithSlash, stripEveryTag, fixCodeScan } from "../lib/fix-codescan.mjs";
+import { addIgnoreScripts, freezeInstall, nonRootUser, escapeBackslashFirst, urlWithSlash, explicitLockCopy, stripEveryTag, fixCodeScan } from "../lib/fix-codescan.mjs";
 import { hitsFor as dockerHits } from "../guards/docker-hardening/index.mjs";
 import { hitsFor as jsHits } from "../guards/html-sanitization/index.mjs";
 
@@ -55,6 +55,13 @@ test("a one-pass tag strip becomes a split with no regex, and no < can come out"
   assert.equal(strip("a <b>bold</b> c"), "a bold c");
   assert.equal(strip("<scr<b>ipt>x<").includes("<"), false);
   assert.equal(stripEveryTag('s.replace(/<[^>]+>/g, "<br>")'), null);
+});
+
+test("a lockfile glob becomes the lockfile that is there, or nothing", () => {
+  const without = repo({ "package.json": "{}" });
+  assert.equal(explicitLockCopy("COPY package.json bun.lock* ./", without), "COPY package.json ./");
+  assert.equal(explicitLockCopy("COPY . .", without), null);
+  assert.equal(explicitLockCopy("COPY package.json bun.lock* ./", repo({ "package.json": "{}", "bun.lock": "" })), "COPY package.json bun.lock ./");
 });
 
 function repo(files) {
