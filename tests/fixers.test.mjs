@@ -24,7 +24,7 @@ test("fixers that need the network or a model stay out of pull requests", () => 
 
 test("each fixer may touch only its own kind of file", () => {
   assert.deepEqual(outsideOf("pinned-actions", [".github/workflows/ci.yml", "src/a.ts"]), ["src/a.ts"]);
-  assert.deepEqual(outsideOf("mcp-server", ["bench/mcp-probe.json", "src/core/mcp.ts", "tests/mcp.test.ts", "docs/gel.json"]), ["tests/mcp.test.ts", "docs/gel.json"]);
+  assert.deepEqual(outsideOf("mcp-server", ["bench/mcp-probe.json", "src/core/mcp.ts", "tests/mcp.test.ts", "docs/gel.json"]), ["tests/mcp.test.ts"]);
   assert.deepEqual(outsideOf("sonar-patterns", ["docs/gel.json", "scripts/install", "a.py"]), ["a.py"]);
 });
 

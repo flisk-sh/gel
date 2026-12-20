@@ -121,6 +121,8 @@ async function fixMcpServer(root) {
   const files = walk(root).filter((f) => !matchAny(cfg.ignore, f));
   const before = await scanTree(root);
   const res = await fixMcp(root, { cfg, files });
+  // the guards read tracked files: a probe file the fix just wrote has to be visible to the after-score
+  if (res.files.length) try { execFileSync("git", ["-C", root, "add", "-N", "--", ...res.files], { stdio: "ignore" }); } catch {}
   const after = await scanTree(root);
   const counts = (s) => Object.fromEntries(Object.entries(s).map(([k, v]) => [k, v.count]));
   const worse = Object.keys(after).filter((k) => after[k].count > (before[k]?.count ?? 0));

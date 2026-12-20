@@ -221,7 +221,7 @@ for (const repo of repos) {
       if (report.error) log(`  error: ${String(report.error).split("\n")[0]}`);
       // stuck on an error: raise the alarm; nothing left to fix: clear it
       const reasons = stuckReasons(report);
-      if (reasons.length || b === 0) alarm(repo, reasons, ` (${b} -> ${a} findings)`);
+      if (reasons.length || !b) alarm(repo, reasons, ` (${b} -> ${a} findings)`);
       // the reviewer said no, and today's rules have nothing better to offer: take the PR back
       if (redo && !dry && !reasons.length) { sh("gh", ["pr", "close", existing, "--delete-branch", "--comment", "GEL's current rules no longer make this change, so GEL closes it."]); log(`  closed ${existing}: rejected, and nothing left to change`); }
       continue;
