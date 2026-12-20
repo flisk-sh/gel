@@ -22,3 +22,25 @@ test("a check that never started (billing) and SonarCloud on a private repositor
   assert.deepEqual(redRuns([billing, sonar], { isPrivate: true }), []);
   assert.deepEqual(redRuns([sonar], { isPrivate: false }), ["SonarCloud Code Analysis"]);
 });
+
+import { updateHistory, reportMarkdown } from "../lib/red-defaults.mjs";
+
+test("history keeps the first red date and marks a repository fixed once it is green", () => {
+  const t1 = "2026-12-20T10:00:00Z", t2 = "2026-12-20T13:00:00Z", t3 = "2026-12-20T16:00:00Z";
+  let h = updateHistory({}, [{ repo: "o/a", failing: ["ci"] }, { repo: "o/b", failing: ["sonar"] }], t1);
+  h = updateHistory(h, [{ repo: "o/a", failing: ["ci"] }], t2, () => "https://x/pr/1");
+  assert.equal(h["o/a"].since, t1);
+  assert.equal(h["o/a"].fixedAt, undefined);
+  assert.equal(h["o/b"].fixedAt, t2);
+  assert.equal(h["o/b"].pr, "https://x/pr/1");
+  h = updateHistory(h, [{ repo: "o/b", failing: ["sonar"] }], t3);
+  assert.equal(h["o/b"].since, t3, "red again after a fix starts a new red period");
+  assert.equal(h["o/b"].fixedAt, undefined);
+});
+
+test("the report lists fixed and still red repositories", () => {
+  const md = reportMarkdown({ "o/a": { since: "2026-12-20T10:00:00Z", failing: ["ci"], fixedAt: "2026-12-20T13:00:00Z", pr: "https://x/1" }, "o/b": { since: "2026-12-20T10:00:00Z", failing: ["sonar"] } }, "2026-12-20T14:00:00Z");
+  assert.match(md, /1 fixed, 1 still red/);
+  assert.match(md, /\| o\/a \| ci \|.*https:\/\/x\/1/);
+  assert.match(md, /\| o\/b \| sonar \|/);
+});
