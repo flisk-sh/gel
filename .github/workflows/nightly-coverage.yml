@@ -1,0 +1,39 @@
+# Did the last nightly MCP autofix reach every MCP repo? Re-runs the ones it missed (scripts/nightly-coverage.mjs).
+# Its own workflow, so it never waits behind the autofix jobs or gets cancelled out of their queue (2026-12-20: hours without
+# one run). A push that changes it proves it in CI at once, as a dry run.
+name: Nightly coverage
+on:
+  schedule:
+    - cron: "37 */3 * * *"
+  push:
+    branches: [main]
+    paths: [.github/workflows/nightly-coverage.yml, scripts/nightly-coverage.mjs, lib/nightly-coverage.mjs, lib/stuck.mjs]
+  workflow_dispatch:
+permissions:
+  contents: read
+concurrency:
+  group: nightly-coverage
+  cancel-in-progress: false
+jobs:
+  coverage:
+    permissions: { contents: read, issues: write, actions: write }
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - name: GEL token
+        id: token
+        uses: ./.github/actions/gel-token
+        with:
+          app-id: ${{ secrets.GEL_APP_ID }}
+          private-key: ${{ secrets.GEL_APP_PRIVATE_KEY }}
+          fallback: ${{ secrets.GEL_AUTOFIX_GITHUB_TOKEN }}
+      - name: Re-run what the nightly missed
+        env:
+          GH_TOKEN: ${{ steps.token.outputs.token }}
+          ACTIONS_TOKEN: ${{ github.token }}
+          GEL_PAUSE: ${{ vars.GEL_PAUSE }}
+          DRY: ${{ github.event_name == 'push' && '--dry-run' || '' }}
+        run: node scripts/nightly-coverage.mjs $DRY

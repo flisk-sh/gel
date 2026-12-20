@@ -298,7 +298,7 @@ jobs:
   mcp-verify:
     if: ${{ !inputs.fixer }}
     concurrency: { group: autofix-mcp-verify, cancel-in-progress: false } # two at once could revert a PR twice
-    permissions: { contents: read, issues: write, actions: write }
+    permissions: { contents: read, issues: write }
     runs-on: ubuntu-latest
     timeout-minutes: 15
     steps:
@@ -321,15 +321,6 @@ jobs:
           REPO: ${{ inputs.repo }}
           DRY: ${{ inputs.dry_run && '--dry-run' || '' }}
         run: node scripts/mcp-verify.mjs ${REPO:+--repo "$REPO"} $DRY
-      # The MCP loop goes repo by repo: re-run the repos the last nightly never got to (scripts/nightly-coverage.mjs).
-      - name: Re-run what the nightly missed
-        if: ${{ always() && !inputs.repo }}
-        env:
-          GH_TOKEN: ${{ steps.token.outputs.token }}
-          ACTIONS_TOKEN: ${{ github.token }}
-          GEL_PAUSE: ${{ vars.GEL_PAUSE }}
-          DRY: ${{ inputs.dry_run && '--dry-run' || '' }}
-        run: node scripts/nightly-coverage.mjs $DRY
   # Keeps each MCP repo's probe fresh and, after a clean week, makes its mcp-server guard block (scripts/mcp-promote.mjs).
   mcp-promote:
     if: (github.event_name != 'schedule' || github.event.schedule == '41 4 * * *') && !inputs.fixer

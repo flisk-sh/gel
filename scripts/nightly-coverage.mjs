@@ -1,4 +1,4 @@
-// Run by every autofix run that has no repo or fixer input (so hourly): re-run the MCP repos the last nightly did not reach,
+// Run by .github/workflows/nightly-coverage.yml: re-run the MCP repos the last nightly did not reach,
 // and keep one issue per repo open until it is reached.
 //   node scripts/nightly-coverage.mjs [--dry-run]
 // GH_TOKEN searches the org's code; ACTIONS_TOKEN (this repo, actions and issues write) reads runs, dispatches and files.
