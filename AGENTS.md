@@ -45,6 +45,13 @@ gh workflow run "Ensure reviewers CODEOWNERS" -R flisk-sh/gel -f dry_run=true   
 gh workflow run "Ensure reviewers CODEOWNERS" -R flisk-sh/gel -f only=fleet     # some repos
 ```
 
+## Do not add a deploy workflow by hand
+
+The `Ensure deploy workflow` workflow (`.github/workflows/deploy-workflow.yml`, `scripts/deploy-workflow.mjs`, rules in `lib/deploy-workflow.mjs`) runs daily. Every public Worker repository without a deploy gets a caller of flisk-sh/.github `deploy-worker.yml` in a self-merging PR, at most 5 a run; flisk-sh/secrets then supplies the token.
+
+- A repository is left alone when an automatic release could do harm: no custom domain that answers 200, no tests `bun test` finds, packages to install, `migrations/`, a `schema.sql` that is not safe to run again, or a writer who cannot push to flisk-sh/gel. The log says which.
+- To keep a repository deploying by hand, close its PR or add `.github/no-auto-deploy`.
+
 ## Do not add the deploy event by hand
 
 The `Ensure deploy event` workflow (`.github/workflows/deploy-event.yml`, `scripts/deploy-event.mjs`, text logic in `lib/deploy-event.mjs`) runs daily and on every change to those files. In every non-archived flisk-sh repo, each workflow that reads `secrets.CLOUDFLARE_API_TOKEN` and deploys after a merge (a `push` or `workflow_run` trigger) also runs on `repository_dispatch` `deploy-token-rotated`. flisk-sh/secrets sends that event after it stores a new token and waits for the deploy ([ADR-0028](https://github.com/flisk-sh/secrets/blob/main/docs/adr/0028-a-new-token-starts-its-deploy.md)). It opens one PR per repo on the branch `gel/deploy-event`, with auto-merge on.
