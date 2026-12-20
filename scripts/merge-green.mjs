@@ -1,8 +1,8 @@
 #!/usr/bin/env node
-// Squash merges agent pull requests (branch claude/*, by --author) across --org once every check passed, so nobody has to
+// Squash merges agent pull requests (branch claude/*, by --author) and GEL's fleet pull requests (FLEET) across --org once every check passed, so nobody has to
 // click merge. Dry run unless --apply. Stays while a pull request's checks run, up to --wait minutes.
 // The rules are lib/merge-green.mjs. Why a job and not `gh pr merge --auto`: docs/adr/0006.
-import { verdict, retryDue, cannotPass, RETRY, EXCLUDED, SINCE, BACKLOG, DEPENDABOT } from "../lib/merge-green.mjs";
+import { verdict, retryDue, cannotPass, RETRY, FLEET, SINCE, BACKLOG, DEPENDABOT } from "../lib/merge-green.mjs";
 import { fleetGh } from "../lib/fleet-pr.mjs";
 
 const argv = process.argv.slice(2);
@@ -32,13 +32,13 @@ async function withoutImpossible(repo, runs) {
 async function pass() {
   const search = (...a) => JSON.parse(gh("search", "prs", "--owner", org, "--state", "open", "--limit", "200", "--json", "url,repository", ...a));
   const found = [...search("--author", author, "--created", `>=${SINCE}`), ...search("--author", DEPENDABOT)];
+  for (const branch of FLEET) found.push(...search("--head", branch));
   for (const url of BACKLOG) found.push({ url, repository: { name: url.split("/")[4] } });
   let waiting = 0;
-  for (const { url, repository } of found) {
+  for (const { url, repository } of new Map(found.map((p) => [p.url, p])).values()) {
     const name = repository.name;
     const repo = `${org}/${name}`;
-    // gel is excluded too, but its guard pull requests are let through by verdict()
-    if ((EXCLUDED.includes(name) && name !== "gel") || (only && !only.includes(name))) continue;
+    if (only && !only.includes(name)) continue;
     try {
       const pr = JSON.parse(gh("pr", "view", url, "--json", FIELDS));
       if (pr.state !== "OPEN") continue;

@@ -4,21 +4,20 @@
 // A repo already on the target, with no gel.yml, or archived is skipped. A second run moves the same branch and PR forward.
 // Under "mode": "block", a guard that did not block at the old pin is listed in docs/gel.json as "report" (lib/bump-pin.mjs),
 // so a bump turns on new guards as warnings and never turns CI red by itself; a person promotes them to block.
-// Each bump PR gets auto-merge (squash) switched on, so it lands as soon as the repo's required checks pass; --no-automerge opts out.
-// Every run also heals the open bump PRs: it turns on auto-merge where it is off and re-runs checks that were cancelled.
-// --max N (default 25, "all" for no cap): one run opens or moves at most N PRs, then stops; the daily run and the next push continue.
-// A repo whose bump PR is already on the target with auto-merge on is skipped and does not count against the cap.
-// Where auto-merge cannot be turned on (a private repo on a plan without the feature), the PR is merged directly once every check is green.
+// GEL's merge job (lib/merge-green.mjs) merges each bump PR once every check on it passed. Every run also heals the open
+// bump PRs: it takes off auto-merge an earlier run armed and re-runs checks that were cancelled.
+// A PR with a commit this job did not make is left alone. A repo whose bump PR is already on the target is skipped.
+// --max N (default 25, "all" for no cap): one run opens or moves at most N PRs, then stops; the next run continues.
 // --wait: when the newest main commit's own checks are still running, wait for them (up to 20 minutes) instead of passing over it.
 import { execFileSync } from "node:child_process";
 import { existsSync } from "node:fs";
-import { bumpPin, pinsIn, reportNewGuards, callerInputs, guardNamesIn, parseMax, prAlreadyCurrent, canMergeGreen, autoMergeWithFallback, readsInputs } from "../lib/bump-pin.mjs";
+import { bumpPin, pinsIn, reportNewGuards, callerInputs, guardNamesIn, parseMax, prAlreadyCurrent, readsInputs } from "../lib/bump-pin.mjs";
+import { heldByHand, disarm } from "../lib/fleet-pr.mjs";
 import { signoffFor } from "../lib/credit.mjs";
 
 const argv = process.argv.slice(2);
 const opt = (k) => { const i = argv.indexOf(`--${k}`); return i >= 0 ? argv[i + 1] : undefined; };
 const apply = argv.includes("--apply");
-const automerge = !argv.includes("--no-automerge");
 const wait = argv.includes("--wait");
 const org = opt("org") ?? "flisk-sh";
 const only = opt("only")?.split(",");
@@ -87,55 +86,11 @@ const signoff = signoffFor(me);
 const title = `chore(gel): bump pin to ${short}`;
 const bodyFor = (added) => `Moves the GEL pin in \`${PATH}\` (and \`${FIX_PATH}\`, where the repo has it) to [flisk-sh/gel@${short}](https://github.com/flisk-sh/gel/commit/${target}), the newest \`main\` commit, so CI runs the current guards. \`uses\` and \`gel_ref\` get the same SHA.\n\nOpened by \`scripts/bump-pins.mjs\` (the Bump GEL pins workflow in flisk-sh/gel). A later run moves this PR forward instead of opening another. If the GEL check fails here, it found something real in this repo: fix it rather than lowering a guard.${added.length ? `\n\nThis repo runs GEL in \`"mode": "block"\`, where every guard \`docs/gel.json\` does not list blocks. These guards did not block at the old pin, so they are listed as \`"report"\` and only warn: ${added.map((g) => `\`${g}\``).join(", ")}. Promote one to \`"block"\` once its findings here are fixed.` : ""}`;
 
-// Squash auto-merge on a PR. A repo with "Allow auto-merge" off refuses ("Auto merge is not allowed"): turn the setting on once
-// for that repo and retry. It only lets a PR merge itself after the repo's required checks pass. A private repo on a plan without
-// the feature ignores the setting; that stays a manual merge. Returns "" on success, else the reason.
-const settingTried = new Set();
-// Auto-merge only waits for REQUIRED checks. In a repo whose default branch requires none, GitHub would merge the bump PR at
-// once, before GEL or any other check has run. Those repos get no auto-merge request; the heal pass below merges their bump PR
-// once every check on its head commit has finished green.
-const requiredCache = new Map();
-const requiredChecks = (repo, base) => {
-  const key = `${repo}@${base}`;
-  if (!requiredCache.has(key)) {
-    const names = new Set();
-    try { for (const r of api(`repos/${repo}/rules/branches/${base}`)) for (const c of r.parameters?.required_status_checks ?? []) names.add(c.context); } catch { /* no rulesets, or not on this plan */ }
-    try { for (const c of api(`repos/${repo}/branches/${base}/protection/required_status_checks`).contexts ?? []) names.add(c); } catch { /* not protected */ }
-    requiredCache.set(key, [...names]);
-  }
-  return requiredCache.get(key);
-};
-const checkRuns = (repo, sha) => api(`repos/${repo}/commits/${sha}/check-runs?per_page=100`).check_runs ?? [];
 const firstLine = (e) => String(e.stderr ?? e.message).split("\n")[0];
-// Merge the bump PR now when every check on its head commit finished green and it has no conflict. True when it merged.
-const mergeIfGreen = (prUrl, repo) => {
-  const v = JSON.parse(gh("pr", "view", prUrl, "--json", "headRefOid,mergeStateStatus,reviewDecision"));
-  if (!canMergeGreen(checkRuns(repo, v.headRefOid), v.mergeStateStatus, v.reviewDecision)) return false;
-  gh("pr", "merge", prUrl, "--squash", "--delete-branch");
-  return true;
-};
-// Squash auto-merge (autoMergeWithFallback in lib/bump-pin.mjs): the setting is turned on once and retried; where auto-merge is
-// still refused, the PR is merged directly when green. Returns { outcome, err }.
-const enableAutoMerge = (repo, prUrl) => autoMergeWithFallback({
-  attempt: () => { try { gh("pr", "merge", prUrl, "--auto", "--squash"); return ""; } catch (e) { return firstLine(e); } },
-  enableSetting: () => {
-    if (settingTried.has(repo)) return;
-    settingTried.add(repo);
-    post(`repos/${repo}`, { allow_auto_merge: true }, "PATCH"); console.log(`set   ${repo} allow_auto_merge on`);
-  },
-  mergeGreen: () => mergeIfGreen(prUrl, repo),
-});
 
 const repos = JSON.parse(gh("repo", "list", org, "--limit", "400", "--no-archived", "--json", "name,defaultBranchRef"))
   .filter((r) => r.name !== "gel" && (!only || only.includes(r.name)));
-const tally = { pr: 0, updated: 0, skip: 0, fail: 0, noAuto: 0, healedAuto: 0, rerun: 0, merged: 0, mergedNoAuto: 0, current: 0, capped: 0, unreadable: 0 };
-const mergedNoAuto = [];
-// what one enableAutoMerge call came to, for the log and the tally; returns true when the PR now merges itself or is merged
-const settle = (repo, { outcome, err }, existing) => {
-  if (outcome === "merged-green") { tally.mergedNoAuto++; mergedNoAuto.push(repo); console.log(`merge ${repo} (auto-merge unavailable, every check green)`); }
-  else if (outcome === "manual") { tally.noAuto++; console.log(`manual ${repo} auto-merge not on, not mergeable yet: ${err}`); }
-  else { if (existing) tally.healedAuto++; console.log(`auto  ${repo}${existing ? " (existing PR)" : ""} merges when its checks pass`); }
-};
+const tally = { pr: 0, updated: 0, skip: 0, fail: 0, disarmed: 0, rerun: 0, current: 0, held: 0, capped: 0, unreadable: 0 };
 let touched = 0; // PRs opened or moved this run, against --max
 
 for (const r of repos) {
@@ -162,16 +117,17 @@ for (const r of repos) {
     const cfgText = cfgFile ? Buffer.from(cfgFile.content, "base64").toString("utf8") : null;
     const cfgNext = reportNewGuards(cfgText, targetGuards, pins.map(infoAt), callerInputs(text));
     const note = cfgNext ? ` (+report: ${cfgNext.added.join(", ")})` : "";
-    // a bump PR already on the target with auto-merge on needs nothing: no commit, no API calls, no place under --max
+    // a bump PR already on the target needs nothing: no commit, no API calls, no place under --max
     if (apply) {
-      const [pr] = JSON.parse(gh("pr", "list", "-R", repo, "--head", BRANCH, "--state", "open", "--json", "url,autoMergeRequest"));
+      const [pr] = JSON.parse(gh("pr", "list", "-R", repo, "--head", BRANCH, "--state", "open", "--json", "url"));
       if (pr) {
         let onBranch = [];
         try {
           const pinsAt = (path) => pinsIn(Buffer.from(api(`repos/${repo}/contents/${path}?ref=${BRANCH}`).content, "base64").toString("utf8"));
           onBranch = [...new Set([...pinsAt(PATH), ...(fixNext === null ? [] : pinsAt(FIX_PATH))])];
         } catch { /* branch unreadable: treat as stale */ }
-        if (prAlreadyCurrent({ pins: onBranch, autoMergeRequest: pr.autoMergeRequest }, target, automerge && requiredChecks(repo, base).length > 0)) { tally.current++; console.log(`skip  ${repo} (bump PR already on target, auto-merge on)`); continue; }
+        if (prAlreadyCurrent({ pins: onBranch }, target, false)) { tally.current++; console.log(`skip  ${repo} (bump PR already on target)`); continue; }
+        if (heldByHand(api, repo, pr.url, me.login, /^chore\(gel\): bump pin to [0-9a-f]+$/)) { tally.held++; console.log(`left  ${repo} ${pr.url} has commits this job did not make, not overwritten`); continue; }
       }
     }
     touched++;
@@ -197,45 +153,31 @@ for (const r of repos) {
       const url = gh("pr", "create", "-R", repo, "--base", base, "--head", BRANCH, "--title", title, "--body", body).trim();
       tally.pr++; console.log(`pr    ${repo} ${url}`);
     }
-    if (automerge && !requiredChecks(repo, base).length) console.log(`wait  ${repo} requires no checks: merged by a later run once its checks are green`);
-    else if (automerge) {
-      const prUrl = open.length ? open[0].url : gh("pr", "list", "-R", repo, "--head", BRANCH, "--state", "open", "--json", "url", "--jq", ".[0].url").trim();
-      settle(repo, enableAutoMerge(repo, prUrl), false);
-    }
   } catch (e) { tally.fail++; console.log(`FAIL  ${repo} ${String(e.stderr ?? e.message).split("\n")[0]}`); }
 }
 
-// Heal every open bump PR, new or old: one opened by an earlier run (or a script version without auto-merge) gets auto-merge
-// now, and a check that was cancelled (not failed) on its head commit, which a busy org does to queued runs and which blocks
-// auto-merge for good, is re-run. A failed check is left alone: that is a real finding for the repo.
-if (apply && automerge) {
+// Heal every open bump PR: one an earlier run armed with auto-merge loses it, and a check that was cancelled (not failed)
+// on its head commit, which a busy org does to queued runs and which holds the merge for good, is re-run.
+if (apply) {
   const open = JSON.parse(gh("search", "prs", "--owner", org, "--head", BRANCH, "--state", "open", "--limit", "300", "--json", "url,repository,number"));
   for (const pr of open) {
     const repo = pr.repository.nameWithOwner;
     if (only && !only.includes(repo.split("/")[1])) continue;
     try {
-      const v = JSON.parse(gh("pr", "view", String(pr.number), "-R", repo, "--json", "autoMergeRequest,headRefOid,mergeStateStatus,baseRefName,reviewDecision"));
-      if (!requiredChecks(repo, v.baseRefName).length) {
-        if (canMergeGreen(checkRuns(repo, v.headRefOid), v.mergeStateStatus, v.reviewDecision)) {
-          try { gh("pr", "merge", pr.url, "--squash", "--delete-branch"); tally.merged++; console.log(`merge ${repo} (no required checks, all green)`); }
-          catch (e) { console.log(`manual ${repo} merge refused: ${firstLine(e)}`); }
-        }
-      } else if (!v.autoMergeRequest && v.mergeStateStatus !== "DIRTY") {
-        settle(repo, enableAutoMerge(repo, pr.url), true);
-      }
+      const v = JSON.parse(gh("pr", "view", String(pr.number), "-R", repo, "--json", "autoMergeRequest,headRefOid"));
+      if (v.autoMergeRequest) { disarm(gh, pr.url); tally.disarmed++; console.log(`off   ${repo} auto-merge, the merge job merges it`); }
       const runs = api(`repos/${repo}/actions/runs?head_sha=${v.headRefOid}&per_page=50`).workflow_runs ?? [];
       for (const r of runs.filter((x) => x.conclusion === "cancelled")) {
         try { gh("run", "rerun", String(r.id), "-R", repo); tally.rerun++; console.log(`rerun ${repo} ${r.name}`); } catch { /* not re-runnable: leave it */ }
       }
     } catch (e) {
       const msg = String(e.stderr ?? e.message).split("\n")[0];
-      // the token is not allowed to read checks in some private repos: not a failure of the bump, the PR is merged by hand
-      if (/Resource not accessible by personal access token/.test(msg)) { tally.unreadable++; console.log(`manual ${repo} token cannot read its checks: merge by hand`); }
+      // the token is not allowed to read workflow runs in some private repos: not a failure of the bump
+      if (/Resource not accessible by personal access token/.test(msg)) { tally.unreadable++; console.log(`warn  ${repo} token cannot read its workflow runs`); }
       else { tally.fail++; console.log(`FAIL  ${repo} heal: ${msg}`); }
     }
   }
 }
-if (mergedNoAuto.length) console.log(`\nMerged directly where auto-merge is unavailable (${mergedNoAuto.length}):\n${mergedNoAuto.map((x) => `  ${x}`).join("\n")}`);
 if (tally.capped) console.log(`\n--max ${max} reached: ${tally.capped} repos not looked at this run; the next run continues (use --max all for no cap)`);
-console.log(`\ntarget ${short}: ${tally.pr} opened, ${tally.updated} moved, ${tally.skip} skipped, ${tally.current} bump PRs already current, ${tally.capped} left for the next run, ${tally.fail} failed, ${tally.noAuto} without auto-merge, ${tally.healedAuto} existing PRs given auto-merge, ${tally.mergedNoAuto} merged green without auto-merge, ${tally.rerun} cancelled runs re-run, ${tally.merged} merged green (no required checks), ${tally.unreadable} with checks the token cannot read${apply ? "" : " (dry run, pass --apply)"}`);
+console.log(`\ntarget ${short}: ${tally.pr} opened, ${tally.updated} moved, ${tally.skip} skipped, ${tally.current} bump PRs already current, ${tally.held} left with hand commits, ${tally.capped} left for the next run, ${tally.fail} failed, ${tally.disarmed} auto-merges taken off, ${tally.rerun} cancelled runs re-run, ${tally.unreadable} with runs the token cannot read${apply ? "" : " (dry run, pass --apply)"}`);
 if (tally.fail) process.exit(1);

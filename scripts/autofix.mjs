@@ -146,16 +146,24 @@ const firstLine = (e) => String(e?.stderr ?? e?.message ?? e).split("\n")[0];
 // later run (below); a red one is rebuilt.
 const DEADLINE = Date.now() + 18 * 60_000;
 const mergeGreen = (url) => {
-  const v = JSON.parse(sh("gh", ["pr", "view", url, "--json", "mergeStateStatus,statusCheckRollup,reviewDecision"]));
+  const v = JSON.parse(sh("gh", ["pr", "view", url, "--json", "mergeStateStatus,statusCheckRollup,reviewDecision,headRefOid"]));
   const ok = (c) => ["SUCCESS", "SKIPPED", "NEUTRAL"].includes(c.conclusion || c.state);
   if (v.reviewDecision === "CHANGES_REQUESTED" || v.mergeStateStatus !== "CLEAN" || !(v.statusCheckRollup ?? []).every(ok)) return false;
-  sh("gh", ["pr", "merge", url, "--squash", "--delete-branch"]);
+  // a job that waits on another has no check yet: the PR looks green while its workflow still runs (flisk-sh/gel#303)
+  if (runsGoing(url, v.headRefOid)) return false;
+  sh("gh", ["pr", "merge", url, "--squash", "--delete-branch", "--match-head-commit", v.headRefOid]);
   return true;
+};
+const runsGoing = (url, sha) => {
+  const repo = new URL(url).pathname.split("/").slice(1, 3).join("/");
+  return (JSON.parse(sh("gh", ["api", `repos/${repo}/actions/runs?head_sha=${sha}&per_page=100`])).workflow_runs ?? []).some((r) => r.status !== "completed");
 };
 const mergeWhenGreen = (url) => {
   try {
     sh("sleep", ["60"]); // checks take a moment to register; a PR with none yet would look green
     try { sh("gh", ["pr", "checks", url, "--watch", "--fail-fast"], { timeout: Math.max(DEADLINE - Date.now(), 1000) }); } catch { /* red or out of time: mergeGreen says which */ }
+    const head = JSON.parse(sh("gh", ["pr", "view", url, "--json", "headRefOid"])).headRefOid;
+    while (Date.now() < DEADLINE && runsGoing(url, head)) sh("sleep", ["30"]);
     return mergeGreen(url) ? "merged" : "open until every check is green";
   } catch (e) { return `open (${firstLine(e)})`; }
 };
