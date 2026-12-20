@@ -9,7 +9,7 @@ const argv = process.argv.slice(2);
 const { opt, gh, api, post, firstLine, apply, signoff, org, only } = fleetGh(argv, () => Infinity);
 const author = opt("author") ?? "odykyi";
 const deadline = Date.now() + Number(opt("wait") ?? 0) * 60_000;
-const FIELDS = "url,createdAt,isDraft,labels,isCrossRepository,headRefName,headRefOid,baseRefName,reviewDecision,mergeable,commits,state";
+const FIELDS = "url,createdAt,isDraft,labels,isCrossRepository,headRefName,headRefOid,baseRefName,reviewDecision,mergeable,commits,state,files,changedFiles";
 
 const bases = new Map();
 const baseOf = (repo) => {
@@ -23,7 +23,8 @@ function pass() {
   for (const { url, repository } of found) {
     const name = repository.name;
     const repo = `${org}/${name}`;
-    if (EXCLUDED.includes(name) || (only && !only.includes(name))) continue;
+    // gel is excluded too, but its guard pull requests are let through by verdict()
+    if ((EXCLUDED.includes(name) && name !== "gel") || (only && !only.includes(name))) continue;
     try {
       const pr = JSON.parse(gh("pr", "view", url, "--json", FIELDS));
       if (pr.state !== "OPEN") continue;
