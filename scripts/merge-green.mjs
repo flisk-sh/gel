@@ -9,7 +9,7 @@ const argv = process.argv.slice(2);
 const { opt, gh, api, post, firstLine, apply, signoff, org, only } = fleetGh(argv, () => Infinity);
 const author = opt("author") ?? "odykyi";
 const deadline = Date.now() + Number(opt("wait") ?? 0) * 60_000;
-const FIELDS = "url,createdAt,isDraft,labels,isCrossRepository,headRefName,headRefOid,baseRefName,reviewDecision,mergeable,commits,state,files,changedFiles";
+const FIELDS = "url,createdAt,isDraft,labels,isCrossRepository,headRefName,headRefOid,baseRefName,reviewDecision,mergeable,commits,state";
 
 const bases = new Map();
 const baseOf = (repo) => {

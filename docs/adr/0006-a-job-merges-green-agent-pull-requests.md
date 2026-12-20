@@ -6,7 +6,7 @@ People were asked to click merge on every pull request an agent opened. `gh pr m
 
 ## Decision
 
-`scripts/merge-green.mjs` runs on a schedule and squash merges `claude/*` pull requests with the flisk-gel App once every check run and status on the head commit passed. `secrets`, `gel` and `.github` are excluded (in `gel`, a `claude/gel-guard-*` branch that touches only guard files is merged: the unattended weekly task writes these, and merging them itself it did not wait for red checks, gel#249), and drafts and the `hold` label keep a pull request open.
+`scripts/merge-green.mjs` runs on a schedule and squash merges `claude/*` pull requests with the flisk-gel App once every check run and status on the head commit passed. Only `secrets` is excluded (`gel` and `.github` were too until 2026-12-20, when the owner chose no manual merges over a human look at changes that reach every repository), and drafts and the `hold` label keep a pull request open.
 
 ## Alternatives
 
