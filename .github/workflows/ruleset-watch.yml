@@ -1,0 +1,37 @@
+# Hourly: do the default branches of gel, secrets and .github still require their checks? One was saved with no rules for over
+# an hour (2026-12-20) and PRs merged before any check ran. Missing checks are put back when the personal token can, and an
+# issue in this repo says what happened or what is missing. See scripts/ruleset-watch.mjs. Kill switch: repository variable GEL_PAUSE=1.
+name: Ruleset watch
+on:
+  schedule:
+    - cron: "17 * * * *" # GitHub often runs this late
+  workflow_dispatch:
+permissions:
+  contents: read
+  issues: write
+concurrency:
+  group: ruleset-watch
+  cancel-in-progress: false
+jobs:
+  watch:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - name: GEL token
+        id: token
+        uses: ./.github/actions/gel-token
+        with:
+          app-id: ${{ secrets.GEL_APP_ID }}
+          private-key: ${{ secrets.GEL_APP_PRIVATE_KEY }}
+          fallback: ${{ secrets.GEL_AUTOFIX_GITHUB_TOKEN }}
+      - name: Check the rulesets
+        env:
+          GH_TOKEN: ${{ steps.token.outputs.token || github.token }}
+          # rulesets can only be saved by a token with admin rights on the repository
+          ADMIN_TOKEN: ${{ secrets.GEL_AUTOFIX_GITHUB_TOKEN }}
+          ISSUES_TOKEN: ${{ github.token }}
+          GEL_PAUSE: ${{ vars.GEL_PAUSE }}
+        run: node scripts/ruleset-watch.mjs --apply
