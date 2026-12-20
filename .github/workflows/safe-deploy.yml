@@ -1,0 +1,53 @@
+# Daily: every Worker deploy checks its live site and rolls back when it broke it (flisk-sh/.github ADR-0001). One PR per
+# repo on the branch gel/safe-deploy, with auto-merge on. See scripts/safe-deploy.mjs.
+# Writes with the flisk-gel App token (GEL_APP_ID and GEL_APP_PRIVATE_KEY), or GEL_AUTOFIX_GITHUB_TOKEN while the App is not
+# set up. Kill switch: set the repository variable GEL_PAUSE to 1.
+name: Ensure safe deploy
+on:
+  # A change to the rewrite runs it at once; the daily run picks up new repos and new deploy workflows.
+  push:
+    branches: [main]
+    paths: [lib/safe-deploy.mjs, scripts/safe-deploy.mjs, .github/workflows/safe-deploy.yml]
+  schedule:
+    - cron: "47 7 * * *"
+  workflow_dispatch:
+    inputs:
+      only:
+        description: Repo names, comma separated (empty for every repo)
+        default: ""
+      max:
+        description: Most PRs to open or move in one run ("all" for no cap)
+        default: "25"
+      dry_run:
+        description: Report only, open nothing
+        type: boolean
+        default: false
+permissions:
+  contents: read
+concurrency:
+  group: safe-deploy
+  cancel-in-progress: false
+jobs:
+  safe-deploy:
+    runs-on: ubuntu-latest
+    timeout-minutes: 45 # reads every workflow of about 110 repos
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - name: GEL token
+        id: token
+        uses: ./.github/actions/gel-token
+        with:
+          app-id: ${{ secrets.GEL_APP_ID }}
+          private-key: ${{ secrets.GEL_APP_PRIVATE_KEY }}
+          fallback: ${{ secrets.GEL_AUTOFIX_GITHUB_TOKEN }}
+      - name: Open or move one safe-deploy PR per repo
+        env:
+          GH_TOKEN: ${{ steps.token.outputs.token }}
+          GEL_BOT_LOGIN: ${{ steps.token.outputs.bot-login }}
+          GEL_PAUSE: ${{ vars.GEL_PAUSE }}
+          ONLY: ${{ inputs.only }}
+          MAX: ${{ inputs.max }}
+          APPLY: ${{ !inputs.dry_run && '--apply' || '' }}
+        run: node scripts/safe-deploy.mjs ${ONLY:+--only "$ONLY"} ${MAX:+--max "$MAX"} $APPLY
