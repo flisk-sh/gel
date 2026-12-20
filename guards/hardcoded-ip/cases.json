@@ -1,0 +1,58 @@
+[
+ {
+  "name": "address list",
+  "label": "bad",
+  "files": {
+   "src/guard.ts": "const BLOCKS = [\n  [\"160.79.104.0\", 21],\n];\n"
+  }
+ },
+ {
+  "name": "private range",
+  "label": "bad",
+  "files": {
+   "src/net.ts": "export const R = ['10.0.0.0/8'];\n"
+  }
+ },
+ {
+  "name": "url with an address",
+  "label": "bad",
+  "files": {
+   "app.js": "fetch(\"http://192.168.1.5:11434/api\");\n"
+  }
+ },
+ {
+  "name": "address with a port",
+  "label": "bad",
+  "files": {
+   "main.py": "DB = \"10.1.2.3:5432\"\n"
+  }
+ },
+ {
+  "name": "loopback and any",
+  "label": "good",
+  "files": {
+   "server.ts": "listen(\"127.0.0.1\"); bind(\"0.0.0.0\"); const u = \"http://127.0.0.1:8080/x\";\n"
+  }
+ },
+ {
+  "name": "documentation range",
+  "label": "good",
+  "files": {
+   "src/a.ts": "const ex = \"203.0.113.7\"; const b = \"192.0.2.1\";\n"
+  }
+ },
+ {
+  "name": "comment and version",
+  "label": "good",
+  "files": {
+   "src/b.ts": "// talks to \"10.0.0.1\"\nconst v = \"1.2.3\"; const ua = \"Chrome/120.0.0.0 Safari\";\n"
+  }
+ },
+ {
+  "name": "test file",
+  "label": "good",
+  "files": {
+   "src/net.test.ts": "expect(isPrivate(\"10.0.0.1\")).toBe(true);\n"
+  }
+ }
+]

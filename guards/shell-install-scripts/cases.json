@@ -1,0 +1,72 @@
+[
+ {
+  "name": "bun install",
+  "label": "bad",
+  "files": {
+   "scripts/check.sh": "(cd \"$root/web\" && bun install >/dev/null && bun run typecheck)\n"
+  }
+ },
+ {
+  "name": "fallback install",
+  "label": "bad",
+  "files": {
+   "mac/build.sh": "bun install --frozen-lockfile --ignore-scripts || bun install >/dev/null\n"
+  }
+ },
+ {
+  "name": "npm ci",
+  "label": "bad",
+  "files": {
+   "setup.sh": "#!/usr/bin/env bash\nnpm ci\n"
+  }
+ },
+ {
+  "name": "inside a substitution",
+  "label": "bad",
+  "files": {
+   "setup.sh": "echo \"$(npm install)\"\n"
+  }
+ },
+ {
+  "name": "flag present",
+  "label": "good",
+  "files": {
+   "setup.sh": "npm ci --ignore-scripts\nbun install \\\n  --frozen-lockfile --ignore-scripts\n"
+  }
+ },
+ {
+  "name": "printed text",
+  "label": "good",
+  "files": {
+   "setup.sh": "echo \"run npm install first\"\nprintf '%s\\n' 'bun install'\n# npm ci\n"
+  }
+ },
+ {
+  "name": "heredoc and global",
+  "label": "good",
+  "files": {
+   "setup.sh": "cat <<EOF\n  npm install\nEOF\nnpm install -g wrangler\n"
+  }
+ },
+ {
+  "name": "not a shell file",
+  "label": "good",
+  "files": {
+   "README.md": "npm install\n"
+  }
+ },
+ {
+  "name": "log helpers, help and dry run",
+  "label": "good",
+  "files": {
+   "run.sh": "log \"npm install with scripts\"\ndie \"npm install broke: $(tail -5 x.log)\"\nif bun install --help | grep -q x; then :; fi\nrun_command \"$n\" \"bun install --dry-run\"\n"
+  }
+ },
+ {
+  "name": "real install before a message",
+  "label": "bad",
+  "files": {
+   "run.sh": "(cd x && bun install >log 2>&1) || die \"bun install failed\"\n"
+  }
+ }
+]
