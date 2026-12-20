@@ -2,7 +2,7 @@
 
 GEL is a GitHub Action and a command line tool that runs 33 checks (guards) on every pull request. They catch what AI coding agents and tired people ship by mistake: a leaked key, an unpinned action, a workflow with an open token, a PR that says "all tests pass" while a check is red, an edited migration, a breaking API change.
 
-It is plain Node with no dependencies, no model and no network. It starts in report mode for most guards (five exposure guards block by default, see below), so little blocks until you promote a guard. This repo scans in about 0.1 s.
+It is plain Node with no dependencies, no model and no network. It starts in report mode for most guards (a few block by default, see below), so little blocks until you promote a guard. This repo scans in about 0.1 s.
 
 ## Quick start
 
@@ -21,7 +21,7 @@ git clone https://github.com/flisk-sh/gel && cd gel
 node bin/gel.mjs run --root /path/to/your/repo
 ```
 
-It prints a table with one row per guard (`pass` or findings, and its level), then the first findings of each guard that failed. Most guards are in `report` mode until you say otherwise. Six block with no config: `secret-scan`, `conflict-markers`, `public-env-secrets`, `pinned-actions`, `workflow-permissions` and `legal-pages`. Set one to `report` or `off` in `docs/gel.json` to opt out, or set `"mode": "report"` to keep everything advisory.
+It prints a table with one row per guard (`pass` or findings, and its level), then the first findings of each guard that failed. Most guards are in `report` mode until you say otherwise. Seven block with no config: `secret-scan`, `conflict-markers`, `public-env-secrets`, `pinned-actions`, `workflow-permissions`, `legal-pages` and `shared-ci` (which only speaks in flisk-sh repos). Set one to `report` or `off` in `docs/gel.json` to opt out, or set `"mode": "report"` to keep everything advisory.
 
 Pin to a tag or a commit if you want a fixed version. `@v1` is a moving tag that follows `main`, so it picks up new guards without a change on your side.
 
@@ -123,6 +123,7 @@ Planted defects are ones the bench inserted itself, so "caught" measures recall 
 | `dependabot-config` | an ecosystem in use is not covered by Dependabot or Renovate |
 | `gitattributes-eol` | a `.gitattributes` line-ending rule has no `eol=lf` as its only eol setting (the Claude plugin directory refuses the repo) |
 | `sonar-patterns` | a bash script tests with `[ ]` instead of `[[ ]]`, or a non-test `.ts` file has a backtracking-prone regex (the SonarCloud findings that keep coming back). Existing hits are frozen in `docs/gel.json` under `sonar_patterns.baseline` (file to count); a file may only get cleaner |
+| `shared-ci` | in a flisk-sh repo, a deploy or release workflow that does not go through the org's shared CI. Blocks by default |
 | `checks-green`, `deploy-delivered` | another check on the commit is red or says it is misconfigured (a SonarCloud project that does not exist), or a deploy workflow ends green and deployed nothing because a secret is unset |
 | `change-verified`, `perf-budget` | opt-in: the project's own build or tests fail on the PR, no test notices the change (the tests still pass with it reverted), or a named benchmark is slower than its committed baseline. `gel verify` and `gel perf` run the commands |
 | `docker-hardening` | a Dockerfile installs without `--ignore-scripts` or a frozen lockfile, runs an unpinned `npx`/`bunx`, copies `.` or a glob, or its final image runs as root (SonarCloud S6505, S8543, S6470, S6471). Reports by default; existing hits are frozen under `docker_hardening.baseline` |

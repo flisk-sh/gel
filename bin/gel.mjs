@@ -539,6 +539,8 @@ async function main() {
   const scope = (changed ?? all).filter((f) => existsSync(resolve(root, f)) && !matchAny(cfg.ignore, f));
   const { lane, reason } = pickLane(changed ?? all, { laneC: cfg.laneC ?? undefined, laneA: cfg.laneA ?? undefined });
   const ctx = opt("ctx") && existsSync(opt("ctx")) ? JSON.parse(readFileSync(opt("ctx"), "utf8")) : {};
+  // shared-ci judges the org's own repos only, so it needs to know which repo this is
+  if (ctx.repo === undefined && process.env.GITHUB_REPOSITORY) ctx.repo = process.env.GITHUB_REPOSITORY;
   // before-and-after guards (migrations, API specs) see what this branch changed; a scan of the whole tree has no "before"
   const changes = changed ? diffChanges(root, opt("base"))?.filter((c) => !matchAny(cfg.ignore, c.from ?? c.file)) ?? null : null;
   const readBase = changes ? baseReader(root, opt("base")) : null;
