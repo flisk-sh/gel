@@ -10,8 +10,6 @@ const SKIP_DIR = /(^|\/)(node_modules|vendor|dist|build|public\/_app)\//;
 const BUILT_FILE = /\.(min|generated)\.[cm]?js$/;
 const isCode = (f) => /\.[cm]?[jt]sx?$/.test(f) && !/\.d\.ts$/.test(f) && !SKIP_DIR.test(f) && !BUILT_FILE.test(f);
 const TAG_FILTER = /\/<(?:script|style)\b[^\n]*<\\\/(?:script|style)/;
-// `/<[^>]*>|</g`: the second branch takes every `<` the first one leaves, so no tag can come out of one pass
-const NO_TAG_LEFT = /\/<\[\^>\][*+]>\|<\/[a-z]*g/;
 const ONE_PASS = /\.replace(?:All)?\(\s*\/(?:<!--|<\[\^>\]|<\(?(?:script|style))/;
 const URL_PART = /\.(?:includes|startsWith|indexOf)\(\s*(['"`])(?:https?:\/\/[\w.-]+\.[a-z]{2,}|(?:[\w-]+\.)+(?:com|org|io|dev|net|sh|si|ai))\1/i;
 
@@ -40,7 +38,7 @@ export function hitsFor(file, text) {
   text.split("\n").forEach((line, i) => {
     if (/^\s*(\/\/|\*|\/\*)/.test(line)) return;
     if (TAG_FILTER.test(line)) out.push({ file, line: i + 1, message: "a regex that filters script/style tags misses variants like `</script >`: parse the HTML (js/bad-tag-filter)" });
-    else if (ONE_PASS.test(line) && !NO_TAG_LEFT.test(line)) out.push({ file, line: i + 1, message: "one-pass tag strip leaves nested tags: repeat until nothing changes, or escape instead (js/incomplete-multi-character-sanitization)" });
+    else if (ONE_PASS.test(line)) out.push({ file, line: i + 1, message: "one-pass tag strip leaves nested tags: repeat until nothing changes, or escape instead (js/incomplete-multi-character-sanitization)" });
     if (backslashEscape(ESCAPE.exec(line)) && !escapesBackslash(line)) out.push({ file, line: i + 1, message: "escapes with a backslash but not the backslash itself (js/incomplete-sanitization)" });
     if (URL_PART.test(line)) out.push({ file, line: i + 1, message: "a URL checked by substring also matches other hosts: compare new URL(u).hostname (js/incomplete-url-substring-sanitization)" });
   });

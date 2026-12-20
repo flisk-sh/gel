@@ -45,11 +45,15 @@ test("startsWith a bare origin gets a slash; includes and endsWith are left for 
   assert.equal(urlWithSlash("u.includes('https://a.example.com')"), null);
 });
 
-test("a one-pass tag strip also takes every lone <, so no tag can survive it", () => {
-  const fixed = stripEveryTag('s.replace(/<[^>]+>/g, "")');
-  assert.equal(fixed, 's.replace(/<[^>]+>|</g, "")');
-  assert.equal("<scr<b>ipt>x<".replace(/<[^>]+>|</g, "").includes("<"), false);
-  assert.equal(jsHits("a.js", `const t = ${fixed};`).length, 0);
+test("a one-pass tag strip becomes a split with no regex, and no < can come out", () => {
+  for (const re of ["/<[^>]+>/g", "/<[^>]+>|</g"]) {
+    const fixed = stripEveryTag(`const t = s.replace(${re}, "");`);
+    assert.equal(fixed, 'const t = s.split("<").map((part, i) => (i ? part.slice(part.indexOf(">") + 1) : part)).join("");');
+    assert.equal(jsHits("a.js", fixed).length, 0);
+  }
+  const strip = new Function("s", `return ${stripEveryTag('s.replace(/<[^>]+>/g, "")')}`);
+  assert.equal(strip("a <b>bold</b> c"), "a bold c");
+  assert.equal(strip("<scr<b>ipt>x<").includes("<"), false);
   assert.equal(stripEveryTag('s.replace(/<[^>]+>/g, "<br>")'), null);
 });
 
