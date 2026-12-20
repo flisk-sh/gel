@@ -290,6 +290,23 @@ jobs:
           REPO: ${{ inputs.repo }}
           DRY: ${{ inputs.dry_run && '--dry-run' || '' }}
         run: node scripts/autofix.mjs --fixer "$FIXER" --max "$MAX" --wip "$WIP" ${REPO:+--repo "$REPO"} $DRY
+  # Dismisses the code-scanning alerts the owner approved as false positives (lib/codescan-dismissals.json). The flisk-gel
+  # App has no security-events permission, so this job writes with the personal token.
+  codescan-dismiss:
+    if: (github.event_name != 'schedule' || github.event.schedule == '41 4 * * *') && !inputs.fixer
+    permissions: { contents: read, issues: write }
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - name: Dismiss approved false positives
+        env:
+          GH_TOKEN: ${{ secrets.GEL_AUTOFIX_GITHUB_TOKEN }}
+          ISSUES_TOKEN: ${{ github.token }} # the alarm job below opens the issue
+          DRY: ${{ inputs.dry_run && '--dry-run' || '' }}
+        run: node scripts/codescan-dismiss.mjs $DRY
   # After an MCP fix merges and deploys: probe the live server again, and revert the fix (auto-merged) if a step that passed now fails.
   mcp-verify:
     if: ${{ !inputs.fixer }}
@@ -346,7 +363,7 @@ jobs:
         run: node scripts/mcp-promote.mjs ${REPO:+--repo "$REPO"} $DRY
   # A crashed job would otherwise be seen only by whoever reads the run list: keep one issue open for it.
   alarm:
-    needs: [pinned-actions, sonar-patterns, crawl-trap, workflow-checkout-safety, workflow-job-permissions, directory-policy, privacy-page, mcp-server, code-scanning, mcp-verify, mcp-promote]
+    needs: [pinned-actions, sonar-patterns, crawl-trap, workflow-checkout-safety, workflow-job-permissions, directory-policy, privacy-page, mcp-server, code-scanning, codescan-dismiss, mcp-verify, mcp-promote]
     if: always()
     permissions: { contents: read, issues: write }
     runs-on: ubuntu-latest

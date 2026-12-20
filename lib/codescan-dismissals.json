@@ -1,0 +1,58 @@
+[
+  {
+    "repo": "flisk-sh/citable",
+    "rule": "tssecurity:S5146",
+    "path": "services/app/web/src/app.ts",
+    "code": "return c.redirect(`${base}${prefix}${path}${url.search}`, 301);",
+    "why": "Redirect stays on this site: the site's own base or /ko prefix, then a path starting with /.",
+    "approved": "2026-12-20"
+  },
+  {
+    "repo": "flisk-sh/citable",
+    "rule": "tssecurity:S5146",
+    "path": "services/app/web/src/app.ts",
+    "code": "return c.redirect( `${pre(c)}/${target.hostname}${target.pathname === \"/\" ? \"\" : target.pathname}${target.search}`,",
+    "why": "Redirect stays on this site: the site's own base or /ko prefix, then a path starting with /.",
+    "approved": "2026-12-20"
+  },
+  {
+    "repo": "flisk-sh/citable",
+    "rule": "tssecurity:S5146",
+    "path": "services/app/web/src/app.ts",
+    "code": "return c.redirect( `${pre(c)}${canonicalPath}${query ? `?${query}` : \"\"}`,",
+    "why": "Redirect stays on this site: the site's own base or /ko prefix, then a path starting with /.",
+    "approved": "2026-12-20"
+  },
+  {
+    "repo": "flisk-sh/citable",
+    "rule": "tssecurity:S5146",
+    "path": "services/app/web/src/app.ts",
+    "code": "return c.redirect( pre(c) + canonicalPath + (query ? `?${query}` : \"\"),",
+    "why": "Redirect stays on this site: the site's own base or /ko prefix, then a path starting with /.",
+    "approved": "2026-12-20"
+  },
+  {
+    "repo": "flisk-sh/citable",
+    "rule": "typescript:S1313",
+    "path": "services/app/web/src/guard.ts",
+    "code": "[\"160.79.104.0\", 21],",
+    "why": "Anthropic's published outbound IP ranges, source cited above the constant.",
+    "approved": "2026-12-20"
+  },
+  {
+    "repo": "flisk-sh/citable",
+    "rule": "typescript:S1313",
+    "path": "services/app/web/src/guard.ts",
+    "code": "[\"153.61.208.0\", 20],",
+    "why": "Anthropic's published outbound IP ranges, source cited above the constant.",
+    "approved": "2026-12-20"
+  },
+  {
+    "repo": "flisk-sh/citable",
+    "rule": "tssecurity:S8480",
+    "path": "video/cdp.ts",
+    "code": "const ws = new WebSocket(page.webSocketDebuggerUrl);",
+    "why": "The WebSocket URL comes from the headless Chrome this script starts on 127.0.0.1.",
+    "approved": "2026-12-20"
+  }
+]
