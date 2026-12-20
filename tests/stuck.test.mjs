@@ -57,7 +57,7 @@ test("every autofix job may write issues, and the alarms use the workflow token"
   const jobs = w.split("\njobs:\n")[1].split(/\n  (?=[a-z-]+:\n)/);
   assert.ok(jobs.length >= 5);
   for (const j of jobs) {
-    assert.match(j, /permissions: \{ contents: read, issues: write \}/, j.split("\n")[0]);
+    assert.match(j, /permissions: \{ contents: read, issues: write(, actions: write)? \}/, j.split("\n")[0]);
     assert.match(j, /ISSUES_TOKEN: \$\{\{ github\.token \}\}/, j.split("\n")[0]);
   }
 });

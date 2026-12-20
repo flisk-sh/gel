@@ -7,6 +7,7 @@
 // docs/gel.json. It runs on every repo that has the guard, even when the baseline hides the hits from Cilytics.
 // Brakes: GEL_PAUSE=1 stops the run (kill switch); --wip caps how many loop PRs may be open at once across the org.
 // GH_TOKEN must be able to push branches and open PRs in the target repos. Without it the run is a dry run.
+import { declaredMcpRepos } from "../lib/nightly-coverage.mjs";
 import { biomeRuns } from "../lib/fix-format.mjs";
 import { execFileSync } from "node:child_process";
 import { appendFileSync, mkdtempSync, readFileSync } from "node:fs";
@@ -37,13 +38,8 @@ const dry = args.includes("--dry-run") || !process.env.GH_TOKEN;
 const sh = (cmd, a, o = {}) => execFileSync(cmd, a, { encoding: "utf8", stdio: ["ignore", "pipe", "pipe"], ...o });
 const log = (s) => { console.log(s); if (process.env.GITHUB_STEP_SUMMARY) appendFileSync(process.env.GITHUB_STEP_SUMMARY, s + "\n"); };
 
-// mcp-server: the repos whose docs/gel.json declares "mcp_server", found by code search, plus those Cilytics shows with findings.
-// A repo new to GEL is not on Cilytics yet, so the search is what lets a pilot repo get its first fix.
-function declaredMcpRepos() {
-  try {
-    return [...new Set(JSON.parse(sh("gh", ["search", "code", "mcp_server", "--owner", "flisk-sh", "--filename", "gel.json", "--json", "repository", "--limit", "100"])).map((r) => r.repository.nameWithOwner))];
-  } catch { return []; }
-}
+// mcp-server: the repos that declare a server (lib/nightly-coverage.mjs), plus those Cilytics shows with findings. A repo new
+// to GEL is not on Cilytics yet, so the search is what lets a pilot repo get its first fix.
 
 // directory-policy: every repo with a plugin folder (.claude-plugin/plugin.json), found by code search, plus those Cilytics shows with
 // findings. A repo new to GEL is not on Cilytics yet; the fixer itself decides whether anything is fixable.
@@ -96,7 +92,7 @@ async function candidates() {
   }
   if (FIXER === "mcp-server") {
     const shown = d.repos.filter((r) => !SKIP.has(r.name) && !r.archived && !r.fork && r.gel?.guards?.some((g) => g.guard === FIXER && g.findings > 0)).map((r) => `${d.org}/${r.name}`);
-    return [...new Set([...shown, ...declaredMcpRepos()])].filter((r) => !SKIP.has(r.split("/")[1]));
+    return [...new Set([...shown, ...declaredMcpRepos(sh)])].filter((r) => !SKIP.has(r.split("/")[1]));
   }
   return d.repos
     .filter((r) => !SKIP.has(r.name) && !r.archived && !r.fork && r.gel?.guards?.some((g) => g.guard === FIXER && (FIXER === "sonar-patterns" || g.findings > 0)))
@@ -178,7 +174,7 @@ for (const repo of repos) {
     if (!dry && FIXERS[FIXER].autoMerge) { try { merged = !sh("gh", ["pr", "view", existing, "--json", "body", "-q", ".body"]).includes("**A person merges this:**") && mergeGreen(existing); } catch (e) { log(`  ${firstLine(e)}`); } }
     log(`- ${repo}: ${merged ? "merged, every check green," : "already open"} ${existing}`); continue;
   }
-  if (!rebuild && opened >= allow) continue;
+  if (!rebuild && opened >= allow) { log(`- ${repo}: skipped, the run's PR cap is reached`); continue; }
   // a fix that changes a live server waits while the repo cannot deploy: it would merge and never go live
   if (FIXER === "mcp-server" && deployRed(repo)) { log(`- ${repo}: the last deploy on the default branch failed, no MCP fix until it is green`); continue; }
   // scripts/mcp-verify.mjs reverted an earlier fix here and opened an issue: a person looks first
