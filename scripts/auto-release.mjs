@@ -5,7 +5,7 @@
 // Usage: node scripts/auto-release.mjs [--wait] [--apply]   (without --apply it only reports what it would release)
 import { execFileSync } from "node:child_process";
 import { existsSync } from "node:fs";
-import { gateVerdict, nextVersion } from "../lib/auto-release.mjs";
+import { gateVerdict, nextVersion, tagCommit } from "../lib/auto-release.mjs";
 
 const argv = process.argv.slice(2);
 const apply = argv.includes("--apply");
@@ -33,6 +33,11 @@ for (const c of api(`repos/${REPO}/commits?sha=main&per_page=20`)) {
 if (!target) { console.log("stop  none of the last 20 main commits is green"); process.exit(0); }
 
 const latest = api(`repos/${REPO}/releases?per_page=30`).find((r) => !r.draft && !r.prerelease)?.tag_name;
+// the last release must have moved `@v1` (move-v1.yml): exit red so the alarm job opens an issue, rather than releasing on top
+if (latest?.startsWith("v1.")) {
+  const [rel, v1] = [tagCommit(api, REPO, latest), tagCommit(api, REPO, "v1")];
+  if (rel !== v1) { console.log(`alarm @v1 is at ${v1?.slice(0, 7) ?? "(missing)"}, not at ${latest} (${rel?.slice(0, 7)}): move-v1.yml did not run or failed`); process.exit(1); }
+}
 const cmp = latest ? api(`repos/${REPO}/compare/${latest}...${target}`) : null;
 if (cmp && cmp.status !== "ahead") { console.log(`done  ${target.slice(0, 7)} is already in ${latest} (${cmp.status})`); process.exit(0); }
 const next = nextVersion(latest, (cmp?.commits ?? []).map((c) => c.commit.message));

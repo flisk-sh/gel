@@ -2,6 +2,8 @@
 # so a fix on main reaches a tagged version (and `@v1`) without anyone cutting it by hand. feat → minor, anything else → patch;
 # a breaking change stops the run, since a major release moves callers off `@v1`. Kill switch: set the repository variable GEL_PAUSE to 1.
 # Publishes with the flisk-gel App token: a release made with the workflow's own token would not fire move-v1.yml.
+# A failed run opens the issue "GEL auto-release failed" (alarm job), and the next run that passes closes it. Each run also
+# checks that the last release moved `@v1`, so a move-v1.yml that did not fire fails the run instead of going unseen.
 name: Auto release
 on:
   schedule:
@@ -43,3 +45,28 @@ jobs:
         run: |
           if [ "$SOURCE" = "none" ]; then echo "stop  no GEL App or personal token: nothing released"; exit 0; fi
           node scripts/auto-release.mjs --wait $APPLY
+  # A failed release (a token that may not publish, @v1 left behind) would otherwise be seen only by whoever reads the run
+  # list: keep one issue open for it, closed by the next run that passes.
+  alarm:
+    needs: [release]
+    if: always()
+    permissions: { contents: read, issues: write }
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - name: Open or close the release issue
+        env:
+          GH_TOKEN: ${{ github.token }}
+          RESULT: ${{ needs.release.result }}
+          RUN: ${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}
+          GH_REPO: ${{ github.repository }}
+        run: |
+          set -euo pipefail
+          title="GEL auto-release failed"
+          open=$(gh issue list --state open --search "\"$title\" in:title" --json number --jq '.[0].number // empty')
+          if [[ "$RESULT" == "failure" || "$RESULT" == "cancelled" ]]; then
+            body="The Auto release run failed ($RESULT): $RUN. Its log names the cause. This issue closes itself after the next run that passes."
+            if [[ -n "$open" ]]; then gh issue comment "$open" --body "$body"; else gh issue create --title "$title" --body "$body"; fi
+          elif [[ -n "$open" && "$RESULT" == "success" ]]; then
+            gh issue close "$open" --comment "The Auto release run passed: $RUN"
+          fi

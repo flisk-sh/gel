@@ -1,6 +1,6 @@
 import { test } from "node:test";
 import assert from "node:assert/strict";
-import { gateVerdict, nextVersion, parseTag } from "../lib/auto-release.mjs";
+import { gateVerdict, nextVersion, parseTag, tagCommit } from "../lib/auto-release.mjs";
 
 const run = (name, conclusion, started_at = "2026-12-20T10:00:00Z", status = "completed") => ({ name, conclusion, status, started_at });
 
@@ -34,4 +34,16 @@ test("the gate is green only when selftest and the GEL run both passed", () => {
 test("a re-run that passed counts over the earlier failure", () => {
   const runs = [run("selftest", "success"), run("gel / GEL guards", "cancelled", "2026-12-20T10:00:00Z"), run("gel / GEL guards", "success", "2026-12-20T10:20:00Z")];
   assert.equal(gateVerdict(runs), "green");
+});
+
+test("tagCommit follows an annotated tag to its commit, and a missing tag is null", () => {
+  const refs = {
+    "repos/o/r/git/ref/tags/v1": { object: { type: "commit", sha: "c1" } },
+    "repos/o/r/git/ref/tags/v1.18.0": { object: { type: "tag", sha: "t1" } },
+    "repos/o/r/git/tags/t1": { object: { sha: "c1" } },
+  };
+  const api = (p) => { if (!(p in refs)) throw new Error("HTTP 404"); return refs[p]; };
+  assert.equal(tagCommit(api, "o/r", "v1"), "c1");
+  assert.equal(tagCommit(api, "o/r", "v1.18.0"), "c1");
+  assert.equal(tagCommit(api, "o/r", "v2"), null);
 });
