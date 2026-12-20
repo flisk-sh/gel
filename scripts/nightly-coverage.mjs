@@ -5,7 +5,7 @@
 import { execFileSync } from "node:child_process";
 import { appendFileSync } from "node:fs";
 import { isPaused } from "../lib/brakes.mjs";
-import { declaredMcpRepos, expectedSince, jobLog, jobRecord, plan, marker, missedTitle } from "../lib/nightly-coverage.mjs";
+import { declaredMcpRepos, expectedSince, jobLog, jobRecord, plan, marker, missedTitle, MAX_ATTEMPTS } from "../lib/nightly-coverage.mjs";
 import { findIssue, raise, resolve } from "../lib/stuck.mjs";
 
 const dry = process.argv.includes("--dry-run");
@@ -34,11 +34,12 @@ const alarms = Object.fromEntries(repos.map((repo) => {
 }));
 
 log(`Since ${since.toISOString()}: ${jobs.length} mcp-server jobs.`);
-for (const { repo, action } of plan({ repos, jobs, alarms, since })) {
+for (const { repo, action, attempt } of plan({ repos, jobs, alarms, since })) {
   log(`- ${repo}: ${action}`);
   if (dry) continue;
   if (action === "reached") resolve(home, HOME, missedTitle(repo), `Reached by the MCP autofix since ${since.toISOString()}.`);
+  if (action === "still-missed") process.exitCode = 1; // a red run on main is what the CI fixer reads
   if (action !== "retry") continue;
-  raise(home, HOME, missedTitle(repo), `${marker(since)}\nThe nightly GEL autofix due ${since.toISOString()} did not get to ${repo}. A run for it alone was started; this issue closes itself once a run reaches it.\n\nOpened by [scripts/nightly-coverage.mjs](https://github.com/flisk-sh/gel/blob/main/scripts/nightly-coverage.mjs).`);
+  raise(home, HOME, missedTitle(repo), `${marker(since, attempt)}\nThe nightly GEL autofix due ${since.toISOString()} did not get to ${repo}. A run for it alone was started (attempt ${attempt} of ${MAX_ATTEMPTS}); this issue closes itself once a run reaches it.\n\nOpened by [scripts/nightly-coverage.mjs](https://github.com/flisk-sh/gel/blob/main/scripts/nightly-coverage.mjs).`);
   home(["workflow", "run", "autofix.yml", "-R", HOME, "-f", `repo=${repo}`, "-f", "fixer=mcp-server", "-f", "max=1"]);
 }

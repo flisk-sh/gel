@@ -6,6 +6,7 @@ import { spawnSync } from "node:child_process";
 import { chmodSync, mkdtempSync, readFileSync, writeFileSync } from "node:fs";
 import { tmpdir } from "node:os";
 import { join } from "node:path";
+import { expectedSince, marker } from "../lib/nightly-coverage.mjs";
 
 const SCRIPT = new URL("../scripts/nightly-coverage.mjs", import.meta.url).pathname;
 const GH = `#!/bin/sh
@@ -16,11 +17,11 @@ case "$*" in
   "api repos/o/gel/actions/runs/1/jobs"*) echo '{"jobs":[{"name":"mcp-server","id":9,"status":"completed","conclusion":"cancelled","steps":[{"name":"x"}]}]}' ;;
   "api repos/o/gel/actions/jobs/9/logs"*) printf '%s\\n' "$FAKE_JOB_LOG" ;;
   "issue list"*) echo "\${FAKE_ISSUES:-[]}" ;;
-  "issue view"*) echo '{"body":""}' ;;
+  "issue view"*) printf '{"body":"%s"}\n' "$FAKE_BODY" ;;
 esac
 `;
 
-function run(jobLog, { issues = "[]", args = [] } = {}) {
+function run(jobLog, { issues = "[]", args = [], body = "", raw = false } = {}) {
   const dir = mkdtempSync(join(tmpdir(), "gel-fake-gh-"));
   writeFileSync(join(dir, "gh"), GH);
   chmodSync(join(dir, "gh"), 0o755);
@@ -28,10 +29,10 @@ function run(jobLog, { issues = "[]", args = [] } = {}) {
   writeFileSync(calls, "");
   const r = spawnSync(process.execPath, [SCRIPT, ...args], {
     encoding: "utf8",
-    env: { PATH: `${dir}:${process.env.PATH}`, GITHUB_REPOSITORY: "o/gel", FAKE_CALLS: calls, FAKE_JOB_LOG: jobLog, FAKE_ISSUES: issues },
+    env: { PATH: `${dir}:${process.env.PATH}`, GITHUB_REPOSITORY: "o/gel", FAKE_CALLS: calls, FAKE_JOB_LOG: jobLog, FAKE_ISSUES: issues, FAKE_BODY: body },
   });
-  assert.equal(r.status, 0, r.stderr);
-  return readFileSync(calls, "utf8");
+  if (!raw) assert.equal(r.status, 0, r.stderr);
+  return raw ? { calls: readFileSync(calls, "utf8"), status: r.status } : readFileSync(calls, "utf8");
 }
 const line = (repo) => `2026-12-21T10:00:00.1Z - ${repo}: not better (0 -> 0), no PR`;
 
@@ -52,4 +53,18 @@ test("a repo that is reached closes its own open alarm, and nothing is dispatche
 test("a dry run reads and writes nothing", () => {
   const calls = run(`${line("o/a")}`, { args: ["--dry-run"] });
   assert.doesNotMatch(calls, /workflow run|issue create|issue close/);
+});
+
+test("a repo already retried 3 times tonight is not dispatched again, and the run goes red", () => {
+  const open = JSON.stringify([{ number: 7, title: "GEL autofix stuck: nightly missed mcp-server in o/b", url: "u" }]);
+  const r = run(`${line("o/a")}`, { issues: open, body: marker(expectedSince(new Date()), 3), raw: true });
+  assert.doesNotMatch(r.calls, /workflow run/);
+  assert.notEqual(r.status, 0);
+});
+
+test("a repo retried once tonight is retried again, as attempt 2", () => {
+  const open = JSON.stringify([{ number: 7, title: "GEL autofix stuck: nightly missed mcp-server in o/b", url: "u" }]);
+  const calls = run(`${line("o/a")}`, { issues: open, body: marker(expectedSince(new Date()), 1) });
+  assert.match(calls, /workflow run autofix\.yml -R o\/gel -f repo=o\/b/);
+  assert.match(calls, /attempt 2 of 3/);
 });

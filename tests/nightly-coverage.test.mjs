@@ -11,10 +11,11 @@ test("the nightly is expected 8 hours after its time, not before", () => {
   assert.equal(expectedSince(new Date("2026-12-21T12:42:00Z")).toISOString(), since.toISOString());
 });
 
-test("a job that timed out after the first repo leaves the second to retry, once a night", () => {
+test("a job that timed out after the first repo leaves the second to retry, up to 3 times a night", () => {
   const jobs = [{ status: "completed", log: `${line(repos[0])}\n##[error]The operation was canceled.` }];
   assert.deepEqual(plan({ repos, jobs, alarms: {}, since }).map((p) => p.action), ["reached", "retry"]);
-  assert.equal(plan({ repos, jobs, alarms: { [repos[1]]: marker(since) }, since })[1].action, "still-missed");
+  assert.equal(plan({ repos, jobs, alarms: { [repos[1]]: marker(since, 3) }, since })[1].action, "still-missed");
+  assert.equal(plan({ repos, jobs, alarms: { [repos[1]]: marker(since, 1) }, since })[1].attempt, 2);
   assert.equal(plan({ repos, jobs, alarms: { [repos[1]]: marker(new Date("2026-12-20T04:41:00Z")) }, since })[1].action, "retry");
 });
 
