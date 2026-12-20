@@ -71,6 +71,8 @@ export function collectFacts(files, read) {
   for (const m of all.matchAll(/\bfetch\([^)'"`]*['"`]https?:\/\/([a-z0-9.-]+\.[a-z]{2,})/gi)) hosts.push(m[1].toLowerCase());
   for (const m of all.matchAll(/<script\b[^>]*\bsrc\s*=\s*["']https?:\/\/([a-z0-9.-]+\.[a-z]{2,})/gi)) hosts.push(m[1].toLowerCase());
   for (const m of all.matchAll(/<(?:link|img|iframe)\b[^>]*\b(?:href|src)\s*=\s*["']https?:\/\/([a-z0-9.-]+\.[a-z]{2,})/gi)) if (/\b(?:rel\s*=\s*["']stylesheet|<img|<iframe)/i.test(m[0])) hosts.push(m[1].toLowerCase());
+  // Hosts a Content-Security-Policy lets the page send data to (connect-src), e.g. where an analytics script reports.
+  for (const m of all.matchAll(/\bconnect-src\b([^;"`\n]*)/g)) for (const h of m[1].matchAll(/https?:\/\/([a-z0-9.-]+\.[a-z]{2,})/gi)) hosts.push(h[1].toLowerCase());
   const thirdParty = uniq(hosts.filter((h) => !NOISE_HOSTS.test(h)));
   const scripts = uniq([...all.matchAll(/<script\b[^>]*\bsrc\s*=\s*["'](https?:\/\/[a-z0-9.-]+\.[a-z]{2,}[^"'\s]*)/gi)].map((m) => m[1].replace(/^https?:\/\//, "")));
 
