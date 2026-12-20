@@ -20,6 +20,11 @@ const SKIP = /(?:(?:^|\/)(?:node_modules|dist|build|tests?|test-support|fixtures
 export const MCP_ROUTE = /(?:\b(?:pathname|path|url)\s*={2,3}\s*["'`]\/mcp["'`]|\.(?:all|post|get|use|route)\(\s*["'`]\/mcp["'`])/;
 const SDK = /"@modelcontextprotocol\/(?:sdk|server)"/;
 export const code = (text) => text.replace(/\/\*[\s\S]*?\*\//g, (m) => m.replace(/[^\n]/g, " ")).replace(/(^|[^:"'`\\])\/\/.*$/gm, "$1");
+// Code a generator writes for another app: a template literal that spans lines. flisk-sh/flisk-cli's
+// backend-frameworks/mcp.ts returns a whole MCP server as one, and its `path === '/mcp'` is that app's route, not
+// flisk-cli's (flisk-sh/gel#336). Blanked, newlines kept, so line numbers still match.
+const TEMPLATE = /`(?:\\[\s\S]|[^`\\])*`/g;
+export const served = (text) => code(text).replace(TEMPLATE, (m) => (m.includes("\n") ? m.replace(/[^\n]/g, " ") : m));
 const lineAt = (text, i) => text.slice(0, i).split("\n").length;
 // `name: "check_packages"`: a string-valued name. A property `name: { type: "string" }` in a schema does not match.
 const NAME = /\bname\s*:\s*(["'`])([A-Za-z][\w.-]*)\1/g;
@@ -68,7 +73,7 @@ export function run({ cfg, files, read, ctx }) {
   const sources = list.filter((f) => SOURCE.test(f) && !SKIP.test(f));
   const text = new Map();
   const get = (f) => { if (!text.has(f)) text.set(f, read?.(f) ?? ""); return text.get(f); };
-  const routeFile = sources.find((f) => MCP_ROUTE.test(code(get(f))));
+  const routeFile = sources.find((f) => MCP_ROUTE.test(served(get(f))));
   if (!declared && !routeFile) return { pass: true, findings: [] };
   const findings = [];
   const add = (file, line, message) => findings.push({ file, line, message: `mcp server: ${message}` });
