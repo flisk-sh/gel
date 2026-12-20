@@ -28,7 +28,8 @@ export function hitsFor(file, text) {
     if (/^\s*(\/\/|\/\*|\*|#)/.test(line) || /NOSONAR/.test(line)) return;
     const re = code ? new RegExp(URL_IN_STRING.source, "gi") : new RegExp(URL_ANY.source, "gi");
     // a trailing shell comment in a workflow is not a command
-    const body = code ? line : line.replace(/\s#\s.*$/, "");
+    const cut = code ? -1 : line.indexOf(" # ");
+    const body = cut < 0 ? line : line.slice(0, cut);
     for (const m of body.matchAll(re)) {
       const host = m[1];
       if (fine(host)) continue;
