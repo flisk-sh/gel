@@ -2,14 +2,17 @@
 // Squash merges agent pull requests (branch claude/*, by --author) across --org once every check passed, so nobody has to
 // click merge. Dry run unless --apply. Stays while a pull request's checks run, up to --wait minutes.
 // The rules are lib/merge-green.mjs. Why a job and not `gh pr merge --auto`: docs/adr/0006.
-import { verdict, retryDue, cannotPass, RETRY, EXCLUDED, SINCE } from "../lib/merge-green.mjs";
+import { verdict, retryDue, cannotPass, RETRY, EXCLUDED, SINCE, DEPENDABOT } from "../lib/merge-green.mjs";
 import { fleetGh } from "../lib/fleet-pr.mjs";
 
 const argv = process.argv.slice(2);
 const { opt, gh, api, post, firstLine, apply, signoff, org, only } = fleetGh(argv, () => Infinity);
 const author = opt("author") ?? "odykyi";
 const deadline = Date.now() + Number(opt("wait") ?? 0) * 60_000;
-const FIELDS = "url,createdAt,isDraft,labels,isCrossRepository,headRefName,headRefOid,baseRefName,reviewDecision,mergeable,commits,state";
+const FIELDS = "url,createdAt,isDraft,labels,isCrossRepository,headRefName,headRefOid,baseRefName,reviewDecision,mergeable,commits,state,author,title,body";
+// each merge deploys: one Dependabot merge per repo and ten in all per run, so a bad one is easy to find
+const bumped = new Set();
+const MAX_BUMPS = 10;
 
 const bases = new Map();
 const baseOf = (repo) => {
@@ -26,7 +29,8 @@ async function withoutImpossible(repo, runs) {
 }
 
 async function pass() {
-  const found = JSON.parse(gh("search", "prs", "--owner", org, "--author", author, "--state", "open", "--created", `>=${SINCE}`, "--limit", "200", "--json", "url,repository"));
+  const search = (...a) => JSON.parse(gh("search", "prs", "--owner", org, "--state", "open", "--limit", "200", "--json", "url,repository", ...a));
+  const found = [...search("--author", author, "--created", `>=${SINCE}`), ...search("--author", DEPENDABOT)];
   let waiting = 0;
   for (const { url, repository } of found) {
     const name = repository.name;
@@ -55,7 +59,10 @@ async function pass() {
         }
       }
       // --match-head-commit: merge exactly the commit whose checks were read.
-      if (v.verdict === "merge" && apply) gh("pr", "merge", url, "--squash", "--match-head-commit", pr.headRefOid);
+      const bot = pr.author?.login === DEPENDABOT;
+      if (bot && v.verdict !== "skip" && v.verdict !== "wait" && (bumped.has(repo) || bumped.size >= MAX_BUMPS)) continue;
+      if (bot && v.verdict === "update" && apply) { bumped.add(repo); post(`repos/${repo}/pulls/${url.split("/").pop()}/update-branch`, { expected_head_sha: pr.headRefOid }, "PUT"); }
+      if (v.verdict === "merge" && apply) { if (bot) bumped.add(repo); gh("pr", "merge", url, "--squash", "--match-head-commit", pr.headRefOid); }
     } catch (e) {
       console.log(`fail  ${url} ${firstLine(e)}`);
     }

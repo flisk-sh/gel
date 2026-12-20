@@ -1,4 +1,5 @@
-# Squash merges agent pull requests (claude/*) across flisk-sh once every check passed, so nobody has to click merge.
+# Squash merges agent pull requests (claude/*) and Dependabot updates across flisk-sh once every check passed, so nobody
+# has to click merge. Dependabot: no runtime major, a passing test or build check, a few per run (lib/merge-green.mjs).
 # Never: flisk-sh/secrets, drafts, pull requests labelled `hold`, forks, or ones opened before this job.
 # Writes with the flisk-gel App token, so the merge starts the repository's deploy. See scripts/merge-green.mjs.
 # A check GitHub never started (billing) is started again with an empty commit, at most every 6 hours.
