@@ -20,6 +20,30 @@ const MANIFESTS = [
 // Dependabot names a few ecosystems differently from the manifest list.
 const ALIAS = { yarn: "npm", pnpm: "npm", bun: "npm", poetry: "pip", uv: "pip" };
 
+// A JS workspace keeps one lockfile at its root. An npm/bun/yarn/pnpm entry pointed at a member folder with no lockfile of
+// its own bumps that package.json and leaves the root lockfile behind, and every frozen install then fails
+// (flisk-sh/flisk-tools#127, flisk-sh/readme-score#137).
+const LOCK = /^(bun\.lockb?|package-lock\.json|yarn\.lock|pnpm-lock\.yaml|npm-shrinkwrap\.json)$/;
+const JS = new Set(["npm", "bun", "yarn", "pnpm"]);
+function workspaceLockMisses(updates, files, cfgFile, text) {
+  const rootLock = files.find((f) => LOCK.test(f));
+  if (!rootLock) return [];
+  const out = [];
+  for (const u of updates) {
+    const eco = String(u?.["package-ecosystem"] ?? "");
+    const dirs = [u?.directory, ...(Array.isArray(u?.directories) ? u.directories : [])].filter((d) => typeof d === "string");
+    if (!JS.has(eco)) continue;
+    for (const d of dirs) {
+      const dir = d.replace(/^\/+|\/+$/g, "");
+      if (!dir || /[*?]/.test(dir)) continue;
+      if (files.some((f) => f.startsWith(`${dir}/`) && LOCK.test(f.slice(dir.length + 1)))) continue;
+      const line = String(text ?? "").split("\n").findIndex((l) => new RegExp(`^\\s*-?\\s*directory:\\s*["']?/?${dir.replace(/[.*+?^${}()|[\]\\]/g, "\\$&")}/?["']?\\s*$`).test(l)) + 1;
+      out.push({ file: cfgFile, line, message: `${eco} updates read /${dir}, which has no lockfile; the workspace's lockfile is ${rootLock} at the root, so a bump there leaves it behind and every frozen install fails: use directory: /` });
+    }
+  }
+  return out;
+}
+
 export function run({ files, read }) {
   const used = new Set();
   for (const f of files) {
@@ -36,5 +60,6 @@ export function run({ files, read }) {
   if (!doc || !Array.isArray(doc.updates)) return { pass: true, findings: [] };
   const covered = new Set(doc.updates.map((u) => String(u?.["package-ecosystem"] ?? "")).map((e) => ALIAS[e] ?? e));
   const findings = [...used].filter((e) => !covered.has(e)).map((e) => ({ file: cfgFile, line: 0, message: `${e} is used but has no "package-ecosystem: ${e}" entry` }));
+  findings.push(...workspaceLockMisses(doc.updates, files, cfgFile, text));
   return { pass: findings.length === 0, findings };
 }
