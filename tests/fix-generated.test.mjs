@@ -5,7 +5,7 @@ import { mkdirSync, mkdtempSync, readFileSync, rmSync, writeFileSync } from "nod
 import { tmpdir } from "node:os";
 import { dirname, join } from "node:path";
 import { regenerate } from "../lib/fix-generated.mjs";
-import { isRebuildable } from "../lib/stale-pr.mjs";
+import { isRebuildable, rebuildChangesNothing } from "../lib/stale-pr.mjs";
 import { outsideOf } from "../lib/fixers.mjs";
 
 const SRC = "cli/templates/agent-skills/a/SKILL.md";
@@ -39,4 +39,10 @@ test("only a red PR made of the loop's own commits is rebuilt", () => {
   assert.equal(isRebuildable(pr("FAILURE", "GEL autofix")), true);
   assert.equal(isRebuildable(pr("SUCCESS", "GEL autofix")), false);
   assert.equal(isRebuildable(pr("FAILURE", "GEL autofix", "someone")), false);
+});
+
+test("a red PR is pushed again once the default branch moved, even with the same files", () => {
+  assert.equal(rebuildChangesNothing({ sameFiles: true, oldBase: "a1", newBase: "a1" }), true);
+  assert.equal(rebuildChangesNothing({ sameFiles: true, oldBase: "a1", newBase: "b2" }), false);
+  assert.equal(rebuildChangesNothing({ sameFiles: false, oldBase: "a1", newBase: "a1" }), false);
 });

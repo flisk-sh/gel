@@ -84,12 +84,16 @@ test("docker-hardening: a lockfile copied by name is frozen, a glob is not", () 
   assert.equal(dockerHits("a/Dockerfile", readFileSync(join(root, "a/Dockerfile"), "utf8")).length, 0);
 });
 
-test("a Dockerfile fix merges itself only when every changed image builds", async () => {
-  const { dockerNotSelfMerging } = await import("../lib/fix-codescan.mjs");
-  assert.equal(dockerNotSelfMerging(["Dockerfile", "web/Dockerfile"], () => {}), null);
+test("Dockerfiles that do not build with the fix are named, so they leave the PR", async () => {
+  const { dockerUnbuilt } = await import("../lib/fix-codescan.mjs");
+  assert.deepEqual(dockerUnbuilt(["Dockerfile", "web/Dockerfile", "docs/gel.json"], () => {}), []);
   // web/Dockerfile builds from the repo root, not its own folder: still fine
-  assert.equal(dockerNotSelfMerging(["web/Dockerfile"], (f, ctx) => { if (ctx !== ".") throw new Error("COPY failed"); }), null);
-  assert.match(dockerNotSelfMerging(["Dockerfile"], () => { throw Object.assign(new Error("x"), { stderr: "step 3\nerror: lockfile had changes" }); }), /did not build.*lockfile had changes/);
+  assert.deepEqual(dockerUnbuilt(["web/Dockerfile"], (f, ctx) => { if (ctx !== ".") throw new Error("COPY failed"); }), []);
+  // one bad image does not hide the next one, and the reason comes from the Dockerfile's own folder
+  const got = dockerUnbuilt(["a/Dockerfile", "b/Dockerfile", "c/Dockerfile"], (f, ctx) => {
+    if (f !== "b/Dockerfile") throw Object.assign(new Error("x"), { stderr: `step 3\nerror: in ${ctx}` });
+  });
+  assert.deepEqual(got, [{ file: "a/Dockerfile", why: "error: in a" }, { file: "c/Dockerfile", why: "error: in c" }]);
 });
 
 test("html-sanitization: the fixed lines are clean, the tag strip is closed too", () => {
