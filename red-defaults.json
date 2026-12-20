@@ -1,5 +1,5 @@
 {
-  "at": "2026-12-20T22:15:43.582Z",
+  "at": "2026-12-20T22:22:41.869Z",
   "red": [
     {
       "repo": "flisk-sh/flisk-cli-extensions",
@@ -79,14 +79,6 @@
     },
     {
       "repo": "flisk-sh/host",
-      "branch": "main",
-      "private": false,
-      "failing": [
-        "SonarCloud Code Analysis"
-      ]
-    },
-    {
-      "repo": "flisk-sh/gel",
       "branch": "main",
       "private": false,
       "failing": [
@@ -226,7 +218,9 @@
       "since": "2026-12-20T22:15:43.582Z",
       "failing": [
         "SonarCloud Code Analysis"
-      ]
+      ],
+      "fixedAt": "2026-12-20T22:22:41.869Z",
+      "pr": "https://github.com/flisk-sh/gel/pull/360"
     },
     "flisk-sh/bot": {
       "since": "2026-12-20T22:15:43.582Z",
