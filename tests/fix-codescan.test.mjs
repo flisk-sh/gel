@@ -4,7 +4,7 @@ import assert from "node:assert/strict";
 import { mkdtempSync, mkdirSync, writeFileSync, readFileSync } from "node:fs";
 import { tmpdir } from "node:os";
 import { join, dirname } from "node:path";
-import { addIgnoreScripts, freezeInstall, nonRootUser, escapeBackslashFirst, urlWithSlash, explicitLockCopy, stripEveryTag, fixCodeScan } from "../lib/fix-codescan.mjs";
+import { addIgnoreScripts, freezeInstall, nonRootUser, escapeBackslashFirst, urlWithSlash, explicitCopy, explicitLockCopy, stripEveryTag, fixCodeScan } from "../lib/fix-codescan.mjs";
 import { hitsFor as dockerHits } from "../guards/docker-hardening/index.mjs";
 import { hitsFor as jsHits } from "../guards/html-sanitization/index.mjs";
 
@@ -67,6 +67,13 @@ test("a lockfile glob becomes the lockfile that is there, or nothing", () => {
   assert.equal(explicitLockCopy("COPY package.json bun.lock* ./", without), "COPY package.json ./");
   assert.equal(explicitLockCopy("COPY . .", without), null);
   assert.equal(explicitLockCopy("COPY package.json bun.lock* ./", repo({ "package.json": "{}", "bun.lock": "" })), "COPY package.json bun.lock ./");
+});
+
+test("COPY . . becomes the tracked files of the folder, without tests", () => {
+  const files = ["a/package.json", "a/src/x.ts", "a/tests/x.test.ts", "a/Dockerfile", "a/.env", "b/c.ts"];
+  assert.equal(explicitCopy("COPY . .", "a", files), "COPY package.json ./\nCOPY src ./src");
+  assert.equal(explicitCopy("COPY . .", ".", files), null);
+  assert.equal(explicitCopy("COPY . /app", "a", files), null);
 });
 
 function repo(files) {

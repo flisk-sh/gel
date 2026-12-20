@@ -1,6 +1,6 @@
 import { test } from "node:test";
 import assert from "node:assert/strict";
-import { expectedSince, reachedIn, plan, marker } from "../lib/nightly-coverage.mjs";
+import { jobLog, expectedSince, reachedIn, plan, marker } from "../lib/nightly-coverage.mjs";
 
 const repos = ["flisk-sh/flisk-cli", "flisk-sh/analytics"];
 const since = new Date("2026-12-21T04:41:00Z");
@@ -26,4 +26,13 @@ test("no run at all retries every repo, and a running one is waited for", () => 
 test("a run stopped by the PR cap left the repos on purpose, and a name is not matched by its prefix", () => {
   assert.deepEqual(reachedIn("Stopped by the brake: cap", repos), repos);
   assert.deepEqual(reachedIn(line("flisk-sh/analytics-extra"), repos), []);
+});
+
+test("a job log is asked for with the flag a new gh needs, and without it from one that does not know it", () => {
+  const seen = [];
+  assert.equal(jobLog((a) => { seen.push(a); return "log"; }, "o/r", 7), "log");
+  assert.ok(seen[0].includes("--allow-escape-sequences"));
+  const old = (a) => { if (a.length > 2) throw Object.assign(new Error("x"), { stderr: "unknown flag: --allow-escape-sequences" }); return "old"; };
+  assert.equal(jobLog(old, "o/r", 7), "old");
+  assert.throws(() => jobLog(() => { throw new Error("HTTP 403"); }, "o/r", 7), /403/);
 });

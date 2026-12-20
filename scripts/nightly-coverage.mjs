@@ -5,7 +5,7 @@
 import { execFileSync } from "node:child_process";
 import { appendFileSync } from "node:fs";
 import { isPaused } from "../lib/brakes.mjs";
-import { declaredMcpRepos, expectedSince, plan, marker, missedTitle } from "../lib/nightly-coverage.mjs";
+import { declaredMcpRepos, expectedSince, jobLog, plan, marker, missedTitle } from "../lib/nightly-coverage.mjs";
 import { findIssue, raise, resolve } from "../lib/stuck.mjs";
 
 const dry = process.argv.includes("--dry-run");
@@ -26,7 +26,7 @@ for (const run of runs) {
   // a run still waiting for its jobs may yet hold one
   if (!job && run.status !== "completed" && String(run.databaseId) !== process.env.GITHUB_RUN_ID) jobs.push({ status: run.status });
   if (!job || job.conclusion === "skipped") continue;
-  jobs.push({ status: job.status, log: job.status === "completed" ? home(["api", `repos/${HOME}/actions/jobs/${job.id}/logs`]) : "" });
+  jobs.push({ status: job.status, log: job.status === "completed" ? jobLog(home, HOME, job.id) : "" });
 }
 const alarms = Object.fromEntries(repos.map((repo) => {
   const open = findIssue(home, HOME, missedTitle(repo));

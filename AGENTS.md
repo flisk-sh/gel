@@ -45,6 +45,13 @@ gh workflow run "Ensure reviewers CODEOWNERS" -R flisk-sh/gel -f dry_run=true   
 gh workflow run "Ensure reviewers CODEOWNERS" -R flisk-sh/gel -f only=fleet     # some repos
 ```
 
+## Do not add a deploy workflow by hand
+
+The `Ensure deploy workflow` workflow (`.github/workflows/deploy-workflow.yml`, `scripts/deploy-workflow.mjs`, rules in `lib/deploy-workflow.mjs`) runs daily. Every public Worker repository without a deploy gets a caller of flisk-sh/.github `deploy-worker.yml` in a self-merging PR, at most 5 a run; flisk-sh/secrets then supplies the token.
+
+- A repository is left alone when an automatic release could do harm: no custom domain that answers 200, no tests `bun test` finds, packages to install, `migrations/`, a `schema.sql` that is not safe to run again, or a writer who cannot push to flisk-sh/gel. The log says which.
+- To keep a repository deploying by hand, close its PR or add `.github/no-auto-deploy`.
+
 ## Do not add the deploy event by hand
 
 The `Ensure deploy event` workflow (`.github/workflows/deploy-event.yml`, `scripts/deploy-event.mjs`, text logic in `lib/deploy-event.mjs`) runs daily and on every change to those files. In every non-archived flisk-sh repo, each workflow that reads `secrets.CLOUDFLARE_API_TOKEN` and deploys after a merge (a `push` or `workflow_run` trigger) also runs on `repository_dispatch` `deploy-token-rotated`. flisk-sh/secrets sends that event after it stores a new token and waits for the deploy ([ADR-0028](https://github.com/flisk-sh/secrets/blob/main/docs/adr/0028-a-new-token-starts-its-deploy.md)). It opens one PR per repo on the branch `gel/deploy-event`, with auto-merge on.
@@ -58,7 +65,7 @@ The `Ensure deploy event` workflow (`.github/workflows/deploy-event.yml`, `scrip
 The `Merge green agent PRs` workflow (`.github/workflows/merge-green.yml`, `scripts/merge-green.mjs`, rules in `lib/merge-green.mjs`) squash merges `claude/*` pull requests across flisk-sh once every check passed. Never ask a person to merge one.
 
 - A pull request that needs a person's decision is opened as a **draft**, or labelled `hold`.
-- It never merges `secrets`, `gel` or `.github`, or a pull request from a fork.
+- It never merges `secrets` or `.github`, or a pull request from a fork. In `gel` it merges only a `claude/gel-guard-*` branch that touches guard files (`guardOnly` in `lib/merge-green.mjs`). An agent adding a guard opens the pull request and leaves the merge to this job.
 - To merge at once instead of waiting for the schedule: `gh workflow run "Merge green agent PRs" -R flisk-sh/gel`.
 - `GEL_PAUSE` set to `1` stops it, as for the other fleet jobs.
 
@@ -92,3 +99,7 @@ The `Ensure safe deploy` workflow (`.github/workflows/safe-deploy.yml`, `scripts
 ```bash
 gh workflow run "Ensure safe deploy" -R flisk-sh/gel -f dry_run=true   # report only
 ```
+
+## Do not close rejected autofix pull requests by hand
+
+`scripts/autofix.mjs` builds a PR with requested changes again with today's rules, asks that reviewer to review it again, and closes it when nothing is left to change. A change to `lib/fix*.mjs` or `scripts/autofix.mjs` on `main` runs the `Autofix` workflow at once. A review the rules cannot answer raises the stuck issue in this repo: fix the rule.

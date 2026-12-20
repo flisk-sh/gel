@@ -5,6 +5,7 @@
 // A repo is left alone, with the reason in the log, when its deploy is not fully understood (lib/safe-deploy.mjs), its
 // Wrangler config names no custom domain, or that address does not answer 200 today (a rollback could never fire there).
 // Each PR gets squash auto-merge, or is merged by a later run once every check is green (lib/fleet-pr.mjs).
+import { askAgain } from "../lib/stale-pr.mjs";
 import { findDeploy, siteUrl, ACTION } from "../lib/safe-deploy.mjs";
 import { skipReason } from "../lib/deploy-event.mjs";
 import { parseMax } from "../lib/bump-pin.mjs";
@@ -65,7 +66,7 @@ for (const r of repos) {
     }
     for (const why of left) console.log(`left  ${repo} ${why}`);
     tally.left += left.length;
-    const [pr] = apply ? JSON.parse(gh("pr", "list", "-R", repo, "--head", BRANCH, "--state", "open", "--json", "url")) : [];
+    const [pr] = apply ? JSON.parse(gh("pr", "list", "-R", repo, "--head", BRANCH, "--state", "open", "--json", "url,latestReviews")) : [];
     if (!changes.length) {
       if (done) tally.done++; else tally.none++;
       continue;
@@ -81,7 +82,7 @@ for (const r of repos) {
     try { post(`repos/${repo}/git/refs`, { ref: `refs/heads/${BRANCH}`, sha: commit }); }
     catch { post(`repos/${repo}/git/refs/heads/${BRANCH}`, { sha: commit, force: true }, "PATCH"); }
     let url;
-    if (pr) { gh("pr", "edit", pr.url, "--title", title, "--body", bodyFor(changes)); url = pr.url; tally.moved++; console.log(`moved ${repo} ${url}`); }
+    if (pr) { gh("pr", "edit", pr.url, "--title", title, "--body", bodyFor(changes)); url = pr.url; tally.moved++; console.log(`moved ${repo} ${url}`); console.log(`      ${askAgain((a) => gh(...a), repo, url, pr)}`); }
     else { url = gh("pr", "create", "-R", repo, "--base", base, "--head", BRANCH, "--title", title, "--body", bodyFor(changes)).trim(); tally.pr++; console.log(`pr    ${repo} ${url}`); }
     settle(repo, base, url);
   } catch (e) { tally.fail++; console.log(`FAIL  ${repo} ${firstLine(e)}`); }

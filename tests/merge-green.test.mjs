@@ -38,3 +38,16 @@ test("key-holding repositories, drafts, holds, forks, other branches, old and di
     { baseRefName: "claude/other" }, { reviewDecision: "CHANGES_REQUESTED" }, { mergeable: "CONFLICTING" }, { createdAt: "2026-12-19T00:00:00Z" },
   ]) assert.equal(ask({ pr: { ...pr, ...over } }).verdict, "skip", JSON.stringify(over));
 });
+
+test("gel merges only a guard branch that touches guard files", () => {
+  const files = (...paths) => ({ ...pr, headRefName: "claude/gel-guard-x", files: paths.map((path) => ({ path })), changedFiles: paths.length });
+  const gel = (p) => ask({ repo: "gel", pr: p }).verdict;
+  assert.equal(gel(files("guards/a/index.mjs", "lib/guards.mjs", "scores.json", "tests/a.test.mjs", "site/public/index.html")), "merge");
+  for (const path of ["lib/merge-green.mjs", "lib/config.mjs", "scripts/x.mjs", ".github/workflows/ci.yml", "action.yml", "package.json", "tests/merge-green.test.mjs"]) {
+    assert.equal(gel(files("guards/a/index.mjs", path)), "skip", path);
+  }
+  assert.equal(gel({ ...files("guards/a/index.mjs"), headRefName: "claude/other" }), "skip");
+  assert.equal(gel({ ...files("guards/a/index.mjs"), changedFiles: 101 }), "skip");
+  assert.equal(gel(files()), "skip");
+  for (const repo of ["secrets", ".github"]) assert.equal(ask({ repo, pr: files("guards/a/index.mjs") }).verdict, "skip", repo);
+});
