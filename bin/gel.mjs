@@ -163,7 +163,7 @@ async function fix() {
   // crawl-trap may touch only a robots.txt or the source file that serves one
   const outside = outsideOf(what, res.files);
   const better = (after[what]?.count ?? 0) < (before[what]?.count ?? 0) && !worse.length && !outside.length;
-  const report = { fixer: what, better, before: counts(before), after: counts(after), worse, outside, files: res.files, pinned: res.pinned, unresolved: res.unresolved };
+  const report = { fixer: what, better, before: counts(before), after: counts(after), worse, outside, files: res.files, pinned: res.pinned, fixed: res.fixed ?? res.pinned, unresolved: res.unresolved };
   if (args.includes("--json")) console.log(JSON.stringify(report));
   else {
     console.log(`${what}: ${before[what]?.count ?? 0} -> ${after[what]?.count ?? 0} findings, ${res.pinned} ${what === "crawl-trap" || what === "directory-policy" || what === "privacy-page" ? "closed" : CODESCAN.includes(what) ? "fixed" : what === "workflow-job-permissions" ? "moved" : what === "workflow-checkout-safety" ? "made safe" : "pinned"} in ${res.files.length} files${better ? "" : " (not better: do not open a PR)"}`);

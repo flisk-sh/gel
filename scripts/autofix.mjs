@@ -7,7 +7,7 @@
 // docs/gel.json. It runs on every repo that has the guard, even when the baseline hides the hits from Cilytics.
 // Brakes: GEL_PAUSE=1 stops the run (kill switch); --wip caps how many loop PRs may be open at once across the org.
 // GH_TOKEN must be able to push branches and open PRs in the target repos. Without it the run is a dry run.
-import { autoMergeWithFallback } from "../lib/bump-pin.mjs";
+import { biomeRuns } from "../lib/fix-format.mjs";
 import { execFileSync } from "node:child_process";
 import { appendFileSync, mkdtempSync, readFileSync } from "node:fs";
 import { tmpdir } from "node:os";
@@ -135,21 +135,25 @@ function alarm(repo, reasons, detail = "") {
 }
 
 let opened = 0;
-const settingTried = new Set();
 const firstLine = (e) => String(e?.stderr ?? e?.message ?? e).split("\n")[0];
-// Squash auto-merge, as bump-pins does: turn the repo setting on once and retry; where auto-merge is still refused (no required
-// checks, so there is nothing to wait for) merge directly when every check on the PR is green.
-const enableAutoMerge = (repo, url) => autoMergeWithFallback({
-  attempt: () => { try { sh("gh", ["pr", "merge", url, "--auto", "--squash"]); return ""; } catch (e) { return firstLine(e); } },
-  enableSetting: () => { if (settingTried.has(repo)) return; settingTried.add(repo); sh("gh", ["api", "-X", "PATCH", `repos/${repo}`, "-F", "allow_auto_merge=true"]); },
-  mergeGreen: () => {
-    const v = JSON.parse(sh("gh", ["pr", "view", url, "--json", "mergeStateStatus,statusCheckRollup"]));
-    const ok = (c) => ["SUCCESS", "SKIPPED", "NEUTRAL"].includes(c.conclusion ?? c.state);
-    if (v.mergeStateStatus !== "CLEAN" || !(v.statusCheckRollup ?? []).every(ok)) return false;
-    sh("gh", ["pr", "merge", url, "--squash", "--delete-branch"]);
-    return true;
-  },
-});
+// Merge only when EVERY check on the PR is green. GitHub's auto-merge waits for required checks alone, and a fix merged
+// into citable with its lint job red (flisk-sh/citable#126). A PR still running when the job's time is up is merged by a
+// later run (below); a red one is rebuilt.
+const DEADLINE = Date.now() + 18 * 60_000;
+const mergeGreen = (url) => {
+  const v = JSON.parse(sh("gh", ["pr", "view", url, "--json", "mergeStateStatus,statusCheckRollup"]));
+  const ok = (c) => ["SUCCESS", "SKIPPED", "NEUTRAL"].includes(c.conclusion || c.state);
+  if (v.mergeStateStatus !== "CLEAN" || !(v.statusCheckRollup ?? []).every(ok)) return false;
+  sh("gh", ["pr", "merge", url, "--squash", "--delete-branch"]);
+  return true;
+};
+const mergeWhenGreen = (url) => {
+  try {
+    sh("sleep", ["60"]); // checks take a moment to register; a PR with none yet would look green
+    try { sh("gh", ["pr", "checks", url, "--watch", "--fail-fast"], { timeout: Math.max(DEADLINE - Date.now(), 1000) }); } catch { /* red or out of time: mergeGreen says which */ }
+    return mergeGreen(url) ? "merged" : "open until every check is green";
+  } catch (e) { return `open (${firstLine(e)})`; }
+};
 // `gh repo clone` leaves a plain https remote and git has no credentials of its own: without this every push fails
 // with "could not read Username". The gh credential helper hands git the GH_TOKEN.
 if (!dry) sh("gh", ["auth", "setup-git"]);
@@ -168,7 +172,12 @@ if (!allow && !red.size) { log(`Stopped by the brake: ${why}.`); process.exit(0)
 for (const repo of repos) {
   const existing = waiting.get(repo);
   const rebuild = red.has(repo);
-  if (existing && !rebuild) { log(`- ${repo}: already open ${existing}`); continue; }
+  if (existing && !rebuild) {
+    let merged = false;
+    // unless its body hands it to a person (crawler policy, a Dockerfile that did not build)
+    if (!dry && FIXERS[FIXER].autoMerge) { try { merged = !sh("gh", ["pr", "view", existing, "--json", "body", "-q", ".body"]).includes("**A person merges this:**") && mergeGreen(existing); } catch (e) { log(`  ${firstLine(e)}`); } }
+    log(`- ${repo}: ${merged ? "merged, every check green," : "already open"} ${existing}`); continue;
+  }
   if (!rebuild && opened >= allow) continue;
   // a fix that changes a live server waits while the repo cannot deploy: it would merge and never go live
   if (FIXER === "mcp-server" && deployRed(repo)) { log(`- ${repo}: the last deploy on the default branch failed, no MCP fix until it is green`); continue; }
@@ -198,6 +207,10 @@ for (const repo of repos) {
     const g = (...a) => sh("git", ["-C", dir, ...a]);
     g("checkout", "-q", "-b", BRANCH);
     const title = CODESCAN[FIXER] ? CODESCAN[FIXER].title(report) : FIXER === "mcp-server" ? `fix(mcp): ${report.fixed} MCP listing fixes from GEL (${b} -> ${a} findings)` : FIXER === "privacy-page" ? `docs(privacy): write PRIVACY.md from what the code does (GEL)` : FIXER === "directory-policy" ? `fix(plugin): reword ${report.fixed} lines the Claude plugin directory would refuse (GEL)` : FIXER === "crawl-trap" ? `fix(robots): stop crawlers walking pages proxied from ${report.files.join(", ")}` : FIXER === "sonar-patterns" ? `fix(sonar): ${report.fixed} mechanical fixes in ${report.files.length} files (GEL)` : FIXER === "workflow-job-permissions" ? `ci: grant write permissions on jobs, not the whole workflow (GEL)` : FIXER === "workflow-checkout-safety" ? `ci: keep the token and pull request code out of ${report.pinned} privileged checkouts (GEL)` : `ci: pin ${report.pinned} actions to commit SHAs`;
+    for (const run of biomeRuns(dir, report.files)) {
+      try { sh("npx", ["--yes", "--ignore-scripts", `@biomejs/biome@${run.version}`, "format", "--write", ...run.files], { cwd: run.cwd, env: { PATH: process.env.PATH, HOME: process.env.HOME } }); }
+      catch (e) { log(`  biome format failed: ${firstLine(e)}`); }
+    }
     g("add", "--", ...report.files);
     g("-c", "user.name=GEL autofix", "-c", "user.email=noreply@flisk.sh", "commit", "-q", "-s", "-m",
       `${title}\n\nOpened by the GEL autofix (flisk-sh/gel scripts/autofix.mjs). The ${FIXER}\nguard went from ${b} to ${a} findings and no other guard rose.`);
@@ -228,9 +241,8 @@ for (const repo of repos) {
     // Without auto-merge a PR waits for a person and counts against the --wip cap forever: three of them stop the loop.
     // A robots.txt change decides what search and AI crawlers may read: a person merges it, so no auto-merge for crawl-trap.
     // An MCP fix merges itself only where GEL can probe the live server afterwards and revert it (lib/fixers.mjs).
-    const m = !FIXERS[FIXER].autoMerge ? { outcome: "manual", err: "it changes crawler policy" }
-      : selfMergeBlock ? { outcome: "manual", err: selfMergeBlock } : enableAutoMerge(repo, url);
-    log(`  ${m.outcome === "manual" ? `auto-merge unavailable, left for a person (${m.err})` : `merge: ${m.outcome}`}`);
+    const why = !FIXERS[FIXER].autoMerge ? "it changes crawler policy" : selfMergeBlock;
+    log(`  ${why ? `left for a person (${why})` : `merge: ${mergeWhenGreen(url)}`}`);
     alarm(repo, []);
     opened++;
   } catch (e) {

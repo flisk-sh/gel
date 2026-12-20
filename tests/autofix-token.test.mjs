@@ -12,12 +12,14 @@ test("promote pushes with the GH_TOKEN, not the checkout's read-only token (403 
   assert.match(s.slice(setup, push + 80), /http\.https:\/\/github\.com\/\.extraheader=/);
 });
 
-test("autofix turns on auto-merge for every PR it opens, so open PRs cannot fill the --wip cap", () => {
+test("autofix merges its PRs once every check is green, so open PRs cannot fill the --wip cap", () => {
   const s = src("autofix.mjs");
   const created = s.indexOf('"pr", "create"');
-  const merge = s.indexOf("enableAutoMerge(repo, url)", created);
-  assert.ok(created > 0 && merge > created, "enableAutoMerge runs right after gh pr create");
-  assert.match(s, /"pr", "merge", url, "--auto", "--squash"/);
+  const merge = s.indexOf("mergeWhenGreen(url)", created);
+  assert.ok(created > 0 && merge > created, "mergeWhenGreen runs right after gh pr create");
+  // GitHub auto-merge waits for required checks only: citable#126 merged with its lint job red
+  assert.doesNotMatch(s, /"--auto"/);
+  assert.match(s, /merged = !sh[^\n]*mergeGreen\(existing\)/, "a later run merges a PR that turned green");
 });
 
 test("autofix overwrites a leftover branch of a merged PR instead of failing the push (flisk-cli, 2026-12-02)", () => {
