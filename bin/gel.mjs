@@ -546,7 +546,7 @@ async function main() {
   if (changed && ctx.baseMoved === undefined) { const moved = movedOnBase(root, opt("base")); if (moved) ctx.baseMoved = moved; }
 
   // risk-history reads what git remembers about the files this pull request changes (pull requests only)
-  if (changes && (cfg.guards["risk-history"] !== "off" || cfg.guards["repeat-fix"] !== "off") && ctx.history === undefined) ctx.history = collectHistory(root);
+  if (changes && (cfg.guards["risk-history"] !== "off" || cfg.guards["repeat-fix"] !== "off") && ctx.history === undefined) ctx.history = collectHistory(root, { base: opt("base") });
 
   // repeat-fix reads the commit subjects of this pull request (pull requests only)
   if (changes && cfg.guards["repeat-fix"] !== "off" && ctx.subjects === undefined) { const subjects = branchSubjects(root, opt("base")); if (subjects) ctx.subjects = subjects; }
