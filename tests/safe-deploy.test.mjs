@@ -53,6 +53,12 @@ test("a comment inside the step is kept, once", () => {
   assert.match(out, /wrangler: npx wrangler@4\.1\.0\n/);
 });
 
+test("the runner keeps its own flags, so the action can run the same Wrangler to roll back", () => {
+  const out = findDeploy(workflow("      - run: npx --yes --ignore-scripts wrangler@4.1.0 deploy")).apply("https://x.flisk.si");
+  assert.match(out, /  wrangler: npx --yes --ignore-scripts wrangler@4\.1\.0\n/);
+  assert.match(findDeploy(workflow("      - run: corepack wrangler@4 deploy")).skip, /how Wrangler is run/);
+});
+
 test("wrangler-action becomes the same deploy, with its token in env", () => {
   const out = findDeploy(workflow(`      - uses: cloudflare/wrangler-action@abc # v3
         if: env.CLOUDFLARE_API_TOKEN != ''
