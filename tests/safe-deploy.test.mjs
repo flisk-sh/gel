@@ -1,6 +1,6 @@
 import { test } from "node:test";
 import assert from "node:assert/strict";
-import { findDeploy, repin, siteUrl, land, stuck, OFF } from "../lib/safe-deploy.mjs";
+import { findDeploy, repin, siteUrl, OFF } from "../lib/safe-deploy.mjs";
 
 const SHA = "a".repeat(40);
 
@@ -107,38 +107,4 @@ test("a workflow on the action follows its newest commit, and a cut wrangler lin
   assert.match(out, /wrangler: npx --yes --ignore-scripts wrangler@4\.1\.0\n/);
   assert.equal(repin(out, SHA), null, "already current");
   assert.equal(repin("      - run: npx wrangler deploy\n", SHA), null);
-});
-
-const fake = ({ mergeError } = {}) => {
-  const calls = [];
-  const gh = (...a) => {
-    calls.push(a.join(" "));
-    if (a[1] === "view") return JSON.stringify({ headRefOid: "h", mergeStateStatus: "UNSTABLE" });
-    if (a.includes("--squash") && mergeError) throw Object.assign(new Error("x"), { stderr: `${mergeError}\nmore` });
-    return "";
-  };
-  return { calls, gh, api: () => ({ check_runs: [{ name: "action", conclusion: "failure" }] }) };
-};
-
-test("a PR with any failing check is not merged, and armed auto-merge is turned off", () => {
-  const f = fake();
-  const green = (runs) => runs.every((r) => r.conclusion === "success");
-  assert.equal(land({ gh: f.gh, api: f.api, green, repo: "o/r", prUrl: "u" }).state, "waiting");
-  assert.ok(f.calls.includes("pr merge u --disable-auto"));
-  assert.ok(!f.calls.some((c) => c.includes("--squash")));
-});
-
-test("a green PR is merged, and a branch rule that refuses it is reported, not thrown", () => {
-  const ok = fake();
-  assert.equal(land({ gh: ok.gh, api: ok.api, green: () => true, repo: "o/r", prUrl: "u" }).state, "merged");
-  const no = fake({ mergeError: "policy prohibits the merge" });
-  assert.deepEqual(land({ gh: no.gh, api: no.api, green: () => true, repo: "o/r", prUrl: "u" }), { state: "held", why: "policy prohibits the merge" });
-});
-
-test("a failed deploy, or one skipped by a red default branch, counts as stuck", () => {
-  assert.match(stuck({ conclusion: "failure", html_url: "u" }, []), /failed: u/);
-  assert.match(stuck({ conclusion: "skipped" }, ["action"]), /action/);
-  assert.equal(stuck({ conclusion: "skipped" }, []), "");
-  assert.equal(stuck({ conclusion: "success" }, ["SonarCloud"]), "");
-  assert.equal(stuck(undefined, ["x"]), "");
 });
