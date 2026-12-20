@@ -53,6 +53,15 @@ The `Ensure deploy event` workflow (`.github/workflows/deploy-event.yml`, `scrip
 - Shell tests of the event name stay as they are, so the event takes the path a push takes (for example a check that the commit passed CI).
 - A green rotation run whose deploy job was skipped is red in flisk-sh/secrets, so a condition this rewrite missed shows up there.
 
+## Do not merge agent pull requests by hand
+
+The `Merge green agent PRs` workflow (`.github/workflows/merge-green.yml`, `scripts/merge-green.mjs`, rules in `lib/merge-green.mjs`) squash merges `claude/*` pull requests across flisk-sh once every check passed. Never ask a person to merge one.
+
+- A pull request that needs a person's decision is opened as a **draft**, or labelled `hold`.
+- It never merges `secrets`, `gel` or `.github`, or a pull request from a fork.
+- To merge at once instead of waiting for the schedule: `gh workflow run "Merge green agent PRs" -R flisk-sh/gel`.
+- `GEL_PAUSE` set to `1` stops it, as for the other fleet jobs.
+
 ## Default levels
 
 With no `mode` in `docs/gel.json`, `secret-scan`, `conflict-markers`, `public-env-secrets`, `pinned-actions`, `workflow-permissions` and `legal-pages` block (`DEFAULT_BLOCK` in `lib/config.mjs`). Every other guard reports. A repo opts out per guard with `"report"` or `"off"`.
