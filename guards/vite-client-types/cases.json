@@ -1,0 +1,9 @@
+[
+ { "name": "vite app with no client types", "label": "bad", "files": { "web/package.json": "{\"devDependencies\":{\"vite\":\"^6.0.0\"}}", "web/index.html": "<div id=app></div>\n", "web/src/main.ts": "console.log(import.meta.env.VITE_API);\n" } },
+ { "name": "vite config, tsconfig only", "label": "bad", "files": { "package.json": "{\"dependencies\":{\"vite\":\"6\"}}", "vite.config.ts": "export default {}\n", "tsconfig.json": "{\"compilerOptions\":{\"types\":[\"node\"]}}" } },
+ { "name": "vite-env.d.ts present", "label": "good", "files": { "web/package.json": "{\"devDependencies\":{\"vite\":\"6\"}}", "web/index.html": "x\n", "web/src/main.ts": "x\n", "web/src/vite-env.d.ts": "/// <reference types=\"vite/client\" />\n" } },
+ { "name": "tsconfig names vite/client", "label": "good", "files": { "package.json": "{\"devDependencies\":{\"vite\":\"6\"}}", "index.html": "x\n", "src/a.ts": "x\n", "tsconfig.json": "{\"compilerOptions\":{\"types\":[\"vite/client\"]}}" } },
+ { "name": "vite only for vitest", "label": "good", "files": { "package.json": "{\"devDependencies\":{\"vite\":\"8\",\"vitest\":\"5\"}}", "tsconfig.json": "{}", "src/a.ts": "x\n", "src/a.test.ts": "x\n" } },
+ { "name": "plain JS vite app", "label": "good", "files": { "package.json": "{\"devDependencies\":{\"vite\":\"6\"}}", "index.html": "x\n", "src/main.js": "x\n" } },
+ { "name": "no vite", "label": "good", "files": { "package.json": "{\"devDependencies\":{\"typescript\":\"5\"}}", "index.html": "x\n", "src/a.ts": "x\n" } }
+]
