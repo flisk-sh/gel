@@ -1,0 +1,34 @@
+# Keeps gel's required checks on main as .github/rulesets/gel-required.json says, so a ruleset emptied or switched off on
+# GitHub is put back by itself. See lib/keep-ruleset.mjs. Kill switch: set the repository variable GEL_PAUSE to 1.
+name: Keep required checks
+on:
+  schedule:
+    - cron: "7/15 * * * *"
+  # GitHub runs schedules late: every pull request check run also brings this job
+  workflow_run:
+    workflows: [GEL dogfood]
+    types: [completed]
+  push:
+    branches: [main]
+  workflow_dispatch:
+permissions:
+  contents: read
+  issues: write
+concurrency:
+  group: keep-ruleset
+  cancel-in-progress: false
+jobs:
+  keep:
+    if: ${{ vars.GEL_PAUSE != '1' }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - name: Put back what was weakened
+        env:
+          # the flisk-gel App has no Administration permission, so this is the personal token
+          GH_TOKEN: ${{ secrets.GEL_AUTOFIX_GITHUB_TOKEN }}
+          ISSUES_TOKEN: ${{ github.token }}
+        run: node scripts/keep-ruleset.mjs --apply

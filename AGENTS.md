@@ -89,6 +89,10 @@ node bin/gel.mjs selftest --json > scores.json
 
 Run the tests with real Node and check `node --version` first: in some environments the `node` on PATH is Bun.
 
+## Do not edit gel's ruleset on GitHub
+
+`Keep required checks` (`scripts/keep-ruleset.mjs`) puts back `.github/rulesets/gel-required.json` whenever the live ruleset is weaker. To change what `main` requires, change that file in a pull request.
+
 ## Do not add rollback to a deploy by hand
 
 The `Ensure safe deploy` workflow (`.github/workflows/safe-deploy.yml`, `scripts/safe-deploy.mjs`, text logic in `lib/safe-deploy.mjs`) runs daily and on every change to those files. In every non-archived flisk-sh repo, the step that runs `wrangler deploy` goes through `flisk-sh/.github/actions/safe-deploy`, which checks the live site and rolls the Worker back when the deploy broke it. The action is pinned to the commit that last changed it, and the job moves the pin ([ADR-0001](https://github.com/flisk-sh/.github/blob/main/docs/adr/0001-release-and-rollback.md)). One PR per repo on the branch `gel/safe-deploy`, merged only when every check on it is green. The job runs every 6 hours and fails when a repo it covers cannot deploy.
