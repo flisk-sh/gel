@@ -85,6 +85,7 @@ export const GROUPS = [
     ["env-example-parity", "file", "Code reads a variable the .env.example does not list"],
     ["release-integrity", "rocket", "A release with no changelog entry, red check or checksums"],
     ["deploy-delivered", "rocket", "A deploy workflow that can go green without deploying"],
+    ["shared-ci", "rocket", "A flisk-sh deploy or release that skips the shared CI"],
     ["conflict-markers", "merge", "Git conflict markers left in a file"],
   ]],
   ["Merge queue", "merge", "Queues that cost too much or never merge.", [

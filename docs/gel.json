@@ -5,6 +5,7 @@
   "owner": "@odykyi",
   "guards": {
     "conflict-markers": "block",
+    "shared-ci": "block",
     "north-star": "block",
     "sonar-patterns": "report",
     "install-ignore-scripts": "report",
