@@ -15,7 +15,7 @@ export const name = "release-integrity";
 const SEMVER = /^v?(0|[1-9]\d*)\.(0|[1-9]\d*)\.(0|[1-9]\d*)(?:-((?:0|[1-9]\d*|\d*[A-Za-z-][0-9A-Za-z-]*)(?:\.(?:0|[1-9]\d*|\d*[A-Za-z-][0-9A-Za-z-]*))*))?(?:\+[0-9A-Za-z-]+(?:\.[0-9A-Za-z-]+)*)?$/;
 const CHANGELOGS = ["CHANGELOG.md", "CHANGELOG", "CHANGES.md", "HISTORY.md", "docs/CHANGELOG.md", "RELEASES.md"];
 const GREEN = new Set(["success", "skipped", "neutral"]);
-const SUMS = /(^|[-_.])(sha256|sha512|sha1|checksums?)(sums?)?(\.|$|[-_.])|\.(sha256|sha512|sha1|md5)$/i;
+const SUMS = /((^|[-_.])(sha256|sha512|sha1|checksums?)(sums?)?(\.|$|[-_.]))|(\.(sha256|sha512|sha1|md5)$)/i;
 const SIGN = /\.(sig|asc|pem|crt|sigstore|intoto\.jsonl)$/i;
 const SBOM = /(sbom|\.spdx|\.cdx|cyclonedx)/i;
 const esc = (s) => s.replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
