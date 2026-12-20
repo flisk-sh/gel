@@ -57,3 +57,10 @@ test("addDiscover leaves a reply that needs a local of the initialize branch", (
   const src = `  if (method === "initialize") {\n    const info = build();\n    return reply({ protocolVersion: "x", serverInfo: info });\n  }\n`;
   assert.equal(addDiscover(src), src);
 });
+
+test("a commented-out route is no domain, and a config full of blank lines reads in linear time", () => {
+  const text = '# routes = [{ pattern = "old.example", custom_domain = true }]\n  // { pattern = "js.example", custom_domain = true }\n' + "\n".repeat(50000) + 'routes = [{ pattern = "live.example", custom_domain = true }]\n';
+  const t = Date.now();
+  assert.deepEqual(customDomains("src/index.ts", [{ file: "wrangler.toml", text }]), ["live.example"]);
+  assert.ok(Date.now() - t < 500, "blank lines must not make the comment strip backtrack");
+});
