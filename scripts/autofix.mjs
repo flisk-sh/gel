@@ -7,6 +7,7 @@
 // docs/gel.json. It runs on every repo that has the guard, even when the baseline hides the hits from Cilytics.
 // Brakes: GEL_PAUSE=1 stops the run (kill switch); --wip caps how many loop PRs may be open at once across the org.
 // GH_TOKEN must be able to push branches and open PRs in the target repos. Without it the run is a dry run.
+import { declaredMcpRepos } from "../lib/nightly-coverage.mjs";
 import { biomeRuns } from "../lib/fix-format.mjs";
 import { execFileSync } from "node:child_process";
 import { appendFileSync, mkdtempSync, readFileSync } from "node:fs";
@@ -15,8 +16,8 @@ import { join, dirname } from "node:path";
 import { fileURLToPath } from "node:url";
 import { isPaused, budget } from "../lib/brakes.mjs";
 import { stuckReasons, stuckTitle, revertTitle, findIssue, raise, resolve } from "../lib/stuck.mjs";
-import { isRebuildable } from "../lib/stale-pr.mjs";
-import { dockerNotSelfMerging } from "../lib/fix-codescan.mjs";
+import { isRebuildable, isRed, rebuildChangesNothing } from "../lib/stale-pr.mjs";
+import { dockerLeaveOut } from "../lib/fix-codescan.mjs";
 import { FIXERS, FIXER_NAMES, ALERT_RULES, isFixer, mcpNotSelfMerging } from "../lib/fixers.mjs";
 
 // a file in the cloned repo as JSON, or null when it is missing or not JSON
@@ -37,13 +38,8 @@ const dry = args.includes("--dry-run") || !process.env.GH_TOKEN;
 const sh = (cmd, a, o = {}) => execFileSync(cmd, a, { encoding: "utf8", stdio: ["ignore", "pipe", "pipe"], ...o });
 const log = (s) => { console.log(s); if (process.env.GITHUB_STEP_SUMMARY) appendFileSync(process.env.GITHUB_STEP_SUMMARY, s + "\n"); };
 
-// mcp-server: the repos whose docs/gel.json declares "mcp_server", found by code search, plus those Cilytics shows with findings.
-// A repo new to GEL is not on Cilytics yet, so the search is what lets a pilot repo get its first fix.
-function declaredMcpRepos() {
-  try {
-    return [...new Set(JSON.parse(sh("gh", ["search", "code", "mcp_server", "--owner", "flisk-sh", "--filename", "gel.json", "--json", "repository", "--limit", "100"])).map((r) => r.repository.nameWithOwner))];
-  } catch { return []; }
-}
+// mcp-server: the repos that declare a server (lib/nightly-coverage.mjs), plus those Cilytics shows with findings. A repo new
+// to GEL is not on Cilytics yet, so the search is what lets a pilot repo get its first fix.
 
 // directory-policy: every repo with a plugin folder (.claude-plugin/plugin.json), found by code search, plus those Cilytics shows with
 // findings. A repo new to GEL is not on Cilytics yet; the fixer itself decides whether anything is fixable.
@@ -96,7 +92,7 @@ async function candidates() {
   }
   if (FIXER === "mcp-server") {
     const shown = d.repos.filter((r) => !SKIP.has(r.name) && !r.archived && !r.fork && r.gel?.guards?.some((g) => g.guard === FIXER && g.findings > 0)).map((r) => `${d.org}/${r.name}`);
-    return [...new Set([...shown, ...declaredMcpRepos()])].filter((r) => !SKIP.has(r.split("/")[1]));
+    return [...new Set([...shown, ...declaredMcpRepos(sh)])].filter((r) => !SKIP.has(r.split("/")[1]));
   }
   return d.repos
     .filter((r) => !SKIP.has(r.name) && !r.archived && !r.fork && r.gel?.guards?.some((g) => g.guard === FIXER && (FIXER === "sonar-patterns" || g.findings > 0)))
@@ -176,9 +172,10 @@ for (const repo of repos) {
     let merged = false;
     // unless its body hands it to a person (crawler policy, a Dockerfile that did not build)
     if (!dry && FIXERS[FIXER].autoMerge) { try { merged = !sh("gh", ["pr", "view", existing, "--json", "body", "-q", ".body"]).includes("**A person merges this:**") && mergeGreen(existing); } catch (e) { log(`  ${firstLine(e)}`); } }
+    if (merged) alarm(repo, []); // the fix landed: nothing else clears an alarm once the repo has no findings left
     log(`- ${repo}: ${merged ? "merged, every check green," : "already open"} ${existing}`); continue;
   }
-  if (!rebuild && opened >= allow) continue;
+  if (!rebuild && opened >= allow) { log(`- ${repo}: skipped, the run's PR cap is reached`); continue; }
   // a fix that changes a live server waits while the repo cannot deploy: it would merge and never go live
   if (FIXER === "mcp-server" && deployRed(repo)) { log(`- ${repo}: the last deploy on the default branch failed, no MCP fix until it is green`); continue; }
   // scripts/mcp-verify.mjs reverted an earlier fix here and opened an issue: a person looks first
@@ -192,7 +189,27 @@ for (const repo of repos) {
     const b = report.before?.[FIXER], a = report.after?.[FIXER];
     // a Dockerfile fix merges itself only after GEL built every changed image with it (lib/fix-codescan.mjs)
     const dockerBuild = (f, ctx) => sh("docker", ["build", "-q", "-f", join(dir, f), join(dir, ctx)], { timeout: 900_000 });
-    const selfMergeBlock = FIXER === "docker-hardening" ? (report.better ? dockerNotSelfMerging(report.files, dockerBuild) : null) : FIXER === "mcp-server" ? mcpNotSelfMerging(readJson(join(dir, "docs/gel.json")), readJson(join(dir, readJson(join(dir, "docs/gel.json"))?.mcp_server?.result ?? "bench/mcp-probe.json"))) : null;
+    // an image that does not build keeps its old Dockerfile: the rest of the PR still merges
+    let dropped = 0;
+    const broke = []; // images that built before the fix and not after: the fixer's fault, so worth an alarm
+    if (FIXER === "docker-hardening" && report.better && !dry) {
+      const restore = (file) => sh("git", ["-C", dir, "checkout", "-q", "--", file]);
+      for (const { file, why, broke: ours } of dockerLeaveOut(report.files, dockerBuild, restore)) {
+        report.files = report.files.filter((f) => f !== file);
+        const before = ours ? "but did without it" : "nor without it";
+        if (ours) broke.push(`\`${file}\` built before the fix and not with it (docker build: ${why})`);
+        report.unresolved.push({ file, line: 1, why: `left as it was, it did not build with the fix, ${before} (docker build: ${why})` });
+        dropped++;
+      }
+      if (!report.files.some((f) => !f.endsWith(".json"))) {
+        // an image the repo cannot build anyway is not a stuck fix: nothing is left here for the fixer to do
+        log(`- ${repo}: no changed image built, no PR`);
+        for (const u of report.unresolved.slice(-dropped)) log(`  left: \`${u.file}\` ${u.why}`);
+        alarm(repo, broke.slice(0, 5));
+        continue;
+      }
+    }
+    const selfMergeBlock = FIXER === "mcp-server" ? mcpNotSelfMerging(readJson(join(dir, "docs/gel.json")), readJson(join(dir, readJson(join(dir, "docs/gel.json"))?.mcp_server?.result ?? "bench/mcp-probe.json"))) : null;
     if (!report.better) {
       log(`- ${repo}: not better (${b} -> ${a}${report.worse?.length ? `, worse: ${report.worse.join(",")}` : ""}), no PR`);
       // why: the fixer's own reasons (a model or probe error, a line it would not touch), so a red loop is never a guess
@@ -216,9 +233,9 @@ for (const repo of repos) {
       `${title}\n\nOpened by the GEL autofix (flisk-sh/gel scripts/autofix.mjs). The ${FIXER}\nguard went from ${b} to ${a} findings and no other guard rose.`);
     // the same files as the red PR already has: pushing again would only rerun the same red checks, so say it is stuck
     if (rebuild) {
-      g("fetch", "-q", "--depth", "1", "origin", BRANCH);
-      const same = report.files.every((f) => g("rev-parse", `HEAD:${f}`) === g("rev-parse", `FETCH_HEAD:${f}`));
-      if (same) { log(`- ${repo}: ${existing} is red and a rebuild gives the same files`); alarm(repo, [`${existing} is red and a rebuild gives the same files`]); continue; }
+      g("fetch", "-q", "--depth", "2", "origin", BRANCH);
+      const sameFiles = report.files.every((f) => g("rev-parse", `HEAD:${f}`) === g("rev-parse", `FETCH_HEAD:${f}`));
+      if (rebuildChangesNothing({ sameFiles, oldBase: g("rev-parse", "FETCH_HEAD^"), newBase: g("rev-parse", "HEAD^") })) { log(`- ${repo}: ${existing} is red and a rebuild gives the same files`); alarm(repo, [`${existing} is red and a rebuild gives the same files`]); continue; }
     }
     // Either no PR is open on BRANCH or it is the loop's own red one, so a branch of that name on the remote is the leftover of a merged or closed PR:
     // overwrite it. A plain push was rejected on flisk-cli ("fetch first") and that repo got no sonar fixes.
@@ -236,14 +253,24 @@ for (const repo of repos) {
     const permBody = `Moves the workflow-level \`permissions:\` block to each job that had none and leaves \`permissions: {}\` at the top (SonarCloud S8233). Every job keeps exactly the scopes it had.\n\n${table}${unresolved}\n\nOpened by the [GEL autofix](https://github.com/flisk-sh/gel/blob/main/scripts/autofix.mjs).`;
     const codescanBody = CODESCAN[FIXER] ? `${CODESCAN[FIXER].what}\n\n| guard | before | after |\n|---|---|---|\n${Object.keys(report.before).map((k) => `| ${k} | ${report.before[k]} | ${report.after[k]} |`).join("\n")}\n\nFiles: ${report.files.map((f) => `\`${f}\``).join(", ")}. Only the lines the guard named were edited, by a fixed rule; nothing here was written by a model. The code-scanning alerts close once this merges and the scanner runs on the default branch.${unresolved}\n\nOpened by the [GEL autofix](https://github.com/flisk-sh/gel/blob/main/scripts/autofix.mjs).` : "";
     const body = CODESCAN[FIXER] ? codescanBody : FIXER === "workflow-job-permissions" ? permBody : FIXER === "workflow-checkout-safety" ? checkoutBody : FIXER === "mcp-server" ? mcpBody : FIXER === "privacy-page" ? privBody : FIXER === "directory-policy" ? dirBody : FIXER === "crawl-trap" ? crawlBody : FIXER === "sonar-patterns" ? `${what}\n\n| guard | before | after |\n|---|---|---|\n${Object.keys(report.before).map((k) => `| ${k} | ${report.before[k]} | ${report.after[k]} |`).join("\n")}\n\nThe guards decided this is better; nothing here was judged by a model. Check the sort calls: a compare function keeps string order, but an array of numbers now sorts as numbers.${unresolved}\n\nOpened by the [GEL autofix](https://github.com/flisk-sh/gel/blob/main/scripts/autofix.mjs).` : `Pins ${report.pinned} GitHub Actions to the commit their tag points at today, with the tag kept as a comment, so a moved tag cannot change what runs.\n\n| guard | before | after |\n|---|---|---|\n${Object.keys(report.before).map((k) => `| ${k} | ${report.before[k]} | ${report.after[k]} |`).join("\n")}\n\nOnly the lines the pinned-actions guard reported were edited. The guards decided this is better; nothing here was judged by a model.${unresolved}\n\nOpened by the [GEL autofix](https://github.com/flisk-sh/gel/blob/main/scripts/autofix.mjs).`;
-    const url = rebuild ? existing : sh("gh", ["pr", "create", "-R", repo, "--head", BRANCH, "--title", title, "--body", selfMergeBlock && FIXER !== "mcp-server" ? `${body}\n\n**A person merges this:** ${selfMergeBlock}.` : selfMergeBlock ? `${body}\n\n**A person merges this:** ${selfMergeBlock}. Declare the URL in \`docs/gel.json\` and commit \`gel mcp-probe --url <url> --write bench/mcp-probe.json\` to let GEL merge its MCP fixes here.` : body]).trim();
+    const counted = dropped ? `\n\nThe "after" counts were taken before the ${dropped} file(s) that did not build were put back.` : "";
+    const full = `${body}${counted}${selfMergeBlock ? `\n\n**A person merges this:** ${selfMergeBlock}. Declare the URL in \`docs/gel.json\` and commit \`gel mcp-probe --url <url> --write bench/mcp-probe.json\` to let GEL merge its MCP fixes here.` : ""}`;
+    // a rebuilt PR gets today's body too: an old "A person merges this" line would hold it for ever
+    const url = rebuild ? existing : sh("gh", ["pr", "create", "-R", repo, "--head", BRANCH, "--title", title, "--body", full]).trim();
+    if (rebuild) sh("gh", ["api", "-X", "PATCH", `repos/${repo}/pulls/${url.split("/").pop()}`, "-f", `title=${title}`, "-f", `body=${full}`]);
     log(`- ${repo}: ${rebuild ? "rebuilt" : "opened"} ${url} (${b} -> ${a})`);
     // Without auto-merge a PR waits for a person and counts against the --wip cap forever: three of them stop the loop.
     // A robots.txt change decides what search and AI crawlers may read: a person merges it, so no auto-merge for crawl-trap.
     // An MCP fix merges itself only where GEL can probe the live server afterwards and revert it (lib/fixers.mjs).
     const why = !FIXERS[FIXER].autoMerge ? "it changes crawler policy" : selfMergeBlock;
-    log(`  ${why ? `left for a person (${why})` : `merge: ${mergeWhenGreen(url)}`}`);
-    alarm(repo, []);
+    const result = why ? null : mergeWhenGreen(url);
+    log(`  ${why ? `left for a person (${why})` : `merge: ${result}`}`);
+    // a rebuild that is red again stays alarmed; one still running leaves the alarm for a later run to clear
+    let red = false;
+    try { red = result !== "merged" && isRed(JSON.parse(sh("gh", ["pr", "view", url, "--json", "statusCheckRollup"]))); } catch { /* unknown: not red */ }
+    if (red) alarm(repo, [`${url} is red, built on today's default branch`]);
+    else if (broke.length) alarm(repo, broke.slice(0, 5));
+    else if (!rebuild || result === "merged") alarm(repo, []);
     opened++;
   } catch (e) {
     log(`- ${repo}: failed: ${String(e.stderr || e.message).split("\n")[0]}`);

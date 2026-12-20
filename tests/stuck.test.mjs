@@ -14,6 +14,13 @@ test("a fix is stuck on errors to clear, not on lines the fixer chose to leave",
   assert.deepEqual(stuckReasons({}), []);
 });
 
+test("an mcp-server finding with no fix raises the alarm", () => {
+  const report = { fixer: "mcp-server", better: false, after: { "mcp-server": 1 }, unresolved: [] };
+  assert.match(stuckReasons(report)[0], /^1 mcp-server finding\(s\) left/);
+  assert.deepEqual(stuckReasons({ ...report, after: { "mcp-server": 0 } }), []);
+  assert.deepEqual(stuckReasons({ ...report, better: true }), []);
+});
+
 // a fake `gh` over a list of issues
 function fakeGh(issues = []) {
   const calls = [];
@@ -50,7 +57,7 @@ test("every autofix job may write issues, and the alarms use the workflow token"
   const jobs = w.split("\njobs:\n")[1].split(/\n  (?=[a-z-]+:\n)/);
   assert.ok(jobs.length >= 5);
   for (const j of jobs) {
-    assert.match(j, /permissions: \{ contents: read, issues: write \}/, j.split("\n")[0]);
+    assert.match(j, /permissions: \{ contents: read, issues: write(, actions: write)? \}/, j.split("\n")[0]);
     assert.match(j, /ISSUES_TOKEN: \$\{\{ github\.token \}\}/, j.split("\n")[0]);
   }
 });

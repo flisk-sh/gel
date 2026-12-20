@@ -28,7 +28,7 @@ const WRAPPED_EXPECT = /(^|[^\w$.])[A-Za-z_$][\w$]*\s*\.expect\b|^\s*\.expect\(/
 const isTest = (f) => /\.(test|spec)\.[cm]?[jt]sx?$/.test(f) && !SKIP_DIR.test(f);
 
 // Built output is not source: a bundle's `.sort()` comes from the libraries inside it and a person cannot fix it there.
-const SKIP_DIR = /(^|\/)(node_modules|vendor|dist|build|public\/_app)\/|\.(min|generated)\.[cm]?js$/;
+const SKIP_DIR = /(?:(^|\/)(node_modules|vendor|dist|build|public\/_app)\/)|(?:\.(min|generated)\.[cm]?js$)/;
 // Shell scripts are never emitted by a bundler, and `scripts/build/*.sh` is hand-written source: only skip vendored and dist folders.
 const SKIP_SHELL_DIR = /(^|\/)(node_modules|vendor|dist)\//;
 const isTs = (f) => /\.ts$/.test(f) && !/\.d\.ts$/.test(f) && !/\.(test|spec)\.ts$/.test(f) && !/(^|\/)__tests__\//.test(f) && !SKIP_DIR.test(f);

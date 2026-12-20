@@ -1,4 +1,4 @@
-# Daily: every Worker deploy checks its live site and rolls back when it broke it (flisk-sh/.github ADR-0001). One PR per
+# Every 6 hours: every Worker deploy checks its live site and rolls back when it broke it (flisk-sh/.github ADR-0001). One PR per
 # repo on the branch gel/safe-deploy, with auto-merge on. See scripts/safe-deploy.mjs.
 # Writes with the flisk-gel App token (GEL_APP_ID and GEL_APP_PRIVATE_KEY), or GEL_AUTOFIX_GITHUB_TOKEN while the App is not
 # set up. Kill switch: set the repository variable GEL_PAUSE to 1.
@@ -9,7 +9,7 @@ on:
     branches: [main]
     paths: [lib/safe-deploy.mjs, scripts/safe-deploy.mjs, .github/workflows/safe-deploy.yml]
   schedule:
-    - cron: "47 7 * * *"
+    - cron: "47 */6 * * *"
   workflow_dispatch:
     inputs:
       only:

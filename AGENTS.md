@@ -45,6 +45,13 @@ gh workflow run "Ensure reviewers CODEOWNERS" -R flisk-sh/gel -f dry_run=true   
 gh workflow run "Ensure reviewers CODEOWNERS" -R flisk-sh/gel -f only=fleet     # some repos
 ```
 
+## Do not add a deploy workflow by hand
+
+The `Ensure deploy workflow` workflow (`.github/workflows/deploy-workflow.yml`, `scripts/deploy-workflow.mjs`, rules in `lib/deploy-workflow.mjs`) runs daily. Every public Worker repository without a deploy gets a caller of flisk-sh/.github `deploy-worker.yml` in a self-merging PR, at most 5 a run; flisk-sh/secrets then supplies the token.
+
+- A repository is left alone when an automatic release could do harm: no custom domain that answers 200, no tests `bun test` finds, packages to install, `migrations/`, a `schema.sql` that is not safe to run again, or a writer who cannot push to flisk-sh/gel. The log says which.
+- To keep a repository deploying by hand, close its PR or add `.github/no-auto-deploy`.
+
 ## Do not add the deploy event by hand
 
 The `Ensure deploy event` workflow (`.github/workflows/deploy-event.yml`, `scripts/deploy-event.mjs`, text logic in `lib/deploy-event.mjs`) runs daily and on every change to those files. In every non-archived flisk-sh repo, each workflow that reads `secrets.CLOUDFLARE_API_TOKEN` and deploys after a merge (a `push` or `workflow_run` trigger) also runs on `repository_dispatch` `deploy-token-rotated`. flisk-sh/secrets sends that event after it stores a new token and waits for the deploy ([ADR-0028](https://github.com/flisk-sh/secrets/blob/main/docs/adr/0028-a-new-token-starts-its-deploy.md)). It opens one PR per repo on the branch `gel/deploy-event`, with auto-merge on.
@@ -58,7 +65,7 @@ The `Ensure deploy event` workflow (`.github/workflows/deploy-event.yml`, `scrip
 The `Merge green agent PRs` workflow (`.github/workflows/merge-green.yml`, `scripts/merge-green.mjs`, rules in `lib/merge-green.mjs`) squash merges `claude/*` pull requests across flisk-sh once every check passed. Never ask a person to merge one.
 
 - A pull request that needs a person's decision is opened as a **draft**, or labelled `hold`.
-- It never merges `secrets`, `gel` or `.github`, or a pull request from a fork.
+- It never merges `secrets`, or a pull request from a fork. It does merge `gel` and `.github`. An agent opens the pull request and leaves the merge to this job.
 - To merge at once instead of waiting for the schedule: `gh workflow run "Merge green agent PRs" -R flisk-sh/gel`.
 - `GEL_PAUSE` set to `1` stops it, as for the other fleet jobs.
 
@@ -84,7 +91,7 @@ Run the tests with real Node and check `node --version` first: in some environme
 
 ## Do not add rollback to a deploy by hand
 
-The `Ensure safe deploy` workflow (`.github/workflows/safe-deploy.yml`, `scripts/safe-deploy.mjs`, text logic in `lib/safe-deploy.mjs`) runs daily and on every change to those files. In every non-archived flisk-sh repo, the step that runs `wrangler deploy` goes through `flisk-sh/.github/actions/safe-deploy`, which checks the live site and rolls the Worker back when the deploy broke it ([ADR-0001](https://github.com/flisk-sh/.github/blob/main/docs/adr/0001-release-and-rollback.md)). One PR per repo on the branch `gel/safe-deploy`, merged when green.
+The `Ensure safe deploy` workflow (`.github/workflows/safe-deploy.yml`, `scripts/safe-deploy.mjs`, text logic in `lib/safe-deploy.mjs`) runs daily and on every change to those files. In every non-archived flisk-sh repo, the step that runs `wrangler deploy` goes through `flisk-sh/.github/actions/safe-deploy`, which checks the live site and rolls the Worker back when the deploy broke it. The action is pinned to the commit that last changed it, and the job moves the pin ([ADR-0001](https://github.com/flisk-sh/.github/blob/main/docs/adr/0001-release-and-rollback.md)). One PR per repo on the branch `gel/safe-deploy`, merged only when every check on it is green. The job runs every 6 hours and fails when a repo it covers cannot deploy.
 
 - It leaves a deploy alone, and says why in the run log, when it picks an environment or config, when several steps deploy, when the config names no custom domain, or when that address does not answer 200.
 - A `# safe-deploy: off` comment in a workflow keeps it out.
