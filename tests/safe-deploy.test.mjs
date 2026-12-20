@@ -47,6 +47,12 @@ test("a one-line step without a name, and a job's default working directory", ()
   assert.match(out, /          working-directory: services\/web\n          wrangler: npx wrangler\n          deploy: \|\n            npx wrangler deploy\n      # after the deploy\n/);
 });
 
+test("a comment inside the step is kept, once", () => {
+  const out = findDeploy(workflow("      - name: Deploy\n        # pinned on purpose\n        run: npx wrangler@4.1.0 deploy")).apply("https://x.flisk.si");
+  assert.equal(out.split("# pinned on purpose").length, 2);
+  assert.match(out, /wrangler: npx wrangler@4\.1\.0\n/);
+});
+
 test("wrangler-action becomes the same deploy, with its token in env", () => {
   const out = findDeploy(workflow(`      - uses: cloudflare/wrangler-action@abc # v3
         if: env.CLOUDFLARE_API_TOKEN != ''
