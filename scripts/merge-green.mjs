@@ -2,7 +2,7 @@
 // Squash merges agent pull requests (branch claude/*, by --author) and GEL's fleet pull requests (FLEET) across --org once every check passed, so nobody has to
 // click merge. Dry run unless --apply. Stays while a pull request's checks run, up to --wait minutes.
 // The rules are lib/merge-green.mjs. Why a job and not `gh pr merge --auto`: docs/adr/0006.
-import { verdict, readStatuses, retryDue, cannotPass, RETRY, FLEET, SINCE, BACKLOG, DEPENDABOT } from "../lib/merge-green.mjs";
+import { verdict, capped, readStatuses, retryDue, cannotPass, RETRY, FLEET, SINCE, BACKLOG, DEPENDABOT } from "../lib/merge-green.mjs";
 import { fleetGh } from "../lib/fleet-pr.mjs";
 
 const argv = process.argv.slice(2);
@@ -53,7 +53,9 @@ async function pass() {
       if (checks.total_count > checks.check_runs.length) { console.log(`skip  ${url} more than 100 check runs`); continue; }
       const readStatus = () => api(`repos/${repo}/commits/${pr.headRefOid}/status?per_page=100`);
       const { statuses } = readStatuses(readStatus, process.env.STATUS_TOKEN && (() => withToken(process.env.STATUS_TOKEN, readStatus)));
-      const v = verdict({ pr, repo: name, base: baseOf(repo), runs: await withoutImpossible(repo, checks.check_runs), statuses });
+      let v = verdict({ pr, repo: name, base: baseOf(repo), runs: await withoutImpossible(repo, checks.check_runs), statuses });
+      const bot = pr.author?.login === DEPENDABOT;
+      v = capped(v, { bot, repo, bumped, max: MAX_BUMPS });
       console.log(`${v.verdict.padEnd(5)} ${url} ${v.why}`);
       if (v.verdict === "wait") waiting++;
       if (v.failedRuns) {
@@ -69,8 +71,6 @@ async function pass() {
         }
       }
       // --match-head-commit: merge exactly the commit whose checks were read.
-      const bot = pr.author?.login === DEPENDABOT;
-      if (bot && v.verdict !== "skip" && v.verdict !== "wait" && (bumped.has(repo) || bumped.size >= MAX_BUMPS)) continue;
       if (bot && v.verdict === "update" && apply) { bumped.add(repo); post(`repos/${repo}/pulls/${url.split("/").pop()}/update-branch`, { expected_head_sha: pr.headRefOid }, "PUT"); }
       if (v.verdict === "merge" && apply) { if (bot) bumped.add(repo); gh("pr", "merge", url, "--squash", "--match-head-commit", pr.headRefOid); }
     } catch (e) {
