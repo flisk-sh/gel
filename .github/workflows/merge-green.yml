@@ -1,5 +1,7 @@
 # Squash merges agent pull requests (claude/*) across flisk-sh once every check passed, so nobody has to click merge.
-# Never: flisk-sh/secrets, .github, gel (except guard-only claude/gel-guard-* branches), drafts, pull requests labelled `hold`, forks, or ones opened before this job.
+# Never: flisk-sh/secrets, .github, gel (except guard-only claude/gel-guard-* branches), drafts, pull requests labelled `hold`, forks, or ones opened before this job
+# (except the approved ones in BACKLOG, lib/merge-green.mjs). A SonarCloud analysis that was cancelled without a verdict
+# (private repo, or no project) does not hold a pull request; a failed quality gate does.
 # Writes with the flisk-gel App token, so the merge starts the repository's deploy. See scripts/merge-green.mjs.
 # A check GitHub never started (billing) is started again with an empty commit, at most every 6 hours.
 # Kill switch: set the repository variable GEL_PAUSE to 1.

@@ -2,7 +2,7 @@
 // Squash merges agent pull requests (branch claude/*, by --author) across --org once every check passed, so nobody has to
 // click merge. Dry run unless --apply. Stays while a pull request's checks run, up to --wait minutes.
 // The rules are lib/merge-green.mjs. Why a job and not `gh pr merge --auto`: docs/adr/0006.
-import { verdict, retryDue, cannotPass, RETRY, EXCLUDED, SINCE } from "../lib/merge-green.mjs";
+import { verdict, retryDue, cannotPass, RETRY, EXCLUDED, SINCE, BACKLOG } from "../lib/merge-green.mjs";
 import { fleetGh } from "../lib/fleet-pr.mjs";
 
 const argv = process.argv.slice(2);
@@ -20,13 +20,15 @@ const baseOf = (repo) => {
 const sonar = new Map();
 async function withoutImpossible(repo, runs) {
   if (!runs.some((r) => r.app?.slug === "sonarqubecloud" && r.conclusion === "cancelled")) return runs;
-  if (!sonar.has(repo)) sonar.set(repo, (await fetch(`https://sonarcloud.io/api/components/show?component=${encodeURIComponent(repo.replace("/", "_"))}`)).status);
   baseOf(repo);
-  return runs.filter((r) => !cannotPass(r, { isPublic: bases.get(repo).private === false, projectStatus: sonar.get(repo) }));
+  const isPublic = bases.get(repo).private === false;
+  if (isPublic && !sonar.has(repo)) sonar.set(repo, (await fetch(`https://sonarcloud.io/api/components/show?component=${encodeURIComponent(repo.replace("/", "_"))}`)).status);
+  return runs.filter((r) => !cannotPass(r, { isPublic, projectStatus: sonar.get(repo) }));
 }
 
 async function pass() {
   const found = JSON.parse(gh("search", "prs", "--owner", org, "--author", author, "--state", "open", "--created", `>=${SINCE}`, "--limit", "200", "--json", "url,repository"));
+  for (const url of BACKLOG) found.push({ url, repository: { name: url.split("/")[4] } });
   let waiting = 0;
   for (const { url, repository } of found) {
     const name = repository.name;
