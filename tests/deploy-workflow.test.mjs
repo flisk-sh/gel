@@ -17,7 +17,8 @@ test("each unclear case is left alone, with its reason", () => {
   assert.match(why({ paths: ["src/index.js"] }), /no tests/);
   assert.match(why({ pkg: { scripts: { test: "vitest run" } } }), /not bun test/);
   assert.match(why({ pkg: { dependencies: { hono: "4" } } }), /packages/);
-  assert.match(why({ outsiders: ["someone"] }), /someone/);
+  assert.match(why({ outsiders: ["someone"] }), /^1 people/);
+  assert.doesNotMatch(why({ outsiders: ["someone"] }), /someone/);
 });
 
 test("a database is only touched when running the files again cannot hurt", () => {
