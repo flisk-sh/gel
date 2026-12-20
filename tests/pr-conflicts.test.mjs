@@ -41,7 +41,16 @@ test("a changed line goes to the model, and its answer is checked", async () => 
   } finally { ok.done(); dropped.done(); broken.done(); }
 });
 
-test("lock files are never resolved here", async () => {
+test("a bun.lock takes the base side and is locked again", async () => {
   const r = repo("a\n", "b\n", "c\n", "bun.lock");
+  try {
+    const seen = [];
+    assert.deepEqual(await mergeBase(r.dir, "main", never, (dir, file) => seen.push([file, r.read()])), ["bun.lock"]);
+    assert.deepEqual(seen, [["bun.lock", "c\n"]]);
+  } finally { r.done(); }
+});
+
+test("other lock files are never resolved here", async () => {
+  const r = repo("a\n", "b\n", "c\n", "yarn.lock");
   try { await assert.rejects(mergeBase(r.dir, "main", never), /lock files/); } finally { r.done(); }
 });

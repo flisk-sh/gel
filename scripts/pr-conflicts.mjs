@@ -31,7 +31,7 @@ for (const p of prs) {
   try {
     pr = JSON.parse(sh("gh", ["pr", "view", n, "-R", repo, "--json", "mergeable,isCrossRepository,headRefName,headRefOid,baseRefName,autoMergeRequest,comments"]));
     if (pr.mergeable !== "CONFLICTING" || pr.isCrossRepository) continue;
-    const mark = `<!-- gel:conflicts ${pr.headRefOid} -->`;
+    const mark = `<!-- gel:conflicts v2 ${pr.headRefOid} -->`;
     if (pr.comments.some((c) => c.body.includes(mark))) continue;
     dir = mkdtempSync(join(tmpdir(), "gel-conflict-"));
     sh("gh", ["repo", "clone", repo, dir, "--", "-q", "--filter=blob:none", "--branch", pr.headRefName]);
