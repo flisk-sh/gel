@@ -1,0 +1,154 @@
+{
+  "at": "2026-12-20T22:04:00.601Z",
+  "red": [
+    {
+      "repo": "flisk-sh/flisk-sh.github.io",
+      "branch": "main",
+      "private": false,
+      "failing": [
+        "SonarCloud Code Analysis"
+      ]
+    },
+    {
+      "repo": "flisk-sh/flisk-extension-dist",
+      "branch": "main",
+      "private": true,
+      "failing": [
+        "build-test / Build and test"
+      ]
+    },
+    {
+      "repo": "flisk-sh/flisk-cli-extensions",
+      "branch": "main",
+      "private": true,
+      "failing": [
+        "release"
+      ]
+    },
+    {
+      "repo": "flisk-sh/flisk-ecommerce-example",
+      "branch": "main",
+      "private": false,
+      "failing": [
+        "storefront-build"
+      ]
+    },
+    {
+      "repo": "flisk-sh/fliskos",
+      "branch": "main",
+      "private": false,
+      "failing": [
+        "SonarCloud Code Analysis",
+        "release-gate / Release gate"
+      ]
+    },
+    {
+      "repo": "flisk-sh/flisk-service-definitions",
+      "branch": "main",
+      "private": false,
+      "failing": [
+        "SonarCloud Code Analysis"
+      ]
+    },
+    {
+      "repo": "flisk-sh/flisk-template-launch",
+      "branch": "main",
+      "private": false,
+      "failing": [
+        "Dependabot"
+      ]
+    },
+    {
+      "repo": "flisk-sh/pages",
+      "branch": "main",
+      "private": false,
+      "failing": [
+        "SonarCloud Code Analysis"
+      ]
+    },
+    {
+      "repo": "flisk-sh/flisk-model",
+      "branch": "main",
+      "private": false,
+      "failing": [
+        "gel / GEL guards"
+      ]
+    },
+    {
+      "repo": "flisk-sh/run-my-agents",
+      "branch": "main",
+      "private": false,
+      "failing": [
+        "Mac app compiles",
+        "Board",
+        "Web",
+        "deploy / Deploy"
+      ]
+    },
+    {
+      "repo": "flisk-sh/host",
+      "branch": "main",
+      "private": false,
+      "failing": [
+        "SonarCloud Code Analysis"
+      ]
+    },
+    {
+      "repo": "flisk-sh/gel",
+      "branch": "main",
+      "private": false,
+      "failing": [
+        "SonarCloud Code Analysis"
+      ]
+    },
+    {
+      "repo": "flisk-sh/bot",
+      "branch": "main",
+      "private": false,
+      "failing": [
+        "SonarCloud Code Analysis",
+        "deploy / Deploy"
+      ]
+    },
+    {
+      "repo": "flisk-sh/failedci2claude",
+      "branch": "main",
+      "private": false,
+      "failing": [
+        "SonarCloud Code Analysis"
+      ]
+    },
+    {
+      "repo": "flisk-sh/cogito",
+      "branch": "main",
+      "private": false,
+      "failing": [
+        "SonarCloud Code Analysis"
+      ]
+    },
+    {
+      "repo": "flisk-sh/connectors",
+      "branch": "main",
+      "private": false,
+      "failing": [
+        "SonarCloud Code Analysis"
+      ]
+    },
+    {
+      "repo": "flisk-sh/videos",
+      "branch": "main",
+      "private": false,
+      "failing": [
+        "SonarCloud Code Analysis"
+      ]
+    },
+    {
+      "repo": "flisk-sh/code",
+      "branch": "main",
+      "private": false,
+      "failing": [
+        "SonarCloud Code Analysis"
+      ]
+    }
+  ]
+}
