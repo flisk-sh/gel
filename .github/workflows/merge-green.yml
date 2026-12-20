@@ -46,6 +46,8 @@ jobs:
       - name: Merge what is green, and stay while checks run
         env:
           GH_TOKEN: ${{ steps.token.outputs.token }}
+          # only for reading commit statuses of private repositories, which the App may not
+          STATUS_TOKEN: ${{ secrets.GEL_AUTOFIX_GITHUB_TOKEN }}
           GEL_BOT_LOGIN: ${{ steps.token.outputs.bot-login }}
           GEL_PAUSE: ${{ vars.GEL_PAUSE }}
           ONLY: ${{ inputs.only }}
