@@ -4,13 +4,14 @@ name: Move v1 tag
 on:
   release:
     types: [published]
-permissions:
-  contents: write
+permissions: {}
 concurrency:
   group: move-v1
   cancel-in-progress: false
 jobs:
   move:
+    permissions:
+      contents: write
     if: ${{ !github.event.release.prerelease && startsWith(github.event.release.tag_name, 'v1.') }}
     runs-on: ubuntu-latest
     timeout-minutes: 5
