@@ -15,7 +15,7 @@ import { execFileSync } from "node:child_process";
 const here = dirname(fileURLToPath(import.meta.url));
 const wi = process.argv.indexOf("--work");
 const work = wi >= 0 ? process.argv[wi + 1] : join(here, ".work");
-const tmp = mkdtempSync(join(process.env.TMPDIR || tmpdir(), "gel-ns-"));
+const tmp = mkdtempSync(join(process.env.TMPDIR || tmpdir(), "gel-ns-")); // NOSONAR S5443: mkdtemp makes a private directory
 const out = join(tmp, "results.json");
 try {
   execFileSync(process.execPath, [join(here, "run.mjs"), "--work", work, "--out", out], { stdio: ["ignore", "ignore", "inherit"] });

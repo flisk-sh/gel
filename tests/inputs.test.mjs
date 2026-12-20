@@ -144,3 +144,14 @@ test("asking for block in the config input never lowers a default-blocking guard
   }
   assert.equal(loadConfig(repo({ mode: "report" }), env).guards["secret-scan"], "report");
 });
+
+test("gel-ctx writes only a .json file in the working directory or RUNNER_TEMP", () => {
+  const root = repo(null);
+  const env = { GITHUB_EVENT_PATH: "", RUNNER_TEMP: "" };
+  for (const bad of ["../ctx.json", "/etc/ctx.json", "ctx.txt"]) {
+    const r = cli("bin/gel-ctx.mjs", [bad], root, env);
+    assert.equal(r.status, 2, bad);
+    assert.match(r.stderr, /output must be a \.json file/);
+  }
+  assert.equal(cli("bin/gel-ctx.mjs", ["ctx.json"], root, env).status, 0);
+});

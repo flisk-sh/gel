@@ -18,7 +18,7 @@ const opt = (k, d) => { const i = args.indexOf(`--${k}`); return i >= 0 ? args[i
 const WORK = resolve(opt("work", join(here, ".work")));
 const OUT = resolve(opt("out", join(here, "results.json")));
 const corpus = JSON.parse(readFileSync(join(here, "corpus.json"), "utf8"));
-const git = (cwd, ...a) => execFileSync("git", a, { cwd, encoding: "utf8", stdio: ["ignore", "pipe", "ignore"] });
+const git = (cwd, ...a) => execFileSync("git", a, { cwd, encoding: "utf8", stdio: ["ignore", "pipe", "ignore"] }); // NOSONAR S4036: runs the git or gh the user has on PATH, like any CLI
 
 // Seeded random, so every run plants in the same places.
 function rng(seed) { let s = seed >>> 0; return () => { s = (s + 0x6d2b79f5) >>> 0; let t = s; t = Math.imul(t ^ (t >>> 15), t | 1); t ^= t + Math.imul(t ^ (t >>> 7), t | 61); return ((t ^ (t >>> 14)) >>> 0) / 4294967296; }; }

@@ -2,10 +2,17 @@
 // Builds ctx.json for the guards that read GitHub facts: done-without-green (the PR text), checks-green (the other checks on
 // the head commit, after waiting for them to finish) and deploy-delivered (the latest deploy runs). Reads the event file, never a shell string.
 import { readFileSync, writeFileSync, existsSync } from "node:fs";
+import { resolve, relative, isAbsolute } from "node:path";
 import { collectChecks, collectDeployRuns, DEFAULT_WAIT_SECONDS } from "../lib/ctx-collect.mjs";
 import { loadConfig, InputError } from "../lib/config.mjs";
 
-const out = process.argv[2] ?? "gel-ctx.json";
+// The output path comes from the command line: keep it inside the working directory or the runner's temp directory.
+const within = (base, p) => { const r = relative(resolve(base), p); return r !== "" && !r.startsWith("..") && !isAbsolute(r); };
+const out = resolve(process.argv[2] ?? "gel-ctx.json");
+if (!out.endsWith(".json") || ![process.cwd(), process.env.RUNNER_TEMP].some((b) => b && within(b, out))) {
+  console.error("gel-ctx: the output must be a .json file in the working directory or RUNNER_TEMP");
+  process.exit(2);
+}
 const ctx = { claim: "", checkRuns: [] };
 const get = async (path) => {
   const res = await fetch(`https://api.github.com${path}`, { headers: { authorization: `Bearer ${process.env.GITHUB_TOKEN}`, accept: "application/vnd.github+json" } });

@@ -53,7 +53,7 @@ const opt = (k, d) => { const i = args.indexOf(`--${k}`); return i >= 0 ? args[i
 function changedFiles(root, base) {
   if (!base || /^0+$/.test(base)) return null;
   try {
-    return execFileSync("git", ["diff", "--name-only", "--diff-filter=d", `${base}...HEAD`], { cwd: root, encoding: "utf8" }).split("\n").filter(Boolean);
+    return execFileSync("git", ["diff", "--name-only", "--diff-filter=d", `${base}...HEAD`], { cwd: root, encoding: "utf8" }).split("\n").filter(Boolean); // NOSONAR S4036: runs the git or gh the user has on PATH, like any CLI
   } catch { return null; }
 }
 
@@ -149,7 +149,7 @@ async function fix() {
   // the repo's own owner is trusted (its actions may stay on a tag), as in CI, so the fixer needs to know the repo
   if (!process.env.GITHUB_REPOSITORY) {
     const repo = opt("repo") ?? (() => {
-      try { return execFileSync("git", ["remote", "get-url", "origin"], { cwd: root, encoding: "utf8" }).trim().match(/github\.com[:/]([^/]+\/[^/.]+?)(?:\.git)?$/)?.[1]; } catch { return undefined; }
+      try { return execFileSync("git", ["remote", "get-url", "origin"], { cwd: root, encoding: "utf8" }).trim().match(/github\.com[:/]([^/]+\/[^/.]+?)(?:\.git)?$/)?.[1]; } catch { return undefined; } // NOSONAR S4036: runs the git or gh the user has on PATH, like any CLI
     })();
     if (!repo) { console.log("gel fix: pass --repo owner/name (no GitHub origin found)"); process.exit(2); }
     process.env.GITHUB_REPOSITORY = repo;

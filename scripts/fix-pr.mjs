@@ -39,7 +39,7 @@ export function run(argv, env = process.env) {
   const base = opt("base"), repo = opt("repo"), remote = opt("remote", "origin");
   const dry = argv.includes("--dry-run");
   if (!base || !repo) throw new Error("usage: fix-pr.mjs --base <sha> --repo owner/name [--branch name] [--remote origin] [--dry-run]");
-  const git = (...a) => execFileSync("git", a, { encoding: "utf8", stdio: ["ignore", "pipe", "pipe"] }).trim();
+  const git = (...a) => execFileSync("git", a, { encoding: "utf8", stdio: ["ignore", "pipe", "pipe"] }).trim(); // NOSONAR S4036: runs the git or gh the user has on PATH, like any CLI
   const lines = (s) => s.split("\n").filter(Boolean);
 
   const branch = opt("branch") ?? git("rev-parse", "--abbrev-ref", "HEAD");

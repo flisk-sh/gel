@@ -11,7 +11,7 @@ const apply = process.argv.includes("--apply");
 const only = process.argv.includes("--only") ? process.argv[process.argv.indexOf("--only") + 1].split(",") : null;
 const org = (() => { const i = process.argv.indexOf("--org"); return i > 0 ? process.argv[i + 1] : "flisk-sh"; })();
 const BRANCH = "gel/add-guards";
-const gh = (...a) => execFileSync("gh", a, { encoding: "utf8", stdio: ["ignore", "pipe", "pipe"] });
+const gh = (...a) => execFileSync("gh", a, { encoding: "utf8", stdio: ["ignore", "pipe", "pipe"] }); // NOSONAR S4036: runs the git or gh the user has on PATH, like any CLI
 const api = (...a) => JSON.parse(gh("api", ...a) || "null");
 const b64 = (s) => Buffer.from(s).toString("base64");
 

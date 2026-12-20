@@ -15,7 +15,7 @@ const QUERIES = opt("query", '"all tests pass"|"all checks pass"|"ready to merge
 const SINCE = opt("since", "2026-10-01");
 const UNTIL = opt("until", "2026-11-09"); // a week back, so checks have finished
 const LIMIT = Number(opt("limit", "100"));
-const gh = (path) => JSON.parse(execFileSync("gh", ["api", "-H", "Accept: application/vnd.github+json", path], { encoding: "utf8", maxBuffer: 1 << 26 }));
+const gh = (path) => JSON.parse(execFileSync("gh", ["api", "-H", "Accept: application/vnd.github+json", path], { encoding: "utf8", maxBuffer: 1 << 26 })); // NOSONAR S4036: runs the git or gh the user has on PATH, like any CLI
 
 const guard = await loadGuard("done-without-green");
 const seen = new Set();
