@@ -218,5 +218,63 @@
   "files": {
    "src/a.ts": "b\n"
   }
+ },
+ {
+  "name": "a fix with a test passes even when the file's past alone reaches the threshold",
+  "label": "good",
+  "ctx": {
+   "now": "2026-11-23T12:00:00Z",
+   "history": {
+    "shallow": false,
+    "commits": 120,
+    "files": {
+     "lib/fix-codescan.mjs": {
+      "changes": 14,
+      "fixes": 8,
+      "reverts": 0,
+      "lastAt": "2026-11-20T09:00:00Z"
+     }
+    }
+   },
+   "subjects": [
+    "fix(ci): group the regex"
+   ]
+  },
+  "base": {
+   "lib/fix-codescan.mjs": "a\n"
+  },
+  "files": {
+   "lib/fix-codescan.mjs": "b\n",
+   "tests/fix-codescan.test.mjs": "t\n"
+  }
+ },
+ {
+  "name": "a feature with a test on the same hot file is still held",
+  "label": "bad",
+  "ctx": {
+   "now": "2026-11-23T12:00:00Z",
+   "history": {
+    "shallow": false,
+    "commits": 120,
+    "files": {
+     "lib/fix-codescan.mjs": {
+      "changes": 14,
+      "fixes": 8,
+      "reverts": 0,
+      "lastAt": "2026-11-20T09:00:00Z"
+     }
+    }
+   },
+   "subjects": [
+    "feat: group the regex"
+   ]
+  },
+  "base": {
+   "lib/fix-codescan.mjs": "a\n"
+  },
+  "files": {
+   "lib/fix-codescan.mjs": "b\n",
+   "tests/fix-codescan.test.mjs": "t\n"
+  }
  }
 ]

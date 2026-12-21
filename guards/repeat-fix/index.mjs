@@ -13,7 +13,7 @@ import { TESTS, EXEMPT, isLoopBranch } from "../tests-with-change/index.mjs";
 export const name = "repeat-fix";
 
 const CODE_RE = /\.(js|mjs|cjs|jsx|ts|tsx|py|go|rs|rb|java|kt|swift|php|cs|c|cc|cpp|h|hpp|sh|star)$/i;
-const FIX = /^(fix|hotfix|bugfix)(\(.+\))?!?:|^fix\b|\bhotfix\b/i;
+export const FIX = /^(fix|hotfix|bugfix)(\(.+\))?!?:|^fix\b|\bhotfix\b/i;
 
 export function run({ changes, ctx, cfg }) {
   const c = cfg?.repeat_fix ?? {};

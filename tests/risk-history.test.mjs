@@ -53,3 +53,13 @@ test("collectHistory counts fixes and reverts from commit subjects, and a shallo
   assert.deepEqual([h.files["src/a.ts"].changes, h.files["src/a.ts"].fixes, h.files["src/a.ts"].reverts], [3, 1, 1]);
   assert.equal(collectHistory(join(d, "nope")).shallow, true);
 });
+
+test("a fix that touches a test passes on a hot file, a feature with a test and a fix without one do not", () => {
+  const history = { shallow: false, commits: 99, files: { "src/a.ts": { changes: 14, fixes: 8, reverts: 0, lastAt: now } } };
+  const src = [{ status: "M", file: "src/a.ts" }];
+  const tested = [...src, { status: "M", file: "tests/a.test.mjs" }];
+  const passes = (changes, subject) => m.run({ changes, ctx: { now, history, subjects: [subject] }, cfg: {} }).pass;
+  assert.equal(passes(tested, "fix(ci): group the regex"), true);
+  assert.equal(passes(tested, "feat: group the regex"), false);
+  assert.equal(passes(src, "fix(ci): group the regex"), false);
+});
