@@ -1,6 +1,6 @@
-# Red default branches (2026-12-21 20:42 UTC)
+# Red default branches (2026-12-21 21:22 UTC)
 
-25 fixed, 5 still red.
+25 fixed, 6 still red.
 
 ## Fixed
 
@@ -37,7 +37,8 @@
 | Repository | Failing | Red since |
 |---|---|---|
 | flisk-sh/gel | merge | 2026-12-20 22:37 |
-| flisk-sh/flisk-cli | PR bot (cancelled), Release binary tag parity | 2026-12-21 18:18 |
+| flisk-sh/flisk-cli | gel / GEL guards | 2026-12-21 18:18 |
 | flisk-sh/releases | notify | 2026-12-21 20:42 |
 | flisk-sh/homebrew-tap | test (macos-latest) (cancelled) | 2026-12-21 20:42 |
 | flisk-sh/scoop-bucket | publish | 2026-12-21 20:42 |
+| flisk-sh/demos | live (cancelled), SonarCloud Code Analysis (cancelled) | 2026-12-21 21:22 |
