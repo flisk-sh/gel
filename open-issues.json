@@ -1,5 +1,5 @@
 {
-  "at": "2026-12-21T07:18:02.690Z",
+  "at": "2026-12-21T09:52:54.966Z",
   "repos": [
     {
       "repo": "flisk-sh/code",
@@ -720,7 +720,7 @@
       "repo": "flisk-sh/flisk-cli",
       "branch": "main",
       "open": 170,
-      "taken": 1,
+      "taken": 0,
       "hunts": [],
       "queue": [
         {
@@ -743,6 +743,28 @@
           "priority": 1,
           "author": "odykyi",
           "created": "2026-12-06"
+        },
+        {
+          "number": 884,
+          "title": "perf: flisk up pulls every Docker Model Runner model with a blocking sync spawn on each run, one model at a time, with no check for a local copy",
+          "labels": [
+            "bug",
+            "good first issue",
+            "performance",
+            "area: cli",
+            "tech: typescript",
+            "tech: docker",
+            "dogfood",
+            "root-cause-known",
+            "needs-test",
+            "tdd",
+            "difficulty: easy",
+            "quality: reliability",
+            "priority: P1"
+          ],
+          "priority": 1,
+          "author": "odykyi",
+          "created": "2026-12-12"
         },
         {
           "number": 993,
@@ -1079,27 +1101,6 @@
         {
           "number": 867,
           "title": "perf: the local-process supervisor opens, appends to, closes and chmods the service log file synchronously for every single output line",
-          "labels": [
-            "bug",
-            "good first issue",
-            "performance",
-            "area: cli",
-            "tech: typescript",
-            "dogfood",
-            "root-cause-known",
-            "needs-test",
-            "tdd",
-            "difficulty: easy",
-            "quality: reliability",
-            "priority: P2"
-          ],
-          "priority": 2,
-          "author": "odykyi",
-          "created": "2026-12-12"
-        },
-        {
-          "number": 868,
-          "title": "perf: `flisk down` polls the full process table with `ps -axo pid=,command=` every 250 ms for up to 8 s to wait for `tilt up` to exit",
           "labels": [
             "bug",
             "good first issue",
@@ -1834,7 +1835,7 @@
     {
       "repo": "flisk-sh/run-my-agents",
       "branch": "main",
-      "open": 37,
+      "open": 36,
       "taken": 0,
       "hunts": [],
       "queue": [
@@ -2047,24 +2048,6 @@
           "created": "2026-11-02"
         },
         {
-          "number": 25,
-          "title": "feat(plugin): `/run-my-agents` slash command that prints who holds which files right now",
-          "labels": [
-            "enhancement",
-            "good first issue",
-            "help wanted",
-            "area: hook",
-            "area: plugin",
-            "difficulty: easy",
-            "tech: node",
-            "dx",
-            "claude-code"
-          ],
-          "priority": 5,
-          "author": "odykyi",
-          "created": "2026-11-02"
-        },
-        {
           "number": 28,
           "title": "growth: a reproducible demo repo and a short post: 'two Claude sessions overwrote each other, here is the 20-line fix'",
           "labels": [
@@ -2134,13 +2117,21 @@
           "priority": 5,
           "author": "odykyi",
           "created": "2026-11-02"
+        },
+        {
+          "number": 40,
+          "title": "feat(board): light theme",
+          "labels": [],
+          "priority": 5,
+          "author": "odykyi",
+          "created": "2026-11-02"
         }
       ]
     },
     {
       "repo": "flisk-sh/gel",
       "branch": "main",
-      "open": 23,
+      "open": 25,
       "taken": 0,
       "hunts": [],
       "queue": [
@@ -2251,24 +2242,8 @@
           "created": "2026-12-20"
         },
         {
-          "number": 328,
-          "title": "GEL autofix stuck: html-sanitization in flisk-sh/flisk-tools",
-          "labels": [],
-          "priority": 5,
-          "author": "github-actions[bot]",
-          "created": "2026-12-20"
-        },
-        {
           "number": 330,
           "title": "GEL autofix stuck: html-sanitization in flisk-sh/helpdock",
-          "labels": [],
-          "priority": 5,
-          "author": "github-actions[bot]",
-          "created": "2026-12-20"
-        },
-        {
-          "number": 332,
-          "title": "GEL autofix stuck: html-sanitization in flisk-sh/chat",
           "labels": [],
           "priority": 5,
           "author": "github-actions[bot]",
@@ -2331,27 +2306,43 @@
           "created": "2026-12-20"
         },
         {
-          "number": 375,
-          "title": "GEL autofix stuck: shell-install-scripts in flisk-sh/flisk-cli",
-          "labels": [],
-          "priority": 5,
-          "author": "github-actions[bot]",
-          "created": "2026-12-20"
-        },
-        {
           "number": 376,
           "title": "GEL autofix stuck: shell-install-scripts in flisk-sh/flisk-stack",
           "labels": [],
           "priority": 5,
           "author": "github-actions[bot]",
           "created": "2026-12-20"
+        },
+        {
+          "number": 386,
+          "title": "GEL autofix stuck: mcp-server in flisk-sh/pages",
+          "labels": [],
+          "priority": 5,
+          "author": "github-actions[bot]",
+          "created": "2026-12-21"
+        },
+        {
+          "number": 387,
+          "title": "GEL autofix stuck: shell-install-scripts in flisk-sh/flisk-tools",
+          "labels": [],
+          "priority": 5,
+          "author": "github-actions[bot]",
+          "created": "2026-12-21"
+        },
+        {
+          "number": 388,
+          "title": "GEL autofix stuck: shell-install-scripts in flisk-sh/flisk-template-launch",
+          "labels": [],
+          "priority": 5,
+          "author": "github-actions[bot]",
+          "created": "2026-12-21"
         }
       ]
     },
     {
       "repo": "flisk-sh/fliskos",
       "branch": "main",
-      "open": 21,
+      "open": 20,
       "taken": 0,
       "hunts": [],
       "queue": [
@@ -2608,24 +2599,6 @@
           "priority": 5,
           "author": "kburym",
           "created": "2026-10-11"
-        },
-        {
-          "number": 92,
-          "title": "Port-conflict badge is covered by the Start/Stop/Restart buttons on wide windows",
-          "labels": [
-            "bug",
-            "help wanted",
-            "hacktoberfest",
-            "design",
-            "area: css",
-            "tech: css",
-            "difficulty: medium",
-            "rank: 7 kyu",
-            "island: UI Lagoon"
-          ],
-          "priority": 5,
-          "author": "kburym",
-          "created": "2026-10-12"
         },
         {
           "number": 96,
