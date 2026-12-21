@@ -15,7 +15,7 @@ const GOOD = `<h1>Run your app on your laptop</h1><p>One command starts every se
 const JARGON = `<h2>The orchestration control plane for serverless pods</h2><p>Idempotent middleware for multi-tenant inference endpoints.</p>`;
 const page = (name, body) => { const f = join(dir, `${name}.html`); writeFileSync(f, `<!doctype html><html><head><meta name="viewport" content="width=device-width,initial-scale=1"></head><body>${body}</body></html>`); return f; };
 const judge = (e) => run({ root: dir, files: ["r.json"], cfg: { five_second: { pages: [], rendered: { result: "r.json" } } }, read: () => JSON.stringify({ measuredAt: new Date().toISOString(), entries: [e] }) });
-const opts = { skip: hasChrome ? false : "no Chrome", timeout: 60000 };
+const opts = { skip: hasChrome ? false : "no Chrome", timeout: 180000 }; // Chrome starts anew for every measurement (4 in one test), slowly on a busy runner
 
 test("a plain good page passes", opts, async () => {
   const v = judge(await measure({ file: page("good", GOOD) }));
