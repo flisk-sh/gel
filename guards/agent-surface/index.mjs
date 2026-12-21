@@ -127,7 +127,7 @@ export function run({ files, read }) {
   // 2. An Organization in JSON-LD needs a contact and an address, or an agent cannot verify the business.
   for (const f of page) {
     const text = read(f) ?? "";
-    for (const m of text.matchAll(/<script[^>]*application\/ld\+json[^>]*>([\s\S]*?)<\/script>/gi)) {
+    for (const m of text.matchAll(/<script[^>]*application\/ld\+json[^>]*>([\s\S]*?)<\/script\b[^>]*>/gi)) {
       const block = m[1];
       // Only a block where the Organization is the entity (its own type, or a node in @graph); an Article's
       // publisher is an Organization too, and its missing contact fields say nothing about the site.
