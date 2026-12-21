@@ -1,5 +1,5 @@
 {
-  "at": "2026-12-21T09:52:54.966Z",
+  "at": "2026-12-21T10:11:45.323Z",
   "repos": [
     {
       "repo": "flisk-sh/code",
@@ -8,65 +8,6 @@
       "taken": 0,
       "hunts": [],
       "queue": [
-        {
-          "number": 114,
-          "title": "budget growth is governed three different ways: AGENTS.md (needs an ADR), README (maintainer-gated change), ADR-102 (budget-increase label); the label and CODEOWNERS do not exist",
-          "labels": [
-            "documentation",
-            "good first issue",
-            "dogfood",
-            "has-repro",
-            "docs-mismatch",
-            "needs-decision",
-            "priority: P2",
-            "area: budget",
-            "area: ci",
-            "difficulty: medium",
-            "governance"
-          ],
-          "priority": 2,
-          "author": "odykyi",
-          "created": "2026-12-09"
-        },
-        {
-          "number": 135,
-          "title": "Autopilot is described in the app as \"Runs changes and commands without asking\", but web_fetch, workflows, other folders and tainted tasks still ask",
-          "labels": [
-            "bug",
-            "good first issue",
-            "dogfood",
-            "has-repro",
-            "docs-mismatch",
-            "small-fix",
-            "priority: P2",
-            "needs-test",
-            "difficulty: easy",
-            "area: web-ui"
-          ],
-          "priority": 2,
-          "author": "odykyi",
-          "created": "2026-12-09"
-        },
-        {
-          "number": 159,
-          "title": "SECURITY.md has no reporting channel (\"[OWNER TO FILL IN]\") and private vulnerability reporting is off, while it forbids public reports",
-          "labels": [
-            "documentation",
-            "good first issue",
-            "dogfood",
-            "has-repro",
-            "docs-mismatch",
-            "small-fix",
-            "needs-decision",
-            "priority: P2",
-            "area: docs",
-            "difficulty: easy",
-            "governance"
-          ],
-          "priority": 2,
-          "author": "odykyi",
-          "created": "2026-12-10"
-        },
         {
           "number": 258,
           "title": "Factory: Stop on a finished run rewrites it to \"stopped\" and sends a stop notice",
@@ -295,6 +236,45 @@
           "priority": 2,
           "author": "odykyi",
           "created": "2026-12-16"
+        },
+        {
+          "number": 291,
+          "title": "Factory puts planner text into the PR body unsanitised: @mentions notify people, Fixes #N closes unrelated issues",
+          "labels": [
+            "bug",
+            "dogfood",
+            "has-repro",
+            "priority: P2"
+          ],
+          "priority": 2,
+          "author": "odykyi",
+          "created": "2026-12-16"
+        },
+        {
+          "number": 293,
+          "title": "Secret-path deny list misses credentials.json, secrets.yml, service-account.json, terraform.tfstate, .envrc and kubeconfig; cat of them runs without a card",
+          "labels": [
+            "bug",
+            "dogfood",
+            "has-repro",
+            "priority: P2"
+          ],
+          "priority": 2,
+          "author": "odykyi",
+          "created": "2026-12-16"
+        },
+        {
+          "number": 294,
+          "title": "redact() leaves Stripe rk_live, Azure AccountKey, SendGrid, GitLab, Hugging Face tokens and Basic auth headers intact",
+          "labels": [
+            "bug",
+            "dogfood",
+            "has-repro",
+            "priority: P2"
+          ],
+          "priority": 2,
+          "author": "odykyi",
+          "created": "2026-12-16"
         }
       ]
     },
@@ -305,57 +285,6 @@
       "taken": 0,
       "hunts": [],
       "queue": [
-        {
-          "number": 60,
-          "title": "Verify the software passkey provider on a real Mac (webauthn.io, then github.com)",
-          "labels": [
-            "P0",
-            "area: passkeys",
-            "needs: mac test",
-            "type: verification",
-            "size: M"
-          ],
-          "priority": 0,
-          "author": "odykyi",
-          "created": "2026-12-05"
-        },
-        {
-          "number": 61,
-          "title": "Capture an Instruments Time Profiler trace of a slow New Tab / New Agent click",
-          "labels": [
-            "P0",
-            "area: perf",
-            "needs: mac test",
-            "type: verification",
-            "size: M"
-          ],
-          "priority": 0,
-          "author": "odykyi",
-          "created": "2026-12-05"
-        },
-        {
-          "number": 106,
-          "title": "perf: terminal sends one message and one main-thread evaluateJavaScript per pty read (avg 17 B), ~136k calls for 2 MB",
-          "labels": [
-            "bug",
-            "good first issue",
-            "difficulty: medium",
-            "area: backend",
-            "dogfood",
-            "tech: swift",
-            "area: macos",
-            "tech: webkit",
-            "tech: bun",
-            "priority: P1",
-            "performance",
-            "area: perf",
-            "needs: mac test",
-            "size: M"
-          ],
-          "priority": 1,
-          "author": "odykyi",
-          "created": "2026-12-11"
-        },
         {
           "number": 130,
           "title": "perf: Agent Control find() reads innerText of every DOM element for role/name/text queries",
@@ -713,6 +642,65 @@
           "priority": 2,
           "author": "odykyi",
           "created": "2026-12-10"
+        },
+        {
+          "number": 102,
+          "title": "perf: the Bun reader handles one page at a time: a 2 ms page waits 465 ms behind four large ones, and 32 parallel reads take as long as 32 serial ones",
+          "labels": [
+            "good first issue",
+            "difficulty: medium",
+            "area: backend",
+            "priority: P2",
+            "dogfood",
+            "tech: bun",
+            "performance",
+            "area: perf",
+            "size: M"
+          ],
+          "priority": 2,
+          "author": "odykyi",
+          "created": "2026-12-11"
+        },
+        {
+          "number": 107,
+          "title": "perf: toMarkdown is quadratic on unclosed `<a>` / `<hN>` tags (4000 links = 562 ms vs 1.2 ms)",
+          "labels": [
+            "bug",
+            "good first issue",
+            "difficulty: medium",
+            "area: backend",
+            "priority: P2",
+            "dogfood",
+            "tech: bun",
+            "journey: agents",
+            "performance",
+            "area: perf",
+            "size: M"
+          ],
+          "priority": 2,
+          "author": "odykyi",
+          "created": "2026-12-11"
+        },
+        {
+          "number": 112,
+          "title": "perf: favicons are decoded, re-encoded to PNG and written to disk on the main thread, with no dedupe or negative cache",
+          "labels": [
+            "bug",
+            "good first issue",
+            "difficulty: easy",
+            "priority: P2",
+            "dogfood",
+            "tech: swift",
+            "area: macos",
+            "tech: appkit",
+            "performance",
+            "area: perf",
+            "needs: mac test",
+            "size: S"
+          ],
+          "priority": 2,
+          "author": "odykyi",
+          "created": "2026-12-11"
         }
       ]
     },
@@ -723,27 +711,6 @@
       "taken": 0,
       "hunts": [],
       "queue": [
-        {
-          "number": 455,
-          "title": "Default-branch ruleset has no required checks or merge queue; red tests reached main",
-          "labels": [
-            "ci",
-            "workflows",
-            "merge-queue",
-            "needs-decision",
-            "area: infrastructure",
-            "github_actions",
-            "dogfood",
-            "has-repro",
-            "root-cause-known",
-            "triaged",
-            "quality: reliability",
-            "priority: P1"
-          ],
-          "priority": 1,
-          "author": "odykyi",
-          "created": "2026-12-06"
-        },
         {
           "number": 884,
           "title": "perf: flisk up pulls every Docker Model Runner model with a blocking sync spawn on each run, one model at a time, with no check for a local copy",
@@ -1118,6 +1085,27 @@
           "priority": 2,
           "author": "odykyi",
           "created": "2026-12-12"
+        },
+        {
+          "number": 868,
+          "title": "perf: `flisk down` polls the full process table with `ps -axo pid=,command=` every 250 ms for up to 8 s to wait for `tilt up` to exit",
+          "labels": [
+            "bug",
+            "good first issue",
+            "performance",
+            "area: cli",
+            "tech: typescript",
+            "dogfood",
+            "root-cause-known",
+            "needs-test",
+            "tdd",
+            "difficulty: easy",
+            "quality: reliability",
+            "priority: P2"
+          ],
+          "priority": 2,
+          "author": "odykyi",
+          "created": "2026-12-12"
         }
       ]
     },
@@ -1128,68 +1116,6 @@
       "taken": 0,
       "hunts": [],
       "queue": [
-        {
-          "number": 671,
-          "title": "bug(publish): first guest task ships a page whose script is one line of literal '\\n' (SyntaxError, count stays 0) while the chat says it is live and works",
-          "labels": [
-            "bug",
-            "help wanted",
-            "area: frontend",
-            "journey: first-visit",
-            "quality",
-            "user-experience",
-            "area: runtime",
-            "agents",
-            "reliability",
-            "needs-triage",
-            "ready-for-agent",
-            "priority: P1",
-            "regression"
-          ],
-          "priority": 1,
-          "author": "odykyi",
-          "created": "2026-11-30"
-        },
-        {
-          "number": 696,
-          "title": "fix(budget): model fail-over rows eat the 8-step budget; a tip-calculator task ran out of steps with 0 files written and still cost 1 of 10 free tasks",
-          "labels": [
-            "bug",
-            "help wanted",
-            "area: frontend",
-            "journey: first-visit",
-            "quality",
-            "latency",
-            "user-experience",
-            "agents",
-            "reliability",
-            "needs-triage",
-            "ready-for-agent",
-            "priority: P1",
-            "area: limits"
-          ],
-          "priority": 1,
-          "author": "odykyi",
-          "created": "2026-12-01"
-        },
-        {
-          "number": 760,
-          "title": "fix(pages): generated shop page: Add to cart does nothing (0 of 4 buttons have a handler; listeners attach before the buttons exist)",
-          "labels": [
-            "bug",
-            "help wanted",
-            "difficulty: medium",
-            "tech: javascript",
-            "quality",
-            "user-experience",
-            "consistency",
-            "area: pages",
-            "priority: P1"
-          ],
-          "priority": 1,
-          "author": "odykyi",
-          "created": "2026-12-02"
-        },
         {
           "number": 842,
           "title": "fix(sites): portfolio for a named photographer publishes a location, a \"200 weddings\" career claim and package details the user never gave",
@@ -1498,21 +1424,76 @@
           "created": "2026-12-01"
         },
         {
-          "number": 702,
-          "title": "fix(a11y): the aria-live region announces raw Markdown for connector answers: '**', '[map](https://maps.flisk.si/?place=...)' and '- ' bullets",
+          "number": 710,
+          "title": "fix(a11y): Tab from the auto-focused composer loops Quick answer → Send → Message input → Quick answer → Send (5 of 6 stops repeat) before leaving it",
           "labels": [
             "bug",
-            "good first issue",
             "help wanted",
+            "difficulty: medium",
             "area: frontend",
             "priority: P2",
             "quality",
             "user-experience",
-            "developer-experience",
             "accessibility",
             "a11y",
-            "keyboard",
-            "beginner-friendly"
+            "keyboard"
+          ],
+          "priority": 2,
+          "author": "odykyi",
+          "created": "2026-12-01"
+        },
+        {
+          "number": 715,
+          "title": "Locale pages /ja/ /zh/ /hi/ leave UI strings and aria names in English: hi has 11 English control names, ja/zh show 'Quick' at 375px",
+          "labels": [
+            "bug",
+            "good first issue",
+            "area: frontend",
+            "priority: P2",
+            "user-experience",
+            "tests",
+            "accessibility",
+            "a11y",
+            "i18n",
+            "area: i18n"
+          ],
+          "priority": 2,
+          "author": "odykyi",
+          "created": "2026-12-01"
+        },
+        {
+          "number": 718,
+          "title": "GET /auth/signout and GET /connect/linear/start change state on a plain cross-site GET (logout CSRF): 303 with chat_sess cleared, no origin check",
+          "labels": [
+            "bug",
+            "priority: P2",
+            "area: api",
+            "api",
+            "area: http-headers",
+            "security",
+            "reliability",
+            "needs-triage"
+          ],
+          "priority": 2,
+          "author": "odykyi",
+          "created": "2026-12-01"
+        },
+        {
+          "number": 730,
+          "title": "fix(i18n): the shared top bar is English on 6 of 9 non-English locales (115 of 116 strings identical to English on ja, zh, uk, ar, fr, es)",
+          "labels": [
+            "bug",
+            "help wanted",
+            "difficulty: medium",
+            "area: frontend",
+            "priority: P2",
+            "quality",
+            "user-experience",
+            "consistency",
+            "accessibility",
+            "a11y",
+            "i18n",
+            "area: i18n"
           ],
           "priority": 2,
           "author": "odykyi",
@@ -1527,82 +1508,6 @@
       "taken": 0,
       "hunts": [],
       "queue": [
-        {
-          "number": 54,
-          "title": "ci: tests and lint never gate a PR (bun test || true, and no lint script exists)",
-          "labels": [
-            "bug",
-            "help wanted",
-            "difficulty: medium",
-            "area: tests",
-            "dx",
-            "dogfood",
-            "tech: javascript",
-            "priority: P1",
-            "area: ci",
-            "tech: github-actions",
-            "reliability",
-            "silent-failure",
-            "config",
-            "needs-triage",
-            "testing"
-          ],
-          "priority": 1,
-          "author": "odykyi",
-          "created": "2026-12-04"
-        },
-        {
-          "number": 48,
-          "title": "jobs: publishing the web page is decided by a regex on the task title",
-          "labels": [
-            "bug",
-            "help wanted",
-            "difficulty: medium",
-            "area: backend",
-            "area: tests",
-            "priority: P2",
-            "dogfood",
-            "tech: javascript",
-            "priority: P1",
-            "area: security",
-            "area: api",
-            "tech: cloudflare-workers",
-            "tech: d1",
-            "security",
-            "reliability",
-            "data-integrity",
-            "silent-failure",
-            "needs-triage"
-          ],
-          "priority": 2,
-          "author": "odykyi",
-          "created": "2026-12-04"
-        },
-        {
-          "number": 49,
-          "title": "cabinet: a failed business load leaves the page stuck on \"Loading…\" with no error or retry",
-          "labels": [
-            "bug",
-            "good first issue",
-            "help wanted",
-            "difficulty: easy",
-            "area: frontend",
-            "area: backend",
-            "priority: P2",
-            "dogfood",
-            "tech: javascript",
-            "area: ux",
-            "tech: react",
-            "reliability",
-            "ux-feedback",
-            "error-handling",
-            "silent-failure",
-            "needs-triage"
-          ],
-          "priority": 2,
-          "author": "odykyi",
-          "created": "2026-12-04"
-        },
         {
           "number": 50,
           "title": "export: \"Download my data\" omits chat history, draft, published page and A/B data",
@@ -1829,6 +1734,30 @@
           "priority": 5,
           "author": "odykyi",
           "created": "2026-11-27"
+        },
+        {
+          "number": 12,
+          "title": "FND-12 payments: Stripe Connect onboarding and checkout",
+          "labels": [],
+          "priority": 5,
+          "author": "odykyi",
+          "created": "2026-11-27"
+        },
+        {
+          "number": 13,
+          "title": "FND-13 ads: daily cap and ROAS stop-loss",
+          "labels": [],
+          "priority": 5,
+          "author": "odykyi",
+          "created": "2026-11-27"
+        },
+        {
+          "number": 14,
+          "title": "FND-14 host: sleep idle apps, quotas, daily backups",
+          "labels": [],
+          "priority": 5,
+          "author": "odykyi",
+          "created": "2026-11-27"
         }
       ]
     },
@@ -1867,25 +1796,6 @@
             "tech: node",
             "dx",
             "claude-code"
-          ],
-          "priority": 5,
-          "author": "odykyi",
-          "created": "2026-11-02"
-        },
-        {
-          "number": 14,
-          "title": "ci: lint hooks/*.mjs and build the Mac app on a macos runner",
-          "labels": [
-            "enhancement",
-            "help wanted",
-            "area: mac-app",
-            "area: ci",
-            "testing",
-            "difficulty: medium",
-            "tech: swift",
-            "tech: github-actions",
-            "platform: macos",
-            "dx"
           ],
           "priority": 5,
           "author": "odykyi",
@@ -1955,41 +1865,6 @@
             "tech: typescript",
             "claude-code",
             "codex"
-          ],
-          "priority": 5,
-          "author": "odykyi",
-          "created": "2026-11-02"
-        },
-        {
-          "number": 20,
-          "title": "feat(board): search and filter sessions by repository, branch, agent type and status",
-          "labels": [
-            "enhancement",
-            "good first issue",
-            "help wanted",
-            "area: board",
-            "difficulty: easy",
-            "tech: typescript",
-            "dx"
-          ],
-          "priority": 5,
-          "author": "odykyi",
-          "created": "2026-11-02"
-        },
-        {
-          "number": 21,
-          "title": "feat(dist): `npx run-my-agents board` (no clone, no bun install)",
-          "labels": [
-            "enhancement",
-            "help wanted",
-            "area: board",
-            "growth",
-            "difficulty: medium",
-            "tech: node",
-            "tech: bun",
-            "tech: typescript",
-            "dx",
-            "distribution"
           ],
           "priority": 5,
           "author": "odykyi",
@@ -2121,6 +1996,30 @@
         {
           "number": 40,
           "title": "feat(board): light theme",
+          "labels": [],
+          "priority": 5,
+          "author": "odykyi",
+          "created": "2026-11-02"
+        },
+        {
+          "number": 41,
+          "title": "feat(board): diff view of a session's last edits",
+          "labels": [],
+          "priority": 5,
+          "author": "odykyi",
+          "created": "2026-11-02"
+        },
+        {
+          "number": 42,
+          "title": "feat(board): timeline of which session touched which file",
+          "labels": [],
+          "priority": 5,
+          "author": "odykyi",
+          "created": "2026-11-02"
+        },
+        {
+          "number": 43,
+          "title": "feat(board): clash heatmap per file",
           "labels": [],
           "priority": 5,
           "author": "odykyi",
@@ -2336,730 +2235,6 @@
           "priority": 5,
           "author": "github-actions[bot]",
           "created": "2026-12-21"
-        }
-      ]
-    },
-    {
-      "repo": "flisk-sh/fliskos",
-      "branch": "main",
-      "open": 20,
-      "taken": 0,
-      "hunts": [],
-      "queue": [
-        {
-          "number": 159,
-          "title": "Mobile: header and hero links are 21-24px tall, below tap-target minimum",
-          "labels": [
-            "bug",
-            "good first issue",
-            "help wanted",
-            "accessibility",
-            "area: web ui",
-            "area: css",
-            "tech: html",
-            "tech: css",
-            "difficulty: easy",
-            "frontend",
-            "user-experience",
-            "ui",
-            "journey: first-visit",
-            "journey: mobile",
-            "priority: P3",
-            "quality",
-            "typescript",
-            "javascript"
-          ],
-          "priority": 3,
-          "author": "odykyi",
-          "created": "2026-11-15"
-        },
-        {
-          "number": 161,
-          "title": "fix(security): http://os.flisk.si/ serves 200 instead of redirecting to https",
-          "labels": [
-            "documentation",
-            "enhancement",
-            "good first issue",
-            "help wanted",
-            "difficulty: easy",
-            "priority: P3",
-            "json-output",
-            "cli",
-            "starters",
-            "developer-experience",
-            "tests",
-            "chore",
-            "area: runtime",
-            "hygiene",
-            "automation",
-            "agents",
-            "consistency",
-            "dependencies"
-          ],
-          "priority": 3,
-          "author": "odykyi",
-          "created": "2026-11-15"
-        },
-        {
-          "number": 1,
-          "title": "Publish TDK App to npm with tagged releases",
-          "labels": [],
-          "priority": 5,
-          "author": "odykyi",
-          "created": "2026-10-09"
-        },
-        {
-          "number": 3,
-          "title": "[feature] Explore a desktop command center for TDK",
-          "labels": [
-            "enhancement"
-          ],
-          "priority": 5,
-          "author": "odykyi",
-          "created": "2026-10-09"
-        },
-        {
-          "number": 71,
-          "title": "Recent logs dialog has no Copy button",
-          "labels": [
-            "enhancement",
-            "good first issue",
-            "help wanted",
-            "hacktoberfest",
-            "design",
-            "dx",
-            "area: web ui",
-            "tech: javascript",
-            "difficulty: easy",
-            "rank: 7 kyu",
-            "island: UI Lagoon"
-          ],
-          "priority": 5,
-          "author": "kburym",
-          "created": "2026-10-10"
-        },
-        {
-          "number": 72,
-          "title": "Browser tab title does not show the open project",
-          "labels": [
-            "enhancement",
-            "good first issue",
-            "help wanted",
-            "hacktoberfest",
-            "dx",
-            "area: web ui",
-            "tech: javascript",
-            "difficulty: easy",
-            "rank: 8 kyu",
-            "island: UI Lagoon"
-          ],
-          "priority": 5,
-          "author": "kburym",
-          "created": "2026-10-10"
-        },
-        {
-          "number": 73,
-          "title": "Local session dot is explained only by a hover tooltip",
-          "labels": [
-            "bug",
-            "good first issue",
-            "help wanted",
-            "hacktoberfest",
-            "design",
-            "accessibility",
-            "area: web ui",
-            "tech: html",
-            "difficulty: easy",
-            "rank: 8 kyu",
-            "island: UI Lagoon"
-          ],
-          "priority": 5,
-          "author": "kburym",
-          "created": "2026-10-10"
-        },
-        {
-          "number": 74,
-          "title": "Refresh interval is hard-coded in both the footer text and the timer",
-          "labels": [
-            "good first issue",
-            "help wanted",
-            "hacktoberfest",
-            "area: web ui",
-            "tech: javascript",
-            "difficulty: easy",
-            "rank: 8 kyu",
-            "island: UI Lagoon",
-            "refactor"
-          ],
-          "priority": 5,
-          "author": "kburym",
-          "created": "2026-10-10"
-        },
-        {
-          "number": 76,
-          "title": "Merge duplicate CSS layers and focus rules in index.html",
-          "labels": [
-            "help wanted",
-            "hacktoberfest",
-            "design",
-            "area: css",
-            "tech: css",
-            "difficulty: medium",
-            "rank: 6 kyu",
-            "island: UI Lagoon",
-            "refactor"
-          ],
-          "priority": 5,
-          "author": "kburym",
-          "created": "2026-10-10"
-        },
-        {
-          "number": 80,
-          "title": "test: add direct tests for cleanupCandidates",
-          "labels": [
-            "good first issue",
-            "help wanted",
-            "hacktoberfest",
-            "difficulty: easy",
-            "rank: 8 kyu",
-            "area: tests"
-          ],
-          "priority": 5,
-          "author": "kburym",
-          "created": "2026-10-11"
-        },
-        {
-          "number": 81,
-          "title": "test: add direct cases for maskPaths",
-          "labels": [
-            "good first issue",
-            "help wanted",
-            "hacktoberfest",
-            "difficulty: easy",
-            "rank: 7 kyu",
-            "area: tests"
-          ],
-          "priority": 5,
-          "author": "kburym",
-          "created": "2026-10-11"
-        },
-        {
-          "number": 82,
-          "title": "ci: run npm test on pull requests",
-          "labels": [
-            "good first issue",
-            "help wanted",
-            "hacktoberfest",
-            "difficulty: easy",
-            "area: ci"
-          ],
-          "priority": 5,
-          "author": "kburym",
-          "created": "2026-10-11"
-        },
-        {
-          "number": 83,
-          "title": "chore: add .nvmrc matching engines.node",
-          "labels": [
-            "good first issue",
-            "help wanted",
-            "hacktoberfest",
-            "difficulty: easy",
-            "rank: 8 kyu",
-            "area: ci"
-          ],
-          "priority": 5,
-          "author": "kburym",
-          "created": "2026-10-11"
-        },
-        {
-          "number": 87,
-          "title": "docs: add SECURITY.md with a private reporting route",
-          "labels": [
-            "good first issue",
-            "help wanted",
-            "hacktoberfest",
-            "difficulty: easy",
-            "area: community"
-          ],
-          "priority": 5,
-          "author": "kburym",
-          "created": "2026-10-11"
-        },
-        {
-          "number": 88,
-          "title": "docs: add CODE_OF_CONDUCT.md",
-          "labels": [
-            "good first issue",
-            "help wanted",
-            "hacktoberfest",
-            "difficulty: easy",
-            "area: community"
-          ],
-          "priority": 5,
-          "author": "kburym",
-          "created": "2026-10-11"
-        },
-        {
-          "number": 96,
-          "title": "Small grey text in light mode is 3.4 to 3.6:1, below WCAG AA",
-          "labels": [
-            "bug",
-            "good first issue",
-            "help wanted",
-            "hacktoberfest",
-            "design",
-            "accessibility",
-            "area: css",
-            "tech: css",
-            "difficulty: easy",
-            "rank: 8 kyu",
-            "island: UI Lagoon"
-          ],
-          "priority": 5,
-          "author": "kburym",
-          "created": "2026-10-12"
-        },
-        {
-          "number": 101,
-          "title": "Panel titles are not headings, so screen readers skip them",
-          "labels": [
-            "enhancement",
-            "good first issue",
-            "help wanted",
-            "hacktoberfest",
-            "accessibility",
-            "area: web ui",
-            "tech: javascript",
-            "tech: html",
-            "difficulty: easy",
-            "rank: 7 kyu",
-            "island: UI Lagoon"
-          ],
-          "priority": 5,
-          "author": "kburym",
-          "created": "2026-10-12"
-        },
-        {
-          "number": 151,
-          "title": "perf: the dashboard refresh starts one `flisk` process per project at once (69 processes, 2.7 GB, load average 79 with 34 projects)",
-          "labels": [
-            "bug",
-            "enhancement",
-            "good first issue",
-            "help wanted",
-            "dx",
-            "area: web ui",
-            "tech: javascript",
-            "difficulty: medium",
-            "rank: 7 kyu",
-            "island: UI Lagoon",
-            "refactor",
-            "area: tests",
-            "performance",
-            "resource-usage",
-            "benchmark",
-            "macos",
-            "local-development",
-            "observability",
-            "area: server",
-            "tech: node"
-          ],
-          "priority": 5,
-          "author": "odykyi",
-          "created": "2026-11-11"
-        }
-      ]
-    },
-    {
-      "repo": "flisk-sh/grow",
-      "branch": "main",
-      "open": 22,
-      "taken": 0,
-      "hunts": [],
-      "queue": [
-        {
-          "number": 4,
-          "title": "docs: flisk-sh/grow has no CONTRIBUTING.md or SECURITY.md",
-          "labels": [
-            "documentation",
-            "enhancement",
-            "good first issue",
-            "help wanted",
-            "json-output",
-            "cli",
-            "starters",
-            "developer-experience",
-            "tests",
-            "chore",
-            "area: runtime",
-            "difficulty: easy",
-            "priority: P3",
-            "hygiene",
-            "automation",
-            "agents",
-            "consistency",
-            "dependencies"
-          ],
-          "priority": 3,
-          "author": "odykyi",
-          "created": "2026-11-15"
-        },
-        {
-          "number": 5,
-          "title": "chore(repo): grow has no topics and no homepage URL, so it cannot be found by topic search",
-          "labels": [
-            "documentation",
-            "enhancement",
-            "good first issue",
-            "help wanted",
-            "json-output",
-            "cli",
-            "starters",
-            "developer-experience",
-            "tests",
-            "chore",
-            "area: runtime",
-            "difficulty: easy",
-            "priority: P3",
-            "hygiene",
-            "automation",
-            "agents",
-            "consistency",
-            "dependencies"
-          ],
-          "priority": 3,
-          "author": "odykyi",
-          "created": "2026-11-15"
-        },
-        {
-          "number": 6,
-          "title": "fix(security): grow.flisk.si sends no Referrer-Policy header, unlike learn, chat and tools",
-          "labels": [
-            "documentation",
-            "enhancement",
-            "good first issue",
-            "help wanted",
-            "json-output",
-            "cli",
-            "starters",
-            "developer-experience",
-            "tests",
-            "chore",
-            "area: runtime",
-            "difficulty: easy",
-            "priority: P3",
-            "hygiene",
-            "automation",
-            "agents",
-            "consistency",
-            "dependencies"
-          ],
-          "priority": 3,
-          "author": "odykyi",
-          "created": "2026-11-15"
-        },
-        {
-          "number": 11,
-          "title": "fix(seo): grow.flisk.si/sitemap.xml returns 404, unlike the other flisk.si sites",
-          "labels": [
-            "documentation",
-            "enhancement",
-            "good first issue",
-            "help wanted",
-            "json-output",
-            "cli",
-            "starters",
-            "developer-experience",
-            "tests",
-            "chore",
-            "area: runtime",
-            "difficulty: easy",
-            "priority: P3",
-            "hygiene",
-            "automation",
-            "agents",
-            "consistency",
-            "dependencies"
-          ],
-          "priority": 3,
-          "author": "odykyi",
-          "created": "2026-11-15"
-        },
-        {
-          "number": 12,
-          "title": "fix(security): grow.flisk.si sends no X-Frame-Options or frame-ancestors, so the page can be framed (clickjacking)",
-          "labels": [
-            "documentation",
-            "enhancement",
-            "good first issue",
-            "help wanted",
-            "json-output",
-            "cli",
-            "starters",
-            "developer-experience",
-            "tests",
-            "chore",
-            "area: runtime",
-            "difficulty: easy",
-            "priority: P3",
-            "hygiene",
-            "automation",
-            "agents",
-            "consistency",
-            "dependencies"
-          ],
-          "priority": 3,
-          "author": "odykyi",
-          "created": "2026-11-15"
-        },
-        {
-          "number": 13,
-          "title": "fix(security): http://grow.flisk.si/ serves 200 instead of redirecting to https",
-          "labels": [
-            "documentation",
-            "enhancement",
-            "good first issue",
-            "help wanted",
-            "json-output",
-            "cli",
-            "starters",
-            "developer-experience",
-            "tests",
-            "chore",
-            "area: runtime",
-            "difficulty: easy",
-            "priority: P3",
-            "hygiene",
-            "automation",
-            "agents",
-            "consistency",
-            "dependencies"
-          ],
-          "priority": 3,
-          "author": "odykyi",
-          "created": "2026-11-15"
-        },
-        {
-          "number": 16,
-          "title": "fix(a11y): grow.flisk.si has no skip-to-content link for keyboard users",
-          "labels": [
-            "documentation",
-            "enhancement",
-            "good first issue",
-            "help wanted",
-            "json-output",
-            "cli",
-            "starters",
-            "developer-experience",
-            "tests",
-            "chore",
-            "area: runtime",
-            "difficulty: easy",
-            "priority: P3",
-            "hygiene",
-            "automation",
-            "agents",
-            "consistency",
-            "dependencies"
-          ],
-          "priority": 3,
-          "author": "odykyi",
-          "created": "2026-11-15"
-        },
-        {
-          "number": 17,
-          "title": "fix(http): HEAD on grow.flisk.si returns 404 while GET returns 200, so uptime monitors and link checkers see the site as down",
-          "labels": [
-            "documentation",
-            "enhancement",
-            "good first issue",
-            "help wanted",
-            "json-output",
-            "cli",
-            "starters",
-            "developer-experience",
-            "tests",
-            "chore",
-            "area: runtime",
-            "difficulty: easy",
-            "priority: P3",
-            "hygiene",
-            "automation",
-            "agents",
-            "consistency",
-            "dependencies"
-          ],
-          "priority": 3,
-          "author": "odykyi",
-          "created": "2026-11-15"
-        },
-        {
-          "number": 18,
-          "title": "chore(package): package.json has no engines, description or repository field, so the required Node version is not stated",
-          "labels": [
-            "documentation",
-            "enhancement",
-            "good first issue",
-            "help wanted",
-            "json-output",
-            "cli",
-            "starters",
-            "developer-experience",
-            "tests",
-            "chore",
-            "area: runtime",
-            "difficulty: easy",
-            "priority: P3",
-            "hygiene",
-            "automation",
-            "agents",
-            "consistency",
-            "dependencies"
-          ],
-          "priority": 3,
-          "author": "odykyi",
-          "created": "2026-11-15"
-        },
-        {
-          "number": 19,
-          "title": "chore(deps): no lockfile is committed, so installs resolve different dependency versions each time",
-          "labels": [
-            "documentation",
-            "enhancement",
-            "good first issue",
-            "help wanted",
-            "json-output",
-            "cli",
-            "starters",
-            "developer-experience",
-            "tests",
-            "chore",
-            "area: runtime",
-            "difficulty: easy",
-            "priority: P3",
-            "hygiene",
-            "automation",
-            "agents",
-            "consistency",
-            "dependencies"
-          ],
-          "priority": 3,
-          "author": "odykyi",
-          "created": "2026-11-15"
-        },
-        {
-          "number": 24,
-          "title": "chore(repo): automatically delete head branches is off, so merged branches pile up",
-          "labels": [
-            "documentation",
-            "enhancement",
-            "good first issue",
-            "help wanted",
-            "json-output",
-            "cli",
-            "starters",
-            "developer-experience",
-            "tests",
-            "chore",
-            "area: runtime",
-            "difficulty: easy",
-            "priority: P3",
-            "hygiene",
-            "automation",
-            "agents",
-            "consistency",
-            "dependencies"
-          ],
-          "priority": 3,
-          "author": "odykyi",
-          "created": "2026-11-15"
-        },
-        {
-          "number": 27,
-          "title": "docs: flisk-sh/grow has no issue templates or pull request template",
-          "labels": [
-            "documentation",
-            "enhancement",
-            "good first issue",
-            "help wanted",
-            "json-output",
-            "cli",
-            "starters",
-            "developer-experience",
-            "tests",
-            "chore",
-            "area: runtime",
-            "difficulty: easy",
-            "priority: P3",
-            "hygiene",
-            "automation",
-            "agents",
-            "consistency",
-            "dependencies"
-          ],
-          "priority": 3,
-          "author": "odykyi",
-          "created": "2026-11-15"
-        },
-        {
-          "number": 32,
-          "title": "feat(security): send Content-Security-Policy and Permissions-Policy headers on grow.flisk.si",
-          "labels": [
-            "documentation",
-            "enhancement",
-            "good first issue",
-            "help wanted",
-            "json-output",
-            "cli",
-            "starters",
-            "developer-experience",
-            "tests",
-            "chore",
-            "area: runtime",
-            "difficulty: easy",
-            "priority: P3",
-            "hygiene",
-            "automation",
-            "agents",
-            "consistency",
-            "dependencies"
-          ],
-          "priority": 3,
-          "author": "odykyi",
-          "created": "2026-11-15"
-        },
-        {
-          "number": 200,
-          "title": "Real session revocation: drop legacy cookies and add a server-side valid-after",
-          "labels": [],
-          "priority": 5,
-          "author": "odykyi",
-          "created": "2026-12-06"
-        },
-        {
-          "number": 201,
-          "title": "Decide and add an Origin check on cookie-authenticated POST /api/sites",
-          "labels": [],
-          "priority": 5,
-          "author": "odykyi",
-          "created": "2026-12-06"
-        },
-        {
-          "number": 202,
-          "title": "Audit the animated URL field for a visible keyboard focus ring",
-          "labels": [],
-          "priority": 5,
-          "author": "odykyi",
-          "created": "2026-12-06"
-        },
-        {
-          "number": 203,
-          "title": "Repo health: add a licence, private vulnerability reporting, and the gel CLI",
-          "labels": [],
-          "priority": 5,
-          "author": "odykyi",
-          "created": "2026-12-06"
         }
       ]
     },
@@ -3429,6 +2604,291 @@
           "priority": 5,
           "author": "odykyi",
           "created": "2026-12-11"
+        }
+      ]
+    },
+    {
+      "repo": "flisk-sh/fliskos",
+      "branch": "main",
+      "open": 20,
+      "taken": 0,
+      "hunts": [],
+      "queue": [
+        {
+          "number": 159,
+          "title": "Mobile: header and hero links are 21-24px tall, below tap-target minimum",
+          "labels": [
+            "bug",
+            "good first issue",
+            "help wanted",
+            "accessibility",
+            "area: web ui",
+            "area: css",
+            "tech: html",
+            "tech: css",
+            "difficulty: easy",
+            "frontend",
+            "user-experience",
+            "ui",
+            "journey: first-visit",
+            "journey: mobile",
+            "priority: P3",
+            "quality",
+            "typescript",
+            "javascript"
+          ],
+          "priority": 3,
+          "author": "odykyi",
+          "created": "2026-11-15"
+        },
+        {
+          "number": 1,
+          "title": "Publish TDK App to npm with tagged releases",
+          "labels": [],
+          "priority": 5,
+          "author": "odykyi",
+          "created": "2026-10-09"
+        },
+        {
+          "number": 3,
+          "title": "[feature] Explore a desktop command center for TDK",
+          "labels": [
+            "enhancement"
+          ],
+          "priority": 5,
+          "author": "odykyi",
+          "created": "2026-10-09"
+        },
+        {
+          "number": 72,
+          "title": "Browser tab title does not show the open project",
+          "labels": [
+            "enhancement",
+            "good first issue",
+            "help wanted",
+            "hacktoberfest",
+            "dx",
+            "area: web ui",
+            "tech: javascript",
+            "difficulty: easy",
+            "rank: 8 kyu",
+            "island: UI Lagoon"
+          ],
+          "priority": 5,
+          "author": "kburym",
+          "created": "2026-10-10"
+        },
+        {
+          "number": 73,
+          "title": "Local session dot is explained only by a hover tooltip",
+          "labels": [
+            "bug",
+            "good first issue",
+            "help wanted",
+            "hacktoberfest",
+            "design",
+            "accessibility",
+            "area: web ui",
+            "tech: html",
+            "difficulty: easy",
+            "rank: 8 kyu",
+            "island: UI Lagoon"
+          ],
+          "priority": 5,
+          "author": "kburym",
+          "created": "2026-10-10"
+        },
+        {
+          "number": 74,
+          "title": "Refresh interval is hard-coded in both the footer text and the timer",
+          "labels": [
+            "good first issue",
+            "help wanted",
+            "hacktoberfest",
+            "area: web ui",
+            "tech: javascript",
+            "difficulty: easy",
+            "rank: 8 kyu",
+            "island: UI Lagoon",
+            "refactor"
+          ],
+          "priority": 5,
+          "author": "kburym",
+          "created": "2026-10-10"
+        },
+        {
+          "number": 76,
+          "title": "Merge duplicate CSS layers and focus rules in index.html",
+          "labels": [
+            "help wanted",
+            "hacktoberfest",
+            "design",
+            "area: css",
+            "tech: css",
+            "difficulty: medium",
+            "rank: 6 kyu",
+            "island: UI Lagoon",
+            "refactor"
+          ],
+          "priority": 5,
+          "author": "kburym",
+          "created": "2026-10-10"
+        },
+        {
+          "number": 80,
+          "title": "test: add direct tests for cleanupCandidates",
+          "labels": [
+            "good first issue",
+            "help wanted",
+            "hacktoberfest",
+            "difficulty: easy",
+            "rank: 8 kyu",
+            "area: tests"
+          ],
+          "priority": 5,
+          "author": "kburym",
+          "created": "2026-10-11"
+        },
+        {
+          "number": 81,
+          "title": "test: add direct cases for maskPaths",
+          "labels": [
+            "good first issue",
+            "help wanted",
+            "hacktoberfest",
+            "difficulty: easy",
+            "rank: 7 kyu",
+            "area: tests"
+          ],
+          "priority": 5,
+          "author": "kburym",
+          "created": "2026-10-11"
+        },
+        {
+          "number": 82,
+          "title": "ci: run npm test on pull requests",
+          "labels": [
+            "good first issue",
+            "help wanted",
+            "hacktoberfest",
+            "difficulty: easy",
+            "area: ci"
+          ],
+          "priority": 5,
+          "author": "kburym",
+          "created": "2026-10-11"
+        },
+        {
+          "number": 83,
+          "title": "chore: add .nvmrc matching engines.node",
+          "labels": [
+            "good first issue",
+            "help wanted",
+            "hacktoberfest",
+            "difficulty: easy",
+            "rank: 8 kyu",
+            "area: ci"
+          ],
+          "priority": 5,
+          "author": "kburym",
+          "created": "2026-10-11"
+        },
+        {
+          "number": 87,
+          "title": "docs: add SECURITY.md with a private reporting route",
+          "labels": [
+            "good first issue",
+            "help wanted",
+            "hacktoberfest",
+            "difficulty: easy",
+            "area: community"
+          ],
+          "priority": 5,
+          "author": "kburym",
+          "created": "2026-10-11"
+        },
+        {
+          "number": 88,
+          "title": "docs: add CODE_OF_CONDUCT.md",
+          "labels": [
+            "good first issue",
+            "help wanted",
+            "hacktoberfest",
+            "difficulty: easy",
+            "area: community"
+          ],
+          "priority": 5,
+          "author": "kburym",
+          "created": "2026-10-11"
+        },
+        {
+          "number": 96,
+          "title": "Small grey text in light mode is 3.4 to 3.6:1, below WCAG AA",
+          "labels": [
+            "bug",
+            "good first issue",
+            "help wanted",
+            "hacktoberfest",
+            "design",
+            "accessibility",
+            "area: css",
+            "tech: css",
+            "difficulty: easy",
+            "rank: 8 kyu",
+            "island: UI Lagoon"
+          ],
+          "priority": 5,
+          "author": "kburym",
+          "created": "2026-10-12"
+        },
+        {
+          "number": 101,
+          "title": "Panel titles are not headings, so screen readers skip them",
+          "labels": [
+            "enhancement",
+            "good first issue",
+            "help wanted",
+            "hacktoberfest",
+            "accessibility",
+            "area: web ui",
+            "tech: javascript",
+            "tech: html",
+            "difficulty: easy",
+            "rank: 7 kyu",
+            "island: UI Lagoon"
+          ],
+          "priority": 5,
+          "author": "kburym",
+          "created": "2026-10-12"
+        },
+        {
+          "number": 151,
+          "title": "perf: the dashboard refresh starts one `flisk` process per project at once (69 processes, 2.7 GB, load average 79 with 34 projects)",
+          "labels": [
+            "bug",
+            "enhancement",
+            "good first issue",
+            "help wanted",
+            "dx",
+            "area: web ui",
+            "tech: javascript",
+            "difficulty: medium",
+            "rank: 7 kyu",
+            "island: UI Lagoon",
+            "refactor",
+            "area: tests",
+            "performance",
+            "resource-usage",
+            "benchmark",
+            "macos",
+            "local-development",
+            "observability",
+            "area: server",
+            "tech: node"
+          ],
+          "priority": 5,
+          "author": "odykyi",
+          "created": "2026-11-11"
         }
       ]
     },
@@ -3870,6 +3330,344 @@
           "priority": 3,
           "author": "odykyi",
           "created": "2026-11-15"
+        }
+      ]
+    },
+    {
+      "repo": "flisk-sh/grow",
+      "branch": "main",
+      "open": 22,
+      "taken": 0,
+      "hunts": [],
+      "queue": [
+        {
+          "number": 4,
+          "title": "docs: flisk-sh/grow has no CONTRIBUTING.md or SECURITY.md",
+          "labels": [
+            "documentation",
+            "enhancement",
+            "good first issue",
+            "help wanted",
+            "json-output",
+            "cli",
+            "starters",
+            "developer-experience",
+            "tests",
+            "chore",
+            "area: runtime",
+            "difficulty: easy",
+            "priority: P3",
+            "hygiene",
+            "automation",
+            "agents",
+            "consistency",
+            "dependencies"
+          ],
+          "priority": 3,
+          "author": "odykyi",
+          "created": "2026-11-15"
+        },
+        {
+          "number": 5,
+          "title": "chore(repo): grow has no topics and no homepage URL, so it cannot be found by topic search",
+          "labels": [
+            "documentation",
+            "enhancement",
+            "good first issue",
+            "help wanted",
+            "json-output",
+            "cli",
+            "starters",
+            "developer-experience",
+            "tests",
+            "chore",
+            "area: runtime",
+            "difficulty: easy",
+            "priority: P3",
+            "hygiene",
+            "automation",
+            "agents",
+            "consistency",
+            "dependencies"
+          ],
+          "priority": 3,
+          "author": "odykyi",
+          "created": "2026-11-15"
+        },
+        {
+          "number": 11,
+          "title": "fix(seo): grow.flisk.si/sitemap.xml returns 404, unlike the other flisk.si sites",
+          "labels": [
+            "documentation",
+            "enhancement",
+            "good first issue",
+            "help wanted",
+            "json-output",
+            "cli",
+            "starters",
+            "developer-experience",
+            "tests",
+            "chore",
+            "area: runtime",
+            "difficulty: easy",
+            "priority: P3",
+            "hygiene",
+            "automation",
+            "agents",
+            "consistency",
+            "dependencies"
+          ],
+          "priority": 3,
+          "author": "odykyi",
+          "created": "2026-11-15"
+        },
+        {
+          "number": 13,
+          "title": "fix(security): http://grow.flisk.si/ serves 200 instead of redirecting to https",
+          "labels": [
+            "documentation",
+            "enhancement",
+            "good first issue",
+            "help wanted",
+            "json-output",
+            "cli",
+            "starters",
+            "developer-experience",
+            "tests",
+            "chore",
+            "area: runtime",
+            "difficulty: easy",
+            "priority: P3",
+            "hygiene",
+            "automation",
+            "agents",
+            "consistency",
+            "dependencies"
+          ],
+          "priority": 3,
+          "author": "odykyi",
+          "created": "2026-11-15"
+        },
+        {
+          "number": 16,
+          "title": "fix(a11y): grow.flisk.si has no skip-to-content link for keyboard users",
+          "labels": [
+            "documentation",
+            "enhancement",
+            "good first issue",
+            "help wanted",
+            "json-output",
+            "cli",
+            "starters",
+            "developer-experience",
+            "tests",
+            "chore",
+            "area: runtime",
+            "difficulty: easy",
+            "priority: P3",
+            "hygiene",
+            "automation",
+            "agents",
+            "consistency",
+            "dependencies"
+          ],
+          "priority": 3,
+          "author": "odykyi",
+          "created": "2026-11-15"
+        },
+        {
+          "number": 17,
+          "title": "fix(http): HEAD on grow.flisk.si returns 404 while GET returns 200, so uptime monitors and link checkers see the site as down",
+          "labels": [
+            "documentation",
+            "enhancement",
+            "good first issue",
+            "help wanted",
+            "json-output",
+            "cli",
+            "starters",
+            "developer-experience",
+            "tests",
+            "chore",
+            "area: runtime",
+            "difficulty: easy",
+            "priority: P3",
+            "hygiene",
+            "automation",
+            "agents",
+            "consistency",
+            "dependencies"
+          ],
+          "priority": 3,
+          "author": "odykyi",
+          "created": "2026-11-15"
+        },
+        {
+          "number": 18,
+          "title": "chore(package): package.json has no engines, description or repository field, so the required Node version is not stated",
+          "labels": [
+            "documentation",
+            "enhancement",
+            "good first issue",
+            "help wanted",
+            "json-output",
+            "cli",
+            "starters",
+            "developer-experience",
+            "tests",
+            "chore",
+            "area: runtime",
+            "difficulty: easy",
+            "priority: P3",
+            "hygiene",
+            "automation",
+            "agents",
+            "consistency",
+            "dependencies"
+          ],
+          "priority": 3,
+          "author": "odykyi",
+          "created": "2026-11-15"
+        },
+        {
+          "number": 19,
+          "title": "chore(deps): no lockfile is committed, so installs resolve different dependency versions each time",
+          "labels": [
+            "documentation",
+            "enhancement",
+            "good first issue",
+            "help wanted",
+            "json-output",
+            "cli",
+            "starters",
+            "developer-experience",
+            "tests",
+            "chore",
+            "area: runtime",
+            "difficulty: easy",
+            "priority: P3",
+            "hygiene",
+            "automation",
+            "agents",
+            "consistency",
+            "dependencies"
+          ],
+          "priority": 3,
+          "author": "odykyi",
+          "created": "2026-11-15"
+        },
+        {
+          "number": 24,
+          "title": "chore(repo): automatically delete head branches is off, so merged branches pile up",
+          "labels": [
+            "documentation",
+            "enhancement",
+            "good first issue",
+            "help wanted",
+            "json-output",
+            "cli",
+            "starters",
+            "developer-experience",
+            "tests",
+            "chore",
+            "area: runtime",
+            "difficulty: easy",
+            "priority: P3",
+            "hygiene",
+            "automation",
+            "agents",
+            "consistency",
+            "dependencies"
+          ],
+          "priority": 3,
+          "author": "odykyi",
+          "created": "2026-11-15"
+        },
+        {
+          "number": 27,
+          "title": "docs: flisk-sh/grow has no issue templates or pull request template",
+          "labels": [
+            "documentation",
+            "enhancement",
+            "good first issue",
+            "help wanted",
+            "json-output",
+            "cli",
+            "starters",
+            "developer-experience",
+            "tests",
+            "chore",
+            "area: runtime",
+            "difficulty: easy",
+            "priority: P3",
+            "hygiene",
+            "automation",
+            "agents",
+            "consistency",
+            "dependencies"
+          ],
+          "priority": 3,
+          "author": "odykyi",
+          "created": "2026-11-15"
+        },
+        {
+          "number": 32,
+          "title": "feat(security): send Content-Security-Policy and Permissions-Policy headers on grow.flisk.si",
+          "labels": [
+            "documentation",
+            "enhancement",
+            "good first issue",
+            "help wanted",
+            "json-output",
+            "cli",
+            "starters",
+            "developer-experience",
+            "tests",
+            "chore",
+            "area: runtime",
+            "difficulty: easy",
+            "priority: P3",
+            "hygiene",
+            "automation",
+            "agents",
+            "consistency",
+            "dependencies"
+          ],
+          "priority": 3,
+          "author": "odykyi",
+          "created": "2026-11-15"
+        },
+        {
+          "number": 200,
+          "title": "Real session revocation: drop legacy cookies and add a server-side valid-after",
+          "labels": [],
+          "priority": 5,
+          "author": "odykyi",
+          "created": "2026-12-06"
+        },
+        {
+          "number": 201,
+          "title": "Decide and add an Origin check on cookie-authenticated POST /api/sites",
+          "labels": [],
+          "priority": 5,
+          "author": "odykyi",
+          "created": "2026-12-06"
+        },
+        {
+          "number": 202,
+          "title": "Audit the animated URL field for a visible keyboard focus ring",
+          "labels": [],
+          "priority": 5,
+          "author": "odykyi",
+          "created": "2026-12-06"
+        },
+        {
+          "number": 203,
+          "title": "Repo health: add a licence, private vulnerability reporting, and the gel CLI",
+          "labels": [],
+          "priority": 5,
+          "author": "odykyi",
+          "created": "2026-12-06"
         }
       ]
     },
@@ -6178,113 +5976,6 @@
       ]
     },
     {
-      "repo": "flisk-sh/fleet",
-      "branch": "main",
-      "open": 7,
-      "taken": 0,
-      "hunts": [],
-      "queue": [
-        {
-          "number": 66,
-          "title": "perf(podlytics): every /podlytics view reads up to 20,000 call rows from D1 with no shared cache and no index on the filter",
-          "labels": [
-            "enhancement",
-            "good first issue",
-            "help wanted",
-            "performance",
-            "javascript",
-            "tech: cloudflare-workers",
-            "quality",
-            "difficulty: medium",
-            "tech: javascript",
-            "tech: d1",
-            "backend",
-            "databases",
-            "caching",
-            "resource-usage",
-            "scalability",
-            "infrastructure",
-            "priority: P2",
-            "area: podlytics",
-            "journey: compare-providers"
-          ],
-          "priority": 2,
-          "author": "odykyi",
-          "created": "2026-11-14"
-        },
-        {
-          "number": 68,
-          "title": "bug: a timed-out command keeps running its next statement (sleep 20; echo never prints never)",
-          "labels": [
-            "bug",
-            "good first issue",
-            "help wanted",
-            "javascript",
-            "difficulty: easy",
-            "quality",
-            "developer-experience",
-            "priority: P2",
-            "flaky-test",
-            "tests",
-            "reliability",
-            "sandbox",
-            "browser-pod",
-            "timeout",
-            "process",
-            "ci",
-            "maintenance",
-            "area: fleet"
-          ],
-          "priority": 2,
-          "author": "odykyi",
-          "created": "2026-11-15"
-        },
-        {
-          "number": 1,
-          "title": "Help wanted: test and finish the boat provider",
-          "labels": [
-            "good first issue",
-            "help wanted"
-          ],
-          "priority": 5,
-          "author": "odykyi",
-          "created": "2026-11-12"
-        },
-        {
-          "number": 2,
-          "title": "Help wanted: test and finish the Isorun provider",
-          "labels": [
-            "help wanted"
-          ],
-          "priority": 5,
-          "author": "odykyi",
-          "created": "2026-11-12"
-        },
-        {
-          "number": 3,
-          "title": "Help wanted: test and finish the E2B provider",
-          "labels": [
-            "help wanted"
-          ],
-          "priority": 5,
-          "author": "odykyi",
-          "created": "2026-11-12"
-        },
-        {
-          "number": 4,
-          "title": "Help wanted: test the seven new providers (Hopx, Blaxel, Runloop, Vercel, Fly Sprites, Morph, Upstash Box)",
-          "labels": [
-            "enhancement",
-            "good first issue",
-            "help wanted"
-          ],
-          "priority": 5,
-          "author": "odykyi",
-          "created": "2026-11-12"
-        }
-      ]
-    },
-    {
       "repo": "flisk-sh/jobs",
       "branch": "main",
       "open": 7,
@@ -6452,6 +6143,86 @@
           "priority": 3,
           "author": "odykyi",
           "created": "2026-11-15"
+        }
+      ]
+    },
+    {
+      "repo": "flisk-sh/fleet",
+      "branch": "main",
+      "open": 7,
+      "taken": 0,
+      "hunts": [],
+      "queue": [
+        {
+          "number": 66,
+          "title": "perf(podlytics): every /podlytics view reads up to 20,000 call rows from D1 with no shared cache and no index on the filter",
+          "labels": [
+            "enhancement",
+            "good first issue",
+            "help wanted",
+            "performance",
+            "javascript",
+            "tech: cloudflare-workers",
+            "quality",
+            "difficulty: medium",
+            "tech: javascript",
+            "tech: d1",
+            "backend",
+            "databases",
+            "caching",
+            "resource-usage",
+            "scalability",
+            "infrastructure",
+            "priority: P2",
+            "area: podlytics",
+            "journey: compare-providers"
+          ],
+          "priority": 2,
+          "author": "odykyi",
+          "created": "2026-11-14"
+        },
+        {
+          "number": 1,
+          "title": "Help wanted: test and finish the boat provider",
+          "labels": [
+            "good first issue",
+            "help wanted"
+          ],
+          "priority": 5,
+          "author": "odykyi",
+          "created": "2026-11-12"
+        },
+        {
+          "number": 2,
+          "title": "Help wanted: test and finish the Isorun provider",
+          "labels": [
+            "help wanted"
+          ],
+          "priority": 5,
+          "author": "odykyi",
+          "created": "2026-11-12"
+        },
+        {
+          "number": 3,
+          "title": "Help wanted: test and finish the E2B provider",
+          "labels": [
+            "help wanted"
+          ],
+          "priority": 5,
+          "author": "odykyi",
+          "created": "2026-11-12"
+        },
+        {
+          "number": 4,
+          "title": "Help wanted: test the seven new providers (Hopx, Blaxel, Runloop, Vercel, Fly Sprites, Morph, Upstash Box)",
+          "labels": [
+            "enhancement",
+            "good first issue",
+            "help wanted"
+          ],
+          "priority": 5,
+          "author": "odykyi",
+          "created": "2026-11-12"
         }
       ]
     },
