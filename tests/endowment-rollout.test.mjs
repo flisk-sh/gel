@@ -141,19 +141,25 @@ test("a repo that is not ready waits for a later run, with the reason", async ()
   await why({ files: { ...ready(), "web/src/owned.js": "// later", "test/owned.test.js": "flisk('owned')" } }, /does not send the "owned" event/);
 });
 
-test("the job waits until the code has sent the event for the whole window, or the share would read too low", async () => {
+test("a repo whose event is newer than the window opens at once, and is judged once the window is full", async () => {
   const before = { "web/src/owned.js": "// no event yet" };
+  const gel = { "lib/guards.mjs": 'export const GUARD_NAMES = ["endowment"];', [CALLER]: reusable, "guards/endowment/index.mjs": "judge_after" };
+  const config = (p) => JSON.parse(p.files.find((f) => f.path === CONFIG).content).endowment;
+  const now = Date.parse("2026-12-21T07:41:00Z");
   for (const past of [before, null]) {
-    const p = await plan({ past });
-    assert.equal(p.state, "wait", p.why);
-    assert.match(p.why, /has not sent the "owned" event for 30 days yet/);
+    const p = await planPilot(chat, world({ past, gel }), now);
+    assert.equal(p.state, "open", p.why);
+    assert.equal(config(p).judge_after, "2027-01-20");
   }
+  // sent for the whole window: nothing to hold back
   const asked = [];
-  const now = Date.parse("2027-01-25T07:41:00Z");
-  assert.equal((await planPilot(chat, world({ asked }), now)).state, "open");
-  assert.deepEqual(asked, [["main", "2026-12-26T07:41:00.000Z"]]);
-  // the file that sent it then may not be the one that sends it now
-  assert.equal((await plan({ past: { "src/old.js": "flisk('owned')" } })).state, "open");
+  const full = await planPilot(chat, world({ asked, gel }), now);
+  assert.equal(config(full).judge_after, undefined);
+  assert.deepEqual(asked, [["main", "2026-11-21T07:41:00.000Z"]]);
+  // a pinned guard that ignores judge_after would report a miss that did not happen
+  const old = await planPilot(chat, world({ past: before }), now);
+  assert.equal(old.state, "wait", old.why);
+  assert.match(old.why, /cannot hold judging back yet/);
 });
 
 test("a token that cannot list secrets does not hold the repo back", async () => {

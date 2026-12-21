@@ -457,7 +457,8 @@ async function main() {
     if (command && ["--owned-aged", "--kept"].some((f) => args.includes(f))) stop('"endowment.measure" writes the result file itself: --owned-aged and --kept do not apply');
     // a flag with nothing after it is passed on as empty, so it is refused instead of read as "not given"
     const own = (k) => (args.includes(`--${k}`) ? opt(k) ?? "" : undefined);
-    const out = opt("write") ?? (scheduled || publish ? resolve(root, lim.resultFile) : undefined);
+    // a relative --write is a path in the repo (--root), not in the folder gel was started from
+    const out = opt("write") != null ? resolve(root, opt("write")) : scheduled || publish ? resolve(root, lim.resultFile) : undefined;
     // read before the measure runs, which writes the file
     let before = null;
     if (args.includes("--merge")) {
@@ -492,7 +493,7 @@ async function main() {
       const pct = (x) => `${Math.round(x * 100)}%`;
       for (const { entry: e, ...v } of rows) {
         const kept = e.owned_aged != null ? `, ${e.kept} of ${e.owned_aged} aged owned things kept${v.keptJudged ? ` (${pct(v.keptRate)})` : ` -> too few to judge (under ${lim.minOwned})`}` : "";
-        console.log(`endowment: ${v.label}: ${e.endowed} of ${e.visitors} visitors got something of their own${e.days ? ` in ${e.days} days` : ""}${v.endowedJudged ? ` (${pct(v.endowedShare)})` : ` -> too few visitors to judge (under ${lim.minVisitors})`}${kept}${out ? ` -> ${out}` : ""}`);
+        console.log(`endowment: ${v.label}: ${e.endowed} of ${e.visitors} visitors got something of their own${e.days ? ` in ${e.days} days` : ""}${v.endowedJudged ? ` (${pct(v.endowedShare)})` : lim.collectingUntil ? ` -> collecting until ${lim.collectingUntil}` : ` -> too few visitors to judge (under ${lim.minVisitors})`}${kept}${out ? ` -> ${out}` : ""}`);
       }
       for (const p of problems) console.log(`  ${p}`);
       if (failed) console.log(`  ${failed}`);

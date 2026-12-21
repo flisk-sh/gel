@@ -44,14 +44,16 @@ Add an `endowment` key to `docs/gel.json`. The guard applies only when the key e
 | `kept_after_days` | 28 | what "aged" means; the measure fills `owned_aged` with this |
 | `min_endowed_share` | 0.1 | provisional |
 | `min_kept_rate` | 0.3 | provisional |
+| `judge_after` | none | a date (`2027-01-20`); before it the endowed share is published but not judged |
 
 An archived repo and a repo with no `docs/gel.json` pass.
 
 The [Ensure endowment workflow](../../.github/workflows/ensure-endowment.yml) does this for each repo listed in
 [pilots.json](pilots.json): once the repo is ready, it opens a pull request that adds the key and the weekly caller.
-Ready includes that the code has sent the event for the whole `days` window of the `url`. Visitors from before the
-event count as visitors and can never count as endowed, so an earlier measurement reads too low. A repo that turns the
-check on without this job should wait the same number of days after it first sends the event.
+Ready includes that the code sends the event. Visitors from before the site sent it count as visitors and can never
+count as endowed, so for the first `days` window the share reads too low. The job then adds `judge_after`, one window
+ahead: the numbers are published from the start and judged once the window is full. A repo that turns the check on
+without this job should set `judge_after` the same way.
 
 The [Bump GEL pins workflow](../loops.md) moves the pin in the caller together with the pin in `gel.yml`.
 

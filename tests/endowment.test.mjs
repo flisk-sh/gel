@@ -22,11 +22,11 @@ test("the guard file has no node import, so it can run in a browser", () => {
 });
 
 test("limits: defaults, and what a config changes", () => {
-  assert.deepEqual(limits({}), { resultFile: "docs/endowment.json", maxDays: 30, minVisitors: 20, minOwned: 10, keptAfterDays: 28, minEndowed: 0.1, minKept: 0.3 });
+  assert.deepEqual(limits({}), { collectingUntil: null, resultFile: "docs/endowment.json", maxDays: 30, minVisitors: 20, minOwned: 10, keptAfterDays: 28, minEndowed: 0.1, minKept: 0.3 });
   assert.deepEqual(limits({ endowment: OWN }), limits({}));
   assert.deepEqual(limits({ endowment: true }), limits({}));
   const own = limits({ endowment: { result: " docs/own.json ", max_age_days: 7, min_visitors: 50, min_owned: 5, kept_after_days: 14, min_endowed_share: 0.25, min_kept_rate: 0.5 } });
-  assert.deepEqual(own, { resultFile: "docs/own.json", maxDays: 7, minVisitors: 50, minOwned: 5, keptAfterDays: 14, minEndowed: 0.25, minKept: 0.5 });
+  assert.deepEqual(own, { collectingUntil: null, resultFile: "docs/own.json", maxDays: 7, minVisitors: 50, minOwned: 5, keptAfterDays: 14, minEndowed: 0.25, minKept: 0.5 });
   // nonsense falls back to the default; a limit of zero is allowed for a share, not for a count
   assert.deepEqual(limits({ endowment: { max_age_days: -1, min_visitors: 0, min_owned: "9", kept_after_days: NaN, min_endowed_share: -0.2, min_kept_rate: "x" } }), limits({}));
   assert.equal(limits({ endowment: { min_endowed_share: 0, min_kept_rate: 0 } }).minEndowed, 0);
@@ -241,4 +241,15 @@ test("event names and the result path cannot put a new line or a control charact
   ];
   assert.equal(printed.length, 2);
   for (const m of printed) assert.doesNotMatch(m, /[\u0000-\u001f]/);
+});
+
+test("before judge_after the share is published but not judged; from that day it is", async () => {
+  const { judge, limits, grade } = await import("../guards/endowment/index.mjs");
+  const cfg = { endowment: { owned: "a saved chat here", given_at: "at the first answer", judge_after: "2027-01-20" } };
+  const entry = { event: "owned", visitors: 138, endowed: 0 };
+  assert.deepEqual(judge(entry, limits(cfg, Date.parse("2027-01-19"))).problems, []);
+  assert.match(judge(entry, limits(cfg, Date.parse("2027-01-20"))).problems[0], /0 of 138 visitors.*sends the event at all/);
+  const files = ["docs/endowment.json"];
+  const read = () => JSON.stringify({ measuredAt: "2026-12-21T00:00:00Z", entries: [entry] });
+  assert.deepEqual(grade({ cfg, files, read, ctx: { now: "2026-12-22T00:00:00Z" } }), { grade: "passed", why: "collecting until 2027-01-20" });
 });

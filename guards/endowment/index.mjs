@@ -18,7 +18,9 @@
 //     "min_owned": 10,                   // optional, default 10: fewer aged owned things and the kept rate is not judged
 //     "kept_after_days": 28,             // optional, default 28: what "aged" means (the measure fills owned_aged with this)
 //     "min_endowed_share": 0.1,          // optional, default 0.1 (provisional: pilots set the real value)
-//     "min_kept_rate": 0.3               // optional, default 0.3 (provisional: pilots set the real value)
+//     "min_kept_rate": 0.3,              // optional, default 0.3 (provisional: pilots set the real value)
+//     "judge_after": "2027-01-20"        // optional: until this day the endowed share is published but not judged, because
+//                                        //   visitors from before the site sent the event are still in its window
 //   }
 // owned_aged and kept are optional per entry (a site with no store of its own has none); when present, both are numbers
 // and kept is not larger than owned_aged. It applies only when docs/gel.json has "endowment". Missing or stale
@@ -37,9 +39,11 @@ const words = (s) => (typeof s === "string" ? s.trim().split(/\s+/).filter(Boole
 const oneLine = (s) => s.replace(/[\u0000-\u001f\u007f-\u009f\u2028\u2029]+/g, " ");
 const eventLabel = (v) => (typeof v === "string" && v ? v.toLowerCase().replace(/[^a-z0-9._-]+/g, "-").slice(0, 40) : "?");
 
-export function limits(cfg) {
+export function limits(cfg, now = Date.now()) {
   const c = obj(cfg?.endowment) ? cfg.endowment : {};
+  const after = typeof c.judge_after === "string" && /^\d{4}-\d{2}-\d{2}$/.test(c.judge_after) ? Date.parse(c.judge_after) : NaN;
   return {
+    collectingUntil: now < after ? c.judge_after : null,
     resultFile: typeof c.result === "string" && c.result.trim() ? oneLine(c.result.trim()) : DEFAULT_RESULT,
     maxDays: fin(c.max_age_days) && c.max_age_days > 0 ? c.max_age_days : 30,
     minVisitors: fin(c.min_visitors) && c.min_visitors > 0 ? c.min_visitors : 20,
@@ -65,11 +69,11 @@ export function judge(entry, lim) {
   }
   const problems = [];
   const endowedShare = entry.visitors > 0 ? entry.endowed / entry.visitors : null;
-  const endowedJudged = entry.visitors >= lim.minVisitors && endowedShare != null;
+  const endowedJudged = !lim.collectingUntil && entry.visitors >= lim.minVisitors && endowedShare != null;
   const keptRate = hasAged && entry.owned_aged > 0 ? entry.kept / entry.owned_aged : null;
   const keptJudged = hasAged && entry.owned_aged >= lim.minOwned && keptRate != null;
   if (endowedJudged && endowedShare < lim.minEndowed) {
-    problems.push(`${label}: ${entry.endowed} of ${entry.visitors} visitors (${pct(endowedShare)}) got something of their own (at least ${pct(lim.minEndowed)} expected): give them the thing earlier, before any sign-in wall`);
+    problems.push(`${label}: ${entry.endowed} of ${entry.visitors} visitors (${pct(endowedShare)}) got something of their own (at least ${pct(lim.minEndowed)} expected): ${entry.endowed === 0 ? "check first that the site sends the event at all, then " : ""}give them the thing earlier, before any sign-in wall`);
   }
   if (keptJudged && keptRate < lim.minKept) {
     problems.push(`${label}: ${entry.kept} of ${entry.owned_aged} owned things older than ${lim.keptAfterDays} days (${pct(keptRate)}) are still kept (at least ${pct(lim.minKept)} expected): what people own is not worth coming back to`);
@@ -91,13 +95,13 @@ export function grade(a) {
   if (!applies(a?.cfg)) return { grade: null, why: 'no "endowment" in docs/gel.json' };
   const res = run(a);
   if (!res.pass) return { grade: "bad", findings: res.findings.length };
-  const lim = limits(a.cfg);
+  const lim = limits(a.cfg, a.ctx?.now ? Date.parse(a.ctx.now) : Date.now());
   let r = {};
   try { r = JSON.parse(a.read?.(lim.resultFile) ?? "{}"); } catch { r = {}; }
   const verdicts = (Array.isArray(r?.entries) ? r.entries : []).map((e) => judge(e, lim));
   const shares = verdicts.filter((v) => v.endowedJudged).map((v) => v.endowedShare);
   const rates = verdicts.filter((v) => v.keptJudged).map((v) => v.keptRate);
-  if (shares.length === 0) return { grade: "passed", why: `no event has ${lim.minVisitors} visitors yet` };
+  if (shares.length === 0) return { grade: "passed", why: lim.collectingUntil ? `collecting until ${lim.collectingUntil}` : `no event has ${lim.minVisitors} visitors yet` };
   if (rates.length === 0) return { grade: "good", why: `no event has ${lim.minOwned} aged owned things yet` };
   const now = a.ctx?.now ? Date.parse(a.ctx.now) : Date.now();
   const ageDays = (now - Date.parse(r.measuredAt)) / 86400000;
@@ -109,7 +113,7 @@ export function grade(a) {
 export function run({ cfg, files, read, ctx }) {
   if (!applies(cfg)) return { pass: true, findings: [] };
   const findings = [];
-  const lim = limits(cfg);
+  const lim = limits(cfg, ctx?.now ? Date.parse(ctx.now) : Date.now());
   const at = (file, message) => findings.push({ file, line: 0, message: `endowment: ${message}` });
   if (!obj(cfg.endowment)) { at("docs/gel.json", `"endowment" must be an object ({"owned": "...", "given_at": "..."})`); return { pass: false, findings }; }
   if (words(cfg.endowment.owned) < 3) at("docs/gel.json", `"endowment.owned" needs at least 3 words: say what the user owns after first use`);
