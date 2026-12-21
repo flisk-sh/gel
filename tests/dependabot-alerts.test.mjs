@@ -1,6 +1,6 @@
 import { test } from "node:test";
 import assert from "node:assert/strict";
-import { lower, blocker, plan, stillVulnerable, prText, BRANCH, raiseRange, floorOf, rewriteManifest, inWorkspace, lockfilesFor, lockBlocker } from "../lib/dependabot-alerts.mjs";
+import { lower, blocker, plan, stillVulnerable, stillVulnerableGems, gemVersions, prText, BRANCH, raiseRange, floorOf, rewriteManifest, inWorkspace, lockfilesFor, lockBlocker } from "../lib/dependabot-alerts.mjs";
 import { FLEET } from "../lib/merge-green.mjs";
 
 const alert = (over = {}) => ({
@@ -24,7 +24,7 @@ test("a vulnerable, unbundled package in an npm lockfile can be fixed", () => {
 test("it refuses what a lockfile update cannot move, with the reason", () => {
   assert.match(blocker(alert(), lock("7.8.5", { inBundle: true })), /bundled/);
   assert.match(blocker(alert({ security_vulnerability: { package: { name: "semver" }, first_patched_version: null } }), lock("7.8.5")), /no patched version/);
-  assert.match(blocker(alert({ dependency: { manifest_path: "bun.lock" } }), lock("7.8.5")), /neither an npm package-lock\.json nor a package\.json/);
+  assert.match(blocker(alert({ dependency: { manifest_path: "worker/Worker.csproj" } }), lock("7.8.5")), /neither an npm package-lock\.json, a package\.json nor a Gemfile\.lock/);
   assert.match(blocker(alert(), null), /could not be read/);
 });
 
@@ -124,3 +124,62 @@ test("the PR text lists each range move with its lockfiles and says when a move 
 });
 
 test("the branch is one the merge job merges", () => assert.ok(FLEET.includes(BRANCH)));
+
+// 2026-12-21 dry run 50841754487: 54 alerts blocked on Gemfile.lock (addressable, Jekyll sites); flisk-labs still had 14 open after
+const GEMLOCK = `GEM
+  remote: https://rubygems.org/
+  specs:
+    addressable (2.9.2)
+      public_suffix (>= 2.0.2, < 8.0)
+    nokogiri (1.18.9-arm64-darwin)
+      racc (~> 1.4)
+    nokogiri (1.18.9-x86_64-linux-gnu)
+      racc (~> 1.4)
+    public_suffix (7.0.5)
+
+GIT
+  remote: https://github.com/o/fork.git
+  specs:
+    forked (0.1.0)
+
+PLATFORMS
+  ruby
+
+DEPENDENCIES
+  jekyll (~> 4.3.0)
+
+BUNDLED WITH
+   2.5.22
+`;
+const gemAlert = (name, patched) => alert({ dependency: { manifest_path: "Gemfile.lock" }, security_vulnerability: { package: { name }, severity: "high", first_patched_version: { identifier: patched } } });
+
+test("a Gemfile.lock lists its rubygems gems with every platform's version, and nothing from a git source", () => {
+  const v = gemVersions(GEMLOCK);
+  assert.deepEqual(v.get("addressable"), ["2.9.2"]);
+  assert.deepEqual(v.get("nokogiri"), ["1.18.9-arm64-darwin", "1.18.9-x86_64-linux-gnu"]);
+  assert.equal(v.has("racc"), false); // a requirement line, not a locked gem
+  assert.equal(v.has("forked"), false);
+});
+
+test("an alert on a Gemfile.lock is fixable, and is grouped as a gem lockfile", () => {
+  assert.equal(blocker(gemAlert("addressable", "2.10.0"), GEMLOCK), null);
+  assert.match(blocker(gemAlert("forked", "0.2.0"), GEMLOCK), /not a rubygems gem in Gemfile\.lock/);
+  assert.match(blocker(gemAlert("addressable", "2.10.0"), null), /the lockfile could not be read/);
+  const { fixable, blocked } = plan([gemAlert("addressable", "2.10.0"), gemAlert("addressable", "2.9.3")], () => GEMLOCK);
+  assert.deepEqual(blocked, []);
+  assert.deepEqual(fixable.map((g) => [g.kind, g.dir, g.lockPath, [...g.packages]]), [["gemlock", "", "Gemfile.lock", [["addressable", "2.10.0"]]]]);
+});
+
+test("what bundle lock could not move is named, so it is reported, not dropped", () => {
+  const want = new Map([["addressable", "2.10.0"], ["nokogiri", "1.18.9"]]);
+  assert.deepEqual(stillVulnerableGems(GEMLOCK, want), ["addressable"]);
+  assert.deepEqual(stillVulnerableGems(GEMLOCK.replace("addressable (2.9.2)", "addressable (2.10.0)"), want), []);
+});
+
+test("the PR text says how a Gemfile.lock moved", () => {
+  const { title, body } = prText([{ kind: "gemlock", lockPath: "Gemfile.lock", packages: new Map([["addressable", "2.10.0"]]) }]);
+  assert.match(title, /^fix\(deps\): update addressable for Dependabot alerts \(GEL\)$/);
+  assert.match(body, /bundle lock --update <gems> --conservative/);
+  assert.match(body, /\| `addressable` \| 2\.10\.0 \| `Gemfile\.lock` \|/);
+  assert.doesNotMatch(body, /npm update/);
+});

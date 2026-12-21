@@ -1,7 +1,8 @@
 # Three times a day: fix the open Dependabot alerts of every public flisk-sh repo that a lockfile update can fix (npm package-lock.json,
 # npm update --package-lock-only) or that a range change in a bare package.json can fix (the range raised to the patched version, then
-# bun.lock or package-lock.json regenerated without installing). One PR per repo on the branch gel/dependabot-alert, merged by the
-# merge-green job. Alerts it cannot fix (bundled inside another package, no patch yet, pnpm or yarn) are listed with the reason in the
+# bun.lock or package-lock.json regenerated without installing), or a Ruby Gemfile.lock can fix (bundle lock --update --conservative, no
+# install, no token in its environment). One PR per repo on the branch gel/dependabot-alert, merged by the
+# merge-green job. Alerts it cannot fix (bundled inside another package, no patch yet, pnpm, yarn, NuGet) are listed with the reason in the
 # run log. See scripts/dependabot-alerts.mjs.
 # Needs the flisk-gel App permission "Dependabot alerts: read". Writes with the App token (GEL_APP_ID and GEL_APP_PRIVATE_KEY),
 # or GEL_AUTOFIX_GITHUB_TOKEN while the App is not set up. Kill switch: set the repository variable GEL_PAUSE to 1.
