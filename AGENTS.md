@@ -132,3 +132,7 @@ The same `Open issues` run (`scripts/open-prs.mjs`, `lib/open-prs.mjs`) also wri
 ## Do not check or repair red default branches by hand
 
 The `Red default branches` workflow (hourly; `scripts/red-defaults.mjs`, `lib/red-defaults.mjs`) lists every repository whose default branch GitHub shows red (failed, timed out or cancelled check runs, failed commit statuses) on the `red-defaults` branch, and the cloud tasks "Flisk: fix red default branches" (four shards) open the fixes. A repository whose checks are still running is not counted as fixed. A repository is left to an open pull request only when that one repairs its CI (a `claude/` branch titled `fix(ci)` or named `…-fix-main…`); an ordinary bug fix does not hold it back. `red-defaults.md` there also names what no code change can clear: jobs GitHub does not start because of billing, and SonarCloud on private repositories. The list is turned by 8 every hour so a repository the fixer cannot fix does not starve the others.
+
+## Do not fix Dependabot alerts by hand
+
+The `Fix Dependabot alerts` workflow (`.github/workflows/dependabot-alerts.yml`, `scripts/dependabot-alerts.mjs`, logic in `lib/dependabot-alerts.mjs`) runs three times a day. It moves each vulnerable package in an npm `package-lock.json` to its patched version, one PR per repo on the branch `gel/dependabot-alert`, merged by the merge-green job. The run log lists every alert it cannot fix, with the reason (bundled inside another package, no patch yet, not npm).
