@@ -1,17 +1,17 @@
-# Open pull requests (2026-12-21 05:58 UTC)
+# Open pull requests (2026-12-21 07:23 UTC)
 
-131 pull requests need an agent: 119 from contributors, 7 Dependabot, 1 GEL, 4 ours.
+126 pull requests need an agent: 116 from contributors, 5 Dependabot, 1 GEL, 4 ours.
 
 | Repository | Need an agent | Contributors | Bots | Ours |
 |---|---|---|---|---|
 | flisk-sh/flisk-cli | 26 | 26 | 0 | 0 |
 | flisk-sh/founder | 17 | 17 | 0 | 0 |
-| flisk-sh/fliskos | 12 | 12 | 0 | 0 |
+| flisk-sh/fliskos | 9 | 9 | 0 | 0 |
 | flisk-sh/host | 7 | 7 | 0 | 0 |
 | flisk-sh/learn | 7 | 7 | 0 | 0 |
-| flisk-sh/flisk-person-crud-example | 6 | 4 | 2 | 0 |
 | flisk-sh/chat | 6 | 6 | 0 | 0 |
 | flisk-sh/browser | 6 | 6 | 0 | 0 |
+| flisk-sh/flisk-person-crud-example | 5 | 4 | 1 | 0 |
 | flisk-sh/flisk-import | 4 | 4 | 0 | 0 |
 | flisk-sh/run-my-agents | 4 | 4 | 0 | 0 |
 | flisk-sh/search | 4 | 4 | 0 | 0 |
@@ -28,7 +28,6 @@
 | flisk-sh/flisk-docker-compose-example | 1 | 1 | 0 | 0 |
 | flisk-sh/flisk-auth-queue-email-example | 1 | 1 | 0 | 0 |
 | flisk-sh/command-comparer | 1 | 1 | 0 | 0 |
-| flisk-sh/flisk-template-launch | 1 | 0 | 1 | 0 |
 | flisk-sh/flisk-export | 1 | 1 | 0 | 0 |
 | flisk-sh/scoop-bucket | 1 | 0 | 1 | 0 |
 | flisk-sh/grow | 1 | 1 | 0 | 0 |
