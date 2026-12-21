@@ -1,11 +1,14 @@
-# Red default branches (2026-12-21 11:31 UTC)
+# Red default branches (2026-12-21 12:28 UTC)
 
-19 fixed, 5 still red.
+22 fixed, 2 still red.
 
 ## Fixed
 
 | Repository | Was failing | Red since | Fixed | Pull request |
 |---|---|---|---|---|
+| flisk-sh/flisk-tools | SonarCloud Code Analysis | 2026-12-20 22:15 | 2026-12-21 12:28 | https://github.com/flisk-sh/flisk-tools/pull/147 |
+| flisk-sh/host | SonarCloud Code Analysis | 2026-12-20 22:15 | 2026-12-21 12:28 | https://github.com/flisk-sh/host/pull/169 |
+| flisk-sh/chat | test | 2026-12-21 11:31 | 2026-12-21 12:28 | https://github.com/flisk-sh/chat/pull/1059 |
 | flisk-sh/fliskos | Mac app (cancelled) | 2026-12-21 09:59 | 2026-12-21 11:23 | https://github.com/flisk-sh/fliskos/pull/242 |
 | flisk-sh/studio | Dependabot | 2026-12-21 09:45 | 2026-12-21 11:23 | https://github.com/flisk-sh/studio/pull/72 |
 | flisk-sh/pages | SonarCloud Code Analysis | 2026-12-20 22:15 | 2026-12-21 07:28 | https://github.com/flisk-sh/pages/pull/371 |
@@ -30,8 +33,5 @@
 
 | Repository | Failing | Red since |
 |---|---|---|
-| flisk-sh/flisk-tools | SonarCloud Code Analysis | 2026-12-20 22:15 |
-| flisk-sh/host | SonarCloud Code Analysis | 2026-12-20 22:15 |
-| flisk-sh/code | SonarCloud Code Analysis | 2026-12-20 22:15 |
+| flisk-sh/code | SonarCloud Code Analysis, lint | 2026-12-20 22:15 |
 | flisk-sh/gel | Measure endowment | 2026-12-20 22:37 |
-| flisk-sh/chat | test | 2026-12-21 11:31 |
