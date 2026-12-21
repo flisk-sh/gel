@@ -15,7 +15,7 @@ import { tmpdir } from "node:os";
 import { join, dirname } from "node:path";
 import { fileURLToPath } from "node:url";
 import { isPaused, budget } from "../lib/brakes.mjs";
-import { stuckReasons, stuckTitle, stuckRepos, revertTitle, findIssue, raise, resolve } from "../lib/stuck.mjs";
+import { findingCounts, stuckReasons, stuckTitle, stuckRepos, revertTitle, findIssue, raise, resolve } from "../lib/stuck.mjs";
 import { isRebuildable, isRed, rebuildChangesNothing, isRejected, askAgain } from "../lib/stale-pr.mjs";
 import { redBecauseOfBase } from "../lib/inherited-red.mjs";
 import { readinessLines } from "../lib/pr-body.mjs";
@@ -212,7 +212,7 @@ for (const repo of repos) {
     let report;
     try { report = JSON.parse(sh("node", [join(here, "../bin/gel.mjs"), "fix", FIXER, "--root", dir, "--repo", repo, "--json", "--regenerate"], { env: { ...process.env, GITHUB_REPOSITORY: "" } })); }
     catch (e) { report = JSON.parse(e.stdout || "{}"); }
-    const b = report.before?.[FIXER], a = report.after?.[FIXER];
+    const { b, a } = findingCounts(report, FIXER);
     // a Dockerfile fix merges itself only after GEL built every changed image with it (lib/fix-codescan.mjs)
     const dockerBuild = (f, ctx) => sh("docker", ["build", "-q", "-f", join(dir, f), join(dir, ctx)], { timeout: 900_000 });
     // an image that does not build keeps its old Dockerfile: the rest of the PR still merges
@@ -243,7 +243,7 @@ for (const repo of repos) {
       if (report.error) log(`  error: ${String(report.error).split("\n")[0]}`);
       // stuck on an error: raise the alarm
       const reasons = stuckReasons(report);
-      // nothing to fix mechanically and no red PR waiting: an old alarm is over (b is unknown when the fixer crashed)
+      // nothing to fix mechanically and no red PR waiting: an old alarm is over (b is undefined only when the fixer crashed)
       if (reasons.length || ((!rebuild || redo) && b !== undefined)) alarm(repo, reasons, ` (${b} -> ${a} findings)`);
       // the reviewer said no, and today's rules have nothing better to offer: take the PR back
       if ((redo || rebuild) && !dry && !reasons.length) { sh("gh", ["pr", "close", existing, "--delete-branch", "--comment", "GEL's current rules no longer make this change, so GEL closes it."]); log(`  closed ${existing}: rejected, and nothing left to change`); }
