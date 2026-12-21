@@ -1,13 +1,13 @@
-# Open issues (2026-12-21 19:11 UTC)
+# Open issues (2026-12-21 19:20 UTC)
 
-1145 open issues in 99 repositories; 387 are in the queues below (at most 20 each).
+1146 open issues in 100 repositories; 388 are in the queues below (at most 20 each).
 
 | Repository | Open | In queue | Taken by an open PR | Hunts to close |
 |---|---|---|---|---|
 | flisk-sh/code | 207 | 20 | 0 | 0 |
 | flisk-sh/browser | 175 | 20 | 0 | 0 |
 | flisk-sh/flisk-cli | 166 | 20 | 0 | 0 |
-| flisk-sh/chat | 144 | 20 | 1 | 0 |
+| flisk-sh/chat | 143 | 20 | 0 | 0 |
 | flisk-sh/founder | 38 | 20 | 0 | 0 |
 | flisk-sh/run-my-agents | 36 | 20 | 0 | 0 |
 | flisk-sh/grow | 20 | 12 | 0 | 0 |
@@ -61,6 +61,7 @@
 | flisk-sh/flisk-template-adonisjs | 2 | 1 | 0 | 0 |
 | flisk-sh/flisk-template-analog | 2 | 1 | 0 | 0 |
 | flisk-sh/flisk-stack | 2 | 1 | 0 | 0 |
+| flisk-sh/helpdock | 2 | 1 | 0 | 0 |
 | flisk-sh/command-comparer | 2 | 1 | 0 | 0 |
 | flisk-sh/flisk-template-launch | 2 | 1 | 0 | 0 |
 | flisk-sh/live-preview | 2 | 1 | 0 | 0 |
