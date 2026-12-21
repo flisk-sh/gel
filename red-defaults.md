@@ -1,6 +1,6 @@
-# Red default branches (2026-12-21 01:18 UTC)
+# Red default branches (2026-12-21 07:28 UTC)
 
-12 fixed, 11 still red, 9 red from the SonarCloud plan.
+19 fixed, 4 still red, 9 red from the SonarCloud plan.
 
 ## Blocked by GitHub billing (only the account owner can clear this: no code change helps)
 
@@ -22,6 +22,13 @@
 
 | Repository | Was failing | Red since | Fixed | Pull request |
 |---|---|---|---|---|
+| flisk-sh/fliskos | release-gate / Release gate | 2026-12-21 01:18 | 2026-12-21 07:28 | https://github.com/flisk-sh/fliskos/pull/242 |
+| flisk-sh/pages | SonarCloud Code Analysis | 2026-12-20 22:15 | 2026-12-21 07:28 | https://github.com/flisk-sh/pages/pull/371 |
+| flisk-sh/cogito | SonarCloud Code Analysis | 2026-12-20 22:15 | 2026-12-21 07:28 | https://github.com/flisk-sh/cogito/pull/21 |
+| flisk-sh/connectors | SonarCloud Code Analysis | 2026-12-20 22:15 | 2026-12-21 07:28 | https://github.com/flisk-sh/connectors/pull/332 |
+| flisk-sh/videos | SonarCloud Code Analysis | 2026-12-20 22:15 | 2026-12-21 07:28 | https://github.com/flisk-sh/videos/pull/25 |
+| flisk-sh/md2html | Dependabot | 2026-12-21 01:08 | 2026-12-21 07:28 | https://github.com/flisk-sh/md2html/pull/39 |
+| flisk-sh/founder | deploy, check | 2026-12-21 01:08 | 2026-12-21 07:28 | https://github.com/flisk-sh/founder/pull/174 |
 | flisk-sh/bot | SonarCloud Code Analysis, deploy / Deploy | 2026-12-20 22:15 | 2026-12-21 01:18 | https://github.com/flisk-sh/bot/pull/61 |
 | flisk-sh/run-my-agents | Mac app compiles, Board, Web, deploy / Deploy | 2026-12-20 22:15 | 2026-12-21 01:08 | https://github.com/flisk-sh/run-my-agents/pull/489 |
 | flisk-sh/failedci2claude | SonarCloud Code Analysis | 2026-12-20 22:15 | 2026-12-21 01:08 | https://github.com/flisk-sh/failedci2claude/pull/30 |
@@ -39,14 +46,7 @@
 
 | Repository | Failing | Red since |
 |---|---|---|
-| flisk-sh/pages | SonarCloud Code Analysis | 2026-12-20 22:15 |
 | flisk-sh/flisk-tools | SonarCloud Code Analysis | 2026-12-20 22:15 |
 | flisk-sh/host | SonarCloud Code Analysis | 2026-12-20 22:15 |
-| flisk-sh/cogito | SonarCloud Code Analysis | 2026-12-20 22:15 |
-| flisk-sh/connectors | SonarCloud Code Analysis | 2026-12-20 22:15 |
-| flisk-sh/videos | SonarCloud Code Analysis | 2026-12-20 22:15 |
 | flisk-sh/code | SonarCloud Code Analysis | 2026-12-20 22:15 |
 | flisk-sh/gel | SonarCloud Code Analysis | 2026-12-20 22:37 |
-| flisk-sh/md2html | Dependabot | 2026-12-21 01:08 |
-| flisk-sh/founder | deploy, check | 2026-12-21 01:08 |
-| flisk-sh/fliskos | release-gate / Release gate | 2026-12-21 01:18 |
