@@ -2,7 +2,7 @@
 // Squash merges agent pull requests (branch claude/*, by --author) and GEL's org pull requests (ORG_JOBS) across --org once every check passed, so nobody has to
 // click merge. Dry run unless --apply. Stays while a pull request's checks run, up to --wait minutes.
 // The rules are lib/merge-green.mjs. Why a job and not `gh pr merge --auto`: docs/adr/0006. Pin bumps: docs/adr/0014.
-import { verdict, requiredOnly, newest, backlogStep, capped, readStatuses, retryDue, cannotPass, RETRY, ORG_JOBS, SINCE, BACKLOG, DEPENDABOT } from "../lib/merge-green.mjs";
+import { verdict, requiredOnly, newest, backlogStep, capped, readStatuses, retryDue, cannotPass, RETRY, ORG_PREFIX, SINCE, BACKLOG, DEPENDABOT } from "../lib/merge-green.mjs";
 import { orgGh } from "../lib/org-pr.mjs";
 
 const argv = process.argv.slice(2);
@@ -43,7 +43,9 @@ async function withoutImpossible(repo, runs) {
 async function pass() {
   const search = (...a) => JSON.parse(gh("search", "prs", "--owner", org, "--state", "open", "--limit", "200", "--json", "url,repository", ...a));
   const found = [...search("--author", author, "--created", `>=${SINCE}`), ...search("--author", author, "--created", `<${SINCE}`), ...search("--author", DEPENDABOT)];
-  for (const branch of ORG_JOBS) found.push(...search("--head", branch));
+  // `head:` matches a prefix, so one search finds every org job's branch; verdict() skips the other gel/* branches. One search
+  // per branch was 16 a pass, and two passes in a minute broke GitHub's limit of 30 searches a minute.
+  found.push(...search("--head", ORG_PREFIX));
   for (const url of BACKLOG) found.push({ url, repository: { name: url.split("/")[4] } });
   let waiting = 0;
   for (const { url, repository } of new Map(found.map((p) => [p.url, p])).values()) {
