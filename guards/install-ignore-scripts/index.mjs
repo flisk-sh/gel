@@ -40,7 +40,7 @@ export function hitsFor(file, text) {
     // Each command on the line on its own: `bun install --ignore-scripts || bun install` still runs scripts when the
     // first install fails, and SonarCloud flags the fallback.
     for (const part of line.split(/\|\||&&|;/)) {
-      if (INSTALL.test(part) && !/--ignore-scripts/.test(part) && !GLOBAL.test(part)) {
+      if (INSTALL.test(part) && !/--ignore-scripts|YARN_ENABLE_SCRIPTS=(?:false|0)/.test(part) && !GLOBAL.test(part)) {
         out.push({ file, line: i + 1, message: `install runs dependency scripts, add --ignore-scripts (S6505): ${part.trim().replace(/^-\s*(run:\s*)?|^run:\s*/, "").slice(0, 80)}` });
       }
     }
