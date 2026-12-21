@@ -58,7 +58,8 @@ jobs:
           for f in open-issues.json open-issues.md open-prs.json open-prs.md; do
             cur=$(gh api "repos/$REPO/contents/$f?ref=open-issues" --jq .sha 2>/dev/null || true)
             [ "$cur" = "$(git hash-object "$f")" ] && continue
-            # the file goes in on stdin: open-prs.json is too big for an argument
-            jq -n --arg m "chore: open issues" --arg c "$(base64 -w0 "$f")" --arg s "$cur" '{message:$m,content:$c,branch:"open-issues"} + (if $s == "" then {} else {sha:$s} end)' \
+            # the content goes through pipes only: open-prs.json is too big for an argument, of gh or of jq
+            base64 -w0 "$f" \
+              | jq -Rs --arg m "chore: open issues" --arg s "$cur" '{message:$m,content:.,branch:"open-issues"} + (if $s == "" then {} else {sha:$s} end)' \
               | gh api -X PUT "repos/$REPO/contents/$f" --input - >/dev/null
           done
