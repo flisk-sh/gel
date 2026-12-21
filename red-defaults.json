@@ -1,6 +1,39 @@
 {
-  "at": "2026-12-21T12:28:18.369Z",
-  "red": [],
+  "at": "2026-12-21T13:21:29.764Z",
+  "red": [
+    {
+      "repo": "flisk-sh/readme-score",
+      "branch": "main",
+      "private": false,
+      "failing": [
+        "gel / GEL guards (cancelled)"
+      ]
+    },
+    {
+      "repo": "flisk-sh/chat",
+      "branch": "main",
+      "private": false,
+      "failing": [
+        "measure / Measure north star"
+      ]
+    },
+    {
+      "repo": "flisk-sh/traces",
+      "branch": "main",
+      "private": false,
+      "failing": [
+        "deploy / Deploy"
+      ]
+    },
+    {
+      "repo": "flisk-sh/flisk-cli",
+      "branch": "main",
+      "private": false,
+      "failing": [
+        "Update fork CI approval notice (cancelled)"
+      ]
+    }
+  ],
   "blocked": [],
   "sonar": [],
   "history": {
@@ -167,12 +200,10 @@
       "fixedAt": "2026-12-21T00:40:49.517Z"
     },
     "flisk-sh/chat": {
-      "since": "2026-12-21T11:31:29.050Z",
+      "since": "2026-12-21T13:21:29.764Z",
       "failing": [
-        "test"
-      ],
-      "fixedAt": "2026-12-21T12:28:18.369Z",
-      "pr": "https://github.com/flisk-sh/chat/pull/1059"
+        "measure / Measure north star"
+      ]
     },
     "flisk-sh/md2html": {
       "since": "2026-12-21T01:08:46.531Z",
@@ -198,6 +229,24 @@
       ],
       "fixedAt": "2026-12-21T11:23:36.439Z",
       "pr": "https://github.com/flisk-sh/studio/pull/72"
+    },
+    "flisk-sh/readme-score": {
+      "since": "2026-12-21T13:21:29.764Z",
+      "failing": [
+        "gel / GEL guards (cancelled)"
+      ]
+    },
+    "flisk-sh/traces": {
+      "since": "2026-12-21T13:21:29.764Z",
+      "failing": [
+        "deploy / Deploy"
+      ]
+    },
+    "flisk-sh/flisk-cli": {
+      "since": "2026-12-21T13:21:29.764Z",
+      "failing": [
+        "Update fork CI approval notice (cancelled)"
+      ]
     }
   }
 }
