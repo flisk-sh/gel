@@ -65,7 +65,7 @@ The `Merge green agent PRs` workflow (`.github/workflows/merge-green.yml`, `scri
 It also merges the fleet jobs' pull requests (`FLEET` in `lib/merge-green.mjs`). A fleet job never arms `gh pr merge --auto`, and never force-updates a branch with a hand commit on it (`heldByHand` in `lib/fleet-pr.mjs`); `tests/fleet-pr.test.mjs` fails a job that does either.
 
 - A pull request that needs a person's decision is opened as a **draft**, or labelled `hold`.
-- It never merges `secrets`, or a pull request from a fork. It does merge `gel` and `.github`. An agent opens the pull request and leaves the merge to this job.
+- It never merges `secrets` or `ship` (`NO_APP_MERGE`: ship's ruleset `main: trusted people only` refuses the App, fleet pull requests included), or a pull request from a fork. It does merge `gel` and `.github`. An agent opens the pull request and leaves the merge to this job.
 - To merge at once instead of waiting for the schedule: `gh workflow run "Merge green agent PRs" -R flisk-sh/gel`.
 - `GEL_PAUSE` set to `1` stops it, as for the other fleet jobs.
 
