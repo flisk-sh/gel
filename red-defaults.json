@@ -1,49 +1,16 @@
 {
-  "at": "2026-12-20T22:59:13.467Z",
+  "at": "2026-12-21T00:40:49.517Z",
   "red": [
-    {
-      "repo": "flisk-sh/flisk-cli-extensions",
-      "branch": "main",
-      "private": true,
-      "failing": [
-        "release"
-      ]
-    },
     {
       "repo": "flisk-sh/fliskos",
       "branch": "main",
       "private": false,
       "failing": [
-        "SonarCloud Code Analysis",
         "release-gate / Release gate"
       ]
     },
     {
-      "repo": "flisk-sh/flisk-service-definitions",
-      "branch": "main",
-      "private": false,
-      "failing": [
-        "SonarCloud Code Analysis"
-      ]
-    },
-    {
-      "repo": "flisk-sh/flisk-template-launch",
-      "branch": "main",
-      "private": false,
-      "failing": [
-        "Dependabot"
-      ]
-    },
-    {
       "repo": "flisk-sh/pages",
-      "branch": "main",
-      "private": false,
-      "failing": [
-        "SonarCloud Code Analysis"
-      ]
-    },
-    {
-      "repo": "flisk-sh/flisk-marketplaces",
       "branch": "main",
       "private": false,
       "failing": [
@@ -59,14 +26,6 @@
       ]
     },
     {
-      "repo": "flisk-sh/flisk-model",
-      "branch": "main",
-      "private": false,
-      "failing": [
-        "gel / GEL guards"
-      ]
-    },
-    {
       "repo": "flisk-sh/run-my-agents",
       "branch": "main",
       "private": false,
@@ -78,25 +37,15 @@
       ]
     },
     {
-      "repo": "flisk-sh/fleet",
-      "branch": "main",
-      "private": false,
-      "failing": [
-        "deploy / Deploy",
-        "Worker bundle",
-        "Test"
-      ]
-    },
-    {
-      "repo": "flisk-sh/chat",
-      "branch": "main",
-      "private": false,
-      "failing": [
-        "Dependabot"
-      ]
-    },
-    {
       "repo": "flisk-sh/host",
+      "branch": "main",
+      "private": false,
+      "failing": [
+        "SonarCloud Code Analysis"
+      ]
+    },
+    {
+      "repo": "flisk-sh/gel",
       "branch": "main",
       "private": false,
       "failing": [
@@ -151,14 +100,6 @@
       "failing": [
         "SonarCloud Code Analysis"
       ]
-    },
-    {
-      "repo": "flisk-sh/secrets",
-      "branch": "main",
-      "private": false,
-      "failing": [
-        "SonarCloud Code Analysis"
-      ]
     }
   ],
   "blocked": [
@@ -174,7 +115,9 @@
       "since": "2026-12-20T22:15:43.582Z",
       "failing": [
         "release"
-      ]
+      ],
+      "fixedAt": "2026-12-21T00:40:49.517Z",
+      "pr": "https://github.com/flisk-sh/flisk-cli-extensions/pull/13"
     },
     "flisk-sh/flisk-ecommerce-example": {
       "since": "2026-12-20T22:15:43.582Z",
@@ -187,7 +130,6 @@
     "flisk-sh/fliskos": {
       "since": "2026-12-20T22:15:43.582Z",
       "failing": [
-        "SonarCloud Code Analysis",
         "release-gate / Release gate"
       ]
     },
@@ -195,13 +137,17 @@
       "since": "2026-12-20T22:15:43.582Z",
       "failing": [
         "SonarCloud Code Analysis"
-      ]
+      ],
+      "fixedAt": "2026-12-21T00:40:49.517Z",
+      "pr": "https://github.com/flisk-sh/flisk-service-definitions/pull/36"
     },
     "flisk-sh/flisk-template-launch": {
       "since": "2026-12-20T22:15:43.582Z",
       "failing": [
         "Dependabot"
-      ]
+      ],
+      "fixedAt": "2026-12-21T00:40:49.517Z",
+      "pr": "https://github.com/flisk-sh/flisk-template-launch/pull/30"
     },
     "flisk-sh/pages": {
       "since": "2026-12-20T22:15:43.582Z",
@@ -213,7 +159,9 @@
       "since": "2026-12-20T22:15:43.582Z",
       "failing": [
         "SonarCloud Code Analysis"
-      ]
+      ],
+      "fixedAt": "2026-12-21T00:40:49.517Z",
+      "pr": "https://github.com/flisk-sh/flisk-marketplaces/pull/95"
     },
     "flisk-sh/flisk-tools": {
       "since": "2026-12-20T22:15:43.582Z",
@@ -225,7 +173,9 @@
       "since": "2026-12-20T22:15:43.582Z",
       "failing": [
         "gel / GEL guards"
-      ]
+      ],
+      "fixedAt": "2026-12-21T00:40:49.517Z",
+      "pr": "https://github.com/flisk-sh/flisk-model/pull/60"
     },
     "flisk-sh/run-my-agents": {
       "since": "2026-12-20T22:15:43.582Z",
@@ -291,19 +241,23 @@
         "deploy / Deploy",
         "Worker bundle",
         "Test"
-      ]
+      ],
+      "fixedAt": "2026-12-21T00:40:49.517Z",
+      "pr": "https://github.com/flisk-sh/fleet/pull/226"
     },
     "flisk-sh/secrets": {
       "since": "2026-12-20T22:37:12.938Z",
       "failing": [
         "SonarCloud Code Analysis"
-      ]
+      ],
+      "fixedAt": "2026-12-21T00:40:49.517Z"
     },
     "flisk-sh/chat": {
       "since": "2026-12-20T22:43:42.562Z",
       "failing": [
         "Dependabot"
-      ]
+      ],
+      "fixedAt": "2026-12-21T00:40:49.517Z"
     }
   }
 }
