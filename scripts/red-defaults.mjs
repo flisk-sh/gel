@@ -1,8 +1,8 @@
 #!/usr/bin/env node
 // Writes the repositories of --org whose default branch has a failed check, with the failing names, as JSON on stdout.
-// The cloud task "fix red default branches" reads it. A repository with an open claude/ `fix(` pull request is left out.
+// The cloud task "fix red default branches" reads it. A repository with an open CI repair pull request is left out (isCiRepair).
 import { readFileSync } from "node:fs";
-import { redRuns, billingBlocked, sonarBlocked, running, rotate, updateHistory, reportMarkdown } from "../lib/red-defaults.mjs";
+import { redRuns, isCiRepair, billingBlocked, sonarBlocked, running, rotate, updateHistory, reportMarkdown } from "../lib/red-defaults.mjs";
 import { newest } from "../lib/merge-green.mjs";
 import { fleetGh } from "../lib/fleet-pr.mjs";
 
@@ -26,7 +26,7 @@ for (const r of repos.filter((x) => !only || only.includes(x.name))) {
     if (stuck.length || running(runs, statuses)) held.add(`${org}/${r.name}`);
     const failing = redRuns(runs, { isPrivate: r.private, statuses });
     if (!failing.length) continue;
-    const open = api(`repos/${org}/${r.name}/pulls?state=open&per_page=100`).filter((p) => p.head.ref.startsWith("claude/") && /^fix(\(|:)/.test(p.title));
+    const open = api(`repos/${org}/${r.name}/pulls?state=open&per_page=100`).filter(isCiRepair);
     everRed.push({ repo: `${org}/${r.name}`, failing });
     if (!open.length) red.push({ repo: `${org}/${r.name}`, branch: r.branch, private: r.private, failing });
   } catch (e) { held.add(`${org}/${r.name}`); console.error(`skip ${r.name} ${firstLine(e)}`); }
