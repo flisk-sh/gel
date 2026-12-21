@@ -3,11 +3,12 @@
 # repositories to its session and opens a fix pull request in each; the merge job merges it. A red default branch also
 # keeps the merge job from merging the old backlog into that repository (lib/merge-green.mjs backlogStep).
 # red-defaults.md on that branch is the report: which red repositories were fixed, which still are, with the fix PR.
+# It runs every hour and lists everything GitHub shows red on the head commit, cancelled runs and commit statuses too.
 # Kill switch: set the repository variable GEL_PAUSE to 1.
 name: Red default branches
 on:
   schedule:
-    - cron: "50 */3 * * *"
+    - cron: "50 * * * *"
   workflow_dispatch:
 permissions:
   contents: read

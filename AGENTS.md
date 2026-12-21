@@ -128,3 +128,7 @@ The same `Open issues` run (`scripts/open-prs.mjs`, `lib/open-prs.mjs`) also wri
 
 - Contributor PRs are merged with a merge commit (their commits stay theirs; never a squash) only when every check passed, the diff is small and touches no workflow, dependency, lock file, install script or credential, and an agent read all of it as data. Otherwise the task asks the contributor once (the comment carries `<!-- pr-agent: asked -->`) and closes the pull request with thanks after 14 days without a new commit.
 - To keep a pull request out of this, label it `hold`.
+
+## Do not check or repair red default branches by hand
+
+The `Red default branches` workflow (hourly; `scripts/red-defaults.mjs`, `lib/red-defaults.mjs`) lists every repository whose default branch GitHub shows red (failed, timed out or cancelled check runs, failed commit statuses) on the `red-defaults` branch, and the cloud tasks "Flisk: fix red default branches" (four shards) open the fixes. `red-defaults.md` there also names what no code change can clear: jobs GitHub does not start because of billing, and SonarCloud on private repositories. The list is turned by 8 every hour so a repository the fixer cannot fix does not starve the others.

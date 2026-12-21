@@ -12,8 +12,12 @@ test("only the newest run of a name counts", () => {
   assert.deepEqual(redRuns([run("ci", "failure"), run("ci", "success", { started_at: "2026-12-20T11:00:00Z" })], { isPrivate: false }), []);
 });
 
-test("cancelled, skipped and unfinished runs are not red", () => {
-  assert.deepEqual(redRuns([run("a", "cancelled"), run("b", "skipped"), { name: "c", status: "in_progress", conclusion: null }], { isPrivate: false }), []);
+test("a cancelled run is red and named so; skipped and unfinished runs are not red", () => {
+  assert.deepEqual(redRuns([run("a", "cancelled"), run("b", "skipped"), { name: "c", status: "in_progress", conclusion: null }], { isPrivate: false }), ["a (cancelled)"]);
+});
+
+test("a failed commit status is red, a pending one is not", () => {
+  assert.deepEqual(redRuns([], { isPrivate: false, statuses: [{ context: "render", state: "error" }, { context: "x", state: "pending" }] }), ["render"]);
 });
 
 test("a check that never started (billing) and SonarCloud on a private repository are not red", () => {
@@ -56,4 +60,31 @@ test("a job GitHub never started because of billing is blocked, not red", () => 
 
 test("the report names the repositories blocked by billing", () => {
   assert.match(reportMarkdown({}, "2026-12-20T14:00:00Z", [{ repo: "o/x", checks: ["build-test"] }]), /Blocked by GitHub billing[\s\S]*o\/x: build-test/);
+});
+
+import { noPlanRuns, running, rotate } from "../lib/red-defaults.mjs";
+
+test("a cancelled SonarCloud run on a private repository is reported as blocked, not handed to the fixer", () => {
+  const sonar = run("SonarCloud Code Analysis", "cancelled", { app: { slug: "sonarqubecloud" } });
+  assert.deepEqual(redRuns([sonar], { isPrivate: true }), []);
+  assert.deepEqual(noPlanRuns([sonar], { isPrivate: true }), ["SonarCloud Code Analysis"]);
+  assert.deepEqual(noPlanRuns([sonar], { isPrivate: false }), []);
+  assert.match(reportMarkdown({}, "2026-12-20T14:00:00Z", [{ repo: "o/p", checks: ["SonarCloud Code Analysis"], why: "private-sonar" }]), /no plan covers them[\s\S]*o\/p: SonarCloud/);
+});
+
+test("a repository whose checks are still running is not marked fixed", () => {
+  assert.equal(running([{ name: "ci", status: "in_progress", conclusion: null }]), true);
+  assert.equal(running([run("ci", "success")], [{ state: "pending" }]), true);
+  assert.equal(running([run("ci", "success")], [{ state: "success" }]), false);
+  const h = updateHistory({ "o/a": { since: "2026-12-20T10:00:00Z", failing: ["ci"] } }, [], "2026-12-20T11:00:00Z", undefined, new Set(["o/a"]));
+  assert.equal(h["o/a"].fixedAt, undefined);
+});
+
+test("over the hours every repository reaches the front of a shard", () => {
+  for (const n of [1, 5, 12, 13, 20, 24]) {
+    const list = Array.from({ length: n }, (_, i) => i);
+    const handled = new Set();
+    for (let hour = 0; hour < 48; hour++) for (const x of rotate(list, new Date(hour * 3_600_000).toISOString()).slice(0, 8)) handled.add(x);
+    assert.equal(handled.size, n, `${n} repositories`);
+  }
 });
