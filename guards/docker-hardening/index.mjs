@@ -1,6 +1,6 @@
 // No node imports here: this file also runs in a browser. `read(file)` returns the file text or null.
 //
-// Mirrors SonarCloud docker:S6505 (install scripts), S8543 (unpinned npx/bunx), S6470 (recursive or glob COPY) and
+// Mirrors SonarCloud docker:S6505 (install scripts, and `npx --yes`), S8543 (unpinned npx/bunx), S6470 (recursive or glob COPY) and
 // S6471 (the image runs as root). Checks Dockerfiles. Its own guard so repos that block install-ignore-scripts are not
 // made stricter by a pin bump.
 // Existing hits are frozen in docs/gel.json as "docker_hardening": {"baseline": {"<file>": <count>}}.
@@ -42,6 +42,8 @@ export function hitsFor(file, text) {
     if (kw === "RUN") {
       for (const cmd of rest.split(/&&|;|\|\|/)) if (INSTALL.test(cmd) && !/--ignore-scripts/.test(cmd)) out.push({ file, line, message: `install runs dependency scripts, add --ignore-scripts (S6505): ${cmd.trim().slice(0, 80)}` });
       for (const cmd of rest.split(/&&|;|\|\|/)) if (INSTALL.test(cmd) && !FROZEN.test(cmd) && !ADDS.test(cmd)) out.push({ file, line, message: `install without a frozen lockfile, use npm ci or --frozen-lockfile (S8543): ${cmd.trim().slice(0, 80)}` });
+      // `npx --yes` installs the package on demand and runs its lifecycle scripts, pinned or not (S6505)
+      for (const cmd of rest.split(/&&|;|\|\|/)) if (/(?:^|[\s(])npx\s/.test(cmd) && /\s(?:--yes|-y)(?=\s|$)/.test(cmd) && !/--ignore-scripts/.test(cmd)) out.push({ file, line, message: `\`npx --yes\` installs on demand and runs lifecycle scripts: install the tool with --ignore-scripts first (S6505): ${cmd.trim().slice(0, 80)}` });
       const m = RUNNER.exec(rest);
       if (m && !/--no-install/.test(m[1]) && !m[2].replace(/^@/, "").includes("@") && !m[2].startsWith("$")) out.push({ file, line, message: `unpinned "${m[2]}" run at build: pin it as ${m[2]}@<version> (S8543)` });
     }
