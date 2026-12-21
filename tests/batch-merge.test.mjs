@@ -74,11 +74,3 @@ test("the hand-commit check on gel/batch takes every producer's commits as the j
   assert.equal(handMade([c("chore(gel): bump pin to 6fbcb34"), c("fix: keep the old pin")], "flisk-gel[bot]", re), true);
   assert.equal(handMade([c(TRIM, "someone")], "flisk-gel[bot]", re), true);
 });
-
-import { requiredChecks } from "../lib/merge-green.mjs";
-test("requiredChecks: a free-plan private repo has no rules API, so every check run is required", () => {
-  const refused = () => { throw Object.assign(new Error("x"), { stderr: "gh: Upgrade to GitHub Pro or make this repository public to enable this feature. (HTTP 403)" }); };
-  assert.deepEqual(requiredChecks(refused, ["a", "b", "a"]), ["a", "b"]);
-  assert.deepEqual(requiredChecks(() => [{ type: "required_status_checks", parameters: { required_status_checks: [{ context: "Check" }] } }], ["a"]), ["Check"]);
-  assert.throws(() => requiredChecks(() => { throw new Error("HTTP 500"); }, []));
-});

@@ -60,7 +60,7 @@ async function pass() {
       const readStatus = () => api(`repos/${repo}/commits/${pr.headRefOid}/status?per_page=100`);
       const { statuses } = readStatuses(readStatus, process.env.STATUS_TOKEN && (() => withToken(process.env.STATUS_TOKEN, readStatus)), () => { console.log(`note  ${url} commit statuses are not readable with either token: decided on check runs alone`); return { statuses: [] }; });
       // a pin bump, or a gel/batch PR of gelOnly producers, waits for the required checks alone (docs/adr/0014); GitHub still enforces them at merge
-      const required = requiredOnly(pr) ? requiredChecks(() => api(`repos/${repo}/rules/branches/${baseOf(repo)}`), checks.check_runs.map((r) => r.name)) : [];
+      const required = requiredOnly(pr) ? requiredChecks(() => api(`repos/${repo}/rules/branches/${baseOf(repo)}`)) : [];
       let v = verdict({ pr, repo: name, base: baseOf(repo), runs: await withoutImpossible(repo, checks.check_runs), statuses, required });
       const old = v.backlog;
       if (old) {
