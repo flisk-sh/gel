@@ -8,7 +8,7 @@ it?** What that thing is depends on the product, so a repo picks how it is check
 | chat | saved chats | a visit of the landing page, and the count from analytics |
 | pages | pages by visitors | a count from the repo's branches |
 | web app with an input | what is typed | a visit of the landing page |
-| MCP server | MCP calls | a count, once the server records its calls (link-preview does) |
+| MCP server | MCP calls | a count, once the server records its calls (the hosted flisk-sh servers do) |
 
 ## The visit
 

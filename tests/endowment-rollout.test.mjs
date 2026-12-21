@@ -41,7 +41,7 @@ const plan = (change, pilot = chat) => planPilot(pilot, world(change));
 const ready = () => ({ [CONFIG]: chatCfg, [GEL_CI]: gelYml });
 
 test("each pilot says what a visitor gets: a visit, a count, or both", () => {
-  assert.deepEqual(pilots.map((p) => [p.repo.split("/")[1], Boolean(p.endowment.url), p.endowment.unit]), [["chat", true, "saved chats"], ["grow", true, undefined], ["founder", true, undefined], ["pages", false, "pages by visitors"], ["link-preview", false, "MCP tool calls"]]);
+  assert.deepEqual(pilots.map((p) => [p.repo.split("/")[1], Boolean(p.endowment.url), p.endowment.unit]), [["chat", true, "saved chats"], ["grow", true, undefined], ["founder", true, undefined], ["pages", false, "pages by visitors"], ["link-preview", false, "MCP tool calls"], ["maps", false, "MCP tool calls"], ["search", false, "MCP tool calls"], ["fleet", false, "MCP tool calls"], ["analytics", false, "MCP tool calls"], ["jobs", false, "MCP tool calls"], ["citable", false, "MCP tool calls"], ["readme-score", false, "MCP tool calls"], ["run-my-agents", false, "MCP tool calls"], ["flisk-tools", false, "MCP tool calls"]]);
 });
 
 test("link-preview is counted through a public link, with no secret", () => {
@@ -244,4 +244,11 @@ test("the pin bump job moves the caller this job wrote, so nobody has to", () =>
   const caller = JSON.parse(calls.find(([a]) => a.includes("git/trees --input"))[1]).tree.find((f) => f.path === CALLER).content;
   // gel.yml was already on the target: the caller alone being behind is reason enough, and uses and gel_ref move together
   assert.equal(caller, callerWorkflow(NEW, undefined, "FLISK_ANALYTICS_KEY"));
+});
+
+test("every MCP server pilot is counted through its own public link, with no secret", () => {
+  for (const p of pilots.filter((x) => x.endowment.unit === "MCP tool calls")) {
+    assert.equal(p.measure_secret, undefined);
+    assert.match(p.endowment.count, /^https:\/\/[a-z-]+\.flisk\.si\/api\/count$/);
+  }
 });
