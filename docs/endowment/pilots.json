@@ -12,6 +12,15 @@
     { "repo": "flisk-sh/grow", "endowment": { "url": "https://grow.flisk.si/" } },
     { "repo": "flisk-sh/founder", "endowment": { "url": "https://founder.flisk.si/" } },
     { "repo": "flisk-sh/pages", "endowment": { "unit": "pages by visitors", "count": "node scripts/endowment-count.mjs" } },
-    { "repo": "flisk-sh/link-preview", "endowment": { "unit": "MCP tool calls", "count": "https://link-preview.flisk.si/api/count" } }
+    { "repo": "flisk-sh/link-preview", "endowment": { "unit": "MCP tool calls", "count": "https://link-preview.flisk.si/api/count" } },
+    { "repo": "flisk-sh/maps", "endowment": { "unit": "MCP tool calls", "count": "https://maps.flisk.si/api/count" } },
+    { "repo": "flisk-sh/search", "endowment": { "unit": "MCP tool calls", "count": "https://search.flisk.si/api/count" } },
+    { "repo": "flisk-sh/fleet", "endowment": { "unit": "MCP tool calls", "count": "https://fleet.flisk.si/api/count" } },
+    { "repo": "flisk-sh/analytics", "endowment": { "unit": "MCP tool calls", "count": "https://analytics.flisk.si/api/count" } },
+    { "repo": "flisk-sh/jobs", "endowment": { "unit": "MCP tool calls", "count": "https://jobs.flisk.si/api/count" } },
+    { "repo": "flisk-sh/citable", "endowment": { "unit": "MCP tool calls", "count": "https://citable.flisk.si/api/count" } },
+    { "repo": "flisk-sh/readme-score", "endowment": { "unit": "MCP tool calls", "count": "https://readme.flisk.si/api/count" } },
+    { "repo": "flisk-sh/run-my-agents", "endowment": { "unit": "MCP tool calls", "count": "https://run-my-agents.flisk.si/api/count" } },
+    { "repo": "flisk-sh/flisk-tools", "endowment": { "unit": "MCP tool calls", "count": "https://tools.flisk.si/api/count" } }
   ]
 }

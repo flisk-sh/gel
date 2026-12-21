@@ -10,7 +10,7 @@ waited for a rate-limited model).
 
 ## Decision
 
-The fixer declares a server from its wrangler custom domain, only when a live probe of it passes. It answers
+The fixer declares a server from its wrangler custom domain (or a zone route covering `/mcp`, as `[[routes]]` tables or inline tables), only when a live probe of it passes. It answers
 `server/discover` with the server's own `initialize` reply. It titles a tool from its name. `docs/gel.json` joins
 the files an MCP fix may touch. A repo with the guard "off" is left alone.
 

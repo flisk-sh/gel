@@ -4,7 +4,8 @@ import assert from "node:assert/strict";
 import { titlesRe, madeBy, pickProducers, overlay, planRepo, finalFiles, sameFiles, prTitle, prBody, allGelOnly, carries, BRANCH } from "../lib/fleet/batch.mjs";
 import { PRODUCERS } from "../lib/fleet/index.mjs";
 import ciTrim, { trim, TITLE } from "../lib/fleet/ci-trim.mjs";
-import pin, { gateVerdict } from "../lib/fleet/pin.mjs";
+import pin, { gateVerdict, sharedCopies } from "../lib/fleet/pin.mjs";
+import { copyOf } from "../lib/shared-files.mjs";
 import { FLEET } from "../lib/merge-green.mjs";
 
 const P = (name, over = {}) => ({ name, title: `chore(gel): ${name}`, gelOnly: true, due: () => true, plan: () => ({ skip: "x" }), ...over });
@@ -144,4 +145,16 @@ test("the pin waits for gel's own checks on the target", () => {
   assert.equal(gateVerdict([r("selftest", "failure"), r("gel / GEL guards", "success")]), "red (selftest)");
   // the newest run of a name counts
   assert.equal(gateVerdict([r("selftest", "failure", "completed", "2026-12-21T09:00:00Z"), r("selftest", "success"), r("gel / GEL guards", "success")]), "green");
+});
+
+test("the pin brings a stale shared copy to the target's source, as Bump GEL pins does (#440)", () => {
+  const sharedAt = { "mcp-counter.ts": "export const v = 2;\n" };
+  const files = { "src/mcp-counter.ts": copyOf("mcp-counter.ts", "export const v = 1;\n"), "lib/mcp-counter.ts": copyOf("mcp-counter.ts", "export const v = 2;\n"), "other/mcp-counter.ts": "no marker\n" };
+  const tree = { tree: Object.keys(files).map((path) => ({ type: "blob", path })) };
+  const warned = [];
+  const out = sharedCopies({ ...tree, truncated: true }, (p) => files[p] ?? null, sharedAt, (m) => warned.push(m));
+  assert.deepEqual(out.map((c) => c.path), ["src/mcp-counter.ts"]);
+  assert.equal(out[0].content, copyOf("mcp-counter.ts", "export const v = 2;\n"));
+  assert.equal(warned.length, 1);
+  assert.deepEqual(sharedCopies(tree, (p) => files[p] ?? null, {}), []);
 });

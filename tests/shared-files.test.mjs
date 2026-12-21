@@ -5,7 +5,7 @@ import { tmpdir } from "node:os";
 import { join } from "node:path";
 import { run } from "../guards/shared-files/index.mjs";
 import { SHARED } from "../guards/shared-files/manifest.mjs";
-import { sources, copyOf, manifest, fixSharedFiles } from "../lib/shared-files.mjs";
+import { sources, copyOf, manifest, fixSharedFiles, copyPaths, refreshedCopy } from "../lib/shared-files.mjs";
 
 const NAME = "mcp-count/counter.js";
 const text = sources()[NAME];
@@ -30,4 +30,14 @@ test("the fixer brings a stale or edited copy back to the source, and a second r
   assert.equal(fixSharedFiles(root, found).fixed, 1);
   assert.equal(readFileSync(join(root, "src/counter.js"), "utf8"), copyOf(NAME, text));
   assert.equal(fixSharedFiles(root, found).fixed, 0);
+});
+
+test("the bump job finds a copy by its file name and refreshes only a marked, behind copy", () => {
+  const all = sources();
+  assert.deepEqual(copyPaths(["src/counter.js", "services/app/web/src/counter.js", "src/other.js", "node_modules/x/counter.js", "dist/counter.js"], all), ["src/counter.js", "services/app/web/src/counter.js"]);
+  assert.equal(refreshedCopy(copyOf(NAME, text), all), null, "a current copy is left alone");
+  assert.equal(refreshedCopy("export const x = 1;\n", all), null, "a file with no marker is not a copy");
+  assert.equal(refreshedCopy("// gel:shared nothing/here.js 00000000\n", all), null, "an unknown source is not touched");
+  assert.equal(refreshedCopy(copyOf(NAME, "old\n"), all), copyOf(NAME, text), "a copy of an older source becomes the current one");
+  assert.equal(refreshedCopy(copyOf(NAME, text) + "// edited\n", all), copyOf(NAME, text), "a hand edit is replaced by the source");
 });

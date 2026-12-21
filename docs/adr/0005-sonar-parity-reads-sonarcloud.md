@@ -6,7 +6,7 @@ The comparison needs every open security issue in the org. No token GEL has can 
 
 ## Decision
 
-`scripts/sonar-parity.mjs` reads SonarCloud's public API and fetches files with the workflow's token.
+`scripts/sonar-parity.mjs` reads SonarCloud's public API and fetches files with the workflow's token. Each file is read at the commit SonarCloud last analysed (`project_analyses`), because its line numbers are from that commit, not from the default branch.
 
 ## Alternatives
 

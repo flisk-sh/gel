@@ -6,7 +6,7 @@
 // execFileSync, spawn or spawnSync with a string literal command that is not an absolute path (for exec/execSync:
 // the first word of the command line). `process.execPath`, a variable or an absolute path passes, except
 // `process.execPath, ["x", ...]` (bun's `bun x`) in a file whose shebang runs node, where it would run `node x`.
-// A line heuristic, so it reports by default. Existing hits are frozen in docs/gel.json as
+// A call split over lines counts too. A text heuristic, so it reports by default. Existing hits are frozen in docs/gel.json as
 // "os_command_path": {"baseline": {"<file>": <count>}}: a file may only get cleaner.
 export const name = "os-command-path";
 
@@ -21,16 +21,22 @@ export function hitsFor(file, text) {
   if (!isCode(file) || !USES_CP.test(text)) return [];
   const out = [];
   const nodeBang = /^#!.*\bnode\b/.test(text.split("\n")[0]);
-  text.split("\n").forEach((line, i) => {
-    if (/^\s*(\/\/|\*|\/\*)/.test(line)) return;
-    if (nodeBang && /\bprocess\.execPath\s*,\s*\[\s*["'`]x["'`]/.test(line)) out.push({ file, line: i + 1, message: "`process.execPath` with `x` is `bun x`, but the shebang runs node: make it `#!/usr/bin/env bun` (S4036)" });
-    for (const m of line.matchAll(CALL)) {
-      const cmd = /^(?:exec|execSync)$/.test(m[1]) ? m[3].trim().split(/\s+/)[0] : m[3];
-      if (!cmd || cmd.startsWith("/")) continue;
-      out.push({ file, line: i + 1, message: `\`${m[1]}("${cmd}", ...)\` finds "${cmd}" through PATH: give an absolute path, or process.execPath for node/bun (S4036)` });
-    }
+  const lines = text.split("\n");
+  const isComment = (line) => /^\s*(\/\/|\*|\/\*)/.test(line);
+  lines.forEach((line, i) => {
+    if (!isComment(line) && nodeBang && /\bprocess\.execPath\s*,\s*\[\s*["'`]x["'`]/.test(line)) out.push({ file, line: i + 1, message: "`process.execPath` with `x` is `bun x`, but the shebang runs node: make it `#!/usr/bin/env bun` (S4036)" });
   });
-  return out;
+  // Matched over the whole text, not line by line: a formatter often puts the command on the line after the call,
+  // `execFileSync(\n  "docker",`. The hit is on the command's line, where SonarCloud reports it.
+  const lineAt = (at) => text.slice(0, at).split("\n").length;
+  for (const m of text.matchAll(CALL)) {
+    const callAt = m.index + m[0].indexOf(m[1]);
+    if (isComment(lines[lineAt(callAt) - 1])) continue;
+    const cmd = /^(?:exec|execSync)$/.test(m[1]) ? m[3].trim().split(/\s+/)[0] : m[3];
+    if (!cmd || cmd.startsWith("/")) continue;
+    out.push({ file, line: lineAt(m.index + m[0].length - m[3].length - 1), message: `\`${m[1]}("${cmd}", ...)\` finds "${cmd}" through PATH: give an absolute path, or process.execPath for node/bun (S4036)` });
+  }
+  return out.sort((a, b) => a.line - b.line);
 }
 
 export function run({ files, cfg, read }) {
