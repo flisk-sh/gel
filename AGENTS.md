@@ -69,6 +69,18 @@ It also merges the fleet jobs' pull requests (`FLEET` in `lib/merge-green.mjs`).
 - To merge at once instead of waiting for the schedule: `gh workflow run "Merge green agent PRs" -R flisk-sh/gel`.
 - `GEL_PAUSE` set to `1` stops it, as for the other fleet jobs.
 
+## Do not chase workflow startup failures by hand
+
+The `Alarm on workflow startup failures` workflow (`.github/workflows/startup-failures.yml`, `scripts/startup-failures.mjs`, logic in `lib/startup-failure.mjs`) runs daily. For every public, non-archived flisk-sh repo it lists the workflow runs of the last two days that ended as `startup_failure` (GitHub refused the workflow, so no job ran and no check went red) and raises one issue in flisk-sh/gel, `GEL workflow startup failure in <repo>`. The issue closes itself after two days without one.
+
+- The run's error annotation says why. Fix the cause (an Actions policy, a pin that does not resolve, permissions the caller does not grant), not the alarm.
+- It only reads other repos and writes issues here, with the workflow's own token.
+
+```bash
+gh workflow run "Alarm on workflow startup failures" -R flisk-sh/gel -f dry_run=true
+gh workflow run "Alarm on workflow startup failures" -R flisk-sh/gel -f only=readme-score
+```
+
 ## Default levels
 
 With no `mode` in `docs/gel.json`, `secret-scan`, `conflict-markers`, `public-env-secrets`, `pinned-actions`, `workflow-permissions`, `legal-pages` and `shared-ci` block (`DEFAULT_BLOCK` in `lib/config.mjs`). Every other guard reports. A repo opts out per guard with `"report"` or `"off"`.
