@@ -36,6 +36,10 @@ jobs:
         with:
           persist-credentials: false
       - uses: oven-sh/setup-bun@0c5077e51419868618aeaa5fe8019c62421857d6 # v2.2.0
+      # bundle lock for Gemfile.lock alerts; no bundle install, no gem cache
+      - uses: ruby/setup-ruby@d04e0ade5751d863a3a446549819cebffb0a6973 # v1.349.0
+        with:
+          ruby-version: "3.4"
       - name: GEL token
         id: token
         uses: ./.github/actions/gel-token
@@ -51,4 +55,4 @@ jobs:
           ONLY: ${{ inputs.only }}
           MAX: ${{ inputs.max }}
           APPLY: ${{ !inputs.dry_run && '--apply' || '' }}
-        run: node scripts/dependabot-alerts.mjs ${ONLY:+--only "$ONLY"} ${MAX:+--max "$MAX"} $APPLY
+        run: BUNDLE_BIN="$(command -v bundle)" node scripts/dependabot-alerts.mjs ${ONLY:+--only "$ONLY"} ${MAX:+--max "$MAX"} $APPLY
