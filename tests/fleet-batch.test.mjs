@@ -8,6 +8,8 @@ import pin, { gateVerdict, sharedCopies } from "../lib/fleet/pin.mjs";
 import { copyOf } from "../lib/shared-files.mjs";
 import { FLEET } from "../lib/merge-green.mjs";
 
+const escapeRegExp = (s) => s.replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
+
 const P = (name, over = {}) => ({ name, title: `chore(gel): ${name}`, gelOnly: true, due: () => true, plan: () => ({ skip: "x" }), ...over });
 
 test("the branch is one the merge job merges", () => assert.ok(FLEET.includes(BRANCH)));
@@ -108,7 +110,7 @@ test("the PR lists every producer and has a section for each", () => {
   assert.equal(prTitle(planned), "chore(gel): fleet changes (pin v1.18.0 (+6fbcb34), ci-trim)");
   const body = prBody(planned);
   assert.match(body, /## chore\(gel\): bump pin to 6fbcb34\n\npin body/);
-  assert.match(body, new RegExp(`## ${TITLE.replace(/[()]/g, "\\$&")}\\n\\ntrim body`));
+  assert.match(body, new RegExp(`## ${escapeRegExp(TITLE)}\\n\\ntrim body`));
   assert.match(body, /waits for every check/);
   assert.match(prBody(planned.slice(0, 1)), /required checks passed/);
 });
