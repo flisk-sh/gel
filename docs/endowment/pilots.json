@@ -1,13 +1,7 @@
 {
   "pilots": [
-    {
-      "repo": "flisk-sh/chat",
-      "measure_secret": "FLISK_ANALYTICS_KEY",
-      "endowment": {
-        "owned": "a chat with an answer, saved in this browser's history",
-        "given_at": "at the first answer, before any sign-in or payment",
-        "url": "https://analytics.flisk.si/api/endowment?site=chat.flisk.si&event=owned&days=30"
-      }
-    }
+    { "repo": "flisk-sh/chat", "endowment": { "url": "https://chat.flisk.si/" } },
+    { "repo": "flisk-sh/grow", "endowment": { "url": "https://grow.flisk.si/" } },
+    { "repo": "flisk-sh/founder", "endowment": { "url": "https://founder.flisk.si/" } }
   ]
 }

@@ -107,7 +107,7 @@ export const GROUPS = [
     ["cta-label", "cursor", "The first button says nothing about what you get"],
     ["next-cta", "cursor", "No single, marked next action"],
     ["click-map", "cursor", "Measured clicks show a dead button or a missed target"],
-    ["endowment", "file", "A user leaves owning nothing, or what they made is not kept"],
+    ["endowment", "file", "A logged-out visitor gets nothing of their own, or it is gone on return"],
     ["input-in-viewport", "eye", "The first input is below the fold on a phone"],
     ["html-a11y-basics", "eye", "No main landmark, skip link or labelled controls"],
     ["grasp", "file", "A README or description a newcomer cannot repeat back"],

@@ -1,16 +1,16 @@
 # e2e: grades on real data
 
-Four product checks grade a repo, not just pass or fail it: `click-map`, `ice-score`, `product-brief` and `endowment`.
+Three product checks grade a repo, not just pass or fail it: `click-map`, `ice-score` and `product-brief`.
 
 `gel grade --root <repo>` prints one of five grades for each check, from lowest to highest: **bad**, **passed**, **good**, **high**, **super high**. "bad" means the guard fails, and every other grade means it passes. "no grade" means the repo has nothing for that check, such as a page with too few clicks or a repo with no ICE table. "No grade" counts as neither a pass nor a fail.
 
-| grade | click-map (each page; the repo gets its lowest page) | ice-score (all ICE tables together) | product-brief (six measured numbers) | endowment (endowed share, kept rate) |
-| --- | --- | --- | --- | --- |
-| bad | over 30% dead clicks, or the main button under 10% | wrong arithmetic, bad score, wrong order, or confidence 7+ with no evidence | an answer, target, number, date or source missing, or a number older than 30 days | a finding: under 10% of 20+ visitors endowed, under 30% of 10+ aged owned things kept, or a bad or old result file |
-| passed | no finding | no finding | all six answered with fresh, sourced numbers | no finding, but under 20 visitors, so the endowed share is not judged yet |
-| good | at most 15% dead, main button at least 25% | half the rows have evidence, every table has phases | 3 of 6 targets met | at least 10% of 20+ visitors endowed, no kept rate judged yet |
-| high | at most 10% dead, main button at least 40%, phones and computers both measured | 80% of rows have evidence, phases, 5+ rows | 5 of 6 met | good, and at least 30% of 10+ aged owned things kept |
-| super high | at most 5% dead, main button at least 50%, 200+ clicks, phones and computers | every row links its evidence, phases, 5+ rows | 6 of 6 met, every number at most 7 days old | high, measured in the last 7 days, endowed share at least 15% and kept rate at least 45% |
+| grade | click-map (each page; the repo gets its lowest page) | ice-score (all ICE tables together) | product-brief (six measured numbers) |
+| --- | --- | --- | --- |
+| bad | over 30% dead clicks, or the main button under 10% | wrong arithmetic, bad score, wrong order, or confidence 7+ with no evidence | an answer, target, number, date or source missing, or a number older than 30 days |
+| passed | no finding | no finding | all six answered with fresh, sourced numbers |
+| good | at most 15% dead, main button at least 25% | half the rows have evidence, every table has phases | 3 of 6 targets met |
+| high | at most 10% dead, main button at least 40%, phones and computers both measured | 80% of rows have evidence, phases, 5+ rows | 5 of 6 met |
+| super high | at most 5% dead, main button at least 50%, 200+ clicks, phones and computers | every row links its evidence, phases, 5+ rows | 6 of 6 met, every number at most 7 days old |
 
 ## What is real and what is made up
 
@@ -18,7 +18,6 @@ Four product checks grade a repo, not just pass or fail it: `click-map`, `ice-sc
 
 - Files come from GitHub, pinned to a commit.
 - Click maps come from the live `/api/clicks` of grow.flisk.si.
-- Endowment has no real example yet, so every `endowment` case is made up.
 
 `tests/e2e.test.mjs` builds one repo per case and runs the real `gel grade` CLI on it. It never uses the network.
 
@@ -30,7 +29,6 @@ Some grades have no real example anywhere, so their cases are made up, and each 
 | click-map | 1 real | made up only | made up only | made up only | made up only | 1 real |
 | ice-score | 8 real | 1 real | made up only | made up only | made up only | none |
 | product-brief | 2 real | made up only | made up only | made up only | made up only | none |
-| endowment | made up only | made up only | made up only | made up only | made up only | made up only |
 <!-- /coverage -->
 
 What the real data says (recorded 2026-11-22):

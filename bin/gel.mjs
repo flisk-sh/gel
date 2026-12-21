@@ -41,7 +41,7 @@ import { run as productBrief, briefRows } from "../guards/product-brief/index.mj
 import { judge as judgeClicks, limits as clickLimits } from "../guards/click-map/index.mjs";
 import { measure as measureClicks } from "../lib/click-map.mjs";
 import { judge as judgeEndowment, limits as endowmentLimits } from "../guards/endowment/index.mjs";
-import { measure as measureEndowment, mergeInto as mergeEndowment, runMeasure as runEndowmentMeasure } from "../lib/endowment.mjs";
+import { measure as measureEndowment } from "../lib/endowment.mjs";
 import { gradeRepo } from "../lib/grades.mjs";
 import { runClosed, collapse } from "../lib/judge.mjs";
 import { plan as initPlan, apply as initApply } from "../lib/init.mjs";
@@ -434,72 +434,36 @@ async function main() {
     process.exit(v.problems.length ? 1 : 0);
   }
   if (cmd === "endowment") {
-    // gel endowment (--measure | --url https://site/api/endowment?site=S&event=owned&days=30 | --file answer.json) [--owned-aged N --kept N] [--merge] [--write docs/endowment.json] [--publish] [--root .] [--json]
-    // Reads how many visitors got something of their own, and keeps what the endowment guard judges.
-    // --measure takes the source from docs/gel.json: "endowment.measure" (a shell command that writes the result file) wins over "endowment.url".
-    // --publish also pushes the result to the endowment branch, where the guard reads it. The scheduled endowment workflow runs --measure --publish.
-    // --owned-aged and --kept are the product's own counts (owned things made at least kept_after_days ago, and how many are still alive or used).
-    // --merge keeps the other events already in the file. Flisk Analytics answers only its owner: the key comes from GEL_ENDOWMENT_TOKEN,
-    // sent as a Bearer header over https, never written to a file.
-    const scheduled = args.includes("--measure"), publish = args.includes("--publish");
-    const usage = "usage: gel endowment (--measure | --url https://site/api/endowment?site=S&event=owned&days=30 | --file answer.json) [--owned-aged N --kept N] [--merge] [--write docs/endowment.json] [--publish] [--root .] [--json]";
-    const stop = (message) => { console.log(message); process.exit(2); };
-    if (!scheduled && !opt("url") && !opt("file")) stop(usage);
-    if (scheduled && ["--url", "--file", "--write"].some((f) => args.includes(f))) stop(`--measure takes the source and the result file from docs/gel.json\n${usage}`);
+    // gel endowment [--url https://site/] [--type text] [--write docs/endowment.json] [--publish] [--root .] [--json]
+    // A logged-out visit of the landing page: type, leave, come back, and see whether it is still there (lib/endowment.mjs).
+    // --url and --type default to docs/gel.json "endowment". --publish also pushes the result to the endowment branch,
+    // where the guard reads it: the scheduled endowment workflow runs that.
     const root = resolve(opt("root", "."));
     const cfg = loadConfig(root);
     const lim = endowmentLimits(cfg);
-    if ((scheduled || publish) && cfg.endowment == null) stop('docs/gel.json has no "endowment": see docs/endowment/README.md');
-    const set = (v) => (typeof v === "string" && v.trim() ? v.trim() : undefined);
-    const command = scheduled ? set(cfg.endowment.measure) : undefined;
-    const url = scheduled ? (command ? undefined : set(cfg.endowment.url)) : opt("url");
-    if (scheduled && !command && !url) stop('docs/gel.json has no "endowment.url" or "endowment.measure": nothing to measure (see docs/endowment/README.md)');
-    if (command && ["--owned-aged", "--kept"].some((f) => args.includes(f))) stop('"endowment.measure" writes the result file itself: --owned-aged and --kept do not apply');
-    // a flag with nothing after it is passed on as empty, so it is refused instead of read as "not given"
-    const own = (k) => (args.includes(`--${k}`) ? opt(k) ?? "" : undefined);
+    const publish = args.includes("--publish");
+    const url = opt("url") ?? cfg.endowment?.url;
+    if (!url) { console.log("usage: gel endowment [--url https://site/] [--type text] [--write docs/endowment.json] [--publish] [--root .] [--json]\nwithout --url, docs/gel.json needs \"endowment.url\""); process.exit(2); }
+    if (publish && cfg.endowment == null) { console.log('docs/gel.json has no "endowment": see docs/endowment/README.md'); process.exit(2); }
+    let entry;
+    try { entry = await measureEndowment({ url, type: opt("type") ?? cfg.endowment?.type }); }
+    catch (err) { console.error(`endowment: ${String(err.message).replace(/[\r\n]+/g, " ")}`); process.exit(1); }
+    const text = JSON.stringify({ measuredAt: new Date().toISOString(), entries: [entry] }, null, 1) + "\n";
     // a relative --write is a path in the repo (--root), not in the folder gel was started from
-    const out = opt("write") != null ? resolve(root, opt("write")) : scheduled || publish ? resolve(root, lim.resultFile) : undefined;
-    // read before the measure runs, which writes the file
-    let before = null;
-    if (args.includes("--merge")) {
-      // the workflow's checkout has only the committed file: the earlier runs are on the branch
-      if (publish) { fetchBranch(root, ENDOWMENT_BRANCH); before = newerResult(readText(root, lim.resultFile), branchResult(root, lim.resultFile, ENDOWMENT_BRANCH)); }
-      else if (out && existsSync(out)) before = readFileSync(out, "utf8");
-    }
-    let entries, measureExit = 0;
-    try {
-      // GEL_BIN lets a measure command call this GEL; GEL_KEPT_AFTER_DAYS tells it which owned things count as aged
-      if (command) ({ entries, exit: measureExit } = runEndowmentMeasure(root, command, lim.resultFile, { ...process.env, GEL_BIN: fileURLToPath(import.meta.url), GEL_KEPT_AFTER_DAYS: String(lim.keptAfterDays) }));
-      else entries = [await measureEndowment({ url, file: opt("file"), token: process.env.GEL_ENDOWMENT_TOKEN, ownedAged: own("owned-aged"), kept: own("kept") })];
-    } catch (err) { console.error(`endowment: ${String(err.message).replace(/[\r\n]+/g, " ")}`); process.exit(1); }
-    const doc = mergeEndowment(before, entries);
-    const text = JSON.stringify(doc, null, 1) + "\n";
-    if (out) { mkdirSync(dirname(resolve(out)), { recursive: true }); writeFileSync(resolve(out), text); }
+    const out = opt("write") != null ? resolve(root, opt("write")) : publish ? resolve(root, lim.resultFile) : undefined;
+    if (out) { mkdirSync(dirname(out), { recursive: true }); writeFileSync(out, text); }
     if (publish) {
       const env = process.env;
       const run = env.GITHUB_RUN_ID && env.GITHUB_REPOSITORY ? `\n\n${env.GITHUB_SERVER_URL ?? "https://github.com"}/${env.GITHUB_REPOSITORY}/actions/runs/${env.GITHUB_RUN_ID}` : "";
-      const counts = entries.map((e) => `${e.endowed} of ${e.visitors}`).join(", ");
-      const p = publishNorthStar(root, lim.resultFile, text, { branch: ENDOWMENT_BRANCH, message: `endowment: ${counts} visitors endowed (${doc.measuredAt})${run}` });
+      const p = publishNorthStar(root, lim.resultFile, text, { branch: ENDOWMENT_BRANCH, message: `endowment: ${entry.kept ? "kept" : "not kept"} (${entry.page})${run}` });
       console.error(`endowment: published ${p.commit.slice(0, 12)} to the ${ENDOWMENT_BRANCH} branch`);
     }
-    const rows = entries.map((entry) => ({ ...judgeEndowment(entry, lim), entry }));
-    const problems = rows.flatMap((r) => r.problems);
-    const failed = measureExit ? `endowment.measure exited ${measureExit}: the result it wrote is kept, the run is not green` : null;
-    const ok = problems.length === 0 && !failed;
-    if (args.includes("--json")) {
-      const one = ({ endowedJudged, keptJudged, endowedShare, keptRate, entry }) => ({ endowedJudged, keptJudged, endowedShare, keptRate, entry });
-      console.log(JSON.stringify({ ok, ...(rows.length === 1 ? one(rows[0]) : { entries: rows.map(one) }), problems, ...(failed ? { measure: failed } : {}) }));
-    } else {
-      const pct = (x) => `${Math.round(x * 100)}%`;
-      for (const { entry: e, ...v } of rows) {
-        const kept = e.owned_aged != null ? `, ${e.kept} of ${e.owned_aged} aged owned things kept${v.keptJudged ? ` (${pct(v.keptRate)})` : ` -> too few to judge (under ${lim.minOwned})`}` : "";
-        console.log(`endowment: ${v.label}: ${e.endowed} of ${e.visitors} visitors got something of their own${e.days ? ` in ${e.days} days` : ""}${v.endowedJudged ? ` (${pct(v.endowedShare)})` : lim.collectingUntil ? ` -> collecting until ${lim.collectingUntil}` : ` -> too few visitors to judge (under ${lim.minVisitors})`}${kept}${out ? ` -> ${out}` : ""}`);
-      }
-      for (const p of problems) console.log(`  ${p}`);
-      if (failed) console.log(`  ${failed}`);
-    }
-    process.exit(ok ? 0 : 1);
+    const problem = judgeEndowment(entry);
+    if (args.includes("--json")) console.log(JSON.stringify({ ok: !problem, entry, problem }));
+    else console.log(`endowment: ${problem ?? `${entry.page}: "${entry.typed}" is still there on the return visit (${entry.kept})`}`);
+    process.exit(problem ? 1 : 0);
   }
+
   if (cmd === "mcp-probe") {
     // gel mcp-probe --url https://host/mcp [--user-agent "..."] [--write docs/bench/mcp-probe.json] [--json]
     // Connect as a directory scanner does (server/discover, initialize, tools/list, every advertised list, GET). Exit 1 when a required step fails.

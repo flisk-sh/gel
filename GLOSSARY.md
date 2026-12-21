@@ -34,7 +34,7 @@ The pull request that moves a repo's pin to a newer commit.
 The risk class of a change, from its files: A is docs and tests, B is product code, C needs a person's approval.
 
 **Endowment**:
-What a user owns after first use, given before any sign-in wall, and whether they keep it. Measured by the `endowment` guard from counts of owned things, not from people.
+What a visitor gets of their own on the landing page before any sign-in, and finds again on the next visit. Checked by the `endowment` guard from a real logged-out visit.
 _Avoid_: retention (that follows people; Flisk Analytics cannot)
 
 **Endowed share**:

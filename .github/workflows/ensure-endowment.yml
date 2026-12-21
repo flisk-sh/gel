@@ -1,6 +1,6 @@
 # Daily: every pilot repo in docs/endowment/pilots.json gets the "endowment" block in docs/gel.json and the weekly endowment
-# workflow, one PR on the branch gel/endowment, merged by the merge-green job. A repo that is not ready (old gel pin, endpoint
-# or key missing, event not sent) is tried again the next day. See scripts/endowment-rollout.mjs.
+# workflow, one PR on the branch gel/endowment, merged by the merge-green job. A repo that is not ready (old gel pin, landing
+# page down) is tried again the next day. See scripts/endowment-rollout.mjs.
 # Writes with the flisk-gel App token (GEL_APP_ID and GEL_APP_PRIVATE_KEY), or GEL_AUTOFIX_GITHUB_TOKEN while the App is not
 # set up. Kill switch: set the repository variable GEL_PAUSE to 1.
 name: Ensure endowment

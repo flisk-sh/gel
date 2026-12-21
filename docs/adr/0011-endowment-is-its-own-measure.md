@@ -1,6 +1,6 @@
 # 0011. Endowment is its own measure, with its own guard, key, result file and command
 
-Date: 2026-12-21. Status: accepted.
+Date: 2026-12-21. Status: superseded by [0012](0012-endowment-is-a-landing-page-visit.md).
 
 ## Context
 

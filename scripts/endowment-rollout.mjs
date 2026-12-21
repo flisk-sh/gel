@@ -9,14 +9,14 @@ import { planPilot, readPilots } from "../lib/endowment-rollout.mjs";
 import { parseMax } from "../lib/bump-pin.mjs";
 import { fleetGh, makeSettle, handMade } from "../lib/fleet-pr.mjs";
 
-const { gh, api, post, firstLine, notFound, read, apply, me, signoff, only } = fleetGh(process.argv.slice(2), parseMax);
+const { gh, api, post, firstLine, read, apply, me, signoff, only } = fleetGh(process.argv.slice(2), parseMax);
 const BRANCH = "gel/endowment";
-const title = "ci(gel): measure the endowment weekly";
+const title = "ci(gel): check the landing page gives visitors something of their own";
 
-const bodyFor = (pilot, sha) => `Turns on GEL's endowment check: after first use, does the visitor own something of their own, and do they keep it? ([how it is measured](https://github.com/flisk-sh/gel/blob/main/docs/endowment/README.md))
+const bodyFor = (pilot, sha) => `Turns on GEL's endowment check: on the landing page, before any sign-in, does a visitor get something of their own, and is it still there when they come back? ([how it works](https://github.com/flisk-sh/gel/blob/main/docs/endowment/README.md))
 
-- \`docs/gel.json\`: the \`endowment\` block. Owned: ${pilot.endowment.owned}. Given: ${pilot.endowment.given_at}. The guard is on \`"report"\`, so it cannot turn CI red.
-- \`.github/workflows/endowment.yml\`: measures every Monday with gel at \`${sha.slice(0, 7)}\` and pushes the number to the \`endowment\` branch.
+- \`docs/gel.json\`: the \`endowment\` block, for ${pilot.endowment.url}. The guard is on \`"report"\`, so it cannot turn CI red.
+- \`.github/workflows/endowment.yml\`: every Monday, with gel at \`${sha.slice(0, 7)}\`, types into the page logged out, comes back and pushes what it found to the \`endowment\` branch. That visit sends one real message.
 
 Opened by \`scripts/endowment-rollout.mjs\` (the Ensure endowment workflow in flisk-sh/gel). Close it to keep this repo out: the job does not open it again.`;
 
@@ -26,20 +26,7 @@ const io = {
   info: (repo) => { const r = api(`repos/${repo}`); return { base: r.default_branch, archived: r.archived }; },
   read,
   prs: (repo) => JSON.parse(gh("pr", "list", "-R", repo, "--head", BRANCH, "--state", "all", "--json", "url,state")),
-  tree: (repo, ref) => api(`repos/${repo}/git/trees/${ref}?recursive=1`).tree.filter((f) => f.type === "blob"),
-  commitBefore: (repo, branch, date) => api(`repos/${repo}/commits?sha=${branch}&until=${date}&per_page=1`)[0]?.sha ?? null,
-  // a token that may not list secrets gets 403: then the run is not held back, only a sure "not found" is
-  hasSecret: (repo, name) => {
-    try { api(`repos/${repo}/actions/secrets/${name}`); return true; } catch (e) { return notFound(e) ? false : null; }
-  },
-  // Flisk Analytics lists its routes in a public openapi.json: the measure would fail on every run before the route is live
-  endpointLive: async (url) => {
-    const u = new URL(url);
-    if (u.hostname !== "analytics.flisk.si") return true;
-    const res = await fetch(`${u.origin}/openapi.json`, { signal: AbortSignal.timeout(20_000) });
-    if (!res.ok) throw new Error(`${u.origin}/openapi.json answered ${res.status}`);
-    return Boolean((await res.json()).paths?.[u.pathname]);
-  },
+  pageUp: async (url) => (await fetch(url, { signal: AbortSignal.timeout(20_000) }).catch(() => null))?.ok ?? false,
   // the newest release the commit contains, for the `# vN` comment next to the pin, as the pin bump writes it
   version: (sha) => {
     if (!versions.has(sha)) {

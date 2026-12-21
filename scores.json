@@ -287,9 +287,9 @@
  },
  {
   "guard": "endowment",
-  "cases": 22,
-  "good": 8,
-  "bad": 14,
+  "cases": 15,
+  "good": 5,
+  "bad": 10,
   "recall": 1,
   "precision": 1,
   "falseBlocks": 0,

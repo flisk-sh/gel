@@ -28,14 +28,9 @@ jobs:
 
 A run that misses the target still publishes its number, then fails, so the red run says it missed.
 
-## Endowment, measured
+## Endowment
 
-The `endowment` guard (see [docs/endowment](endowment/README.md)) reads `docs/endowment.json`, a measurement that goes stale after `max_age_days` (default 30). A scheduled run keeps it fresh, so nobody measures or commits by hand. The source is in `docs/gel.json`:
-
-- `"url"`: a Flisk Analytics `/api/endowment` link. The run reads it and writes the result.
-- `"measure"`: a shell command that writes the result file. It wins over `"url"`.
-
-The repo calls the reusable workflow from `.github/workflows/endowment.yml`. For the repos in [docs/endowment/pilots.json](endowment/pilots.json), the `Ensure endowment` workflow adds this file and the `endowment` key by pull request once the repo is ready. The caller:
+The `endowment` guard (see [docs/endowment](endowment/README.md)) reads `docs/endowment.json`: the result of a real, logged-out visit of the landing page, stale after `max_age_days` (default 30). A scheduled run keeps it fresh. For the repos in [docs/endowment/pilots.json](endowment/pilots.json), the `Ensure endowment` workflow adds the config and this caller by pull request:
 
 ```yaml
 name: Endowment
@@ -55,33 +50,9 @@ jobs:
     uses: flisk-sh/gel/.github/workflows/endowment.yml@<40-char gel commit> # vX.Y.Z
     with:
       gel_ref: <same commit>
-      setup: npm ci   # optional: whatever the measure command needs first
-    secrets:
-      measure_secret: ${{ secrets.FLISK_ANALYTICS_KEY }}
 ```
 
-The run is `gel endowment --measure --publish`. It pushes `docs/endowment.json` and one `history.jsonl` line to the `endowment` branch. The default branch stays untouched. The guard and `gel grade` read whichever of the committed file and the branch copy was measured last.
-
-`measure_secret` is optional. It is set on the measure step only, as the environment variable `GEL_ENDOWMENT_TOKEN`.
-
-A missed minimum still publishes its numbers, then the run fails. A run that measured nothing fails and publishes nothing.
-
-### A product with its own store
-
-Flisk Analytics cannot follow a person, so it cannot count kept things. A product with a store of its own sets `"measure": "node scripts/endowment.mjs"`. The script counts, then lets GEL read the site and write the file:
-
-```js
-import { execFileSync } from "node:child_process";
-import { countOwned } from "./count-owned.mjs"; // your query on your own store
-
-// owned things made at least this many days ago, and how many of them are still alive or used
-const { ownedAged, kept } = await countOwned(Number(process.env.GEL_KEPT_AFTER_DAYS));
-execFileSync(process.execPath, [process.env.GEL_BIN, "endowment",
-  "--url", "https://analytics.flisk.si/api/endowment?site=<site>&event=owned&days=30",
-  "--owned-aged", String(ownedAged), "--kept", String(kept), "--write", "docs/endowment.json"], { stdio: "inherit" });
-```
-
-The measure command runs at the root of the repo. `GEL_BIN` is the GEL that runs it, and `GEL_KEPT_AFTER_DAYS` is `kept_after_days`. It must write the result file: a run that leaves the file alone publishes nothing. GEL checks each entry, cleans its text and stamps `measuredAt`. A script whose query fails must exit before it writes. A command that writes a valid file and then exits non-zero is published, and the run is red.
+The run is `gel endowment --publish`. It pushes `docs/endowment.json` and one `history.jsonl` line to the `endowment` branch. The default branch stays untouched. A page that keeps nothing still publishes its visit, then the run fails.
 
 ## Run record
 
