@@ -1,18 +1,18 @@
-# Open issues (2026-12-21 15:41 UTC)
+# Open issues (2026-12-21 19:11 UTC)
 
-1162 open issues in 100 repositories; 399 are in the queues below (at most 20 each).
+1145 open issues in 99 repositories; 387 are in the queues below (at most 20 each).
 
 | Repository | Open | In queue | Taken by an open PR | Hunts to close |
 |---|---|---|---|---|
-| flisk-sh/code | 209 | 20 | 0 | 0 |
-| flisk-sh/browser | 176 | 20 | 0 | 0 |
+| flisk-sh/code | 207 | 20 | 0 | 0 |
+| flisk-sh/browser | 175 | 20 | 0 | 0 |
 | flisk-sh/flisk-cli | 166 | 20 | 0 | 0 |
-| flisk-sh/chat | 147 | 20 | 0 | 0 |
+| flisk-sh/chat | 144 | 20 | 1 | 0 |
 | flisk-sh/founder | 38 | 20 | 0 | 0 |
 | flisk-sh/run-my-agents | 36 | 20 | 0 | 0 |
-| flisk-sh/grow | 22 | 15 | 0 | 0 |
-| flisk-sh/fliskos | 20 | 16 | 0 | 0 |
-| flisk-sh/flisk-inference | 18 | 15 | 0 | 0 |
+| flisk-sh/grow | 20 | 12 | 0 | 0 |
+| flisk-sh/fliskos | 18 | 13 | 0 | 0 |
+| flisk-sh/flisk-inference | 16 | 13 | 0 | 0 |
 | flisk-sh/host | 16 | 14 | 0 | 0 |
 | flisk-sh/learn | 16 | 15 | 0 | 0 |
 | flisk-sh/flisk-example | 11 | 10 | 0 | 0 |
@@ -20,9 +20,9 @@
 | flisk-sh/flisk-restaurant-example | 11 | 10 | 0 | 0 |
 | flisk-sh/flisk-sh.github.io | 11 | 10 | 0 | 0 |
 | flisk-sh/flisk-ecommerce-example | 11 | 10 | 0 | 0 |
-| flisk-sh/gel | 11 | 10 | 0 | 0 |
 | flisk-sh/flisk-auth-queue-email-example | 10 | 9 | 0 | 0 |
 | flisk-sh/flisk-docker-compose-example | 9 | 8 | 0 | 0 |
+| flisk-sh/gel | 9 | 8 | 0 | 0 |
 | flisk-sh/website | 8 | 7 | 0 | 0 |
 | flisk-sh/flisk-erp-system | 8 | 7 | 0 | 0 |
 | flisk-sh/flisk-person-crud-example | 8 | 7 | 0 | 0 |
@@ -55,14 +55,12 @@
 | flisk-sh/ship | 3 | 2 | 0 | 0 |
 | flisk-sh/control | 3 | 0 | 0 | 0 |
 | flisk-sh/flisk-demo-animation | 2 | 2 | 0 | 0 |
-| flisk-sh/flisk-cli-starter | 2 | 1 | 0 | 0 |
 | flisk-sh/codeql-starlark | 2 | 1 | 0 | 0 |
 | flisk-sh/flisk-template-vue | 2 | 1 | 0 | 0 |
 | flisk-sh/flisk-template-next-app | 2 | 1 | 0 | 0 |
 | flisk-sh/flisk-template-adonisjs | 2 | 1 | 0 | 0 |
 | flisk-sh/flisk-template-analog | 2 | 1 | 0 | 0 |
 | flisk-sh/flisk-stack | 2 | 1 | 0 | 0 |
-| flisk-sh/helpdock | 2 | 1 | 0 | 0 |
 | flisk-sh/command-comparer | 2 | 1 | 0 | 0 |
 | flisk-sh/flisk-template-launch | 2 | 1 | 0 | 0 |
 | flisk-sh/live-preview | 2 | 1 | 0 | 0 |
@@ -70,6 +68,7 @@
 | flisk-sh/bot | 2 | 1 | 0 | 0 |
 | flisk-sh/flisk-labs | 1 | 0 | 0 | 0 |
 | flisk-sh/flisk-service-definitions | 1 | 0 | 0 | 0 |
+| flisk-sh/flisk-cli-starter | 1 | 0 | 0 | 0 |
 | flisk-sh/codeql-goose | 1 | 0 | 0 | 0 |
 | flisk-sh/codeql-lobster | 1 | 0 | 0 | 0 |
 | flisk-sh/comparer | 1 | 0 | 0 | 0 |
