@@ -1,6 +1,6 @@
-# Red default branches (2026-12-21 17:31 UTC)
+# Red default branches (2026-12-21 18:18 UTC)
 
-26 fixed, 1 still red.
+24 fixed, 3 still red.
 
 ## Fixed
 
@@ -11,7 +11,6 @@
 | flisk-sh/chat | measure / Measure north star | 2026-12-21 13:21 | 2026-12-21 14:32 | https://github.com/flisk-sh/chat/pull/1068 |
 | flisk-sh/readme-score | gel / GEL guards (cancelled) | 2026-12-21 13:21 | 2026-12-21 14:32 | https://github.com/flisk-sh/readme-score/pull/137 |
 | flisk-sh/traces | deploy / Deploy | 2026-12-21 13:21 | 2026-12-21 14:32 | https://github.com/flisk-sh/traces/pull/58 |
-| flisk-sh/flisk-cli | Update fork CI approval notice (cancelled) | 2026-12-21 13:21 | 2026-12-21 14:32 | https://github.com/flisk-sh/flisk-cli/pull/1168 |
 | flisk-sh/flisk-tools | SonarCloud Code Analysis | 2026-12-20 22:15 | 2026-12-21 12:28 | https://github.com/flisk-sh/flisk-tools/pull/147 |
 | flisk-sh/host | SonarCloud Code Analysis | 2026-12-20 22:15 | 2026-12-21 12:28 | https://github.com/flisk-sh/host/pull/169 |
 | flisk-sh/fliskos | Mac app (cancelled) | 2026-12-21 09:59 | 2026-12-21 11:23 | https://github.com/flisk-sh/fliskos/pull/242 |
@@ -22,7 +21,6 @@
 | flisk-sh/md2html | Dependabot | 2026-12-21 01:08 | 2026-12-21 07:28 | https://github.com/flisk-sh/md2html/pull/39 |
 | flisk-sh/founder | deploy, check | 2026-12-21 01:08 | 2026-12-21 07:28 | https://github.com/flisk-sh/founder/pull/174 |
 | flisk-sh/bot | SonarCloud Code Analysis, deploy / Deploy | 2026-12-20 22:15 | 2026-12-21 01:18 | https://github.com/flisk-sh/bot/pull/61 |
-| flisk-sh/run-my-agents | Mac app compiles, Board, Web, deploy / Deploy | 2026-12-20 22:15 | 2026-12-21 01:08 | https://github.com/flisk-sh/run-my-agents/pull/489 |
 | flisk-sh/failedci2claude | SonarCloud Code Analysis | 2026-12-20 22:15 | 2026-12-21 01:08 | https://github.com/flisk-sh/failedci2claude/pull/30 |
 | flisk-sh/flisk-cli-extensions | release | 2026-12-20 22:15 | 2026-12-21 00:40 | https://github.com/flisk-sh/flisk-cli-extensions/pull/13 |
 | flisk-sh/flisk-service-definitions | SonarCloud Code Analysis | 2026-12-20 22:15 | 2026-12-21 00:40 | https://github.com/flisk-sh/flisk-service-definitions/pull/36 |
@@ -37,4 +35,6 @@
 
 | Repository | Failing | Red since |
 |---|---|---|
-| flisk-sh/gel | Measure endowment | 2026-12-20 22:37 |
+| flisk-sh/gel | merge | 2026-12-20 22:37 |
+| flisk-sh/run-my-agents | Mac app compiles (cancelled) | 2026-12-21 18:18 |
+| flisk-sh/flisk-cli | release-candidate, release-candidate / resource-types / rattle | 2026-12-21 18:18 |
