@@ -1,0 +1,13 @@
+{
+  "name": "gel-pnpm-pin",
+  "version": "0.0.0",
+  "private": true,
+  "description": "Pins the pnpm that the batch and Dependabot jobs run.",
+  "license": "MIT",
+  "engines": {
+    "node": ">=20"
+  },
+  "dependencies": {
+    "pnpm": "12.30.1"
+  }
+}
