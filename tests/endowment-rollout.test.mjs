@@ -41,7 +41,13 @@ const plan = (change, pilot = chat) => planPilot(pilot, world(change));
 const ready = () => ({ [CONFIG]: chatCfg, [GEL_CI]: gelYml });
 
 test("each pilot says what a visitor gets: a visit, a count, or both", () => {
-  assert.deepEqual(pilots.map((p) => [p.repo.split("/")[1], Boolean(p.endowment.url), p.endowment.unit]), [["chat", true, "saved chats"], ["grow", true, undefined], ["founder", true, undefined], ["pages", false, "pages by visitors"]]);
+  assert.deepEqual(pilots.map((p) => [p.repo.split("/")[1], Boolean(p.endowment.url), p.endowment.unit]), [["chat", true, "saved chats"], ["grow", true, undefined], ["founder", true, undefined], ["pages", false, "pages by visitors"], ["link-preview", false, "MCP tool calls"]]);
+});
+
+test("link-preview is counted through a public link, with no secret", () => {
+  const pilot = pilots.find((p) => p.repo === "flisk-sh/link-preview");
+  assert.equal(pilot.measure_secret, undefined);
+  assert.equal(pilot.endowment.count, "https://link-preview.flisk.si/api/count");
 });
 
 test("every pilot's block passes the guard once a visit kept something", () => {

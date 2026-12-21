@@ -11,6 +11,7 @@
     },
     { "repo": "flisk-sh/grow", "endowment": { "url": "https://grow.flisk.si/" } },
     { "repo": "flisk-sh/founder", "endowment": { "url": "https://founder.flisk.si/" } },
-    { "repo": "flisk-sh/pages", "endowment": { "unit": "pages by visitors", "count": "node scripts/endowment-count.mjs" } }
+    { "repo": "flisk-sh/pages", "endowment": { "unit": "pages by visitors", "count": "node scripts/endowment-count.mjs" } },
+    { "repo": "flisk-sh/link-preview", "endowment": { "unit": "MCP tool calls", "count": "https://link-preview.flisk.si/api/count" } }
   ]
 }
