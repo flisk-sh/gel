@@ -122,6 +122,11 @@ test("a rate limit that names its wait is waited out, a bounded number of times"
   await assert.rejects(run(limited(99, "try again in 5s"), many), /answered 429/);
   assert.equal(many.length, 4);
 
+  // the second real run was told 170s
+  const long = [];
+  assert.equal((await run(limited(1, "try again in 170.623571699s"), long)).entry.endowed, 1);
+  assert.deepEqual(long, [172000]);
+
   const none = [];
   await assert.rejects(run(limited(1, "try again in 3600s"), none), /answered 429/);
   assert.deepEqual(none, []);
