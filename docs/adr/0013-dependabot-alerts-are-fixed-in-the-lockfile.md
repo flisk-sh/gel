@@ -23,5 +23,5 @@ held by a parent's range, or not an npm lockfile.
 ## Consequences
 
 - Needs the flisk-gel App permission "Dependabot alerts: read" (org). Without it the run stops and says so.
-- Only npm lockfiles are rewritten; bun, pip and others are reported, not fixed.
+- npm lockfiles are rewritten, and a package.json with no lockfile next to it gets the range of a direct dependency raised within the same major; bun, pip and others are reported, not fixed.
 - A package a lockfile cannot move needs a person, or a new release upstream: the run log says which.
