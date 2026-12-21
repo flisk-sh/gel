@@ -7,7 +7,7 @@ import { createServer } from "node:http";
 import { existsSync, mkdirSync, mkdtempSync, readFileSync, rmSync, writeFileSync } from "node:fs";
 import { tmpdir } from "node:os";
 import { join } from "node:path";
-import { measure, needle } from "../lib/endowment.mjs";
+import { countUnits, measure, needle } from "../lib/endowment.mjs";
 import { findChrome } from "../lib/input-viewport.mjs";
 import { GUARD_NAMES } from "../lib/guards.mjs";
 
@@ -77,4 +77,27 @@ test("--publish needs the endowment key, and a url is needed without one", async
   const root = temp();
   assert.equal((await gelRun(["endowment", "--root", root, "--url", "https://example.com/", "--publish"])).status, 2);
   assert.equal((await gelRun(["endowment", "--root", root])).status, 2);
+});
+
+test("a count comes from a command of the repo, or from a link that gets the key", async () => {
+  const root = temp();
+  writeFileSync(join(root, "count.mjs"), `console.log("fetching"); console.log(JSON.stringify({ made: 92, kept: 7 }));`);
+  assert.deepEqual(await countUnits({ unit: "pages", source: "node count.mjs", root }), { unit: "pages", made: 92, kept: 7 });
+  const asked = [];
+  const fetchImpl = async (url, { headers }) => { asked.push(headers.authorization); return new Response(JSON.stringify({ visitors: 138, endowed: 5 })); };
+  assert.deepEqual(await countUnits({ unit: "saved chats", source: "https://a.test/api/endowment", token: "k", fetchImpl }), { unit: "saved chats", made: 5 });
+  assert.deepEqual(asked, ["Bearer k"]);
+  await assert.rejects(countUnits({ unit: "pages", source: "http://a.test/x", token: "k", fetchImpl }), /GEL_ENDOWMENT_TOKEN is not sent over plain http/);
+  await assert.rejects(countUnits({ unit: "pages", source: "node -e 'console.log(1)'", root }), /must be \{"made"/);
+});
+
+test("a repo with only a count publishes it without opening a browser", async () => {
+  const root = temp();
+  mkdirSync(join(root, "docs"));
+  writeFileSync(join(root, "count.mjs"), `console.log('{"made":0}')`);
+  writeFileSync(join(root, "docs", "gel.json"), JSON.stringify({ endowment: { unit: "pages", count: "node count.mjs" } }));
+  const r = await gelRun(["endowment", "--root", root, "--write", "docs/endowment.json"]);
+  assert.equal(r.status, 1, r.stderr);
+  assert.match(r.stdout, /no visitor has made any pages yet/);
+  assert.deepEqual(JSON.parse(readFileSync(join(root, "docs", "endowment.json"), "utf8")).entries, [{ unit: "pages", made: 0 }]);
 });

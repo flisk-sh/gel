@@ -25,13 +25,14 @@ const chatCfg = JSON.stringify({ mode: "block", status: "active", guards: { "sec
 function world(change = {}) {
   const w = {
     files: { [CONFIG]: chatCfg, [GEL_CI]: gelYml },
-    gel: { "lib/guards.mjs": 'export const GUARD_NAMES = ["secret-scan", "endowment"];', "lib/endowment.mjs": "export function focusBox() {}", [CALLER]: reusable },
-    prs: [], archived: false, up: true, ...change,
+    gel: { "lib/guards.mjs": 'export const GUARD_NAMES = ["secret-scan", "endowment"];', "lib/endowment.mjs": "export function countUnits() {}", [CALLER]: reusable },
+    prs: [], archived: false, up: true, secret: true, ...change,
   };
   return {
     info: () => ({ base: "main", archived: w.archived }),
     read: (repo, path) => (repo === "flisk-sh/gel" ? w.gel : w.files)[path] ?? null,
     prs: () => w.prs,
+    hasSecret: () => w.secret,
     pageUp: async () => w.up,
     version: () => "v1.18.0",
   };
@@ -39,13 +40,14 @@ function world(change = {}) {
 const plan = (change, pilot = chat) => planPilot(pilot, world(change));
 const ready = () => ({ [CONFIG]: chatCfg, [GEL_CI]: gelYml });
 
-test("the pilots are the three landing pages", () => {
-  assert.deepEqual(pilots.map((p) => [p.repo, p.endowment.url]), ["chat", "grow", "founder"].map((n) => [`flisk-sh/${n}`, `https://${n}.flisk.si/`]));
+test("each pilot says what a visitor gets: a visit, a count, or both", () => {
+  assert.deepEqual(pilots.map((p) => [p.repo.split("/")[1], Boolean(p.endowment.url), p.endowment.unit]), [["chat", true, "saved chats"], ["grow", true, undefined], ["founder", true, undefined], ["pages", false, "pages by visitors"]]);
 });
 
 test("every pilot's block passes the guard once a visit kept something", () => {
   for (const p of pilots) {
-    const result = JSON.stringify({ measuredAt: new Date().toISOString(), entries: [{ page: p.endowment.url, box: true, kept: "saved in the browser" }] });
+    const entries = [...(p.endowment.url ? [{ page: p.endowment.url, box: true, kept: "saved in the browser" }] : []), ...(p.endowment.count ? [{ unit: p.endowment.unit, made: 3 }] : [])];
+    const result = JSON.stringify({ measuredAt: new Date().toISOString(), entries });
     const res = endowment({ cfg: { endowment: p.endowment }, files: ["docs/endowment.json"], read: () => result });
     assert.deepEqual(res.findings, [], p.repo);
   }
@@ -57,7 +59,12 @@ test("a pilot the job must not act on is refused", () => {
   assert.equal(one(good)().length, 1);
   assert.throws(one({ ...good, repo: "other/x" }), /repo must be/);
   assert.throws(one({ ...good, repo: "flisk-sh/secrets" }), /merged by a person/);
-  for (const url of [undefined, "http://a.test/x", "https://a.test/$(x)", "not a link"]) assert.throws(one({ ...good, endowment: { url } }), /https/, url);
+  for (const url of ["http://a.test/x", "https://a.test/$(x)", "not a link"]) assert.throws(one({ ...good, endowment: { url } }), /https/, url);
+  assert.throws(one({ ...good, endowment: {} }), /"endowment.url", "endowment.count" or both/);
+  assert.equal(one({ ...good, endowment: { unit: "pages", count: "node scripts/c.mjs" } })().length, 1);
+  for (const count of ["node c.mjs; rm x", "sh c.sh", "http://a.test/n"]) assert.throws(one({ ...good, endowment: { unit: "pages", count } }), /plain https link or/, count);
+  assert.throws(one({ ...good, endowment: { count: "node c.mjs" } }), /needs an "endowment.unit"/);
+  assert.throws(one({ ...good, measure_secret: "KEY }}\n run: x" }), /secret name/);
 });
 
 test("the engine is gel_ref or the action pin, never the pin of the reusable workflow alone", () => {
@@ -68,14 +75,16 @@ test("the engine is gel_ref or the action pin, never the pin of the reusable wor
 });
 
 test("the caller fits gel's own reusable workflow, so GitHub accepts it", () => {
-  assert.equal(callerProblem(reusable, callerWorkflow(REF)), null);
+  assert.equal(callerProblem(reusable, callerWorkflow(REF, undefined, "FLISK_ANALYTICS_KEY")), null);
   const needs = "on:\n  workflow_call:\n    inputs:\n      url:\n        required: true\n      gel_ref:\n        type: string\n";
-  assert.match(callerProblem(needs, callerWorkflow(REF)), /requires the input "url"/);
-  assert.match(callerProblem("on:\n  workflow_call:\n    inputs:\n      ref:\n        type: string\n", callerWorkflow(REF)), /takes no input "gel_ref"/);
-  assert.match(callerProblem("on:\n  push:\n", callerWorkflow(REF)), /not a reusable workflow/);
+  assert.match(callerProblem(needs, callerWorkflow(REF, undefined, "FLISK_ANALYTICS_KEY")), /requires the input "url"/);
+  assert.match(callerProblem("on:\n  workflow_call:\n    inputs:\n      ref:\n        type: string\n", callerWorkflow(REF, undefined, "FLISK_ANALYTICS_KEY")), /takes no input "gel_ref"/);
+  assert.match(callerProblem("on:\n  push:\n", callerWorkflow(REF, undefined, "FLISK_ANALYTICS_KEY")), /not a reusable workflow/);
 });
 
-test("the caller is weekly, pinned to the repo's gel commit, and hands over no secret", () => {
+test("the caller is weekly, pinned to the repo's gel commit, and hands over only the key it was given", () => {
+  assert.match(callerWorkflow(REF, undefined, "K_1"), /gel_ref: a{40}\n {4}secrets:\n {6}measure_secret: \$\{\{ secrets\.K_1 \}\}\n$/);
+  assert.equal(callerProblem(reusable, callerWorkflow(REF, undefined, "K_1")), null);
   const out = callerWorkflow(REF, "v1.18.0");
   assert.match(out, /uses: flisk-sh\/gel\/\.github\/workflows\/endowment\.yml@a{40} # v1\.18\.0 \(\+aaaaaaa\)\n {4}with:\n {6}gel_ref: a{40}\n$/);
   assert.match(out, /cron: "41 5 \* \* 1"/);
@@ -114,12 +123,18 @@ test("a ready repo gets one pull request with both files", async () => {
 
 test("a repo that is not ready waits for a later run, with the reason", async () => {
   const why = async (change, re) => { const p = await plan(change); assert.equal(p.state, "wait", p.why); assert.match(p.why, re); };
-  await why({ gel: { "lib/guards.mjs": 'export const GUARD_NAMES = ["secret-scan"];' } }, /cannot visit a landing page yet/);
+  await why({ gel: { "lib/guards.mjs": 'export const GUARD_NAMES = ["secret-scan"];' } }, /cannot visit and count yet/);
   // the guard of an older gel asked analytics: it would reject a block that names a page
-  await why({ gel: { "lib/endowment.mjs": "export async function measure() {}", [CALLER]: reusable } }, /cannot visit a landing page yet/);
-  await why({ gel: { "lib/endowment.mjs": "focusBox" } }, /no endowment workflow/);
+  await why({ gel: { "lib/endowment.mjs": "export async function measure() {}", [CALLER]: reusable } }, /cannot visit and count yet/);
+  await why({ gel: { "lib/endowment.mjs": "countUnits" } }, /no endowment workflow/);
   await why({ files: { [CONFIG]: chatCfg } }, /no pinned gel commit/);
   await why({ up: false }, /does not answer/);
+  const [c, , , pages] = pilots;
+  const missing = async (pilot, change, re) => { const p = await plan(change, pilot); assert.equal(p.state, "wait", p.why); assert.match(p.why, re); };
+  await missing(c, { secret: false }, /FLISK_ANALYTICS_KEY is not set/);
+  await missing(pages, {}, /count script scripts\/endowment-count\.mjs is not there yet/);
+  // a count needs no page to be up
+  assert.equal((await plan({ up: false, files: { ...ready(), "scripts/endowment-count.mjs": "x" } }, pages)).state, "open");
 });
 
 test("an open or merged change means nothing to do, and a closed one is not opened again", async () => {
@@ -168,10 +183,11 @@ test("the job commits both files to gel/endowment, opens one PR and leaves the m
     ["^api repos/flisk-sh/chat$", { default_branch: "main", archived: false }],
     ["^api repos/flisk-sh/chat/contents/docs/gel.json", content(chatCfg)],
     [`^api repos/flisk-sh/chat/contents/${GEL_CI}`, content(gelYml)],
-    ["^api repos/flisk-sh/gel/contents/lib/endowment.mjs", content("export function focusBox() {}")],
+    ["^api repos/flisk-sh/gel/contents/lib/endowment.mjs", content("export function countUnits() {}")],
     [`^api repos/flisk-sh/gel/contents/${CALLER}`, content(reusable)],
     ["^api repos/flisk-sh/gel/releases", []],
     ["^pr list", []],
+    ["actions/secrets/FLISK_ANALYTICS_KEY$", {}],
     ["git/ref/heads/main$", { object: { sha: "h" } }],
     ["git/commits/h$", { tree: { sha: "t" } }],
     ["^api -X POST repos/flisk-sh/chat/git/", { sha: "new" }],
@@ -210,7 +226,7 @@ test("the pin bump job moves the caller this job wrote, so nobody has to", () =>
     ["^api user$", { login: "bot", id: 1 }],
     ["^repo list", [{ name: "chat", defaultBranchRef: { name: "main" } }]],
     [`^api repos/flisk-sh/chat/contents/${GEL_CI}`, content(gelYml.replaceAll("b".repeat(40), NEW).replaceAll(REF, NEW))],
-    [`^api repos/flisk-sh/chat/contents/${CALLER}`, content(callerWorkflow(REF))],
+    [`^api repos/flisk-sh/chat/contents/${CALLER}`, content(callerWorkflow(REF, undefined, "FLISK_ANALYTICS_KEY"))],
     ["^pr list", []],
     ["git/ref/heads/main$", { object: { sha: "h" } }],
     ["git/commits/h$", { tree: { sha: "t" } }],
@@ -221,5 +237,5 @@ test("the pin bump job moves the caller this job wrote, so nobody has to", () =>
   assert.match(stdout, /1 opened.*0 failed/);
   const caller = JSON.parse(calls.find(([a]) => a.includes("git/trees --input"))[1]).tree.find((f) => f.path === CALLER).content;
   // gel.yml was already on the target: the caller alone being behind is reason enough, and uses and gel_ref move together
-  assert.equal(caller, callerWorkflow(NEW));
+  assert.equal(caller, callerWorkflow(NEW, undefined, "FLISK_ANALYTICS_KEY"));
 });

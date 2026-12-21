@@ -9,14 +9,14 @@ import { planPilot, readPilots } from "../lib/endowment-rollout.mjs";
 import { parseMax } from "../lib/bump-pin.mjs";
 import { fleetGh, makeSettle, handMade } from "../lib/fleet-pr.mjs";
 
-const { gh, api, post, firstLine, read, apply, me, signoff, only } = fleetGh(process.argv.slice(2), parseMax);
+const { gh, api, post, firstLine, notFound, read, apply, me, signoff, only } = fleetGh(process.argv.slice(2), parseMax);
 const BRANCH = "gel/endowment";
-const title = "ci(gel): check the landing page gives visitors something of their own";
+const title = "ci(gel): check that visitors get something of their own";
 
 const bodyFor = (pilot, sha) => `Turns on GEL's endowment check: on the landing page, before any sign-in, does a visitor get something of their own, and is it still there when they come back? ([how it works](https://github.com/flisk-sh/gel/blob/main/docs/endowment/README.md))
 
-- \`docs/gel.json\`: the \`endowment\` block, for ${pilot.endowment.url}. The guard is on \`"report"\`, so it cannot turn CI red.
-- \`.github/workflows/endowment.yml\`: every Monday, with gel at \`${sha.slice(0, 7)}\`, types into the page logged out, comes back and pushes what it found to the \`endowment\` branch. That visit sends one real message.
+- \`docs/gel.json\`: the \`endowment\` block.${pilot.endowment.url ? ` Visited: ${pilot.endowment.url}.` : ""}${pilot.endowment.count ? ` Counted: ${pilot.endowment.unit}.` : ""} The guard is on \`"report"\`, so it cannot turn CI red.
+- \`.github/workflows/endowment.yml\`: every Monday, with gel at \`${sha.slice(0, 7)}\`, pushes the result to the \`endowment\` branch.${pilot.endowment.url ? " The visit types into the page logged out and sends one real message." : ""}
 
 Opened by \`scripts/endowment-rollout.mjs\` (the Ensure endowment workflow in flisk-sh/gel). Close it to keep this repo out: the job does not open it again.`;
 
@@ -26,6 +26,10 @@ const io = {
   info: (repo) => { const r = api(`repos/${repo}`); return { base: r.default_branch, archived: r.archived }; },
   read,
   prs: (repo) => JSON.parse(gh("pr", "list", "-R", repo, "--head", BRANCH, "--state", "all", "--json", "url,state")),
+  // a token that may not list secrets gets 403: then the run is not held back, only a sure "not found" is
+  hasSecret: (repo, name) => {
+    try { api(`repos/${repo}/actions/secrets/${name}`); return true; } catch (e) { return notFound(e) ? false : null; }
+  },
   pageUp: async (url) => (await fetch(url, { signal: AbortSignal.timeout(20_000) }).catch(() => null))?.ok ?? false,
   // the newest release the commit contains, for the `# vN` comment next to the pin, as the pin bump writes it
   version: (sha) => {

@@ -15,9 +15,13 @@ The `endowment` guard stays its own check, but it reads the result of one real v
 leave, come back, look. `gel endowment` does the visit, a weekly reusable workflow publishes it, and the guard judges it.
 No analytics, no key, no thresholds and no grade.
 
+What a visitor gets depends on the product, so a repo can also, or instead, count it in its own unit: `count` is a link
+or a command that answers `{"made": N, "kept": M}`, published next to the visit. Nothing made is a finding.
+
 ## Consequences
 
 - It works on the first day and on a site with no traffic.
-- It says nothing about how many visitors use it, or about anything after sign-in. Those need analytics and can come later.
+- The visit says nothing about how many visitors use it. A `count` does, where the product has the number. Anything after sign-in can come later.
+- MCP calls cannot be counted until an MCP server records them; none does today.
 - A visit sends one real message to the site each week.
 - A page that keeps things only on its server, without showing them on the next visit, reads as keeping nothing.

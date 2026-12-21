@@ -41,7 +41,7 @@ import { run as productBrief, briefRows } from "../guards/product-brief/index.mj
 import { judge as judgeClicks, limits as clickLimits } from "../guards/click-map/index.mjs";
 import { measure as measureClicks } from "../lib/click-map.mjs";
 import { judge as judgeEndowment, limits as endowmentLimits } from "../guards/endowment/index.mjs";
-import { measure as measureEndowment } from "../lib/endowment.mjs";
+import { measure as measureEndowment, countUnits } from "../lib/endowment.mjs";
 import { gradeRepo } from "../lib/grades.mjs";
 import { runClosed, collapse } from "../lib/judge.mjs";
 import { plan as initPlan, apply as initApply } from "../lib/init.mjs";
@@ -435,33 +435,38 @@ async function main() {
   }
   if (cmd === "endowment") {
     // gel endowment [--url https://site/] [--type text] [--write docs/endowment.json] [--publish] [--root .] [--json]
-    // A logged-out visit of the landing page: type, leave, come back, and see whether it is still there (lib/endowment.mjs).
-    // --url and --type default to docs/gel.json "endowment". --publish also pushes the result to the endowment branch,
-    // where the guard reads it: the scheduled endowment workflow runs that.
+    // Does a visitor get something of their own, and keep it (lib/endowment.mjs)? docs/gel.json "endowment" says how to
+    // find out: "url" is visited logged out, "count" counts what visitors made. --url visits that page and counts nothing.
+    // --publish also pushes the result to the endowment branch, where the guard reads it: the scheduled workflow runs that.
     const root = resolve(opt("root", "."));
     const cfg = loadConfig(root);
     const lim = endowmentLimits(cfg);
     const publish = args.includes("--publish");
     const url = opt("url") ?? cfg.endowment?.url;
-    if (!url) { console.log("usage: gel endowment [--url https://site/] [--type text] [--write docs/endowment.json] [--publish] [--root .] [--json]\nwithout --url, docs/gel.json needs \"endowment.url\""); process.exit(2); }
+    const source = opt("url") ? undefined : cfg.endowment?.count;
+    if (!url && !source) { console.log("usage: gel endowment [--url https://site/] [--type text] [--write docs/endowment.json] [--publish] [--root .] [--json]\nwithout --url, docs/gel.json needs \"endowment.url\" or \"endowment.count\""); process.exit(2); }
     if (publish && cfg.endowment == null) { console.log('docs/gel.json has no "endowment": see docs/endowment/README.md'); process.exit(2); }
-    let entry;
-    try { entry = await measureEndowment({ url, type: opt("type") ?? cfg.endowment?.type }); }
-    catch (err) { console.error(`endowment: ${String(err.message).replace(/[\r\n]+/g, " ")}`); process.exit(1); }
-    const text = JSON.stringify({ measuredAt: new Date().toISOString(), entries: [entry] }, null, 1) + "\n";
+    const entries = [];
+    try {
+      if (url) entries.push(await measureEndowment({ url, type: opt("type") ?? cfg.endowment?.type }));
+      if (source) entries.push(await countUnits({ unit: cfg.endowment.unit, source, root, token: process.env.GEL_ENDOWMENT_TOKEN }));
+    } catch (err) { console.error(`endowment: ${String(err.message).replace(/[\r\n]+/g, " ")}`); process.exit(1); }
+    const text = JSON.stringify({ measuredAt: new Date().toISOString(), entries }, null, 1) + "\n";
     // a relative --write is a path in the repo (--root), not in the folder gel was started from
     const out = opt("write") != null ? resolve(root, opt("write")) : publish ? resolve(root, lim.resultFile) : undefined;
     if (out) { mkdirSync(dirname(out), { recursive: true }); writeFileSync(out, text); }
+    const said = entries.map((e) => "made" in e ? `${e.made} ${e.unit}${e.kept == null ? "" : `, ${e.kept} kept`}` : e.kept ? `"${e.typed}" is still there on the return visit (${e.kept})` : "nothing kept");
     if (publish) {
       const env = process.env;
       const run = env.GITHUB_RUN_ID && env.GITHUB_REPOSITORY ? `\n\n${env.GITHUB_SERVER_URL ?? "https://github.com"}/${env.GITHUB_REPOSITORY}/actions/runs/${env.GITHUB_RUN_ID}` : "";
-      const p = publishNorthStar(root, lim.resultFile, text, { branch: ENDOWMENT_BRANCH, message: `endowment: ${entry.kept ? "kept" : "not kept"} (${entry.page})${run}` });
+      const p = publishNorthStar(root, lim.resultFile, text, { branch: ENDOWMENT_BRANCH, message: `endowment: ${said.join("; ").replace(/[\r\n]+/g, " ")}${run}` });
       console.error(`endowment: published ${p.commit.slice(0, 12)} to the ${ENDOWMENT_BRANCH} branch`);
     }
-    const problem = judgeEndowment(entry);
-    if (args.includes("--json")) console.log(JSON.stringify({ ok: !problem, entry, problem }));
-    else console.log(`endowment: ${problem ?? `${entry.page}: "${entry.typed}" is still there on the return visit (${entry.kept})`}`);
-    process.exit(problem ? 1 : 0);
+    const problems = entries.map(judgeEndowment);
+    const ok = problems.every((p) => !p);
+    if (args.includes("--json")) console.log(JSON.stringify({ ok, entries, problems: problems.filter(Boolean) }));
+    else entries.forEach((e, i) => console.log(`endowment: ${problems[i] ?? ("made" in e ? said[i] : `${e.page}: ${said[i]}`)}`));
+    process.exit(ok ? 0 : 1);
   }
 
   if (cmd === "mcp-probe") {
