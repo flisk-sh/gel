@@ -26,7 +26,9 @@ test("gel/batch is a branch the merge job merges", () => assert.ok(ORG_JOBS.incl
 
 test("every gelOnly producer's title is one the merge rule knows, and no other", () => {
   for (const p of PRODUCERS) {
-    const sample = p.title instanceof RegExp ? "chore(gel): bump pin to 6fbcb34" : p.title;
+    const patterns = { pin: "chore(gel): bump pin to 6fbcb34", "deploy-workflow": "ci(gel): deploy by itself after every merge" };
+    const sample = p.title instanceof RegExp ? patterns[p.name] : p.title;
+    assert.equal(typeof sample, "string", p.name);
     assert.equal(GEL_ONLY_TITLES.some((t) => t.test(sample)), p.gelOnly, p.name);
   }
 });

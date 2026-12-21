@@ -12,8 +12,8 @@ const pin = { ref: "a".repeat(40), version: "v1.4.0 (+aaaaaaa)" };
 const wf = (on = "  push:\n    branches: [main]\n  workflow_dispatch:\n") => `name: deploy\non:\n${on}jobs:\n  deploy:\n    runs-on: ubuntu-latest\n    steps:\n      - uses: actions/checkout@v4\n      - name: Deploy\n        env:\n          CLOUDFLARE_API_TOKEN: \${{ secrets.CLOUDFLARE_API_TOKEN }}\n        run: bunx wrangler@4 deploy\n`;
 const ok = async () => "";
 
-test("the batch plans four producers, in this order", () => {
-  assert.deepEqual(PRODUCERS.map((p) => p.name), ["pin", "ci-trim", "deploy-event", "safe-deploy"]);
+test("the batch plans its producers in this order", () => {
+  assert.deepEqual(PRODUCERS.map((p) => p.name), ["pin", "ci-trim", "deploy-event", "safe-deploy", "deploy-workflow", "codeowners", "mcp-probe", "bench-refresh"]);
   assert.equal(safeDeploy.gelOnly, false);
   assert.equal(deployEvent.gelOnly, false);
   assert.equal(safeDeploy.title, SAFE);

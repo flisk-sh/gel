@@ -8,7 +8,8 @@ import { OFF, deploysAlready, migration, skipReason, workflow } from "../lib/dep
 import { parseYaml } from "../lib/yaml-lite.mjs";
 import { siteUrl } from "../lib/safe-deploy.mjs";
 import { parseMax } from "../lib/bump-pin.mjs";
-import { orgGh, makeSettle, heldByHand } from "../lib/org-pr.mjs";
+import { orgGh, makeSettle, heldByHand, batchCarrying } from "../lib/org-pr.mjs";
+import { TITLE_RE, refused } from "../lib/batch/deploy-workflow.mjs";
 
 const argv = process.argv.slice(2);
 const { gh, api, post, firstLine, notFound, read, apply, me, signoff, org, only, max } = orgGh(argv.includes("--max") ? argv : [...argv, "--max", "5"], parseMax);
@@ -35,7 +36,7 @@ ${notes.map((n) => `- ${n}`).join("\n")}
 Triggers, the \`if\` condition, the live address and the token are the same. Close this pull request to keep the old workflow; it is not opened again.`;
 const bodyFor = (url) => `This Worker had no deploy workflow, so a merge did not go live until someone ran \`wrangler deploy\`. It now deploys through flisk-sh/.github \`deploy-worker.yml\`: \`bun test\`, the database, deploy, a check of ${url}, and a rollback if the deploy broke it ([ADR-0002](https://github.com/flisk-sh/.github/blob/main/docs/adr/0002-worker-deploys.md)).\n\nflisk-sh/secrets finds this workflow, adds \`CLOUDFLARE_API_TOKEN\` within three hours and starts the deploy. The first run on the default branch is red until then.\n\nTo keep deploying by hand, close this and add the file \`.github/no-auto-deploy\`.\n\nOpened by \`scripts/deploy-workflow.mjs\` (the Ensure deploy workflow in flisk-sh/gel), which runs daily on every repo.`;
 
-const tally = { pr: 0, moved: 0, done: 0, left: 0, waiting: 0, capped: 0, fail: 0 };
+const tally = { batch: 0, pr: 0, moved: 0, done: 0, left: 0, waiting: 0, capped: 0, fail: 0 };
 const settle = makeSettle({ gh, tally });
 
 const repos = JSON.parse(gh("repo", "list", org, "--visibility", "public", "--limit", "400", "--no-archived", "--json", "name,defaultBranchRef,isFork"))
@@ -50,6 +51,11 @@ for (const r of repos) {
     let wrangler = null;
     for (const name of ["wrangler.toml", "wrangler.jsonc", "wrangler.json"]) if ((wrangler = read(repo, name, base)) != null) break;
     if (wrangler == null) continue;
+    // the batch job (scripts/batch.mjs) carries this change on gel/batch: this job leaves the repo to it. Its own PR is not
+    // closed: a closed gel/deploy-workflow PR means "no".
+    if (batchCarrying(gh, api, repo, TITLE_RE)) { tally.batch++; continue; }
+    // a person closed the batch PR that carried it: that is a "no" too
+    if (apply && refused(api, repo, me.login, (cs) => cs.some((c) => TITLE_RE.test(c.commit.message.split("\n")[0])))) { tally.left++; continue; }
     const paths = api(`repos/${repo}/git/trees/${base}?recursive=1`).tree.filter((t) => t.type === "blob").map((t) => t.path);
     const workflows = paths.filter((p) => /^\.github\/workflows\/[^/]+\.ya?ml$/.test(p)).map((p) => read(repo, p, base) ?? "");
     let PATH = ".github/workflows/deploy.yml", content = null, ttl = title, notes = [], url = null, migrating = false;
@@ -95,5 +101,5 @@ for (const r of repos) {
 }
 
 if (tally.capped) console.log(`\n--max ${max} reached: ${tally.capped} repos left for the next run`);
-console.log(`\ndeploy workflow: ${tally.pr} opened, ${tally.moved} moved, ${tally.done} already deploy, ${tally.left} left alone, ${tally.waiting} left to the merge job, ${tally.capped} capped, ${tally.fail} failed${apply ? "" : " (dry run, pass --apply)"}`);
+console.log(`\ndeploy workflow: ${tally.batch} left to gel/batch, ${tally.pr} opened, ${tally.moved} moved, ${tally.done} already deploy, ${tally.left} left alone, ${tally.waiting} left to the merge job, ${tally.capped} capped, ${tally.fail} failed${apply ? "" : " (dry run, pass --apply)"}`);
 if (tally.fail) process.exit(1);

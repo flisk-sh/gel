@@ -57,7 +57,7 @@ const tally = { out: 0, pr: 0, moved: 0, have: 0, none: 0, closed: 0, left: 0, c
 const per = Object.fromEntries(live.map((p) => [p.name, 0]));
 const settle = makeSettle({ gh, tally });
 
-const repos = JSON.parse(gh("repo", "list", org, "--limit", "400", "--no-archived", "--json", "name,defaultBranchRef,isFork"))
+const repos = JSON.parse(gh("repo", "list", org, "--limit", "400", "--no-archived", "--json", "name,defaultBranchRef,isFork,isPrivate"))
   .filter((r) => r.defaultBranchRef?.name && (!only || only.includes(r.name)));
 let touched = 0;
 
@@ -91,7 +91,7 @@ for (const r of repos) {
     const listing = once(() => { try { return api(`repos/${repo}/contents/.github/workflows?ref=${base}`).filter((f) => f.type === "file" && /\.ya?ml$/.test(f.name)).map((f) => f.path); } catch (e) { if (notFound(e)) return []; throw e; } });
     const cache = new Map();
     const readBase = (path) => { if (!cache.has(path)) cache.set(path, read(repo, path, base)); return cache.get(path); };
-    const { planned, failed } = await planRepo(producers, { repo, base, fork: r.isFork, read: readBase, workflows: listing, tree: once(() => api(`repos/${repo}/git/trees/${base}?recursive=1`)), log, required: once(() => requiredFor(repo, base)), api, states });
+    const { planned, failed } = await planRepo(producers, { repo, base, fork: r.isFork, isPrivate: r.isPrivate, login: me?.login, headlines, readBranch: pr ? (path) => read(repo, path, BRANCH) : undefined, post, apply, now, read: readBase, workflows: listing, tree: once(() => api(`repos/${repo}/git/trees/${base}?recursive=1`)), log, required: once(() => requiredFor(repo, base)), api, states });
     for (const f of failed) { tally.fail++; log(`FAIL  ${repo} ${f.name}: ${f.error}`); }
     if (pr && heldByHand(api, repo, pr.url, me?.login, HAND)) { tally.left++; log(`left  ${repo} ${pr.url} has commits no batch producer made, not overwritten`); continue; }
     if (!planned.length) {

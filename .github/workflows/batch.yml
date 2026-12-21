@@ -54,6 +54,10 @@ jobs:
           GEL_BOT_LOGIN: ${{ steps.token.outputs.bot-login }}
           GEL_PAUSE: ${{ vars.GEL_PAUSE }}
           GEL_BATCH_SKIP: ${{ vars.GEL_BATCH_SKIP }}
+          # the mcp-probe and bench-refresh producers measure the hosted MCP servers
+          GEL_MCP_KEYS: ${{ secrets.GEL_MCP_KEYS }}
+          CLOUDFLARE_ANALYTICS_TOKEN: ${{ secrets.CLOUDFLARE_ANALYTICS_TOKEN }}
+          CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
           ONLY: ${{ inputs.only }}
           PRODUCERS: ${{ inputs.producers }}
           MAX: ${{ inputs.max }}

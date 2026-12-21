@@ -11,7 +11,7 @@
 import { execFileSync } from "node:child_process";
 import { existsSync } from "node:fs";
 import { probe } from "../lib/mcp-probe.mjs";
-import { heldByHand, disarm } from "../lib/org-pr.mjs";
+import { heldByHand, disarm, batchCarrying, yieldToBatch } from "../lib/org-pr.mjs";
 import { measure } from "../lib/worker-usage.mjs";
 import { benchTargets, usageFor, asFile } from "../lib/bench-refresh.mjs";
 import { signoffFor } from "../lib/credit.mjs";
@@ -70,6 +70,9 @@ for (const t of targets) {
     console.log(`probe ${t.repo} ${t.url}: ${failed.length ? `failed ${failed.join(", ")}` : "ok"}${files[1] ? `; ${t.script} ${JSON.parse(files[1].content).scripts[0].requests} requests` : ""}`);
     if (!apply) { tally.dry++; continue; }
     const title = "chore(gel): refresh MCP probe and Worker usage";
+    // the batch job (scripts/batch.mjs) carries this change on gel/batch: this job leaves the repo to it
+    const batchUrl = batchCarrying(gh, api, t.repo, title);
+    if (batchUrl) { yieldToBatch({ gh, api, repo: t.repo, branch: BRANCH, batchUrl, login: me.login, title, apply }); continue; }
     const [open] = JSON.parse(gh("pr", "list", "-R", t.repo, "--head", BRANCH, "--state", "open", "--json", "url"));
     if (open && heldByHand(api, t.repo, open.url, me.login, title)) { console.log(`left  ${open.url} has commits this job did not make, not overwritten`); continue; }
     const head = api(`repos/${t.repo}/git/ref/heads/${t.base}`).object.sha;

@@ -17,7 +17,8 @@ import { loadConfig } from "../lib/config.mjs";
 import { walk } from "../lib/fs.mjs";
 import { matchAny } from "../lib/glob.mjs";
 import { probe } from "../lib/mcp-probe.mjs";
-import { makeSettle } from "../lib/org-pr.mjs";
+import { makeSettle, batchCarrying } from "../lib/org-pr.mjs";
+import { TITLE as PROBE_TITLE } from "../lib/batch/mcp-probe.mjs";
 import { findIssue, raise, resolve, revertTitle, stuckTitle } from "../lib/stuck.mjs";
 import { GUARD, CLEAN_DAYS, effectiveLevel, promotedConfig, findingsIn, cleanWeek, probeNeedsRefresh } from "../lib/mcp-promote.mjs";
 import { CO_AUTHOR } from "../lib/credit.mjs";
@@ -99,6 +100,8 @@ async function one(repo) {
   const resultFile = cfg.mcp_server.result ?? "docs/bench/mcp-probe.json";
   const open = (branch) => prs(repo, branch).find((p) => p.state === "OPEN");
   if (open(REFRESH)) settle(repo, base, open(REFRESH).url);
+  // the batch job (scripts/batch.mjs) carries the refresh on gel/batch
+  else if (batchCarrying(gh, api, repo, PROBE_TITLE)) log("  gel/batch carries the probe refresh");
   else if (probeNeedsRefresh(fileAt(resultFile), cfg) && !open("gel/fix-mcp-server")) {
     const result = await probe({ url });
     if (!result.ok) log(`  the live probe fails, not committed (the nightly fix looks at it)`);
