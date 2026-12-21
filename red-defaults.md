@@ -1,11 +1,12 @@
-# Red default branches (2026-12-21 18:18 UTC)
+# Red default branches (2026-12-21 20:42 UTC)
 
-24 fixed, 3 still red.
+25 fixed, 5 still red.
 
 ## Fixed
 
 | Repository | Was failing | Red since | Fixed | Pull request |
 |---|---|---|---|---|
+| flisk-sh/run-my-agents | Mac app compiles (cancelled) | 2026-12-21 18:18 | 2026-12-21 20:42 | https://github.com/flisk-sh/run-my-agents/pull/507 |
 | flisk-sh/code | SonarCloud Code Analysis, lint | 2026-12-20 22:15 | 2026-12-21 17:31 | https://github.com/flisk-sh/code/pull/605 |
 | flisk-sh/studio | deploy / Deploy, test | 2026-12-21 16:24 | 2026-12-21 17:31 | https://github.com/flisk-sh/studio/pull/83 |
 | flisk-sh/chat | measure / Measure north star | 2026-12-21 13:21 | 2026-12-21 14:32 | https://github.com/flisk-sh/chat/pull/1068 |
@@ -36,5 +37,7 @@
 | Repository | Failing | Red since |
 |---|---|---|
 | flisk-sh/gel | merge | 2026-12-20 22:37 |
-| flisk-sh/run-my-agents | Mac app compiles (cancelled) | 2026-12-21 18:18 |
-| flisk-sh/flisk-cli | release-candidate, release-candidate / resource-types / rattle | 2026-12-21 18:18 |
+| flisk-sh/flisk-cli | PR bot (cancelled), Release binary tag parity | 2026-12-21 18:18 |
+| flisk-sh/releases | notify | 2026-12-21 20:42 |
+| flisk-sh/homebrew-tap | test (macos-latest) (cancelled) | 2026-12-21 20:42 |
+| flisk-sh/scoop-bucket | publish | 2026-12-21 20:42 |
