@@ -858,6 +858,17 @@
   "ok": true
  },
  {
+  "guard": "workflow-pipe-to-shell",
+  "cases": 8,
+  "good": 3,
+  "bad": 5,
+  "recall": 1,
+  "precision": 1,
+  "falseBlocks": 0,
+  "wrong": [],
+  "ok": true
+ },
+ {
   "guard": "vite-client-types",
   "cases": 7,
   "good": 5,

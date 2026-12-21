@@ -1,0 +1,10 @@
+[
+ { "name": "curl into bash", "label": "bad", "files": { ".github/workflows/ci.yml": "jobs:\n  a:\n    steps:\n      - run: curl --proto =https -fsSL https://raw.githubusercontent.com/tilt-dev/tilt/master/scripts/install.sh | bash\n" } },
+ { "name": "curl into node", "label": "bad", "files": { ".github/workflows/x.yml": "      - run: curl --proto =https -fsS https://example.com/api | node -e 'console.log(1)'\n" } },
+ { "name": "wget into sudo sh", "label": "bad", "files": { ".github/actions/setup/action.yml": "runs:\n  steps:\n    - run: wget -qO- https://example.com/i.sh | sudo -E sh -s -- -y\n" } },
+ { "name": "process substitution", "label": "bad", "files": { ".github/workflows/ci.yml": "      - run: bash <(curl -fsSL https://example.com/i.sh)\n" } },
+ { "name": "continued line", "label": "bad", "files": { ".github/workflows/ci.yml": "      - run: curl -fsSL \\\n          https://example.com/i.sh | bash\n" } },
+ { "name": "download then verify", "label": "good", "files": { ".github/workflows/ci.yml": "      - run: |\n          curl -fsSLo i.sh https://example.com/i.sh\n          echo \"abc  i.sh\" | sha256sum -c -\n          bash i.sh\n" } },
+ { "name": "curl into jq and comments", "label": "good", "files": { ".github/workflows/ci.yml": "      # curl https://x | bash\n      - run: curl -fsS https://api.github.com/x | jq .name\n      - run: curl -fsS https://x/i.sh | bash # NOSONAR\n" } },
+ { "name": "not a workflow", "label": "good", "files": { "scripts/install.sh": "curl -fsSL https://example.com/i.sh | bash\n" } }
+]
