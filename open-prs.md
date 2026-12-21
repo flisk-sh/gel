@@ -1,6 +1,6 @@
-# Open pull requests (2026-12-21 19:23 UTC)
+# Open pull requests (2026-12-21 22:00 UTC)
 
-99 pull requests need an agent: 99 from contributors, 0 Dependabot, 0 GEL, 0 ours.
+94 pull requests need an agent: 93 from contributors, 0 Dependabot, 1 GEL, 0 ours.
 
 | Repository | Need an agent | Contributors | Bots | Ours |
 |---|---|---|---|---|
@@ -8,7 +8,6 @@
 | flisk-sh/founder | 11 | 11 | 0 | 0 |
 | flisk-sh/learn | 7 | 7 | 0 | 0 |
 | flisk-sh/fliskos | 6 | 6 | 0 | 0 |
-| flisk-sh/chat | 6 | 6 | 0 | 0 |
 | flisk-sh/browser | 6 | 6 | 0 | 0 |
 | flisk-sh/host | 5 | 5 | 0 | 0 |
 | flisk-sh/flisk-import | 4 | 4 | 0 | 0 |
@@ -24,6 +23,7 @@
 | flisk-sh/flisk-cli-starter | 1 | 1 | 0 | 0 |
 | flisk-sh/create-microservices | 1 | 1 | 0 | 0 |
 | flisk-sh/command-comparer | 1 | 1 | 0 | 0 |
+| flisk-sh/flisk-inference | 1 | 0 | 1 | 0 |
 | flisk-sh/flisk-export | 1 | 1 | 0 | 0 |
 | flisk-sh/grow | 1 | 1 | 0 | 0 |
 | flisk-sh/brain | 1 | 1 | 0 | 0 |
