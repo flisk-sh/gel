@@ -11,10 +11,10 @@ import { existsSync, lstatSync, mkdtempSync, readdirSync, readFileSync, rmSync, 
 import { tmpdir } from "node:os";
 import { join, relative } from "node:path";
 import { parseMax } from "../lib/bump-pin.mjs";
-import { fleetGh, makeSettle, heldByHand } from "../lib/fleet-pr.mjs";
+import { orgGh, makeSettle, heldByHand } from "../lib/org-pr.mjs";
 import { planMove, rewriteText, scannable, failedChecks, MAX_TEXT_BYTES } from "../lib/bench-move.mjs";
 
-const { opt, gh, api, post, firstLine, apply, me, signoff, org, only, max } = fleetGh(process.argv.slice(2), parseMax);
+const { opt, gh, api, post, firstLine, apply, me, signoff, org, only, max } = orgGh(process.argv.slice(2), parseMax);
 const BRANCH = "gel/bench-move";
 const title = "chore(gel): move bench/ into docs/bench/";
 const body = (n, edited) => `Moves the root \`bench/\` folder into \`docs/bench/\` (${n} files) and rewrites ${edited.length ? edited.map((f) => `\`${f}\``).join(", ") : "nothing else"} so every path still points at the same file, and the repository root holds no measurement folder. GEL's guards read \`docs/bench/<name>\` and still read the old path until this lands ([ADR-0010](https://github.com/flisk-sh/gel/blob/main/docs/adr/0010-measured-files-live-in-docs-bench.md)).\n\nOpened by \`scripts/bench-move.mjs\` (the Move bench files into docs workflow in flisk-sh/gel); a later run moves this PR forward instead of opening another.`;

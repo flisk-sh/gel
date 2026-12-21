@@ -11,7 +11,7 @@ const pr = (headRefName) => ({
 });
 const ask = (headRefName) => verdict({ pr: pr(headRefName), repo: "pages", base: "main", runs: [{ name: "test", conclusion: "success", status: "completed", started_at: fresh }], now });
 
-test("a green fleet pull request merges at once", () => {
+test("a green org pull request merges at once", () => {
   assert.equal(ask("gel/bump-pin").verdict, "merge");
 });
 

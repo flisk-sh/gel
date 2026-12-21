@@ -13,7 +13,7 @@ import { execFileSync } from "node:child_process";
 import { existsSync } from "node:fs";
 import { run as sharedCi } from "../guards/shared-ci/index.mjs";
 import { heldBySharedCi, bumpPin, pinsIn, reportNewGuards, callerInputs, guardNamesIn, parseMax, prAlreadyCurrent, readsInputs } from "../lib/bump-pin.mjs";
-import { heldByHand, disarm, fleetCarrying, yieldToFleet } from "../lib/fleet-pr.mjs";
+import { heldByHand, disarm, batchCarrying, yieldToBatch } from "../lib/org-pr.mjs";
 import { signoffFor } from "../lib/credit.mjs";
 import { copyPaths, refreshedCopy } from "../lib/shared-files.mjs";
 
@@ -109,7 +109,7 @@ const firstLine = (e) => String(e.stderr ?? e.message).split("\n")[0];
 
 const repos = JSON.parse(gh("repo", "list", org, "--limit", "400", "--no-archived", "--json", "name,defaultBranchRef"))
   .filter((r) => r.name !== "gel" && (!only || only.includes(r.name)));
-const tally = { fleet: 0, pr: 0, updated: 0, skip: 0, fail: 0, disarmed: 0, rerun: 0, current: 0, held: 0, capped: 0, unreadable: 0 };
+const tally = { batch: 0, pr: 0, updated: 0, skip: 0, fail: 0, disarmed: 0, rerun: 0, current: 0, held: 0, capped: 0, unreadable: 0 };
 let touched = 0; // PRs opened or moved this run, against --max
 
 for (const r of repos) {
@@ -118,9 +118,9 @@ for (const r of repos) {
   try {
     const base = r.defaultBranchRef?.name;
     if (!base) { tally.skip++; continue; }
-    // the Fleet job (scripts/fleet.mjs) carries the pin on gel/fleet: this job leaves the repo to it
-    const fleetUrl = fleetCarrying(gh, api, repo, TITLE_RE);
-    if (fleetUrl) { yieldToFleet({ gh, api, repo, branch: BRANCH, fleetUrl, login: me.login, title: TITLE_RE, apply }); tally.fleet++; continue; }
+    // the batch job (scripts/batch.mjs) carries the pin on gel/batch: this job leaves the repo to it
+    const batchUrl = batchCarrying(gh, api, repo, TITLE_RE);
+    if (batchUrl) { yieldToBatch({ gh, api, repo, branch: BRANCH, batchUrl, login: me.login, title: TITLE_RE, apply }); tally.batch++; continue; }
     let file;
     try { file = api(`repos/${repo}/contents/${PATH}?ref=${base}`); } catch { tally.skip++; continue; }
     const text = Buffer.from(file.content, "base64").toString("utf8");
@@ -208,5 +208,5 @@ if (apply) {
   }
 }
 if (tally.capped) console.log(`\n--max ${max} reached: ${tally.capped} repos not looked at this run; the next run continues (use --max all for no cap)`);
-console.log(`\ntarget ${short}: ${tally.fleet} left to gel/fleet, ${tally.pr} opened, ${tally.updated} moved, ${tally.skip} skipped, ${tally.current} bump PRs already current, ${tally.held} left with hand commits, ${tally.capped} left for the next run, ${tally.fail} failed, ${tally.disarmed} auto-merges taken off, ${tally.rerun} cancelled runs re-run, ${tally.unreadable} with runs the token cannot read${apply ? "" : " (dry run, pass --apply)"}`);
+console.log(`\ntarget ${short}: ${tally.batch} left to gel/batch, ${tally.pr} opened, ${tally.updated} moved, ${tally.skip} skipped, ${tally.current} bump PRs already current, ${tally.held} left with hand commits, ${tally.capped} left for the next run, ${tally.fail} failed, ${tally.disarmed} auto-merges taken off, ${tally.rerun} cancelled runs re-run, ${tally.unreadable} with runs the token cannot read${apply ? "" : " (dry run, pass --apply)"}`);
 if (tally.fail) process.exit(1);

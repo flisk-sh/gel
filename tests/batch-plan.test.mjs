@@ -1,18 +1,18 @@
-// scripts/fleet.mjs plans every producer for a repo on one branch (docs/fleet-branch.md). These are its pure parts.
+// scripts/batch.mjs plans every producer for a repo on one branch (docs/batch-branch.md). These are its pure parts.
 import { test } from "node:test";
 import assert from "node:assert/strict";
-import { titlesRe, madeBy, pickProducers, overlay, planRepo, finalFiles, sameFiles, prTitle, prBody, allGelOnly, carries, BRANCH } from "../lib/fleet/batch.mjs";
-import { PRODUCERS } from "../lib/fleet/index.mjs";
-import ciTrim, { trim, TITLE } from "../lib/fleet/ci-trim.mjs";
-import pin, { gateVerdict, sharedCopies } from "../lib/fleet/pin.mjs";
+import { titlesRe, madeBy, pickProducers, overlay, planRepo, finalFiles, sameFiles, prTitle, prBody, allGelOnly, carries, BRANCH } from "../lib/batch/plan.mjs";
+import { PRODUCERS } from "../lib/batch/index.mjs";
+import ciTrim, { trim, TITLE } from "../lib/batch/ci-trim.mjs";
+import pin, { gateVerdict, sharedCopies } from "../lib/batch/pin.mjs";
 import { copyOf } from "../lib/shared-files.mjs";
-import { FLEET } from "../lib/merge-green.mjs";
+import { ORG_JOBS } from "../lib/merge-green.mjs";
 
 const escapeRegExp = (s) => s.replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
 
 const P = (name, over = {}) => ({ name, title: `chore(gel): ${name}`, gelOnly: true, due: () => true, plan: () => ({ skip: "x" }), ...over });
 
-test("the branch is one the merge job merges", () => assert.ok(FLEET.includes(BRANCH)));
+test("the branch is one the merge job merges", () => assert.ok(ORG_JOBS.includes(BRANCH)));
 
 test("every producer has the interface", () => {
   for (const p of PRODUCERS) {
@@ -44,7 +44,7 @@ test("a producer that is not due runs only where the branch already holds its co
   const always = P("always");
   assert.deepEqual(pickProducers([always, daily]).map((p) => p.name), ["always"]);
   assert.deepEqual(pickProducers([always, daily], { headlines: ["chore(gel): daily"] }).map((p) => p.name), ["always", "daily"]);
-  // GEL_FLEET_SKIP wins over everything; --only-producer runs one even when it is not due
+  // GEL_BATCH_SKIP wins over everything; --only-producer runs one even when it is not due
   assert.deepEqual(pickProducers([always, daily], { skip: ["always"], headlines: ["chore(gel): daily"] }).map((p) => p.name), ["daily"]);
   assert.deepEqual(pickProducers([always, daily], { onlyNames: ["daily"] }).map((p) => p.name), ["daily"]);
 });
@@ -107,7 +107,7 @@ test("the PR lists every producer and has a section for each", () => {
     { producer: pin, title: "chore(gel): bump pin to 6fbcb34", label: "pin v1.18.0 (+6fbcb34)", body: "pin body", files: [] },
     { producer: ciTrim, title: TITLE, label: "ci-trim", body: "trim body", files: [] },
   ];
-  assert.equal(prTitle(planned), "chore(gel): fleet changes (pin v1.18.0 (+6fbcb34), ci-trim)");
+  assert.equal(prTitle(planned), "chore(gel): batched changes (pin v1.18.0 (+6fbcb34), ci-trim)");
   const body = prBody(planned);
   assert.match(body, /## chore\(gel\): bump pin to 6fbcb34\n\npin body/);
   assert.match(body, new RegExp(`## ${escapeRegExp(TITLE)}\\n\\ntrim body`));
@@ -115,7 +115,7 @@ test("the PR lists every producer and has a section for each", () => {
   assert.match(prBody(planned.slice(0, 1)), /required checks passed/);
 });
 
-test("an old job sees whether gel/fleet carries its change", () => {
+test("an old job sees whether gel/batch carries its change", () => {
   const c = (m, login = "flisk-gel[bot]") => ({ author: { login }, commit: { message: `${m}\n\nSigned-off-by: x` } });
   assert.equal(carries([c("chore(gel): bump pin to abc1234"), c(TITLE)], /^chore\(gel\): bump pin to [0-9a-f]+$/), true);
   assert.equal(carries([c(TITLE)], /^chore\(gel\): bump pin to [0-9a-f]+$/), false);

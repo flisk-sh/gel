@@ -1,12 +1,12 @@
 #!/usr/bin/env node
-// Squash merges agent pull requests (branch claude/*, by --author) and GEL's fleet pull requests (FLEET) across --org once every check passed, so nobody has to
+// Squash merges agent pull requests (branch claude/*, by --author) and GEL's org pull requests (ORG_JOBS) across --org once every check passed, so nobody has to
 // click merge. Dry run unless --apply. Stays while a pull request's checks run, up to --wait minutes.
 // The rules are lib/merge-green.mjs. Why a job and not `gh pr merge --auto`: docs/adr/0006. Pin bumps: docs/adr/0014.
-import { verdict, requiredOnly, newest, backlogStep, capped, readStatuses, retryDue, cannotPass, RETRY, FLEET, SINCE, BACKLOG, DEPENDABOT } from "../lib/merge-green.mjs";
-import { fleetGh } from "../lib/fleet-pr.mjs";
+import { verdict, requiredOnly, newest, backlogStep, capped, readStatuses, retryDue, cannotPass, RETRY, ORG_JOBS, SINCE, BACKLOG, DEPENDABOT } from "../lib/merge-green.mjs";
+import { orgGh } from "../lib/org-pr.mjs";
 
 const argv = process.argv.slice(2);
-const { opt, gh, api, post, firstLine, apply, signoff, org, only } = fleetGh(argv, () => Infinity);
+const { opt, gh, api, post, firstLine, apply, signoff, org, only } = orgGh(argv, () => Infinity);
 const author = opt("author") ?? "odykyi";
 const deadline = Date.now() + Number(opt("wait") ?? 0) * 60_000;
 const FIELDS = "url,createdAt,isDraft,labels,isCrossRepository,headRefName,headRefOid,baseRefName,reviewDecision,mergeable,commits,state,author,title,body,files";
@@ -43,7 +43,7 @@ async function withoutImpossible(repo, runs) {
 async function pass() {
   const search = (...a) => JSON.parse(gh("search", "prs", "--owner", org, "--state", "open", "--limit", "200", "--json", "url,repository", ...a));
   const found = [...search("--author", author, "--created", `>=${SINCE}`), ...search("--author", author, "--created", `<${SINCE}`), ...search("--author", DEPENDABOT)];
-  for (const branch of FLEET) found.push(...search("--head", branch));
+  for (const branch of ORG_JOBS) found.push(...search("--head", branch));
   for (const url of BACKLOG) found.push({ url, repository: { name: url.split("/")[4] } });
   let waiting = 0;
   for (const { url, repository } of new Map(found.map((p) => [p.url, p])).values()) {
@@ -57,7 +57,7 @@ async function pass() {
       if (checks.total_count > checks.check_runs.length) { console.log(`skip  ${url} more than 100 check runs`); continue; }
       const readStatus = () => api(`repos/${repo}/commits/${pr.headRefOid}/status?per_page=100`);
       const { statuses } = readStatuses(readStatus, process.env.STATUS_TOKEN && (() => withToken(process.env.STATUS_TOKEN, readStatus)), () => { console.log(`note  ${url} commit statuses are not readable with either token: decided on check runs alone`); return { statuses: [] }; });
-      // a pin bump, or a gel/fleet PR of gelOnly producers, waits for the required checks alone (docs/adr/0014); GitHub still enforces them at merge
+      // a pin bump, or a gel/batch PR of gelOnly producers, waits for the required checks alone (docs/adr/0014); GitHub still enforces them at merge
       const required = requiredOnly(pr) ? api(`repos/${repo}/rules/branches/${baseOf(repo)}`).filter((r) => r.type === "required_status_checks").flatMap((r) => r.parameters.required_status_checks.map((c) => c.context)) : [];
       let v = verdict({ pr, repo: name, base: baseOf(repo), runs: await withoutImpossible(repo, checks.check_runs), statuses, required });
       const old = v.backlog;

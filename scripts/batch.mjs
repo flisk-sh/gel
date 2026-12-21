@@ -1,24 +1,24 @@
 #!/usr/bin/env node
-// One branch, gel/fleet, and one PR per repo of --org (default flisk-sh) carrying every pending fleet change, one commit per
-// producer, in one push: one CI wave instead of one per job (docs/fleet-branch.md, ADR 0015 point 3).
-// The producers are lib/fleet/index.mjs; their interface is in lib/fleet/batch.mjs. Each run rebuilds the branch from the
+// One branch, gel/batch, and one PR per repo of --org (default flisk-sh) carrying every pending org change, one commit per
+// producer, in one push: one CI wave instead of one per job (docs/batch-branch.md, ADR 0015 point 3).
+// The producers are lib/batch/index.mjs; their interface is in lib/batch/plan.mjs. Each run rebuilds the branch from the
 // default branch and force-pushes it only when the planned files differ from what it holds. A branch with a commit no
 // producer made is left alone. The merge job merges the PR (lib/merge-green.mjs): on the required checks alone when every
 // producer in it is gelOnly, else once every check passed.
 // Dry run unless --apply. --only a,b limits the repos, --only-producer a,b the producers (and runs them even when not due),
 // --max N (default 25, "all" for no cap) the PRs one run opens or moves. --sha and --wait are the pin producer's.
-// GEL_PAUSE stops the run; GEL_FLEET_SKIP=<name>,<name> turns producers off.
+// GEL_PAUSE stops the run; GEL_BATCH_SKIP=<name>,<name> turns producers off.
 import { parseMax } from "../lib/bump-pin.mjs";
-import { fleetGh, makeSettle, heldByHand } from "../lib/fleet-pr.mjs";
-import { PRODUCERS } from "../lib/fleet/index.mjs";
-import { titlesRe, madeBy, pickProducers, planRepo, finalFiles, sameFiles, prTitle, prBody } from "../lib/fleet/batch.mjs";
+import { orgGh, makeSettle, heldByHand } from "../lib/org-pr.mjs";
+import { PRODUCERS } from "../lib/batch/index.mjs";
+import { titlesRe, madeBy, pickProducers, planRepo, finalFiles, sameFiles, prTitle, prBody } from "../lib/batch/plan.mjs";
 
 const argv = process.argv.slice(2);
-const { opt, gh, api, post, firstLine, notFound, read, apply, me, signoff, org, only, max } = fleetGh(argv, parseMax);
-const BRANCH = "gel/fleet";
+const { opt, gh, api, post, firstLine, notFound, read, apply, me, signoff, org, only, max } = orgGh(argv, parseMax);
+const BRANCH = "gel/batch";
 const flag = (k) => argv.includes(`--${k}`);
 const onlyNames = opt("only-producer")?.split(",").filter(Boolean);
-const skipNames = String(process.env.GEL_FLEET_SKIP ?? "").split(",").map((s) => s.trim()).filter(Boolean);
+const skipNames = String(process.env.GEL_BATCH_SKIP ?? "").split(",").map((s) => s.trim()).filter(Boolean);
 const sleep = (ms) => Atomics.wait(new Int32Array(new SharedArrayBuffer(4)), 0, 0, ms);
 const log = console.log;
 const now = new Date();
@@ -75,7 +75,7 @@ for (const r of repos) {
     const readBase = (path) => { if (!cache.has(path)) cache.set(path, read(repo, path, base)); return cache.get(path); };
     const { planned, failed } = await planRepo(producers, { repo, base, fork: r.isFork, read: readBase, workflows: listing, tree: once(() => api(`repos/${repo}/git/trees/${base}?recursive=1`)), log, required: once(() => requiredFor(repo, base)), api, states });
     for (const f of failed) { tally.fail++; log(`FAIL  ${repo} ${f.name}: ${f.error}`); }
-    if (pr && heldByHand(api, repo, pr.url, me?.login, HAND)) { tally.left++; log(`left  ${repo} ${pr.url} has commits no fleet producer made, not overwritten`); continue; }
+    if (pr && heldByHand(api, repo, pr.url, me?.login, HAND)) { tally.left++; log(`left  ${repo} ${pr.url} has commits no batch producer made, not overwritten`); continue; }
     if (!planned.length) {
       if (pr && apply && !failed.length) { gh("pr", "close", pr.url, "--delete-branch", "--comment", `Nothing is pending for ${base} any more.`); tally.closed++; log(`close ${repo} ${pr.url} (nothing pending)`); }
       else tally.none++;
@@ -116,5 +116,5 @@ function push(repo, base, planned) {
 
 if (tally.capped) log(`\n--max ${max} reached: ${tally.capped} repos left for the next run`);
 log(`\nproducers: ${live.map((p) => `${p.name} ${per[p.name]}`).join(", ")} (repos it changes this run)`);
-log(`fleet: ${tally.pr} opened, ${tally.moved} moved, ${tally.have} already current, ${tally.none} with nothing pending, ${tally.closed} closed, ${tally.waiting} left to the merge job, ${tally.left} left to a person, ${tally.capped} capped, ${tally.fail} failed${apply ? "" : " (dry run, pass --apply)"}`);
+log(`batch: ${tally.pr} opened, ${tally.moved} moved, ${tally.have} already current, ${tally.none} with nothing pending, ${tally.closed} closed, ${tally.waiting} left to the merge job, ${tally.left} left to a person, ${tally.capped} capped, ${tally.fail} failed${apply ? "" : " (dry run, pass --apply)"}`);
 if (tally.fail) process.exit(1);

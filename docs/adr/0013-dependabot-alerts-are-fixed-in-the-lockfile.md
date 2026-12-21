@@ -1,4 +1,4 @@
-# 0013. Dependabot alerts are fixed by a fleet job, in the lockfile
+# 0013. Dependabot alerts are fixed by an org job, in the lockfile
 
 Date: 2026-12-21. Status: accepted.
 

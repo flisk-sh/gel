@@ -17,7 +17,7 @@ import { loadConfig } from "../lib/config.mjs";
 import { walk } from "../lib/fs.mjs";
 import { matchAny } from "../lib/glob.mjs";
 import { probe } from "../lib/mcp-probe.mjs";
-import { makeSettle } from "../lib/fleet-pr.mjs";
+import { makeSettle } from "../lib/org-pr.mjs";
 import { findIssue, raise, resolve, revertTitle, stuckTitle } from "../lib/stuck.mjs";
 import { GUARD, CLEAN_DAYS, effectiveLevel, promotedConfig, findingsIn, cleanWeek, probeNeedsRefresh } from "../lib/mcp-promote.mjs";
 import { CO_AUTHOR } from "../lib/credit.mjs";

@@ -12,9 +12,9 @@ import { askAgain } from "../lib/stale-pr.mjs";
 import { readinessLines } from "../lib/pr-body.mjs";
 import { skipReason } from "../lib/deploy-event.mjs";
 import { parseMax, canMergeGreen } from "../lib/bump-pin.mjs";
-import { fleetGh, handMade } from "../lib/fleet-pr.mjs";
+import { orgGh, handMade } from "../lib/org-pr.mjs";
 
-const { gh, api, post, firstLine, notFound, read, apply, me, signoff, org, only, max } = fleetGh(process.argv.slice(2), parseMax);
+const { gh, api, post, firstLine, notFound, read, apply, me, signoff, org, only, max } = orgGh(process.argv.slice(2), parseMax);
 const BRANCH = "gel/safe-deploy";
 const workflows = (repo, ref) => {
   try { return api(`repos/${repo}/contents/.github/workflows?ref=${ref}`).filter((f) => f.type === "file" && /\.ya?ml$/.test(f.name)).map((f) => f.path); }

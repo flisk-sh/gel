@@ -43,6 +43,10 @@ Endowed visitors divided by visitors in the window: how many got something of th
 **Kept rate**:
 Owned things still alive or used, divided by owned things made at least `kept_after_days` ago. The product counts it from its own store.
 
-**Fleet**:
-The flisk-sh product at fleet.flisk.si (repo flisk-sh/fleet): one API that starts agent pods on the cheapest sandbox provider the user has a key for.
-_Avoid_: for GEL's org-wide jobs (the `Fleet` workflow, the `gel/fleet` branch, `FLEET` in `lib/merge-green.mjs`), which only share the word. Say "fleet job" or "fleet branch" for those, never "Fleet" alone.
+**Org job**:
+A GEL workflow that writes the same kind of change into every flisk-sh repo and opens a PR there for the merge job (`ORG_JOBS` in `lib/merge-green.mjs`). The pin bump is one.
+_Avoid_: fleet (the name of the product at fleet.flisk.si, never used for GEL's own jobs)
+
+**Batch branch**:
+`gel/batch`, the one branch per repo where the `Batch org changes` workflow puts every pending org-job change, one commit per producer.
+_Avoid_: fleet branch

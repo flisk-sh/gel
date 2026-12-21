@@ -4,9 +4,9 @@
 import { readFileSync } from "node:fs";
 import { redRuns, isCiRepair, billingBlocked, sonarBlocked, running, rotate, updateHistory, reportMarkdown } from "../lib/red-defaults.mjs";
 import { newest } from "../lib/merge-green.mjs";
-import { fleetGh } from "../lib/fleet-pr.mjs";
+import { orgGh } from "../lib/org-pr.mjs";
 
-const { opt, gh, api, firstLine, org, only } = fleetGh(process.argv.slice(2), () => Infinity);
+const { opt, gh, api, firstLine, org, only } = orgGh(process.argv.slice(2), () => Infinity);
 const repos = JSON.parse(gh("api", "--paginate", `orgs/${org}/repos?per_page=100&type=all`, "--jq", "[.[]|select(.archived==false and .fork==false)|{name,private,branch:.default_branch}]").replace(/\]\s*\[/g, ","));
 const red = [];
 const everRed = [];

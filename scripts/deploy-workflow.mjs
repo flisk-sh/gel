@@ -3,15 +3,15 @@
 // itself. One PR per repo on the branch gel/deploy-workflow. flisk-sh/secrets then finds the workflow and supplies the
 // token (its ADR-0026). Dry run unless --apply. --only a,b limits the repos. --max N (default 5, "all" for no cap)
 // limits the PRs one run opens or moves: each one is a first automatic release.
-// The rules are lib/deploy-workflow.mjs. Each PR is merged by GEL's merge job (lib/fleet-pr.mjs).
+// The rules are lib/deploy-workflow.mjs. Each PR is merged by GEL's merge job (lib/org-pr.mjs).
 import { OFF, deploysAlready, migration, skipReason, workflow } from "../lib/deploy-workflow.mjs";
 import { parseYaml } from "../lib/yaml-lite.mjs";
 import { siteUrl } from "../lib/safe-deploy.mjs";
 import { parseMax } from "../lib/bump-pin.mjs";
-import { fleetGh, makeSettle, heldByHand } from "../lib/fleet-pr.mjs";
+import { orgGh, makeSettle, heldByHand } from "../lib/org-pr.mjs";
 
 const argv = process.argv.slice(2);
-const { gh, api, post, firstLine, notFound, read, apply, me, signoff, org, only, max } = fleetGh(argv.includes("--max") ? argv : [...argv, "--max", "5"], parseMax);
+const { gh, api, post, firstLine, notFound, read, apply, me, signoff, org, only, max } = orgGh(argv.includes("--max") ? argv : [...argv, "--max", "5"], parseMax);
 const BRANCH = "gel/deploy-workflow";
 const PATH = ".github/workflows/deploy.yml";
 // These hand out keys or change CI in every repository, and are not sites.

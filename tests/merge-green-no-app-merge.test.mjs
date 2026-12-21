@@ -11,7 +11,7 @@ const pr = (headRefName) => ({
 });
 const ask = (repo, headRefName) => verdict({ pr: pr(headRefName), repo, base: "main", runs: [{ name: "test", conclusion: "success", status: "completed", started_at: old }], now });
 
-test("ship is left to a person, fleet and agent pull requests alike", () => {
+test("ship is left to a person, org-job and agent pull requests alike", () => {
   assert.equal(ask("ship", "gel/bump-pin").verdict, "skip");
   assert.equal(ask("ship", "claude/x").verdict, "skip");
 });

@@ -3,7 +3,7 @@ import { test } from "node:test";
 import assert from "node:assert/strict";
 import { land, stuck, repin, actionPin } from "../lib/safe-deploy-land.mjs";
 import { findDeploy } from "../lib/safe-deploy.mjs";
-import { handMade } from "../lib/fleet-pr.mjs";
+import { handMade } from "../lib/org-pr.mjs";
 
 const fake = ({ mergeError } = {}) => {
   const calls = [];

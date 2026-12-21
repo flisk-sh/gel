@@ -3,13 +3,13 @@
 // with the "endowment" block in docs/gel.json (guard on "report") and the weekly .github/workflows/endowment.yml. A repo
 // that is not ready is left for a later run (lib/endowment-rollout.mjs). One PR per repo, ever: an open, merged or closed
 // one means nothing to do. Dry run unless --apply. --only a,b limits the repos (names without the owner).
-// Each PR is merged by GEL's merge job once every check passed (lib/fleet-pr.mjs).
+// Each PR is merged by GEL's merge job once every check passed (lib/org-pr.mjs).
 import { readFileSync } from "node:fs";
 import { planPilot, readPilots } from "../lib/endowment-rollout.mjs";
 import { parseMax } from "../lib/bump-pin.mjs";
-import { fleetGh, makeSettle, handMade } from "../lib/fleet-pr.mjs";
+import { orgGh, makeSettle, handMade } from "../lib/org-pr.mjs";
 
-const { gh, api, post, firstLine, notFound, read, apply, me, signoff, only } = fleetGh(process.argv.slice(2), parseMax);
+const { gh, api, post, firstLine, notFound, read, apply, me, signoff, only } = orgGh(process.argv.slice(2), parseMax);
 const BRANCH = "gel/endowment";
 const title = "ci(gel): check that visitors get something of their own";
 

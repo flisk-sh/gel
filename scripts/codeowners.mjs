@@ -7,12 +7,12 @@
 // A repo where the team has no write access is skipped: GitHub ignores a code owner without write access. The script cannot
 // read team permissions with the App token, so it asks GitHub's own CODEOWNERS check about the new file, on a commit no branch
 // points to (no push event, no CI). Granting the team access stays a person's choice; the next run picks the repo up.
-// GEL's merge job merges each PR once every check on it passed (lib/fleet-pr.mjs).
+// GEL's merge job merges each PR once every check on it passed (lib/org-pr.mjs).
 import { ensureTeam, pickPath, teamRejected, CODEOWNERS_PATHS, DEFAULT_TEAM } from "../lib/codeowners.mjs";
 import { parseMax } from "../lib/bump-pin.mjs";
-import { fleetGh, makeSettle, heldByHand } from "../lib/fleet-pr.mjs";
+import { orgGh, makeSettle, heldByHand } from "../lib/org-pr.mjs";
 
-const { opt, gh, api, post, firstLine, notFound, read, apply, me, signoff, org, only, max } = fleetGh(process.argv.slice(2), parseMax);
+const { opt, gh, api, post, firstLine, notFound, read, apply, me, signoff, org, only, max } = orgGh(process.argv.slice(2), parseMax);
 const team = opt("team") ?? DEFAULT_TEAM;
 const BRANCH = "gel/codeowners";
 

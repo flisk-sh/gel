@@ -11,7 +11,7 @@
 import { execFileSync } from "node:child_process";
 import { existsSync } from "node:fs";
 import { probe } from "../lib/mcp-probe.mjs";
-import { heldByHand, disarm } from "../lib/fleet-pr.mjs";
+import { heldByHand, disarm } from "../lib/org-pr.mjs";
 import { measure } from "../lib/worker-usage.mjs";
 import { benchTargets, usageFor, asFile } from "../lib/bench-refresh.mjs";
 import { signoffFor } from "../lib/credit.mjs";

@@ -4,9 +4,9 @@
 // issues labelled for a person (hold, needs-info, wontfix ...) are left out. A repository GitHub blocks, flisk-sh/secrets
 // (it has its own task) and private repositories (their CI may be billing-blocked) are skipped.
 import { queue, finishedHunts, reportMarkdown, retry, setAside } from "../lib/open-issues.mjs";
-import { fleetGh } from "../lib/fleet-pr.mjs";
+import { orgGh } from "../lib/org-pr.mjs";
 
-const g = fleetGh(process.argv.slice(2), () => Infinity);
+const g = orgGh(process.argv.slice(2), () => Infinity);
 const { opt, firstLine, org, only } = g;
 const gh = (...a) => retry(() => g.gh(...a));
 const api = (...a) => retry(() => g.api(...a));

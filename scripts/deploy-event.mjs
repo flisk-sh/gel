@@ -5,12 +5,12 @@
 // one PR per repo on the branch gel/deploy-event, with every deploy workflow in it. Dry run unless --apply.
 // --only a,b limits the repos. --max N (default 25, "all" for no cap) limits the PRs one run opens or moves.
 // The text change is lib/deploy-event.mjs. Each PR is merged by GEL's merge job once every check
-// passed (lib/fleet-pr.mjs).
+// passed (lib/org-pr.mjs).
 import { ensureDeployEvent, skipReason, testsEventInShell, EVENT } from "../lib/deploy-event.mjs";
 import { parseMax } from "../lib/bump-pin.mjs";
-import { fleetGh, makeSettle, heldByHand } from "../lib/fleet-pr.mjs";
+import { orgGh, makeSettle, heldByHand } from "../lib/org-pr.mjs";
 
-const { gh, api, post, firstLine, notFound, read, apply, me, signoff, org, only, max } = fleetGh(process.argv.slice(2), parseMax);
+const { gh, api, post, firstLine, notFound, read, apply, me, signoff, org, only, max } = orgGh(process.argv.slice(2), parseMax);
 const BRANCH = "gel/deploy-event";
 const workflows = (repo, ref) => {
   try { return api(`repos/${repo}/contents/.github/workflows?ref=${ref}`).filter((f) => f.type === "file" && /\.ya?ml$/.test(f.name)).map((f) => f.path); }

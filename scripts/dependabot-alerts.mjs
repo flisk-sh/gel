@@ -14,10 +14,10 @@ import { copyFileSync, existsSync, mkdtempSync, readFileSync, rmSync, writeFileS
 import { tmpdir } from "node:os";
 import { join } from "node:path";
 import { parseMax } from "../lib/bump-pin.mjs";
-import { fleetGh, makeSettle, heldByHand } from "../lib/fleet-pr.mjs";
+import { orgGh, makeSettle, heldByHand } from "../lib/org-pr.mjs";
 import { plan, prText, stillVulnerable, stillVulnerableGems, parentsHolding, rewriteManifest, lockfilesFor, lockBlocker, kindOf } from "../lib/dependabot-alerts.mjs";
 
-const { gh, api, post, firstLine, apply, me, signoff, org, only, max } = fleetGh(process.argv.slice(2), parseMax);
+const { gh, api, post, firstLine, apply, me, signoff, org, only, max } = orgGh(process.argv.slice(2), parseMax);
 const tally = { pr: 0, moved: 0, waiting: 0, left: 0, capped: 0, fail: 0, blocked: 0, nothing: 0 };
 const settle = makeSettle({ gh, tally });
 // an absolute path, so a planted npm earlier on PATH never runs (SonarCloud S4036)

@@ -1,7 +1,7 @@
 import { test } from "node:test";
 import assert from "node:assert/strict";
 import { lower, blocker, plan, stillVulnerable, stillVulnerableGems, gemVersions, parentsHolding, prText, BRANCH, raiseRange, floorOf, rewriteManifest, inWorkspace, lockfilesFor, lockBlocker } from "../lib/dependabot-alerts.mjs";
-import { FLEET } from "../lib/merge-green.mjs";
+import { ORG_JOBS } from "../lib/merge-green.mjs";
 
 const alert = (over = {}) => ({
   number: 1, repository: { full_name: "o/r", name: "r" },
@@ -123,7 +123,7 @@ test("the PR text lists each range move with its lockfiles and says when a move 
   assert.match(body, /new major needs a code change by hand/);
 });
 
-test("the branch is one the merge job merges", () => assert.ok(FLEET.includes(BRANCH)));
+test("the branch is one the merge job merges", () => assert.ok(ORG_JOBS.includes(BRANCH)));
 
 test("parentsHolding names the packages whose own range holds a vulnerable child back", () => {
   const l = { packages: {
