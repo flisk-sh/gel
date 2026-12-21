@@ -1,6 +1,23 @@
 {
-  "at": "2026-12-21T07:57:53.701Z",
-  "red": [],
+  "at": "2026-12-21T09:45:52.448Z",
+  "red": [
+    {
+      "repo": "flisk-sh/studio",
+      "branch": "main",
+      "private": false,
+      "failing": [
+        "Dependabot"
+      ]
+    },
+    {
+      "repo": "flisk-sh/code",
+      "branch": "main",
+      "private": false,
+      "failing": [
+        "SonarCloud Code Analysis"
+      ]
+    }
+  ],
   "blocked": [
     {
       "repo": "flisk-sh/flisk-extension-dist",
@@ -246,6 +263,12 @@
       ],
       "fixedAt": "2026-12-21T07:28:35.463Z",
       "pr": "https://github.com/flisk-sh/founder/pull/174"
+    },
+    "flisk-sh/studio": {
+      "since": "2026-12-21T09:45:52.448Z",
+      "failing": [
+        "Dependabot"
+      ]
     }
   }
 }
