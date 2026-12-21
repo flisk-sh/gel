@@ -1,6 +1,32 @@
 {
-  "at": "2026-12-21T17:31:56.583Z",
-  "red": [],
+  "at": "2026-12-21T18:18:25.675Z",
+  "red": [
+    {
+      "repo": "flisk-sh/run-my-agents",
+      "branch": "main",
+      "private": false,
+      "failing": [
+        "Mac app compiles (cancelled)"
+      ]
+    },
+    {
+      "repo": "flisk-sh/gel",
+      "branch": "main",
+      "private": false,
+      "failing": [
+        "merge"
+      ]
+    },
+    {
+      "repo": "flisk-sh/flisk-cli",
+      "branch": "main",
+      "private": false,
+      "failing": [
+        "release-candidate",
+        "release-candidate / resource-types / rattle"
+      ]
+    }
+  ],
   "blocked": [],
   "sonar": [],
   "history": {
@@ -77,15 +103,10 @@
       "pr": "https://github.com/flisk-sh/flisk-model/pull/60"
     },
     "flisk-sh/run-my-agents": {
-      "since": "2026-12-20T22:15:43.582Z",
+      "since": "2026-12-21T18:18:25.675Z",
       "failing": [
-        "Mac app compiles",
-        "Board",
-        "Web",
-        "deploy / Deploy"
-      ],
-      "fixedAt": "2026-12-21T01:08:46.531Z",
-      "pr": "https://github.com/flisk-sh/run-my-agents/pull/489"
+        "Mac app compiles (cancelled)"
+      ]
     },
     "flisk-sh/host": {
       "since": "2026-12-20T22:15:43.582Z",
@@ -98,7 +119,7 @@
     "flisk-sh/gel": {
       "since": "2026-12-20T22:37:12.938Z",
       "failing": [
-        "Measure endowment"
+        "merge"
       ]
     },
     "flisk-sh/bot": {
@@ -219,12 +240,11 @@
       "pr": "https://github.com/flisk-sh/traces/pull/58"
     },
     "flisk-sh/flisk-cli": {
-      "since": "2026-12-21T13:21:29.764Z",
+      "since": "2026-12-21T18:18:25.675Z",
       "failing": [
-        "Update fork CI approval notice (cancelled)"
-      ],
-      "fixedAt": "2026-12-21T14:32:35.011Z",
-      "pr": "https://github.com/flisk-sh/flisk-cli/pull/1168"
+        "release-candidate",
+        "release-candidate / resource-types / rattle"
+      ]
     }
   }
 }
