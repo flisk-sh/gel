@@ -1,5 +1,5 @@
 // Which open SonarCloud security issues in the org does GEL miss? For every open issue, fetch the file, run
-// every guard on it, and count it caught when a guard reports that file within 2 lines. The misses are grouped by rule
+// every guard on it (at the commit SonarCloud analysed), and count it caught when a guard reports that file within 2 lines. The misses are grouped by rule
 // into one issue in flisk-sh/gel, updated each week, so a new Sonar rule GEL does not cover is seen without anyone
 // comparing by hand.
 //
@@ -61,15 +61,29 @@ export async function sonarIssues(fetchFn = fetch) {
   return out;
 }
 
+// SonarCloud's line numbers are from the commit it last analysed, which can be weeks behind the default branch, so the
+// file is read at that commit: HEAD would put the alert next to unrelated code and count it missed. Null when unknown.
+export async function analysedRevision(repo, fetchFn = fetch) {
+  try {
+    const res = await fetchFn(`https://sonarcloud.io/api/project_analyses/search?project=${ORG}_${repo}&ps=1`, { signal: AbortSignal.timeout(60_000) });
+    if (!res.ok) return null;
+    return (await res.json()).analyses?.[0]?.revision ?? null;
+  } catch { return null; }
+}
+
+export const contentsPath = (repo, path, rev) => `repos/${ORG}/${repo}/contents/${encodeURI(path)}${rev ? `?ref=${rev}` : ""}`;
+
 async function main() {
   const gh = (args) => execFileSync(process.env.GH_BIN || "gh", args, { encoding: "utf8", maxBuffer: 1 << 28, stdio: ["ignore", "pipe", "pipe"] });
   const guards = await loadGuards(dirname(dirname(fileURLToPath(import.meta.url))));
   const cache = new Map();
+  const revs = new Map();
   const rows = [];
   for (const i of await sonarIssues()) {
     const key = `${i.repo}:${i.path}`;
+    if (!revs.has(i.repo)) revs.set(i.repo, await analysedRevision(i.repo));
     if (!cache.has(key)) {
-      try { cache.set(key, Buffer.from(JSON.parse(gh(["api", `repos/${ORG}/${i.repo}/contents/${encodeURI(i.path)}`])).content, "base64").toString("utf8")); } catch { cache.set(key, null); }
+      try { cache.set(key, Buffer.from(JSON.parse(gh(["api", contentsPath(i.repo, i.path, revs.get(i.repo))])).content, "base64").toString("utf8")); } catch { cache.set(key, null); }
     }
     const text = cache.get(key);
     if (text == null) continue;
