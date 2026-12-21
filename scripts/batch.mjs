@@ -11,7 +11,7 @@
 import { parseMax } from "../lib/bump-pin.mjs";
 import { orgGh, makeSettle, heldByHand } from "../lib/org-pr.mjs";
 import { PRODUCERS } from "../lib/batch/index.mjs";
-import { titlesRe, madeBy, pickProducers, planRepo, finalFiles, sameFiles, prTitle, prBody, readMarks, redChecks, suspects, noteRed, OUT_AFTER } from "../lib/batch/plan.mjs";
+import { titlesRe, madeBy, pickProducers, urgentFirst, planRepo, finalFiles, sameFiles, prTitle, prBody, readMarks, redChecks, suspects, noteRed, OUT_AFTER } from "../lib/batch/plan.mjs";
 import { newest } from "../lib/merge-green.mjs";
 
 const argv = process.argv.slice(2);
@@ -57,8 +57,8 @@ const tally = { out: 0, pr: 0, moved: 0, have: 0, none: 0, closed: 0, left: 0, c
 const per = Object.fromEntries(live.map((p) => [p.name, 0]));
 const settle = makeSettle({ gh, tally });
 
-const repos = JSON.parse(gh("repo", "list", org, "--limit", "400", "--no-archived", "--json", "name,defaultBranchRef,isFork,isPrivate"))
-  .filter((r) => r.defaultBranchRef?.name && (!only || only.includes(r.name)));
+const repos = urgentFirst(JSON.parse(gh("repo", "list", org, "--limit", "400", "--no-archived", "--json", "name,defaultBranchRef,isFork,isPrivate"))
+  .filter((r) => r.defaultBranchRef?.name && (!only || only.includes(r.name))), live, states, org);
 let touched = 0;
 
 for (const r of repos) {

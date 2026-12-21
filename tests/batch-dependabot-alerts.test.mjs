@@ -1,6 +1,7 @@
 import { test } from "node:test";
 import assert from "node:assert/strict";
 import producer, { TITLE_RE } from "../lib/batch/dependabot-alerts.mjs";
+import { urgentFirst } from "../lib/batch/plan.mjs";
 
 const lock = (v) => JSON.stringify({ lockfileVersion: 3, packages: { "node_modules/semver": { version: v } } });
 const alert = (path, patched) => ({ number: 1, repository: { full_name: "o/secret" }, dependency: { manifest_path: path }, security_vulnerability: { package: { name: "semver" }, severity: "high", first_patched_version: patched ? { identifier: patched } : null } });
@@ -29,4 +30,10 @@ test("nothing is cloned when no alert can be fixed, and the reason is logged", a
 test("an alert whose fix is already on the default branch costs no clone", async () => {
   const out = await producer.plan(ctx([alert("package-lock.json", "7.8.6")], { read: () => lock("7.8.6"), clone: () => assert.fail("cloned") }));
   assert.match(out.skip, /no open alert left/);
+});
+
+test("repos with open alerts are taken first, the others keep their order", () => {
+  const states = new Map([["dependabot-alerts", producer.setup({ org: "o", api: () => [[alert("package-lock.json", "7.8.6")]] })]]);
+  const repos = ["a", "b", "secret", "c"].map((name) => ({ name }));
+  assert.deepEqual(urgentFirst(repos, [{ name: "pin" }, producer], states, "o").map((r) => r.name), ["secret", "a", "b", "c"]);
 });

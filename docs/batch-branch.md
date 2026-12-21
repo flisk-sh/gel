@@ -45,6 +45,7 @@ The pure rewrites in `lib/<name>.mjs` stay as they are, and their tests too. Onl
 - **How it merges depends on what is in it.** A PR whose producers are all `gelOnly` merges on the required check alone (ADR 0014), and the shared CI skips it (`paths-ignore`, point 2). A PR with any other producer waits for every check.
 - **One red producer must not hold the rest.** When a `gel/batch` PR goes red twice with the same producer in it, that producer leaves the batch for that repo and opens on its own branch `gel/<name>`, the way it does now. A comment says which one and why. The others keep moving.
 - **One writer.** All producers run in one workflow run with `concurrency: group: batch`, so two jobs never race on one branch. Producers that must react at once (a push to gel changing a rewrite) start a batch run limited to themselves with `--only-producer <name>`. It still moves the one branch.
+- **Alerts first.** One run opens at most 25 PRs. Repos with an open Dependabot alert are taken first (a producer's optional `urgent(state)`), so a pin bump everywhere never makes a security fix wait.
 - **Kill switches stay.** `GEL_PAUSE` stops the whole run. A producer can be turned off by itself with the repository variable `GEL_BATCH_SKIP=<name>,<name>`.
 
 ## Migration
