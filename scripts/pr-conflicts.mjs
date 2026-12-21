@@ -40,9 +40,10 @@ for (const p of prs) {
     let files;
     try { files = await mergeBase(dir, pr.baseRefName, ask); }
     catch (e) {
-      log(`- ${name}: left as it is, ${first(e)}`);
+      const trace = e?.detail ? JSON.stringify(e.detail, null, 2) : "";
+      log(`- ${name}: left as it is, ${first(e)}${trace ? `\n\n<details><summary>trace</summary>\n\n\`\`\`json\n${trace}\n\`\`\`\n</details>` : ""}`);
       // a rate limit or an outage says nothing about the conflict: no mark, the next run tries again
-      if (!dry && !isTemporary(e)) sh("gh", ["pr", "comment", n, "-R", repo, "--body", `${mark}\nGEL could not resolve the conflict with \`${pr.baseRefName}\`: ${first(e)}. It tries again after the next commit.`]);
+      if (!dry && !isTemporary(e)) sh("gh", ["pr", "comment", n, "-R", repo, "--body", `${mark}\nGEL could not resolve the conflict with \`${pr.baseRefName}\`: ${first(e)}. It tries again after the next commit.${trace ? `\n\n<details><summary>trace</summary>\n\n\`\`\`json\n${trace}\n\`\`\`\n</details>` : ""}`]);
       continue;
     }
     if (dry) { log(`- ${name}: would push, resolved ${files.join(", ") || "without conflicts"}`); continue; }

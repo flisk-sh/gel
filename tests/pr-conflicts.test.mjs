@@ -54,3 +54,13 @@ test("other lock files are never resolved here", async () => {
   const r = repo("a\n", "b\n", "c\n", "yarn.lock");
   try { await assert.rejects(mergeBase(r.dir, "main", never), /lock files/); } finally { r.done(); }
 });
+
+test("two edits to one line, merged into a new line, are kept", async () => {
+  const sides = ["const t = () => { a() };\n", "const t = () => { a(); rebuild() };\n", "const t = () => { a(); update() };\n"];
+  const r = repo(...sides), bad = repo(...sides);
+  try {
+    await mergeBase(r.dir, "main", async () => "```js\nconst t = () => { a(); rebuild(); update() };\n```");
+    assert.match(r.read(), /rebuild\(\); update\(\)/);
+    await assert.rejects(mergeBase(bad.dir, "main", async () => "```js\nconst t = () => { a(); rebuild() };\n```"), (e) => /drops one side/.test(e.message) && e.detail.hunk === 1 && e.detail.baseBranchSide.missing.includes("update") && e.detail.reply.includes("rebuild"));
+  } finally { r.done(); bad.done(); }
+});
