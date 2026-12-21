@@ -1,68 +1,16 @@
 {
-  "at": "2026-12-21T00:40:49.517Z",
+  "at": "2026-12-21T01:08:46.531Z",
   "red": [
     {
-      "repo": "flisk-sh/fliskos",
+      "repo": "flisk-sh/md2html",
       "branch": "main",
       "private": false,
       "failing": [
-        "release-gate / Release gate"
-      ]
-    },
-    {
-      "repo": "flisk-sh/pages",
-      "branch": "main",
-      "private": false,
-      "failing": [
-        "SonarCloud Code Analysis"
+        "Dependabot"
       ]
     },
     {
       "repo": "flisk-sh/flisk-tools",
-      "branch": "main",
-      "private": false,
-      "failing": [
-        "SonarCloud Code Analysis"
-      ]
-    },
-    {
-      "repo": "flisk-sh/run-my-agents",
-      "branch": "main",
-      "private": false,
-      "failing": [
-        "Mac app compiles",
-        "Board",
-        "Web",
-        "deploy / Deploy"
-      ]
-    },
-    {
-      "repo": "flisk-sh/host",
-      "branch": "main",
-      "private": false,
-      "failing": [
-        "SonarCloud Code Analysis"
-      ]
-    },
-    {
-      "repo": "flisk-sh/gel",
-      "branch": "main",
-      "private": false,
-      "failing": [
-        "SonarCloud Code Analysis"
-      ]
-    },
-    {
-      "repo": "flisk-sh/bot",
-      "branch": "main",
-      "private": false,
-      "failing": [
-        "SonarCloud Code Analysis",
-        "deploy / Deploy"
-      ]
-    },
-    {
-      "repo": "flisk-sh/failedci2claude",
       "branch": "main",
       "private": false,
       "failing": [
@@ -75,6 +23,15 @@
       "private": false,
       "failing": [
         "SonarCloud Code Analysis"
+      ]
+    },
+    {
+      "repo": "flisk-sh/founder",
+      "branch": "main",
+      "private": false,
+      "failing": [
+        "deploy",
+        "check"
       ]
     },
     {
@@ -131,7 +88,9 @@
       "since": "2026-12-20T22:15:43.582Z",
       "failing": [
         "release-gate / Release gate"
-      ]
+      ],
+      "fixedAt": "2026-12-21T01:08:46.531Z",
+      "pr": "https://github.com/flisk-sh/fliskos/pull/241"
     },
     "flisk-sh/flisk-service-definitions": {
       "since": "2026-12-20T22:15:43.582Z",
@@ -184,7 +143,9 @@
         "Board",
         "Web",
         "deploy / Deploy"
-      ]
+      ],
+      "fixedAt": "2026-12-21T01:08:46.531Z",
+      "pr": "https://github.com/flisk-sh/run-my-agents/pull/489"
     },
     "flisk-sh/host": {
       "since": "2026-12-20T22:15:43.582Z",
@@ -209,7 +170,9 @@
       "since": "2026-12-20T22:15:43.582Z",
       "failing": [
         "SonarCloud Code Analysis"
-      ]
+      ],
+      "fixedAt": "2026-12-21T01:08:46.531Z",
+      "pr": "https://github.com/flisk-sh/failedci2claude/pull/30"
     },
     "flisk-sh/cogito": {
       "since": "2026-12-20T22:15:43.582Z",
@@ -258,6 +221,19 @@
         "Dependabot"
       ],
       "fixedAt": "2026-12-21T00:40:49.517Z"
+    },
+    "flisk-sh/md2html": {
+      "since": "2026-12-21T01:08:46.531Z",
+      "failing": [
+        "Dependabot"
+      ]
+    },
+    "flisk-sh/founder": {
+      "since": "2026-12-21T01:08:46.531Z",
+      "failing": [
+        "deploy",
+        "check"
+      ]
     }
   }
 }
