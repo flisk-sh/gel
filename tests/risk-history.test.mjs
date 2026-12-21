@@ -98,3 +98,13 @@ test("gel run lets a blocking risk-history through as a warning when the pull re
   assert.match(tested.out, /\| risk-history \| report \| 1 finding/);
   assert.equal(tested.code, 0);
 });
+
+test("a fix that touches a test passes on a hot file, a feature with a test and a fix without one do not", () => {
+  const history = { shallow: false, commits: 99, files: { "src/a.ts": { changes: 14, fixes: 8, reverts: 0, lastAt: now } } };
+  const src = [{ status: "M", file: "src/a.ts" }];
+  const tested = [...src, { status: "M", file: "tests/a.test.mjs" }];
+  const passes = (changes, subject) => m.run({ changes, ctx: { now, history, subjects: [subject] }, cfg: {} }).pass;
+  assert.equal(passes(tested, "fix(ci): group the regex"), true);
+  assert.equal(passes(tested, "feat: group the regex"), false);
+  assert.equal(passes(src, "fix(ci): group the regex"), false);
+});

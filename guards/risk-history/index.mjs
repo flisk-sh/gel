@@ -1,13 +1,16 @@
 // No node imports here: this file also runs in a browser. It reads `ctx.history` (built from git by lib/history.mjs)
 // and the pull request's `changes`, and scores each changed product file from its own past: how often it needed a
 // fix or a revert, how recently it moved, how often it changes, and whether this pull request touches a test.
-// Same history, same score. A push scan, a shallow clone or a young repo "does not apply" and passes: it never guesses.
+// Same history, same score. A push scan, a shallow clone or a young repo "does not apply" and passes: it never guesses. A fix (`ctx.subjects`, as
+// in repeat-fix) that touches a test passes: on a hot file the past alone reaches the threshold, so without this no
+// change could land the fix. repeat-fix still asks a repeat fix for a new test file.
 // gel.json can tune it:
 //   "risk_history": { "threshold": 60, "min_commits": 20, "weights": { "fixes": 60, "recent": 15, "churn": 15, "untested": 10 } }
 import { matchAny } from "../../lib/glob.mjs";
 // a GEL autofix PR (gel/fix-<fixer>) rewrites a flagged line by rule: it has no new behaviour a test could pin, and
 // the repo's own CI judges it (flisk-sh/sdd#27 was held on install.sh's fix history)
 import { TESTS, EXEMPT, isLoopBranch } from "../tests-with-change/index.mjs";
+import { FIX } from "../repeat-fix/index.mjs";
 
 export const name = "risk-history";
 
@@ -38,7 +41,7 @@ export function run({ changes, ctx, cfg }) {
   const touched = changes.filter((x) => x.status !== "D");
   const hasTest = touched.some((x) => matchAny(tests, x.file));
   const src = touched.filter((x) => CODE_RE.test(x.file) && !matchAny(tests, x.file) && !matchAny(exempt, x.file));
-  if (!src.length) return { pass: true, findings: [] };
+  if (!src.length || (hasTest && ctx.subjects?.some((s) => FIX.test(s)))) return { pass: true, findings: [] };
   const now = ctx.now ? Date.parse(ctx.now) : Date.now();
   const ranked = src.map((x) => ({ file: x.file, ...scoreFile(h.files?.[x.from ?? x.file], { weights: c.weights, now, hasTest }) })).sort((a, b) => b.score - a.score || (a.file < b.file ? -1 : 1));
   const threshold = c.threshold ?? 60;
