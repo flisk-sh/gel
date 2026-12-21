@@ -63,6 +63,21 @@ test("a measure that finds nothing says why: its problem is printed, exit 2", ()
   assert.match(r.stderr, /covered by div\.cookie/);
 });
 
+test("a measure with nothing to measure yet: a notice, nothing written, exit 0", () => {
+  const d = repo(2.5);
+  writeFileSync(join(d, "docs", "bench", "m.mjs"), `console.log(JSON.stringify({ skipped: "only 20 visits\\n::error::x" }))\n`);
+  const r = gelRun(["north-star", "--root", d, "--measure"]);
+  assert.equal(r.status, 0, r.stdout + r.stderr);
+  assert.match(r.stdout, /::notice::north star: not measured: only 20 visits ::error::x\n/);
+  assert.throws(() => readFileSync(join(d, "docs", "bench", "north-star.json")));
+});
+
+test("skipped from a measure that failed is still a failure", () => {
+  const d = repo(2.5);
+  writeFileSync(join(d, "docs", "bench", "m.mjs"), `console.log(JSON.stringify({ skipped: "no" })); process.exit(2)\n`);
+  assert.equal(gelRun(["north-star", "--root", d, "--measure"]).status, 2);
+});
+
 import { checkCandidate } from "../guards/north-star/index.mjs";
 const collect = (c, now = "2026-11-17T00:00:00Z", files = [], read = () => null) => {
   const out = [];

@@ -6,6 +6,8 @@ How GEL decides when to block, how it measures a headline number, and the nightl
 
 A north star number typed into a file proves nothing. `.github/workflows/north-star.yml` measures it on a schedule: it runs `north_star.measure`, stamps the date, the run link (`run`) and the commit, and pushes the result to the repo's `north-star` branch, with `history.jsonl` holding one line per run. The default branch is left alone, so the workflow needs only `contents: write` and no pull request. The `north-star` guard and `gel north-star` judge whichever is newer by `measuredAt`: the committed `result` file or the branch copy. Check out with `fetch-depth: 0` so the guard sees the branch.
 
+When there is nothing to measure yet (too few visits for a rate), the command prints `{"skipped": "why"}` and exits 0: the run is green with a notice, and no number is written or published.
+
 ```yaml
 # .github/workflows/north-star.yml in your repo
 name: North star

@@ -321,7 +321,7 @@ async function main() {
   if (cmd === "north-star") {
     // gel north-star [--root .] [--measure [--publish]] [--json]: with --measure, run north_star.measure (it prints {"value":..,"baseline":..,"unit":..}),
     // stamp measuredAt and, in Actions, the run link, and write north_star.result; --publish also pushes it to the north-star
-    // branch (lib/north-star-branch.mjs). Then judge the newest result against the target. Exit 1 when the target is not met,
+    // branch (lib/north-star-branch.mjs). Then judge the newest result against the target ({"skipped": why} instead of a number: a notice, exit 0). Exit 1 when the target is not met,
     // or when the measure itself exited non-zero (its number is still published; its "problem" field is printed).
     const root = resolve(opt("root", "."));
     const cfg = loadConfig(root);
@@ -337,6 +337,12 @@ async function main() {
       catch (err) { out = String(err.stdout ?? ""); measureExit = err.status ?? 1; if (!out.trim()) throw err; }
       let r;
       try { r = JSON.parse(out.trim().split("\n").filter(Boolean).pop()); } catch { r = null; }
+      // {"skipped": why} from a measure that exited 0: there is nothing to measure yet (too little traffic). No number is
+      // written or published, and no code change could turn the run green, so it is a notice, not a failure.
+      if (!measureExit && r && r.value == null && typeof r.skipped === "string") {
+        console.log(`::notice::north star: not measured: ${r.skipped.replace(/[\u0000-\u001f\u007f]+/g, " ").slice(0, 300)}`);
+        process.exit(0);
+      }
       if (typeof r?.value !== "number") { console.error(`north star: the measure printed no {"value": ...} line last${r?.problem ? `: ${r.problem}` : ""}`); process.exit(2); }
       measureFailed = measureExit ? `the measure exited ${measureExit}${r.problem ? `: ${r.problem}` : ""}` : null;
       const e = process.env;
