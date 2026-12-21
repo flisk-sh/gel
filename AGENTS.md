@@ -50,6 +50,13 @@ The `Ensure deploy workflow` workflow (`.github/workflows/deploy-workflow.yml`, 
 - A repository is left alone when an automatic release could do harm: no custom domain that answers 200, no tests `bun test` finds, packages to install, `migrations/`, a `schema.sql` that is not safe to run again, or a writer who cannot push to flisk-sh/gel. The log says which.
 - To keep a repository deploying by hand, close its PR or add `.github/no-auto-deploy`.
 
+## Do not add GEL-only skips or PR concurrency by hand
+
+The `Trim CI` workflow (`.github/workflows/ci-trim.yml`, `scripts/ci-trim.mjs`, text logic in `lib/ci-trim.mjs`) runs daily and on every change to those files. It opens or moves one PR per repo on `gel/ci-trim` (ADR 0015):
+
+- A workflow that calls `flisk-sh/.github/.github/workflows/{ci,codeql,dependency-review}.yml` gains `paths-ignore` on `pull_request` for GEL's own files. Left alone when the same workflow runs the GEL guards, filters on `paths:`, or the default branch requires a check that this workflow reports, or CodeQL merge protection (a skipped run never reports it).
+- A workflow on `pull_request` without any `concurrency` gets `group: ${{ github.workflow }}-${{ github.event_name }}-${{ github.event.pull_request.number || github.run_id }}` with `cancel-in-progress: true`, so only PR runs cancel each other. Left alone for reusable workflows and for PR activity where one run must not stop another (labels, close, edits).
+
 ## Do not add the deploy event by hand
 
 The `Ensure deploy event` workflow (`.github/workflows/deploy-event.yml`, `scripts/deploy-event.mjs`, text logic in `lib/deploy-event.mjs`) runs daily and on every change to those files. In every non-archived flisk-sh repo, each workflow that reads `secrets.CLOUDFLARE_API_TOKEN` and deploys after a merge (a `push` or `workflow_run` trigger) also runs on `repository_dispatch` `deploy-token-rotated`. flisk-sh/secrets sends that event after it stores a new token and waits for the deploy ([ADR-0028](https://github.com/flisk-sh/secrets/blob/main/docs/adr/0028-a-new-token-starts-its-deploy.md)). It opens one PR per repo on the branch `gel/deploy-event`, merged by the merge-green job.
