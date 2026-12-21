@@ -1,18 +1,18 @@
-# Open issues (2026-12-21 05:51 UTC)
+# Open issues (2026-12-21 07:18 UTC)
 
-1207 open issues in 100 repositories; 427 are in the queues below (at most 20 each).
+1207 open issues in 100 repositories; 426 are in the queues below (at most 20 each).
 
 | Repository | Open | In queue | Taken by an open PR | Hunts to close |
 |---|---|---|---|---|
-| flisk-sh/code | 219 | 20 | 3 | 0 |
+| flisk-sh/code | 219 | 20 | 0 | 0 |
 | flisk-sh/browser | 179 | 20 | 0 | 0 |
-| flisk-sh/flisk-cli | 170 | 20 | 0 | 0 |
+| flisk-sh/flisk-cli | 170 | 20 | 1 | 0 |
 | flisk-sh/chat | 149 | 20 | 0 | 0 |
-| flisk-sh/founder | 39 | 20 | 1 | 0 |
-| flisk-sh/run-my-agents | 37 | 20 | 1 | 0 |
-| flisk-sh/fliskos | 22 | 20 | 0 | 0 |
+| flisk-sh/founder | 39 | 20 | 0 | 0 |
+| flisk-sh/run-my-agents | 37 | 20 | 0 | 0 |
+| flisk-sh/gel | 23 | 20 | 0 | 0 |
 | flisk-sh/grow | 22 | 17 | 0 | 0 |
-| flisk-sh/gel | 22 | 20 | 0 | 0 |
+| flisk-sh/fliskos | 21 | 19 | 0 | 0 |
 | flisk-sh/host | 19 | 17 | 1 | 0 |
 | flisk-sh/flisk-inference | 18 | 15 | 0 | 0 |
 | flisk-sh/learn | 17 | 16 | 0 | 0 |
