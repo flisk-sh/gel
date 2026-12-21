@@ -21,3 +21,16 @@ in `docs/gel.json` (`"shared-ci": "report"`), where a reviewer sees it. Outside 
 
 A repo with its own deploy or release workflow cannot take a new GEL pin until it moves to the shared CI. It reads lines
 and jobs, not data flow (ADR-0003): a deploy hidden in a script file is not seen.
+
+## Update (2026-12-21): a Worker uses `deploy-worker.yml`, not just the safe-deploy step
+
+The first version also accepted a job of its own with the `actions/safe-deploy` step. That left each Worker repo writing its
+own install, test, database and `wrangler deploy` lines around it, and a fix to the shared workflow (for example the
+`--tag <commit>` that tells a trace which deploy it came from) reached only the repos that called it. The guard now fails a
+`wrangler deploy` inside a `safe-deploy` step too. `safe-deploy` alone stays allowed for a site or Pages deploy
+(`wrangler pages deploy`), which `deploy-worker.yml` is not for. The guard still blocks by default and a repo may still say
+`"shared-ci": "report"` in `docs/gel.json`, where a reviewer sees it.
+
+Consequence: a repo with a Worker deployed through its own `safe-deploy` job cannot take a new GEL pin until it calls
+`deploy-worker.yml` (ADR-0009 hold in `bump-pins`). The workflow takes `build` (extra steps), `test`, `database`,
+`environment` and `bun_version` for what a repo does differently.

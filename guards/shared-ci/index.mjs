@@ -1,8 +1,10 @@
 // No node imports here: this file also runs in a browser. `read(file)` returns the file text or null.
 // "Every repo deploys and releases its own way." A workflow that deploys or publishes by itself has no shared live check,
 // rollback or release gate, and a fix to the shared CI never reaches it. So in flisk-sh repos:
-//   deploy:  through flisk-sh/.github's deploy-worker.yml (a job that `uses` it has no steps of its own) or, in a job of
-//            its own, the actions/safe-deploy step. A bare `wrangler deploy` or wrangler-action fails.
+//   deploy:  a Worker (`wrangler deploy`) goes through flisk-sh/.github's deploy-worker.yml (a job that `uses` it has no
+//            steps of its own): the tests, the database, the version tag, the live check and the rollback are then the same
+//            everywhere. The actions/safe-deploy step alone is for a site or Pages deploy. A bare `wrangler deploy` or
+//            wrangler-action fails.
 //   release: the job that publishes `needs` (directly or through other jobs) a job that uses release-gate.yml.
 // Only repos of this org can call that CI, so anywhere else (ctx.repo) the guard says nothing.
 import { parseYaml } from "../../lib/yaml-lite.mjs";
@@ -16,13 +18,16 @@ const GATE = /^flisk-sh\/\.github\/\.github\/workflows\/(release-gate|action-rel
 
 const DEPLOY = /\bwrangler(@[\w.-]+)?\s+((pages|versions)\s+)?deploy\b|\b(npm|bun|pnpm|yarn)\s+run\s+deploy\b/;
 const RELEASE = /\b(npm|bun|pnpm|yarn)\s+publish\b|\bgh\s+release\s+create\b|\btwine\s+upload\b|\bvsce\s+publish\b|\bdocker\s+push\b/;
+// A Worker is deployed by `wrangler deploy`; `wrangler pages deploy` and `versions deploy` are not Workers of this kind.
+const WORKER_DEPLOY = /\bwrangler(@[\w.-]+)?\s+deploy\b/;
 const NOT_A_COMMAND = /(?:^(?:#|echo\b|printf\b)|--dry-run|--help)/;
 
 const runs = (script, pattern) => String(script ?? "").split("\n").some((l) => pattern.test(l.trim()) && !NOT_A_COMMAND.test(l.trim()));
 
 function deploys(step) {
   const uses = String(step.uses ?? "");
-  if (SAFE_DEPLOY.test(uses)) return false;
+  // The safe-deploy step is allowed for a site, but a Worker in it still deploys by its own steps.
+  if (SAFE_DEPLOY.test(uses)) return runs(step.with?.deploy, WORKER_DEPLOY);
   if (uses.startsWith("cloudflare/wrangler-action@")) return /\bdeploy\b|^$/.test(String(step.with?.command ?? ""));
   return runs(step.run, DEPLOY);
 }
@@ -42,7 +47,7 @@ function gated(jobs, id, seen = new Set()) {
   });
 }
 
-const DEPLOY_FIX = "deploys on its own. Call flisk-sh/.github/.github/workflows/deploy-worker.yml, or run the command through flisk-sh/.github/actions/safe-deploy, so the site is checked and rolled back";
+const DEPLOY_FIX = "deploys a Worker by its own steps. Call flisk-sh/.github/.github/workflows/deploy-worker.yml (a `build` input for extra steps, `environment` for a protected token), so the tests, database, version tag, live check and rollback are the same everywhere. A site or Pages deploy may use flisk-sh/.github/actions/safe-deploy";
 const RELEASE_FIX = "publishes without the shared gate. Add a job `release-gate` that uses flisk-sh/.github/.github/workflows/release-gate.yml@main and make this job `needs:` it";
 
 function judge(file, text) {
