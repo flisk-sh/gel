@@ -1,6 +1,6 @@
 # One `gel/batch` branch per repo
 
-Design note for [ADR 0015](adr/0015-ci-minutes-are-spent-in-batches.md), point 3: every pending org change rides on one branch and one PR per repo, not one branch and one CI wave per job in `ORG_JOBS`. Status: stage 1 built, 2026-12-21: `scripts/batch.mjs`, the `Batch org changes` workflow, and two producers, `lib/batch/pin.mjs` and `lib/batch/ci-trim.mjs` (interface in `lib/batch/plan.mjs`, tests in `tests/batch-*.test.mjs`). Not built yet: the fallback of a producer that turns the PR red twice.
+Design note for [ADR 0015](adr/0015-ci-minutes-are-spent-in-batches.md), point 3: every pending org change rides on one branch and one PR per repo, not one branch and one CI wave per job in `ORG_JOBS`. Status: stage 2 built, 2026-12-21: `scripts/batch.mjs`, the `Batch org changes` workflow, four producers in `lib/batch/` (pin, ci-trim, deploy-event, safe-deploy; interface in `lib/batch/plan.mjs`, tests in `tests/batch-*.test.mjs`), and the red-twice rule.
 
 ## What it costs today
 
@@ -52,7 +52,9 @@ The pure rewrites in `lib/<name>.mjs` stay as they are, and their tests too. Onl
 1. Build `scripts/batch.mjs` with two producers: the pin bump and `ci-trim`. Their own workflows stay, but on a repo where `gel/batch` is open with their change, they do nothing, except close their own open PR there (`yieldToBatch` in `lib/org-pr.mjs`; one with a hand commit stays). Done.
 
    Two details the design left open: a producer gets an optional `setup(ctx)`, run once per run (the pin's target commit), and a producer that is not `due` is still planned on a repo whose branch holds its commit, so a rebuild never drops a change because of the clock. Producers are planned in order, each reading the files the ones before it planned, so two that edit one file (`ci-trim` adds concurrency to `gel.yml`, the pin moves it) do not overwrite each other.
-2. Move the other producers one PR at a time. Each move adds `gel/batch` to the producer's skip check and closes its own open PRs once `gel/batch` carries the same files (the `close … already done` path the scripts have).
+2. Move the other producers one PR at a time. Done for `deploy-event` and `safe-deploy`, the two biggest after the pin (15 and 48 PRs on Dec 14–20). safe-deploy's check that deploys still get through stays in its own job, which stands back only after that check. Still to move: refresh-mcp-probe (14), deploy-workflow (8), codeowners (8), bench-refresh (7). The `gel/fix-*` fixers of the nightly autofix (149 PRs that week) edit product code, not workflows, and move last, if at all.
+
+   The red-twice rule is built too: the PR body keeps a hidden `<!-- gel-batch … -->` marker of the red head commits it saw, and of the producers that left. A red head counts against the producers on it that are not `gelOnly` (all of them, when every one is). One that was on two different red heads leaves the batch for that repo; a comment says which and why. The rebuild then drops its commit, so its own job no longer sees `gel/batch` carrying it and opens it on `gel/<name>` again. The marker lives as long as the PR, so a producer gets another try in the next batch PR. Each move adds `gel/batch` to the producer's skip check and closes its own open PRs once `gel/batch` carries the same files (the `close … already done` path the scripts have).
 3. When no producer opens its own branch any more, `ORG_JOBS` keeps `gel/batch` plus the fallback branches.
 
 ## Expected savings and how to measure them

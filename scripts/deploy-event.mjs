@@ -8,7 +8,7 @@
 // passed (lib/org-pr.mjs).
 import { ensureDeployEvent, skipReason, testsEventInShell, EVENT } from "../lib/deploy-event.mjs";
 import { parseMax } from "../lib/bump-pin.mjs";
-import { orgGh, makeSettle, heldByHand } from "../lib/org-pr.mjs";
+import { orgGh, makeSettle, heldByHand, batchCarrying, yieldToBatch } from "../lib/org-pr.mjs";
 
 const { gh, api, post, firstLine, notFound, read, apply, me, signoff, org, only, max } = orgGh(process.argv.slice(2), parseMax);
 const BRANCH = "gel/deploy-event";
@@ -20,7 +20,7 @@ const workflows = (repo, ref) => {
 const title = "ci(gel): deploy when flisk-sh/secrets stores a new token";
 const bodyFor = (paths, shell) => `After it stores a new \`CLOUDFLARE_API_TOKEN\`, flisk-sh/secrets sends this repo \`repository_dispatch\` \`${EVENT}\` and waits for the deploy. A red deploy turns the rotation red, so a token with a missing permission shows up within minutes instead of at the next push ([ADR-0028](https://github.com/flisk-sh/secrets/blob/main/docs/adr/0028-a-new-token-starts-its-deploy.md)).\n\nIn ${paths.map((p) => `\`${p}\``).join(", ")}:\n\n- \`repository_dispatch: types: [${EVENT}]\` at the end of \`on:\`.\n- The event deploys the way a manual run does: each \`github.event_name == 'workflow_dispatch'\` condition also accepts it (\`'push'\` where there is no manual run).${shell.length ? `\n- Left as they are: the shell tests of the event name in ${shell.map((p) => `\`${p}\``).join(", ")}. The event takes the path a push takes there, never the one of a manual run.` : ""}\n\nOpened by \`scripts/deploy-event.mjs\` (the Ensure deploy event workflow in flisk-sh/gel), which runs daily on every repo. A later run moves this PR forward instead of opening another.`;
 
-const tally = { pr: 0, moved: 0, done: 0, none: 0, waiting: 0, left: 0, capped: 0, fail: 0 };
+const tally = { batch: 0, pr: 0, moved: 0, done: 0, none: 0, waiting: 0, left: 0, capped: 0, fail: 0 };
 const settle = makeSettle({ gh, tally });
 
 const repos = JSON.parse(gh("repo", "list", org, "--limit", "400", "--no-archived", "--json", "name,defaultBranchRef,isFork"))
@@ -32,6 +32,9 @@ for (const r of repos) {
   const base = r.defaultBranchRef.name;
   if (touched >= max) { tally.capped++; continue; }
   try {
+    // the batch job (scripts/batch.mjs) carries this change on gel/batch: this job leaves the repo to it
+    const batchUrl = batchCarrying(gh, api, repo, title);
+    if (batchUrl) { yieldToBatch({ gh, api, repo, branch: BRANCH, batchUrl, login: me?.login, title, apply }); tally.batch++; continue; }
     const changes = [];
     const shell = [];
     let deploys = 0;
@@ -71,5 +74,5 @@ for (const r of repos) {
 }
 
 if (tally.capped) console.log(`\n--max ${max} reached: ${tally.capped} repos left for the next run`);
-console.log(`\n${EVENT}: ${tally.pr} opened, ${tally.moved} moved, ${tally.done} already done, ${tally.none} without a deploy workflow, ${tally.waiting} left to the merge job, ${tally.left} left to a person, ${tally.capped} capped, ${tally.fail} failed${apply ? "" : " (dry run, pass --apply)"}`);
+console.log(`\n${EVENT}: ${tally.batch} left to gel/batch, ${tally.pr} opened, ${tally.moved} moved, ${tally.done} already done, ${tally.none} without a deploy workflow, ${tally.waiting} left to the merge job, ${tally.left} left to a person, ${tally.capped} capped, ${tally.fail} failed${apply ? "" : " (dry run, pass --apply)"}`);
 if (tally.fail) process.exit(1);

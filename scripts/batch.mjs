@@ -11,7 +11,8 @@
 import { parseMax } from "../lib/bump-pin.mjs";
 import { orgGh, makeSettle, heldByHand } from "../lib/org-pr.mjs";
 import { PRODUCERS } from "../lib/batch/index.mjs";
-import { titlesRe, madeBy, pickProducers, planRepo, finalFiles, sameFiles, prTitle, prBody } from "../lib/batch/plan.mjs";
+import { titlesRe, madeBy, pickProducers, planRepo, finalFiles, sameFiles, prTitle, prBody, readMarks, redChecks, suspects, noteRed, OUT_AFTER } from "../lib/batch/plan.mjs";
+import { newest } from "../lib/merge-green.mjs";
 
 const argv = process.argv.slice(2);
 const { opt, gh, api, post, firstLine, notFound, read, apply, me, signoff, org, only, max } = orgGh(argv, parseMax);
@@ -29,7 +30,7 @@ const states = new Map();
 const live = [];
 for (const p of PRODUCERS) {
   if (skipNames.includes(p.name) || (onlyNames?.length && !onlyNames.includes(p.name))) { log(`off   ${p.name}`); continue; }
-  try { states.set(p.name, p.setup ? await p.setup({ api, opt, flag, log, sleep }) : undefined); live.push(p); }
+  try { states.set(p.name, p.setup ? await p.setup({ api, opt, flag, log, sleep, org }) : undefined); live.push(p); }
   catch (e) { log(`stop  ${p.name}: ${firstLine(e)}`); }
 }
 if (!live.length) { log("no producer can run"); process.exit(1); }
@@ -52,7 +53,7 @@ const requiredFor = (repo, base) => {
 };
 const once = (f) => { let v, done = false; return () => (done ? v : ((done = true), (v = f()))); };
 
-const tally = { pr: 0, moved: 0, have: 0, none: 0, closed: 0, left: 0, capped: 0, fail: 0, waiting: 0 };
+const tally = { out: 0, pr: 0, moved: 0, have: 0, none: 0, closed: 0, left: 0, capped: 0, fail: 0, waiting: 0 };
 const per = Object.fromEntries(live.map((p) => [p.name, 0]));
 const settle = makeSettle({ gh, tally });
 
@@ -68,8 +69,25 @@ for (const r of repos) {
     const [pr] = JSON.parse(gh("pr", "list", "-R", repo, "--head", BRANCH, "--state", "open", "--json", "url"));
     const commits = pr ? api(`repos/${repo}/pulls/${pr.url.split("/").pop()}/commits?per_page=100`) : [];
     const headlines = commits.map((c) => c.commit.message.split("\n")[0]);
-    const producers = pickProducers(live, { now, onlyNames, headlines });
-    if (!producers.length) { tally.none++; continue; }
+    // the red-twice rule: a producer that was on OUT_AFTER red heads of this PR leaves the batch for this repo, and its own
+    // job opens it on its own branch again (that job only stands back while gel/batch carries its commit)
+    let marks = readMarks(pr ? JSON.parse(gh("pr", "view", pr.url, "--json", "body")).body : "");
+    const marksBefore = JSON.stringify(marks);
+    const head = commits.at(-1)?.sha;
+    if (pr && head) {
+      const failedNow = redChecks(newest(api(`repos/${repo}/commits/${head}/check-runs?per_page=100`).check_runs ?? []));
+      if (failedNow.length) {
+        const noted = noteRed(marks, head, suspects(live.filter((p) => headlines.some((h) => madeBy(p, h)))));
+        marks = noted.marks;
+        for (const name of noted.left) {
+          tally.out++; log(`out   ${repo} ${pr.url} ${name} leaves the batch (red ${OUT_AFTER} times: ${failedNow.join(", ")})`);
+          if (apply) gh("pr", "comment", pr.url, "--body", `\`${name}\` leaves this batch: the PR went red ${OUT_AFTER} times with it in it (last: ${failedNow.join(", ")}). Its own job opens it on its own branch, so the other changes here keep moving.`);
+        }
+      }
+    }
+    const producers = pickProducers(live, { now, onlyNames, headlines, skip: marks.out });
+    // with an open PR and nothing left to plan, the planning below finds nothing and closes it
+    if (!producers.length && !pr) { tally.none++; continue; }
     const listing = once(() => { try { return api(`repos/${repo}/contents/.github/workflows?ref=${base}`).filter((f) => f.type === "file" && /\.ya?ml$/.test(f.name)).map((f) => f.path); } catch (e) { if (notFound(e)) return []; throw e; } });
     const cache = new Map();
     const readBase = (path) => { if (!cache.has(path)) cache.set(path, read(repo, path, base)); return cache.get(path); };
@@ -77,7 +95,7 @@ for (const r of repos) {
     for (const f of failed) { tally.fail++; log(`FAIL  ${repo} ${f.name}: ${f.error}`); }
     if (pr && heldByHand(api, repo, pr.url, me?.login, HAND)) { tally.left++; log(`left  ${repo} ${pr.url} has commits no batch producer made, not overwritten`); continue; }
     if (!planned.length) {
-      if (pr && apply && !failed.length) { gh("pr", "close", pr.url, "--delete-branch", "--comment", `Nothing is pending for ${base} any more.`); tally.closed++; log(`close ${repo} ${pr.url} (nothing pending)`); }
+      if (pr && apply && !failed.length) { gh("pr", "close", pr.url, "--delete-branch", "--comment", marks.out.length ? `Nothing else is pending for ${base}. ${marks.out.join(", ")} left the batch and open${marks.out.length === 1 ? "s" : ""} on its own branch.` : `Nothing is pending for ${base} any more.`); tally.closed++; log(`close ${repo} ${pr.url} (nothing pending)`); }
       else tally.none++;
       continue;
     }
@@ -88,7 +106,11 @@ for (const r of repos) {
     let branchPaths = null;
     try { branchPaths = api(`repos/${repo}/compare/${base}...${BRANCH}`).files.map((f) => f.filename); } catch (e) { if (!notFound(e)) throw e; }
     const same = sameFiles(final, branchPaths, (path) => read(repo, path, BRANCH));
-    if (same && pr) { log(`have  ${repo} ${pr.url} ${what}`); tally.have++; settle(repo, base, pr.url); continue; }
+    if (same && pr) {
+      log(`have  ${repo} ${pr.url} ${what}`); tally.have++;
+      if (apply && JSON.stringify(marks) !== marksBefore) gh("pr", "edit", pr.url, "--body", prBody(planned, marks));
+      settle(repo, base, pr.url); continue;
+    }
     touched++;
     for (const p of planned) per[p.producer.name]++;
     if (!apply) { log(`would ${repo} ${what}`); continue; }
@@ -97,8 +119,8 @@ for (const r of repos) {
     // A branch that already holds these files (its PR was closed by hand or never opened) only needs the PR.
     if (!same) push(repo, base, planned);
     let url;
-    if (pr) { gh("pr", "edit", pr.url, "--title", prTitle(planned), "--body", prBody(planned)); url = pr.url; tally.moved++; log(`moved ${repo} ${url} ${what}`); }
-    else { url = gh("pr", "create", "-R", repo, "--base", base, "--head", BRANCH, "--title", prTitle(planned), "--body", prBody(planned)).trim(); tally.pr++; log(`pr    ${repo} ${url} ${what}`); }
+    if (pr) { gh("pr", "edit", pr.url, "--title", prTitle(planned), "--body", prBody(planned, marks)); url = pr.url; tally.moved++; log(`moved ${repo} ${url} ${what}`); }
+    else { url = gh("pr", "create", "-R", repo, "--base", base, "--head", BRANCH, "--title", prTitle(planned), "--body", prBody(planned, marks)).trim(); tally.pr++; log(`pr    ${repo} ${url} ${what}`); }
     settle(repo, base, url);
   } catch (e) { tally.fail++; log(`FAIL  ${repo} ${firstLine(e)}`); }
 }
@@ -116,5 +138,5 @@ function push(repo, base, planned) {
 
 if (tally.capped) log(`\n--max ${max} reached: ${tally.capped} repos left for the next run`);
 log(`\nproducers: ${live.map((p) => `${p.name} ${per[p.name]}`).join(", ")} (repos it changes this run)`);
-log(`batch: ${tally.pr} opened, ${tally.moved} moved, ${tally.have} already current, ${tally.none} with nothing pending, ${tally.closed} closed, ${tally.waiting} left to the merge job, ${tally.left} left to a person, ${tally.capped} capped, ${tally.fail} failed${apply ? "" : " (dry run, pass --apply)"}`);
+log(`batch: ${tally.pr} opened, ${tally.moved} moved, ${tally.have} already current, ${tally.none} with nothing pending, ${tally.closed} closed, ${tally.waiting} left to the merge job, ${tally.left} left to a person, ${tally.out} producers out of a batch, ${tally.capped} capped, ${tally.fail} failed${apply ? "" : " (dry run, pass --apply)"}`);
 if (tally.fail) process.exit(1);

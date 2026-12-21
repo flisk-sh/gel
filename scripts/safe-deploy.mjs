@@ -12,7 +12,7 @@ import { askAgain } from "../lib/stale-pr.mjs";
 import { readinessLines } from "../lib/pr-body.mjs";
 import { skipReason } from "../lib/deploy-event.mjs";
 import { parseMax, canMergeGreen } from "../lib/bump-pin.mjs";
-import { orgGh, handMade } from "../lib/org-pr.mjs";
+import { orgGh, handMade, batchCarrying, yieldToBatch } from "../lib/org-pr.mjs";
 
 const { gh, api, post, firstLine, notFound, read, apply, me, signoff, org, only, max } = orgGh(process.argv.slice(2), parseMax);
 const BRANCH = "gel/safe-deploy";
@@ -44,7 +44,7 @@ const actionSha = ["actions/safe-deploy", "scripts/safe-deploy.mjs"]
   .at(-1).sha;
 const pin = actionPin(actionSha, api(`repos/${org}/.github/releases/latest`).tag_name);
 
-const tally = { pr: 0, moved: 0, done: 0, none: 0, left: 0, merged: 0, waiting: 0, held: 0, capped: 0, stuck: 0, fail: 0 };
+const tally = { batch: 0, pr: 0, moved: 0, done: 0, none: 0, left: 0, merged: 0, waiting: 0, held: 0, capped: 0, stuck: 0, fail: 0 };
 const settle = (repo, prUrl) => {
   const { state, why } = land({ gh, api, green: canMergeGreen, repo, prUrl });
   tally[state]++;
@@ -92,6 +92,10 @@ for (const r of repos) {
       if (done) tally.done++; else tally.none++;
       continue;
     }
+    // the batch job (scripts/batch.mjs) carries this change on gel/batch: this job leaves the repo to it. Asked only here, so
+    // the check above that deploys still get through runs on every repo.
+    const batchUrl = batchCarrying(gh, api, repo, title);
+    if (batchUrl) { yieldToBatch({ gh, api, repo, branch: BRANCH, batchUrl, login: me?.login, title, apply }); tally.batch++; continue; }
     if (pr && changes.every((c) => read(repo, c.path, BRANCH) === c.content)) { console.log(`have  ${repo} ${pr.url}`); settle(repo, pr.url); continue; }
     if (pr && handMade(api(`repos/${repo}/pulls/${pr.number}/commits?per_page=100`), me.login, title)) { console.log(`left  ${repo} ${pr.url} has commits this job did not make, not overwritten`); tally.left++; continue; }
     touched++;
@@ -111,5 +115,5 @@ for (const r of repos) {
 }
 
 if (tally.capped) console.log(`\n--max ${max} reached: ${tally.capped} repos left for the next run`);
-console.log(`\nsafe deploy: ${tally.pr} opened, ${tally.moved} moved, ${tally.done} already done, ${tally.left} deploys left to a person, ${tally.none} without one, ${tally.merged} merged, ${tally.waiting} waiting for green, ${tally.held} held by branch rules, ${tally.stuck} with stuck deploys, ${tally.capped} capped, ${tally.fail} failed${apply ? "" : " (dry run, pass --apply)"}`);
+console.log(`\nsafe deploy: ${tally.batch} left to gel/batch, ${tally.pr} opened, ${tally.moved} moved, ${tally.done} already done, ${tally.left} deploys left to a person, ${tally.none} without one, ${tally.merged} merged, ${tally.waiting} waiting for green, ${tally.held} held by branch rules, ${tally.stuck} with stuck deploys, ${tally.capped} capped, ${tally.fail} failed${apply ? "" : " (dry run, pass --apply)"}`);
 if (tally.fail || tally.stuck) process.exit(1);
