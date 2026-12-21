@@ -58,6 +58,10 @@ test("the report names the repositories blocked by billing", () => {
   assert.match(reportMarkdown({}, "2026-12-20T14:00:00Z", [{ repo: "o/x", checks: ["build-test"] }]), /Blocked by GitHub billing[\s\S]*o\/x: build-test/);
 });
 
+test("an old failure stays red beside a newer suite's pass of the same name, as GitHub shows it", () => {
+  assert.deepEqual(redRuns([run("collect", "failure", { check_suite: { id: 1 } }), run("collect", "success", { check_suite: { id: 2 }, started_at: "2026-12-20T11:00:00Z" })], { isPrivate: false }), ["collect"]);
+});
+
 import { sonarBlocked } from "../lib/red-defaults.mjs";
 
 test("a cancelled or failed SonarCloud analysis of a private repository is reported, not handed to the fixer", () => {

@@ -1,0 +1,33 @@
+# GitHub skips scheduled runs when it is busy (2026-12-20: the merge, autofix, red-defaults and pin-bump schedules all missed
+# 22:35-00:19 UTC). This starts each scheduled workflow whose last run is older than its last cron fire plus 30 minutes
+# (scripts/schedule-watchdog.mjs). It runs on its own schedule and after every CI run, because a push or pull request
+# event fires even when schedules do not. Kill switch: set the repository variable GEL_PAUSE to 1.
+name: Schedule watchdog
+on:
+  schedule:
+    - cron: "11,41 * * * *"
+  workflow_run:
+    workflows: [CI]
+    types: [completed]
+  workflow_dispatch:
+permissions:
+  contents: read
+concurrency:
+  group: schedule-watchdog
+  cancel-in-progress: true
+jobs:
+  watch:
+    if: vars.GEL_PAUSE != '1'
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    permissions:
+      contents: read
+      actions: write
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - name: Dispatch overdue scheduled workflows
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: node scripts/schedule-watchdog.mjs

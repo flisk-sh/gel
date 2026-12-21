@@ -29,6 +29,7 @@ A `result` or `baseline` a repo sets itself in `docs/gel.json` is left as the re
 ## Consequences
 
 Repos that name a path in `docs/gel.json` keep working through the fallback only while that path is `docs/bench/...`
-in the config and `bench/...` on disk; the mover rewrites both. A repo whose `bench/` holds scripts with `..` paths or
-`import.meta` is not moved by the job (it would break them): the job lists it and a person moves it. The fallback
-and the job can go after the last repo has moved.
+in the config and `bench/...` on disk; the mover rewrites both. The mover resolves every relative path from the file's old
+folder and writes it again from the new one. A script it still cannot follow, and a move PR whose checks fail, go to the
+daily claude.ai cloud task "Flisk: finish bench moves", which fixes them and leaves the merge to the merge-green job. The
+fallback, the job and the task can go after the last repo has moved.
