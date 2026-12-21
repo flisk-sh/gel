@@ -121,3 +121,18 @@ test("a workflow with no Worker deployed by its own safe-deploy step is not touc
   assert.equal(migration("name: Check\non: push\njobs:\n  t:\n    runs-on: ubuntu-latest\n    steps:\n      - run: bun test\n", parseYaml), null);
   assert.equal(migration(workflow("https://a.flisk.si"), parseYaml), null);
 });
+
+test("a token check in the deploy command and a health check after it are carried over", () => {
+  const deploy = SAFE.replace("          deploy: bunx wrangler@4 deploy\n", `          deploy: |\n            [ -n "$CLOUDFLARE_API_TOKEN" ] || { echo "::error::no token"; exit 1; }\n            bunx wrangler@4 deploy\n`);
+  const m = migration(own(BASE + deploy + "      - run: curl --fail --silent --retry 5 https://a.flisk.si/health\n"), parseYaml);
+  assert.equal(m.reason, undefined);
+  assert.match(m.text, /checks: \|\n {8}\/ 200\n {8}\/health 200\n/);
+});
+
+test("anything else after the deploy is still left alone", () => {
+  const why = (step) => migration(own(BASE + SAFE + step), parseYaml)?.reason;
+  assert.match(why("      - run: curl --fail https://other.flisk.si/health\n"), /after the deploy/);
+  assert.match(why("      - run: curl https://a.flisk.si/health\n"), /after the deploy/);
+  assert.match(why("      - run: curl --fail https://a.flisk.si/health && rm -rf x\n"), /after the deploy/);
+  assert.match(why("      - run: curl --fail https://a.flisk.si/health?x=1\n"), /after the deploy/);
+});
