@@ -29,7 +29,7 @@ it fails the bump has found something real in that repo (the PR body says so).
 
 ## Alternatives
 
-- **Merge with no check at all** (bypass the ruleset). The flisk-gel App is not a bypass actor, and adding it would let every fleet
+- **Merge with no check at all** (bypass the ruleset). The flisk-gel App is not a bypass actor, and adding it would let every org-job
   PR skip the rules. A new guard that blocks would then turn the repo's default branch red instead of the PR.
 - **`[skip ci]` in the bump commit.** That also skips the required GEL check, so GitHub would never let the PR merge.
 - **`gh pr merge --auto`.** It waits for required checks only, which is what we want here, but ADR 0006 explains why the job merges
