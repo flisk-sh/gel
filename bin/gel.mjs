@@ -643,7 +643,8 @@ async function main() {
     // runClosed: a guard that crashes fails instead of taking the whole run down, and repeated findings are dropped (lib/judge.mjs)
     const newest = name === "north-star" ? northStarArgs : name === "endowment" ? endowmentArgs : null;
     const res = await runClosed(guard, newest ? newest(root, cfg, base, readText) : base);
-    results.push({ guard: name, level, pass: res.pass, findings: res.findings, ...(res.crashed ? { crashed: true } : {}) });
+    // a guard can turn one finding into a warning (risk-history, when the pull request has a test)
+    results.push({ guard: name, level: res.advisory && level === "block" ? "report" : level, pass: res.pass, findings: res.findings, ...(res.crashed ? { crashed: true } : {}) });
   }
   const blocked = results.filter((r) => !r.pass && r.level === "block");
   const record = {

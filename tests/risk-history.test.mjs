@@ -53,3 +53,48 @@ test("collectHistory counts fixes and reverts from commit subjects, and a shallo
   assert.deepEqual([h.files["src/a.ts"].changes, h.files["src/a.ts"].fixes, h.files["src/a.ts"].reverts], [3, 1, 1]);
   assert.equal(collectHistory(join(d, "nope")).shallow, true);
 });
+
+test("a hot file with a test in the pull request warns, and without one it can block", () => {
+  const files = { "a.ts": { changes: 9, fixes: 9, reverts: 3, lastAt: now } };
+  const history = { shallow: false, commits: 99, files };
+  const run = (changes) => m.run({ changes, ctx: { now, history }, cfg: {} });
+  const bare = run([{ status: "M", file: "a.ts" }]);
+  assert.equal(bare.pass, false);
+  assert.equal(bare.advisory, undefined);
+  const tested = run([{ status: "M", file: "a.ts" }, { status: "A", file: "tests/a.test.ts" }]);
+  assert.equal(tested.pass, false);
+  assert.equal(tested.advisory, true);
+  assert.equal(tested.findings.length, 1);
+});
+
+test("gel run lets a blocking risk-history through as a warning when the pull request has a test", () => {
+  const d = mkdtempSync(join(tmpdir(), "rh-run-"));
+  const git = (...a) => execFileSync("git", ["-c", "user.name=t", "-c", "user.email=t@t", ...a], { cwd: d, stdio: "ignore" });
+  const put = (file, text) => writeFileSync(join(d, file), text);
+  git("init", "-q");
+  mkdirSync(join(d, "docs"));
+  mkdirSync(join(d, "tests"));
+  put("docs/gel.json", JSON.stringify({ enforce: ["risk-history"], risk_history: { min_commits: 3 } }));
+  for (let i = 0; i < 8; i++) {
+    put("a.js", `export const a = ${i};\n`);
+    git("add", "-A");
+    git("commit", "-q", "-m", "fix: a");
+  }
+  const bin = new URL("../bin/gel.mjs", import.meta.url).pathname;
+  const scan = () => {
+    git("add", "-A");
+    git("commit", "-q", "-m", "change");
+    try {
+      return { code: 0, out: execFileSync("node", [bin, "run", "--base", "HEAD~1"], { cwd: d, encoding: "utf8", stdio: ["ignore", "pipe", "ignore"] }) };
+    } catch (e) { return { code: e.status, out: String(e.stdout) }; }
+  };
+  put("a.js", "export const a = 100;\n");
+  const bare = scan();
+  assert.equal(bare.code, 1);
+  assert.match(bare.out, /\| risk-history \| block \| 1 finding/);
+  put("a.js", "export const a = 101;\n");
+  put("tests/a.test.js", "// covers a\n");
+  const tested = scan();
+  assert.match(tested.out, /\| risk-history \| report \| 1 finding/);
+  assert.equal(tested.code, 0);
+});

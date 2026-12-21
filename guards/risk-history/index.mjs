@@ -45,5 +45,7 @@ export function run({ changes, ctx, cfg }) {
   if (ranked[0].score < threshold) return { pass: true, findings: [] };
   const why = (r) => `${r.file} scores ${r.score}/100: ${r.fixes} fix and ${r.reverts} revert commit${r.fixes + r.reverts === 1 ? "" : "s"} in ${r.changes} change${r.changes === 1 ? "" : "s"}` +
     `${r.parts.recent ? ", changed in the last 14 days" : ""}${r.parts.untested ? ", no test in this pull request" : ""} (fixes ${r.parts.fixes}, recent ${r.parts.recent}, churn ${r.parts.churn}, untested ${r.parts.untested})`;
-  return { pass: false, findings: ranked.filter((r) => r.score >= threshold).slice(0, 5).map((r) => ({ file: r.file, line: 1, message: why(r) })) };
+  // a pull request that adds or changes a test is warned, not held: a hot file could otherwise never be fixed
+  // (flisk-sh/host#165, flisk-sh/gel#385)
+  return { pass: false, ...(hasTest && { advisory: true }), findings: ranked.filter((r) => r.score >= threshold).slice(0, 5).map((r) => ({ file: r.file, line: 1, message: why(r) })) };
 }
