@@ -80,8 +80,9 @@ for (const [repo, groups] of byRepo) {
     if (!changed.length) { tally.nothing++; console.log(`none  ${repo} no lockfile changed`); continue; }
     const { title, body } = prText(fixed);
     const [pr] = JSON.parse(gh("pr", "list", "-R", repo, "--head", BRANCH, "--state", "open", "--json", "url"));
-    if (pr && heldByHand(api, repo, pr.url, me?.login, COMMIT)) { tally.left++; console.log(`left  ${repo} ${pr.url} has commits this job did not make, not overwritten`); continue; }
-    if (!apply) { touched++; console.log(`would ${repo} ${changed.map((c) => c.path).join(", ")}: ${[...new Set(fixed.flatMap((g) => [...g.packages.keys()]))].join(", ")}`); continue; }
+    // a dry run has no bot login to compare commits with, so it says what it would do and leaves the hand-commit check to --apply
+    if (!apply) { touched++; console.log(`would ${repo} ${changed.map((c) => c.path).join(", ")}: ${[...new Set(fixed.flatMap((g) => [...g.packages.keys()]))].join(", ")}${pr ? ` (moves ${pr.url})` : ""}`); continue; }
+    if (pr && heldByHand(api, repo, pr.url, me.login, COMMIT)) { tally.left++; console.log(`left  ${repo} ${pr.url} has commits this job did not make, not overwritten`); continue; }
     touched++;
     const head = api(`repos/${repo}/git/ref/heads/${def}`).object.sha;
     const tree = post(`repos/${repo}/git/trees`, { base_tree: api(`repos/${repo}/git/commits/${head}`).tree.sha, tree: changed.map((c) => ({ path: c.path, mode: "100644", type: "blob", content: c.content })) }).sha;
