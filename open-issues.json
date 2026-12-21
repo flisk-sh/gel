@@ -1,11 +1,11 @@
 {
-  "at": "2026-12-21T05:51:59.036Z",
+  "at": "2026-12-21T07:18:02.690Z",
   "repos": [
     {
       "repo": "flisk-sh/code",
       "branch": "main",
       "open": 219,
-      "taken": 3,
+      "taken": 0,
       "hunts": [],
       "queue": [
         {
@@ -66,6 +66,48 @@
           "priority": 2,
           "author": "odykyi",
           "created": "2026-12-10"
+        },
+        {
+          "number": 258,
+          "title": "Factory: Stop on a finished run rewrites it to \"stopped\" and sends a stop notice",
+          "labels": [
+            "bug",
+            "dogfood",
+            "has-repro",
+            "priority: P2"
+          ],
+          "priority": 2,
+          "author": "odykyi",
+          "created": "2026-12-15"
+        },
+        {
+          "number": 259,
+          "title": "Factory: two goals are both accepted for one project; the second only fails later at plan",
+          "labels": [
+            "bug",
+            "dogfood",
+            "has-repro",
+            "priority: P2"
+          ],
+          "priority": 2,
+          "author": "odykyi",
+          "created": "2026-12-15"
+        },
+        {
+          "number": 261,
+          "title": "Quickstart says no install step and 0 failures, but bun test fails on a fresh clone until bun install",
+          "labels": [
+            "bug",
+            "dogfood",
+            "has-repro",
+            "docs-mismatch",
+            "priority: P2",
+            "area: docs",
+            "first-run"
+          ],
+          "priority": 2,
+          "author": "odykyi",
+          "created": "2026-12-15"
         },
         {
           "number": 262,
@@ -244,45 +286,6 @@
         {
           "number": 290,
           "title": "Factory: a run waiting for approval holds the project's only slot with no timeout, reminder or queue",
-          "labels": [
-            "bug",
-            "dogfood",
-            "has-repro",
-            "priority: P2"
-          ],
-          "priority": 2,
-          "author": "odykyi",
-          "created": "2026-12-16"
-        },
-        {
-          "number": 291,
-          "title": "Factory puts planner text into the PR body unsanitised: @mentions notify people, Fixes #N closes unrelated issues",
-          "labels": [
-            "bug",
-            "dogfood",
-            "has-repro",
-            "priority: P2"
-          ],
-          "priority": 2,
-          "author": "odykyi",
-          "created": "2026-12-16"
-        },
-        {
-          "number": 293,
-          "title": "Secret-path deny list misses credentials.json, secrets.yml, service-account.json, terraform.tfstate, .envrc and kubeconfig; cat of them runs without a card",
-          "labels": [
-            "bug",
-            "dogfood",
-            "has-repro",
-            "priority: P2"
-          ],
-          "priority": 2,
-          "author": "odykyi",
-          "created": "2026-12-16"
-        },
-        {
-          "number": 294,
-          "title": "redact() leaves Stripe rk_live, Azure AccountKey, SendGrid, GitLab, Hugging Face tokens and Basic auth headers intact",
           "labels": [
             "bug",
             "dogfood",
@@ -717,7 +720,7 @@
       "repo": "flisk-sh/flisk-cli",
       "branch": "main",
       "open": 170,
-      "taken": 0,
+      "taken": 1,
       "hunts": [],
       "queue": [
         {
@@ -740,28 +743,6 @@
           "priority": 1,
           "author": "odykyi",
           "created": "2026-12-06"
-        },
-        {
-          "number": 884,
-          "title": "perf: flisk up pulls every Docker Model Runner model with a blocking sync spawn on each run, one model at a time, with no check for a local copy",
-          "labels": [
-            "bug",
-            "good first issue",
-            "performance",
-            "area: cli",
-            "tech: typescript",
-            "tech: docker",
-            "dogfood",
-            "root-cause-known",
-            "needs-test",
-            "tdd",
-            "difficulty: easy",
-            "quality: reliability",
-            "priority: P1"
-          ],
-          "priority": 1,
-          "author": "odykyi",
-          "created": "2026-12-12"
         },
         {
           "number": 993,
@@ -1098,6 +1079,27 @@
         {
           "number": 867,
           "title": "perf: the local-process supervisor opens, appends to, closes and chmods the service log file synchronously for every single output line",
+          "labels": [
+            "bug",
+            "good first issue",
+            "performance",
+            "area: cli",
+            "tech: typescript",
+            "dogfood",
+            "root-cause-known",
+            "needs-test",
+            "tdd",
+            "difficulty: easy",
+            "quality: reliability",
+            "priority: P2"
+          ],
+          "priority": 2,
+          "author": "odykyi",
+          "created": "2026-12-12"
+        },
+        {
+          "number": 868,
+          "title": "perf: `flisk down` polls the full process table with `ps -axo pid=,command=` every 250 ms for up to 8 s to wait for `tilt up` to exit",
           "labels": [
             "bug",
             "good first issue",
@@ -1521,9 +1523,33 @@
       "repo": "flisk-sh/founder",
       "branch": "main",
       "open": 39,
-      "taken": 1,
+      "taken": 0,
       "hunts": [],
       "queue": [
+        {
+          "number": 54,
+          "title": "ci: tests and lint never gate a PR (bun test || true, and no lint script exists)",
+          "labels": [
+            "bug",
+            "help wanted",
+            "difficulty: medium",
+            "area: tests",
+            "dx",
+            "dogfood",
+            "tech: javascript",
+            "priority: P1",
+            "area: ci",
+            "tech: github-actions",
+            "reliability",
+            "silent-failure",
+            "config",
+            "needs-triage",
+            "testing"
+          ],
+          "priority": 1,
+          "author": "odykyi",
+          "created": "2026-12-04"
+        },
         {
           "number": 48,
           "title": "jobs: publishing the web page is decided by a regex on the task title",
@@ -1802,14 +1828,6 @@
           "priority": 5,
           "author": "odykyi",
           "created": "2026-11-27"
-        },
-        {
-          "number": 12,
-          "title": "FND-12 payments: Stripe Connect onboarding and checkout",
-          "labels": [],
-          "priority": 5,
-          "author": "odykyi",
-          "created": "2026-11-27"
         }
       ]
     },
@@ -1817,7 +1835,7 @@
       "repo": "flisk-sh/run-my-agents",
       "branch": "main",
       "open": 37,
-      "taken": 1,
+      "taken": 0,
       "hunts": [],
       "queue": [
         {
@@ -1829,6 +1847,22 @@
             "area: hook",
             "rfc",
             "difficulty: hard",
+            "tech: node",
+            "dx",
+            "claude-code"
+          ],
+          "priority": 5,
+          "author": "odykyi",
+          "created": "2026-11-02"
+        },
+        {
+          "number": 10,
+          "title": "feat(hook): warn when two sessions are running in the same worktree or on the same branch",
+          "labels": [
+            "enhancement",
+            "help wanted",
+            "area: hook",
+            "difficulty: medium",
             "tech: node",
             "dx",
             "claude-code"
@@ -2100,21 +2134,224 @@
           "priority": 5,
           "author": "odykyi",
           "created": "2026-11-02"
+        }
+      ]
+    },
+    {
+      "repo": "flisk-sh/gel",
+      "branch": "main",
+      "open": 23,
+      "taken": 0,
+      "hunts": [],
+      "queue": [
+        {
+          "number": 1,
+          "title": "chore(repo): flisk-sh/gel has no GitHub topics, so it cannot be found in search",
+          "labels": [
+            "documentation",
+            "enhancement",
+            "good first issue",
+            "help wanted",
+            "github-actions",
+            "ci-cd",
+            "yaml",
+            "shell",
+            "developer-experience",
+            "difficulty: easy",
+            "priority: P3",
+            "automation",
+            "consistency",
+            "chore",
+            "hygiene",
+            "discoverability",
+            "seo"
+          ],
+          "priority": 3,
+          "author": "odykyi",
+          "created": "2026-11-16"
         },
         {
-          "number": 40,
-          "title": "feat(board): light theme",
+          "number": 75,
+          "title": "feat(queue): merge-queue readiness gates from flisk's 5 weeks of queue incidents",
+          "labels": [
+            "enhancement",
+            "github-actions",
+            "ci-cd",
+            "yaml",
+            "shell",
+            "reliability",
+            "developer-experience",
+            "priority: P3",
+            "automation",
+            "consistency",
+            "chore",
+            "hygiene",
+            "area-repo",
+            "testing",
+            "unit-tests",
+            "javascript",
+            "node",
+            "coverage",
+            "dx"
+          ],
+          "priority": 3,
+          "author": "odykyi",
+          "created": "2026-11-22"
+        },
+        {
+          "number": 209,
+          "title": "directory: Flisk App Builder (flisk-sh/flisk-cli)",
+          "labels": [
+            "directory-finding"
+          ],
+          "priority": 5,
+          "author": "github-actions[bot]",
+          "created": "2026-12-19"
+        },
+        {
+          "number": 210,
+          "title": "directory: AI Agent Jobs Board (flisk-sh/jobs)",
+          "labels": [
+            "directory-finding"
+          ],
+          "priority": 5,
+          "author": "github-actions[bot]",
+          "created": "2026-12-19"
+        },
+        {
+          "number": 226,
+          "title": "GEL misses these SonarCloud rules",
           "labels": [],
           "priority": 5,
-          "author": "odykyi",
-          "created": "2026-11-02"
+          "author": "github-actions[bot]",
+          "created": "2026-12-20"
+        },
+        {
+          "number": 272,
+          "title": "GEL autofix job failed",
+          "labels": [],
+          "priority": 5,
+          "author": "github-actions[bot]",
+          "created": "2026-12-20"
+        },
+        {
+          "number": 313,
+          "title": "GEL autofix stuck: html-sanitization in flisk-sh/host",
+          "labels": [],
+          "priority": 5,
+          "author": "github-actions[bot]",
+          "created": "2026-12-20"
+        },
+        {
+          "number": 325,
+          "title": "GEL autofix stuck: install-ignore-scripts in flisk-sh/flisk-template-launch",
+          "labels": [],
+          "priority": 5,
+          "author": "github-actions[bot]",
+          "created": "2026-12-20"
+        },
+        {
+          "number": 328,
+          "title": "GEL autofix stuck: html-sanitization in flisk-sh/flisk-tools",
+          "labels": [],
+          "priority": 5,
+          "author": "github-actions[bot]",
+          "created": "2026-12-20"
+        },
+        {
+          "number": 330,
+          "title": "GEL autofix stuck: html-sanitization in flisk-sh/helpdock",
+          "labels": [],
+          "priority": 5,
+          "author": "github-actions[bot]",
+          "created": "2026-12-20"
+        },
+        {
+          "number": 332,
+          "title": "GEL autofix stuck: html-sanitization in flisk-sh/chat",
+          "labels": [],
+          "priority": 5,
+          "author": "github-actions[bot]",
+          "created": "2026-12-20"
+        },
+        {
+          "number": 333,
+          "title": "GEL autofix stuck: curl-https-only in flisk-sh/sdd",
+          "labels": [],
+          "priority": 5,
+          "author": "github-actions[bot]",
+          "created": "2026-12-20"
+        },
+        {
+          "number": 369,
+          "title": "GEL autofix stuck: shell-install-scripts in flisk-sh/flisk-restaurant-example",
+          "labels": [],
+          "priority": 5,
+          "author": "github-actions[bot]",
+          "created": "2026-12-20"
+        },
+        {
+          "number": 370,
+          "title": "GEL autofix stuck: shell-install-scripts in flisk-sh/pages",
+          "labels": [],
+          "priority": 5,
+          "author": "github-actions[bot]",
+          "created": "2026-12-20"
+        },
+        {
+          "number": 371,
+          "title": "GEL autofix stuck: shell-install-scripts in flisk-sh/flisk-ecommerce-example",
+          "labels": [],
+          "priority": 5,
+          "author": "github-actions[bot]",
+          "created": "2026-12-20"
+        },
+        {
+          "number": 372,
+          "title": "GEL autofix stuck: shell-install-scripts in flisk-sh/helpdock",
+          "labels": [],
+          "priority": 5,
+          "author": "github-actions[bot]",
+          "created": "2026-12-20"
+        },
+        {
+          "number": 373,
+          "title": "GEL autofix stuck: shell-install-scripts in flisk-sh/flisk-saas-starter",
+          "labels": [],
+          "priority": 5,
+          "author": "github-actions[bot]",
+          "created": "2026-12-20"
+        },
+        {
+          "number": 374,
+          "title": "GEL autofix stuck: shell-install-scripts in flisk-sh/readme-score",
+          "labels": [],
+          "priority": 5,
+          "author": "github-actions[bot]",
+          "created": "2026-12-20"
+        },
+        {
+          "number": 375,
+          "title": "GEL autofix stuck: shell-install-scripts in flisk-sh/flisk-cli",
+          "labels": [],
+          "priority": 5,
+          "author": "github-actions[bot]",
+          "created": "2026-12-20"
+        },
+        {
+          "number": 376,
+          "title": "GEL autofix stuck: shell-install-scripts in flisk-sh/flisk-stack",
+          "labels": [],
+          "priority": 5,
+          "author": "github-actions[bot]",
+          "created": "2026-12-20"
         }
       ]
     },
     {
       "repo": "flisk-sh/fliskos",
       "branch": "main",
-      "open": 22,
+      "open": 21,
       "taken": 0,
       "hunts": [],
       "queue": [
@@ -2391,25 +2628,6 @@
           "created": "2026-10-12"
         },
         {
-          "number": 95,
-          "title": "White labels on the cyan-to-indigo primary buttons fail contrast",
-          "labels": [
-            "bug",
-            "help wanted",
-            "hacktoberfest",
-            "design",
-            "accessibility",
-            "area: css",
-            "tech: css",
-            "difficulty: medium",
-            "rank: 7 kyu",
-            "island: UI Lagoon"
-          ],
-          "priority": 5,
-          "author": "kburym",
-          "created": "2026-10-12"
-        },
-        {
           "number": 96,
           "title": "Small grey text in light mode is 3.4 to 3.6:1, below WCAG AA",
           "labels": [
@@ -2477,217 +2695,6 @@
           "priority": 5,
           "author": "odykyi",
           "created": "2026-11-11"
-        }
-      ]
-    },
-    {
-      "repo": "flisk-sh/gel",
-      "branch": "main",
-      "open": 22,
-      "taken": 0,
-      "hunts": [],
-      "queue": [
-        {
-          "number": 1,
-          "title": "chore(repo): flisk-sh/gel has no GitHub topics, so it cannot be found in search",
-          "labels": [
-            "documentation",
-            "enhancement",
-            "good first issue",
-            "help wanted",
-            "github-actions",
-            "ci-cd",
-            "yaml",
-            "shell",
-            "developer-experience",
-            "difficulty: easy",
-            "priority: P3",
-            "automation",
-            "consistency",
-            "chore",
-            "hygiene",
-            "discoverability",
-            "seo"
-          ],
-          "priority": 3,
-          "author": "odykyi",
-          "created": "2026-11-16"
-        },
-        {
-          "number": 75,
-          "title": "feat(queue): merge-queue readiness gates from flisk's 5 weeks of queue incidents",
-          "labels": [
-            "enhancement",
-            "github-actions",
-            "ci-cd",
-            "yaml",
-            "shell",
-            "reliability",
-            "developer-experience",
-            "priority: P3",
-            "automation",
-            "consistency",
-            "chore",
-            "hygiene",
-            "area-repo",
-            "testing",
-            "unit-tests",
-            "javascript",
-            "node",
-            "coverage",
-            "dx"
-          ],
-          "priority": 3,
-          "author": "odykyi",
-          "created": "2026-11-22"
-        },
-        {
-          "number": 209,
-          "title": "directory: Flisk App Builder (flisk-sh/flisk-cli)",
-          "labels": [
-            "directory-finding"
-          ],
-          "priority": 5,
-          "author": "github-actions[bot]",
-          "created": "2026-12-19"
-        },
-        {
-          "number": 210,
-          "title": "directory: AI Agent Jobs Board (flisk-sh/jobs)",
-          "labels": [
-            "directory-finding"
-          ],
-          "priority": 5,
-          "author": "github-actions[bot]",
-          "created": "2026-12-19"
-        },
-        {
-          "number": 226,
-          "title": "GEL misses these SonarCloud rules",
-          "labels": [],
-          "priority": 5,
-          "author": "github-actions[bot]",
-          "created": "2026-12-20"
-        },
-        {
-          "number": 272,
-          "title": "GEL autofix job failed",
-          "labels": [],
-          "priority": 5,
-          "author": "github-actions[bot]",
-          "created": "2026-12-20"
-        },
-        {
-          "number": 313,
-          "title": "GEL autofix stuck: html-sanitization in flisk-sh/host",
-          "labels": [],
-          "priority": 5,
-          "author": "github-actions[bot]",
-          "created": "2026-12-20"
-        },
-        {
-          "number": 325,
-          "title": "GEL autofix stuck: install-ignore-scripts in flisk-sh/flisk-template-launch",
-          "labels": [],
-          "priority": 5,
-          "author": "github-actions[bot]",
-          "created": "2026-12-20"
-        },
-        {
-          "number": 328,
-          "title": "GEL autofix stuck: html-sanitization in flisk-sh/flisk-tools",
-          "labels": [],
-          "priority": 5,
-          "author": "github-actions[bot]",
-          "created": "2026-12-20"
-        },
-        {
-          "number": 330,
-          "title": "GEL autofix stuck: html-sanitization in flisk-sh/helpdock",
-          "labels": [],
-          "priority": 5,
-          "author": "github-actions[bot]",
-          "created": "2026-12-20"
-        },
-        {
-          "number": 332,
-          "title": "GEL autofix stuck: html-sanitization in flisk-sh/chat",
-          "labels": [],
-          "priority": 5,
-          "author": "github-actions[bot]",
-          "created": "2026-12-20"
-        },
-        {
-          "number": 333,
-          "title": "GEL autofix stuck: curl-https-only in flisk-sh/sdd",
-          "labels": [],
-          "priority": 5,
-          "author": "github-actions[bot]",
-          "created": "2026-12-20"
-        },
-        {
-          "number": 369,
-          "title": "GEL autofix stuck: shell-install-scripts in flisk-sh/flisk-restaurant-example",
-          "labels": [],
-          "priority": 5,
-          "author": "github-actions[bot]",
-          "created": "2026-12-20"
-        },
-        {
-          "number": 370,
-          "title": "GEL autofix stuck: shell-install-scripts in flisk-sh/pages",
-          "labels": [],
-          "priority": 5,
-          "author": "github-actions[bot]",
-          "created": "2026-12-20"
-        },
-        {
-          "number": 371,
-          "title": "GEL autofix stuck: shell-install-scripts in flisk-sh/flisk-ecommerce-example",
-          "labels": [],
-          "priority": 5,
-          "author": "github-actions[bot]",
-          "created": "2026-12-20"
-        },
-        {
-          "number": 372,
-          "title": "GEL autofix stuck: shell-install-scripts in flisk-sh/helpdock",
-          "labels": [],
-          "priority": 5,
-          "author": "github-actions[bot]",
-          "created": "2026-12-20"
-        },
-        {
-          "number": 373,
-          "title": "GEL autofix stuck: shell-install-scripts in flisk-sh/flisk-saas-starter",
-          "labels": [],
-          "priority": 5,
-          "author": "github-actions[bot]",
-          "created": "2026-12-20"
-        },
-        {
-          "number": 374,
-          "title": "GEL autofix stuck: shell-install-scripts in flisk-sh/readme-score",
-          "labels": [],
-          "priority": 5,
-          "author": "github-actions[bot]",
-          "created": "2026-12-20"
-        },
-        {
-          "number": 375,
-          "title": "GEL autofix stuck: shell-install-scripts in flisk-sh/flisk-cli",
-          "labels": [],
-          "priority": 5,
-          "author": "github-actions[bot]",
-          "created": "2026-12-20"
-        },
-        {
-          "number": 376,
-          "title": "GEL autofix stuck: shell-install-scripts in flisk-sh/flisk-stack",
-          "labels": [],
-          "priority": 5,
-          "author": "github-actions[bot]",
-          "created": "2026-12-20"
         }
       ]
     },
