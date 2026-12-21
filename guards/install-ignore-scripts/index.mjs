@@ -6,6 +6,8 @@
 // Fails when a workflow or composite action line:
 //   - runs `bun install|add|i`, `npm ci|install|i|add`, `pnpm install|add|i` or `yarn install|add` without `--ignore-scripts`
 //   - runs `npx` or `bunx` on a package with no `@version` and no `--no-install`
+//   - runs `npx --yes` (or `-y`) without `--ignore-scripts`, which installs on demand and runs lifecycle scripts
+// Each command of a line (split at `||`, `&&` and `;`) is checked on its own, so an unsafe fallback install is caught.
 // Global installs (`-g`, `--global`) and comment lines are skipped.
 // Existing hits are frozen in docs/gel.json as "install_ignore_scripts": {"baseline": {"<file>": <count>}}: a file may
 // only get cleaner, a file not listed must be clean. Lower the numbers after fixing files.
@@ -35,10 +37,18 @@ export function hitsFor(file, text) {
   text.split("\n").forEach((raw, i) => {
     if (/^\s*#/.test(raw) || /^\s*-?\s*uses\s*:/.test(raw)) return;
     const line = raw.replace(/\s+#.*$/, "");
-    if (INSTALL.test(line) && !/--ignore-scripts/.test(line) && !GLOBAL.test(line)) {
-      out.push({ file, line: i + 1, message: `install runs dependency scripts, add --ignore-scripts (S6505): ${line.trim().replace(/^-\s*(run:\s*)?|^run:\s*/, "").slice(0, 80)}` });
+    // Each command on the line on its own: `bun install --ignore-scripts || bun install` still runs scripts when the
+    // first install fails, and SonarCloud flags the fallback.
+    for (const part of line.split(/\|\||&&|;/)) {
+      if (INSTALL.test(part) && !/--ignore-scripts/.test(part) && !GLOBAL.test(part)) {
+        out.push({ file, line: i + 1, message: `install runs dependency scripts, add --ignore-scripts (S6505): ${part.trim().replace(/^-\s*(run:\s*)?|^run:\s*/, "").slice(0, 80)}` });
+      }
     }
     const m = RUNNER.exec(line);
+    // `npx --yes` installs a missing package without asking, and the install runs its lifecycle scripts.
+    if (m && m[2] === "npx" && /(^|\s)(?:--yes|-y)(?=\s|$)/.test(m[3]) && !/--ignore-scripts/.test(line)) {
+      out.push({ file, line: i + 1, message: "`npx --yes` installs the package on demand and runs its lifecycle scripts: install it first with --ignore-scripts, or add --ignore-scripts (S6505)" });
+    }
     if (m && !SAFE_RUN.test(m[3]) && !GLOBAL.test(m[3])) {
       const pkg = unpinnedPackage(m[3]);
       if (pkg && !pkg.includes("${{") && !/^\$/.test(pkg)) out.push({ file, line: i + 1, message: `${m[2]} runs unpinned "${pkg}": pin it as ${pkg}@<version> or use ${m[2]} --no-install (S8543)` });
