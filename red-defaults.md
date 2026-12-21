@@ -1,11 +1,13 @@
-# Red default branches (2026-12-21 16:24 UTC)
+# Red default branches (2026-12-21 17:31 UTC)
 
-24 fixed, 3 still red.
+26 fixed, 1 still red.
 
 ## Fixed
 
 | Repository | Was failing | Red since | Fixed | Pull request |
 |---|---|---|---|---|
+| flisk-sh/code | SonarCloud Code Analysis, lint | 2026-12-20 22:15 | 2026-12-21 17:31 | https://github.com/flisk-sh/code/pull/605 |
+| flisk-sh/studio | deploy / Deploy, test | 2026-12-21 16:24 | 2026-12-21 17:31 | https://github.com/flisk-sh/studio/pull/83 |
 | flisk-sh/chat | measure / Measure north star | 2026-12-21 13:21 | 2026-12-21 14:32 | https://github.com/flisk-sh/chat/pull/1068 |
 | flisk-sh/readme-score | gel / GEL guards (cancelled) | 2026-12-21 13:21 | 2026-12-21 14:32 | https://github.com/flisk-sh/readme-score/pull/137 |
 | flisk-sh/traces | deploy / Deploy | 2026-12-21 13:21 | 2026-12-21 14:32 | https://github.com/flisk-sh/traces/pull/58 |
@@ -35,6 +37,4 @@
 
 | Repository | Failing | Red since |
 |---|---|---|
-| flisk-sh/code | SonarCloud Code Analysis, lint | 2026-12-20 22:15 |
 | flisk-sh/gel | Measure endowment | 2026-12-20 22:37 |
-| flisk-sh/studio | deploy / Deploy, test | 2026-12-21 16:24 |
