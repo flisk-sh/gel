@@ -1,18 +1,18 @@
-# Open pull requests (2026-12-21 07:23 UTC)
+# Open pull requests (2026-12-21 09:56 UTC)
 
-126 pull requests need an agent: 116 from contributors, 5 Dependabot, 1 GEL, 4 ours.
+122 pull requests need an agent: 113 from contributors, 4 Dependabot, 1 GEL, 4 ours.
 
 | Repository | Need an agent | Contributors | Bots | Ours |
 |---|---|---|---|---|
-| flisk-sh/flisk-cli | 26 | 26 | 0 | 0 |
-| flisk-sh/founder | 17 | 17 | 0 | 0 |
-| flisk-sh/fliskos | 9 | 9 | 0 | 0 |
+| flisk-sh/flisk-cli | 27 | 27 | 0 | 0 |
+| flisk-sh/founder | 14 | 14 | 0 | 0 |
+| flisk-sh/fliskos | 8 | 8 | 0 | 0 |
 | flisk-sh/host | 7 | 7 | 0 | 0 |
 | flisk-sh/learn | 7 | 7 | 0 | 0 |
 | flisk-sh/chat | 6 | 6 | 0 | 0 |
 | flisk-sh/browser | 6 | 6 | 0 | 0 |
-| flisk-sh/flisk-person-crud-example | 5 | 4 | 1 | 0 |
 | flisk-sh/flisk-import | 4 | 4 | 0 | 0 |
+| flisk-sh/flisk-person-crud-example | 4 | 4 | 0 | 0 |
 | flisk-sh/run-my-agents | 4 | 4 | 0 | 0 |
 | flisk-sh/search | 4 | 4 | 0 | 0 |
 | flisk-sh/flisk-sh.github.io | 3 | 3 | 0 | 0 |
