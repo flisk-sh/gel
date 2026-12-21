@@ -24,6 +24,9 @@ A pin bump merges as soon as the checks the base branch's rules require have pas
 it merges on the first pass. Drafts, the `hold` label, conflicts and requested changes still keep it open. A PR that fails any
 condition, for instance because someone pushed a fix to the branch, goes through the normal rules of ADR 0006.
 
+Where GitHub has no rules to read (a private repository on a free plan answers HTTP 403), nothing says which check is required,
+so the pull request waits for every check, like any other.
+
 The required GEL check stays. It is the one check a bump can turn red (new guards), GitHub enforces it at merge anyway, and when
 it fails the bump has found something real in that repo (the PR body says so).
 
