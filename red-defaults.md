@@ -1,6 +1,6 @@
-# Red default branches (2026-12-20 22:59 UTC)
+# Red default branches (2026-12-21 00:40 UTC)
 
-1 fixed, 20 still red.
+9 fixed, 12 still red.
 
 ## Blocked by GitHub billing (only the account owner can clear this: no code change helps)
 
@@ -10,20 +10,23 @@
 
 | Repository | Was failing | Red since | Fixed | Pull request |
 |---|---|---|---|---|
+| flisk-sh/flisk-cli-extensions | release | 2026-12-20 22:15 | 2026-12-21 00:40 | https://github.com/flisk-sh/flisk-cli-extensions/pull/13 |
+| flisk-sh/flisk-service-definitions | SonarCloud Code Analysis | 2026-12-20 22:15 | 2026-12-21 00:40 | https://github.com/flisk-sh/flisk-service-definitions/pull/36 |
+| flisk-sh/flisk-template-launch | Dependabot | 2026-12-20 22:15 | 2026-12-21 00:40 | https://github.com/flisk-sh/flisk-template-launch/pull/30 |
+| flisk-sh/flisk-marketplaces | SonarCloud Code Analysis | 2026-12-20 22:15 | 2026-12-21 00:40 | https://github.com/flisk-sh/flisk-marketplaces/pull/95 |
+| flisk-sh/flisk-model | gel / GEL guards | 2026-12-20 22:15 | 2026-12-21 00:40 | https://github.com/flisk-sh/flisk-model/pull/60 |
+| flisk-sh/fleet | deploy / Deploy, Worker bundle, Test | 2026-12-20 22:37 | 2026-12-21 00:40 | https://github.com/flisk-sh/fleet/pull/226 |
+| flisk-sh/secrets | SonarCloud Code Analysis | 2026-12-20 22:37 | 2026-12-21 00:40 | - |
+| flisk-sh/chat | Dependabot | 2026-12-20 22:43 | 2026-12-21 00:40 | - |
 | flisk-sh/flisk-ecommerce-example | storefront-build | 2026-12-20 22:15 | 2026-12-20 22:37 | https://github.com/flisk-sh/flisk-ecommerce-example/pull/68 |
 
 ## Still red
 
 | Repository | Failing | Red since |
 |---|---|---|
-| flisk-sh/flisk-cli-extensions | release | 2026-12-20 22:15 |
-| flisk-sh/fliskos | SonarCloud Code Analysis, release-gate / Release gate | 2026-12-20 22:15 |
-| flisk-sh/flisk-service-definitions | SonarCloud Code Analysis | 2026-12-20 22:15 |
-| flisk-sh/flisk-template-launch | Dependabot | 2026-12-20 22:15 |
+| flisk-sh/fliskos | release-gate / Release gate | 2026-12-20 22:15 |
 | flisk-sh/pages | SonarCloud Code Analysis | 2026-12-20 22:15 |
-| flisk-sh/flisk-marketplaces | SonarCloud Code Analysis | 2026-12-20 22:15 |
 | flisk-sh/flisk-tools | SonarCloud Code Analysis | 2026-12-20 22:15 |
-| flisk-sh/flisk-model | gel / GEL guards | 2026-12-20 22:15 |
 | flisk-sh/run-my-agents | Mac app compiles, Board, Web, deploy / Deploy | 2026-12-20 22:15 |
 | flisk-sh/host | SonarCloud Code Analysis | 2026-12-20 22:15 |
 | flisk-sh/bot | SonarCloud Code Analysis, deploy / Deploy | 2026-12-20 22:15 |
@@ -33,6 +36,3 @@
 | flisk-sh/videos | SonarCloud Code Analysis | 2026-12-20 22:15 |
 | flisk-sh/code | SonarCloud Code Analysis | 2026-12-20 22:15 |
 | flisk-sh/gel | SonarCloud Code Analysis | 2026-12-20 22:37 |
-| flisk-sh/fleet | deploy / Deploy, Worker bundle, Test | 2026-12-20 22:37 |
-| flisk-sh/secrets | SonarCloud Code Analysis | 2026-12-20 22:37 |
-| flisk-sh/chat | Dependabot | 2026-12-20 22:43 |
