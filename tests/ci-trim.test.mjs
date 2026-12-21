@@ -1,7 +1,7 @@
 import { test } from "node:test";
 import assert from "node:assert/strict";
 import { parseYaml } from "../lib/yaml-lite.mjs";
-import { GEL_ONLY, concurrencyReason, ensureConcurrency, ensureGelSkip, gelSkipReason, requiredBlocksSkip } from "../lib/ci-trim.mjs";
+import { GEL_ONLY, concurrencyReason, expandInlineOn, ensureConcurrency, ensureGelSkip, gelSkipReason, requiredBlocksSkip } from "../lib/ci-trim.mjs";
 
 const SHA = "f4a7cf54a888162729b0710bfbc54e92b0128c80";
 const flisk = (on, jobs = `  codeql:\n    uses: flisk-sh/.github/.github/workflows/codeql.yml@${SHA} # v1.5.0\n`) =>
@@ -86,4 +86,15 @@ test("both changes apply to the same file", () => {
   assert.deepEqual(y.on.pull_request["paths-ignore"], GEL_ONLY);
   assert.ok(y.concurrency.group);
   assert.ok(y.jobs.codeql);
+});
+
+test("a one-line on: becomes a block the other rewrites can use", () => {
+  const text = "name: ci\non: [push, pull_request]\njobs:\n  t:\n    runs-on: ubuntu-latest\n    steps: []\n";
+  const out = expandInlineOn(text);
+  assert.deepEqual(Object.keys(parseYaml(out).on), ["push", "pull_request"]);
+  assert.equal(concurrencyReason(out), null);
+  assert.ok(parseYaml(ensureConcurrency(out)).concurrency.group);
+  assert.deepEqual(Object.keys(parseYaml(expandInlineOn("on: pull_request # ci\njobs: {}\n")).on), ["pull_request"]);
+  assert.equal(expandInlineOn("on:\n  push:\n"), null, "a block stays");
+  assert.equal(expandInlineOn("on: { push: { branches: [main] } }\n"), null, "a flow map stays");
 });

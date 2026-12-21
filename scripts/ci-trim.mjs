@@ -6,7 +6,7 @@
 // Dry run unless --apply: it then lists every pull_request workflow and why it is left alone, which is the fleet audit.
 // --only a,b limits the repos. --max N (default 25, "all" for no cap) limits the PRs one run opens or moves.
 // The text change is lib/ci-trim.mjs. Each PR is merged by GEL's merge job once every check passed (lib/fleet-pr.mjs).
-import { concurrencyReason, ensureConcurrency, ensureGelSkip, gelSkipReason, requiredBlocksSkip } from "../lib/ci-trim.mjs";
+import { concurrencyReason, ensureConcurrency, ensureGelSkip, expandInlineOn, gelSkipReason, requiredBlocksSkip } from "../lib/ci-trim.mjs";
 import { parseMax } from "../lib/bump-pin.mjs";
 import { fleetGh, makeSettle, heldByHand } from "../lib/fleet-pr.mjs";
 
@@ -54,9 +54,11 @@ for (const r of repos) {
     for (const path of workflows(repo, base)) {
       const text = read(repo, path, base);
       if (text == null) continue;
-      let next = text;
-      if (!gelSkipReason(text)) {
-        const blockedByRequired = requiredBlocksSkip(requiredChecks ??= required(repo, base), text);
+      // a one-line on: is written as a block only when one of the cuts below then applies
+      let next = expandInlineOn(text) ?? text;
+      const expanded = next;
+      if (!gelSkipReason(next)) {
+        const blockedByRequired = requiredBlocksSkip(requiredChecks ??= required(repo, base), next);
         if (blockedByRequired) audit.leftSkip.push(`${repo} ${path}: ${blockedByRequired}`);
         else { const out = ensureGelSkip(next); if (out != null) { next = out; skip.push(path); } else audit.skip++; }
       }
@@ -65,7 +67,7 @@ for (const r of repos) {
       if (why === "has a concurrency group") audit.conc++;
       else if (why == null) { audit.missing++; next = ensureConcurrency(next); conc.push(path); }
       else if (why !== "does not run on pull_request") audit.leftConc.push(`${repo} ${path}: ${why}`);
-      if (next !== text) files.set(path, next);
+      if (next !== text && next !== expanded) files.set(path, next);
     }
     if (!prWorkflows) { tally.none++; continue; }
     const changes = [...files].map(([path, content]) => ({ path, content }));
