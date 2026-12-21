@@ -15,6 +15,7 @@ import { run as sharedCi } from "../guards/shared-ci/index.mjs";
 import { heldBySharedCi, bumpPin, pinsIn, reportNewGuards, callerInputs, guardNamesIn, parseMax, prAlreadyCurrent, readsInputs } from "../lib/bump-pin.mjs";
 import { heldByHand, disarm } from "../lib/fleet-pr.mjs";
 import { signoffFor } from "../lib/credit.mjs";
+import { copyPaths, refreshedCopy } from "../lib/shared-files.mjs";
 
 const argv = process.argv.slice(2);
 const opt = (k) => { const i = argv.indexOf(`--${k}`); return i >= 0 ? argv[i + 1] : undefined; };
@@ -78,6 +79,21 @@ const infoAt = (sha) => {
   return pinInfo.get(sha);
 };
 const targetGuards = guardsAt(target);
+// the shared sources (templates/shared) at the target: a repo's marked copy of one moves with the pin (guards/shared-files)
+const sharedAt = Object.fromEntries((api(`repos/flisk-sh/gel/git/trees/${target}?recursive=1`).tree ?? [])
+  .filter((e) => e.type === "blob" && e.path.startsWith("templates/shared/"))
+  .map((e) => [e.path.slice("templates/shared/".length), sourceAt(e.path, target)]));
+// [path, new text] for each marked copy in the repo that is not the target's source yet
+function copyUpdates(repo, base) {
+  const t = api(`repos/${repo}/git/trees/${base}?recursive=1`);
+  if (t.truncated) console.log(`warn  ${repo} file list is truncated: a shared copy may be missed`);
+  const out = [];
+  for (const path of copyPaths((t.tree ?? []).filter((e) => e.type === "blob").map((e) => e.path), sharedAt)) {
+    const next = refreshedCopy(Buffer.from(api(`repos/${repo}/contents/${path}?ref=${base}`).content, "base64").toString("utf8"), sharedAt);
+    if (next) out.push([path, next]);
+  }
+  return out;
+}
 // the newest release the target contains, for the `# vN` comment next to the pin
 const version = api("repos/flisk-sh/gel/releases?per_page=30").filter((r) => !r.draft && !r.prerelease)
   .find((r) => ["ahead", "identical"].includes(api(`repos/flisk-sh/gel/compare/${r.tag_name}...${target}`).status))?.tag_name;
@@ -86,7 +102,7 @@ const version = api("repos/flisk-sh/gel/releases?per_page=30").filter((r) => !r.
 const me = process.env.GEL_BOT_LOGIN ? api(`users/${encodeURIComponent(process.env.GEL_BOT_LOGIN)}`) : api("user");
 const signoff = signoffFor(me);
 const title = `chore(gel): bump pin to ${short}`;
-const bodyFor = (added) => `Moves the GEL pin in \`${PATH}\` (and ${EXTRA_PATHS.map((p) => `\`${p}\``).join(", ")}, where the repo has them) to [flisk-sh/gel@${short}](https://github.com/flisk-sh/gel/commit/${target}), the newest \`main\` commit, so CI runs the current guards. \`uses\` and \`gel_ref\` get the same SHA.\n\nOpened by \`scripts/bump-pins.mjs\` (the Bump GEL pins workflow in flisk-sh/gel). A later run moves this PR forward instead of opening another. If the GEL check fails here, it found something real in this repo: fix it rather than lowering a guard.${added.length ? `\n\nThis repo runs GEL in \`"mode": "block"\`, where every guard \`docs/gel.json\` does not list blocks. These guards did not block at the old pin, so they are listed as \`"report"\` and only warn: ${added.map((g) => `\`${g}\``).join(", ")}. Promote one to \`"block"\` once its findings here are fixed.` : ""}`;
+const bodyFor = (added, copies = []) => `Moves the GEL pin in \`${PATH}\` (and ${EXTRA_PATHS.map((p) => `\`${p}\``).join(", ")}, where the repo has them) to [flisk-sh/gel@${short}](https://github.com/flisk-sh/gel/commit/${target}), the newest \`main\` commit, so CI runs the current guards. \`uses\` and \`gel_ref\` get the same SHA.\n\nOpened by \`scripts/bump-pins.mjs\` (the Bump GEL pins workflow in flisk-sh/gel). A later run moves this PR forward instead of opening another. If the GEL check fails here, it found something real in this repo: fix it rather than lowering a guard.${copies.length ? `\n\nThe shared file${copies.length > 1 ? "s" : ""} ${copies.map((p) => `\`${p}\``).join(", ")} ${copies.length > 1 ? "are copies" : "is a copy"} of a source in GEL (\`templates/shared\`) that changed: ${copies.length > 1 ? "they are" : "it is"} brought over in this PR (the same as \`gel fix shared-files\`), so the \`shared-files\` guard does not find ${copies.length > 1 ? "them" : "it"} stale.` : ""}${added.length ? `\n\nThis repo runs GEL in \`"mode": "block"\`, where every guard \`docs/gel.json\` does not list blocks. These guards did not block at the old pin, so they are listed as \`"report"\` and only warn: ${added.map((g) => `\`${g}\``).join(", ")}. Promote one to \`"block"\` once its findings here are fixed.` : ""}`;
 
 const firstLine = (e) => String(e.stderr ?? e.message).split("\n")[0];
 
@@ -124,7 +140,8 @@ for (const r of repos) {
     const sharedFindings = (await sharedCi({ files: workflows, read: async (p) => { try { return Buffer.from(api(`repos/${repo}/contents/${p}?ref=${base}`).content, "base64").toString("utf8"); } catch { return null; } }, ctx: { repo } })).findings;
     if (heldBySharedCi(sharedFindings, cfgText)) { tally.skip++; console.log(`skip  ${repo} (own deploy or release workflow: ${sharedFindings[0].file}, shared-ci would block the new pin)`); continue; }
     const cfgNext = reportNewGuards(cfgText, targetGuards, pins.map(infoAt), callerInputs(text));
-    const note = cfgNext ? ` (+report: ${cfgNext.added.join(", ")})` : "";
+    const copies = Object.keys(sharedAt).length ? copyUpdates(repo, base) : [];
+    const note = `${cfgNext ? ` (+report: ${cfgNext.added.join(", ")})` : ""}${copies.length ? ` (+shared copies: ${copies.map(([p]) => p).join(", ")})` : ""}`;
     // a bump PR already on the target needs nothing: no commit, no API calls, no place under --max
     if (apply) {
       const [pr] = JSON.parse(gh("pr", "list", "-R", repo, "--head", BRANCH, "--state", "open", "--json", "url"));
@@ -145,13 +162,13 @@ for (const r of repos) {
     // The branch never sits on the default branch itself: GitHub closes a PR whose branch has no commits left.
     const head = api(`repos/${repo}/git/ref/heads/${base}`).object.sha;
     const baseTree = api(`repos/${repo}/git/commits/${head}`).tree.sha;
-    const files = [[PATH, next], ...extras.map((x) => [x.path, x.next]), ...(cfgNext ? [["docs/gel.json", cfgNext.text]] : [])];
+    const files = [[PATH, next], ...extras.map((x) => [x.path, x.next]), ...(cfgNext ? [["docs/gel.json", cfgNext.text]] : []), ...copies];
     const tree = post(`repos/${repo}/git/trees`, { base_tree: baseTree, tree: files.map(([path, content]) => ({ path, mode: "100644", type: "blob", content })) }).sha;
-    const message = `${title}${cfgNext ? `\n\nLists guards that did not block at the old pin as "report": ${cfgNext.added.join(", ")}.` : ""}\n\n${signoff}`;
+    const message = `${title}${copies.length ? `\n\nBrings the shared file${copies.length > 1 ? "s" : ""} ${copies.map(([p]) => p).join(", ")} to GEL's current source.` : ""}${cfgNext ? `\n\nLists guards that did not block at the old pin as "report": ${cfgNext.added.join(", ")}.` : ""}\n\n${signoff}`;
     const commit = post(`repos/${repo}/git/commits`, { message, tree, parents: [head] }).sha;
     try { post(`repos/${repo}/git/refs`, { ref: `refs/heads/${BRANCH}`, sha: commit }); }
     catch { post(`repos/${repo}/git/refs/heads/${BRANCH}`, { sha: commit, force: true }, "PATCH"); }
-    const body = bodyFor(cfgNext?.added ?? []);
+    const body = bodyFor(cfgNext?.added ?? [], copies.map(([p]) => p));
 
     const open = JSON.parse(gh("pr", "list", "-R", repo, "--head", BRANCH, "--state", "open", "--json", "url"));
     if (open.length) {

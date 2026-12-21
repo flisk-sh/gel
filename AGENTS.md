@@ -27,6 +27,14 @@ node scripts/bump-pins.mjs --apply --max all
 
 Set the repository variable `GEL_PAUSE` to `1` to stop it.
 
+## Do not copy a shared file by hand
+
+A file several repos use has one source in `templates/shared/<name>` ([ADR-0014](docs/adr/0014-shared-files-have-one-source-in-gel.md)). A repo's copy is the same text under a first line `// gel:shared <name> <hash>`, in a file that keeps the source's file name (`counter.js`). The `shared-files` guard fails a copy that was edited by hand or is behind its source.
+
+- Change the source, then `node scripts/sync-shared-files.mjs --write` (it rewrites `guards/shared-files/manifest.mjs`; a test fails when you forget).
+- The `Bump GEL pins` job brings every marked copy to the new source in the same commit as the pin (`copyUpdates` in `scripts/bump-pins.mjs`), so the guard is never red on a bump PR and nobody has to act. `gel fix shared-files` does the same by hand.
+- A new copy: `// gel:shared <name> <hash>` plus the source text, from `copyOf` in `lib/shared-files.mjs`; keep the source's file name so the bump job finds it.
+
 ## Do not commit MCP bench files by hand
 
 `docs/bench/mcp-probe.json` and `docs/bench/worker-usage.json` in a repo with an MCP server go stale after 7 days. The `Refresh MCP bench files` workflow (`.github/workflows/bench-refresh.yml`, `scripts/bench-refresh.mjs`) measures every repo whose `docs/gel.json` names `"mcp_server": {"url"}` each Monday and Thursday, and opens one PR per repo on the branch `gel/bench-refresh`, which the merge-green job merges. A new MCP repo needs only that `mcp_server.url`; if its `/mcp` needs a key, add the server to `mcpProbeKeys` in flisk-sh/secrets.
