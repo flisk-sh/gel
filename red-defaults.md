@@ -1,6 +1,6 @@
-# Red default branches (2026-12-21 11:23 UTC)
+# Red default branches (2026-12-21 11:31 UTC)
 
-20 fixed, 4 still red.
+19 fixed, 5 still red.
 
 ## Fixed
 
@@ -24,7 +24,6 @@
 | flisk-sh/flisk-model | gel / GEL guards | 2026-12-20 22:15 | 2026-12-21 00:40 | https://github.com/flisk-sh/flisk-model/pull/60 |
 | flisk-sh/fleet | deploy / Deploy, Worker bundle, Test | 2026-12-20 22:37 | 2026-12-21 00:40 | https://github.com/flisk-sh/fleet/pull/226 |
 | flisk-sh/secrets | SonarCloud Code Analysis | 2026-12-20 22:37 | 2026-12-21 00:40 | - |
-| flisk-sh/chat | Dependabot | 2026-12-20 22:43 | 2026-12-21 00:40 | - |
 | flisk-sh/flisk-ecommerce-example | storefront-build | 2026-12-20 22:15 | 2026-12-20 22:37 | https://github.com/flisk-sh/flisk-ecommerce-example/pull/68 |
 
 ## Still red
@@ -35,3 +34,4 @@
 | flisk-sh/host | SonarCloud Code Analysis | 2026-12-20 22:15 |
 | flisk-sh/code | SonarCloud Code Analysis | 2026-12-20 22:15 |
 | flisk-sh/gel | Measure endowment | 2026-12-20 22:37 |
+| flisk-sh/chat | test | 2026-12-21 11:31 |
