@@ -4,7 +4,8 @@
 # (those are merged three an hour, one per repository, after an update: backlogStep, lib/merge-green.mjs). A SonarCloud analysis that was cancelled without a verdict
 # (private repo, or no project) does not hold a pull request; a failed quality gate does.
 # Writes with the flisk-gel App token, so the merge starts the repository's deploy. See scripts/merge-green.mjs.
-# A check GitHub never started (billing) is started again with an empty commit, at most every 6 hours.
+# A check GitHub never started (billing) is started again with an empty commit, at most every 6 hours; one that hit the
+# job time limit, once per head commit.
 # Commit statuses neither token can read (private repos) are taken as none: the check runs decide.
 # Kill switch: set the repository variable GEL_PAUSE to 1.
 name: Merge green agent PRs
