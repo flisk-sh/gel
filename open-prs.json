@@ -1,5 +1,5 @@
 {
-  "at": "2026-12-21T05:58:53.397Z",
+  "at": "2026-12-21T07:23:08.935Z",
   "repos": [
     {
       "repo": "flisk-sh/flisk-cli",
@@ -347,14 +347,14 @@
           ],
           "created": "2026-12-13",
           "ageDays": 8,
-          "state": "unknown",
+          "state": "dirty",
           "failing": [],
           "files": 7,
           "additions": 122,
           "deletions": 31,
           "maintainerCanModify": true,
           "major": false,
-          "asked": null
+          "asked": "2026-12-21T06:58:03Z"
         },
         {
           "number": 914,
@@ -497,7 +497,7 @@
           ],
           "created": "2026-12-17",
           "ageDays": 3,
-          "state": "unknown",
+          "state": "dirty",
           "failing": [],
           "files": 5,
           "additions": 32,
@@ -528,7 +528,7 @@
           ],
           "created": "2026-12-17",
           "ageDays": 3,
-          "state": "unknown",
+          "state": "dirty",
           "failing": [
             "📋 Summary",
             "🧪 Test"
@@ -538,7 +538,7 @@
           "deletions": 82,
           "maintainerCanModify": true,
           "major": false,
-          "asked": null
+          "asked": "2026-12-21T06:58:05Z"
         },
         {
           "number": 1057,
@@ -560,7 +560,7 @@
           ],
           "created": "2026-12-18",
           "ageDays": 3,
-          "state": "unknown",
+          "state": "dirty",
           "failing": [
             "📋 Summary",
             "🛡️ Lint, typecheck, fuzz and schema"
@@ -593,14 +593,14 @@
           ],
           "created": "2026-12-19",
           "ageDays": 1,
-          "state": "unknown",
+          "state": "dirty",
           "failing": [],
           "files": 8,
           "additions": 209,
           "deletions": 34,
           "maintainerCanModify": true,
           "major": false,
-          "asked": null
+          "asked": "2026-12-21T06:58:04Z"
         },
         {
           "number": 1067,
@@ -622,7 +622,7 @@
           ],
           "created": "2026-12-19",
           "ageDays": 1,
-          "state": "unknown",
+          "state": "dirty",
           "failing": [],
           "files": 6,
           "additions": 243,
@@ -651,7 +651,7 @@
           ],
           "created": "2026-12-19",
           "ageDays": 1,
-          "state": "unknown",
+          "state": "dirty",
           "failing": [
             "📋 Summary",
             "🧪 Test"
@@ -684,7 +684,7 @@
           ],
           "created": "2026-12-19",
           "ageDays": 1,
-          "state": "unknown",
+          "state": "blocked",
           "failing": [
             "📋 Summary",
             "⚡ Quick checks"
@@ -716,7 +716,7 @@
           ],
           "created": "2026-12-19",
           "ageDays": 1,
-          "state": "unknown",
+          "state": "dirty",
           "failing": [
             "📋 Summary",
             "⚡ Quick checks"
@@ -748,7 +748,7 @@
           ],
           "created": "2026-12-19",
           "ageDays": 1,
-          "state": "unknown",
+          "state": "dirty",
           "failing": [
             "gel / GEL guards"
           ],
@@ -779,7 +779,7 @@
           ],
           "created": "2026-12-20",
           "ageDays": 0,
-          "state": "unknown",
+          "state": "dirty",
           "failing": [],
           "files": 4,
           "additions": 81,
@@ -808,7 +808,7 @@
           ],
           "created": "2026-12-20",
           "ageDays": 0,
-          "state": "unknown",
+          "state": "dirty",
           "failing": [],
           "files": 12,
           "additions": 786,
@@ -897,7 +897,7 @@
           ],
           "created": "2026-12-21",
           "ageDays": 0,
-          "state": "unknown",
+          "state": "blocked",
           "failing": [],
           "files": 4,
           "additions": 363,
@@ -1261,66 +1261,6 @@
       "branch": "main",
       "prs": [
         {
-          "number": 203,
-          "title": "fix: improve primary button label contrast",
-          "kind": "contributor",
-          "author": "dannyward630",
-          "branch": "fix/95-primary-button-text-contrast",
-          "base": "main",
-          "draft": false,
-          "labels": [],
-          "created": "2026-12-06",
-          "ageDays": 14,
-          "state": "unknown",
-          "failing": [],
-          "files": 2,
-          "additions": 130,
-          "deletions": 6,
-          "maintainerCanModify": true,
-          "major": false,
-          "asked": "2026-12-21T01:57:14Z"
-        },
-        {
-          "number": 205,
-          "title": "Reduce unattended FliskOS project status polling",
-          "kind": "contributor",
-          "author": "dannyward630",
-          "branch": "fix/dash-status-refresh",
-          "base": "main",
-          "draft": false,
-          "labels": [],
-          "created": "2026-12-06",
-          "ageDays": 14,
-          "state": "unknown",
-          "failing": [],
-          "files": 4,
-          "additions": 179,
-          "deletions": 20,
-          "maintainerCanModify": true,
-          "major": false,
-          "asked": null
-        },
-        {
-          "number": 206,
-          "title": "Keep FliskOS agent fixtures out of test discovery",
-          "kind": "contributor",
-          "author": "dannyward630",
-          "branch": "fix/limit-node-test-discovery",
-          "base": "main",
-          "draft": false,
-          "labels": [],
-          "created": "2026-12-06",
-          "ageDays": 14,
-          "state": "unknown",
-          "failing": [],
-          "files": 7,
-          "additions": 8,
-          "deletions": 5,
-          "maintainerCanModify": true,
-          "major": false,
-          "asked": null
-        },
-        {
           "number": 208,
           "title": "fix(a11y): wrap collapsible panel titles in h2 headings",
           "kind": "contributor",
@@ -1331,7 +1271,7 @@
           "labels": [],
           "created": "2026-12-07",
           "ageDays": 13,
-          "state": "unknown",
+          "state": "clean",
           "failing": [],
           "files": 2,
           "additions": 3,
@@ -1351,7 +1291,7 @@
           "labels": [],
           "created": "2026-12-07",
           "ageDays": 13,
-          "state": "unknown",
+          "state": "clean",
           "failing": [],
           "files": 1,
           "additions": 1,
@@ -1371,7 +1311,7 @@
           "labels": [],
           "created": "2026-12-10",
           "ageDays": 11,
-          "state": "unknown",
+          "state": "clean",
           "failing": [],
           "files": 1,
           "additions": 1,
@@ -1391,7 +1331,7 @@
           "labels": [],
           "created": "2026-12-11",
           "ageDays": 9,
-          "state": "unknown",
+          "state": "clean",
           "failing": [],
           "files": 1,
           "additions": 16,
@@ -1411,7 +1351,7 @@
           "labels": [],
           "created": "2026-12-11",
           "ageDays": 9,
-          "state": "unknown",
+          "state": "clean",
           "failing": [],
           "files": 2,
           "additions": 3,
@@ -1431,7 +1371,7 @@
           "labels": [],
           "created": "2026-12-11",
           "ageDays": 9,
-          "state": "unknown",
+          "state": "clean",
           "failing": [],
           "files": 1,
           "additions": 39,
@@ -1451,7 +1391,7 @@
           "labels": [],
           "created": "2026-12-11",
           "ageDays": 9,
-          "state": "unknown",
+          "state": "clean",
           "failing": [],
           "files": 1,
           "additions": 1,
@@ -1471,7 +1411,7 @@
           "labels": [],
           "created": "2026-12-11",
           "ageDays": 9,
-          "state": "unknown",
+          "state": "clean",
           "failing": [],
           "files": 1,
           "additions": 38,
@@ -1491,7 +1431,7 @@
           "labels": [],
           "created": "2026-12-11",
           "ageDays": 9,
-          "state": "unknown",
+          "state": "clean",
           "failing": [],
           "files": 2,
           "additions": 35,
@@ -1750,7 +1690,7 @@
           "draft": false,
           "labels": [],
           "created": "2026-12-05",
-          "ageDays": 15,
+          "ageDays": 16,
           "state": "dirty",
           "failing": [],
           "files": 5,
@@ -1770,7 +1710,7 @@
           "draft": false,
           "labels": [],
           "created": "2026-12-05",
-          "ageDays": 15,
+          "ageDays": 16,
           "state": "dirty",
           "failing": [],
           "files": 2,
@@ -1799,6 +1739,299 @@
           "files": 2,
           "additions": 20,
           "deletions": 0,
+          "maintainerCanModify": true,
+          "major": false,
+          "asked": null
+        }
+      ]
+    },
+    {
+      "repo": "flisk-sh/chat",
+      "branch": "main",
+      "prs": [
+        {
+          "number": 1000,
+          "title": "perf(pages): warn when published HTML exceeds 300 KB budget",
+          "kind": "contributor",
+          "author": "RajGahoi",
+          "branch": "perf/hero-photo-cache-825",
+          "base": "main",
+          "draft": false,
+          "labels": [
+            "area: api",
+            "tests"
+          ],
+          "created": "2026-12-14",
+          "ageDays": 6,
+          "state": "clean",
+          "failing": [],
+          "files": 4,
+          "additions": 31,
+          "deletions": 6,
+          "maintainerCanModify": true,
+          "major": false,
+          "asked": null
+        },
+        {
+          "number": 980,
+          "title": "fix(pages): preserve non-contact numbers in generated copy",
+          "kind": "contributor",
+          "author": "AK-Lmn",
+          "branch": "fix/preserve-noncontact-numbers-830",
+          "base": "main",
+          "draft": false,
+          "labels": [
+            "area: api",
+            "tests",
+            "area: pages"
+          ],
+          "created": "2026-12-11",
+          "ageDays": 9,
+          "state": "dirty",
+          "failing": [],
+          "files": 2,
+          "additions": 55,
+          "deletions": 5,
+          "maintainerCanModify": true,
+          "major": false,
+          "asked": null
+        },
+        {
+          "number": 999,
+          "title": "fix(quick-answer): route fast mode without research or computer",
+          "kind": "contributor",
+          "author": "RajGahoi",
+          "branch": "fix/quick-answer-fast-path-987",
+          "base": "main",
+          "draft": false,
+          "labels": [
+            "area: frontend",
+            "area: api",
+            "tests"
+          ],
+          "created": "2026-12-14",
+          "ageDays": 6,
+          "state": "blocked",
+          "failing": [
+            "gel / GEL guards",
+            "test"
+          ],
+          "files": 4,
+          "additions": 88,
+          "deletions": 5,
+          "maintainerCanModify": true,
+          "major": false,
+          "asked": null
+        },
+        {
+          "number": 1001,
+          "title": "fix(sites): preserve menu currency formatting and label missing prices",
+          "kind": "contributor",
+          "author": "RajGahoi",
+          "branch": "fix/bakery-menu-prices-841",
+          "base": "main",
+          "draft": false,
+          "labels": [
+            "area: api",
+            "tests",
+            "area: pages"
+          ],
+          "created": "2026-12-14",
+          "ageDays": 6,
+          "state": "blocked",
+          "failing": [],
+          "files": 2,
+          "additions": 15,
+          "deletions": 2,
+          "maintainerCanModify": true,
+          "major": false,
+          "asked": null
+        },
+        {
+          "number": 1002,
+          "title": "test(sites): check wedding programme rows and dress code copy",
+          "kind": "contributor",
+          "author": "RajGahoi",
+          "branch": "fix/event-schedule-facts-840",
+          "base": "main",
+          "draft": false,
+          "labels": [
+            "area: api",
+            "tests",
+            "area: pages"
+          ],
+          "created": "2026-12-14",
+          "ageDays": 6,
+          "state": "blocked",
+          "failing": [],
+          "files": 2,
+          "additions": 20,
+          "deletions": 1,
+          "maintainerCanModify": true,
+          "major": false,
+          "asked": null
+        },
+        {
+          "number": 1003,
+          "title": "fix(sites): guide factual portfolio copy and preserve About formatting",
+          "kind": "contributor",
+          "author": "RajGahoi",
+          "branch": "fix/portfolio-factual-claims-842",
+          "base": "main",
+          "draft": false,
+          "labels": [
+            "area: api",
+            "tests",
+            "area: pages"
+          ],
+          "created": "2026-12-14",
+          "ageDays": 6,
+          "state": "blocked",
+          "failing": [
+            "gel / GEL guards"
+          ],
+          "files": 2,
+          "additions": 11,
+          "deletions": 1,
+          "maintainerCanModify": true,
+          "major": false,
+          "asked": null
+        }
+      ]
+    },
+    {
+      "repo": "flisk-sh/browser",
+      "branch": "initial",
+      "prs": [
+        {
+          "number": 69,
+          "title": "test(engine): fix parent-exit checks from spaced checkouts",
+          "kind": "contributor",
+          "author": "dannyward630",
+          "branch": "savant-sprint/browser-29-parent-exit-20261207",
+          "base": "initial",
+          "draft": false,
+          "labels": [],
+          "created": "2026-12-07",
+          "ageDays": 14,
+          "state": "dirty",
+          "failing": [
+            "SonarCloud Code Analysis"
+          ],
+          "files": 1,
+          "additions": 81,
+          "deletions": 11,
+          "maintainerCanModify": true,
+          "major": false,
+          "asked": null
+        },
+        {
+          "number": 186,
+          "title": "Reuse values from the reader's HTML attribute iterator",
+          "kind": "contributor",
+          "author": "AK-Lmn",
+          "branch": "perf/reader-attributes-181",
+          "base": "initial",
+          "draft": false,
+          "labels": [],
+          "created": "2026-12-11",
+          "ageDays": 9,
+          "state": "unstable",
+          "failing": [
+            "SonarCloud Code Analysis"
+          ],
+          "files": 2,
+          "additions": 42,
+          "deletions": 1,
+          "maintainerCanModify": true,
+          "major": false,
+          "asked": null
+        },
+        {
+          "number": 187,
+          "title": "Wait for engine and terminal test readiness without fixed delays",
+          "kind": "contributor",
+          "author": "AK-Lmn",
+          "branch": "perf/engine-test-waits-183",
+          "base": "initial",
+          "draft": false,
+          "labels": [],
+          "created": "2026-12-11",
+          "ageDays": 9,
+          "state": "dirty",
+          "failing": [
+            "SonarCloud Code Analysis"
+          ],
+          "files": 5,
+          "additions": 131,
+          "deletions": 41,
+          "maintainerCanModify": true,
+          "major": false,
+          "asked": null
+        },
+        {
+          "number": 188,
+          "title": "Cancel discarded upstream response bodies in the reader",
+          "kind": "contributor",
+          "author": "AK-Lmn",
+          "branch": "fix/cancel-reader-response-bodies-179",
+          "base": "initial",
+          "draft": false,
+          "labels": [],
+          "created": "2026-12-11",
+          "ageDays": 9,
+          "state": "unstable",
+          "failing": [
+            "SonarCloud Code Analysis"
+          ],
+          "files": 2,
+          "additions": 53,
+          "deletions": 4,
+          "maintainerCanModify": true,
+          "major": false,
+          "asked": null
+        },
+        {
+          "number": 189,
+          "title": "Stop upstream reads when the app cancels",
+          "kind": "contributor",
+          "author": "AK-Lmn",
+          "branch": "fix/reader-request-cancellation-178",
+          "base": "initial",
+          "draft": false,
+          "labels": [],
+          "created": "2026-12-11",
+          "ageDays": 9,
+          "state": "dirty",
+          "failing": [
+            "SonarCloud Code Analysis"
+          ],
+          "files": 3,
+          "additions": 52,
+          "deletions": 4,
+          "maintainerCanModify": true,
+          "major": false,
+          "asked": null
+        },
+        {
+          "number": 240,
+          "title": "perf(mac): reuse toolbar reload and stop images",
+          "kind": "contributor",
+          "author": "AK-Lmn",
+          "branch": "fix/toolbar-loading-symbol-220",
+          "base": "initial",
+          "draft": false,
+          "labels": [],
+          "created": "2026-12-11",
+          "ageDays": 9,
+          "state": "unstable",
+          "failing": [
+            "SonarCloud Code Analysis",
+            "mac"
+          ],
+          "files": 5,
+          "additions": 138,
+          "deletions": 9,
           "maintainerCanModify": true,
           "major": false,
           "asked": null
@@ -1890,11 +2123,11 @@
           "asked": null
         },
         {
-          "number": 56,
-          "title": "chore(deps-dev): bump @biomejs/biome from 2.6.2 to 2.6.10",
+          "number": 57,
+          "title": "chore(deps-dev): bump @types/bun from 1.4.3 to 1.4.5",
           "kind": "dependabot",
           "author": "dependabot[bot]",
-          "branch": "dependabot/bun/biomejs/biome-2.6.10",
+          "branch": "dependabot/bun/types/bun-1.4.5",
           "base": "main",
           "draft": false,
           "labels": [
@@ -1903,330 +2136,12 @@
           ],
           "created": "2026-12-10",
           "ageDays": 10,
-          "state": "unstable",
-          "failing": [
-            "build-test / Build and test"
-          ],
+          "state": "dirty",
+          "failing": [],
           "files": 4,
-          "additions": 17,
-          "deletions": 17,
+          "additions": 8,
+          "deletions": 12,
           "maintainerCanModify": false,
-          "major": false,
-          "asked": null
-        },
-        {
-          "number": 60,
-          "title": "chore(deps): bump flisk-sh/gel/.github/workflows/gel.yml from 89d7218ad7b73a4a76c9cfc49902cf29f2d2b472 to 080f968702fbad7a335e2720258ccfd7e13d044f",
-          "kind": "dependabot",
-          "author": "dependabot[bot]",
-          "branch": "dependabot/github_actions/flisk-sh/gel/dot-github/workflows/gel.yml-ce03133deeb1e0d4e064c4ddc00045e580f68e1e",
-          "base": "main",
-          "draft": false,
-          "labels": [
-            "dependencies",
-            "github_actions"
-          ],
-          "created": "2026-12-17",
-          "ageDays": 3,
-          "state": "clean",
-          "failing": [],
-          "files": 1,
-          "additions": 1,
-          "deletions": 1,
-          "maintainerCanModify": false,
-          "major": true,
-          "asked": null
-        }
-      ]
-    },
-    {
-      "repo": "flisk-sh/chat",
-      "branch": "main",
-      "prs": [
-        {
-          "number": 980,
-          "title": "fix(pages): preserve non-contact numbers in generated copy",
-          "kind": "contributor",
-          "author": "AK-Lmn",
-          "branch": "fix/preserve-noncontact-numbers-830",
-          "base": "main",
-          "draft": false,
-          "labels": [
-            "area: api",
-            "tests",
-            "area: pages"
-          ],
-          "created": "2026-12-11",
-          "ageDays": 9,
-          "state": "unknown",
-          "failing": [],
-          "files": 2,
-          "additions": 55,
-          "deletions": 5,
-          "maintainerCanModify": true,
-          "major": false,
-          "asked": null
-        },
-        {
-          "number": 999,
-          "title": "fix(quick-answer): route fast mode without research or computer",
-          "kind": "contributor",
-          "author": "RajGahoi",
-          "branch": "fix/quick-answer-fast-path-987",
-          "base": "main",
-          "draft": false,
-          "labels": [
-            "area: frontend",
-            "area: api",
-            "tests"
-          ],
-          "created": "2026-12-14",
-          "ageDays": 6,
-          "state": "unknown",
-          "failing": [
-            "gel / GEL guards",
-            "test"
-          ],
-          "files": 4,
-          "additions": 88,
-          "deletions": 5,
-          "maintainerCanModify": true,
-          "major": false,
-          "asked": null
-        },
-        {
-          "number": 1000,
-          "title": "perf(pages): warn when published HTML exceeds 300 KB budget",
-          "kind": "contributor",
-          "author": "RajGahoi",
-          "branch": "perf/hero-photo-cache-825",
-          "base": "main",
-          "draft": false,
-          "labels": [
-            "area: api",
-            "tests"
-          ],
-          "created": "2026-12-14",
-          "ageDays": 6,
-          "state": "unknown",
-          "failing": [],
-          "files": 4,
-          "additions": 31,
-          "deletions": 6,
-          "maintainerCanModify": true,
-          "major": false,
-          "asked": null
-        },
-        {
-          "number": 1001,
-          "title": "fix(sites): preserve menu currency formatting and label missing prices",
-          "kind": "contributor",
-          "author": "RajGahoi",
-          "branch": "fix/bakery-menu-prices-841",
-          "base": "main",
-          "draft": false,
-          "labels": [
-            "area: api",
-            "tests",
-            "area: pages"
-          ],
-          "created": "2026-12-14",
-          "ageDays": 6,
-          "state": "unknown",
-          "failing": [],
-          "files": 2,
-          "additions": 15,
-          "deletions": 2,
-          "maintainerCanModify": true,
-          "major": false,
-          "asked": null
-        },
-        {
-          "number": 1002,
-          "title": "test(sites): check wedding programme rows and dress code copy",
-          "kind": "contributor",
-          "author": "RajGahoi",
-          "branch": "fix/event-schedule-facts-840",
-          "base": "main",
-          "draft": false,
-          "labels": [
-            "area: api",
-            "tests",
-            "area: pages"
-          ],
-          "created": "2026-12-14",
-          "ageDays": 6,
-          "state": "unknown",
-          "failing": [],
-          "files": 2,
-          "additions": 20,
-          "deletions": 1,
-          "maintainerCanModify": true,
-          "major": false,
-          "asked": null
-        },
-        {
-          "number": 1003,
-          "title": "fix(sites): guide factual portfolio copy and preserve About formatting",
-          "kind": "contributor",
-          "author": "RajGahoi",
-          "branch": "fix/portfolio-factual-claims-842",
-          "base": "main",
-          "draft": false,
-          "labels": [
-            "area: api",
-            "tests",
-            "area: pages"
-          ],
-          "created": "2026-12-14",
-          "ageDays": 6,
-          "state": "unknown",
-          "failing": [
-            "gel / GEL guards"
-          ],
-          "files": 2,
-          "additions": 11,
-          "deletions": 1,
-          "maintainerCanModify": true,
-          "major": false,
-          "asked": null
-        }
-      ]
-    },
-    {
-      "repo": "flisk-sh/browser",
-      "branch": "initial",
-      "prs": [
-        {
-          "number": 69,
-          "title": "test(engine): fix parent-exit checks from spaced checkouts",
-          "kind": "contributor",
-          "author": "dannyward630",
-          "branch": "savant-sprint/browser-29-parent-exit-20261207",
-          "base": "initial",
-          "draft": false,
-          "labels": [],
-          "created": "2026-12-07",
-          "ageDays": 14,
-          "state": "unknown",
-          "failing": [
-            "SonarCloud Code Analysis"
-          ],
-          "files": 1,
-          "additions": 81,
-          "deletions": 11,
-          "maintainerCanModify": true,
-          "major": false,
-          "asked": null
-        },
-        {
-          "number": 186,
-          "title": "Reuse values from the reader's HTML attribute iterator",
-          "kind": "contributor",
-          "author": "AK-Lmn",
-          "branch": "perf/reader-attributes-181",
-          "base": "initial",
-          "draft": false,
-          "labels": [],
-          "created": "2026-12-11",
-          "ageDays": 9,
-          "state": "unknown",
-          "failing": [
-            "SonarCloud Code Analysis"
-          ],
-          "files": 2,
-          "additions": 42,
-          "deletions": 1,
-          "maintainerCanModify": true,
-          "major": false,
-          "asked": null
-        },
-        {
-          "number": 187,
-          "title": "Wait for engine and terminal test readiness without fixed delays",
-          "kind": "contributor",
-          "author": "AK-Lmn",
-          "branch": "perf/engine-test-waits-183",
-          "base": "initial",
-          "draft": false,
-          "labels": [],
-          "created": "2026-12-11",
-          "ageDays": 9,
-          "state": "unknown",
-          "failing": [
-            "SonarCloud Code Analysis"
-          ],
-          "files": 5,
-          "additions": 131,
-          "deletions": 41,
-          "maintainerCanModify": true,
-          "major": false,
-          "asked": null
-        },
-        {
-          "number": 188,
-          "title": "Cancel discarded upstream response bodies in the reader",
-          "kind": "contributor",
-          "author": "AK-Lmn",
-          "branch": "fix/cancel-reader-response-bodies-179",
-          "base": "initial",
-          "draft": false,
-          "labels": [],
-          "created": "2026-12-11",
-          "ageDays": 9,
-          "state": "unknown",
-          "failing": [
-            "SonarCloud Code Analysis"
-          ],
-          "files": 2,
-          "additions": 53,
-          "deletions": 4,
-          "maintainerCanModify": true,
-          "major": false,
-          "asked": null
-        },
-        {
-          "number": 189,
-          "title": "Stop upstream reads when the app cancels",
-          "kind": "contributor",
-          "author": "AK-Lmn",
-          "branch": "fix/reader-request-cancellation-178",
-          "base": "initial",
-          "draft": false,
-          "labels": [],
-          "created": "2026-12-11",
-          "ageDays": 9,
-          "state": "unknown",
-          "failing": [
-            "SonarCloud Code Analysis"
-          ],
-          "files": 3,
-          "additions": 52,
-          "deletions": 4,
-          "maintainerCanModify": true,
-          "major": false,
-          "asked": null
-        },
-        {
-          "number": 240,
-          "title": "perf(mac): reuse toolbar reload and stop images",
-          "kind": "contributor",
-          "author": "AK-Lmn",
-          "branch": "fix/toolbar-loading-symbol-220",
-          "base": "initial",
-          "draft": false,
-          "labels": [],
-          "created": "2026-12-11",
-          "ageDays": 9,
-          "state": "unknown",
-          "failing": [
-            "SonarCloud Code Analysis",
-            "mac"
-          ],
-          "files": 5,
-          "additions": 138,
-          "deletions": 9,
-          "maintainerCanModify": true,
           "major": false,
           "asked": null
         }
@@ -2375,7 +2290,7 @@
           "labels": [],
           "created": "2026-11-26",
           "ageDays": 24,
-          "state": "clean",
+          "state": "dirty",
           "failing": [],
           "files": 2,
           "additions": 37,
@@ -2858,7 +2773,7 @@
           "draft": false,
           "labels": [],
           "created": "2026-11-28",
-          "ageDays": 22,
+          "ageDays": 23,
           "state": "clean",
           "failing": [],
           "files": 2,
@@ -2904,7 +2819,7 @@
           "draft": false,
           "labels": [],
           "created": "2026-12-03",
-          "ageDays": 17,
+          "ageDays": 18,
           "state": "dirty",
           "failing": [],
           "files": 5,
@@ -2976,8 +2891,8 @@
           "draft": false,
           "labels": [],
           "created": "2026-12-05",
-          "ageDays": 15,
-          "state": "unknown",
+          "ageDays": 16,
+          "state": "dirty",
           "failing": [],
           "files": 1,
           "additions": 3,
@@ -3062,35 +2977,6 @@
           "deletions": 5,
           "maintainerCanModify": true,
           "major": false,
-          "asked": null
-        }
-      ]
-    },
-    {
-      "repo": "flisk-sh/flisk-template-launch",
-      "branch": "main",
-      "prs": [
-        {
-          "number": 54,
-          "title": "build(deps-dev): Bump @types/node from 20.19.43 to 26.6.12 in /services/app/web",
-          "kind": "dependabot",
-          "author": "dependabot[bot]",
-          "branch": "dependabot/bun/services/app/web/types/node-26.6.12",
-          "base": "main",
-          "draft": false,
-          "labels": [
-            "dependencies",
-            "javascript"
-          ],
-          "created": "2026-12-16",
-          "ageDays": 4,
-          "state": "clean",
-          "failing": [],
-          "files": 1,
-          "additions": 1,
-          "deletions": 1,
-          "maintainerCanModify": false,
-          "major": true,
           "asked": null
         }
       ]
@@ -3270,7 +3156,7 @@
           "labels": [],
           "created": "2026-12-06",
           "ageDays": 14,
-          "state": "clean",
+          "state": "dirty",
           "failing": [],
           "files": 2,
           "additions": 32,
