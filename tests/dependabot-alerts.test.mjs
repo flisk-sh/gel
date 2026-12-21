@@ -1,6 +1,6 @@
 import { test } from "node:test";
 import assert from "node:assert/strict";
-import { lower, blocker, plan, stillVulnerable, prText, BRANCH } from "../lib/dependabot-alerts.mjs";
+import { lower, blocker, plan, stillVulnerable, prText, BRANCH, raiseRange, floorOf, rewriteManifest, inWorkspace, lockfilesFor, lockBlocker } from "../lib/dependabot-alerts.mjs";
 import { FLEET } from "../lib/merge-green.mjs";
 
 const alert = (over = {}) => ({
@@ -24,7 +24,7 @@ test("a vulnerable, unbundled package in an npm lockfile can be fixed", () => {
 test("it refuses what a lockfile update cannot move, with the reason", () => {
   assert.match(blocker(alert(), lock("7.8.5", { inBundle: true })), /bundled/);
   assert.match(blocker(alert({ security_vulnerability: { package: { name: "semver" }, first_patched_version: null } }), lock("7.8.5")), /no patched version/);
-  assert.match(blocker(alert({ dependency: { manifest_path: "bun.lock" } }), lock("7.8.5")), /not an npm package-lock/);
+  assert.match(blocker(alert({ dependency: { manifest_path: "bun.lock" } }), lock("7.8.5")), /neither an npm package-lock\.json nor a package\.json/);
   assert.match(blocker(alert(), null), /could not be read/);
 });
 
@@ -45,6 +45,82 @@ test("the PR text is a title that matches the hand-commit check and a table of p
   const { title, body } = prText([{ lockPath: "a/package-lock.json", packages: new Map([["semver", "7.8.6"]]) }]);
   assert.match(title, /^fix\(deps\): update .* for Dependabot alerts \(GEL\)$/);
   assert.match(body, /\| `semver` \| 7\.8\.6 \| `a\/package-lock\.json` \|/);
+});
+
+// 2026-12-21 dry run 50828829523: 119 of 133 alerts were on bare package.json files of bun workspaces (vite, vitest, mongodb)
+const manifestAlert = (name, patched, path = "services/web/app/package.json") => alert({ dependency: { manifest_path: path }, security_vulnerability: { package: { name }, severity: "moderate", first_patched_version: { identifier: patched } } });
+const pkg = (devDependencies, dependencies = {}) => ({ dependencies, devDependencies });
+
+test("a range is raised to the patched version, keeping its operator", () => {
+  assert.equal(raiseRange("^5.0.0", "6.4.6"), "^6.4.6");
+  assert.equal(raiseRange("~5.4.11", "6.4.6"), "~6.4.6");
+  assert.equal(raiseRange("5.4.11", "6.4.6"), "6.4.6");
+  assert.equal(raiseRange(">=5", "6.4.6"), ">=6.4.6");
+  assert.equal(raiseRange("^5 || ^6", "6.4.6"), null);
+  assert.equal(floorOf("^1.6.0"), "1.6.0");
+  assert.equal(floorOf("latest"), null);
+});
+
+test("an alert on a bare package.json is fixable when the package has a plain range there", () => {
+  assert.equal(blocker(manifestAlert("vite", "6.4.6"), pkg({ vite: "^5.0.0" })), null);
+  assert.match(blocker(manifestAlert("vite", "6.4.6"), pkg({})), /not a dependency, devDependency or optionalDependency/);
+  assert.match(blocker(manifestAlert("vite", "6.4.6"), pkg({ vite: "workspace:*" })), /not a plain/);
+  assert.match(blocker(manifestAlert("vite", "6.4.6"), null), /package\.json could not be read/);
+});
+
+test("plan raises each manifest range once, to the highest patched version, and marks a major move", () => {
+  const a = [manifestAlert("nodemailer", "7.0.7"), manifestAlert("nodemailer", "10.1.4"), manifestAlert("vitest", "3.2.6"), manifestAlert("mongodb", "7.9.0")];
+  const { fixable, blocked } = plan(a, () => pkg({ vitest: "^3.2.6" }, { nodemailer: "^6.9.16", mongodb: "^6.21.0" }));
+  assert.deepEqual(blocked, []);
+  assert.equal(fixable.length, 1);
+  const [g] = fixable;
+  assert.equal(g.kind, "manifest");
+  assert.deepEqual(g.ranges.get("nodemailer"), { from: "^6.9.16", to: "^10.1.4", major: true });
+  assert.equal(g.ranges.get("mongodb").to, "^7.9.0");
+  assert.equal(g.packages.has("vitest"), false, "a range that already starts at the patched version is left for the next scan");
+});
+
+test("rewriteManifest changes only the range, in every section, and keeps the formatting", () => {
+  const text = '{\n  "devDependencies": {\n    "vite": "^5.0.0",\n    "vitest": "^1.6.0"\n  },\n  "peerDependencies": { "vite": "^5.0.0" }\n}\n';
+  const out = rewriteManifest(text, new Map([["vite", { from: "^5.0.0", to: "^6.4.6" }]]));
+  assert.equal(out, text.replaceAll('"vite": "^5.0.0"', '"vite": "^6.4.6"'));
+});
+
+test("workspace patterns match member directories", () => {
+  assert.equal(inWorkspace("services/*/*", "services/hr/hr-portal-app"), true);
+  assert.equal(inWorkspace("services/*/*", "services/hr"), false);
+  assert.equal(inWorkspace("packages/**", "packages/a/b"), true);
+  assert.equal(inWorkspace("./apps/web/", "apps/web"), true);
+  assert.equal(inWorkspace("!services/*/*", "services/hr/x"), false);
+});
+
+// the flisk-erp-system layout: a bun workspace root, and some members with a bun.lock of their own that their CI installs frozen
+const repoFiles = (files, rootPkg = { workspaces: ["services/*/*"] }) => [(f) => f in files || f === "package.json", (f) => (f === "package.json" ? JSON.stringify(rootPkg) : files[f] ?? "{}")];
+
+test("lockfilesFor gives the workspace root's lockfile and a member's own one, which is regenerated apart", () => {
+  const [exists, read] = repoFiles({ "bun.lock": "", "services/hr/app/package.json": "{}", "services/hr/app/bun.lock": "", "services/x/y/package.json": "{}" });
+  assert.deepEqual(lockfilesFor("services/hr/app", exists, read), [{ dir: "", file: "bun.lock", tool: "bun", isolated: false }, { dir: "services/hr/app", file: "services/hr/app/bun.lock", tool: "bun", isolated: true }]);
+  assert.deepEqual(lockfilesFor("services/x/y", exists, read), [{ dir: "", file: "bun.lock", tool: "bun", isolated: false }]);
+});
+
+test("lockfilesFor outside any workspace gives the directory's own lockfile, or none", () => {
+  const [exists, read] = repoFiles({ "tools/a/package.json": "{}", "tools/a/package-lock.json": "", "tools/b/package.json": "{}" }, {});
+  assert.deepEqual(lockfilesFor("tools/a", exists, read), [{ dir: "tools/a", file: "tools/a/package-lock.json", tool: "npm", isolated: false }]);
+  assert.deepEqual(lockfilesFor("tools/b", exists, read), []);
+});
+
+test("only bun.lock and package-lock.json are regenerated; pnpm and yarn lockfiles block with the reason", () => {
+  assert.equal(lockBlocker({ file: "bun.lock", tool: "bun" }), null);
+  assert.equal(lockBlocker({ file: "package-lock.json", tool: "npm" }), null);
+  assert.match(lockBlocker({ file: "pnpm-lock.yaml", tool: "pnpm" }), /pnpm lockfile/);
+  assert.match(lockBlocker({ file: "yarn.lock", tool: "yarn" }), /yarn lockfile/);
+});
+
+test("the PR text lists each range move with its lockfiles and says when a move is major", () => {
+  const { title, body } = prText([{ kind: "manifest", lockPath: "a/package.json", packages: new Map([["vite", "6.4.6"]]), ranges: new Map([["vite", { from: "^5.0.0", to: "^6.4.6", major: true }]]), locks: ["bun.lock"] }]);
+  assert.match(title, /^fix\(deps\): update vite for Dependabot alerts \(GEL\)$/);
+  assert.match(body, /\| `vite` \| `\^5\.0\.0` → `\^6\.4\.6` \*\*major\*\* \| `a\/package\.json` \| `bun\.lock` \|/);
+  assert.match(body, /new major needs a code change by hand/);
 });
 
 test("the branch is one the merge job merges", () => assert.ok(FLEET.includes(BRANCH)));
