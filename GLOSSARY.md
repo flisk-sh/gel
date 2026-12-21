@@ -32,3 +32,13 @@ The pull request that moves a repo's pin to a newer commit.
 
 **Lane**:
 The risk class of a change, from its files: A is docs and tests, B is product code, C needs a person's approval.
+
+**Endowment**:
+What a user owns after first use, given before any sign-in wall, and whether they keep it. Measured by the `endowment` guard from counts of owned things, not from people.
+_Avoid_: retention (that follows people; Flisk Analytics cannot)
+
+**Endowed share**:
+Endowed visitors divided by visitors in the window: how many got something of their own.
+
+**Kept rate**:
+Owned things still alive or used, divided by owned things made at least `kept_after_days` ago. The product counts it from its own store.

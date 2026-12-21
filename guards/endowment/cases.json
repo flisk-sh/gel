@@ -1,0 +1,348 @@
+[
+ {
+  "name": "no endowment declared: the guard stays quiet",
+  "label": "good",
+  "cfg": {},
+  "ctx": {
+   "now": "2026-12-21T12:00:00Z"
+  },
+  "files": {
+   "README.md": "# x\n"
+  }
+ },
+ {
+  "name": "an archived repo needs no endowment",
+  "label": "good",
+  "cfg": {
+   "status": "archived",
+   "endowment": {}
+  },
+  "ctx": {
+   "now": "2026-12-21T12:00:00Z"
+  },
+  "files": {
+   "README.md": "# x\n"
+  }
+ },
+ {
+  "name": "share and kept rate both met, fresh measurement",
+  "label": "good",
+  "cfg": {
+   "endowment": {
+    "owned": "a docs/gel.json with the repo's own frozen baselines",
+    "given_at": "first run, before any signup or payment"
+   }
+  },
+  "ctx": {
+   "now": "2026-12-21T12:00:00Z"
+  },
+  "files": {
+   "docs/endowment.json": "{\"measuredAt\":\"2026-12-20T10:00:00Z\",\"entries\":[{\"event\":\"owned\",\"days\":30,\"visitors\":480,\"endowed\":120,\"owned_aged\":40,\"kept\":22}]}"
+  }
+ },
+ {
+  "name": "too few visitors is not judged, even at a zero share",
+  "label": "good",
+  "cfg": {
+   "endowment": {
+    "owned": "a docs/gel.json with the repo's own frozen baselines",
+    "given_at": "first run, before any signup or payment"
+   }
+  },
+  "ctx": {
+   "now": "2026-12-21T12:00:00Z"
+  },
+  "files": {
+   "docs/endowment.json": "{\"measuredAt\":\"2026-12-20T10:00:00Z\",\"entries\":[{\"event\":\"owned\",\"days\":30,\"visitors\":12,\"endowed\":0,\"owned_aged\":0,\"kept\":0}]}"
+  }
+ },
+ {
+  "name": "a site with no store of its own has no owned_aged or kept",
+  "label": "good",
+  "cfg": {
+   "endowment": {
+    "owned": "a docs/gel.json with the repo's own frozen baselines",
+    "given_at": "first run, before any signup or payment"
+   }
+  },
+  "ctx": {
+   "now": "2026-12-21T12:00:00Z"
+  },
+  "files": {
+   "docs/endowment.json": "{\"measuredAt\":\"2026-12-20T10:00:00Z\",\"entries\":[{\"event\":\"owned\",\"days\":30,\"visitors\":100,\"endowed\":40}]}"
+  }
+ },
+ {
+  "name": "few aged owned things: kept rate is not judged, even at zero",
+  "label": "good",
+  "cfg": {
+   "endowment": {
+    "owned": "a docs/gel.json with the repo's own frozen baselines",
+    "given_at": "first run, before any signup or payment"
+   }
+  },
+  "ctx": {
+   "now": "2026-12-21T12:00:00Z"
+  },
+  "files": {
+   "docs/endowment.json": "{\"measuredAt\":\"2026-12-20T10:00:00Z\",\"entries\":[{\"event\":\"owned\",\"days\":30,\"visitors\":480,\"endowed\":120,\"owned_aged\":6,\"kept\":0}]}"
+  }
+ },
+ {
+  "name": "shares exactly at the limits pass",
+  "label": "good",
+  "cfg": {
+   "endowment": {
+    "owned": "a docs/gel.json with the repo's own frozen baselines",
+    "given_at": "first run, before any signup or payment"
+   }
+  },
+  "ctx": {
+   "now": "2026-12-21T12:00:00Z"
+  },
+  "files": {
+   "docs/endowment.json": "{\"measuredAt\":\"2026-12-20T10:00:00Z\",\"entries\":[{\"event\":\"owned\",\"days\":30,\"visitors\":100,\"endowed\":10,\"owned_aged\":10,\"kept\":3}]}"
+  }
+ },
+ {
+  "name": "a result file in another place, named in the config",
+  "label": "good",
+  "cfg": {
+   "endowment": {
+    "owned": "a docs/gel.json with the repo's own frozen baselines",
+    "given_at": "first run, before any signup or payment",
+    "result": "docs/own.json"
+   }
+  },
+  "ctx": {
+   "now": "2026-12-21T12:00:00Z"
+  },
+  "files": {
+   "docs/own.json": "{\"measuredAt\":\"2026-12-20T10:00:00Z\",\"entries\":[{\"event\":\"owned\",\"days\":30,\"visitors\":480,\"endowed\":120,\"owned_aged\":40,\"kept\":22}]}"
+  }
+ },
+ {
+  "name": "owned is missing",
+  "label": "bad",
+  "cfg": {
+   "endowment": {
+    "given_at": "first run, before any signup or payment"
+   }
+  },
+  "ctx": {
+   "now": "2026-12-21T12:00:00Z"
+  },
+  "files": {
+   "docs/endowment.json": "{\"measuredAt\":\"2026-12-20T10:00:00Z\",\"entries\":[{\"event\":\"owned\",\"days\":30,\"visitors\":480,\"endowed\":120,\"owned_aged\":40,\"kept\":22}]}"
+  }
+ },
+ {
+  "name": "given_at has only two words",
+  "label": "bad",
+  "cfg": {
+   "endowment": {
+    "owned": "a docs/gel.json with the repo's own frozen baselines",
+    "given_at": "after signup"
+   }
+  },
+  "ctx": {
+   "now": "2026-12-21T12:00:00Z"
+  },
+  "files": {
+   "docs/endowment.json": "{\"measuredAt\":\"2026-12-20T10:00:00Z\",\"entries\":[{\"event\":\"owned\",\"days\":30,\"visitors\":480,\"endowed\":120,\"owned_aged\":40,\"kept\":22}]}"
+  }
+ },
+ {
+  "name": "the result file is missing",
+  "label": "bad",
+  "cfg": {
+   "endowment": {
+    "owned": "a docs/gel.json with the repo's own frozen baselines",
+    "given_at": "first run, before any signup or payment"
+   }
+  },
+  "ctx": {
+   "now": "2026-12-21T12:00:00Z"
+  },
+  "files": {
+   "README.md": "# x\n"
+  }
+ },
+ {
+  "name": "the result file is not JSON",
+  "label": "bad",
+  "cfg": {
+   "endowment": {
+    "owned": "a docs/gel.json with the repo's own frozen baselines",
+    "given_at": "first run, before any signup or payment"
+   }
+  },
+  "ctx": {
+   "now": "2026-12-21T12:00:00Z"
+  },
+  "files": {
+   "docs/endowment.json": "not json {"
+  }
+ },
+ {
+  "name": "the result file has no entries",
+  "label": "bad",
+  "cfg": {
+   "endowment": {
+    "owned": "a docs/gel.json with the repo's own frozen baselines",
+    "given_at": "first run, before any signup or payment"
+   }
+  },
+  "ctx": {
+   "now": "2026-12-21T12:00:00Z"
+  },
+  "files": {
+   "docs/endowment.json": "{\"measuredAt\":\"2026-12-20T10:00:00Z\",\"entries\":[]}"
+  }
+ },
+ {
+  "name": "the result file has no measuredAt date",
+  "label": "bad",
+  "cfg": {
+   "endowment": {
+    "owned": "a docs/gel.json with the repo's own frozen baselines",
+    "given_at": "first run, before any signup or payment"
+   }
+  },
+  "ctx": {
+   "now": "2026-12-21T12:00:00Z"
+  },
+  "files": {
+   "docs/endowment.json": "{\"entries\":[{\"event\":\"owned\",\"days\":30,\"visitors\":480,\"endowed\":120,\"owned_aged\":40,\"kept\":22}]}"
+  }
+ },
+ {
+  "name": "a measurement from 51 days ago is stale",
+  "label": "bad",
+  "cfg": {
+   "endowment": {
+    "owned": "a docs/gel.json with the repo's own frozen baselines",
+    "given_at": "first run, before any signup or payment"
+   }
+  },
+  "ctx": {
+   "now": "2026-12-21T12:00:00Z"
+  },
+  "files": {
+   "docs/endowment.json": "{\"measuredAt\":\"2026-10-31T10:00:00Z\",\"entries\":[{\"event\":\"owned\",\"days\":30,\"visitors\":480,\"endowed\":120,\"owned_aged\":40,\"kept\":22}]}"
+  }
+ },
+ {
+  "name": "endowed larger than visitors",
+  "label": "bad",
+  "cfg": {
+   "endowment": {
+    "owned": "a docs/gel.json with the repo's own frozen baselines",
+    "given_at": "first run, before any signup or payment"
+   }
+  },
+  "ctx": {
+   "now": "2026-12-21T12:00:00Z"
+  },
+  "files": {
+   "docs/endowment.json": "{\"measuredAt\":\"2026-12-20T10:00:00Z\",\"entries\":[{\"event\":\"owned\",\"days\":30,\"visitors\":50,\"endowed\":80,\"owned_aged\":40,\"kept\":22}]}"
+  }
+ },
+ {
+  "name": "kept larger than owned_aged",
+  "label": "bad",
+  "cfg": {
+   "endowment": {
+    "owned": "a docs/gel.json with the repo's own frozen baselines",
+    "given_at": "first run, before any signup or payment"
+   }
+  },
+  "ctx": {
+   "now": "2026-12-21T12:00:00Z"
+  },
+  "files": {
+   "docs/endowment.json": "{\"measuredAt\":\"2026-12-20T10:00:00Z\",\"entries\":[{\"event\":\"owned\",\"days\":30,\"visitors\":480,\"endowed\":120,\"owned_aged\":10,\"kept\":12}]}"
+  }
+ },
+ {
+  "name": "owned_aged without kept",
+  "label": "bad",
+  "cfg": {
+   "endowment": {
+    "owned": "a docs/gel.json with the repo's own frozen baselines",
+    "given_at": "first run, before any signup or payment"
+   }
+  },
+  "ctx": {
+   "now": "2026-12-21T12:00:00Z"
+  },
+  "files": {
+   "docs/endowment.json": "{\"measuredAt\":\"2026-12-20T10:00:00Z\",\"entries\":[{\"event\":\"owned\",\"days\":30,\"visitors\":100,\"endowed\":40,\"owned_aged\":20}]}"
+  }
+ },
+ {
+  "name": "a negative number",
+  "label": "bad",
+  "cfg": {
+   "endowment": {
+    "owned": "a docs/gel.json with the repo's own frozen baselines",
+    "given_at": "first run, before any signup or payment"
+   }
+  },
+  "ctx": {
+   "now": "2026-12-21T12:00:00Z"
+  },
+  "files": {
+   "docs/endowment.json": "{\"measuredAt\":\"2026-12-20T10:00:00Z\",\"entries\":[{\"event\":\"owned\",\"days\":30,\"visitors\":-5,\"endowed\":-1,\"owned_aged\":40,\"kept\":22}]}"
+  }
+ },
+ {
+  "name": "only 4 of 100 visitors got something of their own",
+  "label": "bad",
+  "cfg": {
+   "endowment": {
+    "owned": "a docs/gel.json with the repo's own frozen baselines",
+    "given_at": "first run, before any signup or payment"
+   }
+  },
+  "ctx": {
+   "now": "2026-12-21T12:00:00Z"
+  },
+  "files": {
+   "docs/endowment.json": "{\"measuredAt\":\"2026-12-20T10:00:00Z\",\"entries\":[{\"event\":\"owned\",\"days\":30,\"visitors\":100,\"endowed\":4,\"owned_aged\":40,\"kept\":22}]}"
+  }
+ },
+ {
+  "name": "only 2 of 20 aged owned things are still kept",
+  "label": "bad",
+  "cfg": {
+   "endowment": {
+    "owned": "a docs/gel.json with the repo's own frozen baselines",
+    "given_at": "first run, before any signup or payment"
+   }
+  },
+  "ctx": {
+   "now": "2026-12-21T12:00:00Z"
+  },
+  "files": {
+   "docs/endowment.json": "{\"measuredAt\":\"2026-12-20T10:00:00Z\",\"entries\":[{\"event\":\"owned\",\"days\":30,\"visitors\":480,\"endowed\":120,\"owned_aged\":20,\"kept\":2}]}"
+  }
+ },
+ {
+  "name": "a stricter endowed share set in gel.json is enforced",
+  "label": "bad",
+  "cfg": {
+   "endowment": {
+    "owned": "a docs/gel.json with the repo's own frozen baselines",
+    "given_at": "first run, before any signup or payment",
+    "min_endowed_share": 0.5
+   }
+  },
+  "ctx": {
+   "now": "2026-12-21T12:00:00Z"
+  },
+  "files": {
+   "docs/endowment.json": "{\"measuredAt\":\"2026-12-20T10:00:00Z\",\"entries\":[{\"event\":\"owned\",\"days\":30,\"visitors\":480,\"endowed\":120,\"owned_aged\":40,\"kept\":22}]}"
+  }
+ }
+]

@@ -587,5 +587,100 @@
    "docs/brief.json": "{\n \"what\": {\n  \"value\": 15,\n  \"measuredAt\": \"2026-11-02\",\n  \"source\": \"docs/numbers.md\"\n },\n \"who\": {\n  \"value\": 20,\n  \"measuredAt\": \"2026-11-02\",\n  \"source\": \"docs/numbers.md\"\n },\n \"why\": {\n  \"value\": 8,\n  \"measuredAt\": \"2026-11-02\",\n  \"source\": \"docs/numbers.md\"\n },\n \"how\": {\n  \"value\": 20,\n  \"measuredAt\": \"2026-11-02\",\n  \"source\": \"docs/numbers.md\"\n },\n \"where\": {\n  \"value\": 1000,\n  \"measuredAt\": \"2026-11-02\",\n  \"source\": \"docs/numbers.md\"\n },\n \"when\": {\n  \"value\": 7,\n  \"measuredAt\": \"2026-11-02\",\n  \"source\": \"docs/numbers.md\"\n }\n}\n",
    "docs/numbers.md": "# Numbers\n\nMade up for the e2e suite.\n"
   }
+ },
+ {
+  "id": "endowment-bad",
+  "check": "endowment",
+  "expect": "bad",
+  "real": false,
+  "why": "no repo has measured endowment yet: the analytics endpoint and the first pilots are not live",
+  "recordedAt": "2026-11-22",
+  "cfg": {
+   "endowment": {
+    "owned": "a project file of the user's own",
+    "given_at": "first run, before any signup or payment"
+   }
+  },
+  "files": {
+   "docs/endowment.json": "{\n \"measuredAt\": \"2026-11-22T12:00:00.000Z\",\n \"entries\": [\n  {\n   \"event\": \"owned\",\n   \"days\": 30,\n   \"source\": \"made up for the e2e suite\",\n   \"visitors\": 200,\n   \"endowed\": 4\n  }\n ]\n}\n"
+  }
+ },
+ {
+  "id": "endowment-passed",
+  "check": "endowment",
+  "expect": "passed",
+  "real": false,
+  "why": "no repo has measured endowment yet: the analytics endpoint and the first pilots are not live",
+  "recordedAt": "2026-11-22",
+  "cfg": {
+   "endowment": {
+    "owned": "a project file of the user's own",
+    "given_at": "first run, before any signup or payment"
+   }
+  },
+  "files": {
+   "docs/endowment.json": "{\n \"measuredAt\": \"2026-11-22T12:00:00.000Z\",\n \"entries\": [\n  {\n   \"event\": \"owned\",\n   \"days\": 30,\n   \"source\": \"made up for the e2e suite\",\n   \"visitors\": 12,\n   \"endowed\": 3\n  }\n ]\n}\n"
+  }
+ },
+ {
+  "id": "endowment-good",
+  "check": "endowment",
+  "expect": "good",
+  "real": false,
+  "why": "no repo has measured endowment yet: the analytics endpoint and the first pilots are not live",
+  "recordedAt": "2026-11-22",
+  "cfg": {
+   "endowment": {
+    "owned": "a project file of the user's own",
+    "given_at": "first run, before any signup or payment"
+   }
+  },
+  "files": {
+   "docs/endowment.json": "{\n \"measuredAt\": \"2026-11-22T12:00:00.000Z\",\n \"entries\": [\n  {\n   \"event\": \"owned\",\n   \"days\": 30,\n   \"source\": \"made up for the e2e suite\",\n   \"visitors\": 200,\n   \"endowed\": 40\n  }\n ]\n}\n"
+  }
+ },
+ {
+  "id": "endowment-high",
+  "check": "endowment",
+  "expect": "high",
+  "real": false,
+  "why": "no repo has measured endowment yet: the analytics endpoint and the first pilots are not live",
+  "recordedAt": "2026-11-22",
+  "cfg": {
+   "endowment": {
+    "owned": "a project file of the user's own",
+    "given_at": "first run, before any signup or payment"
+   }
+  },
+  "files": {
+   "docs/endowment.json": "{\n \"measuredAt\": \"2026-11-12T12:00:00.000Z\",\n \"entries\": [\n  {\n   \"event\": \"owned\",\n   \"days\": 30,\n   \"source\": \"made up for the e2e suite\",\n   \"visitors\": 200,\n   \"endowed\": 40,\n   \"owned_aged\": 40,\n   \"kept\": 16\n  }\n ]\n}\n"
+  }
+ },
+ {
+  "id": "endowment-super-high",
+  "check": "endowment",
+  "expect": "super high",
+  "real": false,
+  "why": "no repo has measured endowment yet: the analytics endpoint and the first pilots are not live",
+  "recordedAt": "2026-11-22",
+  "cfg": {
+   "endowment": {
+    "owned": "a project file of the user's own",
+    "given_at": "first run, before any signup or payment"
+   }
+  },
+  "files": {
+   "docs/endowment.json": "{\n \"measuredAt\": \"2026-11-21T12:00:00.000Z\",\n \"entries\": [\n  {\n   \"event\": \"owned\",\n   \"days\": 30,\n   \"source\": \"made up for the e2e suite\",\n   \"visitors\": 200,\n   \"endowed\": 60,\n   \"owned_aged\": 40,\n   \"kept\": 24\n  }\n ]\n}\n"
+  }
+ },
+ {
+  "id": "endowment-no-key",
+  "check": "endowment",
+  "expect": null,
+  "real": false,
+  "why": "no repo has measured endowment yet: the analytics endpoint and the first pilots are not live",
+  "recordedAt": "2026-11-22",
+  "cfg": {},
+  "files": {}
  }
 ]

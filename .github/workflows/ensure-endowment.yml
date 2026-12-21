@@ -1,0 +1,50 @@
+# Daily: every pilot repo in docs/endowment/pilots.json gets the "endowment" block in docs/gel.json and the weekly endowment
+# workflow, one PR on the branch gel/endowment, merged by the merge-green job. A repo that is not ready (old gel pin, endpoint
+# or key missing, event not sent) is tried again the next day. See scripts/endowment-rollout.mjs.
+# Writes with the flisk-gel App token (GEL_APP_ID and GEL_APP_PRIVATE_KEY), or GEL_AUTOFIX_GITHUB_TOKEN while the App is not
+# set up. Kill switch: set the repository variable GEL_PAUSE to 1.
+name: Ensure endowment
+on:
+  # A new pilot or a change to the job runs it at once; the daily run picks up repos that have become ready.
+  push:
+    branches: [main]
+    paths: [docs/endowment/pilots.json, lib/endowment-rollout.mjs, scripts/endowment-rollout.mjs, .github/workflows/ensure-endowment.yml]
+  schedule:
+    - cron: "41 7 * * *"
+  workflow_dispatch:
+    inputs:
+      only:
+        description: Repo names, comma separated (empty for every pilot)
+        default: ""
+      dry_run:
+        description: Report only, open nothing
+        type: boolean
+        default: false
+permissions:
+  contents: read
+concurrency:
+  group: ensure-endowment
+  cancel-in-progress: false
+jobs:
+  endowment:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - name: GEL token
+        id: token
+        uses: ./.github/actions/gel-token
+        with:
+          app-id: ${{ secrets.GEL_APP_ID }}
+          private-key: ${{ secrets.GEL_APP_PRIVATE_KEY }}
+          fallback: ${{ secrets.GEL_AUTOFIX_GITHUB_TOKEN }}
+      - name: Open one endowment PR per ready pilot
+        env:
+          GH_TOKEN: ${{ steps.token.outputs.token }}
+          GEL_BOT_LOGIN: ${{ steps.token.outputs.bot-login }}
+          GEL_PAUSE: ${{ vars.GEL_PAUSE }}
+          ONLY: ${{ inputs.only }}
+          APPLY: ${{ !inputs.dry_run && '--apply' || '' }}
+        run: node scripts/endowment-rollout.mjs ${ONLY:+--only "$ONLY"} $APPLY

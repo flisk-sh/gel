@@ -1,0 +1,41 @@
+# Measures GEL's own endowment (endowment.measure in docs/gel.json: outside repos that use GEL and keep their own
+# docs/gel.json, counted by GitHub code search) every Monday, and publishes it to the endowment branch. It needs no
+# secret but the workflow's own token. The steps are here, not in endowment.yml, because the record of first-seen dates
+# has to be pushed after the result: the result's commit holds only the result and its history.
+name: Endowment measure
+
+on:
+  schedule:
+    - cron: "41 5 * * 1"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: endowment
+  cancel-in-progress: false
+
+jobs:
+  measure:
+    name: Measure endowment
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    permissions:
+      contents: write
+    env:
+      GIT_AUTHOR_NAME: github-actions[bot]
+      GIT_AUTHOR_EMAIL: 41898282+github-actions[bot]@users.noreply.github.com
+      GIT_COMMITTER_NAME: github-actions[bot]
+      GIT_COMMITTER_EMAIL: 41898282+github-actions[bot]@users.noreply.github.com
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      # a missed minimum exits 1 after publishing: the number is still real, and the red run says it missed
+      - name: Measure and publish
+        env:
+          GITHUB_TOKEN: ${{ github.token }}
+        run: node bin/gel.mjs endowment --measure --publish
+      # runs after a red measure too; a measure that could not count wrote no record, so nothing is pushed
+      - name: Keep the first-seen record
+        if: ${{ !cancelled() }}
+        run: node scripts/endowment-github.mjs --publish-record

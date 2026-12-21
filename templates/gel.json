@@ -27,6 +27,7 @@
     "product-brief": "report",
     "ice-score": "report",
     "click-map": "report",
+    "endowment": "report",
     "sonar-patterns": "report",
     "install-ignore-scripts": "report",
     "shell-install-scripts": "report",

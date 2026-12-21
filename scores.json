@@ -286,6 +286,17 @@
   "ok": true
  },
  {
+  "guard": "endowment",
+  "cases": 22,
+  "good": 8,
+  "bad": 14,
+  "recall": 1,
+  "precision": 1,
+  "falseBlocks": 0,
+  "wrong": [],
+  "ok": true
+ },
+ {
   "guard": "input-in-viewport",
   "cases": 11,
   "good": 5,

@@ -8,6 +8,7 @@
     "conflict-markers": "block",
     "shared-ci": "block",
     "north-star": "block",
+    "endowment": "report",
     "sonar-patterns": "report",
     "install-ignore-scripts": "report",
     "shell-install-scripts": "report",
@@ -50,6 +51,11 @@
     "evidence": "docs/north-star/README.md",
     "measure": "node docs/bench/north-star.mjs --work ~/.gel-bench-work",
     "max_age_days": 90
+  },
+  "endowment": {
+    "owned": "a docs/gel.json with the repo's own frozen baselines",
+    "given_at": "first run, before any signup or payment",
+    "measure": "node scripts/endowment-github.mjs"
   },
   "ignore": [
     "**/cases.json"
