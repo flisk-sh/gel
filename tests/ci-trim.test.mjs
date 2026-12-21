@@ -52,6 +52,7 @@ test("a required check from this workflow blocks the skip; one from another work
   const text = flisk(PR, jobs);
   assert.equal(requiredBlocksSkip(["gel / GEL guards", "e2e / e2e (flisk up)"], text), null);
   assert.equal(requiredBlocksSkip([], text), null);
+  assert.match(requiredBlocksSkip(null, text), /cannot be read/);
   assert.match(requiredBlocksSkip(["build-test / Build and test"], text), /Build and test/);
   assert.match(requiredBlocksSkip(["Verify"], text), /Verify/);
   assert.match(requiredBlocksSkip(["code scanning (CodeQL)"], flisk(PR)), /code scanning/);

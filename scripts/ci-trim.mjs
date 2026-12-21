@@ -26,7 +26,11 @@ const required = (repo, base) => {
       if (r.type === "code_scanning") names.push(`code scanning (${(r.parameters?.code_scanning_tools ?? []).map((t) => t.tool).join(", ")})`);
     }
   }
-  catch (e) { if (!notFound(e)) throw e; }
+  catch (e) {
+    // a private repo on the free plan has no rules API (403): its required checks are unknown, so the skip stays out
+    if (/HTTP 403|Upgrade to GitHub Pro/.test(String(e.stderr ?? e.message))) return null;
+    if (!notFound(e)) throw e;
+  }
   try { names.push(...(api(`repos/${repo}/branches/${base}/protection/required_status_checks`).contexts ?? [])); } catch { /* none or not readable */ }
   return [...new Set(names)];
 };
