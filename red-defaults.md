@@ -1,6 +1,6 @@
-# Red default branches (2026-12-21 21:22 UTC)
+# Red default branches (2026-12-21 22:22 UTC)
 
-25 fixed, 6 still red.
+24 fixed, 7 still red.
 
 ## Fixed
 
@@ -28,7 +28,6 @@
 | flisk-sh/flisk-template-launch | Dependabot | 2026-12-20 22:15 | 2026-12-21 00:40 | https://github.com/flisk-sh/flisk-template-launch/pull/30 |
 | flisk-sh/flisk-marketplaces | SonarCloud Code Analysis | 2026-12-20 22:15 | 2026-12-21 00:40 | https://github.com/flisk-sh/flisk-marketplaces/pull/95 |
 | flisk-sh/flisk-model | gel / GEL guards | 2026-12-20 22:15 | 2026-12-21 00:40 | https://github.com/flisk-sh/flisk-model/pull/60 |
-| flisk-sh/fleet | deploy / Deploy, Worker bundle, Test | 2026-12-20 22:37 | 2026-12-21 00:40 | https://github.com/flisk-sh/fleet/pull/226 |
 | flisk-sh/secrets | SonarCloud Code Analysis | 2026-12-20 22:37 | 2026-12-21 00:40 | - |
 | flisk-sh/flisk-ecommerce-example | storefront-build | 2026-12-20 22:15 | 2026-12-20 22:37 | https://github.com/flisk-sh/flisk-ecommerce-example/pull/68 |
 
@@ -42,3 +41,4 @@
 | flisk-sh/homebrew-tap | test (macos-latest) (cancelled) | 2026-12-21 20:42 |
 | flisk-sh/scoop-bucket | publish | 2026-12-21 20:42 |
 | flisk-sh/demos | live (cancelled), SonarCloud Code Analysis (cancelled) | 2026-12-21 21:22 |
+| flisk-sh/fleet | SonarCloud Code Analysis, gel / GEL guards, Test | 2026-12-21 22:22 |
