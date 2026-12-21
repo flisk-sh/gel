@@ -1,39 +1,6 @@
 {
-  "at": "2026-12-21T13:21:29.764Z",
-  "red": [
-    {
-      "repo": "flisk-sh/readme-score",
-      "branch": "main",
-      "private": false,
-      "failing": [
-        "gel / GEL guards (cancelled)"
-      ]
-    },
-    {
-      "repo": "flisk-sh/chat",
-      "branch": "main",
-      "private": false,
-      "failing": [
-        "measure / Measure north star"
-      ]
-    },
-    {
-      "repo": "flisk-sh/traces",
-      "branch": "main",
-      "private": false,
-      "failing": [
-        "deploy / Deploy"
-      ]
-    },
-    {
-      "repo": "flisk-sh/flisk-cli",
-      "branch": "main",
-      "private": false,
-      "failing": [
-        "Update fork CI approval notice (cancelled)"
-      ]
-    }
-  ],
+  "at": "2026-12-21T14:32:35.011Z",
+  "red": [],
   "blocked": [],
   "sonar": [],
   "history": {
@@ -203,7 +170,9 @@
       "since": "2026-12-21T13:21:29.764Z",
       "failing": [
         "measure / Measure north star"
-      ]
+      ],
+      "fixedAt": "2026-12-21T14:32:35.011Z",
+      "pr": "https://github.com/flisk-sh/chat/pull/1068"
     },
     "flisk-sh/md2html": {
       "since": "2026-12-21T01:08:46.531Z",
@@ -234,19 +203,25 @@
       "since": "2026-12-21T13:21:29.764Z",
       "failing": [
         "gel / GEL guards (cancelled)"
-      ]
+      ],
+      "fixedAt": "2026-12-21T14:32:35.011Z",
+      "pr": "https://github.com/flisk-sh/readme-score/pull/137"
     },
     "flisk-sh/traces": {
       "since": "2026-12-21T13:21:29.764Z",
       "failing": [
         "deploy / Deploy"
-      ]
+      ],
+      "fixedAt": "2026-12-21T14:32:35.011Z",
+      "pr": "https://github.com/flisk-sh/traces/pull/58"
     },
     "flisk-sh/flisk-cli": {
       "since": "2026-12-21T13:21:29.764Z",
       "failing": [
         "Update fork CI approval notice (cancelled)"
-      ]
+      ],
+      "fixedAt": "2026-12-21T14:32:35.011Z",
+      "pr": "https://github.com/flisk-sh/flisk-cli/pull/1168"
     }
   }
 }
