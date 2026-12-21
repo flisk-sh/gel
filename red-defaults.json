@@ -1,12 +1,20 @@
 {
-  "at": "2026-12-21T18:18:25.675Z",
+  "at": "2026-12-21T20:42:07.846Z",
   "red": [
     {
-      "repo": "flisk-sh/run-my-agents",
+      "repo": "flisk-sh/homebrew-tap",
       "branch": "main",
       "private": false,
       "failing": [
-        "Mac app compiles (cancelled)"
+        "test (macos-latest) (cancelled)"
+      ]
+    },
+    {
+      "repo": "flisk-sh/scoop-bucket",
+      "branch": "main",
+      "private": false,
+      "failing": [
+        "publish"
       ]
     },
     {
@@ -22,8 +30,16 @@
       "branch": "main",
       "private": false,
       "failing": [
-        "release-candidate",
-        "release-candidate / resource-types / rattle"
+        "PR bot (cancelled)",
+        "Release binary tag parity"
+      ]
+    },
+    {
+      "repo": "flisk-sh/releases",
+      "branch": "main",
+      "private": false,
+      "failing": [
+        "notify"
       ]
     }
   ],
@@ -106,7 +122,9 @@
       "since": "2026-12-21T18:18:25.675Z",
       "failing": [
         "Mac app compiles (cancelled)"
-      ]
+      ],
+      "fixedAt": "2026-12-21T20:42:07.846Z",
+      "pr": "https://github.com/flisk-sh/run-my-agents/pull/507"
     },
     "flisk-sh/host": {
       "since": "2026-12-20T22:15:43.582Z",
@@ -242,8 +260,26 @@
     "flisk-sh/flisk-cli": {
       "since": "2026-12-21T18:18:25.675Z",
       "failing": [
-        "release-candidate",
-        "release-candidate / resource-types / rattle"
+        "PR bot (cancelled)",
+        "Release binary tag parity"
+      ]
+    },
+    "flisk-sh/releases": {
+      "since": "2026-12-21T20:42:07.846Z",
+      "failing": [
+        "notify"
+      ]
+    },
+    "flisk-sh/homebrew-tap": {
+      "since": "2026-12-21T20:42:07.846Z",
+      "failing": [
+        "test (macos-latest) (cancelled)"
+      ]
+    },
+    "flisk-sh/scoop-bucket": {
+      "since": "2026-12-21T20:42:07.846Z",
+      "failing": [
+        "publish"
       ]
     }
   }
