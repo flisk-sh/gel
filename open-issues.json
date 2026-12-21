@@ -1,5 +1,5 @@
 {
-  "at": "2026-12-21T19:11:45.626Z",
+  "at": "2026-12-21T19:20:16.147Z",
   "repos": [
     {
       "repo": "flisk-sh/code",
@@ -1100,8 +1100,8 @@
     {
       "repo": "flisk-sh/chat",
       "branch": "main",
-      "open": 144,
-      "taken": 1,
+      "open": 143,
+      "taken": 0,
       "hunts": [],
       "queue": [
         {
@@ -7416,6 +7416,42 @@
           "priority": 2,
           "author": "odykyi",
           "created": "2026-11-14"
+        }
+      ]
+    },
+    {
+      "repo": "flisk-sh/helpdock",
+      "branch": "main",
+      "open": 2,
+      "taken": 0,
+      "hunts": [],
+      "queue": [
+        {
+          "number": 31,
+          "title": "helpdock.flisk.si redirects to flisk.sh instead of serving Helpdock",
+          "labels": [
+            "bug",
+            "documentation",
+            "enhancement",
+            "good first issue",
+            "help wanted",
+            "area: deploy",
+            "area: docs",
+            "journey: landing-page",
+            "priority: P2",
+            "infrastructure",
+            "user-experience",
+            "quality",
+            "seo",
+            "cloudflare",
+            "tech: cloudflare-workers",
+            "difficulty: easy",
+            "frontend",
+            "javascript"
+          ],
+          "priority": 2,
+          "author": "odykyi",
+          "created": "2026-11-15"
         }
       ]
     },
