@@ -84,22 +84,24 @@ for (const [repo, groups] of byRepo) {
     for (const g of groups.filter((x) => x.kind !== "manifest")) {
       const cwd = join(dir, g.dir), file = join(dir, g.lockPath), gem = g.kind === "gemlock";
       const before = readFileSync(file, "utf8");
+      let after; // the lockfile once the update ran: read in both branches, used after them
       if (gem) {
         try { bundleLock(cwd, [...g.packages.keys()]); }
         catch (e) { for (const n of g.packages.keys()) { tally.blocked++; console.log(`block ${repo} ${n} ${g.lockPath}: bundle lock could not update it (${firstLine(e)})`); } continue; }
+        after = readFileSync(file, "utf8");
       } else {
         execFileSync(NPM, ["update", ...g.packages.keys(), "--package-lock-only", "--ignore-scripts", "--no-audit", "--no-fund"], { cwd, stdio: ["ignore", "pipe", "pipe"] });
-        let after = readFileSync(join(cwd, "package-lock.json"), "utf8");
-        let left = stillVulnerable(JSON.parse(after), g.packages);
+        after = readFileSync(file, "utf8");
+        let held = stillVulnerable(JSON.parse(after), g.packages);
         // a parent's own range can hold the child (socket.io 4.7 pins engine.io ~6.5): move the parents too, still within the manifest's ranges
-        for (let depth = 0; left.length && depth < 3; depth++) {
-          const parents = parentsHolding(JSON.parse(after), left);
+        for (let depth = 0; held.length && depth < 3; depth++) {
+          const parents = parentsHolding(JSON.parse(after), held);
           if (!parents.length) break;
           execFileSync(NPM, ["update", ...g.packages.keys(), ...parents, "--package-lock-only", "--ignore-scripts", "--no-audit", "--no-fund"], { cwd, stdio: ["ignore", "pipe", "pipe"] });
-          const next = readFileSync(join(cwd, "package-lock.json"), "utf8");
+          const next = readFileSync(file, "utf8");
           if (next === after) break;
           after = next;
-          left = stillVulnerable(JSON.parse(after), g.packages);
+          held = stillVulnerable(JSON.parse(after), g.packages);
         }
       }
       const left = gem ? stillVulnerableGems(after, g.packages) : stillVulnerable(JSON.parse(after), g.packages);
