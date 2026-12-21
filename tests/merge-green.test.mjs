@@ -74,5 +74,9 @@ test("GEL's fleet pull requests merge when green, secrets and old ones included;
   assert.equal(ask({ pr: fleet, runs: [run("test", "success"), run("pin check", "failure")] }).verdict, "skip");
   assert.equal(ask({ pr: { ...fleet, labels: [{ name: "hold" }] } }).verdict, "skip");
   assert.equal(ask({ pr: { ...fleet, isCrossRepository: true } }).verdict, "skip");
+  // no 10-minute settle for them, unlike agent pull requests
+  const fresh = [{ committedDate: "2027-01-02T11:55:00Z" }];
+  assert.equal(ask({ pr: { ...fleet, createdAt: "2027-01-02T11:55:00Z", commits: fresh } }).verdict, "merge");
+  assert.equal(ask({ pr: { ...pr, commits: fresh } }).verdict, "wait");
   for (const headRefName of ["gel/fix-crawl-trap", "gel/add-guards", "gel/other"]) assert.equal(ask({ pr: { ...pr, headRefName } }).verdict, "skip", headRefName);
 });
