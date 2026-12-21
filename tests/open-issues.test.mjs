@@ -62,3 +62,14 @@ test("retry runs again after a 502, stops on a 404 and gives up after the last t
   assert.throws(() => retry(() => { n++; throw Object.assign(new Error("x"), { stderr: "HTTP 503" }); }, { tries: 3, wait: () => {} }));
   assert.equal(n, 3);
 });
+
+import { setAside, GAVE_UP } from "../lib/open-issues.mjs";
+
+test("an issue an agent gave up on makes room for the next one, and only enough comments are read to fill the queue", () => {
+  const read = [];
+  const commentsOf = (n) => { read.push(n); return n === 1 || n === 3 ? [{ body: `no free way to run it ${GAVE_UP}` }] : [{ body: "me too" }]; };
+  const { work, aside } = setAside(queue([1, 2, 3, 4, 5, 6].map((n) => issue(n))), commentsOf, 3);
+  assert.deepEqual(work.map((i) => i.number), [2, 4, 5]);
+  assert.equal(aside, 2);
+  assert.deepEqual(read, [1, 2, 3, 4, 5]);
+});
