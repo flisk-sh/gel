@@ -1,55 +1,13 @@
 {
-  "at": "2026-12-21T10:11:45.323Z",
+  "at": "2026-12-21T11:17:12.859Z",
   "repos": [
     {
       "repo": "flisk-sh/code",
       "branch": "main",
-      "open": 219,
+      "open": 216,
       "taken": 0,
       "hunts": [],
       "queue": [
-        {
-          "number": 258,
-          "title": "Factory: Stop on a finished run rewrites it to \"stopped\" and sends a stop notice",
-          "labels": [
-            "bug",
-            "dogfood",
-            "has-repro",
-            "priority: P2"
-          ],
-          "priority": 2,
-          "author": "odykyi",
-          "created": "2026-12-15"
-        },
-        {
-          "number": 259,
-          "title": "Factory: two goals are both accepted for one project; the second only fails later at plan",
-          "labels": [
-            "bug",
-            "dogfood",
-            "has-repro",
-            "priority: P2"
-          ],
-          "priority": 2,
-          "author": "odykyi",
-          "created": "2026-12-15"
-        },
-        {
-          "number": 261,
-          "title": "Quickstart says no install step and 0 failures, but bun test fails on a fresh clone until bun install",
-          "labels": [
-            "bug",
-            "dogfood",
-            "has-repro",
-            "docs-mismatch",
-            "priority: P2",
-            "area: docs",
-            "first-run"
-          ],
-          "priority": 2,
-          "author": "odykyi",
-          "created": "2026-12-15"
-        },
         {
           "number": 262,
           "title": "README says the launcher opens nothing by default; it opens the browser and spends the one-time link",
@@ -275,6 +233,45 @@
           "priority": 2,
           "author": "odykyi",
           "created": "2026-12-16"
+        },
+        {
+          "number": 295,
+          "title": "validateCommand denies shells but allows rg --pre, fd -x, tar --checkpoint-action, ssh ProxyCommand, npm exec and 50 more code runners",
+          "labels": [
+            "bug",
+            "dogfood",
+            "has-repro",
+            "priority: P2"
+          ],
+          "priority": 2,
+          "author": "odykyi",
+          "created": "2026-12-16"
+        },
+        {
+          "number": 296,
+          "title": "Autopilot runs destructive commands (force push, terraform destroy, recursive delete, kubectl delete) without asking",
+          "labels": [
+            "enhancement",
+            "dogfood",
+            "needs-decision",
+            "priority: P2"
+          ],
+          "priority": 2,
+          "author": "odykyi",
+          "created": "2026-12-16"
+        },
+        {
+          "number": 297,
+          "title": "Undo journal stores a full base64 copy of the file on every edit: 267 MB for a 2 MB file edited 100 times, no size cap",
+          "labels": [
+            "bug",
+            "dogfood",
+            "has-repro",
+            "priority: P2"
+          ],
+          "priority": 2,
+          "author": "odykyi",
+          "created": "2026-12-16"
         }
       ]
     },
@@ -282,7 +279,7 @@
       "repo": "flisk-sh/browser",
       "branch": "initial",
       "open": 179,
-      "taken": 0,
+      "taken": 1,
       "hunts": [],
       "queue": [
         {
@@ -299,49 +296,6 @@
             "journey: agents",
             "priority: P1",
             "performance",
-            "area: perf",
-            "needs: mac test",
-            "size: M"
-          ],
-          "priority": 1,
-          "author": "odykyi",
-          "created": "2026-12-11"
-        },
-        {
-          "number": 141,
-          "title": "perf: imported Chromium extensions (up to 50 × 200 MB) are sized and copied on the main thread",
-          "labels": [
-            "bug",
-            "good first issue",
-            "difficulty: easy",
-            "dogfood",
-            "tech: swift",
-            "area: macos",
-            "priority: P1",
-            "performance",
-            "area: perf",
-            "needs: mac test",
-            "size: S"
-          ],
-          "priority": 1,
-          "author": "odykyi",
-          "created": "2026-12-11"
-        },
-        {
-          "number": 202,
-          "title": "perf: a blank new tab (⌘T) eagerly creates a full WKWebView with six user scripts before there is anything to show",
-          "labels": [
-            "bug",
-            "good first issue",
-            "difficulty: medium",
-            "dogfood",
-            "tech: swift",
-            "area: macos",
-            "tech: webkit",
-            "journey: agents",
-            "priority: P1",
-            "performance",
-            "area: passkeys",
             "area: perf",
             "needs: mac test",
             "size: M"
@@ -701,38 +655,57 @@
           "priority": 2,
           "author": "odykyi",
           "created": "2026-12-11"
+        },
+        {
+          "number": 117,
+          "title": "perf: sidebar builds a new RowCell for every row on each reloadSidebar, with no view reuse",
+          "labels": [
+            "bug",
+            "good first issue",
+            "difficulty: medium",
+            "priority: P2",
+            "dogfood",
+            "tech: swift",
+            "area: macos",
+            "tech: appkit",
+            "performance",
+            "area: perf",
+            "needs: mac test",
+            "size: M"
+          ],
+          "priority": 2,
+          "author": "odykyi",
+          "created": "2026-12-11"
+        },
+        {
+          "number": 118,
+          "title": "perf: ⌘K palette rebuilds every item and reloads the whole table on each keystroke",
+          "labels": [
+            "bug",
+            "good first issue",
+            "difficulty: medium",
+            "priority: P2",
+            "dogfood",
+            "tech: swift",
+            "area: macos",
+            "performance",
+            "area: perf",
+            "needs: mac test",
+            "size: M"
+          ],
+          "priority": 2,
+          "author": "odykyi",
+          "created": "2026-12-11"
         }
       ]
     },
     {
       "repo": "flisk-sh/flisk-cli",
       "branch": "main",
-      "open": 170,
+      "open": 169,
       "taken": 0,
       "hunts": [],
       "queue": [
-        {
-          "number": 884,
-          "title": "perf: flisk up pulls every Docker Model Runner model with a blocking sync spawn on each run, one model at a time, with no check for a local copy",
-          "labels": [
-            "bug",
-            "good first issue",
-            "performance",
-            "area: cli",
-            "tech: typescript",
-            "tech: docker",
-            "dogfood",
-            "root-cause-known",
-            "needs-test",
-            "tdd",
-            "difficulty: easy",
-            "quality: reliability",
-            "priority: P1"
-          ],
-          "priority": 1,
-          "author": "odykyi",
-          "created": "2026-12-12"
-        },
         {
           "number": 993,
           "title": "install-deps.sh passes unsupported --concurrent-tasks to bun install: bun 1.3.x installs a stray package \"4\", bun 1.4.x exits 1",
@@ -1106,6 +1079,28 @@
           "priority": 2,
           "author": "odykyi",
           "created": "2026-12-12"
+        },
+        {
+          "number": 869,
+          "title": "perf: Tilt readiness poll runs `docker ps` and `docker inspect` for every unhealthy resource on every 2 s tick",
+          "labels": [
+            "bug",
+            "good first issue",
+            "performance",
+            "area: cli",
+            "tech: typescript",
+            "tech: docker",
+            "dogfood",
+            "root-cause-known",
+            "needs-test",
+            "tdd",
+            "difficulty: medium",
+            "quality: reliability",
+            "priority: P2"
+          ],
+          "priority": 2,
+          "author": "odykyi",
+          "created": "2026-12-12"
         }
       ]
     },
@@ -1132,42 +1127,6 @@
           "priority": 1,
           "author": "odykyi",
           "created": "2026-12-04"
-        },
-        {
-          "number": 347,
-          "title": "Home page parity with /classic: tracking + render-every-event test",
-          "labels": [
-            "enhancement",
-            "area: frontend",
-            "priority: P2",
-            "consistency",
-            "ready-for-agent"
-          ],
-          "priority": 2,
-          "author": "odykyi",
-          "created": "2026-11-22"
-        },
-        {
-          "number": 678,
-          "title": "fix(budget): running out of the 8 steps discards the 3 files already written; a trivial click-counter prompt hit it in 1 of 3 runs",
-          "labels": [
-            "bug",
-            "help wanted",
-            "area: frontend",
-            "priority: P2",
-            "journey: first-visit",
-            "quality",
-            "user-experience",
-            "area: runtime",
-            "agents",
-            "reliability",
-            "needs-triage",
-            "ready-for-agent",
-            "area: limits"
-          ],
-          "priority": 2,
-          "author": "odykyi",
-          "created": "2026-11-30"
         },
         {
           "number": 689,
@@ -1494,6 +1453,46 @@
             "a11y",
             "i18n",
             "area: i18n"
+          ],
+          "priority": 2,
+          "author": "odykyi",
+          "created": "2026-12-01"
+        },
+        {
+          "number": 747,
+          "title": "perf(pages): published pages inline the same 64,599-character Inter font as base64: 94% of a 75.6 KB bakery page, only 30% smaller with brotli, never shared in cache",
+          "labels": [
+            "enhancement",
+            "help wanted",
+            "performance",
+            "difficulty: medium",
+            "caching",
+            "resource-usage",
+            "priority: P2",
+            "quality",
+            "latency",
+            "user-experience",
+            "tech: html",
+            "area: pages"
+          ],
+          "priority": 2,
+          "author": "odykyi",
+          "created": "2026-12-01"
+        },
+        {
+          "number": 751,
+          "title": "fix(pages): requested contact/signup form is not generated (0 forms, 0 inputs on 2 of 2 pages)",
+          "labels": [
+            "bug",
+            "enhancement",
+            "help wanted",
+            "difficulty: medium",
+            "priority: P2",
+            "quality",
+            "user-experience",
+            "consistency",
+            "tech: html",
+            "area: pages"
           ],
           "priority": 2,
           "author": "odykyi",
