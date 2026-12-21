@@ -229,6 +229,8 @@ test("the pin bump job moves the caller this job wrote, so nobody has to", () =>
     ["^api repos/flisk-sh/gel/releases", []],
     ["^api repos/flisk-sh/gel/compare/", { status: "ahead" }],
     ["^api repos/flisk-sh/gel/contents/lib/config.mjs", content("export const INPUT_ENV = {};")],
+    ["^api repos/flisk-sh/gel/git/trees/c+\\?recursive=1", { tree: [] }],
+    ["^api repos/flisk-sh/chat/git/trees/main\\?recursive=1", { tree: [] }],
     ["^api user$", { login: "bot", id: 1 }],
     ["^repo list", [{ name: "chat", defaultBranchRef: { name: "main" } }]],
     [`^api repos/flisk-sh/chat/contents/${GEL_CI}`, content(gelYml.replaceAll("b".repeat(40), NEW).replaceAll(REF, NEW))],
