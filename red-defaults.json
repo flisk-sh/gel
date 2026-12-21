@@ -1,6 +1,14 @@
 {
-  "at": "2026-12-21T01:08:46.531Z",
+  "at": "2026-12-21T01:18:19.544Z",
   "red": [
+    {
+      "repo": "flisk-sh/fliskos",
+      "branch": "main",
+      "private": false,
+      "failing": [
+        "release-gate / Release gate"
+      ]
+    },
     {
       "repo": "flisk-sh/md2html",
       "branch": "main",
@@ -49,14 +57,6 @@
       "failing": [
         "SonarCloud Code Analysis"
       ]
-    },
-    {
-      "repo": "flisk-sh/code",
-      "branch": "main",
-      "private": false,
-      "failing": [
-        "SonarCloud Code Analysis"
-      ]
     }
   ],
   "blocked": [
@@ -64,6 +64,62 @@
       "repo": "flisk-sh/flisk-extension-dist",
       "checks": [
         "build-test / Build and test"
+      ]
+    }
+  ],
+  "sonar": [
+    {
+      "repo": "flisk-sh/platform",
+      "checks": [
+        "SonarCloud Code Analysis"
+      ]
+    },
+    {
+      "repo": "flisk-sh/flisk-extension-bundles",
+      "checks": [
+        "SonarCloud Code Analysis"
+      ]
+    },
+    {
+      "repo": "flisk-sh/flisk-cli-extensions",
+      "checks": [
+        "SonarCloud Code Analysis"
+      ]
+    },
+    {
+      "repo": "flisk-sh/flisk-demo-worker",
+      "checks": [
+        "SonarCloud Code Analysis"
+      ]
+    },
+    {
+      "repo": "flisk-sh/total-vibe-coding",
+      "checks": [
+        "SonarCloud Code Analysis"
+      ]
+    },
+    {
+      "repo": "flisk-sh/flisk-video-factory",
+      "checks": [
+        "SonarCloud Code Analysis"
+      ]
+    },
+    {
+      "repo": "flisk-sh/quizbuilder-flisk",
+      "checks": [
+        "SonarCloud Code Analysis"
+      ]
+    },
+    {
+      "repo": "flisk-sh/flisk-themes",
+      "checks": [
+        "SonarCloud Code Analysis"
+      ]
+    },
+    {
+      "repo": "flisk-sh/businesses",
+      "checks": [
+        "SonarCloud Code Analysis"
       ]
     }
   ],
@@ -85,12 +141,10 @@
       "pr": "https://github.com/flisk-sh/flisk-ecommerce-example/pull/68"
     },
     "flisk-sh/fliskos": {
-      "since": "2026-12-20T22:15:43.582Z",
+      "since": "2026-12-21T01:18:19.544Z",
       "failing": [
         "release-gate / Release gate"
-      ],
-      "fixedAt": "2026-12-21T01:08:46.531Z",
-      "pr": "https://github.com/flisk-sh/fliskos/pull/241"
+      ]
     },
     "flisk-sh/flisk-service-definitions": {
       "since": "2026-12-20T22:15:43.582Z",
@@ -164,7 +218,9 @@
       "failing": [
         "SonarCloud Code Analysis",
         "deploy / Deploy"
-      ]
+      ],
+      "fixedAt": "2026-12-21T01:18:19.544Z",
+      "pr": "https://github.com/flisk-sh/bot/pull/61"
     },
     "flisk-sh/failedci2claude": {
       "since": "2026-12-20T22:15:43.582Z",
