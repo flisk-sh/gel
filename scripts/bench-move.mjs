@@ -31,7 +31,7 @@ const GH = process.env.GH_BIN || ["/usr/bin/gh", "/usr/local/bin/gh", "/opt/home
 const fetchTree = (repo, ref) => {
   const dir = mkdtempSync(join(tmpdir(), "gel-bench-move-"));
   const tgz = execFileSync(GH, ["api", `repos/${repo}/tarball/${ref}`], { maxBuffer: 1 << 30 });
-  execFileSync("tar", ["-xz", "-C", dir, "--strip-components=1"], { input: tgz, maxBuffer: 1 << 26 });
+  execFileSync("/usr/bin/tar", ["-xz", "-C", dir, "--strip-components=1"], { input: tgz, maxBuffer: 1 << 26 });
   return dir;
 };
 const walk = (root, dir = root) => readdirSync(dir, { withFileTypes: true }).flatMap((d) => {
