@@ -42,3 +42,7 @@ Endowed visitors divided by visitors in the window: how many got something of th
 
 **Kept rate**:
 Owned things still alive or used, divided by owned things made at least `kept_after_days` ago. The product counts it from its own store.
+
+**Fleet**:
+The flisk-sh product at fleet.flisk.si (repo flisk-sh/fleet): one API that starts agent pods on the cheapest sandbox provider the user has a key for.
+_Avoid_: for GEL's org-wide jobs (the `Fleet` workflow, the `gel/fleet` branch, `FLEET` in `lib/merge-green.mjs`), which only share the word. Say "fleet job" or "fleet branch" for those, never "Fleet" alone.
