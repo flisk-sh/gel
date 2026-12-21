@@ -1,39 +1,6 @@
 {
-  "at": "2026-12-21T11:31:29.050Z",
-  "red": [
-    {
-      "repo": "flisk-sh/flisk-tools",
-      "branch": "main",
-      "private": false,
-      "failing": [
-        "SonarCloud Code Analysis"
-      ]
-    },
-    {
-      "repo": "flisk-sh/chat",
-      "branch": "main",
-      "private": false,
-      "failing": [
-        "test"
-      ]
-    },
-    {
-      "repo": "flisk-sh/host",
-      "branch": "main",
-      "private": false,
-      "failing": [
-        "SonarCloud Code Analysis"
-      ]
-    },
-    {
-      "repo": "flisk-sh/code",
-      "branch": "main",
-      "private": false,
-      "failing": [
-        "SonarCloud Code Analysis"
-      ]
-    }
-  ],
+  "at": "2026-12-21T12:28:18.369Z",
+  "red": [],
   "blocked": [],
   "sonar": [],
   "history": {
@@ -97,7 +64,9 @@
       "since": "2026-12-20T22:15:43.582Z",
       "failing": [
         "SonarCloud Code Analysis"
-      ]
+      ],
+      "fixedAt": "2026-12-21T12:28:18.369Z",
+      "pr": "https://github.com/flisk-sh/flisk-tools/pull/147"
     },
     "flisk-sh/flisk-model": {
       "since": "2026-12-20T22:15:43.582Z",
@@ -122,7 +91,9 @@
       "since": "2026-12-20T22:15:43.582Z",
       "failing": [
         "SonarCloud Code Analysis"
-      ]
+      ],
+      "fixedAt": "2026-12-21T12:28:18.369Z",
+      "pr": "https://github.com/flisk-sh/host/pull/169"
     },
     "flisk-sh/gel": {
       "since": "2026-12-20T22:37:12.938Z",
@@ -174,7 +145,8 @@
     "flisk-sh/code": {
       "since": "2026-12-20T22:15:43.582Z",
       "failing": [
-        "SonarCloud Code Analysis"
+        "SonarCloud Code Analysis",
+        "lint"
       ]
     },
     "flisk-sh/fleet": {
@@ -198,7 +170,9 @@
       "since": "2026-12-21T11:31:29.050Z",
       "failing": [
         "test"
-      ]
+      ],
+      "fixedAt": "2026-12-21T12:28:18.369Z",
+      "pr": "https://github.com/flisk-sh/chat/pull/1059"
     },
     "flisk-sh/md2html": {
       "since": "2026-12-21T01:08:46.531Z",
