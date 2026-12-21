@@ -1,11 +1,13 @@
-# Red default branches (2026-12-21 09:59 UTC)
+# Red default branches (2026-12-21 11:23 UTC)
 
-18 fixed, 6 still red.
+20 fixed, 4 still red.
 
 ## Fixed
 
 | Repository | Was failing | Red since | Fixed | Pull request |
 |---|---|---|---|---|
+| flisk-sh/fliskos | Mac app (cancelled) | 2026-12-21 09:59 | 2026-12-21 11:23 | https://github.com/flisk-sh/fliskos/pull/242 |
+| flisk-sh/studio | Dependabot | 2026-12-21 09:45 | 2026-12-21 11:23 | https://github.com/flisk-sh/studio/pull/72 |
 | flisk-sh/pages | SonarCloud Code Analysis | 2026-12-20 22:15 | 2026-12-21 07:28 | https://github.com/flisk-sh/pages/pull/371 |
 | flisk-sh/cogito | SonarCloud Code Analysis | 2026-12-20 22:15 | 2026-12-21 07:28 | https://github.com/flisk-sh/cogito/pull/21 |
 | flisk-sh/connectors | SonarCloud Code Analysis | 2026-12-20 22:15 | 2026-12-21 07:28 | https://github.com/flisk-sh/connectors/pull/332 |
@@ -32,6 +34,4 @@
 | flisk-sh/flisk-tools | SonarCloud Code Analysis | 2026-12-20 22:15 |
 | flisk-sh/host | SonarCloud Code Analysis | 2026-12-20 22:15 |
 | flisk-sh/code | SonarCloud Code Analysis | 2026-12-20 22:15 |
-| flisk-sh/gel | watch (cancelled), SonarCloud Code Analysis | 2026-12-20 22:37 |
-| flisk-sh/studio | Dependabot | 2026-12-21 09:45 |
-| flisk-sh/fliskos | Mac app (cancelled) | 2026-12-21 09:59 |
+| flisk-sh/gel | Measure endowment | 2026-12-20 22:37 |
