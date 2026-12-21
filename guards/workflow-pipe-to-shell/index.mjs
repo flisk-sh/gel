@@ -20,7 +20,8 @@ export function hitsFor(file, text) {
   for (let i = 0; i < lines.length; i++) {
     const start = i;
     let cmd = lines[i];
-    while (/\\\s*$/.test(cmd) && i + 1 < lines.length) cmd = cmd.replace(/\\\s*$/, " ") + lines[++i];
+    // a `\` at the end of the line continues the command (no regex: `\\\s*$` backtracks)
+    while (cmd.trimEnd().endsWith("\\") && i + 1 < lines.length) cmd = cmd.trimEnd().slice(0, -1) + " " + lines[++i];
     if (/^\s*#/.test(cmd) || /NOSONAR/.test(cmd)) continue;
     const line = cmd.replace(/\s+#.*$/, "");
     if (PIPED.test(line) || SUBST.test(line)) out.push({ file, line: start + 1, message: "a downloaded script runs without a check: download it to a file, verify its checksum or signature, then run it (S8482)" });
