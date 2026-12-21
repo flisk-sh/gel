@@ -57,3 +57,15 @@ test("a job GitHub never started because of billing is blocked, not red", () => 
 test("the report names the repositories blocked by billing", () => {
   assert.match(reportMarkdown({}, "2026-12-20T14:00:00Z", [{ repo: "o/x", checks: ["build-test"] }]), /Blocked by GitHub billing[\s\S]*o\/x: build-test/);
 });
+
+import { sonarBlocked } from "../lib/red-defaults.mjs";
+
+test("a cancelled or failed SonarCloud analysis of a private repository is reported, not handed to the fixer", () => {
+  const sonar = (conclusion) => run("SonarCloud Code Analysis", conclusion, { app: { slug: "sonarqubecloud" } });
+  for (const c of ["cancelled", "failure"]) assert.deepEqual(sonarBlocked([sonar(c)], { isPrivate: true }), ["SonarCloud Code Analysis"]);
+  assert.deepEqual(sonarBlocked([sonar("success")], { isPrivate: true }), []);
+  assert.deepEqual(sonarBlocked([sonar("failure")], { isPrivate: false }), []);
+  const md = reportMarkdown({}, "2026-12-20T14:00:00Z", [], [{ repo: "o/p", checks: ["SonarCloud Code Analysis"] }]);
+  assert.match(md, /0 still red, 1 red from the SonarCloud plan/);
+  assert.match(md, /o\/p: SonarCloud Code Analysis/);
+});

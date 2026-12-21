@@ -7,7 +7,7 @@
 name: Red default branches
 on:
   schedule:
-    - cron: "50 */3 * * *"
+    - cron: "50 * * * *"
   workflow_dispatch:
 permissions:
   contents: read
