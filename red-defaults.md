@@ -1,28 +1,11 @@
-# Red default branches (2026-12-21 09:45 UTC)
+# Red default branches (2026-12-21 09:59 UTC)
 
-19 fixed, 5 still red, 9 red from the SonarCloud plan.
-
-## Blocked by GitHub billing (only the account owner can clear this: no code change helps)
-
-- flisk-sh/flisk-extension-dist: build-test / Build and test
-
-## Red from the SonarCloud plan (private repositories: no pull request can clear these)
-
-- flisk-sh/platform: SonarCloud Code Analysis
-- flisk-sh/flisk-extension-bundles: SonarCloud Code Analysis
-- flisk-sh/flisk-cli-extensions: SonarCloud Code Analysis
-- flisk-sh/flisk-demo-worker: SonarCloud Code Analysis
-- flisk-sh/total-vibe-coding: SonarCloud Code Analysis
-- flisk-sh/flisk-video-factory: SonarCloud Code Analysis
-- flisk-sh/quizbuilder-flisk: SonarCloud Code Analysis
-- flisk-sh/flisk-themes: SonarCloud Code Analysis
-- flisk-sh/businesses: SonarCloud Code Analysis
+18 fixed, 6 still red.
 
 ## Fixed
 
 | Repository | Was failing | Red since | Fixed | Pull request |
 |---|---|---|---|---|
-| flisk-sh/fliskos | release-gate / Release gate | 2026-12-21 01:18 | 2026-12-21 07:28 | https://github.com/flisk-sh/fliskos/pull/242 |
 | flisk-sh/pages | SonarCloud Code Analysis | 2026-12-20 22:15 | 2026-12-21 07:28 | https://github.com/flisk-sh/pages/pull/371 |
 | flisk-sh/cogito | SonarCloud Code Analysis | 2026-12-20 22:15 | 2026-12-21 07:28 | https://github.com/flisk-sh/cogito/pull/21 |
 | flisk-sh/connectors | SonarCloud Code Analysis | 2026-12-20 22:15 | 2026-12-21 07:28 | https://github.com/flisk-sh/connectors/pull/332 |
@@ -49,5 +32,6 @@
 | flisk-sh/flisk-tools | SonarCloud Code Analysis | 2026-12-20 22:15 |
 | flisk-sh/host | SonarCloud Code Analysis | 2026-12-20 22:15 |
 | flisk-sh/code | SonarCloud Code Analysis | 2026-12-20 22:15 |
-| flisk-sh/gel | SonarCloud Code Analysis | 2026-12-20 22:37 |
+| flisk-sh/gel | watch (cancelled), SonarCloud Code Analysis | 2026-12-20 22:37 |
 | flisk-sh/studio | Dependabot | 2026-12-21 09:45 |
+| flisk-sh/fliskos | Mac app (cancelled) | 2026-12-21 09:59 |
