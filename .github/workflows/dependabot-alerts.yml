@@ -41,10 +41,10 @@ jobs:
       - uses: ruby/setup-ruby@d04e0ade5751d863a3a446549819cebffb0a6973 # v1.349.0
         with:
           ruby-version: "3.4"
-      # pnpm-lock.yaml alerts; no install
-      - uses: pnpm/action-setup@73e46992e05b19abd31f2f3c20e0e7370d762115 # v6.1.1
-        with:
-          version: 12.30.1
+      # for pnpm-lock.yaml alerts. From npm, since the org does not allow pnpm/action-setup, and one action that is not
+      # allowed stops the whole workflow at startup
+      - name: pnpm
+        run: npm install --prefix "$RUNNER_TEMP/pnpm" --ignore-scripts --no-audit --no-fund pnpm@12.30.1
       - name: GEL token
         id: token
         uses: ./.github/actions/gel-token
@@ -60,4 +60,4 @@ jobs:
           ONLY: ${{ inputs.only }}
           MAX: ${{ inputs.max }}
           APPLY: ${{ !inputs.dry_run && '--apply' || '' }}
-        run: BUNDLE_BIN="$(command -v bundle)" PNPM_BIN="$(command -v pnpm)" node scripts/dependabot-alerts.mjs ${ONLY:+--only "$ONLY"} ${MAX:+--max "$MAX"} $APPLY
+        run: BUNDLE_BIN="$(command -v bundle)" PNPM_BIN="$RUNNER_TEMP/pnpm/node_modules/.bin/pnpm" node scripts/dependabot-alerts.mjs ${ONLY:+--only "$ONLY"} ${MAX:+--max "$MAX"} $APPLY
