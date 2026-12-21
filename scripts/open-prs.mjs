@@ -2,7 +2,7 @@
 // Writes the open pull requests of the public repositories of --org that need an agent, as JSON on stdout, each with why:
 // failing checks, merge state, size, whether it comes from a fork. The cloud tasks that review and unstick pull requests
 // read it. flisk-sh/secrets (a person merges there) and private repositories are skipped.
-import { describe, needsAgent, rank, reportMarkdown } from "../lib/open-prs.mjs";
+import { describe, needsAgent, rank, urgent, reportMarkdown } from "../lib/open-prs.mjs";
 import { retry } from "../lib/open-issues.mjs";
 import { fleetGh } from "../lib/fleet-pr.mjs";
 
@@ -31,5 +31,5 @@ for (const r of repos.filter((x) => !SKIP.has(x.name) && (!only || only.includes
 }
 const at = new Date().toISOString();
 if (opt("report")) (await import("node:fs")).writeFileSync(opt("report"), reportMarkdown(out, at));
-out.sort((a, b) => b.prs.length - a.prs.length);
+out.sort((a, b) => Number(b.prs.some(urgent)) - Number(a.prs.some(urgent)) || b.prs.length - a.prs.length);
 console.log(JSON.stringify({ at, repos: out }, null, 2));

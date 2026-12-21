@@ -3,7 +3,7 @@
 # their session and open a pull request that closes the issue; the merge job merges it. open-issues.md on that branch is the
 # report: how many issues are open in each repository. Bug hunts that produced ten bugs are listed under "hunts" to be closed.
 # The same run lists the open pull requests that need an agent (open-prs.json and open-prs.md, scripts/open-prs.mjs): outside
-# contributors' PRs (the merge job never merges a fork) and our own or bot PRs that sat a day without merging.
+# contributors' PRs (the merge job never merges a fork) and our own or bot PRs that sat a day without merging (two hours with a failed check).
 # Left out: flisk-sh/secrets (own task), private repositories, issues an open claude/ pull request already closes.
 # Kill switch: set the repository variable GEL_PAUSE to 1.
 name: Open issues

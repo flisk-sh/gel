@@ -1,6 +1,6 @@
 import { test } from "node:test";
 import assert from "node:assert/strict";
-import { kind, isMajor, describe, needsAgent, rank, failingChecks, ASKED, reportMarkdown } from "../lib/open-prs.mjs";
+import { kind, isMajor, describe, needsAgent, rank, urgent, failingChecks, ASKED, reportMarkdown } from "../lib/open-prs.mjs";
 
 const NOW = Date.parse("2026-12-21T00:00:00Z");
 const pr = (extra = {}) => ({ number: 1, title: "fix: a", user: { login: "someone" }, head: { ref: "fix", repo: { full_name: "someone/r" } }, base: { ref: "main", repo: { full_name: "flisk-sh/r" } }, created_at: "2026-12-10T00:00:00Z", mergeable_state: "clean", changed_files: 2, additions: 10, deletions: 1, labels: [], ...extra });
@@ -56,4 +56,18 @@ test("the report counts every kind", () => {
   const d = (k) => ({ kind: k });
   const md = reportMarkdown([{ repo: "o/a", prs: [d("contributor"), d("contributor"), d("gel")] }, { repo: "o/b", prs: [d("own")] }], "2026-12-21T00:00:00Z");
   assert.match(md, /4 pull requests need an agent: 2 from contributors, 0 Dependabot, 1 GEL, 1 ours\./);
+});
+
+test("our red pull request needs an agent after two hours, and a red fix of a default branch comes first", () => {
+  const own = (number, created_at, title) => pr({ number, created_at, title, user: { login: "odykyi" }, head: { ref: "claude/x", repo: { full_name: "flisk-sh/r" } } });
+  const young = describe(own(1, "2026-12-20T23:00:00Z", "fix(ci): a"), [run("ci", "failure")], [], NOW);
+  const red = describe(own(2, "2026-12-20T21:00:00Z", "fix(ci): b"), [run("ci", "failure")], [], NOW);
+  const green = describe(own(3, "2026-12-20T21:00:00Z", "fix(ci): c"), [run("ci", "success")], [], NOW);
+  const old = describe(pr({ number: 4, created_at: "2026-12-01T00:00:00Z" }), [], [], NOW);
+  assert.equal(needsAgent(young), false, "one hour old: its own session may still be on it");
+  assert.equal(needsAgent(red), true);
+  assert.equal(needsAgent(green), false);
+  assert.equal(urgent(red), true);
+  assert.equal(urgent(green), false);
+  assert.deepEqual(rank([old, red]).map((d) => d.number), [2, 4]);
 });
