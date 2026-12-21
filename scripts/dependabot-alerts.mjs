@@ -6,6 +6,7 @@
 // cannot move (bundled inside another package, held by a range, no patch yet) is listed with the reason, never silently left.
 // Reads alerts with the token's "Dependabot alerts: read" permission; without it the run stops and says so.
 import { execFileSync } from "node:child_process";
+import { existsSync } from "node:fs";
 import { mkdtempSync, readFileSync, rmSync } from "node:fs";
 import { tmpdir } from "node:os";
 import { join } from "node:path";
@@ -16,6 +17,9 @@ import { plan, prText, stillVulnerable } from "../lib/dependabot-alerts.mjs";
 const { gh, api, post, firstLine, apply, me, signoff, org, only, max } = fleetGh(process.argv.slice(2), parseMax);
 const tally = { pr: 0, moved: 0, waiting: 0, left: 0, capped: 0, fail: 0, blocked: 0, nothing: 0 };
 const settle = makeSettle({ gh, tally });
+// an absolute path, so a planted npm earlier on PATH never runs (SonarCloud S4036)
+const NPM = process.env.NPM_BIN || ["/usr/local/bin/npm", "/usr/bin/npm", "/opt/homebrew/bin/npm"].find((p) => existsSync(p));
+if (!NPM) { console.log("stop  npm not found in /usr/local/bin, /usr/bin or /opt/homebrew/bin (set NPM_BIN)"); process.exit(1); }
 const BRANCH = "gel/dependabot-alert";
 const COMMIT = /^fix\(deps\): update .* for Dependabot alerts \(GEL\)$/;
 
@@ -54,7 +58,7 @@ for (const [repo, groups] of byRepo) {
     for (const g of groups) {
       const cwd = join(dir, g.dir);
       const before = readFileSync(join(cwd, "package-lock.json"), "utf8");
-      execFileSync("npm", ["update", ...g.packages.keys(), "--package-lock-only", "--ignore-scripts", "--no-audit", "--no-fund"], { cwd, stdio: ["ignore", "pipe", "pipe"] });
+      execFileSync(NPM, ["update", ...g.packages.keys(), "--package-lock-only", "--ignore-scripts", "--no-audit", "--no-fund"], { cwd, stdio: ["ignore", "pipe", "pipe"] });
       const after = readFileSync(join(cwd, "package-lock.json"), "utf8");
       const left = stillVulnerable(JSON.parse(after), g.packages);
       for (const n of left) { tally.blocked++; console.log(`block ${repo} ${n} ${g.lockPath}: npm update could not reach the patched version (a range in its parent holds it)`); }
