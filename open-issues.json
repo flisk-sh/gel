@@ -1,69 +1,16 @@
 {
-  "at": "2026-12-21T12:57:24.606Z",
+  "at": "2026-12-21T15:41:53.200Z",
   "repos": [
     {
       "repo": "flisk-sh/code",
       "branch": "main",
-      "open": 213,
+      "open": 209,
       "taken": 0,
       "hunts": [],
       "queue": [
         {
-          "number": 276,
-          "title": "Factory silently drops plan items, predicates and files that do not validate or exceed a limit, and the card shows the shorter plan",
-          "labels": [
-            "bug",
-            "dogfood",
-            "has-repro",
-            "silent-failure",
-            "priority: P2"
-          ],
-          "priority": 2,
-          "author": "odykyi",
-          "created": "2026-12-16"
-        },
-        {
-          "number": 277,
-          "title": "Factory accepts shell and network commands as predicates and file scopes outside the repo; only the card guards them",
-          "labels": [
-            "bug",
-            "dogfood",
-            "has-repro",
-            "priority: P2"
-          ],
-          "priority": 2,
-          "author": "odykyi",
-          "created": "2026-12-16"
-        },
-        {
-          "number": 278,
-          "title": "Factory merges an item that has no predicate; an empty proof counts as a pass",
-          "labels": [
-            "bug",
-            "dogfood",
-            "has-repro",
-            "priority: P2"
-          ],
-          "priority": 2,
-          "author": "odykyi",
-          "created": "2026-12-16"
-        },
-        {
           "number": 280,
           "title": "Factory auto-merges changes to .env, credentials and non-GitHub CI or deploy config without a click",
-          "labels": [
-            "bug",
-            "dogfood",
-            "has-repro",
-            "priority: P2"
-          ],
-          "priority": 2,
-          "author": "odykyi",
-          "created": "2026-12-16"
-        },
-        {
-          "number": 281,
-          "title": "Factory protects JS dependency files only; go.mod, Cargo.toml, requirements.txt, pyproject, pom.xml and others merge without a click",
           "labels": [
             "bug",
             "dogfood",
@@ -268,13 +215,66 @@
           "priority": 2,
           "author": "odykyi",
           "created": "2026-12-16"
+        },
+        {
+          "number": 306,
+          "title": "A SKILL.md symlink to a secret file is read into the prompt when the skill is named (no secret or containment check)",
+          "labels": [
+            "bug",
+            "dogfood",
+            "has-repro",
+            "priority: P2"
+          ],
+          "priority": 2,
+          "author": "odykyi",
+          "created": "2026-12-16"
+        },
+        {
+          "number": 307,
+          "title": "Agent writes to .husky, .vscode/tasks.json, GitLab/Jenkins CI, AGENTS.md and .cursor are not protected; isExecSensitive is never called",
+          "labels": [
+            "bug",
+            "dogfood",
+            "has-repro",
+            "priority: P2"
+          ],
+          "priority": 2,
+          "author": "odykyi",
+          "created": "2026-12-16"
+        },
+        {
+          "number": 309,
+          "title": "Factory repo detection: github.mycorp.com, ssh.github.com:443 and ssh aliases are refused, while notgithub.com is accepted as GitHub",
+          "labels": [
+            "bug",
+            "dogfood",
+            "has-repro",
+            "priority: P2"
+          ],
+          "priority": 2,
+          "author": "odykyi",
+          "created": "2026-12-16"
+        },
+        {
+          "number": 312,
+          "title": "Factory stores a non-URL from gh pr create as the PR (pr: null, url: \"[]\"); the item then waits in checking with no message",
+          "labels": [
+            "bug",
+            "dogfood",
+            "has-repro",
+            "silent-failure",
+            "priority: P2"
+          ],
+          "priority": 2,
+          "author": "odykyi",
+          "created": "2026-12-16"
         }
       ]
     },
     {
       "repo": "flisk-sh/browser",
       "branch": "initial",
-      "open": 177,
+      "open": 176,
       "taken": 0,
       "hunts": [],
       "queue": [
@@ -293,57 +293,6 @@
             "dx",
             "dogfood",
             "tech: javascript",
-            "area: macos",
-            "tech: bun",
-            "journey: onboarding",
-            "needs-triage",
-            "reliability"
-          ],
-          "priority": 2,
-          "author": "odykyi",
-          "created": "2026-12-04"
-        },
-        {
-          "number": 31,
-          "title": "mac: every page load re-parses the whole stats.jsonl on the main thread",
-          "labels": [
-            "bug",
-            "help wanted",
-            "difficulty: medium",
-            "area: frontend",
-            "area: backend",
-            "area: tests",
-            "priority: P2",
-            "dx",
-            "dogfood",
-            "tech: swift",
-            "area: macos",
-            "tech: appkit",
-            "journey: navigation",
-            "ux-feedback",
-            "needs-triage",
-            "reliability",
-            "performance"
-          ],
-          "priority": 2,
-          "author": "odykyi",
-          "created": "2026-12-04"
-        },
-        {
-          "number": 32,
-          "title": "docs: README still says \"design only\" and has no build/run steps for the Mac app",
-          "labels": [
-            "documentation",
-            "good first issue",
-            "help wanted",
-            "difficulty: easy",
-            "area: docs",
-            "area: tests",
-            "priority: P2",
-            "priority: P3",
-            "dx",
-            "dogfood",
-            "tech: swift",
             "area: macos",
             "tech: bun",
             "journey: onboarding",
@@ -685,13 +634,55 @@
           "priority": 2,
           "author": "odykyi",
           "created": "2026-12-11"
+        },
+        {
+          "number": 122,
+          "title": "perf: StatusBar.render re-creates SF Symbol images and tooltips on every tracker count change",
+          "labels": [
+            "bug",
+            "good first issue",
+            "difficulty: easy",
+            "priority: P2",
+            "dogfood",
+            "tech: swift",
+            "area: macos",
+            "performance",
+            "area: perf",
+            "needs: mac test",
+            "size: S"
+          ],
+          "priority": 2,
+          "author": "odykyi",
+          "created": "2026-12-11"
+        },
+        {
+          "number": 131,
+          "title": "perf: waitFor({text}) reads document.body.innerText every 50 ms until the timeout",
+          "labels": [
+            "bug",
+            "good first issue",
+            "difficulty: easy",
+            "priority: P2",
+            "dogfood",
+            "tech: swift",
+            "area: macos",
+            "tech: webkit",
+            "journey: agents",
+            "performance",
+            "area: perf",
+            "needs: mac test",
+            "size: S"
+          ],
+          "priority": 2,
+          "author": "odykyi",
+          "created": "2026-12-11"
         }
       ]
     },
     {
       "repo": "flisk-sh/flisk-cli",
       "branch": "main",
-      "open": 169,
+      "open": 166,
       "taken": 0,
       "hunts": [],
       "queue": [
@@ -704,34 +695,6 @@
             "dogfood",
             "has-repro",
             "root-cause-known",
-            "priority: P1"
-          ],
-          "priority": 1,
-          "author": "odykyi",
-          "created": "2026-12-16"
-        },
-        {
-          "number": 999,
-          "title": "Local runtime: a crash-looping service is reported \"ready\" (14 runs in 3 min), and default flisk logs shows no trace of the crash",
-          "labels": [
-            "bug",
-            "area: cli",
-            "dogfood",
-            "has-repro",
-            "priority: P1"
-          ],
-          "priority": 1,
-          "author": "odykyi",
-          "created": "2026-12-16"
-        },
-        {
-          "number": 1001,
-          "title": "The CI workflow flisk generates fails on the first push: config verify exits 1 \"not_generated\" on any fresh checkout of a Docker project",
-          "labels": [
-            "bug",
-            "area: cli",
-            "dogfood",
-            "has-repro",
             "priority: P1"
           ],
           "priority": 1,
@@ -1090,69 +1053,60 @@
           "priority": 2,
           "author": "odykyi",
           "created": "2026-12-12"
+        },
+        {
+          "number": 870,
+          "title": "perf: each Tilt readiness tick spawns a fresh `tilt` process, re-walks PATH, and re-downloads the full logs of every building resource",
+          "labels": [
+            "bug",
+            "good first issue",
+            "performance",
+            "area: cli",
+            "tech: typescript",
+            "tech: tilt",
+            "dogfood",
+            "root-cause-known",
+            "needs-test",
+            "tdd",
+            "difficulty: medium",
+            "quality: reliability",
+            "priority: P2"
+          ],
+          "priority": 2,
+          "author": "odykyi",
+          "created": "2026-12-12"
+        },
+        {
+          "number": 877,
+          "title": "perf: generateMasterConfigs rewrites the 5 unchanged master files with fsync, and flisk up re-copies docker-templates every run",
+          "labels": [
+            "bug",
+            "good first issue",
+            "performance",
+            "area: cli",
+            "tech: typescript",
+            "dogfood",
+            "has-repro",
+            "root-cause-known",
+            "needs-test",
+            "tdd",
+            "difficulty: easy",
+            "quality: reliability",
+            "priority: P2"
+          ],
+          "priority": 2,
+          "author": "odykyi",
+          "created": "2026-12-12"
         }
       ]
     },
     {
       "repo": "flisk-sh/chat",
       "branch": "main",
-      "open": 149,
+      "open": 147,
       "taken": 0,
       "hunts": [],
       "queue": [
-        {
-          "number": 582,
-          "title": "fix(a11y): mobile composer controls and mode chips are 20 to 32 px tall, under the 44 px tap size",
-          "labels": [
-            "bug",
-            "good first issue",
-            "help wanted",
-            "area: frontend",
-            "priority: P2",
-            "journey: first-visit",
-            "user-experience",
-            "difficulty: easy",
-            "tech: html",
-            "accessibility",
-            "a11y",
-            "mobile"
-          ],
-          "priority": 2,
-          "author": "odykyi",
-          "created": "2026-11-29"
-        },
-        {
-          "number": 587,
-          "title": "fix(frontend): a running task is missing from 'Your chats' and its progress stays at 'step 1'",
-          "labels": [
-            "bug",
-            "help wanted",
-            "difficulty: medium",
-            "area: frontend",
-            "priority: P2",
-            "journey: first-visit",
-            "user-experience"
-          ],
-          "priority": 2,
-          "author": "odykyi",
-          "created": "2026-11-29"
-        },
-        {
-          "number": 599,
-          "title": "fix(pages): generated sites ignore the requested style and reuse one template",
-          "labels": [
-            "bug",
-            "help wanted",
-            "difficulty: medium",
-            "priority: P2",
-            "quality",
-            "user-experience",
-            "area: pages"
-          ],
-          "priority": 2,
-          "author": "odykyi",
-          "created": "2026-11-29"
-        },
         {
           "number": 600,
           "title": "fix(pages): detailed style requests can end at 'ran out of steps (8)' with no site",
@@ -1356,23 +1310,6 @@
           "created": "2026-12-01"
         },
         {
-          "number": 718,
-          "title": "GET /auth/signout and GET /connect/linear/start change state on a plain cross-site GET (logout CSRF): 303 with chat_sess cleared, no origin check",
-          "labels": [
-            "bug",
-            "priority: P2",
-            "area: api",
-            "api",
-            "area: http-headers",
-            "security",
-            "reliability",
-            "needs-triage"
-          ],
-          "priority": 2,
-          "author": "odykyi",
-          "created": "2026-12-01"
-        },
-        {
           "number": 730,
           "title": "fix(i18n): the shared top bar is English on 6 of 9 non-English locales (115 of 116 strings identical to English on ja, zh, uk, ar, fr, es)",
           "labels": [
@@ -1485,6 +1422,84 @@
             "area: api",
             "consistency",
             "area: pages"
+          ],
+          "priority": 2,
+          "author": "odykyi",
+          "created": "2026-12-02"
+        },
+        {
+          "number": 800,
+          "title": "fix(pages): invitation RSVP submit throws \"messageEl.removeClass is not a function\" (jQuery call without jQuery): 0 of 3 submits show confirmation",
+          "labels": [
+            "bug",
+            "good first issue",
+            "tech: javascript",
+            "priority: P2",
+            "quality",
+            "user-experience",
+            "difficulty: easy",
+            "consistency",
+            "area: pages",
+            "beginner-friendly"
+          ],
+          "priority": 2,
+          "author": "odykyi",
+          "created": "2026-12-02"
+        },
+        {
+          "number": 801,
+          "title": "fix(pages): invitation RSVP form sends and stores nothing (\"We'll save you a seat\") and empty submits fail silently",
+          "labels": [
+            "bug",
+            "enhancement",
+            "help wanted",
+            "difficulty: medium",
+            "tech: javascript",
+            "priority: P2",
+            "quality",
+            "user-experience",
+            "consistency",
+            "area: pages",
+            "accessibility"
+          ],
+          "priority": 2,
+          "author": "odykyi",
+          "created": "2026-12-02"
+        },
+        {
+          "number": 802,
+          "title": "feat(pages): a published invitation for 20 Dec is kept 7 days, so the link dies about 11 days before the event, and nothing tells the user",
+          "labels": [
+            "documentation",
+            "enhancement",
+            "help wanted",
+            "difficulty: medium",
+            "priority: P2",
+            "quality",
+            "user-experience",
+            "consistency",
+            "area: pages",
+            "area: limits"
+          ],
+          "priority": 2,
+          "author": "odykyi",
+          "created": "2026-12-02"
+        },
+        {
+          "number": 819,
+          "title": "security: 10 open CodeQL alerts (7 in src/): 5 incomplete sanitization, 1 bad tag filter, 1 ReDoS; none tracked, 3 on src/loop.js:378",
+          "labels": [
+            "bug",
+            "help wanted",
+            "difficulty: medium",
+            "tech: javascript",
+            "priority: P2",
+            "quality",
+            "area: api",
+            "tests",
+            "hygiene",
+            "security",
+            "maintenance"
           ],
           "priority": 2,
           "author": "odykyi",
@@ -2002,217 +2017,6 @@
       ]
     },
     {
-      "repo": "flisk-sh/gel",
-      "branch": "main",
-      "open": 27,
-      "taken": 1,
-      "hunts": [],
-      "queue": [
-        {
-          "number": 1,
-          "title": "chore(repo): flisk-sh/gel has no GitHub topics, so it cannot be found in search",
-          "labels": [
-            "documentation",
-            "enhancement",
-            "good first issue",
-            "help wanted",
-            "github-actions",
-            "ci-cd",
-            "yaml",
-            "shell",
-            "developer-experience",
-            "difficulty: easy",
-            "priority: P3",
-            "automation",
-            "consistency",
-            "chore",
-            "hygiene",
-            "discoverability",
-            "seo"
-          ],
-          "priority": 3,
-          "author": "odykyi",
-          "created": "2026-11-16"
-        },
-        {
-          "number": 75,
-          "title": "feat(queue): merge-queue readiness gates from flisk's 5 weeks of queue incidents",
-          "labels": [
-            "enhancement",
-            "github-actions",
-            "ci-cd",
-            "yaml",
-            "shell",
-            "reliability",
-            "developer-experience",
-            "priority: P3",
-            "automation",
-            "consistency",
-            "chore",
-            "hygiene",
-            "area-repo",
-            "testing",
-            "unit-tests",
-            "javascript",
-            "node",
-            "coverage",
-            "dx"
-          ],
-          "priority": 3,
-          "author": "odykyi",
-          "created": "2026-11-22"
-        },
-        {
-          "number": 209,
-          "title": "directory: Flisk App Builder (flisk-sh/flisk-cli)",
-          "labels": [
-            "directory-finding"
-          ],
-          "priority": 5,
-          "author": "github-actions[bot]",
-          "created": "2026-12-19"
-        },
-        {
-          "number": 210,
-          "title": "directory: AI Agent Jobs Board (flisk-sh/jobs)",
-          "labels": [
-            "directory-finding"
-          ],
-          "priority": 5,
-          "author": "github-actions[bot]",
-          "created": "2026-12-19"
-        },
-        {
-          "number": 226,
-          "title": "GEL misses these SonarCloud rules",
-          "labels": [],
-          "priority": 5,
-          "author": "github-actions[bot]",
-          "created": "2026-12-20"
-        },
-        {
-          "number": 325,
-          "title": "GEL autofix stuck: install-ignore-scripts in flisk-sh/flisk-template-launch",
-          "labels": [],
-          "priority": 5,
-          "author": "github-actions[bot]",
-          "created": "2026-12-20"
-        },
-        {
-          "number": 330,
-          "title": "GEL autofix stuck: html-sanitization in flisk-sh/helpdock",
-          "labels": [],
-          "priority": 5,
-          "author": "github-actions[bot]",
-          "created": "2026-12-20"
-        },
-        {
-          "number": 333,
-          "title": "GEL autofix stuck: curl-https-only in flisk-sh/sdd",
-          "labels": [],
-          "priority": 5,
-          "author": "github-actions[bot]",
-          "created": "2026-12-20"
-        },
-        {
-          "number": 370,
-          "title": "GEL autofix stuck: shell-install-scripts in flisk-sh/pages",
-          "labels": [],
-          "priority": 5,
-          "author": "github-actions[bot]",
-          "created": "2026-12-20"
-        },
-        {
-          "number": 371,
-          "title": "GEL autofix stuck: shell-install-scripts in flisk-sh/flisk-ecommerce-example",
-          "labels": [],
-          "priority": 5,
-          "author": "github-actions[bot]",
-          "created": "2026-12-20"
-        },
-        {
-          "number": 372,
-          "title": "GEL autofix stuck: shell-install-scripts in flisk-sh/helpdock",
-          "labels": [],
-          "priority": 5,
-          "author": "github-actions[bot]",
-          "created": "2026-12-20"
-        },
-        {
-          "number": 373,
-          "title": "GEL autofix stuck: shell-install-scripts in flisk-sh/flisk-saas-starter",
-          "labels": [],
-          "priority": 5,
-          "author": "github-actions[bot]",
-          "created": "2026-12-20"
-        },
-        {
-          "number": 374,
-          "title": "GEL autofix stuck: shell-install-scripts in flisk-sh/readme-score",
-          "labels": [],
-          "priority": 5,
-          "author": "github-actions[bot]",
-          "created": "2026-12-20"
-        },
-        {
-          "number": 376,
-          "title": "GEL autofix stuck: shell-install-scripts in flisk-sh/flisk-stack",
-          "labels": [],
-          "priority": 5,
-          "author": "github-actions[bot]",
-          "created": "2026-12-20"
-        },
-        {
-          "number": 386,
-          "title": "GEL autofix stuck: mcp-server in flisk-sh/pages",
-          "labels": [],
-          "priority": 5,
-          "author": "github-actions[bot]",
-          "created": "2026-12-21"
-        },
-        {
-          "number": 387,
-          "title": "GEL autofix stuck: shell-install-scripts in flisk-sh/flisk-tools",
-          "labels": [],
-          "priority": 5,
-          "author": "github-actions[bot]",
-          "created": "2026-12-21"
-        },
-        {
-          "number": 388,
-          "title": "GEL autofix stuck: shell-install-scripts in flisk-sh/flisk-template-launch",
-          "labels": [],
-          "priority": 5,
-          "author": "github-actions[bot]",
-          "created": "2026-12-21"
-        },
-        {
-          "number": 389,
-          "title": "GEL autofix stuck: shell-install-scripts in flisk-sh/citable",
-          "labels": [],
-          "priority": 5,
-          "author": "github-actions[bot]",
-          "created": "2026-12-21"
-        },
-        {
-          "number": 390,
-          "title": "GEL autofix stuck: shell-install-scripts in flisk-sh/flisk-agent-stack",
-          "labels": [],
-          "priority": 5,
-          "author": "github-actions[bot]",
-          "created": "2026-12-21"
-        },
-        {
-          "number": 391,
-          "title": "GEL autofix stuck: shell-install-scripts in flisk-sh/flisk-thor-storefront",
-          "labels": [],
-          "priority": 5,
-          "author": "github-actions[bot]",
-          "created": "2026-12-21"
-        }
-      ]
-    },
-    {
       "repo": "flisk-sh/fliskos",
       "branch": "main",
       "open": 20,
@@ -2494,362 +2298,6 @@
           "priority": 5,
           "author": "odykyi",
           "created": "2026-11-11"
-        }
-      ]
-    },
-    {
-      "repo": "flisk-sh/host",
-      "branch": "main",
-      "open": 17,
-      "taken": 0,
-      "hunts": [],
-      "queue": [
-        {
-          "number": 12,
-          "title": "chore(repo): flisk-sh/host has no GitHub topics, so it cannot be found in search",
-          "labels": [
-            "documentation",
-            "enhancement",
-            "good first issue",
-            "help wanted",
-            "json-output",
-            "cli",
-            "starters",
-            "developer-experience",
-            "tests",
-            "chore",
-            "area: runtime",
-            "difficulty: easy",
-            "priority: P3",
-            "hygiene",
-            "automation",
-            "agents",
-            "consistency",
-            "dependencies"
-          ],
-          "priority": 3,
-          "author": "odykyi",
-          "created": "2026-11-15"
-        },
-        {
-          "number": 13,
-          "title": "ci: repo has no GitHub Actions workflow, so pushes and pull requests are never built or tested",
-          "labels": [
-            "documentation",
-            "enhancement",
-            "good first issue",
-            "help wanted",
-            "json-output",
-            "cli",
-            "starters",
-            "developer-experience",
-            "tests",
-            "chore",
-            "area: runtime",
-            "difficulty: easy",
-            "priority: P3",
-            "hygiene",
-            "automation",
-            "agents",
-            "consistency",
-            "dependencies"
-          ],
-          "priority": 3,
-          "author": "odykyi",
-          "created": "2026-11-15"
-        },
-        {
-          "number": 19,
-          "title": "chore: set the repository homepage URL in the GitHub About box so visitors can reach the live site",
-          "labels": [
-            "documentation",
-            "enhancement",
-            "good first issue",
-            "help wanted",
-            "json-output",
-            "cli",
-            "starters",
-            "developer-experience",
-            "tests",
-            "chore",
-            "area: runtime",
-            "difficulty: easy",
-            "priority: P3",
-            "hygiene",
-            "automation",
-            "agents",
-            "consistency",
-            "dependencies"
-          ],
-          "priority": 3,
-          "author": "odykyi",
-          "created": "2026-11-15"
-        },
-        {
-          "number": 23,
-          "title": "fix(a11y): the host.flisk.si home page has no main landmark, so screen-reader users cannot jump to the content",
-          "labels": [
-            "documentation",
-            "enhancement",
-            "good first issue",
-            "help wanted",
-            "json-output",
-            "cli",
-            "starters",
-            "developer-experience",
-            "tests",
-            "chore",
-            "area: runtime",
-            "difficulty: easy",
-            "priority: P3",
-            "hygiene",
-            "automation",
-            "agents",
-            "consistency",
-            "dependencies"
-          ],
-          "priority": 3,
-          "author": "odykyi",
-          "created": "2026-11-15"
-        },
-        {
-          "number": 24,
-          "title": "fix(security): host.flisk.si sends no X-Frame-Options or frame-ancestors, so the page can be framed (clickjacking)",
-          "labels": [
-            "documentation",
-            "enhancement",
-            "good first issue",
-            "help wanted",
-            "json-output",
-            "cli",
-            "starters",
-            "developer-experience",
-            "tests",
-            "chore",
-            "area: runtime",
-            "difficulty: easy",
-            "priority: P3",
-            "hygiene",
-            "automation",
-            "agents",
-            "consistency",
-            "dependencies"
-          ],
-          "priority": 3,
-          "author": "odykyi",
-          "created": "2026-11-15"
-        },
-        {
-          "number": 25,
-          "title": "fix(a11y): host.flisk.si has no skip-to-content link for keyboard users",
-          "labels": [
-            "documentation",
-            "enhancement",
-            "good first issue",
-            "help wanted",
-            "json-output",
-            "cli",
-            "starters",
-            "developer-experience",
-            "tests",
-            "chore",
-            "area: runtime",
-            "difficulty: easy",
-            "priority: P3",
-            "hygiene",
-            "automation",
-            "agents",
-            "consistency",
-            "dependencies"
-          ],
-          "priority": 3,
-          "author": "odykyi",
-          "created": "2026-11-15"
-        },
-        {
-          "number": 28,
-          "title": "chore(deps): no lockfile is committed, so installs resolve different dependency versions each time",
-          "labels": [
-            "documentation",
-            "enhancement",
-            "good first issue",
-            "help wanted",
-            "json-output",
-            "cli",
-            "starters",
-            "developer-experience",
-            "tests",
-            "chore",
-            "area: runtime",
-            "difficulty: easy",
-            "priority: P3",
-            "hygiene",
-            "automation",
-            "agents",
-            "consistency",
-            "dependencies"
-          ],
-          "priority": 3,
-          "author": "odykyi",
-          "created": "2026-11-15"
-        },
-        {
-          "number": 31,
-          "title": "chore(package): package.json has no license field although the repo ships an MIT LICENSE",
-          "labels": [
-            "documentation",
-            "enhancement",
-            "good first issue",
-            "help wanted",
-            "json-output",
-            "cli",
-            "starters",
-            "developer-experience",
-            "tests",
-            "chore",
-            "area: runtime",
-            "difficulty: easy",
-            "priority: P3",
-            "hygiene",
-            "automation",
-            "agents",
-            "consistency",
-            "dependencies"
-          ],
-          "priority": 3,
-          "author": "odykyi",
-          "created": "2026-11-15"
-        },
-        {
-          "number": 32,
-          "title": "chore(repo): automatically delete head branches is off, so merged branches pile up",
-          "labels": [
-            "documentation",
-            "enhancement",
-            "good first issue",
-            "help wanted",
-            "json-output",
-            "cli",
-            "starters",
-            "developer-experience",
-            "tests",
-            "chore",
-            "area: runtime",
-            "difficulty: easy",
-            "priority: P3",
-            "hygiene",
-            "automation",
-            "agents",
-            "consistency",
-            "dependencies"
-          ],
-          "priority": 3,
-          "author": "odykyi",
-          "created": "2026-11-15"
-        },
-        {
-          "number": 37,
-          "title": "feat(security): send Content-Security-Policy and Permissions-Policy headers on host.flisk.si",
-          "labels": [
-            "documentation",
-            "enhancement",
-            "good first issue",
-            "help wanted",
-            "json-output",
-            "cli",
-            "starters",
-            "developer-experience",
-            "tests",
-            "chore",
-            "area: runtime",
-            "difficulty: easy",
-            "priority: P3",
-            "hygiene",
-            "automation",
-            "agents",
-            "consistency",
-            "dependencies"
-          ],
-          "priority": 3,
-          "author": "odykyi",
-          "created": "2026-11-15"
-        },
-        {
-          "number": 118,
-          "title": "fix(hosts): delete the provider resource on Stop even after the provider key is disconnected",
-          "labels": [
-            "bug",
-            "good first issue",
-            "area: runtime",
-            "backend"
-          ],
-          "priority": 5,
-          "author": "odykyi",
-          "created": "2026-12-08"
-        },
-        {
-          "number": 120,
-          "title": "docs(readme): align the D1 database name with wrangler.toml before deploy",
-          "labels": [
-            "documentation",
-            "good first issue",
-            "consistency",
-            "dx"
-          ],
-          "priority": 5,
-          "author": "odykyi",
-          "created": "2026-12-08"
-        },
-        {
-          "number": 121,
-          "title": "fix(providers): roll back the created resource when a later connector step fails in Render and SnapDeploy",
-          "labels": [
-            "bug",
-            "good first issue",
-            "difficulty: easy",
-            "backend"
-          ],
-          "priority": 5,
-          "author": "odykyi",
-          "created": "2026-12-08"
-        },
-        {
-          "number": 124,
-          "title": "fix(api): a lone % in /v1/hosts/:id or the Stop form throws instead of answering 404",
-          "labels": [
-            "bug",
-            "good first issue",
-            "difficulty: easy",
-            "tech: cloudflare-workers",
-            "backend"
-          ],
-          "priority": 5,
-          "author": "odykyi",
-          "created": "2026-12-08"
-        },
-        {
-          "number": 125,
-          "title": "fix(console): disconnecting the default provider keeps it as \"Your pods run on\" after it is gone from the picker",
-          "labels": [
-            "bug",
-            "good first issue",
-            "difficulty: easy",
-            "user-experience",
-            "area: pages"
-          ],
-          "priority": 5,
-          "author": "odykyi",
-          "created": "2026-12-08"
-        },
-        {
-          "number": 143,
-          "title": "Help wanted: try the Sevalla connector on a real Sevalla account",
-          "labels": [
-            "help wanted"
-          ],
-          "priority": 5,
-          "author": "odykyi",
-          "created": "2026-12-11"
         }
       ]
     },
@@ -3908,6 +3356,321 @@
       ]
     },
     {
+      "repo": "flisk-sh/host",
+      "branch": "main",
+      "open": 16,
+      "taken": 0,
+      "hunts": [],
+      "queue": [
+        {
+          "number": 12,
+          "title": "chore(repo): flisk-sh/host has no GitHub topics, so it cannot be found in search",
+          "labels": [
+            "documentation",
+            "enhancement",
+            "good first issue",
+            "help wanted",
+            "json-output",
+            "cli",
+            "starters",
+            "developer-experience",
+            "tests",
+            "chore",
+            "area: runtime",
+            "difficulty: easy",
+            "priority: P3",
+            "hygiene",
+            "automation",
+            "agents",
+            "consistency",
+            "dependencies"
+          ],
+          "priority": 3,
+          "author": "odykyi",
+          "created": "2026-11-15"
+        },
+        {
+          "number": 13,
+          "title": "ci: repo has no GitHub Actions workflow, so pushes and pull requests are never built or tested",
+          "labels": [
+            "documentation",
+            "enhancement",
+            "good first issue",
+            "help wanted",
+            "json-output",
+            "cli",
+            "starters",
+            "developer-experience",
+            "tests",
+            "chore",
+            "area: runtime",
+            "difficulty: easy",
+            "priority: P3",
+            "hygiene",
+            "automation",
+            "agents",
+            "consistency",
+            "dependencies"
+          ],
+          "priority": 3,
+          "author": "odykyi",
+          "created": "2026-11-15"
+        },
+        {
+          "number": 19,
+          "title": "chore: set the repository homepage URL in the GitHub About box so visitors can reach the live site",
+          "labels": [
+            "documentation",
+            "enhancement",
+            "good first issue",
+            "help wanted",
+            "json-output",
+            "cli",
+            "starters",
+            "developer-experience",
+            "tests",
+            "chore",
+            "area: runtime",
+            "difficulty: easy",
+            "priority: P3",
+            "hygiene",
+            "automation",
+            "agents",
+            "consistency",
+            "dependencies"
+          ],
+          "priority": 3,
+          "author": "odykyi",
+          "created": "2026-11-15"
+        },
+        {
+          "number": 23,
+          "title": "fix(a11y): the host.flisk.si home page has no main landmark, so screen-reader users cannot jump to the content",
+          "labels": [
+            "documentation",
+            "enhancement",
+            "good first issue",
+            "help wanted",
+            "json-output",
+            "cli",
+            "starters",
+            "developer-experience",
+            "tests",
+            "chore",
+            "area: runtime",
+            "difficulty: easy",
+            "priority: P3",
+            "hygiene",
+            "automation",
+            "agents",
+            "consistency",
+            "dependencies"
+          ],
+          "priority": 3,
+          "author": "odykyi",
+          "created": "2026-11-15"
+        },
+        {
+          "number": 25,
+          "title": "fix(a11y): host.flisk.si has no skip-to-content link for keyboard users",
+          "labels": [
+            "documentation",
+            "enhancement",
+            "good first issue",
+            "help wanted",
+            "json-output",
+            "cli",
+            "starters",
+            "developer-experience",
+            "tests",
+            "chore",
+            "area: runtime",
+            "difficulty: easy",
+            "priority: P3",
+            "hygiene",
+            "automation",
+            "agents",
+            "consistency",
+            "dependencies"
+          ],
+          "priority": 3,
+          "author": "odykyi",
+          "created": "2026-11-15"
+        },
+        {
+          "number": 28,
+          "title": "chore(deps): no lockfile is committed, so installs resolve different dependency versions each time",
+          "labels": [
+            "documentation",
+            "enhancement",
+            "good first issue",
+            "help wanted",
+            "json-output",
+            "cli",
+            "starters",
+            "developer-experience",
+            "tests",
+            "chore",
+            "area: runtime",
+            "difficulty: easy",
+            "priority: P3",
+            "hygiene",
+            "automation",
+            "agents",
+            "consistency",
+            "dependencies"
+          ],
+          "priority": 3,
+          "author": "odykyi",
+          "created": "2026-11-15"
+        },
+        {
+          "number": 31,
+          "title": "chore(package): package.json has no license field although the repo ships an MIT LICENSE",
+          "labels": [
+            "documentation",
+            "enhancement",
+            "good first issue",
+            "help wanted",
+            "json-output",
+            "cli",
+            "starters",
+            "developer-experience",
+            "tests",
+            "chore",
+            "area: runtime",
+            "difficulty: easy",
+            "priority: P3",
+            "hygiene",
+            "automation",
+            "agents",
+            "consistency",
+            "dependencies"
+          ],
+          "priority": 3,
+          "author": "odykyi",
+          "created": "2026-11-15"
+        },
+        {
+          "number": 32,
+          "title": "chore(repo): automatically delete head branches is off, so merged branches pile up",
+          "labels": [
+            "documentation",
+            "enhancement",
+            "good first issue",
+            "help wanted",
+            "json-output",
+            "cli",
+            "starters",
+            "developer-experience",
+            "tests",
+            "chore",
+            "area: runtime",
+            "difficulty: easy",
+            "priority: P3",
+            "hygiene",
+            "automation",
+            "agents",
+            "consistency",
+            "dependencies"
+          ],
+          "priority": 3,
+          "author": "odykyi",
+          "created": "2026-11-15"
+        },
+        {
+          "number": 37,
+          "title": "feat(security): send Content-Security-Policy and Permissions-Policy headers on host.flisk.si",
+          "labels": [
+            "documentation",
+            "enhancement",
+            "good first issue",
+            "help wanted",
+            "json-output",
+            "cli",
+            "starters",
+            "developer-experience",
+            "tests",
+            "chore",
+            "area: runtime",
+            "difficulty: easy",
+            "priority: P3",
+            "hygiene",
+            "automation",
+            "agents",
+            "consistency",
+            "dependencies"
+          ],
+          "priority": 3,
+          "author": "odykyi",
+          "created": "2026-11-15"
+        },
+        {
+          "number": 118,
+          "title": "fix(hosts): delete the provider resource on Stop even after the provider key is disconnected",
+          "labels": [
+            "bug",
+            "good first issue",
+            "area: runtime",
+            "backend"
+          ],
+          "priority": 5,
+          "author": "odykyi",
+          "created": "2026-12-08"
+        },
+        {
+          "number": 120,
+          "title": "docs(readme): align the D1 database name with wrangler.toml before deploy",
+          "labels": [
+            "documentation",
+            "good first issue",
+            "consistency",
+            "dx"
+          ],
+          "priority": 5,
+          "author": "odykyi",
+          "created": "2026-12-08"
+        },
+        {
+          "number": 121,
+          "title": "fix(providers): roll back the created resource when a later connector step fails in Render and SnapDeploy",
+          "labels": [
+            "bug",
+            "good first issue",
+            "difficulty: easy",
+            "backend"
+          ],
+          "priority": 5,
+          "author": "odykyi",
+          "created": "2026-12-08"
+        },
+        {
+          "number": 125,
+          "title": "fix(console): disconnecting the default provider keeps it as \"Your pods run on\" after it is gone from the picker",
+          "labels": [
+            "bug",
+            "good first issue",
+            "difficulty: easy",
+            "user-experience",
+            "area: pages"
+          ],
+          "priority": 5,
+          "author": "odykyi",
+          "created": "2026-12-08"
+        },
+        {
+          "number": 143,
+          "title": "Help wanted: try the Sevalla connector on a real Sevalla account",
+          "labels": [
+            "help wanted"
+          ],
+          "priority": 5,
+          "author": "odykyi",
+          "created": "2026-12-11"
+        }
+      ]
+    },
+    {
       "repo": "flisk-sh/flisk-example",
       "branch": "master",
       "open": 11,
@@ -4817,9 +4580,140 @@
       ]
     },
     {
-      "repo": "flisk-sh/flisk-auth-queue-email-example",
+      "repo": "flisk-sh/gel",
       "branch": "main",
       "open": 11,
+      "taken": 0,
+      "hunts": [],
+      "queue": [
+        {
+          "number": 1,
+          "title": "chore(repo): flisk-sh/gel has no GitHub topics, so it cannot be found in search",
+          "labels": [
+            "documentation",
+            "enhancement",
+            "good first issue",
+            "help wanted",
+            "github-actions",
+            "ci-cd",
+            "yaml",
+            "shell",
+            "developer-experience",
+            "difficulty: easy",
+            "priority: P3",
+            "automation",
+            "consistency",
+            "chore",
+            "hygiene",
+            "discoverability",
+            "seo"
+          ],
+          "priority": 3,
+          "author": "odykyi",
+          "created": "2026-11-16"
+        },
+        {
+          "number": 75,
+          "title": "feat(queue): merge-queue readiness gates from flisk's 5 weeks of queue incidents",
+          "labels": [
+            "enhancement",
+            "github-actions",
+            "ci-cd",
+            "yaml",
+            "shell",
+            "reliability",
+            "developer-experience",
+            "priority: P3",
+            "automation",
+            "consistency",
+            "chore",
+            "hygiene",
+            "area-repo",
+            "testing",
+            "unit-tests",
+            "javascript",
+            "node",
+            "coverage",
+            "dx"
+          ],
+          "priority": 3,
+          "author": "odykyi",
+          "created": "2026-11-22"
+        },
+        {
+          "number": 209,
+          "title": "directory: Flisk App Builder (flisk-sh/flisk-cli)",
+          "labels": [
+            "directory-finding"
+          ],
+          "priority": 5,
+          "author": "github-actions[bot]",
+          "created": "2026-12-19"
+        },
+        {
+          "number": 210,
+          "title": "directory: AI Agent Jobs Board (flisk-sh/jobs)",
+          "labels": [
+            "directory-finding"
+          ],
+          "priority": 5,
+          "author": "github-actions[bot]",
+          "created": "2026-12-19"
+        },
+        {
+          "number": 226,
+          "title": "GEL misses these SonarCloud rules",
+          "labels": [],
+          "priority": 5,
+          "author": "github-actions[bot]",
+          "created": "2026-12-20"
+        },
+        {
+          "number": 333,
+          "title": "GEL autofix stuck: curl-https-only in flisk-sh/sdd",
+          "labels": [],
+          "priority": 5,
+          "author": "github-actions[bot]",
+          "created": "2026-12-20"
+        },
+        {
+          "number": 386,
+          "title": "GEL autofix stuck: mcp-server in flisk-sh/pages",
+          "labels": [],
+          "priority": 5,
+          "author": "github-actions[bot]",
+          "created": "2026-12-21"
+        },
+        {
+          "number": 406,
+          "title": "GEL autofix stuck: docker-hardening in flisk-sh/flisk-person-crud-example",
+          "labels": [],
+          "priority": 5,
+          "author": "github-actions[bot]",
+          "created": "2026-12-21"
+        },
+        {
+          "number": 412,
+          "title": "GEL autofix stuck: mcp-server in flisk-sh/connectors",
+          "labels": [],
+          "priority": 5,
+          "author": "github-actions[bot]",
+          "created": "2026-12-21"
+        },
+        {
+          "number": 422,
+          "title": "GEL autofix stuck: mcp-server in flisk-sh/flisk-template-launch",
+          "labels": [],
+          "priority": 5,
+          "author": "github-actions[bot]",
+          "created": "2026-12-21"
+        }
+      ]
+    },
+    {
+      "repo": "flisk-sh/flisk-auth-queue-email-example",
+      "branch": "main",
+      "open": 10,
       "taken": 0,
       "hunts": [],
       "queue": [
@@ -4927,20 +4821,6 @@
             "difficulty: easy",
             "hacktoberfest",
             "area: docs"
-          ],
-          "priority": 5,
-          "author": "kburym",
-          "created": "2026-10-11"
-        },
-        {
-          "number": 4,
-          "title": "chore: enable Dependabot",
-          "labels": [
-            "good first issue",
-            "help wanted",
-            "difficulty: easy",
-            "hacktoberfest",
-            "area: ci"
           ],
           "priority": 5,
           "author": "kburym",
@@ -5114,165 +4994,6 @@
           "priority": 5,
           "author": "AK-Lmn",
           "created": "2026-11-30"
-        }
-      ]
-    },
-    {
-      "repo": "flisk-sh/flisk-person-crud-example",
-      "branch": "main",
-      "open": 9,
-      "taken": 0,
-      "hunts": [],
-      "queue": [
-        {
-          "number": 13,
-          "title": "fix(deps): root package pins @flisk-sh/flisk 1.4.5, far behind the current 1.4.65",
-          "labels": [
-            "bug",
-            "good first issue",
-            "help wanted",
-            "difficulty: easy",
-            "dx",
-            "onboarding",
-            "developer-experience",
-            "quality",
-            "priority: P2",
-            "dependencies",
-            "flisk-cli",
-            "version-drift",
-            "ci",
-            "docs",
-            "maintenance",
-            "chore",
-            "first-run",
-            "area: cli"
-          ],
-          "priority": 2,
-          "author": "odykyi",
-          "created": "2026-11-15"
-        },
-        {
-          "number": 14,
-          "title": "ci: repo has no GitHub Actions workflow, so pushes and pull requests are never built or tested",
-          "labels": [
-            "documentation",
-            "enhancement",
-            "good first issue",
-            "help wanted",
-            "difficulty: easy",
-            "developer-experience",
-            "dependencies",
-            "chore",
-            "json-output",
-            "cli",
-            "starters",
-            "tests",
-            "area: runtime",
-            "priority: P3",
-            "hygiene",
-            "automation",
-            "agents",
-            "consistency"
-          ],
-          "priority": 3,
-          "author": "odykyi",
-          "created": "2026-11-15"
-        },
-        {
-          "number": 15,
-          "title": "chore: pin on @flisk-sh/flisk 1.4.5 is 56 releases behind the current 1.4.61, so a fresh clone runs an outdated CLI",
-          "labels": [
-            "documentation",
-            "enhancement",
-            "good first issue",
-            "help wanted",
-            "difficulty: easy",
-            "developer-experience",
-            "dependencies",
-            "chore",
-            "json-output",
-            "cli",
-            "starters",
-            "tests",
-            "area: runtime",
-            "priority: P3",
-            "hygiene",
-            "automation",
-            "agents",
-            "consistency"
-          ],
-          "priority": 3,
-          "author": "odykyi",
-          "created": "2026-11-15"
-        },
-        {
-          "number": 1,
-          "title": "ci: run the existing tests on pull requests",
-          "labels": [
-            "good first issue",
-            "help wanted",
-            "difficulty: easy",
-            "hacktoberfest",
-            "area: ci"
-          ],
-          "priority": 5,
-          "author": "kburym",
-          "created": "2026-10-11"
-        },
-        {
-          "number": 2,
-          "title": "chore: decide whether .autogenerated/ output belongs in git",
-          "labels": [
-            "help wanted",
-            "difficulty: medium",
-            "hacktoberfest",
-            "area: community"
-          ],
-          "priority": 5,
-          "author": "kburym",
-          "created": "2026-10-11"
-        },
-        {
-          "number": 5,
-          "title": "docs: add CONTRIBUTING.md",
-          "labels": [
-            "good first issue",
-            "help wanted",
-            "difficulty: easy",
-            "hacktoberfest",
-            "area: community"
-          ],
-          "priority": 5,
-          "author": "kburym",
-          "created": "2026-10-11"
-        },
-        {
-          "number": 6,
-          "title": "docs: add SECURITY.md with a private reporting route",
-          "labels": [
-            "good first issue",
-            "help wanted",
-            "difficulty: easy",
-            "hacktoberfest",
-            "area: community"
-          ],
-          "priority": 5,
-          "author": "kburym",
-          "created": "2026-10-11"
-        },
-        {
-          "number": 9,
-          "title": "docs: add a pull request template",
-          "labels": [
-            "good first issue",
-            "help wanted",
-            "difficulty: easy",
-            "hacktoberfest",
-            "area: community"
-          ],
-          "priority": 5,
-          "author": "kburym",
-          "created": "2026-10-11"
         }
       ]
     },
@@ -5499,6 +5220,151 @@
           "priority": 5,
           "author": "AK-Lmn",
           "created": "2026-11-30"
+        }
+      ]
+    },
+    {
+      "repo": "flisk-sh/flisk-person-crud-example",
+      "branch": "main",
+      "open": 8,
+      "taken": 0,
+      "hunts": [],
+      "queue": [
+        {
+          "number": 13,
+          "title": "fix(deps): root package pins @flisk-sh/flisk 1.4.5, far behind the current 1.4.65",
+          "labels": [
+            "bug",
+            "good first issue",
+            "help wanted",
+            "difficulty: easy",
+            "dx",
+            "onboarding",
+            "developer-experience",
+            "quality",
+            "priority: P2",
+            "dependencies",
+            "flisk-cli",
+            "version-drift",
+            "ci",
+            "docs",
+            "maintenance",
+            "chore",
+            "first-run",
+            "area: cli"
+          ],
+          "priority": 2,
+          "author": "odykyi",
+          "created": "2026-11-15"
+        },
+        {
+          "number": 14,
+          "title": "ci: repo has no GitHub Actions workflow, so pushes and pull requests are never built or tested",
+          "labels": [
+            "documentation",
+            "enhancement",
+            "good first issue",
+            "help wanted",
+            "difficulty: easy",
+            "developer-experience",
+            "dependencies",
+            "chore",
+            "json-output",
+            "cli",
+            "starters",
+            "tests",
+            "area: runtime",
+            "priority: P3",
+            "hygiene",
+            "automation",
+            "agents",
+            "consistency"
+          ],
+          "priority": 3,
+          "author": "odykyi",
+          "created": "2026-11-15"
+        },
+        {
+          "number": 15,
+          "title": "chore: pin on @flisk-sh/flisk 1.4.5 is 56 releases behind the current 1.4.61, so a fresh clone runs an outdated CLI",
+          "labels": [
+            "documentation",
+            "enhancement",
+            "good first issue",
+            "help wanted",
+            "difficulty: easy",
+            "developer-experience",
+            "dependencies",
+            "chore",
+            "json-output",
+            "cli",
+            "starters",
+            "tests",
+            "area: runtime",
+            "priority: P3",
+            "hygiene",
+            "automation",
+            "agents",
+            "consistency"
+          ],
+          "priority": 3,
+          "author": "odykyi",
+          "created": "2026-11-15"
+        },
+        {
+          "number": 1,
+          "title": "ci: run the existing tests on pull requests",
+          "labels": [
+            "good first issue",
+            "help wanted",
+            "difficulty: easy",
+            "hacktoberfest",
+            "area: ci"
+          ],
+          "priority": 5,
+          "author": "kburym",
+          "created": "2026-10-11"
+        },
+        {
+          "number": 2,
+          "title": "chore: decide whether .autogenerated/ output belongs in git",
+          "labels": [
+            "help wanted",
+            "difficulty: medium",
+            "hacktoberfest",
+            "area: community"
+          ],
+          "priority": 5,
+          "author": "kburym",
+          "created": "2026-10-11"
+        },
+        {
+          "number": 5,
+          "title": "docs: add CONTRIBUTING.md",
+          "labels": [
+            "good first issue",
+            "help wanted",
+            "difficulty: easy",
+            "hacktoberfest",
+            "area: community"
+          ],
+          "priority": 5,
+          "author": "kburym",
+          "created": "2026-10-11"
+        },
+        {
+          "number": 6,
+          "title": "docs: add SECURITY.md with a private reporting route",
+          "labels": [
+            "good first issue",
+            "help wanted",
+            "difficulty: easy",
+            "hacktoberfest",
+            "area: community"
+          ],
+          "priority": 5,
+          "author": "kburym",
+          "created": "2026-10-11"
         }
       ]
     },
@@ -6182,86 +6048,6 @@
       ]
     },
     {
-      "repo": "flisk-sh/flisk-skills",
-      "branch": "main",
-      "open": 6,
-      "taken": 0,
-      "hunts": [],
-      "queue": [
-        {
-          "number": 4,
-          "title": "fix: install.sh --help should exit 0",
-          "labels": [
-            "bug",
-            "good first issue",
-            "help wanted",
-            "difficulty: easy",
-            "hacktoberfest"
-          ],
-          "priority": 5,
-          "author": "kburym",
-          "created": "2026-10-11"
-        },
-        {
-          "number": 5,
-          "title": "ci: run shellcheck and bash -n on install.sh",
-          "labels": [
-            "good first issue",
-            "help wanted",
-            "difficulty: easy",
-            "hacktoberfest",
-            "area: ci"
-          ],
-          "priority": 5,
-          "author": "kburym",
-          "created": "2026-10-11"
-        },
-        {
-          "number": 7,
-          "title": "test: validate .claude-plugin/marketplace.json",
-          "labels": [
-            "good first issue",
-            "help wanted",
-            "difficulty: easy",
-            "hacktoberfest",
-            "area: tests"
-          ],
-          "priority": 5,
-          "author": "kburym",
-          "created": "2026-10-11"
-        },
-        {
-          "number": 11,
-          "title": "docs: remove auth-user from the tdk-troubleshoot description",
-          "labels": [
-            "good first issue",
-            "help wanted",
-            "difficulty: easy",
-            "hacktoberfest",
-            "area: docs"
-          ],
-          "priority": 5,
-          "author": "kburym",
-          "created": "2026-10-11"
-        },
-        {
-          "number": 23,
-          "title": "feat(skills): add a team-shared TDK local stack workflow",
-          "labels": [
-            "documentation",
-            "enhancement",
-            "help wanted",
-            "difficulty: medium",
-            "hacktoberfest",
-            "area: community"
-          ],
-          "priority": 5,
-          "author": "odykyi",
-          "created": "2026-10-20"
-        }
-      ]
-    },
-    {
       "repo": "flisk-sh/flisk-thor-storefront",
       "branch": "main",
       "open": 6,
@@ -6503,6 +6289,72 @@
           "priority": 5,
           "author": "alikobakwoyoleahkabi-sys",
           "created": "2026-12-02"
+        }
+      ]
+    },
+    {
+      "repo": "flisk-sh/flisk-skills",
+      "branch": "main",
+      "open": 5,
+      "taken": 0,
+      "hunts": [],
+      "queue": [
+        {
+          "number": 5,
+          "title": "ci: run shellcheck and bash -n on install.sh",
+          "labels": [
+            "good first issue",
+            "help wanted",
+            "difficulty: easy",
+            "hacktoberfest",
+            "area: ci"
+          ],
+          "priority": 5,
+          "author": "kburym",
+          "created": "2026-10-11"
+        },
+        {
+          "number": 7,
+          "title": "test: validate .claude-plugin/marketplace.json",
+          "labels": [
+            "good first issue",
+            "help wanted",
+            "difficulty: easy",
+            "hacktoberfest",
+            "area: tests"
+          ],
+          "priority": 5,
+          "author": "kburym",
+          "created": "2026-10-11"
+        },
+        {
+          "number": 11,
+          "title": "docs: remove auth-user from the tdk-troubleshoot description",
+          "labels": [
+            "good first issue",
+            "help wanted",
+            "difficulty: easy",
+            "hacktoberfest",
+            "area: docs"
+          ],
+          "priority": 5,
+          "author": "kburym",
+          "created": "2026-10-11"
+        },
+        {
+          "number": 23,
+          "title": "feat(skills): add a team-shared TDK local stack workflow",
+          "labels": [
+            "documentation",
+            "enhancement",
+            "help wanted",
+            "difficulty: medium",
+            "hacktoberfest",
+            "area: community"
+          ],
+          "priority": 5,
+          "author": "odykyi",
+          "created": "2026-10-20"
         }
       ]
     },
