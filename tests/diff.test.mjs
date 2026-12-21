@@ -28,7 +28,7 @@ test("git diff keeps renames, deletions and both names of a rename", (t) => {
   assert.equal(diffChanges(root, "0000000"), null);
   assert.deepEqual(diffChanges(root, base), [
     { status: "D", file: "deleted.txt" },
-    { status: "R", from: "old name.txt", file: "new name.txt" },
+    { status: "R", from: "old name.txt", file: "new name.txt", same: true },
   ]);
   assert.equal(baseReader(root, "missing-base"), null);
   const readBase = baseReader(root, base);

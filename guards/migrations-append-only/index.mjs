@@ -11,11 +11,14 @@ const NOT_MIGRATION = /(^|\/)(__init__\.py|meta\/[^/]+|_journal\.json|migration_
 
 export const isMigration = (f) => DIR.test(f) && CODE.test(f) && !NOT_MIGRATION.test(f);
 
+// ADR-0010 moves bench/ into docs/bench/; an unchanged file there is the same migration.
+const benchMove = (c) => c.same && c.from.startsWith("bench/") && c.file === `docs/${c.from}`;
+
 export function run({ changes }) {
   const findings = [];
   for (const c of changes ?? []) {
     const old = c.from ?? c.file;
-    if (c.status === "A" || !isMigration(old)) continue;
+    if (c.status === "A" || !isMigration(old) || benchMove(c)) continue;
     const what = c.status === "D" ? "deleted" : c.status === "R" ? `renamed to ${c.file}` : "edited";
     findings.push({ file: old, line: 1, message: `migration already on the base branch was ${what}; add a new migration instead, since databases that ran the old one never run it again` });
   }

@@ -3,6 +3,8 @@ import assert from "node:assert/strict";
 import { benchFile, readBench } from "../lib/bench-dir.mjs";
 import { planMove, rewriteText, scannable, moveText, failedChecks } from "../lib/bench-move.mjs";
 import * as mcp from "../guards/mcp-server/index.mjs";
+import { diffChanges } from "../lib/diff.mjs";
+import { run as appendOnly } from "../guards/migrations-append-only/index.mjs";
 
 test("benchFile keeps the new path, and falls back to the old home only when that is all there is", () => {
   assert.equal(benchFile("docs/bench/mcp-probe.json", ["docs/bench/mcp-probe.json", "bench/mcp-probe.json"]), "docs/bench/mcp-probe.json");
@@ -71,4 +73,13 @@ test("planMove leaves a script it cannot prove, a clash in docs/bench/, a link a
   assert.deepEqual(failedChecks([{ name: "a", conclusion: "failure" }, { name: "b", conclusion: "success" }, { name: "c", conclusion: null }]), ["a"]);
   assert.match(planMove([], () => "").why, /no bench/);
   assert.match(planMove([{ ...blob("bench/l"), mode: "120000" }], () => "").why, /link/);
+});
+
+test("moving a benchmark's migrations into docs/bench is not a rename, editing or moving them elsewhere is", () => {
+  const move = (from, file, score) => diffChanges("/repo", "base", () => `${score}\0${from}\0${file}\0`);
+  const sql = "bench/shop/db/migrations/001.sql";
+  assert.equal(appendOnly({ changes: move(sql, `docs/${sql}`, "R100") }).pass, true);
+  for (const [from, file, score] of [[sql, `docs/${sql}`, "R097"], [sql, "db/migrations/001.sql", "R100"], ["db/migrations/001.sql", "docs/db/migrations/001.sql", "R100"]]) {
+    assert.equal(appendOnly({ changes: move(from, file, score) }).pass, false, `${from} -> ${file} ${score}`);
+  }
 });
