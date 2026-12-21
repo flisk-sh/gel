@@ -1,13 +1,13 @@
-# Open issues (2026-12-21 19:20 UTC)
+# Open issues (2026-12-21 21:57 UTC)
 
-1146 open issues in 100 repositories; 388 are in the queues below (at most 20 each).
+1135 open issues in 100 repositories; 385 are in the queues below (at most 20 each).
 
 | Repository | Open | In queue | Taken by an open PR | Hunts to close |
 |---|---|---|---|---|
 | flisk-sh/code | 207 | 20 | 0 | 0 |
 | flisk-sh/browser | 175 | 20 | 0 | 0 |
 | flisk-sh/flisk-cli | 166 | 20 | 0 | 0 |
-| flisk-sh/chat | 143 | 20 | 0 | 0 |
+| flisk-sh/chat | 135 | 20 | 0 | 0 |
 | flisk-sh/founder | 38 | 20 | 0 | 0 |
 | flisk-sh/run-my-agents | 36 | 20 | 0 | 0 |
 | flisk-sh/grow | 20 | 12 | 0 | 0 |
@@ -22,7 +22,6 @@
 | flisk-sh/flisk-ecommerce-example | 11 | 10 | 0 | 0 |
 | flisk-sh/flisk-auth-queue-email-example | 10 | 9 | 0 | 0 |
 | flisk-sh/flisk-docker-compose-example | 9 | 8 | 0 | 0 |
-| flisk-sh/gel | 9 | 8 | 0 | 0 |
 | flisk-sh/website | 8 | 7 | 0 | 0 |
 | flisk-sh/flisk-erp-system | 8 | 7 | 0 | 0 |
 | flisk-sh/flisk-person-crud-example | 8 | 7 | 0 | 0 |
@@ -34,6 +33,7 @@
 | flisk-sh/releases | 6 | 5 | 0 | 0 |
 | flisk-sh/flisk-thor-storefront | 6 | 5 | 0 | 0 |
 | flisk-sh/create-microservices | 6 | 3 | 0 | 0 |
+| flisk-sh/gel | 6 | 5 | 0 | 0 |
 | flisk-sh/awesome-flisk-framework | 5 | 5 | 0 | 0 |
 | flisk-sh/flisk-skills | 5 | 4 | 0 | 0 |
 | flisk-sh/flisk-import | 5 | 3 | 0 | 0 |
