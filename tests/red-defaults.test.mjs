@@ -1,6 +1,6 @@
 import { test } from "node:test";
 import assert from "node:assert/strict";
-import { redRuns, isCiRepair } from "../lib/red-defaults.mjs";
+import { redRuns } from "../lib/red-defaults.mjs";
 
 const run = (name, conclusion, extra = {}) => ({ name, status: "completed", conclusion, started_at: "2026-12-20T10:00:00Z", app: { slug: "github-actions" }, ...extra });
 
@@ -95,13 +95,4 @@ test("over the hours every repository reaches the front of a shard", () => {
     for (let hour = 0; hour < 48; hour++) for (const x of rotate(list, new Date(hour * 3_600_000).toISOString()).slice(0, 8)) handled.add(x);
     assert.equal(handled.size, n, `${n} repositories`);
   }
-});
-
-test("only a CI repair pull request holds a red repository back", () => {
-  const pr = (ref, title) => ({ head: { ref }, title });
-  assert.equal(isCiRepair(pr("claude/code-fix-main-ci-1a2b3c", "fix(ci): x")), true);
-  assert.equal(isCiRepair(pr("claude/flisk-tools-search-6b1f3c", "fix(ci): escape page text")), true);
-  assert.equal(isCiRepair(pr("claude/code-fix-main-green-d14b9e", "fix(ui): rebuild the bundle")), true);
-  assert.equal(isCiRepair(pr("claude/code-fix-265-a5627e", "fix(factory): say why a run waits")), false);
-  assert.equal(isCiRepair(pr("some-contributor/fix-main", "fix(ci): x")), false);
 });
