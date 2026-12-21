@@ -1,6 +1,6 @@
 import { test } from "node:test";
 import assert from "node:assert/strict";
-import { lower, blocker, plan, stillVulnerable, prText, BRANCH, raiseRange, floorOf, rewriteManifest, inWorkspace, lockfilesFor, lockBlocker } from "../lib/dependabot-alerts.mjs";
+import { lower, blocker, plan, stillVulnerable, parentsHolding, prText, BRANCH, raiseRange, floorOf, rewriteManifest, inWorkspace, lockfilesFor, lockBlocker } from "../lib/dependabot-alerts.mjs";
 import { FLEET } from "../lib/merge-green.mjs";
 
 const alert = (over = {}) => ({
@@ -124,3 +124,18 @@ test("the PR text lists each range move with its lockfiles and says when a move 
 });
 
 test("the branch is one the merge job merges", () => assert.ok(FLEET.includes(BRANCH)));
+
+test("parentsHolding names the packages whose own range holds a vulnerable child back", () => {
+  const l = { packages: {
+    "": { dependencies: { "socket.io": "^4.7.2", express: "^4.18.2" } },
+    "node_modules/socket.io": { version: "4.7.2", dependencies: { "engine.io": "~6.5.2" } },
+    "node_modules/engine.io": { version: "6.5.2", dependencies: { ws: "~8.11.0", cookie: "~0.4.1" } },
+    "node_modules/express": { version: "4.18.2", dependencies: { cookie: "0.5.0" } },
+    "node_modules/express/node_modules/cookie": { version: "0.5.0" },
+    "node_modules/ws": { version: "8.11.0" },
+  } };
+  assert.deepEqual(parentsHolding(l, ["engine.io"]), ["socket.io"]);
+  assert.deepEqual(parentsHolding(l, ["ws", "cookie"]), ["engine.io", "express"]);
+  assert.deepEqual(parentsHolding(l, ["engine.io", "ws"]), ["socket.io"]);
+  assert.deepEqual(parentsHolding({}, ["ws"]), []);
+});

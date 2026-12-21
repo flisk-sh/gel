@@ -14,7 +14,7 @@ import { tmpdir } from "node:os";
 import { join } from "node:path";
 import { parseMax } from "../lib/bump-pin.mjs";
 import { fleetGh, makeSettle, heldByHand } from "../lib/fleet-pr.mjs";
-import { plan, prText, stillVulnerable, rewriteManifest, lockfilesFor, lockBlocker } from "../lib/dependabot-alerts.mjs";
+import { plan, prText, stillVulnerable, parentsHolding, rewriteManifest, lockfilesFor, lockBlocker } from "../lib/dependabot-alerts.mjs";
 
 const { gh, api, post, firstLine, apply, me, signoff, org, only, max } = fleetGh(process.argv.slice(2), parseMax);
 const tally = { pr: 0, moved: 0, waiting: 0, left: 0, capped: 0, fail: 0, blocked: 0, nothing: 0 };
@@ -70,8 +70,18 @@ for (const [repo, groups] of byRepo) {
       const cwd = join(dir, g.dir);
       const before = readFileSync(join(cwd, "package-lock.json"), "utf8");
       execFileSync(NPM, ["update", ...g.packages.keys(), "--package-lock-only", "--ignore-scripts", "--no-audit", "--no-fund"], { cwd, stdio: ["ignore", "pipe", "pipe"] });
-      const after = readFileSync(join(cwd, "package-lock.json"), "utf8");
-      const left = stillVulnerable(JSON.parse(after), g.packages);
+      let after = readFileSync(join(cwd, "package-lock.json"), "utf8");
+      let left = stillVulnerable(JSON.parse(after), g.packages);
+      // a parent's own range can hold the child (socket.io 4.7 pins engine.io ~6.5): move the parents too, still within the manifest's ranges
+      for (let depth = 0; left.length && depth < 3; depth++) {
+        const parents = parentsHolding(JSON.parse(after), left);
+        if (!parents.length) break;
+        execFileSync(NPM, ["update", ...g.packages.keys(), ...parents, "--package-lock-only", "--ignore-scripts", "--no-audit", "--no-fund"], { cwd, stdio: ["ignore", "pipe", "pipe"] });
+        const next = readFileSync(join(cwd, "package-lock.json"), "utf8");
+        if (next === after) break;
+        after = next;
+        left = stillVulnerable(JSON.parse(after), g.packages);
+      }
       for (const n of left) { tally.blocked++; console.log(`block ${repo} ${n} ${g.lockPath}: npm update could not reach the patched version (a range in its parent holds it)`); }
       const kept = new Map([...g.packages].filter(([n]) => !left.includes(n)));
       if (after !== before && kept.size) { changed.push({ path: g.lockPath, content: after }); fixed.push({ ...g, packages: kept }); }

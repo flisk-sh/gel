@@ -22,6 +22,11 @@ own, which is regenerated as a lone project because member CI installs it frozen
 `npm install --package-lock-only --ignore-scripts`; nothing is installed and no script runs. The PR marks a move across a major version,
 since often no patch exists on the current major; the merge-green job merges it only once the repo's checks pass.
 
+Amended again 2026-12-21: when `npm update <pkg>` leaves a package unpatched because a parent's own range holds it (socket.io 4.7.2
+pins engine.io `~6.5.2`), the job runs `npm update` again with those parents added, up to three levels, still inside the manifest's
+ranges. Only what is still unpatched after that is reported as held by a parent's range. flisk-task-starter's engine.io, ws and
+cookie alerts were held this way, and gel's own PR there failed dependency review on engine.io 6.5.5.
+
 ## Alternatives
 
 - Turn on GitHub's Dependabot security updates only: they skip directories the config leaves out and still cannot move bundled packages.
