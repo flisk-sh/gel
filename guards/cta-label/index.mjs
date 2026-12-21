@@ -13,7 +13,7 @@ const BANNED = ["sign in", "sign up", "log in", "login", "submit", "continue", "
 const AUTH = /^(?:sign in|sign up|log in|login|continue)\b/;
 const ADVICE = `say what the visitor gets and that it is free, e.g. "Start free with GitHub" or "Get a free API key"`;
 const ENTITIES = { nbsp: " ", amp: "&", lt: "<", gt: ">", quot: '"', apos: "'", "#39": "'", "#x27": "'", rarr: "", larr: "" };
-const label = (inner) => inner.replace(/<script[\s\S]*?<\/script>|<style[\s\S]*?<\/style>|<svg[\s\S]*?<\/svg>/gi, " ").replace(/<[^>]+>/g, " ")
+const label = (inner) => inner.replace(/<script[\s\S]*?<\/script\b[^>]*>|<style[\s\S]*?<\/style\b[^>]*>|<svg[\s\S]*?<\/svg>/gi, " ").replace(/<[^>]+>/g, " ")
   .replace(/&(#?\w+);/g, (m, e) => (e in ENTITIES ? ENTITIES[e] : m)).replace(/\s+/g, " ").trim().toLowerCase();
 const plain = (s) => s.replace(/[^\p{L}\p{N}' ]+/gu, " ").replace(/\s+/g, " ").trim();
 

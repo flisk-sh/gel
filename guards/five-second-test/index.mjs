@@ -8,7 +8,7 @@ export const name = "five-second-test";
 // Tune in gel.json: "five_second": { "pages": [...], "max_h1_words": 12, "max_lead_words": 32, "jargon": [...] }.
 const PAGES = ["index.html", "public/index.html", "docs/index.html", "site/index.html"];
 const JARGON = ["pods?", "orchestrat\\w*", "endpoints?", "openai-compatible", "inference", "mcp", "llms?", "sdks?", "serverless", "runtimes?", "kubernetes", "k8s", "namespaces?", "tensors?", "latency", "throughput", "rag", "embeddings?", "checkpoints?", "middleware", "idempotent", "daemons?", "multi-tenant", "control plane"];
-const text = (html) => html.replace(/<script[\s\S]*?<\/script>|<style[\s\S]*?<\/style>/gi, " ").replace(/<[^>]+>/g, " ").replace(/&nbsp;/g, " ").replace(/\s+/g, " ").trim();
+const text = (html) => html.replace(/<script[\s\S]*?<\/script\b[^>]*>|<style[\s\S]*?<\/style\b[^>]*>/gi, " ").replace(/<[^>]+>/g, " ").replace(/&nbsp;/g, " ").replace(/\s+/g, " ").trim();
 const words = (s) => (s.match(/\S+/g) ?? []).length;
 
 // The rules, shared by the offline read and by a rendered measurement (a page drawn by script has no h1 in its source).

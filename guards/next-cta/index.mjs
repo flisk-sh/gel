@@ -11,7 +11,7 @@ export const name = "next-cta";
 // Tune in docs/gel.json: "next_cta": { "pages": [...], "class": "next-cta", "rendered": { "result": "docs/bench/five-second.json" } }.
 // A page with no <h1> stays silent here (five-second-test reports it).
 const PAGES = ["index.html", "public/index.html", "docs/index.html", "site/index.html"];
-const strip = (html) => html.replace(/<!--[\s\S]*?-->/g, " ").replace(/<script[\s\S]*?<\/script>|<style[\s\S]*?<\/style>/gi, (m) => " ".repeat(m.length));
+const strip = (html) => html.replace(/<!--[\s\S]*?-->/g, " ").replace(/<script[\s\S]*?<\/script\b[^>]*>|<style[\s\S]*?<\/style\b[^>]*>/gi, (m) => " ".repeat(m.length));
 const esc = (s) => s.replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
 const CONTROL = /<(a|button|input|textarea)\b[^>]*>/gi;
 const MARK = /\sdata-next-cta(?=[\s=>/])/i;
@@ -77,7 +77,7 @@ export function checkCss(css, at, { cls }) {
 }
 
 function pageCss(html, file, files, read) {
-  let css = [...html.matchAll(/<style\b[^>]*>([\s\S]*?)<\/style>/gi)].map((m) => m[1]).join("\n");
+  let css = [...html.matchAll(/<style\b[^>]*>([\s\S]*?)<\/style\b[^>]*>/gi)].map((m) => m[1]).join("\n");
   for (const l of strip(html).matchAll(/<link\b[^>]*>/gi)) {
     if (!/rel\s*=\s*["']?stylesheet/i.test(l[0])) continue;
     const href = /href\s*=\s*(?:"([^"]*)"|'([^']*)'|([^\s>]+))/i.exec(l[0]);

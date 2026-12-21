@@ -283,7 +283,7 @@ ${guardsSection}
 <section id="prs"><div class="wrap">
  <div class="kicker">02 &middot; Real pull requests</div>
  <h2>${C.flagged} of ${C.withChecks} public PRs said green.<span class="l2">A check on the last commit was red.</span></h2>
- <p class="sub">Public PRs from ${esc(C.window.replace("..", " to "))} whose text says "all tests pass", "all checks pass" or "ready to merge". We read the checks on each PR's last commit and ran GEL's done-without-green guard. No common CI tool compares what a PR says with what its checks say.</p>
+ <p class="sub">Public PRs from ${esc(C.window.replaceAll("..", " to "))} whose text says "all tests pass", "all checks pass" or "ready to merge". We read the checks on each PR's last commit and ran GEL's done-without-green guard. No common CI tool compares what a PR says with what its checks say.</p>
  <div class="cards">
   <div class="card"><span class="tag">PRs found</span><b class="n">${C.prs}</b><p>${C.withChecks} had checks to compare.</p></div>
   <div class="card hot"><span class="tag">Said green, was red</span><b class="n">${C.flagged}</b><p>${share}% of the PRs with checks.</p></div>

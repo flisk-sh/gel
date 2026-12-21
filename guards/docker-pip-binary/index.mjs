@@ -7,7 +7,7 @@
 export const name = "docker-pip-binary";
 
 const isDockerfile = (f) => /(^|\/)(Dockerfile|Containerfile)(\.[\w.-]+)?$|\.(dockerfile|containerfile)$/i.test(f) && !/(^|\/)node_modules\//.test(f);
-const PIP_INSTALL = /^\s*(?:RUN\s+(?:--\S+\s+)*)?(?:sudo\s+)?(?:pip3?(?:\.\d+)?|python3?(?:\.\d+)?\s+-m\s+pip)\s+(?:--?[\w-]+(?:[= ]\S+)?\s+)*install\b/;
+const PIP_INSTALL = /^\s*(?:RUN\s+(?:--\S+\s+)*)?(?:sudo\s+)?(?:pip3?(?:\.\d+)?|python3?(?:\.\d+)?\s+-m\s+pip)\s+(?:--?\w[\w-]*(?:=\S+| [^\s-]\S*)?\s+)*install\b/;
 
 export function hitsFor(file, text) {
   if (!isDockerfile(file)) return [];
