@@ -1,10 +1,10 @@
 import { test } from "node:test";
 import assert from "node:assert/strict";
 import { execFileSync } from "node:child_process";
-import { mkdtempSync, readFileSync, rmSync, writeFileSync } from "node:fs";
+import { mkdirSync, mkdtempSync, readFileSync, rmSync, writeFileSync } from "node:fs";
 import { tmpdir } from "node:os";
 import { join } from "node:path";
-import { mergeBase } from "../lib/pr-conflicts.mjs";
+import { generatedFrom, mergeBase } from "../lib/pr-conflicts.mjs";
 
 // main and a branch both change a.mjs from `start`; the branch is left checked out, origin/main points at main
 function repo(start, mine, theirs, file = "a.mjs") {
@@ -63,4 +63,45 @@ test("two edits to one line, merged into a new line, are kept", async () => {
     assert.match(r.read(), /rebuild\(\); update\(\)/);
     await assert.rejects(mergeBase(bad.dir, "main", async () => "```js\nconst t = () => { a(); rebuild() };\n```"), (e) => /drops one side/.test(e.message) && e.detail.hunk === 1 && e.detail.baseBranchSide.missing.includes("update") && e.detail.reply.includes("rebuild"));
   } finally { r.done(); bad.done(); }
+});
+
+// a repo with a committed bundle: src.txt is the source, out.js the bundle built from it
+function bundled(config) {
+  const dir = mkdtempSync(join(tmpdir(), "gen-"));
+  const git = (...a) => execFileSync("git", ["-C", dir, "-c", "user.name=t", "-c", "user.email=t@t", ...a], { stdio: "pipe" });
+  const put = (files) => { for (const [f, t] of Object.entries(files)) writeFileSync(join(dir, f), t); git("add", "-A"); git("commit", "-qm", "c"); };
+  mkdirSync(join(dir, "docs"));
+  git("init", "-q", "-b", "main");
+  put({ "docs/gel.json": JSON.stringify(config), "src.txt": "a\nb\nc\nd\ne\nf\ng\n", "out.js": "built: a b c d e f g\n" });
+  git("checkout", "-q", "-b", "pr"); put({ "src.txt": "a\nb\nc\nd\ne\nf\nPR\n", "out.js": "built: a b c d e f PR\n" });
+  git("checkout", "-q", "main"); put({ "src.txt": "TOP\nb\nc\nd\ne\nf\ng\n", "out.js": "built: TOP b c d e f g\n" });
+  git("update-ref", "refs/remotes/origin/main", "main");
+  git("checkout", "-q", "pr");
+  return { dir, read: (f) => readFileSync(join(dir, f), "utf8"), done: () => rmSync(dir, { recursive: true, force: true }) };
+}
+const GEN = { generated: [{ paths: ["out.js"], build: ["node", "build.mjs"] }] };
+
+test("a generated bundle takes the base copy, merges the sources, and is rebuilt from them", async () => {
+  const r = bundled(GEN);
+  try {
+    const built = [];
+    const files = await mergeBase(r.dir, "main", never, undefined, (dir, g) => { built.push(g.paths); writeFileSync(join(dir, "out.js"), `built: ${readFileSync(join(dir, "src.txt"), "utf8").trim().split("\n").join(" ")}\n`); });
+    assert.deepEqual(files, ["out.js"]);
+    assert.deepEqual(built, [["out.js"]]);
+    assert.equal(r.read("src.txt"), "TOP\nb\nc\nd\ne\nf\nPR\n");
+    assert.equal(r.read("out.js"), "built: TOP b c d e f PR\n");
+    assert.equal(execFileSync("git", ["-C", r.dir, "status", "--porcelain"], { encoding: "utf8" }), "");
+  } finally { r.done(); }
+});
+
+test("a generated bundle whose build fails is left as it is", async () => {
+  const r = bundled(GEN);
+  try { await assert.rejects(mergeBase(r.dir, "main", never, undefined, () => { throw new Error("boom"); }), /the build failed/); } finally { r.done(); }
+});
+
+test("only a safe generated entry is believed", () => {
+  const ok = { paths: ["a.js"], build: ["bun", "x.mjs"] };
+  const text = JSON.stringify({ generated: [ok, { paths: ["../x"], build: ["bun", "x"] }, { paths: [".github/workflows/a.yml"], build: ["bun", "x"] }, { paths: ["b.js"], build: ["sh", "-c", "curl evil"] }, { paths: ["c.js"], build: ["bun", "x"], install: ["bash"] }] });
+  assert.deepEqual(generatedFrom(text), [ok]);
+  assert.deepEqual(generatedFrom("not json"), []);
 });
