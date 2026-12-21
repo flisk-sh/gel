@@ -20,6 +20,7 @@ import { isRebuildable, isRed, rebuildChangesNothing, isRejected, askAgain } fro
 import { redBecauseOfBase } from "../lib/inherited-red.mjs";
 import { readinessLines } from "../lib/pr-body.mjs";
 import { dockerLeaveOut } from "../lib/fix-codescan.mjs";
+import { alertRepos } from "../lib/alert-repos.mjs";
 import { FIXERS, FIXER_NAMES, ALERT_RULES, isFixer, mcpNotSelfMerging } from "../lib/fixers.mjs";
 import { CO_AUTHOR } from "../lib/credit.mjs";
 
@@ -76,23 +77,15 @@ const CODESCAN = {
   "html-sanitization": { title: (r) => `fix(security): ${r.fixed} CodeQL sanitization fixes in ${r.files.length} files (GEL)`, what: "Rewrites what the html-sanitization guard reported (CodeQL js/bad-tag-filter, js/incomplete-sanitization, js/incomplete-url-substring-sanitization): a tag filter now also ends at `</script >`; an escape like `.replace(/\\|/g, \"\\\\|\")` now escapes the backslash first, and `startsWith(\"https://host\")` checks `\"https://host/\"`, so `https://host.evil.example` no longer passes." },
 };
 
-// Repos with open code-scanning alerts (SonarCloud, CodeQL) of the rules this fixer rewrites. Needs a token that may read
-// security events; without one it is empty and the Cilytics list alone is used.
-function alertRepos() {
-  const rules = new Set(ALERT_RULES[FIXER] ?? []);
-  if (!rules.size) return [];
-  try {
-    const rows = sh("gh", ["api", "--paginate", "orgs/flisk-sh/code-scanning/alerts?state=open&per_page=100", "-q", ".[] | [.repository.full_name, .rule.id] | @tsv"]);
-    return [...new Set(rows.split("\n").filter(Boolean).map((l) => l.split("\t")).filter(([, id]) => rules.has(id)).map(([r]) => r))];
-  } catch { return []; }
-}
+// Needs a token that may read code-scanning alerts; without one the run warns and the Cilytics list alone is used.
+const readAlerts = () => sh("gh", ["api", "--paginate", "orgs/flisk-sh/code-scanning/alerts?state=open&per_page=100", "-q", ".[] | [.repository.full_name, .rule.id] | @tsv"]);
 
 async function candidates() {
   if (opt("repo")) return [opt("repo")];
   if (CODESCAN[FIXER]) {
     const d = await (await fetch(DATA)).json();
     const shown = d.repos.filter((r) => !r.archived && !r.fork && r.gel?.guards?.some((g) => g.guard === FIXER && g.findings > 0)).map((r) => `${d.org}/${r.name}`);
-    return [...new Set([...alertRepos(), ...shown])].filter((r) => !SKIP.has(r.split("/")[1]));
+    return [...new Set([...alertRepos(ALERT_RULES[FIXER], readAlerts, (m) => log(`::warning::${m}`)), ...shown])].filter((r) => !SKIP.has(r.split("/")[1]));
   }
   const d = await (await fetch(DATA)).json();
   if (FIXER === "privacy-page") return workerRepos().filter((r) => !SKIP.has(r.split("/")[1]));
