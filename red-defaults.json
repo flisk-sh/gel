@@ -1,16 +1,6 @@
 {
-  "at": "2026-12-21T16:24:23.446Z",
-  "red": [
-    {
-      "repo": "flisk-sh/studio",
-      "branch": "main",
-      "private": false,
-      "failing": [
-        "deploy / Deploy",
-        "test"
-      ]
-    }
-  ],
+  "at": "2026-12-21T17:31:56.583Z",
+  "red": [],
   "blocked": [],
   "sonar": [],
   "history": {
@@ -157,7 +147,9 @@
       "failing": [
         "SonarCloud Code Analysis",
         "lint"
-      ]
+      ],
+      "fixedAt": "2026-12-21T17:31:56.583Z",
+      "pr": "https://github.com/flisk-sh/code/pull/605"
     },
     "flisk-sh/fleet": {
       "since": "2026-12-20T22:37:12.938Z",
@@ -206,7 +198,9 @@
       "failing": [
         "deploy / Deploy",
         "test"
-      ]
+      ],
+      "fixedAt": "2026-12-21T17:31:56.583Z",
+      "pr": "https://github.com/flisk-sh/studio/pull/83"
     },
     "flisk-sh/readme-score": {
       "since": "2026-12-21T13:21:29.764Z",
