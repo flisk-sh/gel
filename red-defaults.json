@@ -1,6 +1,23 @@
 {
-  "at": "2026-12-21T20:42:07.846Z",
+  "at": "2026-12-21T21:22:23.748Z",
   "red": [
+    {
+      "repo": "flisk-sh/releases",
+      "branch": "main",
+      "private": false,
+      "failing": [
+        "notify"
+      ]
+    },
+    {
+      "repo": "flisk-sh/demos",
+      "branch": "main",
+      "private": false,
+      "failing": [
+        "live (cancelled)",
+        "SonarCloud Code Analysis (cancelled)"
+      ]
+    },
     {
       "repo": "flisk-sh/homebrew-tap",
       "branch": "main",
@@ -30,16 +47,7 @@
       "branch": "main",
       "private": false,
       "failing": [
-        "PR bot (cancelled)",
-        "Release binary tag parity"
-      ]
-    },
-    {
-      "repo": "flisk-sh/releases",
-      "branch": "main",
-      "private": false,
-      "failing": [
-        "notify"
+        "gel / GEL guards"
       ]
     }
   ],
@@ -260,8 +268,7 @@
     "flisk-sh/flisk-cli": {
       "since": "2026-12-21T18:18:25.675Z",
       "failing": [
-        "PR bot (cancelled)",
-        "Release binary tag parity"
+        "gel / GEL guards"
       ]
     },
     "flisk-sh/releases": {
@@ -280,6 +287,13 @@
       "since": "2026-12-21T20:42:07.846Z",
       "failing": [
         "publish"
+      ]
+    },
+    "flisk-sh/demos": {
+      "since": "2026-12-21T21:22:23.748Z",
+      "failing": [
+        "live (cancelled)",
+        "SonarCloud Code Analysis (cancelled)"
       ]
     }
   }
