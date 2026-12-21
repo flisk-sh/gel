@@ -1,5 +1,15 @@
 # Agents working in flisk-sh/gel
 
+## Do not fix Dependabot alerts by hand
+
+The `Batch org changes` workflow fixes them in every flisk-sh repo, public and private, on the branch `gel/batch` (producer `dependabot-alerts`, `lib/batch/dependabot-alerts.mjs`, [ADR 0013](docs/adr/0013-dependabot-alerts-are-fixed-in-the-lockfile.md)). Do not open a PR of your own for an alert. To run it now:
+
+```bash
+gh workflow run "Batch org changes" -R flisk-sh/gel -f producers=dependabot-alerts
+```
+
+The run log has a `block` line, with the reason, for every alert it cannot fix (no patch, bundled package, yarn). Those are the only ones a person fixes.
+
 ## Do not bump GEL pins by hand
 
 Every flisk-sh repo pins GEL to a commit SHA in `.github/workflows/gel.yml`. The `Bump GEL pins` workflow (`.github/workflows/bump-pins.yml`, `scripts/bump-pins.mjs`) moves them for you:

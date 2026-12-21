@@ -22,7 +22,7 @@ test("every producer has the interface", () => {
     assert.equal(typeof p.due, "function", p.name);
     assert.equal(typeof p.plan, "function", p.name);
   }
-  assert.deepEqual(PRODUCERS.map((p) => p.name), ["pin", "ci-trim", "deploy-event", "safe-deploy", "deploy-workflow", "codeowners", "mcp-probe", "bench-refresh"]);
+  assert.deepEqual(PRODUCERS.map((p) => p.name), ["pin", "ci-trim", "deploy-event", "safe-deploy", "deploy-workflow", "codeowners", "mcp-probe", "bench-refresh", "dependabot-alerts"]);
   assert.equal(pin.gelOnly, true);
   assert.equal(ciTrim.gelOnly, false);
 });

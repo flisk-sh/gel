@@ -2,7 +2,7 @@
 // two PRs (#436 and #438) once left `after` out of scope, and every npm lockfile alert crashed with "after is not defined".
 import { test } from "node:test";
 import assert from "node:assert/strict";
-import { chmodSync, mkdtempSync, rmSync, writeFileSync } from "node:fs";
+import { chmodSync, mkdirSync, mkdtempSync, rmSync, writeFileSync } from "node:fs";
 import { tmpdir } from "node:os";
 import { join } from "node:path";
 import { execFileSync } from "node:child_process";
@@ -28,14 +28,22 @@ function run(files) {
       ["^pr list", []],
     ];
     const gh = stub("gh", `const a = args.join(" ");
-if (args[0] === "repo" && args[1] === "clone") { const d = args[3]; fs.mkdirSync(d, { recursive: true }); for (const [f, t] of Object.entries(${JSON.stringify(files)}[args[2]] ?? {})) fs.writeFileSync(path.join(d, f), t); process.exit(0); }
 const hit = ${JSON.stringify(replies)}.find(([re]) => new RegExp(re).test(a));
 if (!hit) { process.stderr.write("HTTP 404: Not Found " + a + "\\n"); process.exit(1); }
 process.stdout.write(JSON.stringify(hit[1]));`);
+    // git clone of https://github.com/ reads these repos instead
+    const git = (cwd, ...a) => execFileSync("/usr/bin/git", ["-c", "user.name=t", "-c", "user.email=t@t", "-c", "commit.gpgsign=false", ...a], { cwd, stdio: "ignore" });
+    for (const [repo, all] of Object.entries(files)) {
+      const d = join(dir, "hub", `${repo}.git`);
+      mkdirSync(d, { recursive: true });
+      for (const [f, t] of Object.entries(all)) writeFileSync(join(d, f), t);
+      git(d, "init", "-q", "-b", "main"); git(d, "add", "."); git(d, "commit", "-qm", "x");
+    }
+    const hub = { GIT_CONFIG_COUNT: "1", GIT_CONFIG_KEY_0: `url.file://${join(dir, "hub")}/.insteadOf`, GIT_CONFIG_VALUE_0: "https://github.com/" };
     const npm = stub("npm", `if (args[0] === "update") fs.writeFileSync("package-lock.json", ${JSON.stringify(npmLock("7.8.6"))});`);
     const bundle = stub("bundle", `if (process.env.GH_TOKEN) { process.stderr.write("token leaked to bundle\\n"); process.exit(1); }
 if (args[0] === "lock") fs.writeFileSync("Gemfile.lock", fs.readFileSync("Gemfile.lock", "utf8").replace("addressable (2.9.2)", "addressable (2.10.0)"));`);
-    return execFileSync(process.execPath, [script, "--org", "o", "--max", "all"], { encoding: "utf8", env: { ...process.env, GH_BIN: gh, NPM_BIN: npm, BUNDLE_BIN: bundle, BUN_BIN: npm, GEL_PAUSE: "", GEL_BOT_LOGIN: "", GH_TOKEN: "secret" } });
+    return execFileSync(process.execPath, [script, "--org", "o", "--max", "all"], { encoding: "utf8", env: { ...process.env, ...hub, GH_BIN: gh, NPM_BIN: npm, BUNDLE_BIN: bundle, BUN_BIN: npm, GEL_PAUSE: "", GEL_BOT_LOGIN: "", GH_TOKEN: "secret" } });
   } finally { rmSync(dir, { recursive: true, force: true }); }
 }
 

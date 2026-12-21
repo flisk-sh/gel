@@ -27,6 +27,16 @@ pins engine.io `~6.5.2`), the job runs `npm update` again with those parents add
 ranges. Only what is still unpatched after that is reported as held by a parent's range. flisk-task-starter's engine.io, ws and
 cookie alerts were held this way, and gel's own PR there failed dependency review on engine.io 6.5.5.
 
+Amended again 2026-12-21: private repos are fixed too, and the fix moves into `gel/batch` (producer `dependabot-alerts`, ADR 0015
+point 3). Private repos spend the free plan's Actions minutes, so their fix shares the batch's one CI wave. `gel/dependabot-alert`
+stays as the fallback: it covers public repos the batch has not reached, and a private repo only after the batch dropped the fix
+there (red twice). Archived repos have no alerts to read.
+
+Amended again 2026-12-21: two more kinds are fixed. A `pnpm-lock.yaml` is moved by `pnpm update <pkg> --depth Infinity
+--lockfile-only --no-save --ignore-scripts`, and a package.json under one has its range raised. A pip `requirements*.txt` has its `==` pin
+moved to the patched version with the sha256 hashes PyPI publishes for it; no Python runs. A release that needs a package the hashed file
+does not pin is reported, since `pip install --require-hashes` would fail.
+
 ## Alternatives
 
 - Turn on GitHub's Dependabot security updates only: they skip directories the config leaves out and still cannot move bundled packages.
@@ -36,6 +46,6 @@ cookie alerts were held this way, and gel's own PR there failed dependency revie
 
 - Needs the flisk-gel App permission "Dependabot alerts: read" (org). Without it the run stops and says so.
 - npm lockfiles are rewritten in place; a bare package.json has its range raised and its bun.lock or package-lock.json regenerated.
-  pnpm, yarn, bun.lockb, pip and others are reported, not fixed, and so is a range that is not a plain `^`, `~`, `>=` or exact version.
+  yarn, bun.lockb and others are reported, not fixed, and so is a range that is not a plain `^`, `~`, `>=` or exact version.
 - A major move can break a repo's build; its checks then stay red, the merge job does not merge it, and a person makes the code change.
 - A package a lockfile cannot move needs a person, or a new release upstream: the run log says which.
