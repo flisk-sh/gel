@@ -1,6 +1,6 @@
-# Red default branches (2026-12-21 00:40 UTC)
+# Red default branches (2026-12-21 01:08 UTC)
 
-9 fixed, 12 still red.
+12 fixed, 11 still red.
 
 ## Blocked by GitHub billing (only the account owner can clear this: no code change helps)
 
@@ -10,6 +10,9 @@
 
 | Repository | Was failing | Red since | Fixed | Pull request |
 |---|---|---|---|---|
+| flisk-sh/fliskos | release-gate / Release gate | 2026-12-20 22:15 | 2026-12-21 01:08 | https://github.com/flisk-sh/fliskos/pull/241 |
+| flisk-sh/run-my-agents | Mac app compiles, Board, Web, deploy / Deploy | 2026-12-20 22:15 | 2026-12-21 01:08 | https://github.com/flisk-sh/run-my-agents/pull/489 |
+| flisk-sh/failedci2claude | SonarCloud Code Analysis | 2026-12-20 22:15 | 2026-12-21 01:08 | https://github.com/flisk-sh/failedci2claude/pull/30 |
 | flisk-sh/flisk-cli-extensions | release | 2026-12-20 22:15 | 2026-12-21 00:40 | https://github.com/flisk-sh/flisk-cli-extensions/pull/13 |
 | flisk-sh/flisk-service-definitions | SonarCloud Code Analysis | 2026-12-20 22:15 | 2026-12-21 00:40 | https://github.com/flisk-sh/flisk-service-definitions/pull/36 |
 | flisk-sh/flisk-template-launch | Dependabot | 2026-12-20 22:15 | 2026-12-21 00:40 | https://github.com/flisk-sh/flisk-template-launch/pull/30 |
@@ -24,15 +27,14 @@
 
 | Repository | Failing | Red since |
 |---|---|---|
-| flisk-sh/fliskos | release-gate / Release gate | 2026-12-20 22:15 |
 | flisk-sh/pages | SonarCloud Code Analysis | 2026-12-20 22:15 |
 | flisk-sh/flisk-tools | SonarCloud Code Analysis | 2026-12-20 22:15 |
-| flisk-sh/run-my-agents | Mac app compiles, Board, Web, deploy / Deploy | 2026-12-20 22:15 |
 | flisk-sh/host | SonarCloud Code Analysis | 2026-12-20 22:15 |
 | flisk-sh/bot | SonarCloud Code Analysis, deploy / Deploy | 2026-12-20 22:15 |
-| flisk-sh/failedci2claude | SonarCloud Code Analysis | 2026-12-20 22:15 |
 | flisk-sh/cogito | SonarCloud Code Analysis | 2026-12-20 22:15 |
 | flisk-sh/connectors | SonarCloud Code Analysis | 2026-12-20 22:15 |
 | flisk-sh/videos | SonarCloud Code Analysis | 2026-12-20 22:15 |
 | flisk-sh/code | SonarCloud Code Analysis | 2026-12-20 22:15 |
 | flisk-sh/gel | SonarCloud Code Analysis | 2026-12-20 22:37 |
+| flisk-sh/md2html | Dependabot | 2026-12-21 01:08 |
+| flisk-sh/founder | deploy, check | 2026-12-21 01:08 |
