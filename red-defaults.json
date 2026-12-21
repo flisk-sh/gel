@@ -1,22 +1,6 @@
 {
-  "at": "2026-12-21T09:59:42.056Z",
+  "at": "2026-12-21T11:23:36.439Z",
   "red": [
-    {
-      "repo": "flisk-sh/fliskos",
-      "branch": "main",
-      "private": false,
-      "failing": [
-        "Mac app (cancelled)"
-      ]
-    },
-    {
-      "repo": "flisk-sh/studio",
-      "branch": "main",
-      "private": false,
-      "failing": [
-        "Dependabot"
-      ]
-    },
     {
       "repo": "flisk-sh/code",
       "branch": "main",
@@ -49,7 +33,9 @@
       "since": "2026-12-21T09:59:42.056Z",
       "failing": [
         "Mac app (cancelled)"
-      ]
+      ],
+      "fixedAt": "2026-12-21T11:23:36.439Z",
+      "pr": "https://github.com/flisk-sh/fliskos/pull/242"
     },
     "flisk-sh/flisk-service-definitions": {
       "since": "2026-12-20T22:15:43.582Z",
@@ -117,8 +103,7 @@
     "flisk-sh/gel": {
       "since": "2026-12-20T22:37:12.938Z",
       "failing": [
-        "watch (cancelled)",
-        "SonarCloud Code Analysis"
+        "Measure endowment"
       ]
     },
     "flisk-sh/bot": {
@@ -213,7 +198,9 @@
       "since": "2026-12-21T09:45:52.448Z",
       "failing": [
         "Dependabot"
-      ]
+      ],
+      "fixedAt": "2026-12-21T11:23:36.439Z",
+      "pr": "https://github.com/flisk-sh/studio/pull/72"
     }
   }
 }
