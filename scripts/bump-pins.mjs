@@ -13,7 +13,7 @@ import { execFileSync } from "node:child_process";
 import { existsSync } from "node:fs";
 import { run as sharedCi } from "../guards/shared-ci/index.mjs";
 import { heldBySharedCi, bumpPin, pinsIn, reportNewGuards, callerInputs, guardNamesIn, parseMax, prAlreadyCurrent, readsInputs } from "../lib/bump-pin.mjs";
-import { heldByHand, disarm } from "../lib/fleet-pr.mjs";
+import { heldByHand, disarm, fleetCarrying, yieldToFleet } from "../lib/fleet-pr.mjs";
 import { signoffFor } from "../lib/credit.mjs";
 
 const argv = process.argv.slice(2);
@@ -86,13 +86,14 @@ const version = api("repos/flisk-sh/gel/releases?per_page=30").filter((r) => !r.
 const me = process.env.GEL_BOT_LOGIN ? api(`users/${encodeURIComponent(process.env.GEL_BOT_LOGIN)}`) : api("user");
 const signoff = signoffFor(me);
 const title = `chore(gel): bump pin to ${short}`;
+const TITLE_RE = /^chore\(gel\): bump pin to [0-9a-f]+$/;
 const bodyFor = (added) => `Moves the GEL pin in \`${PATH}\` (and ${EXTRA_PATHS.map((p) => `\`${p}\``).join(", ")}, where the repo has them) to [flisk-sh/gel@${short}](https://github.com/flisk-sh/gel/commit/${target}), the newest \`main\` commit, so CI runs the current guards. \`uses\` and \`gel_ref\` get the same SHA.\n\nOpened by \`scripts/bump-pins.mjs\` (the Bump GEL pins workflow in flisk-sh/gel). A later run moves this PR forward instead of opening another. If the GEL check fails here, it found something real in this repo: fix it rather than lowering a guard.${added.length ? `\n\nThis repo runs GEL in \`"mode": "block"\`, where every guard \`docs/gel.json\` does not list blocks. These guards did not block at the old pin, so they are listed as \`"report"\` and only warn: ${added.map((g) => `\`${g}\``).join(", ")}. Promote one to \`"block"\` once its findings here are fixed.` : ""}`;
 
 const firstLine = (e) => String(e.stderr ?? e.message).split("\n")[0];
 
 const repos = JSON.parse(gh("repo", "list", org, "--limit", "400", "--no-archived", "--json", "name,defaultBranchRef"))
   .filter((r) => r.name !== "gel" && (!only || only.includes(r.name)));
-const tally = { pr: 0, updated: 0, skip: 0, fail: 0, disarmed: 0, rerun: 0, current: 0, held: 0, capped: 0, unreadable: 0 };
+const tally = { fleet: 0, pr: 0, updated: 0, skip: 0, fail: 0, disarmed: 0, rerun: 0, current: 0, held: 0, capped: 0, unreadable: 0 };
 let touched = 0; // PRs opened or moved this run, against --max
 
 for (const r of repos) {
@@ -101,6 +102,9 @@ for (const r of repos) {
   try {
     const base = r.defaultBranchRef?.name;
     if (!base) { tally.skip++; continue; }
+    // the Fleet job (scripts/fleet.mjs) carries the pin on gel/fleet: this job leaves the repo to it
+    const fleetUrl = fleetCarrying(gh, api, repo, TITLE_RE);
+    if (fleetUrl) { yieldToFleet({ gh, api, repo, branch: BRANCH, fleetUrl, login: me.login, title: TITLE_RE, apply }); tally.fleet++; continue; }
     let file;
     try { file = api(`repos/${repo}/contents/${PATH}?ref=${base}`); } catch { tally.skip++; continue; }
     const text = Buffer.from(file.content, "base64").toString("utf8");
@@ -135,7 +139,7 @@ for (const r of repos) {
           onBranch = [...new Set([PATH, ...extras.map((x) => x.path)].flatMap(pinsAt))];
         } catch { /* branch unreadable: treat as stale */ }
         if (prAlreadyCurrent({ pins: onBranch }, target, false)) { tally.current++; console.log(`skip  ${repo} (bump PR already on target)`); continue; }
-        if (heldByHand(api, repo, pr.url, me.login, /^chore\(gel\): bump pin to [0-9a-f]+$/)) { tally.held++; console.log(`left  ${repo} ${pr.url} has commits this job did not make, not overwritten`); continue; }
+        if (heldByHand(api, repo, pr.url, me.login, TITLE_RE)) { tally.held++; console.log(`left  ${repo} ${pr.url} has commits this job did not make, not overwritten`); continue; }
       }
     }
     touched++;
@@ -187,5 +191,5 @@ if (apply) {
   }
 }
 if (tally.capped) console.log(`\n--max ${max} reached: ${tally.capped} repos not looked at this run; the next run continues (use --max all for no cap)`);
-console.log(`\ntarget ${short}: ${tally.pr} opened, ${tally.updated} moved, ${tally.skip} skipped, ${tally.current} bump PRs already current, ${tally.held} left with hand commits, ${tally.capped} left for the next run, ${tally.fail} failed, ${tally.disarmed} auto-merges taken off, ${tally.rerun} cancelled runs re-run, ${tally.unreadable} with runs the token cannot read${apply ? "" : " (dry run, pass --apply)"}`);
+console.log(`\ntarget ${short}: ${tally.fleet} left to gel/fleet, ${tally.pr} opened, ${tally.updated} moved, ${tally.skip} skipped, ${tally.current} bump PRs already current, ${tally.held} left with hand commits, ${tally.capped} left for the next run, ${tally.fail} failed, ${tally.disarmed} auto-merges taken off, ${tally.rerun} cancelled runs re-run, ${tally.unreadable} with runs the token cannot read${apply ? "" : " (dry run, pass --apply)"}`);
 if (tally.fail) process.exit(1);

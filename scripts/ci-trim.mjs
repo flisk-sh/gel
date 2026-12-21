@@ -8,7 +8,7 @@
 // The text change is lib/ci-trim.mjs. Each PR is merged by GEL's merge job once every check passed (lib/fleet-pr.mjs).
 import { concurrencyReason, ensureConcurrency, ensureGelSkip, expandInlineOn, gelSkipReason, requiredBlocksSkip } from "../lib/ci-trim.mjs";
 import { parseMax } from "../lib/bump-pin.mjs";
-import { fleetGh, makeSettle, heldByHand } from "../lib/fleet-pr.mjs";
+import { fleetGh, makeSettle, heldByHand, fleetCarrying, yieldToFleet } from "../lib/fleet-pr.mjs";
 
 const { gh, api, post, firstLine, notFound, read, apply, me, signoff, org, only, max } = fleetGh(process.argv.slice(2), parseMax);
 const BRANCH = "gel/ci-trim";
@@ -38,7 +38,7 @@ const required = (repo, base) => {
 const title = "ci(gel): skip GEL-only PRs in the shared CI, cancel superseded PR runs";
 const bodyFor = (skip, conc) => `Two cuts to the Actions minutes this repo spends ([flisk-sh/gel ADR 0015](https://github.com/flisk-sh/gel/blob/main/docs/adr/0015-ci-minutes-are-spent-in-batches.md)). Each job bills at least one minute.\n${skip.length ? `\n**A PR that only moves GEL's files skips the shared CI.** In ${skip.map((p) => `\`${p}\``).join(", ")}, \`pull_request\` gains \`paths-ignore\` for \`.github/workflows/gel*.yml\`, \`.github/workflows/endowment.yml\` and \`docs/gel.json\`. A pin bump or another GEL fleet PR then runs the required \`gel / GEL guards\` check and no tests, CodeQL or dependency review, which cannot find anything in those files. Any other file in the PR runs everything as before.\n` : ""}${conc.length ? `\n**A new push to a PR stops the run for the commit before it.** ${conc.map((p) => `\`${p}\``).join(", ")} gain${conc.length === 1 ? "s" : ""} \`concurrency\` keyed on the workflow, the event and the PR number, with \`cancel-in-progress: true\`. A push to the default branch, a schedule or a manual run gets a group of its own and is never cancelled.\n` : ""}\nOpened by \`scripts/ci-trim.mjs\` (the Trim CI workflow in flisk-sh/gel), which runs daily on every repo. A later run moves this PR forward instead of opening another.`;
 
-const tally = { pr: 0, moved: 0, done: 0, none: 0, waiting: 0, left: 0, capped: 0, fail: 0 };
+const tally = { fleet: 0, pr: 0, moved: 0, done: 0, none: 0, waiting: 0, left: 0, capped: 0, fail: 0 };
 const audit = { conc: 0, missing: 0, leftConc: [], skip: 0, leftSkip: [] };
 const settle = makeSettle({ gh, tally });
 
@@ -51,6 +51,9 @@ for (const r of repos) {
   const base = r.defaultBranchRef.name;
   if (touched >= max) { tally.capped++; continue; }
   try {
+    // the Fleet job (scripts/fleet.mjs) carries this change on gel/fleet: this job leaves the repo to it
+    const fleetUrl = fleetCarrying(gh, api, repo, title);
+    if (fleetUrl) { yieldToFleet({ gh, api, repo, branch: BRANCH, fleetUrl, login: me?.login, title, apply }); tally.fleet++; continue; }
     const files = new Map();
     const skip = [], conc = [];
     let requiredChecks;
@@ -102,5 +105,5 @@ for (const r of repos) {
 if (audit.leftConc.length || audit.leftSkip.length) console.log(`\nleft to a person:\n${[...audit.leftConc, ...audit.leftSkip].map((l) => `  ${l}`).join("\n")}`);
 if (tally.capped) console.log(`\n--max ${max} reached: ${tally.capped} repos left for the next run`);
 console.log(`\naudit: ${audit.conc} pull_request workflows have a concurrency group, ${audit.missing} get one, ${audit.leftConc.length} left to a person; ${audit.skip} shared-CI workflows already skip GEL-only PRs, ${audit.leftSkip.length} cannot (required checks)`);
-console.log(`ci-trim: ${tally.pr} opened, ${tally.moved} moved, ${tally.done} already done, ${tally.none} without a pull_request workflow, ${tally.waiting} left to the merge job, ${tally.left} left to a person, ${tally.capped} capped, ${tally.fail} failed${apply ? "" : " (dry run, pass --apply)"}`);
+console.log(`ci-trim: ${tally.fleet} left to gel/fleet, ${tally.pr} opened, ${tally.moved} moved, ${tally.done} already done, ${tally.none} without a pull_request workflow, ${tally.waiting} left to the merge job, ${tally.left} left to a person, ${tally.capped} capped, ${tally.fail} failed${apply ? "" : " (dry run, pass --apply)"}`);
 if (tally.fail) process.exit(1);

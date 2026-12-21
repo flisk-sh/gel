@@ -1,0 +1,120 @@
+#!/usr/bin/env node
+// One branch, gel/fleet, and one PR per repo of --org (default flisk-sh) carrying every pending fleet change, one commit per
+// producer, in one push: one CI wave instead of one per job (docs/fleet-branch.md, ADR 0015 point 3).
+// The producers are lib/fleet/index.mjs; their interface is in lib/fleet/batch.mjs. Each run rebuilds the branch from the
+// default branch and force-pushes it only when the planned files differ from what it holds. A branch with a commit no
+// producer made is left alone. The merge job merges the PR (lib/merge-green.mjs): on the required checks alone when every
+// producer in it is gelOnly, else once every check passed.
+// Dry run unless --apply. --only a,b limits the repos, --only-producer a,b the producers (and runs them even when not due),
+// --max N (default 25, "all" for no cap) the PRs one run opens or moves. --sha and --wait are the pin producer's.
+// GEL_PAUSE stops the run; GEL_FLEET_SKIP=<name>,<name> turns producers off.
+import { parseMax } from "../lib/bump-pin.mjs";
+import { fleetGh, makeSettle, heldByHand } from "../lib/fleet-pr.mjs";
+import { PRODUCERS } from "../lib/fleet/index.mjs";
+import { titlesRe, madeBy, pickProducers, planRepo, finalFiles, sameFiles, prTitle, prBody } from "../lib/fleet/batch.mjs";
+
+const argv = process.argv.slice(2);
+const { opt, gh, api, post, firstLine, notFound, read, apply, me, signoff, org, only, max } = fleetGh(argv, parseMax);
+const BRANCH = "gel/fleet";
+const flag = (k) => argv.includes(`--${k}`);
+const onlyNames = opt("only-producer")?.split(",").filter(Boolean);
+const skipNames = String(process.env.GEL_FLEET_SKIP ?? "").split(",").map((s) => s.trim()).filter(Boolean);
+const sleep = (ms) => Atomics.wait(new Int32Array(new SharedArrayBuffer(4)), 0, 0, ms);
+const log = console.log;
+const now = new Date();
+const HAND = titlesRe(PRODUCERS);
+
+// once per run: a producer whose setup fails is left out, the others still run
+const states = new Map();
+const live = [];
+for (const p of PRODUCERS) {
+  if (skipNames.includes(p.name) || (onlyNames?.length && !onlyNames.includes(p.name))) { log(`off   ${p.name}`); continue; }
+  try { states.set(p.name, p.setup ? await p.setup({ api, opt, flag, log, sleep }) : undefined); live.push(p); }
+  catch (e) { log(`stop  ${p.name}: ${firstLine(e)}`); }
+}
+if (!live.length) { log("no producer can run"); process.exit(1); }
+
+// Required check names on the default branch, from rulesets and branch protection, with code scanning merge protection.
+// null when a private repo on the free plan has no rules API (403): its required checks are unknown.
+const requiredFor = (repo, base) => {
+  const names = [];
+  try {
+    for (const r of api(`repos/${repo}/rules/branches/${base}`)) {
+      if (r.type === "required_status_checks") names.push(...r.parameters.required_status_checks.map((c) => c.context));
+      if (r.type === "code_scanning") names.push(`code scanning (${(r.parameters?.code_scanning_tools ?? []).map((t) => t.tool).join(", ")})`);
+    }
+  } catch (e) {
+    if (/HTTP 403|Upgrade to GitHub Pro/.test(String(e.stderr ?? e.message))) return null;
+    if (!notFound(e)) throw e;
+  }
+  try { names.push(...(api(`repos/${repo}/branches/${base}/protection/required_status_checks`).contexts ?? [])); } catch { /* none or not readable */ }
+  return [...new Set(names)];
+};
+const once = (f) => { let v, done = false; return () => (done ? v : ((done = true), (v = f()))); };
+
+const tally = { pr: 0, moved: 0, have: 0, none: 0, closed: 0, left: 0, capped: 0, fail: 0, waiting: 0 };
+const per = Object.fromEntries(live.map((p) => [p.name, 0]));
+const settle = makeSettle({ gh, tally });
+
+const repos = JSON.parse(gh("repo", "list", org, "--limit", "400", "--no-archived", "--json", "name,defaultBranchRef,isFork"))
+  .filter((r) => r.defaultBranchRef?.name && (!only || only.includes(r.name)));
+let touched = 0;
+
+for (const r of repos) {
+  const repo = `${org}/${r.name}`;
+  const base = r.defaultBranchRef.name;
+  if (touched >= max) { tally.capped++; continue; }
+  try {
+    const [pr] = JSON.parse(gh("pr", "list", "-R", repo, "--head", BRANCH, "--state", "open", "--json", "url"));
+    const commits = pr ? api(`repos/${repo}/pulls/${pr.url.split("/").pop()}/commits?per_page=100`) : [];
+    const headlines = commits.map((c) => c.commit.message.split("\n")[0]);
+    const producers = pickProducers(live, { now, onlyNames, headlines });
+    if (!producers.length) { tally.none++; continue; }
+    const listing = once(() => { try { return api(`repos/${repo}/contents/.github/workflows?ref=${base}`).filter((f) => f.type === "file" && /\.ya?ml$/.test(f.name)).map((f) => f.path); } catch (e) { if (notFound(e)) return []; throw e; } });
+    const cache = new Map();
+    const readBase = (path) => { if (!cache.has(path)) cache.set(path, read(repo, path, base)); return cache.get(path); };
+    const { planned, failed } = await planRepo(producers, { repo, base, fork: r.isFork, read: readBase, workflows: listing, required: once(() => requiredFor(repo, base)), api, states });
+    for (const f of failed) { tally.fail++; log(`FAIL  ${repo} ${f.name}: ${f.error}`); }
+    if (pr && heldByHand(api, repo, pr.url, me?.login, HAND)) { tally.left++; log(`left  ${repo} ${pr.url} has commits no fleet producer made, not overwritten`); continue; }
+    if (!planned.length) {
+      if (pr && apply && !failed.length) { gh("pr", "close", pr.url, "--delete-branch", "--comment", `Nothing is pending for ${base} any more.`); tally.closed++; log(`close ${repo} ${pr.url} (nothing pending)`); }
+      else tally.none++;
+      continue;
+    }
+    // a producer that failed here must not take its change off a branch that holds it: wait for a run where it plans
+    if (pr && failed.some((f) => headlines.some((h) => madeBy(PRODUCERS.find((p) => p.name === f.name), h)))) { log(`hold  ${repo} ${pr.url} a producer it carries failed, not rebuilt`); continue; }
+    const final = finalFiles(planned);
+    const what = planned.map((p) => `${p.label}${p.notes.length ? ` [${p.notes.join("; ")}]` : ""}`).join(", ");
+    let branchPaths = null;
+    try { branchPaths = api(`repos/${repo}/compare/${base}...${BRANCH}`).files.map((f) => f.filename); } catch (e) { if (!notFound(e)) throw e; }
+    const same = sameFiles(final, branchPaths, (path) => read(repo, path, BRANCH));
+    if (same && pr) { log(`have  ${repo} ${pr.url} ${what}`); tally.have++; settle(repo, base, pr.url); continue; }
+    touched++;
+    for (const p of planned) per[p.producer.name]++;
+    if (!apply) { log(`would ${repo} ${what}`); continue; }
+
+    // one commit per producer on top of the default branch, then the branch is moved once: one push, one CI wave.
+    // A branch that already holds these files (its PR was closed by hand or never opened) only needs the PR.
+    if (!same) push(repo, base, planned);
+    let url;
+    if (pr) { gh("pr", "edit", pr.url, "--title", prTitle(planned), "--body", prBody(planned)); url = pr.url; tally.moved++; log(`moved ${repo} ${url} ${what}`); }
+    else { url = gh("pr", "create", "-R", repo, "--base", base, "--head", BRANCH, "--title", prTitle(planned), "--body", prBody(planned)).trim(); tally.pr++; log(`pr    ${repo} ${url} ${what}`); }
+    settle(repo, base, url);
+  } catch (e) { tally.fail++; log(`FAIL  ${repo} ${firstLine(e)}`); }
+}
+
+function push(repo, base, planned) {
+  let parent = api(`repos/${repo}/git/ref/heads/${base}`).object.sha;
+  let tree = api(`repos/${repo}/git/commits/${parent}`).tree.sha;
+  for (const p of planned) {
+    tree = post(`repos/${repo}/git/trees`, { base_tree: tree, tree: p.files.map((f) => ({ path: f.path, mode: "100644", type: "blob", content: f.content })) }).sha;
+    parent = post(`repos/${repo}/git/commits`, { message: `${p.title}${p.message ? `\n\n${p.message}` : ""}\n\n${signoff}`, tree, parents: [parent] }).sha;
+  }
+  try { post(`repos/${repo}/git/refs`, { ref: `refs/heads/${BRANCH}`, sha: parent }); }
+  catch { post(`repos/${repo}/git/refs/heads/${BRANCH}`, { sha: parent, force: true }, "PATCH"); }
+}
+
+if (tally.capped) log(`\n--max ${max} reached: ${tally.capped} repos left for the next run`);
+log(`\nproducers: ${live.map((p) => `${p.name} ${per[p.name]}`).join(", ")} (repos it changes this run)`);
+log(`fleet: ${tally.pr} opened, ${tally.moved} moved, ${tally.have} already current, ${tally.none} with nothing pending, ${tally.closed} closed, ${tally.waiting} left to the merge job, ${tally.left} left to a person, ${tally.capped} capped, ${tally.fail} failed${apply ? "" : " (dry run, pass --apply)"}`);
+if (tally.fail) process.exit(1);

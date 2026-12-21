@@ -57,6 +57,17 @@ The `Trim CI` workflow (`.github/workflows/ci-trim.yml`, `scripts/ci-trim.mjs`, 
 - A workflow that calls `flisk-sh/.github/.github/workflows/{ci,codeql,dependency-review}.yml` gains `paths-ignore` on `pull_request` for GEL's own files. Left alone when the same workflow runs the GEL guards, filters on `paths:`, or the default branch requires a check that this workflow reports, or CodeQL merge protection (a skipped run never reports it).
 - A workflow on `pull_request` without any `concurrency` gets `group: ${{ github.workflow }}-${{ github.event_name }}-${{ github.event.pull_request.number || github.run_id }}` with `cancel-in-progress: true`, so only PR runs cancel each other. Left alone for reusable workflows and for PR activity where one run must not stop another (labels, close, edits).
 
+## Fleet changes ride on one branch
+
+The `Fleet` workflow (`.github/workflows/fleet.yml`, `scripts/fleet.mjs`, every 6 hours) puts every pending fleet change for a repo on `gel/fleet`, one commit per producer in one push, so CI runs once for all of them ([docs/fleet-branch.md](docs/fleet-branch.md)). Producers live in `lib/fleet/` (list in `lib/fleet/index.mjs`, interface in `lib/fleet/batch.mjs`); so far the pin bump and `ci-trim`. `Bump GEL pins` and `Trim CI` still run, but leave a repo alone where `gel/fleet` carries their change. A `gel/fleet` PR whose producers are all `gelOnly` merges on the required checks alone (`fleetGelOnly` in `lib/merge-green.mjs`); add a new gelOnly producer's title to `GEL_ONLY_TITLES`.
+
+```sh
+gh workflow run Fleet -R flisk-sh/gel -f dry_run=true                 # report only
+gh workflow run Fleet -R flisk-sh/gel -f only=grow -f producers=pin   # one repo, one producer
+```
+
+`GEL_PAUSE` stops it; the repository variable `GEL_FLEET_SKIP=<name>,<name>` turns producers off.
+
 ## Do not add the deploy event by hand
 
 The `Ensure deploy event` workflow (`.github/workflows/deploy-event.yml`, `scripts/deploy-event.mjs`, text logic in `lib/deploy-event.mjs`) runs daily and on every change to those files. In every non-archived flisk-sh repo, each workflow that reads `secrets.CLOUDFLARE_API_TOKEN` and deploys after a merge (a `push` or `workflow_run` trigger) also runs on `repository_dispatch` `deploy-token-rotated`. flisk-sh/secrets sends that event after it stores a new token and waits for the deploy ([ADR-0028](https://github.com/flisk-sh/secrets/blob/main/docs/adr/0028-a-new-token-starts-its-deploy.md)). It opens one PR per repo on the branch `gel/deploy-event`, merged by the merge-green job.

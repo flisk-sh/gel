@@ -1,6 +1,6 @@
 # One `gel/fleet` branch per repo
 
-Design note for [ADR 0015](adr/0015-ci-minutes-are-spent-in-batches.md), point 3: every pending fleet change rides on one branch and one PR per repo, not one branch and one CI wave per job in `FLEET`. Status: proposed, 2026-12-21. Nothing here is built yet.
+Design note for [ADR 0015](adr/0015-ci-minutes-are-spent-in-batches.md), point 3: every pending fleet change rides on one branch and one PR per repo, not one branch and one CI wave per job in `FLEET`. Status: stage 1 built, 2026-12-21: `scripts/fleet.mjs`, the `Fleet` workflow, and two producers, `lib/fleet/pin.mjs` and `lib/fleet/ci-trim.mjs` (interface in `lib/fleet/batch.mjs`, tests in `tests/fleet*.test.mjs`). Not built yet: the fallback of a producer that turns the PR red twice.
 
 ## What it costs today
 
@@ -49,7 +49,9 @@ The pure rewrites in `lib/<name>.mjs` stay as they are, and their tests too. Onl
 
 ## Migration
 
-1. Build `scripts/fleet.mjs` with two producers: the pin bump and `ci-trim`. Their own workflows stay, but on a repo where `gel/fleet` is open with their change, they do nothing.
+1. Build `scripts/fleet.mjs` with two producers: the pin bump and `ci-trim`. Their own workflows stay, but on a repo where `gel/fleet` is open with their change, they do nothing, except close their own open PR there (`yieldToFleet` in `lib/fleet-pr.mjs`; one with a hand commit stays). Done.
+
+   Two details the design left open: a producer gets an optional `setup(ctx)`, run once per run (the pin's target commit), and a producer that is not `due` is still planned on a repo whose branch holds its commit, so a rebuild never drops a change because of the clock. Producers are planned in order, each reading the files the ones before it planned, so two that edit one file (`ci-trim` adds concurrency to `gel.yml`, the pin moves it) do not overwrite each other.
 2. Move the other producers one PR at a time. Each move adds `gel/fleet` to the producer's skip check and closes its own open PRs once `gel/fleet` carries the same files (the `close … already done` path the scripts have).
 3. When no producer opens its own branch any more, `FLEET` keeps `gel/fleet` plus the fallback branches.
 
