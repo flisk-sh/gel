@@ -1,6 +1,16 @@
 {
-  "at": "2026-12-21T15:28:39.866Z",
-  "red": [],
+  "at": "2026-12-21T16:24:23.446Z",
+  "red": [
+    {
+      "repo": "flisk-sh/studio",
+      "branch": "main",
+      "private": false,
+      "failing": [
+        "deploy / Deploy",
+        "test"
+      ]
+    }
+  ],
   "blocked": [],
   "sonar": [],
   "history": {
@@ -192,12 +202,11 @@
       "pr": "https://github.com/flisk-sh/founder/pull/174"
     },
     "flisk-sh/studio": {
-      "since": "2026-12-21T09:45:52.448Z",
+      "since": "2026-12-21T16:24:23.446Z",
       "failing": [
-        "Dependabot"
-      ],
-      "fixedAt": "2026-12-21T11:23:36.439Z",
-      "pr": "https://github.com/flisk-sh/studio/pull/72"
+        "deploy / Deploy",
+        "test"
+      ]
     },
     "flisk-sh/readme-score": {
       "since": "2026-12-21T13:21:29.764Z",
