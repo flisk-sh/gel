@@ -1,14 +1,4 @@
 {
  "left": [],
- "red": [
-  {
-   "repo": "flisk-cli",
-   "pr": "https://github.com/flisk-sh/flisk-cli/pull/1150",
-   "failing": [
-    "📋 Summary",
-    "🧰 Repo script checks",
-    "gel / GEL guards"
-   ]
-  }
- ]
+ "red": []
 }
