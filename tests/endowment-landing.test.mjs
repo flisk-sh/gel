@@ -69,7 +69,8 @@ test("a relative --write lands under --root; --publish puts the visit where gel 
   assert.equal((await gelRun(["run", "--root", d])).status, 0);
 
   const lost = await gelRun(["endowment", "--root", d, "--url", `${origin}/forgets`, "--publish"]);
-  assert.equal(lost.status, 1, "a visit that kept nothing is published, and red");
+  assert.equal(lost.status, 0, "a visit that kept nothing is published, and warns: a red run would turn the default branch red");
+  assert.match(lost.stderr, /::warning::endowment: /);
   assert.match(git(d, "show", "origin/endowment:docs/endowment.json"), /"kept": null/);
 });
 

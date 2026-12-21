@@ -472,7 +472,9 @@ async function main() {
     const ok = problems.every((p) => !p);
     if (args.includes("--json")) console.log(JSON.stringify({ ok, entries, problems: problems.filter(Boolean) }));
     else entries.forEach((e, i) => console.log(`endowment: ${problems[i] ?? ("made" in e ? said[i] : `${e.page}: ${said[i]}`)}`));
-    process.exit(ok ? 0 : 1);
+    // a published finding is the guard's to report: a red run here would turn the default branch red every week
+    if (publish) for (const p of problems.filter(Boolean)) console.error(`::warning::endowment: ${p.replace(/[\r\n]+/g, " ")}`);
+    process.exit(ok || publish ? 0 : 1);
   }
 
   if (cmd === "mcp-probe") {

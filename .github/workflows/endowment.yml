@@ -43,5 +43,5 @@ jobs:
           GIT_COMMITTER_NAME: github-actions[bot]
           GIT_COMMITTER_EMAIL: 41898282+github-actions[bot]@users.noreply.github.com
           GEL_ENDOWMENT_TOKEN: ${{ secrets.measure_secret }}
-        # nothing kept or made exits 1 after publishing: the result is real, and the red run says it
+        # a finding is published and shown as a warning; the run fails only when nothing could be measured or published
         run: node .gel-engine/bin/gel.mjs endowment --publish

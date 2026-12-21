@@ -54,7 +54,7 @@ jobs:
       gel_ref: <same commit>
 ```
 
-The run is `gel endowment --publish`. It pushes `docs/endowment.json` and one `history.jsonl` line to the `endowment` branch. The default branch stays untouched. A page that keeps nothing still publishes its visit, then the run fails.
+The run is `gel endowment --publish`. It pushes `docs/endowment.json` and one `history.jsonl` line to the `endowment` branch. The default branch stays untouched. A page that keeps nothing still publishes its visit, and the run passes with a warning: the guard reports the finding, and the run fails only when nothing could be measured or published.
 
 ## Run record
 
