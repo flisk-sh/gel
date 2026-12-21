@@ -105,6 +105,28 @@ test("a request that fails or cannot be trusted throws, so no zero is written", 
   await assert.rejects(count(repos, { token: "" }), /GITHUB_TOKEN/);
 });
 
+// GitHub answered 429 "try again in 30.8s" to the first search of the first real run
+test("a rate limit that names its wait is waited out, a bounded number of times", async () => {
+  const limited = (times, message) => {
+    const real = fakeGitHub([OURS, { id: 3, name: "a/with", gelJson: true }]);
+    let left = times;
+    return async (url) => (left-- > 0 ? { ok: false, status: 429, json: async () => ({ message }) } : real(url));
+  };
+  const run = (fetchImpl, pauses) => measureGel({ token: "t", now: NOW, fetchImpl, pause: async (ms) => pauses.push(ms) });
+
+  const pauses = [];
+  assert.equal((await run(limited(1, "try again in 30.816601103s"), pauses)).entry.endowed, 1);
+  assert.deepEqual(pauses, [32000]);
+
+  const many = [];
+  await assert.rejects(run(limited(99, "try again in 5s"), many), /answered 429/);
+  assert.equal(many.length, 4);
+
+  const none = [];
+  await assert.rejects(run(limited(1, "try again in 3600s"), none), /answered 429/);
+  assert.deepEqual(none, []);
+});
+
 test("the search is read page by page, with a pause between pages", async () => {
   const pauses = [], calls = [];
   const many = Array.from({ length: 101 }, (_, n) => ({ id: n + 100, name: `flisk-sh/r${n}` }));
