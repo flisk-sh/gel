@@ -45,4 +45,17 @@ jobs:
           ONLY: ${{ inputs.only }}
           MAX: ${{ inputs.max }}
           APPLY: ${{ !inputs.dry_run && '--apply' || '' }}
-        run: node scripts/bench-move.mjs ${ONLY:+--only "$ONLY"} ${MAX:+--max "$MAX"} $APPLY
+        run: node scripts/bench-move.mjs ${ONLY:+--only "$ONLY"} ${MAX:+--max "$MAX"} --report bench-move.json $APPLY
+      # the cloud task "Flisk: finish bench moves" reads this and fixes what the job could not
+      - name: Publish the report on the bench-move-report branch
+        if: ${{ !cancelled() && !inputs.only }}
+        env:
+          GH_TOKEN: ${{ steps.token.outputs.token }}
+          REPO: ${{ github.repository }}
+        run: |
+          set -euo pipefail
+          [ -f bench-move.json ] || exit 0
+          gh api "repos/$REPO/git/ref/heads/bench-move-report" >/dev/null 2>&1 || gh api "repos/$REPO/git/refs" -f ref=refs/heads/bench-move-report -f sha="$GITHUB_SHA" >/dev/null
+          cur=$(gh api "repos/$REPO/contents/bench-move.json?ref=bench-move-report" --jq .sha 2>/dev/null || true)
+          [ "$cur" = "$(git hash-object bench-move.json)" ] && exit 0
+          gh api -X PUT "repos/$REPO/contents/bench-move.json" -f message="chore: bench move report" -f content="$(base64 -w0 bench-move.json)" -f branch=bench-move-report ${cur:+-f sha="$cur"} >/dev/null

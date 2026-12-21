@@ -16,10 +16,6 @@ test("a cancelled run is red and named so; skipped and unfinished runs are not r
   assert.deepEqual(redRuns([run("a", "cancelled"), run("b", "skipped"), { name: "c", status: "in_progress", conclusion: null }], { isPrivate: false }), ["a (cancelled)"]);
 });
 
-test("a failed commit status is red, a pending one is not", () => {
-  assert.deepEqual(redRuns([], { isPrivate: false, statuses: [{ context: "render", state: "error" }, { context: "x", state: "pending" }] }), ["render"]);
-});
-
 test("a check that never started (billing) and SonarCloud on a private repository are not red", () => {
   const billing = run("ci", "failure", { annotations: [{ message: "The job was not started because recent account payments have failed" }] });
   const sonar = run("SonarCloud Code Analysis", "failure", { app: { slug: "sonarqubecloud" } });
@@ -62,20 +58,32 @@ test("the report names the repositories blocked by billing", () => {
   assert.match(reportMarkdown({}, "2026-12-20T14:00:00Z", [{ repo: "o/x", checks: ["build-test"] }]), /Blocked by GitHub billing[\s\S]*o\/x: build-test/);
 });
 
-import { noPlanRuns, running, rotate } from "../lib/red-defaults.mjs";
+test("an old failure stays red beside a newer suite's pass of the same name, as GitHub shows it", () => {
+  assert.deepEqual(redRuns([run("collect", "failure", { check_suite: { id: 1 } }), run("collect", "success", { check_suite: { id: 2 }, started_at: "2026-12-20T11:00:00Z" })], { isPrivate: false }), ["collect"]);
+});
 
-test("a cancelled SonarCloud run on a private repository is reported as blocked, not handed to the fixer", () => {
-  const sonar = run("SonarCloud Code Analysis", "cancelled", { app: { slug: "sonarqubecloud" } });
-  assert.deepEqual(redRuns([sonar], { isPrivate: true }), []);
-  assert.deepEqual(noPlanRuns([sonar], { isPrivate: true }), ["SonarCloud Code Analysis"]);
-  assert.deepEqual(noPlanRuns([sonar], { isPrivate: false }), []);
-  assert.match(reportMarkdown({}, "2026-12-20T14:00:00Z", [{ repo: "o/p", checks: ["SonarCloud Code Analysis"], why: "private-sonar" }]), /no plan covers them[\s\S]*o\/p: SonarCloud/);
+import { sonarBlocked } from "../lib/red-defaults.mjs";
+
+test("a cancelled or failed SonarCloud analysis of a private repository is reported, not handed to the fixer", () => {
+  const sonar = (conclusion) => run("SonarCloud Code Analysis", conclusion, { app: { slug: "sonarqubecloud" } });
+  for (const c of ["cancelled", "failure"]) assert.deepEqual(sonarBlocked([sonar(c)], { isPrivate: true }), ["SonarCloud Code Analysis"]);
+  assert.deepEqual(sonarBlocked([sonar("success")], { isPrivate: true }), []);
+  assert.deepEqual(sonarBlocked([sonar("failure")], { isPrivate: false }), []);
+  const md = reportMarkdown({}, "2026-12-20T14:00:00Z", [], [{ repo: "o/p", checks: ["SonarCloud Code Analysis"] }]);
+  assert.match(md, /0 still red, 1 red from the SonarCloud plan/);
+  assert.match(md, /o\/p: SonarCloud Code Analysis/);
+});
+
+import { running, rotate } from "../lib/red-defaults.mjs";
+
+test("a failed commit status is red, a pending one is not", () => {
+  assert.deepEqual(redRuns([], { isPrivate: false, statuses: [{ context: "render", state: "error" }, { context: "x", state: "pending" }] }), ["render"]);
 });
 
 test("a repository whose checks are still running is not marked fixed", () => {
   assert.equal(running([{ name: "ci", status: "in_progress", conclusion: null }]), true);
-  assert.equal(running([run("ci", "success")], [{ state: "pending" }]), true);
-  assert.equal(running([run("ci", "success")], [{ state: "success" }]), false);
+  assert.equal(running([], [{ state: "pending" }]), true);
+  assert.equal(running([], [{ state: "success" }]), false);
   const h = updateHistory({ "o/a": { since: "2026-12-20T10:00:00Z", failing: ["ci"] } }, [], "2026-12-20T11:00:00Z", undefined, new Set(["o/a"]));
   assert.equal(h["o/a"].fixedAt, undefined);
 });

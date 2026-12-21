@@ -1,7 +1,7 @@
 import { test } from "node:test";
 import assert from "node:assert/strict";
 import { benchFile, readBench } from "../lib/bench-dir.mjs";
-import { planMove, rewriteRefs, scannable } from "../lib/bench-move.mjs";
+import { planMove, rewriteText, scannable, moveText, failedChecks } from "../lib/bench-move.mjs";
 import * as mcp from "../guards/mcp-server/index.mjs";
 
 test("benchFile keeps the new path, and falls back to the old home only when that is all there is", () => {
@@ -24,35 +24,51 @@ test("mcp-server reads a probe that is still in bench/ at the root", async () =>
   assert.ok(!res.findings.some((f) => /is missing/.test(f.message)), JSON.stringify(res.findings));
 });
 
-test("rewriteRefs points root bench/ paths at docs/bench/ and leaves prefixed ones alone", () => {
-  assert.equal(rewriteRefs('node bench/run.mjs && "result": "bench/x.json" [a](bench/README.md)'), 'node docs/bench/run.mjs && "result": "docs/bench/x.json" [a](docs/bench/README.md)');
-  assert.equal(rewriteRefs("docs/bench/x.json ../bench/x.json ~/.gel-bench-work"), "docs/bench/x.json ../bench/x.json ~/.gel-bench-work");
-  assert.equal(rewriteRefs("see ./bench/README.md#results"), "see ./docs/bench/README.md#results");
+test("a root path bench/x becomes docs/bench/x, a prefixed one is left alone", () => {
+  assert.equal(rewriteText("README.md", 'node bench/run.mjs && "result": "bench/x.json" [a](bench/README.md)'), 'node docs/bench/run.mjs && "result": "docs/bench/x.json" [a](docs/bench/README.md)');
+  assert.equal(rewriteText("x.txt", "docs/bench/x.json scripts/bench/x ~/.gel-bench-work"), "docs/bench/x.json scripts/bench/x ~/.gel-bench-work");
+  assert.equal(rewriteText(".gitignore", "/bench/.work/\n"), "/docs/bench/.work/\n");
+});
+
+test("a relative path keeps pointing at the same file, from a file that stays and from one that moves", () => {
+  assert.equal(rewriteText("test/a.test.js", 'import x from "../bench/x.mjs";'), 'import x from "../docs/bench/x.mjs";');
+  assert.equal(rewriteText("scripts/bench/run.mjs", 'import x from "../lib/x.mjs";'), 'import x from "../lib/x.mjs";');
+  assert.equal(rewriteText("docs/a.md", "[r](../bench/README.md#r)"), "[r](./bench/README.md#r)");
+  assert.equal(rewriteText("bench/README.md", "[r](../README.md) [s](./results.json)"), "[r](../../README.md) [s](./results.json)");
+  assert.equal(rewriteText("bench/a.mjs", 'import x from "../lib/x.mjs"; new URL("..", import.meta.url); new URL("./y.json", import.meta.url)'), 'import x from "../../lib/x.mjs"; new URL("../..", import.meta.url); new URL("./y.json", import.meta.url)');
+  assert.equal(rewriteText("bench/a.mjs", 'import y from "../bench/y.mjs"'), 'import y from "../bench/y.mjs"');
 });
 
 test("scannable skips lockfiles, vendored folders and the bench folder itself", () => {
   assert.equal(scannable("README.md"), true);
+  assert.equal(scannable(".gitignore"), true);
   assert.equal(scannable("bench/run.mjs"), false);
   assert.equal(scannable("node_modules/x/index.js"), false);
   assert.equal(scannable("bun.lock"), false);
   assert.equal(scannable("package-lock.json"), false);
 });
 
-const blob = (path, sha = path) => ({ path, type: "blob", mode: "100644", sha });
+const blob = (path, sha = path) => ({ path, mode: "100644", sha });
 
-test("planMove moves data files and refuses a script that finds its place by a path", () => {
-  const tree = [blob("bench/mcp-probe.json"), blob("bench/README.md"), blob("README.md")];
-  const ok = planMove(tree, () => "");
+test("planMove moves data files untouched and adapts a script that finds the repo root by `..`", () => {
+  const ok = planMove([blob("bench/mcp-probe.json"), blob("bench/README.md")], () => "");
   assert.equal(ok.ok, true);
   assert.deepEqual(ok.moves.map((m) => m.to), ["docs/bench/mcp-probe.json", "docs/bench/README.md"]);
-  const scripts = { "bench/run.mjs": 'import x from "../lib/x.mjs"' };
-  assert.match(planMove([blob("bench/run.mjs")], (p) => scripts[p]).why, /by a path/);
-  assert.match(planMove([blob("bench/run.mjs")], () => "const here = import.meta.url").why, /by a path/);
-  assert.equal(planMove([blob("bench/run.mjs")], () => "console.log(1)").ok, true);
+  assert.equal(ok.moves[0].content, undefined);
+  const brief = 'const root = join(dirname(fileURLToPath(import.meta.url)), "..");\n// node bench/brief.mjs\nconst p = join(root, "bench", "r.json");';
+  assert.equal(planMove([blob("bench/brief.mjs")], () => brief).moves[0].content, 'const root = join(dirname(fileURLToPath(import.meta.url)), "../..");\n// node docs/bench/brief.mjs\nconst p = join(root, "docs", "bench", "r.json");');
+  assert.equal(moveText("bench/b.mjs", 'join(new URL("..", import.meta.url).pathname, "bench", "r.json")'), 'join(new URL("../..", import.meta.url).pathname, "docs", "bench", "r.json")');
+  assert.equal(moveText("bench/t.mjs", 'mkdirSync(join(root, "bench"));'), 'mkdirSync(join(root, "docs", "bench"), { recursive: true });');
+  assert.equal(moveText("bench/run.sh", 'cd "$(dirname "$0")/.."'), 'cd "$(dirname "$0")/../.."');
 });
 
-test("planMove leaves a repo that already has docs/bench/ and a repo with no bench/", () => {
-  assert.match(planMove([blob("bench/a.json"), blob("docs/bench/b.json")], () => "").why, /already exists/);
-  assert.match(planMove([blob("README.md")], () => "").why, /no bench/);
+test("planMove leaves a script it cannot prove, a clash in docs/bench/, a link and no bench/", () => {
+  assert.match(planMove([blob("bench/a.mjs")], () => 'const d = ["bench"]').why, /cannot follow/);
+  assert.match(planMove([blob("bench/run.sh")], () => 'here=$(pwd); cat "$here/../x"').why, /cannot follow/);
+  assert.match(planMove([blob("bench/a.mjs")], () => "", { existing: ["docs/bench/a.mjs"] }).why, /already exists/);
+  // a measurement already at the new path wins; the old copy goes
+  assert.equal(planMove([blob("bench/a.json")], () => "", { existing: ["docs/bench/a.json"] }).moves[0].drop, true);
+  assert.deepEqual(failedChecks([{ name: "a", conclusion: "failure" }, { name: "b", conclusion: "success" }, { name: "c", conclusion: null }]), ["a"]);
+  assert.match(planMove([], () => "").why, /no bench/);
   assert.match(planMove([{ ...blob("bench/l"), mode: "120000" }], () => "").why, /link/);
 });
