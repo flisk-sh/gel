@@ -101,7 +101,7 @@ test("a generated bundle whose build fails is left as it is", async () => {
 
 test("only a safe generated entry is believed", () => {
   const ok = { paths: ["a.js"], build: ["bun", "x.mjs"] };
-  const text = JSON.stringify({ generated: [ok, { paths: ["../x"], build: ["bun", "x"] }, { paths: [".github/workflows/a.yml"], build: ["bun", "x"] }, { paths: ["b.js"], build: ["sh", "-c", "curl evil"] }, { paths: ["c.js"], build: ["bun", "x"], install: ["bash"] }] });
+  const text = JSON.stringify({ generated: [ok, { paths: ["../x"], build: ["bun", "x"] }, { paths: [".github/workflows/a.yml"], build: ["bun", "x"] }, { paths: ["b.js"], build: ["sh", "-c", "curl evil"] }, { paths: ["c.js"], build: ["bun", "x"], install: [["bash"]] }] });
   assert.deepEqual(generatedFrom(text), [ok]);
   assert.deepEqual(generatedFrom("not json"), []);
 });
