@@ -1,15 +1,15 @@
 #!/usr/bin/env node
 // Squash merges agent pull requests (branch claude/*, by --author) and GEL's fleet pull requests (FLEET) across --org once every check passed, so nobody has to
 // click merge. Dry run unless --apply. Stays while a pull request's checks run, up to --wait minutes.
-// The rules are lib/merge-green.mjs. Why a job and not `gh pr merge --auto`: docs/adr/0006.
-import { verdict, newest, backlogStep, capped, readStatuses, retryDue, cannotPass, RETRY, FLEET, SINCE, BACKLOG, DEPENDABOT } from "../lib/merge-green.mjs";
+// The rules are lib/merge-green.mjs. Why a job and not `gh pr merge --auto`: docs/adr/0006. Pin bumps: docs/adr/0014.
+import { verdict, pinBump, newest, backlogStep, capped, readStatuses, retryDue, cannotPass, RETRY, FLEET, SINCE, BACKLOG, DEPENDABOT } from "../lib/merge-green.mjs";
 import { fleetGh } from "../lib/fleet-pr.mjs";
 
 const argv = process.argv.slice(2);
 const { opt, gh, api, post, firstLine, apply, signoff, org, only } = fleetGh(argv, () => Infinity);
 const author = opt("author") ?? "odykyi";
 const deadline = Date.now() + Number(opt("wait") ?? 0) * 60_000;
-const FIELDS = "url,createdAt,isDraft,labels,isCrossRepository,headRefName,headRefOid,baseRefName,reviewDecision,mergeable,commits,state,author,title,body";
+const FIELDS = "url,createdAt,isDraft,labels,isCrossRepository,headRefName,headRefOid,baseRefName,reviewDecision,mergeable,commits,state,author,title,body,files";
 // each merge deploys: one Dependabot merge per repo and ten in all per run, so a bad one is easy to find
 const bumped = new Set();
 const MAX_BUMPS = 10;
@@ -57,7 +57,9 @@ async function pass() {
       if (checks.total_count > checks.check_runs.length) { console.log(`skip  ${url} more than 100 check runs`); continue; }
       const readStatus = () => api(`repos/${repo}/commits/${pr.headRefOid}/status?per_page=100`);
       const { statuses } = readStatuses(readStatus, process.env.STATUS_TOKEN && (() => withToken(process.env.STATUS_TOKEN, readStatus)), () => { console.log(`note  ${url} commit statuses are not readable with either token: decided on check runs alone`); return { statuses: [] }; });
-      let v = verdict({ pr, repo: name, base: baseOf(repo), runs: await withoutImpossible(repo, checks.check_runs), statuses });
+      // a pin bump waits for the required checks alone (docs/adr/0014); GitHub still enforces them at merge
+      const required = pinBump(pr) ? api(`repos/${repo}/rules/branches/${baseOf(repo)}`).filter((r) => r.type === "required_status_checks").flatMap((r) => r.parameters.required_status_checks.map((c) => c.context)) : [];
+      let v = verdict({ pr, repo: name, base: baseOf(repo), runs: await withoutImpossible(repo, checks.check_runs), statuses, required });
       const old = v.backlog;
       if (old) {
         const used = new Set([...mergedOld(), ...backlog.keys()]);

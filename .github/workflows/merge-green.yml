@@ -7,6 +7,7 @@
 # A check GitHub never started (billing) is started again with an empty commit, at most every 6 hours; one that hit the
 # job time limit, once per head commit.
 # Commit statuses neither token can read (private repos) are taken as none: the check runs decide.
+# GEL pin bumps wait for the required checks only (docs/adr/0014).
 # Kill switch: set the repository variable GEL_PAUSE to 1.
 name: Merge green agent PRs
 on:
@@ -54,4 +55,6 @@ jobs:
           GEL_PAUSE: ${{ vars.GEL_PAUSE }}
           ONLY: ${{ inputs.only }}
           APPLY: ${{ !inputs.dry_run && '--apply' || '' }}
-        run: node scripts/merge-green.mjs --wait 30 ${ONLY:+--only "$ONLY"} $APPLY
+          # one pass after each dogfood run: the schedule and dispatch runs are the ones that stay while checks run (docs/adr/0015)
+          WAIT: ${{ github.event_name == 'workflow_run' && '0' || '30' }}
+        run: node scripts/merge-green.mjs --wait "$WAIT" ${ONLY:+--only "$ONLY"} $APPLY

@@ -1,0 +1,44 @@
+# 0014. GEL pin bumps merge on the required check alone
+
+Date: 2026-12-21. Status: accepted.
+
+## Context
+
+`scripts/bump-pins.mjs` opens `chore(gel): bump pin to <sha>` on `gel/bump-pin` in every flisk-sh repo. Each one changes a single
+SHA in GEL's own workflow files. The merge-green job still held it until every check had passed: CodeQL, SonarCloud, dependency
+review and the repo's tests (flisk-sh/grow#253: ten checks for a two-line change to `.github/workflows/gel.yml` and
+`endowment.yml`). Those checks judge code the bump does not touch, so they cannot fail because of it. Waiting for them across
+some 110 repos kept a bump open for hours and held runners the rest of the org was queued for. The owner asked (2026-12-21) that
+these PRs merge on every repo without waiting for CI.
+
+## Decision
+
+`pinBump(pr)` in `lib/merge-green.mjs` marks a pull request as a pin bump when all of these hold:
+
+- its branch is `gel/bump-pin` and its title is `chore(gel): bump pin to <hex sha>`;
+- every changed file is in `BUMP_PATHS`: `.github/workflows/gel.yml`, `gel-fix.yml`, `endowment.yml`, `docs/gel.json`;
+- every commit was written by GEL (`flisk-gel[bot]`, `flisk-gel`, or the conflict job's `GEL autofix`).
+
+A pin bump merges as soon as the checks the base branch's rules require have passed (usually just `gel / GEL guards`; read from
+`repos/<repo>/rules/branches/<base>`). Other checks are not waited for, and a failed one does not hold it. With no required check,
+it merges on the first pass. Drafts, the `hold` label, conflicts and requested changes still keep it open. A PR that fails any
+condition, for instance because someone pushed a fix to the branch, goes through the normal rules of ADR 0006.
+
+The required GEL check stays. It is the one check a bump can turn red (new guards), GitHub enforces it at merge anyway, and when
+it fails the bump has found something real in that repo (the PR body says so).
+
+## Alternatives
+
+- **Merge with no check at all** (bypass the ruleset). The flisk-gel App is not a bypass actor, and adding it would let every fleet
+  PR skip the rules. A new guard that blocks would then turn the repo's default branch red instead of the PR.
+- **`[skip ci]` in the bump commit.** That also skips the required GEL check, so GitHub would never let the PR merge.
+- **`gh pr merge --auto`.** It waits for required checks only, which is what we want here, but ADR 0006 explains why the job merges
+  instead: admin bypass, and a job that moves its own branch.
+
+## Consequences
+
+- A bump lands minutes after its GEL check passes, not hours later, in every repo except `ship`, where only a person may merge.
+- The other checks on a bump PR keep running after the merge and still use minutes. ADR 0015 covers cutting them.
+- A repo whose tests depend on GEL's workflow files could merge a bump that breaks them. Nothing like that exists today. If one
+  appears, its push to the default branch goes red and the red-defaults fixer picks it up.
+- Tests: `tests/merge-green-pin-bump.test.mjs`.
