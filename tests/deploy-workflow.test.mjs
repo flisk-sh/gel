@@ -1,6 +1,8 @@
 import { test } from "node:test";
 import assert from "node:assert/strict";
-import { databaseReason, deploysAlready, skipReason, workflow, OFF } from "../lib/deploy-workflow.mjs";
+import { parseYaml } from "../lib/yaml-lite.mjs";
+import { run as sharedCi } from "../guards/shared-ci/index.mjs";
+import { databaseReason, deploysAlready, migration, skipReason, workflow, OFF } from "../lib/deploy-workflow.mjs";
 
 const d1 = `[[d1_databases]]\nbinding = "DB"\ndatabase_name = "x"\ndatabase_id = "y"\n`;
 const good = { paths: ["src/index.js", "test/a.test.js"], pkg: null, outsiders: [], url: "https://a.flisk.si", wrangler: 'name = "a"\n', schema: null };
@@ -47,4 +49,75 @@ test("the workflow it writes deploys, and already runs on a new token", () => {
   assert.ok(text.includes("types: [deploy-token-rotated]"));
   assert.ok(text.includes("CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}"));
   assert.ok(!text.includes("pull_request"));
+});
+
+const own = (steps, job = "") => `name: Deploy
+on:
+  push:
+    branches: [main]
+  repository_dispatch:
+    types: [deploy-token-rotated]
+permissions:
+  contents: read
+jobs:
+  deploy:
+    if: github.event_name != 'pull_request'
+    runs-on: ubuntu-latest
+    env:
+      CLOUDFLARE_API_TOKEN: \${{ secrets.CLOUDFLARE_API_TOKEN }}
+${job}    steps:
+${steps}`;
+const SAFE = `      - uses: flisk-sh/.github/actions/safe-deploy@main
+        with:
+          url: https://a.flisk.si
+          deploy: bunx wrangler@4 deploy
+`;
+const BASE = `      - run: |
+          [ -n "$CLOUDFLARE_API_TOKEN" ] || { echo "::error::no token"; exit 1; }
+      - uses: actions/checkout@v7
+        with:
+          ref: \${{ github.sha }}
+      - uses: oven-sh/setup-bun@v2
+        with:
+          bun-version: 1.4.5
+      - run: bun install --frozen-lockfile
+      - run: bun test
+`;
+
+test("a Worker deployed by its own steps becomes a call to the shared deploy", async () => {
+  const m = migration(own(BASE + SAFE), parseYaml);
+  assert.equal(m.reason, undefined);
+  assert.equal(m.url, "https://a.flisk.si");
+  assert.match(m.text, /uses: flisk-sh\/\.github\/\.github\/workflows\/deploy-worker\.yml@main/);
+  assert.match(m.text, /bun_version: "1\.4\.5"/);
+  assert.match(m.text, /database: false/);
+  assert.match(m.text, /if: "github\.event_name != 'pull_request'"/);
+  assert.match(m.text, /types: \[deploy-token-rotated\]/);
+  // No step of its own is left, so the guard that asked for this is satisfied, and it is not migrated twice.
+  const r = await sharedCi({ files: [".github/workflows/deploy.yml"], read: async () => m.text, ctx: { repo: "flisk-sh/a" } });
+  assert.equal(r.pass, true);
+  assert.equal(migration(m.text, parseYaml), null);
+});
+
+test("what the repository builds before the deploy moves to the build input", () => {
+  const m = migration(own(BASE + "      - run: bun run build\n" + SAFE), parseYaml);
+  assert.match(m.text, /build: \|\n {8}bun run build\n/);
+});
+
+test("a workflow with anything this tool does not understand is left alone, with the reason", () => {
+  const why = (text) => migration(text, parseYaml)?.reason;
+  assert.match(why(own(BASE + SAFE + "      - run: bun scripts/after.mjs\n")), /after the deploy/);
+  assert.match(why(own(BASE + "      - run: bun scripts/before.mjs\n        env:\n          X: y\n" + SAFE)), /environment variables/);
+  assert.match(why(own(BASE + SAFE.replace("bunx wrangler@4 deploy", "for i in 1 2; do bunx wrangler@4 deploy && exit 0; done"))), /plain wrangler deploy/);
+  assert.match(why(own(BASE + SAFE.replace("          deploy:", "          drill: true\n          deploy:"))), /drill/);
+  assert.match(why(own(BASE + "      - uses: some/action@v1\n" + SAFE)), /some\/action/);
+  assert.match(why(own(BASE + SAFE, "    defaults:\n      run:\n        shell: bash\n")), /defaults/);
+  assert.match(why(own(BASE + SAFE) + "  other:\n    runs-on: ubuntu-latest\n    steps:\n      - run: echo\n"), /other jobs/);
+  assert.match(why(own(BASE + SAFE).replace("github.event_name != 'pull_request'", "secrets.X != ''")), /condition/);
+});
+
+test("a workflow with no Worker deployed by its own safe-deploy step is not touched", () => {
+  assert.equal(migration(own(BASE + SAFE.replace("bunx wrangler@4 deploy", "bunx wrangler@4 pages deploy dist --project-name a")), parseYaml), null);
+  assert.equal(migration("name: Check\non: push\njobs:\n  t:\n    runs-on: ubuntu-latest\n    steps:\n      - run: bun test\n", parseYaml), null);
+  assert.equal(migration(workflow("https://a.flisk.si"), parseYaml), null);
 });
