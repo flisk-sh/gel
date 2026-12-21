@@ -1,6 +1,14 @@
 {
-  "at": "2026-12-21T09:45:52.448Z",
+  "at": "2026-12-21T09:59:42.056Z",
   "red": [
+    {
+      "repo": "flisk-sh/fliskos",
+      "branch": "main",
+      "private": false,
+      "failing": [
+        "Mac app (cancelled)"
+      ]
+    },
     {
       "repo": "flisk-sh/studio",
       "branch": "main",
@@ -18,70 +26,8 @@
       ]
     }
   ],
-  "blocked": [
-    {
-      "repo": "flisk-sh/flisk-extension-dist",
-      "checks": [
-        "build-test / Build and test"
-      ]
-    }
-  ],
-  "sonar": [
-    {
-      "repo": "flisk-sh/platform",
-      "checks": [
-        "SonarCloud Code Analysis"
-      ]
-    },
-    {
-      "repo": "flisk-sh/flisk-extension-bundles",
-      "checks": [
-        "SonarCloud Code Analysis"
-      ]
-    },
-    {
-      "repo": "flisk-sh/flisk-cli-extensions",
-      "checks": [
-        "SonarCloud Code Analysis"
-      ]
-    },
-    {
-      "repo": "flisk-sh/flisk-demo-worker",
-      "checks": [
-        "SonarCloud Code Analysis"
-      ]
-    },
-    {
-      "repo": "flisk-sh/total-vibe-coding",
-      "checks": [
-        "SonarCloud Code Analysis"
-      ]
-    },
-    {
-      "repo": "flisk-sh/flisk-video-factory",
-      "checks": [
-        "SonarCloud Code Analysis"
-      ]
-    },
-    {
-      "repo": "flisk-sh/quizbuilder-flisk",
-      "checks": [
-        "SonarCloud Code Analysis"
-      ]
-    },
-    {
-      "repo": "flisk-sh/flisk-themes",
-      "checks": [
-        "SonarCloud Code Analysis"
-      ]
-    },
-    {
-      "repo": "flisk-sh/businesses",
-      "checks": [
-        "SonarCloud Code Analysis"
-      ]
-    }
-  ],
+  "blocked": [],
+  "sonar": [],
   "history": {
     "flisk-sh/flisk-cli-extensions": {
       "since": "2026-12-20T22:15:43.582Z",
@@ -100,12 +46,10 @@
       "pr": "https://github.com/flisk-sh/flisk-ecommerce-example/pull/68"
     },
     "flisk-sh/fliskos": {
-      "since": "2026-12-21T01:18:19.544Z",
+      "since": "2026-12-21T09:59:42.056Z",
       "failing": [
-        "release-gate / Release gate"
-      ],
-      "fixedAt": "2026-12-21T07:28:35.463Z",
-      "pr": "https://github.com/flisk-sh/fliskos/pull/242"
+        "Mac app (cancelled)"
+      ]
     },
     "flisk-sh/flisk-service-definitions": {
       "since": "2026-12-20T22:15:43.582Z",
@@ -173,6 +117,7 @@
     "flisk-sh/gel": {
       "since": "2026-12-20T22:37:12.938Z",
       "failing": [
+        "watch (cancelled)",
         "SonarCloud Code Analysis"
       ]
     },
