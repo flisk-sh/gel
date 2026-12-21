@@ -61,6 +61,7 @@
     "site-files": "report",
     "directory-policy": "report",
     "privacy-page": "report",
+    "shared-files": "block",
     "legal-pages": "report",
     "shared-ci": "block",
     "stale-base": "block"

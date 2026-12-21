@@ -101,6 +101,7 @@ export const GROUPS = [
     ["crawl-trap", "bolt", "robots.txt invites crawlers into pages proxied from another API"],
     ["worker-site-hygiene", "cloud", "Too many fonts, no touch icon, or a page over its byte budget"],
     ["wrangler-observability", "eye", "Production Worker logs are switched off"],
+    ["shared-files", "cloud", "A file shared between repos was pasted or edited by hand and drifted from its source"],
   ]],
   ["Landing pages", "eye", "Can a stranger start in five seconds on a phone.", [
     ["five-second-test", "eye", "The first screen needs more than five seconds to understand"],
