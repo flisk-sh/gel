@@ -29,6 +29,7 @@ import { fixCheckout } from "../lib/fix-checkout.mjs";
 import { fixPermissions } from "../lib/fix-permissions.mjs";
 import { fixMcp } from "../lib/fix-mcp.mjs";
 import { fixCodeScan } from "../lib/fix-codescan.mjs";
+import { repairLocks } from "../lib/docker-install.mjs";
 import { syncDriftedLocks, keepSynced } from "../lib/lock-sync.mjs";
 import { probe as mcpProbe } from "../lib/mcp-probe.mjs";
 import { FIXER_NAMES, isFixer, outsideOf } from "../lib/fixers.mjs";
@@ -166,6 +167,7 @@ async function fix() {
   const synced = installFix ? syncDriftedLocks(root, walk(root)) : [];
   let res = CODESCAN.includes(what) ? fixCodeScan(what, root, before[what]?.findings ?? [], walk(root)) : what === "privacy-page" ? fixPrivacyPage(root, before[what]?.findings ?? []) : what === "shared-files" ? fixSharedFiles(root, before[what]?.findings ?? []) : what === "directory-policy" ? fixDirectoryPolicy(root, before[what]?.findings ?? []) : what === "crawl-trap" ? fixCrawlTrap(root, before[what]?.findings ?? []) : what === "workflow-job-permissions" ? fixPermissions(root, before[what]?.findings ?? []) : what === "workflow-checkout-safety" ? fixCheckout(root, before[what]?.findings ?? []) : fixPinned(root, before[what]?.findings ?? [], lsRemoteResolver());
   if (what === "directory-policy" && args.includes("--regenerate")) res = regenerate(root, res);
+  if (what === "docker-hardening" && res.fixed) res.files = [...res.files, ...repairLocks(root, walk(root))];
   if (installFix) res.files = [...res.files, ...keepSynced(root, synced, res.fixed)];
   if (what === "crawl-trap" || what === "directory-policy" || what === "workflow-checkout-safety" || what === "privacy-page" || what === "shared-files" || what === "workflow-job-permissions" || CODESCAN.includes(what)) res.pinned = res.fixed;
   const after = await scanTree(root);
