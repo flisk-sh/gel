@@ -176,7 +176,7 @@ export function run({ files, read }) {
   //    site publishes contact or privacy pages at all.
   const trust = {};
   for (const [kind, re] of Object.entries(TRUST)) {
-    const f = files.find((x) => !isBuild(x) && !isSupport(x) && re.test(x) && !/(^|\/)PRIVACY\.md$/.test(x));
+    const f = files.find((x) => !isBuild(x) && !isSupport(x) && re.test(x) && !/(^|\/)PRIVACY\.md$/.test(x) && !/<!--\s*gel:privacy-page /.test(read(x) ?? ""));
     if (!f) continue;
     trust[kind] = f;
     const chars = visibleText(read(f)).length;
