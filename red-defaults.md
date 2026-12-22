@@ -1,6 +1,6 @@
-# Red default branches (2026-12-22 06:37 UTC)
+# Red default branches (2026-12-22 08:03 UTC)
 
-29 fixed, 4 still red.
+29 fixed, 6 still red.
 
 ## Fixed
 
@@ -44,3 +44,5 @@
 | flisk-sh/releases | notify | 2026-12-21 20:42 |
 | flisk-sh/scoop-bucket | publish | 2026-12-21 20:42 |
 | flisk-sh/run-my-agents | SonarCloud Code Analysis | 2026-12-22 00:22 |
+| flisk-sh/maps | Build places | 2026-12-22 08:03 |
+| flisk-sh/console | deploy / Deploy | 2026-12-22 08:03 |
