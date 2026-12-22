@@ -7,7 +7,7 @@ import { execFileSync } from "node:child_process";
 import { appendFileSync } from "node:fs";
 import { budget, isPaused } from "../lib/brakes.mjs";
 import { CO_AUTHOR } from "../lib/credit.mjs";
-import { editsFlagged, fixable, groups, holdMerge, isAlertBranch, overview, refuse, rejectedFix, scannedClean, turnedDown } from "../lib/fix-alerts.mjs";
+import { editsFlagged, fixable, groups, holdMerge, isAlertBranch, overview, refusal, refuse, rejectedFix, scannedClean, turnedDown } from "../lib/fix-alerts.mjs";
 import { readinessLines } from "../lib/pr-body.mjs";
 
 const args = process.argv.slice(2);
@@ -53,7 +53,13 @@ log(`${work.length} repository and rule pairs, ${open.size} pull requests open, 
 
 async function suggestion(repo, number) {
   const at = `repos/${repo}/code-scanning/alerts/${number}/autofix`;
-  let s = json("api", "-X", "POST", at);
+  let s;
+  for (let i = 0; !s; i++) {
+    try { s = json("api", "-X", "POST", at); } catch (e) {
+      if (refusal(e?.stderr) !== "wait" || i >= 3 || Date.now() > DEADLINE) throw e;
+      await sleep(65);
+    }
+  }
   for (let i = 0; i < 18 && s.status === "pending"; i++) { await sleep(5); s = json("api", at); }
   return s.status === "success";
 }
@@ -112,7 +118,7 @@ for (const g of work) {
     if (left) log(`- ${g.repo}: ${g.alerts.length} alert(s) left, ${left}`);
     else { opened++; log(`- ${g.repo}: opened ${open.get(key).url}${g.safe ? "" : " (draft)"}`); }
   } catch (e) {
-    if (/Resource not accessible|HTTP 403/.test(String(e.stderr))) { log("**Stopped:** this token may not ask for a fix. The flisk-gel App needs the repository permission \"Code scanning alerts: write\"."); process.exitCode = 1; break; }
+    if (refusal(e?.stderr) === "permission") { log("**Stopped:** this token may not ask for a fix. The flisk-gel App needs the repository permission \"Code scanning alerts: write\"."); process.exitCode = 1; break; }
     log(`- ${g.repo}: ${why(e)}`);
   }
 }
