@@ -1,22 +1,6 @@
 {
-  "at": "2026-12-22T13:41:34.751Z",
+  "at": "2026-12-22T14:39:32.467Z",
   "red": [
-    {
-      "repo": "flisk-sh/flisk-demo-animation",
-      "branch": "main",
-      "private": false,
-      "failing": [
-        "deploy"
-      ]
-    },
-    {
-      "repo": "flisk-sh/fliskos",
-      "branch": "main",
-      "private": false,
-      "failing": [
-        "Mac app (cancelled)"
-      ]
-    },
     {
       "repo": "flisk-sh/run-my-agents",
       "branch": "main",
@@ -34,6 +18,23 @@
       ]
     },
     {
+      "repo": "flisk-sh/fleet",
+      "branch": "main",
+      "private": false,
+      "failing": [
+        "Test"
+      ]
+    },
+    {
+      "repo": "flisk-sh/chat",
+      "branch": "main",
+      "private": false,
+      "failing": [
+        "test",
+        "check"
+      ]
+    },
+    {
       "repo": "flisk-sh/learn",
       "branch": "main",
       "private": false,
@@ -42,19 +43,19 @@
       ]
     },
     {
-      "repo": "flisk-sh/gel",
+      "repo": "flisk-sh/bot",
       "branch": "main",
       "private": false,
       "failing": [
-        "watch (cancelled)"
+        "test"
       ]
     },
     {
-      "repo": "flisk-sh/portal-template",
+      "repo": "flisk-sh/fliskos",
       "branch": "main",
       "private": false,
       "failing": [
-        "gel / GEL guards"
+        "Mac app (cancelled)"
       ]
     }
   ],
@@ -153,13 +154,10 @@
       ]
     },
     "flisk-sh/bot": {
-      "since": "2026-12-20T22:15:43.582Z",
+      "since": "2026-12-22T14:39:32.467Z",
       "failing": [
-        "SonarCloud Code Analysis",
-        "deploy / Deploy"
-      ],
-      "fixedAt": "2026-12-21T01:18:19.544Z",
-      "pr": "https://github.com/flisk-sh/bot/pull/61"
+        "test"
+      ]
     },
     "flisk-sh/failedci2claude": {
       "since": "2026-12-20T22:15:43.582Z",
@@ -203,14 +201,10 @@
       "pr": "https://github.com/flisk-sh/code/pull/605"
     },
     "flisk-sh/fleet": {
-      "since": "2026-12-21T22:22:01.914Z",
+      "since": "2026-12-22T14:39:32.467Z",
       "failing": [
-        "SonarCloud Code Analysis",
-        "gel / GEL guards",
         "Test"
-      ],
-      "fixedAt": "2026-12-21T23:51:26.893Z",
-      "pr": "https://github.com/flisk-sh/fleet/pull/239"
+      ]
     },
     "flisk-sh/secrets": {
       "since": "2026-12-20T22:37:12.938Z",
@@ -220,12 +214,11 @@
       "fixedAt": "2026-12-21T00:40:49.517Z"
     },
     "flisk-sh/chat": {
-      "since": "2026-12-21T13:21:29.764Z",
+      "since": "2026-12-22T14:39:32.467Z",
       "failing": [
-        "measure / Measure north star"
-      ],
-      "fixedAt": "2026-12-21T14:32:35.011Z",
-      "pr": "https://github.com/flisk-sh/chat/pull/1068"
+        "test",
+        "check"
+      ]
     },
     "flisk-sh/md2html": {
       "since": "2026-12-21T01:08:46.531Z",
@@ -349,7 +342,9 @@
       "since": "2026-12-22T13:41:34.751Z",
       "failing": [
         "deploy"
-      ]
+      ],
+      "fixedAt": "2026-12-22T14:39:32.467Z",
+      "pr": "https://github.com/flisk-sh/flisk-demo-animation/pull/19"
     },
     "flisk-sh/portal-template": {
       "since": "2026-12-22T13:41:34.751Z",
