@@ -35,13 +35,16 @@ error 1027 until midnight UTC. The plan stays free.
 Replayed over the hourly counts of Dec 15 to 22, it raises on all four days that went over, 14 to 21 hours before the limit. On
 the other days it raises once, for one hour, for the crawler on tools.flisk.si.
 
+**Look at the visitors first.** Before a fix, split the last 24 hours of the whole account into people, our own jobs, connectors and
+bots. Looking at one Worker at a time hid the largest bot for days: it asked every site for a little (added Dec 22).
+
 **One order of fixes**, cheapest and most lasting first:
 
 1. Repair what a deploy broke.
 2. Serve what does not depend on the request as a file. Files do not count as Worker requests.
 3. Do not print endless links. Filters that combine are form buttons after the first one (flisk-sh/flisk-tools#162).
-4. A firewall rule comes last. It matches what the crawler does, never its browser name or address, and its description says why
-   it exists and the date.
+4. A firewall rule comes last. It matches what the crawler does or the kind of network it runs on, never a browser name or a single
+   address alone, because those change within a minute. Its description says why it exists and the date.
 
 ## The plan
 
@@ -53,6 +56,23 @@ the other days it raises once, for one hour, for the crawler on tools.flisk.si.
 | 4. Review | 14 days in a row under 90,000, or a new ADR says what to change |
 
 Work outside these steps waits, unless the watch raises an alarm.
+
+### Who the traffic was (Dec 22, 24 hours, about 119,700 requests)
+
+| Visitor | Share |
+| --- | --- |
+| Claude connector calls | 33% |
+| One scanner on rented servers, all sites, posing as browsers | 20% |
+| Our own CI, jobs and webhooks | 13% |
+| Filter crawler on tools.flisk.si | 10% |
+| People: a browser that ran the page script | 9% |
+| A browser name that ran no script | 8% |
+| Other bots and tools | 4% |
+| SEO and scan crawlers | 3% |
+| Crawler on translate.flisk.si phrase links | 1% |
+
+The scanner and the SEO crawlers are blocked and the translate crawler is challenged since 12:39 UTC. Requests on the zones, so close
+to Worker runs but not equal.
 
 ### Step 2, what each Worker became (Dec 22)
 
