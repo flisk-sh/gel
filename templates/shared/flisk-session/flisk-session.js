@@ -23,7 +23,7 @@ const STATE_SECONDS = 600;
 const enc = new TextEncoder();
 const dec = new TextDecoder();
 /** @param {ArrayBuffer | Uint8Array} buf */
-const b64u = (buf) => btoa(String.fromCharCode(...new Uint8Array(buf))).replace(/\+/g, '-').replace(/\//g, '_').replace(/=+$/, '');
+const b64u = (buf) => btoa(String.fromCharCode(...new Uint8Array(buf))).replace(/\+/g, '-').replace(/\//g, '_').replace(/=/g, '');
 /** @param {string} s */
 const bytes = (s) => Uint8Array.from(atob(s.replace(/-/g, '+').replace(/_/g, '/')), (c) => c.charCodeAt(0));
 /** @param {string} s */
@@ -87,7 +87,8 @@ export function fliskSession({ slug, days = 30, donePath = '/auth/done' }) {
     ready: (env) => !!(env.SESSION_SECRET && env.LOGIN_PUBLIC_KEY),
 
     /**
-     * To login.flisk.si and back to donePath. ?next= is where the person goes after; ?switch=1 opens the account picker.
+     * To login.flisk.si and back to donePath. ?next= is where the person goes after; ?switch=1 opens the account picker,
+     * and ?as=<GitHub name> suggests that account in it.
      * The session they have now stays until the new sign-in is complete.
      * @param {Request} request @param {SessionEnv} env @param {{ next?: string }} [options]
      */
@@ -97,6 +98,8 @@ export function fliskSession({ slug, days = 30, donePath = '/auth/done' }) {
       const to = new URL('/start', env.LOGIN_ORIGIN || 'https://login.flisk.si');
       to.searchParams.set('return', `${env.PUBLIC_ORIGIN}${donePath}?s=${state}`);
       if (query.get('switch') === '1') to.searchParams.set('prompt', 'select_account');
+      const as = query.get('as') || '';
+      if (NAME.test(as)) to.searchParams.set('login_hint', as);
       const next = encodeURIComponent(safeNext(options.next ?? query.get('next')));
       return redirect(to.href, [cookie(env, names(env).state, `${state}.${next}`, STATE_SECONDS)]);
     },

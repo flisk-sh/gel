@@ -41,6 +41,12 @@ test("switching asks for the account picker", () => {
   assert.equal(started("/auth/start?switch=1").to.searchParams.get("prompt"), "select_account");
 });
 
+test("a link can suggest the account, and only a GitHub name is passed on", () => {
+  const hint = (path) => started(path).to.searchParams.get("login_hint");
+  assert.equal(hint("/auth/start?switch=1&as=ben"), "ben");
+  for (const path of ["/auth/start", "/auth/start?as=", "/auth/start?as=a%26b", `/auth/start?as=${"a".repeat(40)}`]) assert.equal(hint(path), null, path);
+});
+
 test("a sign-in this browser did not start is refused", async () => {
   const { cookie, s } = started();
   const t = await token();
