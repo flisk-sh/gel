@@ -1,5 +1,5 @@
 {
-  "at": "2026-12-22T08:03:17.190Z",
+  "at": "2026-12-22T11:23:55.191Z",
   "red": [
     {
       "repo": "flisk-sh/scoop-bucket",
@@ -10,27 +10,27 @@
       ]
     },
     {
+      "repo": "flisk-sh/learn",
+      "branch": "main",
+      "private": false,
+      "failing": [
+        "SonarCloud Code Analysis"
+      ]
+    },
+    {
+      "repo": "flisk-sh/flisk-cli",
+      "branch": "main",
+      "private": false,
+      "failing": [
+        "PR bot (cancelled)"
+      ]
+    },
+    {
       "repo": "flisk-sh/maps",
       "branch": "main",
       "private": false,
       "failing": [
         "Build places"
-      ]
-    },
-    {
-      "repo": "flisk-sh/console",
-      "branch": "main",
-      "private": false,
-      "failing": [
-        "deploy / Deploy"
-      ]
-    },
-    {
-      "repo": "flisk-sh/releases",
-      "branch": "main",
-      "private": false,
-      "failing": [
-        "notify"
       ]
     },
     {
@@ -136,7 +136,9 @@
       "since": "2026-12-20T22:37:12.938Z",
       "failing": [
         "bump"
-      ]
+      ],
+      "fixedAt": "2026-12-22T11:23:55.191Z",
+      "pr": "https://github.com/flisk-sh/gel/pull/502"
     },
     "flisk-sh/bot": {
       "since": "2026-12-20T22:15:43.582Z",
@@ -256,18 +258,18 @@
       "pr": "https://github.com/flisk-sh/traces/pull/58"
     },
     "flisk-sh/flisk-cli": {
-      "since": "2026-12-21T18:18:25.675Z",
+      "since": "2026-12-22T11:23:55.191Z",
       "failing": [
-        "gel / GEL guards"
-      ],
-      "fixedAt": "2026-12-21T23:51:26.893Z",
-      "pr": "https://github.com/flisk-sh/flisk-cli/pull/1182"
+        "PR bot (cancelled)"
+      ]
     },
     "flisk-sh/releases": {
       "since": "2026-12-21T20:42:07.846Z",
       "failing": [
         "notify"
-      ]
+      ],
+      "fixedAt": "2026-12-22T11:23:55.191Z",
+      "pr": "https://github.com/flisk-sh/releases/pull/22"
     },
     "flisk-sh/homebrew-tap": {
       "since": "2026-12-21T20:42:07.846Z",
@@ -318,6 +320,13 @@
       "since": "2026-12-22T08:03:17.190Z",
       "failing": [
         "deploy / Deploy"
+      ],
+      "fixedAt": "2026-12-22T11:23:55.191Z"
+    },
+    "flisk-sh/learn": {
+      "since": "2026-12-22T11:23:55.191Z",
+      "failing": [
+        "SonarCloud Code Analysis"
       ]
     }
   }
