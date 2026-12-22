@@ -1,6 +1,6 @@
-# Open pull requests (2026-12-22 19:30 UTC)
+# Open pull requests (2026-12-22 23:15 UTC)
 
-100 pull requests need an agent: 94 from contributors, 1 Dependabot, 3 GEL, 2 ours.
+98 pull requests need an agent: 94 from contributors, 1 Dependabot, 2 GEL, 1 ours.
 
 | Repository | Need an agent | Contributors | Bots | Ours |
 |---|---|---|---|---|
@@ -20,16 +20,14 @@
 | flisk-sh/create-flisk | 1 | 1 | 0 | 0 |
 | flisk-sh/flisk-sh.github.io | 1 | 1 | 0 | 0 |
 | flisk-sh/flisk-docker-compose-example | 1 | 1 | 0 | 0 |
-| flisk-sh/awesome-flisk-framework | 1 | 0 | 1 | 0 |
 | flisk-sh/flisk-cli-starter | 1 | 1 | 0 | 0 |
 | flisk-sh/create-microservices | 1 | 1 | 0 | 0 |
 | flisk-sh/flisk-stack | 1 | 0 | 1 | 0 |
 | flisk-sh/command-comparer | 1 | 1 | 0 | 0 |
 | flisk-sh/flisk-export | 1 | 1 | 0 | 0 |
-| flisk-sh/chat | 1 | 0 | 0 | 1 |
 | flisk-sh/grow | 1 | 1 | 0 | 0 |
 | flisk-sh/gel | 1 | 0 | 0 | 1 |
 | flisk-sh/brain | 1 | 1 | 0 | 0 |
 | flisk-sh/sdd | 1 | 0 | 1 | 0 |
 | flisk-sh/videos | 1 | 1 | 0 | 0 |
-| flisk-sh/control | 1 | 0 | 1 | 0 |
+| flisk-sh/portal-template | 1 | 0 | 1 | 0 |
