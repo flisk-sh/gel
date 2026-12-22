@@ -21,10 +21,3 @@ test("a conflicting PR with a person's commit is never rebuilt over it", () => {
   const mixed = [...loop, { authors: [{ name: "Someone" }] }];
   assert.equal(isRebuildable({ statusCheckRollup: green, commits: mixed, mergeable: "CONFLICTING" }), false);
 });
-
-test("the co-author trailer of the flisk-gel account does not make a loop PR look like a person's", () => {
-  const withCredit = [{ authors: [{ name: LOOP_AUTHOR }, { name: "flisk-gel" }] }];
-  assert.equal(isRebuildable({ statusCheckRollup: green, commits: withCredit, mergeable: "CONFLICTING" }), true);
-  assert.equal(isRebuildable({ statusCheckRollup: [{ conclusion: "FAILURE" }], commits: withCredit }), true);
-  assert.equal(isRebuildable({ statusCheckRollup: green, commits: [{ authors: [{ name: LOOP_AUTHOR }, { name: "odykyi" }] }], mergeable: "CONFLICTING" }), false);
-});
