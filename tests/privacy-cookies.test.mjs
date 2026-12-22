@@ -72,3 +72,37 @@ test("a long generated line is read in linear time", () => {
   factsOf({ "src/data.js": `export const D = [${"'a=b',".repeat(40000)}];\n` });
   assert.ok(Date.now() - start < 2000);
 });
+
+// The code GEL reads is not trusted: a small file must not hang or crash the job that reads every repo.
+test("functions that call themselves and long products cannot hang the reader", () => {
+  const self = `function f(n, a) { ${"f(n, a * a); ".repeat(40)} return \`\${n}=x; Path=/; Max-Age=\${a}\`; }\nf('a_b', 60);`;
+  const product = `function f(a = 2) { return \`x_y=1; Path=/; Max-Age=\${${Array(12).fill("a").join(" * ")}}\`; }\n${Array.from({ length: 20 }, (_, i) => `f(${i + 2});`).join("\n")}`;
+  const loop = "const A = B * B * B;\nconst B = A * A * A;\nh(`c_d=1; Path=/; Max-Age=${A}`);";
+  const many = "const f = (n, v, a) => `${n}=${v}; Path=/; Max-Age=${a}`;\n".repeat(2000) + "f('a_b', x, 60);\n".repeat(2000);
+  const start = Date.now();
+  for (const src of [self, product, loop, many]) factsOf({ "src/a.js": src });
+  assert.ok(Date.now() - start < 2000);
+});
+
+test("a hostile file does not hide the lifetime of another cookie", () => {
+  const self = `function f(n, a) { ${"f(n, a * a); ".repeat(40)} return \`\${n}=x; Path=/; Max-Age=\${a}\`; }\nf('a_b', 60);`;
+  assert.deepEqual(factsOf({ "src/a.js": self, ...SHIP }).lifetimes["__Host-ship_session"], ["7 days"]);
+});
+
+test("a cookie named like an object method is an ordinary cookie", () => {
+  const facts = factsOf({ "src/a.js": "h('constructor=1; Path=/; Max-Age=60');\nh(`toString=1; Path=/; Max-Age=${env.X}`);\nh('__proto__=1; Path=/; Max-Age=1');\n" });
+  const page = render(facts);
+  assert.match(page, /`constructor`: kept for 60 seconds/);
+  assert.match(page, /`toString`: lifetime not found in the code/);
+  assert.match(page, /`__proto__`: kept for 1 second\n/);
+});
+
+test("an impossible lifetime is not published", () => {
+  assert.deepEqual(factsOf({ "src/a.js": `h('a_b=1; Path=/; Max-Age=${"9".repeat(400)}');` }).lifetimes, {});
+});
+
+test("only name characters reach the page: no markup from the code that is read", () => {
+  const page = render(factsOf({ "src/a.js": "cookies.set('x_y](http://evil.test)', 1); const COOKIE = 'a_b<img src=x>'; h('__Host-ok=1; Path=/; Max-Age=60');" }));
+  assert.match(page, /`__Host-ok`: kept for 60 seconds/);
+  assert.doesNotMatch(page, /evil|<img/);
+});

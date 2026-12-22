@@ -89,32 +89,45 @@ function declarations(text) {
 
 // Resolves an expression at a place in a file to the plain values it can have: a literal, a constant (of this file, or imported), a product
 // (7 * 24 * 3600), both sides of `a ? b : c`, or a parameter (its default and what the callers pass). What it cannot read gives no value.
+// The code read here is not trusted: functions that call themselves or long products could take forever, so each cookie gets STEPS lookups and
+// an expression MOST values, and one repository gets ALL_STEPS. Past that the lifetime is "not found".
+const STEPS = 2000, MOST = 16, ALL_STEPS = 200_000;
 function resolver(texts) {
   const files = texts.map(([, t]) => declarations(t));
   const imports = (file, id) => [...file.text.matchAll(/\bimport\s*\{([^}]*)\}/g)].some((m) => m[1].split(",").some((x) => x.trim() === id));
   const literal = (e) => { const s = /^(['"`])([\w-]*)\1$/.exec(e); if (s) return s[2]; return /^\d[\d_]*(?:e\d)?$/.test(e) ? Number(e.replace(/_/g, "")) : null; };
-  const callers = (file, fn, i, depth) => {
-    const out = [];
-    for (const f of files) {
-      if (f !== file && (!imports(f, fn.name) || f.fns.some((x) => x.name === fn.name))) continue;
-      for (const m of f.text.matchAll(new RegExp(`(?<![\\w.$]|function\\s)${fn.name}\\(`, "g"))) {
-        const arg = split(f.text, m.index + m[0].length, ",").parts[i] ?? fn.params[i][1];
-        if (arg) out.push(...values(arg, f, m.index, depth));
-      }
+  const some = (list) => [...new Set(list)].slice(0, MOST);
+  let left = 0, total = ALL_STEPS;
+  // Every call of a function: in its own file, and in files that import it and have none of that name.
+  const seen = new Map();
+  function calls(file, name) {
+    if (!seen.has(file)) seen.set(file, new Map());
+    const known = seen.get(file);
+    if (!known.has(name)) {
+      known.set(name, files.filter((f) => f === file || (imports(f, name) && !f.fns.some((x) => x.name === name)))
+        .flatMap((f) => [...f.text.matchAll(new RegExp(`(?<![\\w.$]|function\\s)${name}\\(`, "g"))].map((m) => ({ f, at: m.index, args: split(f.text, m.index + m[0].length, ",").parts }))));
     }
-    return out;
-  };
+    return known.get(name);
+  }
+  function callers(file, fn, i, depth) {
+    const out = new Set();
+    for (const c of calls(file, fn.name)) {
+      if (left <= 0 || out.size >= MOST) break;
+      for (const v of values(c.args[i] ?? fn.params[i][1] ?? "", c.f, c.at, depth)) out.add(v);
+    }
+    return [...out];
+  }
   function identifier(id, file, at, depth) {
     if (file.values.has(id)) { const v = values(file.values.get(id), file, at, depth); if (v.length) return v; }
     const fn = file.fns.filter((f) => f.at < at && f.params.some(([p]) => p === id)).pop();
-    if (fn) { const i = fn.params.findIndex(([p]) => p === id); const def = fn.params[i][1]; return [...(def ? values(def, file, fn.at, depth) : []), ...callers(file, fn, i, depth)]; }
+    if (fn) { const i = fn.params.findIndex(([p]) => p === id); const def = fn.params[i][1]; return some([...(def ? values(def, file, fn.at, depth) : []), ...callers(file, fn, i, depth)]); }
     if (!imports(file, id)) return [];
     const there = files.filter((f) => f !== file && new RegExp(`\\bexport\\s+(?:const|let|var)\\s+${id}\\b`).test(f.text)).map((f) => values(f.values.get(id) ?? "", f, f.text.length, depth));
     return there.length === 1 ? there[0] : []; // two files export this name: do not guess
   }
   function values(expr, file, at, depth = 0) {
     const e = expr.trim();
-    if (!e || depth > 6) return [];
+    if (!e || depth > 6 || left-- <= 0 || total-- <= 0) return [];
     const lit = literal(e);
     if (lit !== null) return [lit];
     if (/^\w+$/.test(e)) return identifier(e, file, at, depth + 1);
@@ -126,12 +139,12 @@ function resolver(texts) {
     }
     if (e[0] === "(") { const s = split(e, 1, ","); if (s.at === e.length - 1 && s.parts.length === 1) return values(s.parts[0], file, at, depth + 1); }
     const cond = split(e, 0, "?").parts;
-    if (cond.length === 2) return split(cond[1], 0, ":").parts.flatMap((x) => values(x, file, at, depth + 1));
+    if (cond.length === 2) return split(cond[1], 0, ":").parts.flatMap((x) => values(x, file, at, depth + 1)).slice(0, MOST);
     const factors = split(e, 0, "*").parts;
     if (factors.length < 2) return [];
-    return factors.map((x) => values(x, file, at, depth + 1).filter((v) => typeof v === "number")).reduce((acc, vs) => acc.flatMap((a) => vs.map((v) => a * v)), [1]);
+    return factors.map((x) => values(x, file, at, depth + 1).filter((v) => typeof v === "number")).reduce((acc, vs) => some(acc.flatMap((a) => vs.map((v) => a * v))), [1]);
   }
-  return { files, values };
+  return { files, calls, values, start: () => { left = STEPS; return total > 0; } };
 }
 
 const START = /['"`](\$\{\w+(?:\.\w+)?\}|[A-Za-z_][\w-]*)=/g;
@@ -144,10 +157,11 @@ function written(text) {
     return { at: m.index, name: m[1], rest: text.slice(from, Math.min(line < 0 ? text.length : line, starts[i + 1]?.index ?? text.length)) };
   }).filter((c) => ATTRIBUTE.test(c.rest));
 }
-const span = (n) => { for (const [size, unit] of [[86400, "day"], [3600, "hour"]]) if (n % size === 0) return `${n / size} ${unit}${n === size ? "" : "s"}`; return `${n} seconds`; };
+const CENTURY = 100 * 365 * 86400; // a longer lifetime is a misread, not a fact
+const span = (n) => { for (const [size, unit] of [[86400, "day"], [3600, "hour"]]) if (n % size === 0) return `${n / size} ${unit}${n === size ? "" : "s"}`; return `${n} second${n === 1 ? "" : "s"}`; };
 
 function cookiesOf(texts) {
-  const { files, values } = resolver(texts);
+  const { files, calls, values, start } = resolver(texts);
   const found = new Map();
   const add = (n) => { if (!found.has(n)) found.set(n, new Set()); return found.get(n); };
   for (const file of files) {
@@ -157,10 +171,11 @@ function cookiesOf(texts) {
     for (const c of written(file.text)) {
       const age = /;\s*Max-Age=(?:(\d+)|\$\{)/i.exec(c.rest);
       // the name and the age can be parameters of one helper: read them call by call, so one cookie does not get another's lifetime
-      for (const [n, secs] of pairs(file, c, age)) if (typeof n === "string" && /^[A-Za-z_]/.test(n)) { const s = add(n); if (secs > 0) s.add(secs); } // 0 deletes the cookie
+      for (const [n, secs] of pairs(file, c, age)) if (typeof n === "string" && /^[A-Za-z_]/.test(n)) { const s = add(n); if (secs > 0 && secs <= CENTURY) s.add(secs); } // 0 deletes the cookie
     }
   }
   function pairs(file, cookie, age) {
+    start();
     const nameExpr = cookie.name.startsWith("$") ? cookie.name.slice(2, -1) : `"${cookie.name}"`;
     const ageExpr = !age ? "" : age[1] ?? split(cookie.rest, age.index + age[0].length, ",").parts[0] ?? "";
     const fn = file.fns.filter((f) => f.at < cookie.at).pop();
@@ -168,14 +183,11 @@ function cookiesOf(texts) {
     const cross = (names, ages) => names.flatMap((n) => (ages.length ? ages.map((a) => [n, a]) : [[n, 0]]));
     if (i < 0) return cross(values(nameExpr, file, cookie.at), values(ageExpr, file, cookie.at));
     const out = [];
-    for (const f of files) {
-      if (f !== file && !f.text.includes(fn.name)) continue;
-      for (const c of f.text.matchAll(new RegExp(`(?<![\\w.$]|function\\s)${fn.name}\\(`, "g"))) {
-        const args = split(f.text, c.index + c[0].length, ",").parts;
-        const j = fn.params.findIndex(([p]) => p && p === ageExpr);
-        const ages = j < 0 ? values(ageExpr, file, cookie.at) : args[j] ? values(args[j], f, c.index) : values(fn.params[j][1] ?? "", file, fn.at);
-        out.push(...cross(values(args[i] ?? "", f, c.index), ages));
-      }
+    const j = fn.params.findIndex(([p]) => p && p === ageExpr);
+    for (const { f, at, args } of calls(file, fn.name)) {
+      if (!start()) break;
+      const ages = j < 0 ? values(ageExpr, file, cookie.at) : args[j] ? values(args[j], f, at) : values(fn.params[j][1] ?? "", file, fn.at);
+      out.push(...cross(values(args[i] ?? "", f, at), ages));
     }
     return out;
   }
