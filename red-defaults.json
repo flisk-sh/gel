@@ -1,6 +1,14 @@
 {
-  "at": "2026-12-22T02:47:49.726Z",
+  "at": "2026-12-22T06:37:55.500Z",
   "red": [
+    {
+      "repo": "flisk-sh/releases",
+      "branch": "main",
+      "private": false,
+      "failing": [
+        "notify"
+      ]
+    },
     {
       "repo": "flisk-sh/run-my-agents",
       "branch": "main",
@@ -15,14 +23,6 @@
       "private": false,
       "failing": [
         "publish"
-      ]
-    },
-    {
-      "repo": "flisk-sh/releases",
-      "branch": "main",
-      "private": false,
-      "failing": [
-        "notify"
       ]
     }
   ],
