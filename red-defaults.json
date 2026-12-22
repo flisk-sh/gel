@@ -1,6 +1,15 @@
 {
-  "at": "2026-12-22T00:22:03.140Z",
+  "at": "2026-12-22T01:04:54.544Z",
   "red": [
+    {
+      "repo": "flisk-sh/pages",
+      "branch": "main",
+      "private": false,
+      "failing": [
+        "CI passed",
+        "Browser E2E"
+      ]
+    },
     {
       "repo": "flisk-sh/run-my-agents",
       "branch": "main",
@@ -18,28 +27,19 @@
       ]
     },
     {
+      "repo": "flisk-sh/gel",
+      "branch": "main",
+      "private": false,
+      "failing": [
+        "bump"
+      ]
+    },
+    {
       "repo": "flisk-sh/releases",
       "branch": "main",
       "private": false,
       "failing": [
         "notify"
-      ]
-    },
-    {
-      "repo": "flisk-sh/pages",
-      "branch": "main",
-      "private": false,
-      "failing": [
-        "CI passed",
-        "Browser E2E"
-      ]
-    },
-    {
-      "repo": "flisk-sh/live-preview",
-      "branch": "main",
-      "private": false,
-      "failing": [
-        "first-run"
       ]
     }
   ],
@@ -134,7 +134,7 @@
     "flisk-sh/gel": {
       "since": "2026-12-20T22:37:12.938Z",
       "failing": [
-        "merge"
+        "bump"
       ]
     },
     "flisk-sh/bot": {
@@ -303,7 +303,9 @@
       "since": "2026-12-21T23:51:26.893Z",
       "failing": [
         "first-run"
-      ]
+      ],
+      "fixedAt": "2026-12-22T01:04:54.544Z",
+      "pr": "https://github.com/flisk-sh/live-preview/pull/36"
     }
   }
 }
