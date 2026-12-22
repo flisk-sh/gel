@@ -22,6 +22,30 @@ error 1027 until midnight UTC. The plan stays free.
 - Each was found by a person, after the account was down or close to it. Usage was measured twice a week (`bench-refresh.yml`).
 - Firewall rules that match a browser name do not last: on Dec 22 a crawler changed its name about a minute after the rule.
 
+### Root cause (measured Dec 22)
+
+**Almost every address on our sites ran a Worker, and all Workers share one daily count.** 53 Workers ran on Dec 22. A request that no
+file answers runs code, also when the answer is "not found". So anyone who asks often, wanted or not, spends the same 100,000.
+
+What pushed each day over, against the average of Dec 18 to 20 (45,717):
+
+| UTC day | Total | Connector Workers (citable, search) above average | Biggest crawler target above average | Total without the connector part |
+| --- | --- | --- | --- | --- |
+| Dec 15 | 120,635 | +42,106 | library +15,791 | 78,529 |
+| Dec 16 | 135,930 | +39,511 | library +22,785 | 96,419 |
+| Dec 17 | 107,585 | +32,229 | library +16,434 | 75,356 |
+| Dec 21 | 136,201 | +53,531 (citable only) | tools +7,738 | 82,670 |
+
+- **Connector questions were the largest single cause.** Without that part, all four days stay under the limit.
+- **Bots were the second cause, and on Dec 16 almost as large:** a count that day found about 54,500 bot requests in 22 hours, over all
+  sites. The table shows only the one Worker each crawler hit hardest, so it understates them.
+- The connector part is Claude asking "who are you, which tools?" when it connects. Until Dec 17 a Worker answered each time. On
+  Dec 21 a deploy left out the files that answer it. These are real users of the connectors, so they are never blocked.
+- **Why bots come at all:** they do not target the plan. In 24 hours the same six configuration file names were asked for on 42 to 46
+  of our hosts each, about 10,200 times, all "not found". That is a scan for leaked secrets, repeated on every host name it finds.
+  Many hosts that each run code turn one scan into thousands of requests. Links that never end (filters, phrases) do the same.
+- **Why it kept coming back:** each fix looked at one Worker and one bot, and called it solved after a quiet hour.
+
 ## Decision
 
 **Target:** 14 full UTC days in a row under 90,000. Until then the problem is not called solved.
@@ -74,6 +98,8 @@ Work outside these steps waits, unless the watch raises an alarm.
 The scanner and the SEO crawlers are blocked and the translate crawler is challenged since 12:39 UTC. Requests on the zones, so close
 to Worker runs but not equal.
 
+Correction: the 13% for our own jobs is too high. Part of it was another secrets scanner that names itself `curl`.
+
 ### Step 2, what each Worker became (Dec 22)
 
 | Worker | Result |
@@ -82,6 +108,32 @@ to Worker runs but not equal.
 | `flisk-apex-headers` | `flisk.sh/assets/*` skips it, with the same headers from a zone rule. It stays for pages: it answers `Accept: text/markdown` and `/api/` errors, which GitHub Pages cannot. |
 | `flisk-si-edge` | Six paths that only scanners ask for skip it (listed in its `wrangler.toml`), as `/assets/*` already did. It stays for pages, for the same reason. |
 | `flisk-ranker` | Cannot be a file: rankings, badges and submits come from its database. Its hourly seeders stop sending repos it already lists, and robots.txt keeps crawlers off the endless `/compare?p=` links. |
+
+## Start here next time
+
+1. Read this file and the open watch issue. Check that the connector list files answer 200: that was the largest jump so far.
+2. Compare each Worker's day with its quiet days, then split the visitors. Compare with the tables here.
+3. Say which earlier fix held and which did not, then take the next step of the plan. Add what you learn to this file.
+
+| Tried | Result |
+| --- | --- |
+| Connector lists as files (Dec 17) | Worked: citable from 30,000 or more a day to 5,600 to 8,000 |
+| Live check of those files after a deploy (Dec 21) | Added after the deploy that dropped them |
+| Blocking single addresses or a browser name | Failed: the crawler changed within a minute |
+| Matching what a crawler does (library, tools) | Worked: tools fell from 1,286 to 127 runs an hour |
+| Form buttons in place of endless links (tools, translate) | Live Dec 22, full day not measured yet |
+| Block by network for the scanner on rented servers (Dec 22, 12:39 UTC) | No scan seen in the first hour. It comes in waves, so not proven |
+| Files for the rest of the connector questions on search | Not possible, see below |
+
+### Connector calls on search.flisk.si (Dec 22)
+
+- 8,719 calls in 24 hours ran the Worker. About 88% were list questions, by the size of the answer. A live log of 13 list questions
+  showed the same: 12 came from Claude's web client.
+- That client numbers its questions from a random start in each session, and an answer must repeat the number. A file cannot. Claude
+  Code uses fixed numbers, so files already answer most of its questions.
+- It asks three things: discover, tools, prompts. If the connector stops offering its two prompts, the third should stop: about 2,300 a
+  day. This removes a feature, so the owner decides. Not decided yet.
+- Search is growing: 6,108 runs by 13:00 UTC, against 4,804 the day before. This growth is use, not bots.
 
 ## Alternatives
 
