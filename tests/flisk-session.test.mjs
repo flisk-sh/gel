@@ -59,7 +59,7 @@ test("only a genuine, unexpired token for this site is accepted", async () => {
   const check = (t, key = env.LOGIN_PUBLIC_KEY) => verifyLoginToken(t, key, env.PUBLIC_ORIGIN, NOW);
   assert.deepEqual(await check(await token()), ANN);
   assert.deepEqual(await check(await token({ created_at: "2020-01-02T03:04:05Z" })), { ...ANN, createdAt: "2020-01-02T03:04:05Z" });
-  for (const bad of [await token({ aud: "https://ship.example" }), await token({ exp: NOW / 1000 }), await token({ exp: undefined }), await token({ login: "a b" }), await token({ id: "42" }), await token({ id: 0 }), await token({}, other.privateKey), `${await token()}.x`, "x", "", null])
+  for (const bad of [await token({ aud: "https://ship.example" }), await token({ exp: NOW / 1000 }), await token({ exp: undefined }), await token({ login: "a b" }), await token({ id: "42" }), await token({ id: 0 }), await token({}, other.privateKey), `${await token()}.x`, `${await token()}.`, "x", "", null])
     assert.equal(await check(bad), null);
   assert.equal(await check(await token(), ""), null, "no key");
 });
@@ -72,7 +72,7 @@ test("a changed, old, foreign or unsigned session cookie is nobody", async () =>
   assert.ok(await read(value));
   const bob = b64u(JSON.stringify({ ...JSON.parse(Buffer.from(claims, "base64url")), login: "bob", id: 7 }));
   const none = b64u('{"alg":"none"}');
-  for (const bad of [`${head}.${bob}.${sig}`, `${none}.${claims}.${sig}`, `${none}.${claims}.`, `${head}.${claims}`, `${value}.x`, "", "x.y.z"]) assert.equal(await read(bad), null, bad);
+  for (const bad of [`${head}.${bob}.${sig}`, `${none}.${claims}.${sig}`, `${none}.${claims}.`, `${head}.${claims}`, `${value}.x`, `${value}.`, "", "x.y.z"]) assert.equal(await read(bad), null, bad);
   assert.equal(await read(value, env, NOW + 7 * 86400_000), null, "expired");
   assert.equal(await read(value, { ...env, SESSION_SECRET: "another" }), null, "another secret");
   assert.equal(await read(value, { ...env, PUBLIC_ORIGIN: "https://ship.example" }), null, "another site");
