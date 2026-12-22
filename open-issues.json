@@ -1,5 +1,5 @@
 {
-  "at": "2026-12-21T21:57:19.863Z",
+  "at": "2026-12-22T00:46:02.831Z",
   "repos": [
     {
       "repo": "flisk-sh/code",
@@ -1100,7 +1100,7 @@
     {
       "repo": "flisk-sh/chat",
       "branch": "main",
-      "open": 135,
+      "open": 130,
       "taken": 0,
       "hunts": [],
       "queue": [
@@ -1203,25 +1203,6 @@
             "accessibility",
             "a11y",
             "keyboard"
-          ],
-          "priority": 2,
-          "author": "odykyi",
-          "created": "2026-12-01"
-        },
-        {
-          "number": 715,
-          "title": "Locale pages /ja/ /zh/ /hi/ leave UI strings and aria names in English: hi has 11 English control names, ja/zh show 'Quick' at 375px",
-          "labels": [
-            "bug",
-            "good first issue",
-            "area: frontend",
-            "priority: P2",
-            "user-experience",
-            "tests",
-            "accessibility",
-            "a11y",
-            "i18n",
-            "area: i18n"
           ],
           "priority": 2,
           "author": "odykyi",
@@ -1485,6 +1466,25 @@
           "title": "fix(sites): wedding invitation publishes a programme with times the user never gave (6:00 pm, 7:30 pm) and the answer claims a dress-code note that is not on the page",
           "labels": [
             "bug",
+            "priority: P2",
+            "quality",
+            "user-experience",
+            "tests",
+            "consistency",
+            "area: pages",
+            "i18n",
+            "area: sites"
+          ],
+          "priority": 2,
+          "author": "odykyi",
+          "created": "2026-12-04"
+        },
+        {
+          "number": 841,
+          "title": "fix(sites): bakery menu shows cake prices the owner never gave (£14, £16; the stated £12 is missing) with no placeholder or warning",
+          "labels": [
+            "bug",
+            "documentation",
             "priority: P2",
             "quality",
             "user-experience",
