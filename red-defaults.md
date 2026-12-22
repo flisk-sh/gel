@@ -1,11 +1,12 @@
-# Red default branches (2026-12-22 20:41 UTC)
+# Red default branches (2026-12-22 21:28 UTC)
 
-32 fixed, 7 still red.
+33 fixed, 6 still red.
 
 ## Fixed
 
 | Repository | Was failing | Red since | Fixed | Pull request |
 |---|---|---|---|---|
+| flisk-sh/run-my-agents | SonarCloud Code Analysis, Mac app compiles (cancelled), release-gate / Release gate | 2026-12-22 00:22 | 2026-12-22 21:28 | https://github.com/flisk-sh/run-my-agents/pull/513 |
 | flisk-sh/business | deploy / Deploy | 2026-12-22 16:16 | 2026-12-22 20:41 | https://github.com/flisk-sh/business/pull/1 |
 | flisk-sh/bot | test | 2026-12-22 14:39 | 2026-12-22 16:16 | https://github.com/flisk-sh/bot/pull/68 |
 | flisk-sh/fleet | Test | 2026-12-22 14:39 | 2026-12-22 16:16 | https://github.com/flisk-sh/fleet/pull/253 |
@@ -44,7 +45,6 @@
 | Repository | Failing | Red since |
 |---|---|---|
 | flisk-sh/scoop-bucket | publish | 2026-12-21 20:42 |
-| flisk-sh/run-my-agents | SonarCloud Code Analysis, Mac app compiles (cancelled), release-gate / Release gate | 2026-12-22 00:22 |
 | flisk-sh/learn | SonarCloud Code Analysis | 2026-12-22 11:23 |
 | flisk-sh/fliskos | Mac app (cancelled) | 2026-12-22 13:41 |
 | flisk-sh/gel | endowment | 2026-12-22 13:41 |
