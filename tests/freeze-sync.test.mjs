@@ -25,6 +25,9 @@ test("a lockfile that is behind package.json is not frozen", () => {
 test("the autofix's own branch is not asked for a test", () => {
   const changes = [{ status: "M", file: "src/a.ts" }];
   assert.equal(run({ changes, cfg: {}, ctx: { prHead: "gel/fix-html-sanitization" } }).pass, true);
+  // a pin bump brings new copies of GEL's shared files, and only that exact branch
+  assert.equal(run({ changes, cfg: {}, ctx: { prHead: "gel/bump-pin" } }).pass, true);
+  assert.equal(run({ changes, cfg: {}, ctx: { prHead: "gel/bump-pin-mine" } }).pass, false);
   assert.equal(run({ changes, cfg: {}, ctx: { prHead: "feature/x" } }).pass, false);
   assert.equal(run({ changes, cfg: {} }).pass, false);
 });
