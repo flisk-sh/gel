@@ -24,6 +24,8 @@ A `Code alerts` workflow runs after the nightly autofix, most severe alerts firs
   They use a `gel/fix-*` branch, which `tests-with-change` already exempts: the repository's own tests judge a local rewrite.
 - **Every other rule** gets a draft pull request. The merge job leaves drafts alone, so a change in behaviour is looked at first.
   Its `gel/alert-*` branch is not exempt from `tests-with-change`: new behaviour needs a test before it can merge.
+- A draft whose repository checks fail is closed by the next run. A fix closed without a merge, by the job or a person, is not opened
+  again. (First run, 2026-12-22: five of eight drafts failed their repository's own tests or lint.)
 - Each run prints the open alerts of the whole org by severity, and how many are covered. "0 opened" is never the only line.
 - Its public text names an alert by number only, never what is wrong or where.
 

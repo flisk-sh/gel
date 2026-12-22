@@ -7,7 +7,7 @@ import { execFileSync } from "node:child_process";
 import { appendFileSync } from "node:fs";
 import { budget, isPaused } from "../lib/brakes.mjs";
 import { CO_AUTHOR } from "../lib/credit.mjs";
-import { editsFlagged, fixable, groups, holdMerge, isAlertBranch, overview, refuse, scannedClean } from "../lib/fix-alerts.mjs";
+import { editsFlagged, fixable, groups, holdMerge, isAlertBranch, overview, refuse, rejectedDraft, scannedClean, turnedDown } from "../lib/fix-alerts.mjs";
 import { readinessLines } from "../lib/pr-body.mjs";
 
 const args = process.argv.slice(2);
@@ -40,6 +40,14 @@ const work = groups(can).filter((g) => !ONLY || g.repo === ONLY);
 const FIELDS = "url,number,isDraft,reviewDecision,mergeStateStatus,statusCheckRollup,headRefOid,headRefName,potentialMergeCommit";
 const openPrs = (repo) => json("pr", "list", "-R", repo, "--state", "open", "--limit", "100", "--json", FIELDS).filter((p) => isAlertBranch(p.headRefName));
 const open = new Map([...new Set(work.map((g) => g.repo))].flatMap((repo) => openPrs(repo).map((p) => [`${repo} ${p.headRefName}`, p])));
+for (const [key, p] of open) {
+  if (dry || !p.isDraft) continue;
+  try {
+    if (!rejectedDraft(json("pr", "view", p.url, "--json", "isDraft,commits,statusCheckRollup"))) continue;
+    gh("pr", "close", p.url, "--delete-branch", "--comment", "Closed by GEL: this repository's own checks reject the generated fix. GEL does not open it again. The alert stays open for a rule, a person or a dismissal.");
+    open.delete(key); log(`- closed ${p.url}: the repository's checks reject the fix`);
+  } catch (e) { log(`- ${p.url}: ${why(e)}`); }
+}
 const { allow } = budget({ max: Number(opt("max", 10)), wip: Number(opt("wip", 20)), open: open.size });
 log(`${work.length} repository and rule pairs, ${open.size} pull requests open, may open ${allow} more.\n`);
 
@@ -97,6 +105,7 @@ for (const g of work) {
   const key = `${g.repo} ${g.branch}`;
   if (open.has(key)) continue;
   if (opened >= allow || Date.now() > DEADLINE) { log(`- ${g.repo}: ${g.alerts.length} alert(s) wait for the next run`); continue; }
+  if (turnedDown(g, json("pr", "list", "-R", g.repo, "--head", g.branch, "--state", "closed", "--json", "title,mergedAt"))) { log(`- ${g.repo}: ${g.alerts.length} alert(s) left, a fix was turned down before`); continue; }
   if (dry) { log(`- ${g.repo}: would ask for ${g.alerts.length} fix(es), ${g.safe ? "merges itself" : "draft"}`); opened++; continue; }
   try {
     const left = await openFix(g);
