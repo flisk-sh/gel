@@ -41,7 +41,7 @@ What pushed each day over, against the average of Dec 18 to 20 (45,717):
   sites. The table shows only the one Worker each crawler hit hardest, so it understates them.
 - The connector part is Claude asking "who are you, which tools?" when it connects. Until Dec 17 a Worker answered each time. On
   Dec 21 a deploy left out the files that answer it. These are real users of the connectors, so they are never blocked.
-- **Why bots come at all:** they do not target the plan. In 24 hours the same six configuration file names were asked for on 42 to 46
+- **Why bots come at all:** they do not target the plan. In 24 hours the same six configuration file names were asked for on 34 to 46
   of our hosts each, about 10,200 times, all "not found". That is a scan for leaked secrets, repeated on every host name it finds.
   Many hosts that each run code turn one scan into thousands of requests. Links that never end (filters, phrases) do the same.
 - **Why it kept coming back:** each fix looked at one Worker and one bot, and called it solved after a quiet hour.
