@@ -19,7 +19,7 @@ Does a guard already cover it? `sri-integrity` (SonarCloud S5725) asks for an `i
 3. **Fontshare is not self-hosted.** The ITF Free Font License, version 2.0 (read 2026-12-22 at fontshare.com/licenses/itf-ffl), allows self-hosting for our own sites (section 01) but section 02 forbids distribution through "any ... repository ... publicly accessible servers" and any change to the files, subsetting and format conversion included. A font file committed to a public repo is such a copy, and most of our repos are public. The fixer stops for Fontshare and says so. Fontshare also offers some OFL families; GEL cannot tell from the CSS address which, so it does not guess. For flisk.sh the owner chooses: replace Satoshi with an OFL font, ask Indian Type Foundry for written permission, or list `api.fontshare.com` in `third_party_hosts.allow` with that reason.
 4. **Downloads are bounded.** Only https and a short list of hosts, 5 MB a file, 150 downloads a repo, and a redirect to another host is refused.
 
-## Considered options
+## Alternatives
 
 - **Extend `sri-integrity`.** Rejected: it exists to accept a load with a hash. Asking it for "no load" would change what a SonarCloud mirror means.
 - **A build step in each repo that downloads fonts.** Rejected: 20 repos with 20 scripts; the fixer is one file, and files in the repo are reviewed and carry their licence.
