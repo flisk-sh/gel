@@ -1,11 +1,12 @@
-# Red default branches (2026-12-22 01:04 UTC)
+# Red default branches (2026-12-22 02:47 UTC)
 
-28 fixed, 5 still red.
+29 fixed, 4 still red.
 
 ## Fixed
 
 | Repository | Was failing | Red since | Fixed | Pull request |
 |---|---|---|---|---|
+| flisk-sh/pages | CI passed, Browser E2E | 2026-12-22 00:22 | 2026-12-22 02:47 | https://github.com/flisk-sh/pages/pull/374 |
 | flisk-sh/live-preview | first-run | 2026-12-21 23:51 | 2026-12-22 01:04 | https://github.com/flisk-sh/live-preview/pull/36 |
 | flisk-sh/website | build | 2026-12-21 23:51 | 2026-12-22 00:22 | https://github.com/flisk-sh/website/pull/352 |
 | flisk-sh/fleet | SonarCloud Code Analysis, gel / GEL guards, Test | 2026-12-21 22:22 | 2026-12-21 23:51 | https://github.com/flisk-sh/fleet/pull/239 |
@@ -42,5 +43,4 @@
 | flisk-sh/gel | bump | 2026-12-20 22:37 |
 | flisk-sh/releases | notify | 2026-12-21 20:42 |
 | flisk-sh/scoop-bucket | publish | 2026-12-21 20:42 |
-| flisk-sh/pages | CI passed, Browser E2E | 2026-12-22 00:22 |
 | flisk-sh/run-my-agents | SonarCloud Code Analysis | 2026-12-22 00:22 |
