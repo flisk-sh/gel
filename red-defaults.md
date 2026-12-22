@@ -1,16 +1,18 @@
-# Red default branches (2026-12-22 08:03 UTC)
+# Red default branches (2026-12-22 11:23 UTC)
 
-29 fixed, 6 still red.
+31 fixed, 5 still red.
 
 ## Fixed
 
 | Repository | Was failing | Red since | Fixed | Pull request |
 |---|---|---|---|---|
+| flisk-sh/gel | bump | 2026-12-20 22:37 | 2026-12-22 11:23 | https://github.com/flisk-sh/gel/pull/502 |
+| flisk-sh/releases | notify | 2026-12-21 20:42 | 2026-12-22 11:23 | https://github.com/flisk-sh/releases/pull/22 |
+| flisk-sh/console | deploy / Deploy | 2026-12-22 08:03 | 2026-12-22 11:23 | - |
 | flisk-sh/pages | CI passed, Browser E2E | 2026-12-22 00:22 | 2026-12-22 02:47 | https://github.com/flisk-sh/pages/pull/374 |
 | flisk-sh/live-preview | first-run | 2026-12-21 23:51 | 2026-12-22 01:04 | https://github.com/flisk-sh/live-preview/pull/36 |
 | flisk-sh/website | build | 2026-12-21 23:51 | 2026-12-22 00:22 | https://github.com/flisk-sh/website/pull/352 |
 | flisk-sh/fleet | SonarCloud Code Analysis, gel / GEL guards, Test | 2026-12-21 22:22 | 2026-12-21 23:51 | https://github.com/flisk-sh/fleet/pull/239 |
-| flisk-sh/flisk-cli | gel / GEL guards | 2026-12-21 18:18 | 2026-12-21 23:51 | https://github.com/flisk-sh/flisk-cli/pull/1182 |
 | flisk-sh/homebrew-tap | test (macos-latest) (cancelled) | 2026-12-21 20:42 | 2026-12-21 23:51 | https://github.com/flisk-sh/homebrew-tap/pull/11 |
 | flisk-sh/demos | live (cancelled), SonarCloud Code Analysis (cancelled) | 2026-12-21 21:22 | 2026-12-21 23:51 | https://github.com/flisk-sh/demos/pull/49 |
 | flisk-sh/code | SonarCloud Code Analysis, lint | 2026-12-20 22:15 | 2026-12-21 17:31 | https://github.com/flisk-sh/code/pull/605 |
@@ -40,9 +42,8 @@
 
 | Repository | Failing | Red since |
 |---|---|---|
-| flisk-sh/gel | bump | 2026-12-20 22:37 |
-| flisk-sh/releases | notify | 2026-12-21 20:42 |
 | flisk-sh/scoop-bucket | publish | 2026-12-21 20:42 |
 | flisk-sh/run-my-agents | SonarCloud Code Analysis | 2026-12-22 00:22 |
 | flisk-sh/maps | Build places | 2026-12-22 08:03 |
-| flisk-sh/console | deploy / Deploy | 2026-12-22 08:03 |
+| flisk-sh/flisk-cli | PR bot (cancelled) | 2026-12-22 11:23 |
+| flisk-sh/learn | SonarCloud Code Analysis | 2026-12-22 11:23 |
