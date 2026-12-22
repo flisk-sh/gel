@@ -1,6 +1,30 @@
 {
-  "at": "2026-12-22T06:37:55.500Z",
+  "at": "2026-12-22T08:03:17.190Z",
   "red": [
+    {
+      "repo": "flisk-sh/scoop-bucket",
+      "branch": "main",
+      "private": false,
+      "failing": [
+        "publish"
+      ]
+    },
+    {
+      "repo": "flisk-sh/maps",
+      "branch": "main",
+      "private": false,
+      "failing": [
+        "Build places"
+      ]
+    },
+    {
+      "repo": "flisk-sh/console",
+      "branch": "main",
+      "private": false,
+      "failing": [
+        "deploy / Deploy"
+      ]
+    },
     {
       "repo": "flisk-sh/releases",
       "branch": "main",
@@ -15,14 +39,6 @@
       "private": false,
       "failing": [
         "SonarCloud Code Analysis"
-      ]
-    },
-    {
-      "repo": "flisk-sh/scoop-bucket",
-      "branch": "main",
-      "private": false,
-      "failing": [
-        "publish"
       ]
     }
   ],
@@ -291,6 +307,18 @@
       ],
       "fixedAt": "2026-12-22T01:04:54.544Z",
       "pr": "https://github.com/flisk-sh/live-preview/pull/36"
+    },
+    "flisk-sh/maps": {
+      "since": "2026-12-22T08:03:17.190Z",
+      "failing": [
+        "Build places"
+      ]
+    },
+    "flisk-sh/console": {
+      "since": "2026-12-22T08:03:17.190Z",
+      "failing": [
+        "deploy / Deploy"
+      ]
     }
   }
 }
