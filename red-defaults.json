@@ -1,6 +1,14 @@
 {
-  "at": "2026-12-22T11:23:55.191Z",
+  "at": "2026-12-22T12:39:29.430Z",
   "red": [
+    {
+      "repo": "flisk-sh/run-my-agents",
+      "branch": "main",
+      "private": false,
+      "failing": [
+        "SonarCloud Code Analysis"
+      ]
+    },
     {
       "repo": "flisk-sh/scoop-bucket",
       "branch": "main",
@@ -18,27 +26,11 @@
       ]
     },
     {
-      "repo": "flisk-sh/flisk-cli",
-      "branch": "main",
-      "private": false,
-      "failing": [
-        "PR bot (cancelled)"
-      ]
-    },
-    {
       "repo": "flisk-sh/maps",
       "branch": "main",
       "private": false,
       "failing": [
         "Build places"
-      ]
-    },
-    {
-      "repo": "flisk-sh/run-my-agents",
-      "branch": "main",
-      "private": false,
-      "failing": [
-        "SonarCloud Code Analysis"
       ]
     }
   ],
@@ -261,7 +253,9 @@
       "since": "2026-12-22T11:23:55.191Z",
       "failing": [
         "PR bot (cancelled)"
-      ]
+      ],
+      "fixedAt": "2026-12-22T12:39:29.430Z",
+      "pr": "https://github.com/flisk-sh/flisk-cli/pull/1185"
     },
     "flisk-sh/releases": {
       "since": "2026-12-21T20:42:07.846Z",
