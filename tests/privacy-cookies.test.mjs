@@ -64,7 +64,7 @@ test("a default age and an age an importing file passes are both listed", () => 
 test("a lifetime the code does not show is not guessed", () => {
   const facts = factsOf({ "src/a.js": "h.append('set-cookie', `a_sess=${v}; Path=/; Max-Age=${env.TTL}`);\nh.append('set-cookie', `b_sess=${v}; Path=/; Max-Age=3600`);\n" });
   assert.deepEqual(facts.lifetimes, { b_sess: ["1 hour"] });
-  assert.match(render(facts), /`a_sess`: lifetime not found in the code\n- `b_sess`: kept for 1 hour\n/);
+  assert.match(render(facts), /`a_sess`: GEL could not read how long it is kept\n- `b_sess`: kept for 1 hour\n/);
 });
 
 test("a long generated line is read in linear time", () => {
@@ -93,7 +93,7 @@ test("a cookie named like an object method is an ordinary cookie", () => {
   const facts = factsOf({ "src/a.js": "h('constructor=1; Path=/; Max-Age=60');\nh(`toString=1; Path=/; Max-Age=${env.X}`);\nh('__proto__=1; Path=/; Max-Age=1');\n" });
   const page = render(facts);
   assert.match(page, /`constructor`: kept for 60 seconds/);
-  assert.match(page, /`toString`: lifetime not found in the code/);
+  assert.match(page, /`toString`: GEL could not read how long it is kept/);
   assert.match(page, /`__proto__`: kept for 1 second\n/);
 });
 

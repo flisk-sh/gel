@@ -21,25 +21,66 @@ const byName = (a, b) => a.localeCompare(b, "en");
 const uniq = (a) => [...new Set(a)].sort(byName);
 const NOISE_HOSTS = /(^|\.)(w3\.org|schema\.org|sitemaps\.org|example\.(com|org|net)|localhost|modelcontextprotocol\.io|json-schema\.org|cloudflare\.com|ogp\.me)$/i;
 
-// Tables and columns from the SQL migrations (D1): CREATE TABLE and ALTER TABLE ... ADD COLUMN.
-function tablesOf(sqlFiles, read) {
-  const t = {};
-  for (const f of sqlFiles) {
-    const sql = (read(f) ?? "").replace(/--[^\n]*/g, " ").replace(/\/\*[\s\S]*?\*\//g, " ");
-    for (const m of sql.matchAll(/CREATE\s+TABLE\s+(?:IF\s+NOT\s+EXISTS\s+)?[`"']?(\w+)[`"']?\s*\(/gi)) {
+// Tables and columns (D1): CREATE TABLE and ALTER TABLE ... ADD COLUMN, from any .sql file and from SQL held in code.
+// Hostile text is expected: names live in a Map (a table called `toString` or `__proto__` is a name, not a property), and every scan reads
+// at most SQL_LOOK characters after a match, so a huge or unbalanced file costs little.
+const FILE_LOOK = 1_000_000, SQL_LOOK = 20_000, MAX_TABLES = 200;
+const SQL_FILE = /\.sql$/i;
+const IGNORED_COLUMN = /^(PRIMARY|UNIQUE|FOREIGN|CHECK|CONSTRAINT|KEY|INDEX)$/i;
+function tablesOf(sources) {
+  const t = new Map();
+  const put = (table, cols) => { if (t.size < MAX_TABLES || t.has(table)) t.set(table, [...(t.get(table) ?? []), ...cols]); };
+  for (const raw of sources) {
+    const sql = raw.replace(/--[^\n]*/g, " ").replace(/\/\*[\s\S]*?\*\//g, " ");
+    for (const m of sql.matchAll(/CREATE\s+TABLE\s+(?:IF\s+NOT\s+EXISTS\s+)?[`"'[]?(\w+)[`"'\]]?\s*\(/gi)) {
       let depth = 1, i = m.index + m[0].length, cur = "";
-      const parts = [];
-      for (; i < sql.length && depth > 0; i++) {
+      const stop = Math.min(sql.length, i + SQL_LOOK), parts = [];
+      for (; i < stop && depth > 0; i++) {
         const c = sql[i];
         if (c === "(") depth++; else if (c === ")") { depth--; if (depth === 0) break; }
         if (c === "," && depth === 1) { parts.push(cur); cur = ""; } else cur += c;
       }
       parts.push(cur);
-      t[m[1]] = [...(t[m[1]] ?? []), ...parts.map((p) => /^\s*[`"']?(\w+)[`"']?/.exec(p)?.[1]).filter((c) => c && !/^(PRIMARY|UNIQUE|FOREIGN|CHECK|CONSTRAINT|KEY)$/i.test(c))];
+      put(m[1], parts.map((p) => /^\s*[`"'[]?(\w+)/.exec(p)?.[1]).filter((c) => c && !IGNORED_COLUMN.test(c)));
     }
-    for (const m of sql.matchAll(/ALTER\s+TABLE\s+[`"']?(\w+)[`"']?\s+ADD\s+(?:COLUMN\s+)?[`"']?(\w+)[`"']?/gi)) t[m[1]] = [...(t[m[1]] ?? []), m[2]];
+    for (const m of sql.matchAll(/ALTER\s+TABLE\s+[`"']?(\w+)[`"']?\s+ADD\s+(?:COLUMN\s+)?[`"']?(\w+)[`"']?/gi)) put(m[1], [m[2]]);
   }
-  return Object.fromEntries(Object.keys(t).sort(byName).map((k) => [k, uniq(t[k])]));
+  return Object.fromEntries([...t.keys()].sort(byName).map((k) => [k, uniq(t.get(k))]));
+}
+
+// Bindings in wrangler.toml / .json / .jsonc: D1 databases, KV namespaces, R2 buckets, Durable Objects, queues. Names only, no ids.
+function bindingsOf(wrangler) {
+  const out = { d1: [], kv: [], r2: [], durableObjects: [], queues: [] };
+  const toml = (table) => [...wrangler.matchAll(new RegExp(`\\[\\[${table}\\]\\]([^\\[]{0,2000})`, "g"))].map((m) => /\b(?:binding|name)\s*=\s*"([\w-]+)"/.exec(m[1])?.[1]);
+  // the text of the JSON array or object that follows "key", up to its closing bracket (at most 3000 characters)
+  const block = (key) => { const at = wrangler.indexOf(`"${key}"`); if (at < 0) return ""; let depth = 0, i = wrangler.indexOf(":", at) + 1; const from = i; for (; i < Math.min(wrangler.length, from + 3000); i++) { const c = wrangler[i]; if (c === "[" || c === "{") depth++; else if (c === "]" || c === "}") { depth--; if (depth <= 0) break; } } return wrangler.slice(from, i); };
+  const json = (key) => [...block(key).matchAll(/"(?:binding|name)"\s*:\s*"([\w-]+)"/g)].map((m) => m[1]);
+  const pick = (a, b) => uniq([...toml(a), ...json(b)].filter(Boolean));
+  out.d1 = pick("d1_databases", "d1_databases");
+  out.kv = pick("kv_namespaces", "kv_namespaces");
+  out.r2 = pick("r2_buckets", "r2_buckets");
+  out.queues = uniq([...wrangler.matchAll(/\[\[queues\.producers\]\]([^\[]{0,500})/g)].map((m) => /\b(?:binding|queue)\s*=\s*"([\w-]+)"/.exec(m[1])?.[1]).filter(Boolean));
+  const dos = [...wrangler.matchAll(/\[\[durable_objects\.bindings\]\]([^\[]{0,500})/g)].map((m) => /\bname\s*=\s*"([\w-]+)"/.exec(m[1])?.[1]);
+  for (const m of block("durable_objects").matchAll(/"name"\s*:\s*"([\w-]+)"/g)) dos.push(m[1]);
+  out.durableObjects = uniq(dos.filter(Boolean));
+  return out;
+}
+
+// Keys a page keeps in the browser: localStorage / sessionStorage (setItem or property or index), and IndexedDB databases.
+function browserStorageOf(texts) {
+  const found = { localStorage: new Set(), sessionStorage: new Set(), indexedDB: new Set() };
+  for (const text of texts) {
+    for (const m of text.matchAll(/\b(localStorage|sessionStorage)\s*\.\s*setItem\(\s*['"`]([\w.:-]{1,80})['"`]/g)) found[m[1]].add(m[2]);
+    for (const m of text.matchAll(/\b(localStorage|sessionStorage)\s*\[\s*['"`]([\w.:-]{1,80})['"`]\s*\]\s*=(?!=)/g)) found[m[1]].add(m[2]);
+    for (const m of text.matchAll(/\b(localStorage|sessionStorage)\.([A-Za-z_]\w{0,79})\s*=(?!=)/g)) found[m[1]].add(m[2]);
+    for (const m of text.matchAll(/\bindexedDB\s*\.\s*open\(\s*['"`]([\w.:-]{1,80})['"`]/g)) found.indexedDB.add(m[1]);
+    // a key held in a constant: localStorage.setItem(KEY, ...) with const KEY = 'name'
+    for (const m of text.matchAll(/\b(localStorage|sessionStorage)\s*\.\s*setItem\(\s*([A-Z_][A-Z0-9_]{1,40})\s*,/g)) {
+      const v = new RegExp(`\\b${m[2]}\\s*=\\s*['"\`]([\\w.:-]{1,80})['"\`]`).exec(text);
+      if (v) found[m[1]].add(v[1]);
+    }
+  }
+  return Object.fromEntries(Object.entries(found).map(([k, v]) => [k, uniq([...v])]));
 }
 
 // ---- Cookies: which names the code sets, and how long each one is kept. ----
@@ -198,12 +239,17 @@ function cookiesOf(texts) {
 // What the code does, as plain data. Only things found in the text; nothing is guessed.
 export function collectFacts(files, read) {
   const src = code(files);
-  const texts = src.map((f) => [f, read(f) ?? ""]);
+  const texts = src.map((f) => [f, (read(f) ?? "").slice(0, FILE_LOOK)]);
   const wr = files.filter((f) => /^wrangler\.(?:toml|jsonc?)$/.test(f)).map((f) => read(f) ?? "").join("\n");
   const all = texts.map(([, t]) => t).join("\n") + "\n" + wr;
 
-  const sql = files.filter((f) => /(^|\/)migrations\/.+\.sql$/.test(f)).sort();
-  const tables = tablesOf(sql, read);
+  // SQL: every .sql file (schema.sql, db/*.sql, migrations/) and SQL written in code. Each file is read up to FILE_LOOK characters.
+  const sql = files.filter((f) => SQL_FILE.test(f) && !isTest(f)).sort();
+  const sqlTexts = [...sql.map((f) => (read(f) ?? "").slice(0, FILE_LOOK)), ...texts.map(([, t]) => t).filter((t) => /CREATE\s+TABLE/i.test(t))];
+  const tables = tablesOf(sqlTexts);
+  const bindings = bindingsOf(wr);
+  const pages = files.filter((f) => /\.html?$/i.test(f) && !isTest(f)).map((f) => (read(f) ?? "").slice(0, FILE_LOOK));
+  const browserStorage = browserStorageOf([...texts.map(([, t]) => t), ...pages]);
 
   const { cookies, lifetimes } = cookiesOf(texts);
 
@@ -222,10 +268,20 @@ export function collectFacts(files, read) {
   for (const m of all.matchAll(/(?:^|[\s"'`>*/#])([A-Z][^.\n"'`{};=<>]{0,110}\bpublic\b[^.\n"'`{};=<>]{0,90})\./g)) if (/\b(events?|board|record|log|jobs?|profiles?|pages?)\b/i.test(m[1]) && !/\b(HTTP|GET|POST|class|interface|export)\b/.test(m[1])) said.push(`${m[1].trim()}.`);
   const publicText = uniq(said).slice(0, 4);
 
-  return { tables, cookies, lifetimes: cookies.length ? lifetimes : [], thirdParty, scripts, signIn, publicText };
+  return { tables, bindings, browserStorage, cookies, lifetimes: cookies.length ? lifetimes : [], thirdParty, scripts, signIn, publicText };
 }
 export const factsHash = (facts) => hash(JSON.stringify(facts));
 export const MARKER = /<!--\s*gel:privacy facts=([0-9a-f]{8})\s*-->/;
+
+// Is /privacy answered? A privacy/index.html in the assets folder of wrangler.toml (or public/), or a /privacy route in the code.
+const served = (files, read) => {
+  const dirs = new Set(["public"]);
+  for (const f of files.filter((x) => /^wrangler\.(?:toml|jsonc?)$/.test(x))) {
+    const d = /\bdirectory\s*[=:]\s*"([^"]+)"/.exec(read(f) ?? "")?.[1];
+    if (d) dirs.add(d.replace(/^\.\//, "").replace(/\/$/, ""));
+  }
+  return [...dirs].some((d) => files.includes(`${d}/privacy/index.html`)) || code(files).some((f) => /['"`]\/privacy(?:[-_]policy)?\/?['"`]/.test(read(f) ?? ""));
+};
 
 export function run({ files, read, cfg = {} }) {
   const c = cfg.privacy_page ?? cfg["privacy-page"] ?? {};
@@ -234,8 +290,10 @@ export function run({ files, read, cfg = {} }) {
   const page = files.find((f) => /^privacy\.md$/i.test(f)) ?? files.find((f) => /^docs\/privacy\.md$/i.test(f));
   if (page) {
     const m = MARKER.exec(read(page) ?? "");
-    if (!m || m[1] === factsHash(collectFacts(files, read))) return { pass: true, findings: [] };
-    return { pass: false, findings: [{ file: page, line: 1, message: "privacy-page: the generated privacy page is stale: the code's facts (tables, cookies, hosts) changed since it was written. Regenerate it (gel fix privacy-page)" }] };
+    if (m && m[1] !== factsHash(collectFacts(files, read))) return { pass: false, findings: [{ file: page, line: 1, message: "privacy-page: the generated privacy page is stale: the code's facts (tables, cookies, hosts) changed since it was written. Regenerate it (gel fix privacy-page)" }] };
+    // The page must also be served: a static page in a folder of wrangler assets, or a /privacy route in the code. The privacy-served batch producer adds the former.
+    if (m && /^privacy\.md$/i.test(page) && !served(files, read)) return { pass: false, findings: [{ file: page, line: 1, message: "privacy-page: PRIVACY.md is not served at /privacy: no <assets folder>/privacy/index.html and no /privacy route in the code. `gel fix privacy-page` and the org job \"privacy-served\" add the page; link /privacy from the footer" }] };
+    return { pass: true, findings: [] };
   }
   if (code(files).some((f) => /['"`]\/privacy(?:[-_]policy)?\/?['"`]/.test(read(f) ?? ""))) return { pass: true, findings: [] };
   return { pass: false, findings: [{ file: wr, line: 1, message: "privacy-page: a Worker that serves pages from code has no privacy page (no PRIVACY.md, no docs/privacy.md, no /privacy route). Add PRIVACY.md; gel fix privacy-page writes it from what the code does" }] };

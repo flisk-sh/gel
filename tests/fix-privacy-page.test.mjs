@@ -35,15 +35,18 @@ test("facts come only from the code: tables, cookies, lifetimes, hosts, sign-in,
   assert.deepEqual(f.publicText, ["Every move writes a public event."]);
 });
 
-test("the page is written from those facts, with 'Not found in the code.' for an empty section", () => {
+test("the page is written from those facts, with a plain 'could not read' for an empty section", () => {
   const empty = render({ tables: {}, cookies: [], lifetimes: [], thirdParty: [], scripts: [], signIn: null, publicText: [] }, { repo: "flisk-sh/x", date: "2026-12-20" });
-  assert.equal((empty.match(/Not found in the code\./g) ?? []).length, 5);
+  assert.equal((empty.match(/GEL found nothing here in the code it can read\./g) ?? []).length, 3);
+  assert.match(empty, /This does not mean nothing is stored/);
+  assert.match(empty, /This does not mean no cookie is set/);
+  assert.doesNotMatch(empty, /Not found in the code/);
   assert.match(empty, /Last generated: 2026-12-20/);
   assert.match(empty, /https:\/\/github\.com\/flisk-sh\/x\/issues/);
   const root = repo(JOBS);
   const f = collectFacts(walk(root), (x) => readFileSync(join(root, x), "utf8"));
   const page = render(f, { repo: "flisk-sh/jobs", date: "2026-12-20" });
-  for (const s of ["`agents`: created, id, key_hash, name, owner", "- `__Host-jobs_sess`: kept for 14 days", "- `__Host-jobs_state`: lifetime not found in the code", "traces.flisk.si", "login.flisk.si (GitHub)", "Every move writes a public event."]) assert.ok(page.includes(s), s);
+  for (const s of ["`agents`: created, id, key_hash, name, owner", "- `__Host-jobs_sess`: kept for 14 days", "- `__Host-jobs_state`: GEL could not read how long it is kept", "traces.flisk.si", "login.flisk.si (GitHub)", "Every move writes a public event."]) assert.ok(page.includes(s), s);
 });
 
 test("a Worker with no privacy page fails, the fixer writes PRIVACY.md, and then it passes", () => {
@@ -51,7 +54,7 @@ test("a Worker with no privacy page fails, the fixer writes PRIVACY.md, and then
   const before = scan(root);
   assert.equal(before.pass, false);
   const res = fixPrivacyPage(root, before.findings, { repo: "flisk-sh/jobs", date: "2026-12-20" });
-  assert.deepEqual(res.files, ["PRIVACY.md"]);
+  assert.deepEqual(res.files, ["PRIVACY.md", "wrangler.toml", "public/privacy/index.html"]); // and it is served at /privacy
   assert.equal(scan(root).pass, true);
   assert.ok(FIXERS["privacy-page"].allowed("PRIVACY.md") && !FIXERS["privacy-page"].allowed("src/a.ts"));
 });
@@ -73,7 +76,7 @@ test("when the facts change the page goes stale, and the fixer regenerates it", 
   assert.equal(stale.pass, false);
   assert.match(stale.findings[0].message, /stale/);
   const res = fixPrivacyPage(root, stale.findings, { repo: "flisk-sh/jobs", date: "2027-01-05" });
-  assert.deepEqual(res.files, ["PRIVACY.md"]);
+  assert.deepEqual(res.files, ["PRIVACY.md", "public/privacy/index.html"]);
   assert.match(readFileSync(join(root, "PRIVACY.md"), "utf8"), /jobs`: id, price, title[\s\S]*Last generated: 2027-01-05/);
   assert.equal(scan(root).pass, true);
 });
