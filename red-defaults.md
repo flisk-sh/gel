@@ -1,16 +1,16 @@
-# Red default branches (2026-12-21 23:51 UTC)
+# Red default branches (2026-12-22 00:22 UTC)
 
-28 fixed, 5 still red.
+27 fixed, 6 still red.
 
 ## Fixed
 
 | Repository | Was failing | Red since | Fixed | Pull request |
 |---|---|---|---|---|
+| flisk-sh/website | build | 2026-12-21 23:51 | 2026-12-22 00:22 | https://github.com/flisk-sh/website/pull/352 |
 | flisk-sh/fleet | SonarCloud Code Analysis, gel / GEL guards, Test | 2026-12-21 22:22 | 2026-12-21 23:51 | https://github.com/flisk-sh/fleet/pull/239 |
 | flisk-sh/flisk-cli | gel / GEL guards | 2026-12-21 18:18 | 2026-12-21 23:51 | https://github.com/flisk-sh/flisk-cli/pull/1182 |
 | flisk-sh/homebrew-tap | test (macos-latest) (cancelled) | 2026-12-21 20:42 | 2026-12-21 23:51 | https://github.com/flisk-sh/homebrew-tap/pull/11 |
 | flisk-sh/demos | live (cancelled), SonarCloud Code Analysis (cancelled) | 2026-12-21 21:22 | 2026-12-21 23:51 | https://github.com/flisk-sh/demos/pull/49 |
-| flisk-sh/run-my-agents | Mac app compiles (cancelled) | 2026-12-21 18:18 | 2026-12-21 20:42 | https://github.com/flisk-sh/run-my-agents/pull/507 |
 | flisk-sh/code | SonarCloud Code Analysis, lint | 2026-12-20 22:15 | 2026-12-21 17:31 | https://github.com/flisk-sh/code/pull/605 |
 | flisk-sh/studio | deploy / Deploy, test | 2026-12-21 16:24 | 2026-12-21 17:31 | https://github.com/flisk-sh/studio/pull/83 |
 | flisk-sh/chat | measure / Measure north star | 2026-12-21 13:21 | 2026-12-21 14:32 | https://github.com/flisk-sh/chat/pull/1068 |
@@ -19,7 +19,6 @@
 | flisk-sh/flisk-tools | SonarCloud Code Analysis | 2026-12-20 22:15 | 2026-12-21 12:28 | https://github.com/flisk-sh/flisk-tools/pull/147 |
 | flisk-sh/host | SonarCloud Code Analysis | 2026-12-20 22:15 | 2026-12-21 12:28 | https://github.com/flisk-sh/host/pull/169 |
 | flisk-sh/fliskos | Mac app (cancelled) | 2026-12-21 09:59 | 2026-12-21 11:23 | https://github.com/flisk-sh/fliskos/pull/242 |
-| flisk-sh/pages | SonarCloud Code Analysis | 2026-12-20 22:15 | 2026-12-21 07:28 | https://github.com/flisk-sh/pages/pull/371 |
 | flisk-sh/cogito | SonarCloud Code Analysis | 2026-12-20 22:15 | 2026-12-21 07:28 | https://github.com/flisk-sh/cogito/pull/21 |
 | flisk-sh/connectors | SonarCloud Code Analysis | 2026-12-20 22:15 | 2026-12-21 07:28 | https://github.com/flisk-sh/connectors/pull/332 |
 | flisk-sh/videos | SonarCloud Code Analysis | 2026-12-20 22:15 | 2026-12-21 07:28 | https://github.com/flisk-sh/videos/pull/25 |
@@ -42,5 +41,6 @@
 | flisk-sh/gel | merge | 2026-12-20 22:37 |
 | flisk-sh/releases | notify | 2026-12-21 20:42 |
 | flisk-sh/scoop-bucket | publish | 2026-12-21 20:42 |
-| flisk-sh/website | build | 2026-12-21 23:51 |
 | flisk-sh/live-preview | first-run | 2026-12-21 23:51 |
+| flisk-sh/pages | CI passed, Browser E2E | 2026-12-22 00:22 |
+| flisk-sh/run-my-agents | SonarCloud Code Analysis | 2026-12-22 00:22 |
