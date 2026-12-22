@@ -146,6 +146,9 @@ async function fixMcpServer(root) {
   process.exit(better ? 0 : 1);
 }
 
+// process.exit() drops what a pipe has not taken yet: the report of a large repo was cut at 64 KB and the loop read nothing
+const printJson = (v) => new Promise((done) => process.stdout.write(`${JSON.stringify(v)}\n`, done));
+
 async function fix() {
   const what = args[1];
   if (!isFixer(what)) { console.log(`usage: gel fix ${FIXER_NAMES.join("|")} [--root .] [--repo owner/name] [--max-files 15] [--json]`); process.exit(2); }
@@ -178,7 +181,7 @@ async function fix() {
   const outside = outsideOf(what, res.files);
   const better = (after[what]?.count ?? 0) < (before[what]?.count ?? 0) && !worse.length && !outside.length;
   const report = { fixer: what, better, before: counts(before), after: counts(after), worse, outside, files: res.files, pinned: res.pinned, fixed: res.fixed ?? res.pinned, unresolved: res.unresolved };
-  if (args.includes("--json")) console.log(JSON.stringify(report));
+  if (args.includes("--json")) await printJson(report);
   else {
     console.log(`${what}: ${before[what]?.count ?? 0} -> ${after[what]?.count ?? 0} findings, ${res.pinned} ${what === "crawl-trap" || what === "directory-policy" || what === "privacy-page" ? "closed" : CODESCAN.includes(what) ? "fixed" : what === "workflow-job-permissions" ? "moved" : what === "workflow-checkout-safety" ? "made safe" : "pinned"} in ${res.files.length} files${better ? "" : " (not better: do not open a PR)"}`);
     if (worse.length) console.log(`worse: ${worse.join(", ")}`);
