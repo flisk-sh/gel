@@ -836,6 +836,17 @@
   "ok": true
  },
  {
+  "guard": "third-party-hosts",
+  "cases": 8,
+  "good": 3,
+  "bad": 5,
+  "recall": 1,
+  "precision": 1,
+  "falseBlocks": 0,
+  "wrong": [],
+  "ok": true
+ },
+ {
   "guard": "shared-ci",
   "cases": 13,
   "good": 6,

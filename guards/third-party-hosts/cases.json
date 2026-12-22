@@ -1,0 +1,59 @@
+[
+ {
+  "name": "google fonts link",
+  "label": "bad",
+  "files": {
+   "index.html": "<head><link rel=\"stylesheet\" href=\"https://fonts.googleapis.com/css2?family=Inter&display=swap\"></head>"
+  }
+ },
+ {
+  "name": "preconnect to gstatic",
+  "label": "bad",
+  "files": {
+   "public/index.html": "<link rel=\"preconnect\" href=\"https://fonts.gstatic.com\" crossorigin>"
+  }
+ },
+ {
+  "name": "unpkg script",
+  "label": "bad",
+  "files": {
+   "index.html": "<script src=\"https://unpkg.com/maplibre-gl@5.6.0/dist/maplibre-gl.js\"></script>"
+  }
+ },
+ {
+  "name": "css import and font url",
+  "label": "bad",
+  "files": {
+   "site/a.css": "@import url('https://fonts.googleapis.com/css?family=X');\n@font-face{src:url(https://cdn.acme.dev/x.woff2)}"
+  }
+ },
+ {
+  "name": "page held in a worker string",
+  "label": "bad",
+  "files": {
+   "src/index.js": "export const page = `<link rel=\"stylesheet\" href=\"https://cdnjs.cloudflare.com/ajax/libs/x/1/x.css\">`;"
+  }
+ },
+ {
+  "name": "own hosts and relative links",
+  "label": "good",
+  "files": {
+   "index.html": "<link rel=\"stylesheet\" href=\"/fonts/a.css\"><script src=\"https://analytics.flisk.si/a.js\"></script><link rel=\"canonical\" href=\"https://example.com/\">"
+  }
+ },
+ {
+  "name": "a plain link to another site",
+  "label": "good",
+  "files": {
+   "index.html": "<a href=\"https://github.com/x\">x</a><link rel=\"alternate\" href=\"https://other.dev/feed\">"
+  }
+ },
+ {
+  "name": "test and vendor files are not served",
+  "label": "good",
+  "files": {
+   "tests/a.html": "<script src=\"https://unpkg.com/x\"></script>",
+   "vendor/b.html": "<script src=\"https://unpkg.com/x\"></script>"
+  }
+ }
+]

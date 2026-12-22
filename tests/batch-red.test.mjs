@@ -47,5 +47,5 @@ test(`a producer leaves after ${OUT_AFTER} different red heads with it, never on
 
 test("a producer that left is not planned again for that repo, even with its commit still on the branch", () => {
   const picked = pickProducers(PRODUCERS, { now: new Date("2026-12-22T07:00:00Z"), skip: ["safe-deploy"], headlines: ["ci(gel): roll a deploy back by itself when it breaks the site"] });
-  assert.deepEqual(picked.map((p) => p.name), ["pin", "ci-trim", "deploy-event", "deploy-workflow", "codeowners", "mcp-probe", "dependabot-alerts", "icons"]);
+  assert.deepEqual(picked.map((p) => p.name), ["pin", "ci-trim", "deploy-event", "deploy-workflow", "codeowners", "mcp-probe", "dependabot-alerts", "icons", "third-party-hosts"]);
 });

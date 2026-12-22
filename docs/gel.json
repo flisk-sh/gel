@@ -17,6 +17,7 @@
     "docker-env-secret": "report",
     "public-tmp-dir": "report",
     "sri-integrity": "report",
+    "third-party-hosts": "report",
     "docker-pip-binary": "report",
     "workflow-pipe-to-shell": "report",
     "vite-client-types": "report",

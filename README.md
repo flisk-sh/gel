@@ -139,6 +139,7 @@ Planted defects are ones the bench inserted itself, so "caught" measures recall 
 | `shell-install-scripts`, `hardcoded-ip` | two more SonarCloud findings: a shell script that installs without `--ignore-scripts` (S6505), and an IP address written into the code (S1313) |
 | `cleartext-url`, `insecure-random` | two more SonarCloud findings: an `http://` URL in code or a workflow (S5332), and `Math.random()` in source (S2245) |
 | `docker-env-secret`, `public-tmp-dir`, `sri-integrity` | three more SonarCloud findings: a secret in a Dockerfile `ENV`/`ARG` (S6472), a fixed path in the shared temp directory (S5443), and a remote script or stylesheet with no `integrity` hash (S5725) |
+| `third-party-hosts` | a served page loads a font, stylesheet or script from another company's host, which gets each visitor's address just to draw the page. Reports; `gel fix third-party-hosts` serves them from our own host |
 | `docker-pip-binary` | a Dockerfile `RUN` calls `pip install` without `--only-binary :all:`, so a source package can run its setup script during the build (SonarCloud S8541) |
 | `workflow-pipe-to-shell` | a workflow step pipes `curl` or `wget` into a shell or interpreter (`\| bash`, `bash <(curl ...)`), so a downloaded script runs unchecked with the job's secrets (SonarCloud S8482). Download, verify the checksum, then run it |
 | `vite-client-types` | a Vite TypeScript app has no `vite/client` types, so `import.meta.env` fails to type-check (TS2339); the nightly autofix adds `src/vite-env.d.ts` |
