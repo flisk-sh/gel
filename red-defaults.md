@@ -1,13 +1,13 @@
-# Red default branches (2026-12-22 12:39 UTC)
+# Red default branches (2026-12-22 13:41 UTC)
 
-32 fixed, 4 still red.
+31 fixed, 7 still red.
 
 ## Fixed
 
 | Repository | Was failing | Red since | Fixed | Pull request |
 |---|---|---|---|---|
+| flisk-sh/maps | Build places | 2026-12-22 08:03 | 2026-12-22 13:41 | https://github.com/flisk-sh/maps/pull/73 |
 | flisk-sh/flisk-cli | PR bot (cancelled) | 2026-12-22 11:23 | 2026-12-22 12:39 | https://github.com/flisk-sh/flisk-cli/pull/1185 |
-| flisk-sh/gel | bump | 2026-12-20 22:37 | 2026-12-22 11:23 | https://github.com/flisk-sh/gel/pull/502 |
 | flisk-sh/releases | notify | 2026-12-21 20:42 | 2026-12-22 11:23 | https://github.com/flisk-sh/releases/pull/22 |
 | flisk-sh/console | deploy / Deploy | 2026-12-22 08:03 | 2026-12-22 11:23 | - |
 | flisk-sh/pages | CI passed, Browser E2E | 2026-12-22 00:22 | 2026-12-22 02:47 | https://github.com/flisk-sh/pages/pull/374 |
@@ -23,7 +23,6 @@
 | flisk-sh/traces | deploy / Deploy | 2026-12-21 13:21 | 2026-12-21 14:32 | https://github.com/flisk-sh/traces/pull/58 |
 | flisk-sh/flisk-tools | SonarCloud Code Analysis | 2026-12-20 22:15 | 2026-12-21 12:28 | https://github.com/flisk-sh/flisk-tools/pull/147 |
 | flisk-sh/host | SonarCloud Code Analysis | 2026-12-20 22:15 | 2026-12-21 12:28 | https://github.com/flisk-sh/host/pull/169 |
-| flisk-sh/fliskos | Mac app (cancelled) | 2026-12-21 09:59 | 2026-12-21 11:23 | https://github.com/flisk-sh/fliskos/pull/242 |
 | flisk-sh/cogito | SonarCloud Code Analysis | 2026-12-20 22:15 | 2026-12-21 07:28 | https://github.com/flisk-sh/cogito/pull/21 |
 | flisk-sh/connectors | SonarCloud Code Analysis | 2026-12-20 22:15 | 2026-12-21 07:28 | https://github.com/flisk-sh/connectors/pull/332 |
 | flisk-sh/videos | SonarCloud Code Analysis | 2026-12-20 22:15 | 2026-12-21 07:28 | https://github.com/flisk-sh/videos/pull/25 |
@@ -45,5 +44,8 @@
 |---|---|---|
 | flisk-sh/scoop-bucket | publish | 2026-12-21 20:42 |
 | flisk-sh/run-my-agents | SonarCloud Code Analysis | 2026-12-22 00:22 |
-| flisk-sh/maps | Build places | 2026-12-22 08:03 |
 | flisk-sh/learn | SonarCloud Code Analysis | 2026-12-22 11:23 |
+| flisk-sh/fliskos | Mac app (cancelled) | 2026-12-22 13:41 |
+| flisk-sh/gel | watch (cancelled) | 2026-12-22 13:41 |
+| flisk-sh/flisk-demo-animation | deploy | 2026-12-22 13:41 |
+| flisk-sh/portal-template | gel / GEL guards | 2026-12-22 13:41 |
