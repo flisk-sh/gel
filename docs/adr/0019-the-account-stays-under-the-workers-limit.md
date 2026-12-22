@@ -83,6 +83,19 @@ to Worker runs but not equal.
 | `flisk-si-edge` | Six paths that only scanners ask for skip it (listed in its `wrangler.toml`), as `/assets/*` already did. It stays for pages, for the same reason. |
 | `flisk-ranker` | Cannot be a file: rankings, badges and submits come from its database. Its hourly seeders stop sending repos it already lists, and robots.txt keeps crawlers off the endless `/compare?p=` links. |
 
+### Why the bots come (Dec 22)
+
+- Nobody has to know flisk to find it. A certificate for a hostname goes into the public Certificate Transparency logs, and the two
+  zones hold certificates for about a hundred names. Scanners ask each name they find for secret files (`/config.js`, `/.env`,
+  `/openapi.json`, `/.git/`). Crawlers follow the public links between the sites. This is inferred from what they ask for; the
+  requests do not say how a name was found.
+- It hurts because every request that runs a Worker counts, also a 404, and all Workers share one count. So the work is to make a
+  junk request cost nothing (a file, or a block before the Worker), not to stop bots from arriving.
+
+First check after the rules of 12:39 UTC (12:45 to 13:50, zone requests): the firewall stopped or challenged about 420 requests,
+6 requests for scanner paths got through, and 42,636 Worker requests had run by 13:53 UTC, a pace of about 75,000 for the day.
+One day is still needed to say it held. Our own CI, deploys and webhooks were the largest part of what was left.
+
 ## Alternatives
 
 - Workers Paid: ends the limit, but the account stays on the free plan while nothing earns money.
