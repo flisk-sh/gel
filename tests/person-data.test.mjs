@@ -1,6 +1,6 @@
 import { test } from "node:test";
 import assert from "node:assert/strict";
-import { CALLERS, DELETE, DELETES_PER_HOUR, personData, READ, secretIn } from "../templates/shared/person-data/person-data.js";
+import { CALLERS, DELETE, DELETES_PER_HOUR, MANY, personData, READ, secretIn } from "../templates/shared/person-data/person-data.js";
 
 // The token file (service-jwt.js) needs a package, and is tested where it lives. This stand-in keeps its contract: a token is
 // good for one caller, service, action and reason, and the answer names the person.
@@ -90,6 +90,19 @@ test("too many deletions in an hour are refused, and the log says it", async () 
   assert.equal(got.status, 429);
   assert.match(lines[0], /too many deletes/);
   assert.deepEqual(s.calls, []);
+});
+
+test("a stranger learns only whether there were many deletions, and nobody is counted or read", async () => {
+  for (const [count, many] of [[0, false], [MANY - 1, false], [MANY, true]]) {
+    const s = service({ recent: async () => count, countDelete: async () => assert.fail("counted") });
+    const got = await s.ask("GET", null, "/person-data?check=limit");
+    assert.equal(got.status, 200);
+    assert.deepEqual(got.body, { service: "ship", many });
+    assert.equal((await s.ask("DELETE", null, "/person-data?check=limit")).status, 401);
+    assert.deepEqual(s.calls, []);
+  }
+  assert.equal((await service().ask("GET", null, "/person-data?check=limit")).status, 401, "a service that cannot say it");
+  assert.ok(MANY < DELETES_PER_HOUR);
 });
 
 test("a failure or an unclear answer is never completed, and its reason stays in the log", async () => {

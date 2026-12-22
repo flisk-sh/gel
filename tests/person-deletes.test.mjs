@@ -1,0 +1,16 @@
+import { test } from "node:test";
+import assert from "node:assert/strict";
+import { address, body, manyIn, SERVICES } from "../lib/person-deletes.mjs";
+
+test("only a clear answer of the service itself counts", () => {
+  assert.equal(manyIn("ship", { service: "ship", many: true }), true);
+  assert.equal(manyIn("ship", { service: "ship", many: false }), false);
+  for (const bad of [null, {}, { service: "chat", many: true }, { service: "ship", many: "yes" }, { error: "no token" }]) assert.equal(manyIn("ship", bad), null);
+});
+
+test("the issue names the services and tells the owner", () => {
+  const text = body(["ship", "chat"], new Date("2026-12-23T10:00:00Z"));
+  assert.match(text, /^@odykyi: .*2026-12-23T10:00 UTC in: \*\*ship\*\*, \*\*chat\*\*\./);
+  assert.equal(address("ship"), "https://ship.flisk.si/person-data?check=limit");
+  assert.equal(new Set(SERVICES).size, SERVICES.length);
+});

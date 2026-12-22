@@ -203,6 +203,10 @@ The `Workers quota watch` workflow (`.github/workflows/quota-watch.yml`, `script
 gh workflow run "Workers quota watch" -R flisk-sh/gel -f dry_run=true   # report only
 ```
 
+## Many deletions of people's data raise an issue
+
+The `Many deletions watch` workflow (`.github/workflows/person-deletes-watch.yml`, `scripts/person-deletes-watch.mjs`, rules in `lib/person-deletes.mjs`) asks every service with `/person-data` twice an hour whether 10 or more people were deleted in the last hour, and opens one issue here for the owner. A service refuses the 21st by itself. The issue never names a person and does not close itself: someone must look. A new service with `/person-data` goes into `SERVICES` there. Decision: flisk-sh/connectors ADR 0136.
+
 ## Do not fix Dependabot alerts by hand
 
 The `Fix Dependabot alerts` workflow (`.github/workflows/dependabot-alerts.yml`, `scripts/dependabot-alerts.mjs`, logic in `lib/dependabot-alerts.mjs`) runs three times a day. It moves each vulnerable package in an npm `package-lock.json` to its patched version, one PR per repo on the branch `gel/dependabot-alert`, merged by the merge-green job. The run log lists every alert it cannot fix, with the reason (bundled inside another package, no patch yet, not npm).

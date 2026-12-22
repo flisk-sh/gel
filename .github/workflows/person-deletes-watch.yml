@@ -1,0 +1,35 @@
+# Twice an hour: did a service delete the data of many people within an hour? One issue in flisk-sh/gel tells the owner
+# (flisk-sh/connectors ADR 0136). It asks public addresses and needs no secret. scripts/person-deletes-watch.mjs.
+# Kill switch: set the repository variable GEL_PAUSE to 1.
+name: Many deletions watch
+on:
+  schedule:
+    - cron: "13,43 * * * *"
+  workflow_dispatch:
+    inputs:
+      dry_run:
+        description: Report only, open nothing
+        type: boolean
+        default: false
+permissions:
+  contents: read
+concurrency:
+  group: person-deletes-watch
+  cancel-in-progress: false
+jobs:
+  watch:
+    permissions:
+      contents: read
+      issues: write
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - name: Ask every service and tell the owner
+        env:
+          GH_TOKEN: ${{ github.token }}
+          GEL_PAUSE: ${{ vars.GEL_PAUSE }}
+          APPLY: ${{ !inputs.dry_run && '--apply' || '' }}
+        run: node scripts/person-deletes-watch.mjs $APPLY
