@@ -54,6 +54,15 @@ the other days it raises once, for one hour, for the crawler on tools.flisk.si.
 
 Work outside these steps waits, unless the watch raises an alarm.
 
+### Step 2, what each Worker became (Dec 22)
+
+| Worker | Result |
+| --- | --- |
+| `flisk-pages-headers` | Off its route. It only added four headers; a response header rule on the flisk.si zone sets the same four on pages.flisk.si. |
+| `flisk-apex-headers` | `flisk.sh/assets/*` skips it, with the same headers from a zone rule. It stays for pages: it answers `Accept: text/markdown` and `/api/` errors, which GitHub Pages cannot. |
+| `flisk-si-edge` | Six paths that only scanners ask for skip it (listed in its `wrangler.toml`), as `/assets/*` already did. It stays for pages, for the same reason. |
+| `flisk-ranker` | Cannot be a file: rankings, badges and submits come from its database. Its hourly seeders stop sending repos it already lists, and robots.txt keeps crawlers off the endless `/compare?p=` links. |
+
 ## Alternatives
 
 - Workers Paid: ends the limit, but the account stays on the free plan while nothing earns money.
