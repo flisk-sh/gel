@@ -7,7 +7,7 @@ import { execFileSync } from "node:child_process";
 import { appendFileSync } from "node:fs";
 import { budget, isPaused } from "../lib/brakes.mjs";
 import { CO_AUTHOR } from "../lib/credit.mjs";
-import { editsFlagged, fixable, groups, holdMerge, isAlertBranch, overview, refusal, refuse, rejectedFix, scannedClean, turnedDown } from "../lib/fix-alerts.mjs";
+import { editsFlagged, fixable, groups, holdMerge, isAlertBranch, overview, refusal, refuse, rejectedFix, scannedClean, sharedSource, turnedDown } from "../lib/fix-alerts.mjs";
 import { readinessLines } from "../lib/pr-body.mjs";
 
 const args = process.argv.slice(2);
@@ -34,6 +34,7 @@ const alerts = json("api", "--paginate", "--slurp", `orgs/${ORG}/code-scanning/a
 const skip = new Set([`${ORG}/gel-e2e`]); // keeps planted defects on purpose
 for (const r of json("repo", "list", ORG, "--limit", "500", "--json", "nameWithOwner,isFork,isArchived,isPrivate")) if (r.isFork || r.isArchived || r.isPrivate) skip.add(r.nameWithOwner);
 const can = fixable(alerts, { skip });
+for (const a of alerts.filter((x) => sharedSource(x) && !skip.has(x.repository.full_name))) log(`- ${a.repository.full_name}: alert #${a.number} is in a copy of a shared file, fix templates/shared/${sharedSource(a)} in gel`);
 log(`Open code-scanning alerts on the default branches:\n\n${overview(alerts, can).join("\n")}\n`);
 
 const work = groups(can).filter((g) => !ONLY || g.repo === ONLY);
