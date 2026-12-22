@@ -44,6 +44,7 @@ A file several repos use has one source in `templates/shared/<name>` ([ADR-0014]
 - Change the source, then `node scripts/sync-shared-files.mjs --write` (it rewrites `guards/shared-files/manifest.mjs`; a test fails when you forget).
 - The `Bump GEL pins` job brings every marked copy to the new source in the same commit as the pin (`copyUpdates` in `scripts/bump-pins.mjs`), so the guard is never red on a bump PR and nobody has to act. `gel fix shared-files` does the same by hand.
 - A new copy: `// gel:shared <name> <hash>` plus the source text, from `copyOf` in `lib/shared-files.mjs`; keep the source's file name so the bump job finds it.
+- Sign-in for a Flisk site is `flisk-session/flisk-session.js` (flisk-sh/connectors ADR 0142). Never write a session cookie or a GitHub sign-in in a site; its tests are `tests/flisk-session.test.mjs`.
 
 ## Do not commit MCP bench files by hand
 
