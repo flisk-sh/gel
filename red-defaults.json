@@ -1,15 +1,6 @@
 {
-  "at": "2026-12-22T01:04:54.544Z",
+  "at": "2026-12-22T02:47:49.726Z",
   "red": [
-    {
-      "repo": "flisk-sh/pages",
-      "branch": "main",
-      "private": false,
-      "failing": [
-        "CI passed",
-        "Browser E2E"
-      ]
-    },
     {
       "repo": "flisk-sh/run-my-agents",
       "branch": "main",
@@ -24,14 +15,6 @@
       "private": false,
       "failing": [
         "publish"
-      ]
-    },
-    {
-      "repo": "flisk-sh/gel",
-      "branch": "main",
-      "private": false,
-      "failing": [
-        "bump"
       ]
     },
     {
@@ -91,7 +74,9 @@
       "failing": [
         "CI passed",
         "Browser E2E"
-      ]
+      ],
+      "fixedAt": "2026-12-22T02:47:49.726Z",
+      "pr": "https://github.com/flisk-sh/pages/pull/374"
     },
     "flisk-sh/flisk-marketplaces": {
       "since": "2026-12-20T22:15:43.582Z",
