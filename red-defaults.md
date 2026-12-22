@@ -1,14 +1,17 @@
-# Red default branches (2026-12-22 14:39 UTC)
+# Red default branches (2026-12-22 16:16 UTC)
 
-29 fixed, 9 still red.
+31 fixed, 8 still red.
 
 ## Fixed
 
 | Repository | Was failing | Red since | Fixed | Pull request |
 |---|---|---|---|---|
+| flisk-sh/bot | test | 2026-12-22 14:39 | 2026-12-22 16:16 | https://github.com/flisk-sh/bot/pull/68 |
+| flisk-sh/fleet | Test | 2026-12-22 14:39 | 2026-12-22 16:16 | https://github.com/flisk-sh/fleet/pull/253 |
+| flisk-sh/chat | test, check | 2026-12-22 14:39 | 2026-12-22 16:16 | https://github.com/flisk-sh/chat/pull/1118 |
+| flisk-sh/portal-template | gel / GEL guards | 2026-12-22 13:41 | 2026-12-22 16:16 | https://github.com/flisk-sh/portal-template/pull/5 |
 | flisk-sh/flisk-demo-animation | deploy | 2026-12-22 13:41 | 2026-12-22 14:39 | https://github.com/flisk-sh/flisk-demo-animation/pull/19 |
 | flisk-sh/maps | Build places | 2026-12-22 08:03 | 2026-12-22 13:41 | https://github.com/flisk-sh/maps/pull/73 |
-| flisk-sh/flisk-cli | PR bot (cancelled) | 2026-12-22 11:23 | 2026-12-22 12:39 | https://github.com/flisk-sh/flisk-cli/pull/1185 |
 | flisk-sh/releases | notify | 2026-12-21 20:42 | 2026-12-22 11:23 | https://github.com/flisk-sh/releases/pull/22 |
 | flisk-sh/console | deploy / Deploy | 2026-12-22 08:03 | 2026-12-22 11:23 | - |
 | flisk-sh/pages | CI passed, Browser E2E | 2026-12-22 00:22 | 2026-12-22 02:47 | https://github.com/flisk-sh/pages/pull/374 |
@@ -33,7 +36,6 @@
 | flisk-sh/flisk-template-launch | Dependabot | 2026-12-20 22:15 | 2026-12-21 00:40 | https://github.com/flisk-sh/flisk-template-launch/pull/30 |
 | flisk-sh/flisk-marketplaces | SonarCloud Code Analysis | 2026-12-20 22:15 | 2026-12-21 00:40 | https://github.com/flisk-sh/flisk-marketplaces/pull/95 |
 | flisk-sh/flisk-model | gel / GEL guards | 2026-12-20 22:15 | 2026-12-21 00:40 | https://github.com/flisk-sh/flisk-model/pull/60 |
-| flisk-sh/secrets | SonarCloud Code Analysis | 2026-12-20 22:37 | 2026-12-21 00:40 | - |
 | flisk-sh/flisk-ecommerce-example | storefront-build | 2026-12-20 22:15 | 2026-12-20 22:37 | https://github.com/flisk-sh/flisk-ecommerce-example/pull/68 |
 
 ## Still red
@@ -41,11 +43,10 @@
 | Repository | Failing | Red since |
 |---|---|---|
 | flisk-sh/scoop-bucket | publish | 2026-12-21 20:42 |
-| flisk-sh/run-my-agents | SonarCloud Code Analysis | 2026-12-22 00:22 |
+| flisk-sh/run-my-agents | SonarCloud Code Analysis, Mac app compiles (cancelled), release-gate / Release gate | 2026-12-22 00:22 |
 | flisk-sh/learn | SonarCloud Code Analysis | 2026-12-22 11:23 |
 | flisk-sh/fliskos | Mac app (cancelled) | 2026-12-22 13:41 |
-| flisk-sh/gel | watch (cancelled) | 2026-12-22 13:41 |
-| flisk-sh/portal-template | gel / GEL guards | 2026-12-22 13:41 |
-| flisk-sh/bot | test | 2026-12-22 14:39 |
-| flisk-sh/fleet | Test | 2026-12-22 14:39 |
-| flisk-sh/chat | test, check | 2026-12-22 14:39 |
+| flisk-sh/gel | endowment | 2026-12-22 13:41 |
+| flisk-sh/secrets | rotate | 2026-12-22 16:16 |
+| flisk-sh/flisk-cli | Grant seats and sync levels | 2026-12-22 16:16 |
+| flisk-sh/business | deploy / Deploy | 2026-12-22 16:16 |
