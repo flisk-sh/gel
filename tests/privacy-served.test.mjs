@@ -96,3 +96,9 @@ test("hostile markdown stays cheap", () => {
   mdToHtml("[".repeat(100_000) + "`".repeat(100_000) + "*".repeat(100_000) + "\n" + "- ".repeat(50_000) + "\n" + "|".repeat(100_000) + "\nhttps://" + "a".repeat(200_000));
   assert.ok(Date.now() - t < 2000, `${Date.now() - t} ms`);
 });
+
+test("a privacy page is not written into a build output folder", () => {
+  const files = { "PRIVACY.md": MD, "wrangler.toml": 'name = "x"\n[assets]\ndirectory = "dist"\n', ".gitignore": "dist\n", "package.json": '{"scripts":{"build":"vite build"}}' };
+  assert.ok(plan(files).files.some((f) => f.path === "public/privacy/index.html"));
+  assert.match(plan({ ...files, "package.json": "{}" }).skip, /made by the build/);
+});

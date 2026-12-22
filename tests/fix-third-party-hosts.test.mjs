@@ -64,8 +64,8 @@ test("Google Fonts: files, licence and a local stylesheet with the same families
   const r = await planThirdPartyHosts({ ...repo(WORKER({ "src/index.js": "export const page = `" + PAGE + "`;" })), get });
   const by = Object.fromEntries(r.files.map((f) => [f.path, f]));
   const css = Object.entries(by).find(([p]) => /^public\/fonts\/fonts-[0-9a-f]{8}\.css$/.test(p))[1].content;
-  assert.match(css, /font-family: 'Inter'; font-style: normal; font-weight: 400; font-display: swap; src: url\(\/fonts\/inter-normal-400-cyrillic\.woff2\)/);
-  assert.match(css, /font-weight: 700; font-display: swap; src: url\(\/fonts\/inter-normal-700-latin\.woff2\)/);
+  assert.match(css, /font-family: 'Inter'; font-style: normal; font-weight: 400; font-display: swap; src: url\(inter-normal-400-cyrillic\.woff2\)/);
+  assert.match(css, /font-weight: 700; font-display: swap; src: url\(inter-normal-700-latin\.woff2\)/);
   assert.ok(!css.includes("gstatic"));
   assert.ok(by["public/fonts/inter-normal-400-latin.woff2"].bytes.length > 0);
   assert.match(by["public/fonts/licenses/inter-OFL.txt"].content, /Open Font License/);
@@ -83,7 +83,7 @@ test("after the fix the guard passes, and a second run changes nothing", async (
   const next = { ...files };
   for (const f of r.files) next[f.path] = f.content ?? "(binary)";
   assert.equal(run({ files: Object.keys(next), read: (x) => next[x] }).pass, true);
-  assert.ok(next["fonts/licenses/inter-OFL.txt"] != null && next["index.html"].includes('href="/fonts/fonts-'));
+  assert.ok(next["fonts/licenses/inter-OFL.txt"] != null && next["index.html"].includes('href="fonts/fonts-'));
   const again = await planThirdPartyHosts({ ...repo(next), get });
   assert.deepEqual(again.files, []);
 });
@@ -173,4 +173,33 @@ test("the batch producer plans binary files as base64, skips repos that do not r
   assert.match(out.body, /Left as they were/);
   assert.match(out.body, /Fontshare/);
   assert.match((await producer.plan(ctx({ read: (f) => (f === "src/index.js" ? "export default {}" : files[f] ?? null) }))).skip, /no font, style or script/);
+});
+
+test("a static site under a path gets addresses relative to each page", async () => {
+  const { get } = fakeGet();
+  const r = await planThirdPartyHosts({ ...repo({ "docs/index.html": PAGE, "docs/de/a.html": PAGE }), get });
+  assert.match(r.files.find((f) => f.path === "docs/index.html").content, /href="fonts\/fonts-/);
+  assert.match(r.files.find((f) => f.path === "docs/de/a.html").content, /href="\.\.\/fonts\/fonts-/);
+  assert.ok(r.files.some((f) => f.path.startsWith("docs/fonts/")));
+});
+
+test("a build output folder is never written to: a Vite app gets public/, another build is left alone", async () => {
+  const { get } = fakeGet();
+  const files = { "wrangler.toml": 'name = "x"\n[build]\ncommand = "b"\n[assets]\ndirectory = "dist"\nrun_worker_first = ["/api/*"]\n', ".gitignore": "node_modules\ndist/\n", "src/page.js": "`" + PAGE + "`", "package.json": '{"scripts":{"build":"vite build"}}' };
+  const vite = await planThirdPartyHosts({ ...repo(files), get });
+  assert.ok(vite.files.some((f) => f.path.startsWith("public/fonts/")));
+  assert.ok(!vite.files.some((f) => f.path.startsWith("dist/") || f.path === "wrangler.toml"));
+  const other = await planThirdPartyHosts({ ...repo({ ...files, "package.json": '{"scripts":{"build":"bun scripts/build.mjs"}}' }), get });
+  assert.deepEqual(other.files, []);
+  assert.match(other.unresolved[0].why, /made by the build/);
+});
+
+test("a new assets folder never publishes files that already sit in public/; a page outside the served folder is left", async () => {
+  const { get } = fakeGet();
+  const taken = await planThirdPartyHosts({ ...repo({ "wrangler.toml": 'name = "x"\n', "public/notes.txt": "private", "src/p.js": "`" + PAGE + "`" }), get });
+  assert.match(taken.files.find((f) => f.path === "wrangler.toml").content, /directory = "\.\/gel-static"/);
+  assert.ok(taken.files.some((f) => f.path.startsWith("gel-static/fonts/")));
+  const og = await planThirdPartyHosts({ ...repo({ "wrangler.toml": 'name = "x"\n[assets]\ndirectory = "./public"\n', "assets/og.html": PAGE }), get });
+  assert.deepEqual(og.files, []);
+  assert.match(og.unresolved[0].why, /not in public\//);
 });
