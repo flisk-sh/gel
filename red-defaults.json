@@ -1,6 +1,22 @@
 {
-  "at": "2026-12-22T12:39:29.430Z",
+  "at": "2026-12-22T13:41:34.751Z",
   "red": [
+    {
+      "repo": "flisk-sh/flisk-demo-animation",
+      "branch": "main",
+      "private": false,
+      "failing": [
+        "deploy"
+      ]
+    },
+    {
+      "repo": "flisk-sh/fliskos",
+      "branch": "main",
+      "private": false,
+      "failing": [
+        "Mac app (cancelled)"
+      ]
+    },
     {
       "repo": "flisk-sh/run-my-agents",
       "branch": "main",
@@ -26,11 +42,19 @@
       ]
     },
     {
-      "repo": "flisk-sh/maps",
+      "repo": "flisk-sh/gel",
       "branch": "main",
       "private": false,
       "failing": [
-        "Build places"
+        "watch (cancelled)"
+      ]
+    },
+    {
+      "repo": "flisk-sh/portal-template",
+      "branch": "main",
+      "private": false,
+      "failing": [
+        "gel / GEL guards"
       ]
     }
   ],
@@ -54,12 +78,10 @@
       "pr": "https://github.com/flisk-sh/flisk-ecommerce-example/pull/68"
     },
     "flisk-sh/fliskos": {
-      "since": "2026-12-21T09:59:42.056Z",
+      "since": "2026-12-22T13:41:34.751Z",
       "failing": [
         "Mac app (cancelled)"
-      ],
-      "fixedAt": "2026-12-21T11:23:36.439Z",
-      "pr": "https://github.com/flisk-sh/fliskos/pull/242"
+      ]
     },
     "flisk-sh/flisk-service-definitions": {
       "since": "2026-12-20T22:15:43.582Z",
@@ -125,12 +147,10 @@
       "pr": "https://github.com/flisk-sh/host/pull/169"
     },
     "flisk-sh/gel": {
-      "since": "2026-12-20T22:37:12.938Z",
+      "since": "2026-12-22T13:41:34.751Z",
       "failing": [
-        "bump"
-      ],
-      "fixedAt": "2026-12-22T11:23:55.191Z",
-      "pr": "https://github.com/flisk-sh/gel/pull/502"
+        "watch (cancelled)"
+      ]
     },
     "flisk-sh/bot": {
       "since": "2026-12-20T22:15:43.582Z",
@@ -308,7 +328,9 @@
       "since": "2026-12-22T08:03:17.190Z",
       "failing": [
         "Build places"
-      ]
+      ],
+      "fixedAt": "2026-12-22T13:41:34.751Z",
+      "pr": "https://github.com/flisk-sh/maps/pull/73"
     },
     "flisk-sh/console": {
       "since": "2026-12-22T08:03:17.190Z",
@@ -321,6 +343,18 @@
       "since": "2026-12-22T11:23:55.191Z",
       "failing": [
         "SonarCloud Code Analysis"
+      ]
+    },
+    "flisk-sh/flisk-demo-animation": {
+      "since": "2026-12-22T13:41:34.751Z",
+      "failing": [
+        "deploy"
+      ]
+    },
+    "flisk-sh/portal-template": {
+      "since": "2026-12-22T13:41:34.751Z",
+      "failing": [
+        "gel / GEL guards"
       ]
     }
   }
