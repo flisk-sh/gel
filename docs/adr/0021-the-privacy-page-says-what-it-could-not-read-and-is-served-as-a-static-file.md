@@ -27,7 +27,7 @@ The cookie list once held `max-age` (a cache header read as a cookie). gel PR 50
 The page is written by `gel fix privacy-page` together with `PRIVACY.md`, and by the batch producer `privacy-served`, which also serves a `PRIVACY.md` a person wrote (chat) and links `/privacy` from the one footer it can edit safely: an HTML file, or a template literal. Where it cannot, the PR body says so.
 Pages without the `<!-- gel:privacy facts=... -->` marker are never touched or judged. A served page a person wrote is never replaced.
 
-## Considered options
+## Alternatives
 
 - **A `/privacy` route in each Worker.** Rejected: it costs a Worker request per visit, and the router differs in every repo, so an org job cannot edit it safely.
 - **Redirect every site to one page on flisk.si.** Rejected: each product's page lists what only that product stores.
