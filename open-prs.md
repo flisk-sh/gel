@@ -1,6 +1,6 @@
-# Open pull requests (2026-12-22 13:03 UTC)
+# Open pull requests (2026-12-22 16:36 UTC)
 
-97 pull requests need an agent: 94 from contributors, 1 Dependabot, 2 GEL, 0 ours.
+99 pull requests need an agent: 94 from contributors, 1 Dependabot, 3 GEL, 1 ours.
 
 | Repository | Need an agent | Contributors | Bots | Ours |
 |---|---|---|---|---|
@@ -27,6 +27,8 @@
 | flisk-sh/command-comparer | 1 | 1 | 0 | 0 |
 | flisk-sh/flisk-export | 1 | 1 | 0 | 0 |
 | flisk-sh/grow | 1 | 1 | 0 | 0 |
+| flisk-sh/gel | 1 | 0 | 0 | 1 |
 | flisk-sh/brain | 1 | 1 | 0 | 0 |
+| flisk-sh/sdd | 1 | 0 | 1 | 0 |
 | flisk-sh/videos | 1 | 1 | 0 | 0 |
 | flisk-sh/control | 1 | 0 | 1 | 0 |
