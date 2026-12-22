@@ -1,0 +1,97 @@
+# Every Monday: writes the generated Dockerfiles of the example repos again with the current Flisk release, one PR per repo on the
+# branch gel/flisk-files, merged by the merge-green job. A generator fix reaches those repos only this way. See scripts/flisk-files.mjs.
+# The collect job runs the repos' own project files and has no token. The open job has the token and runs only GEL's code.
+# Kill switch: set the repository variable GEL_PAUSE to 1.
+name: Regenerate Flisk Dockerfiles
+on:
+  schedule:
+    - cron: "23 5 * * 1"
+  workflow_dispatch:
+    inputs:
+      only:
+        description: Repo names, comma separated (empty for all of them)
+        default: ""
+      dry_run:
+        description: Report only, open nothing
+        type: boolean
+        default: false
+permissions:
+  contents: read
+concurrency:
+  group: flisk-files
+  cancel-in-progress: false
+jobs:
+  collect:
+    if: vars.GEL_PAUSE != '1'
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    strategy:
+      fail-fast: false
+      matrix:
+        repo:
+          - flisk-erp-system
+          - flisk-person-crud-example
+          - flisk-restaurant-example
+          - flisk-saas-starter
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          repository: flisk-sh/${{ matrix.repo }}
+          path: work/${{ matrix.repo }}
+          persist-credentials: false
+      - uses: oven-sh/setup-bun@0c5077e51419868618aeaa5fe8019c62421857d6 # v2.2.0
+      - name: Install Tilt
+        run: |
+          curl --proto =https -fsSL -o "$RUNNER_TEMP/tilt-install.sh" https://raw.githubusercontent.com/tilt-dev/tilt/092543a936d99799363f3cf974f75815eef2307c/scripts/install.sh
+          echo "ec9cc1204685b401984ef18c5b6b8151a2ba7a778d45aebcfacf6a61d5accc1b  $RUNNER_TEMP/tilt-install.sh" | shasum -a 256 -c -
+          bash "$RUNNER_TEMP/tilt-install.sh"
+      - name: Install the current Flisk release
+        run: |
+          version=$(npm view @flisk-sh/flisk version)
+          npm install --ignore-scripts --global "@flisk-sh/flisk@$version"
+      - name: Write the generated Dockerfiles again
+        env:
+          REPO: ${{ matrix.repo }}
+        run: |
+          mkdir -p out
+          node scripts/flisk-files-collect.mjs "work/$REPO" "out/$REPO.json"
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: flisk-files-${{ matrix.repo }}
+          path: out/${{ matrix.repo }}.json
+          if-no-files-found: error
+          retention-days: 3
+  open:
+    # one repo that could not be regenerated does not hold back the others; the run is red either way
+    needs: collect
+    if: ${{ !cancelled() && vars.GEL_PAUSE != '1' }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8
+        with:
+          pattern: flisk-files-*
+          path: ${{ runner.temp }}/flisk-files
+          merge-multiple: true
+      - name: GEL token
+        id: token
+        uses: ./.github/actions/gel-token
+        with:
+          app-id: ${{ secrets.GEL_APP_ID }}
+          private-key: ${{ secrets.GEL_APP_PRIVATE_KEY }}
+          fallback: ${{ secrets.GEL_AUTOFIX_GITHUB_TOKEN }}
+          repositories: flisk-erp-system,flisk-person-crud-example,flisk-restaurant-example,flisk-saas-starter
+      - name: Open or move one PR per repo
+        env:
+          GH_TOKEN: ${{ steps.token.outputs.token }}
+          GEL_BOT_LOGIN: ${{ steps.token.outputs.bot-login }}
+          GEL_PAUSE: ${{ vars.GEL_PAUSE }}
+          ONLY: ${{ inputs.only }}
+          APPLY: ${{ !inputs.dry_run && '--apply' || '' }}
+        run: node scripts/flisk-files.mjs --from "$RUNNER_TEMP/flisk-files" ${ONLY:+--only "$ONLY"} $APPLY
