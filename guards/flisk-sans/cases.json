@@ -1,0 +1,208 @@
+[
+  {
+    "name": "no copy of Flisk Sans in the repo",
+    "label": "good",
+    "cfg": {
+      "flisk_sans": {
+        "manifest": {
+          "source": "flisk-sh/flisk-themes",
+          "files": {
+            "flisk-sans.css": {
+              "sha256": "2ad456a1688622e980f022d0534a664d8ab66fe3f5c5eafae53931f300b2a0c9",
+              "size": 69
+            },
+            "flisk-sans-latin.woff2": {
+              "sha256": "3bf58c608bdea6668c9032b5fcf6b960bdbdc1024bf77bc86fe4af8194330501",
+              "size": 16
+            },
+            "OFL.txt": {
+              "sha256": "0872a9b00a706382293c752852b31b5878c70e5b5a0c7988d81c0b6cd9458eb0",
+              "size": 34
+            }
+          }
+        }
+      }
+    },
+    "files": {
+      "src/app.css": "body{font-family:system-ui}\n"
+    }
+  },
+  {
+    "name": "a copy that matches the source",
+    "label": "good",
+    "cfg": {
+      "flisk_sans": {
+        "manifest": {
+          "source": "flisk-sh/flisk-themes",
+          "files": {
+            "flisk-sans.css": {
+              "sha256": "2ad456a1688622e980f022d0534a664d8ab66fe3f5c5eafae53931f300b2a0c9",
+              "size": 69
+            },
+            "flisk-sans-latin.woff2": {
+              "sha256": "3bf58c608bdea6668c9032b5fcf6b960bdbdc1024bf77bc86fe4af8194330501",
+              "size": 16
+            },
+            "OFL.txt": {
+              "sha256": "0872a9b00a706382293c752852b31b5878c70e5b5a0c7988d81c0b6cd9458eb0",
+              "size": 34
+            }
+          }
+        }
+      }
+    },
+    "files": {
+      "assets/fonts/flisk-sans/flisk-sans.css": "@font-face{font-family:'Flisk Sans';src:url(flisk-sans-latin.woff2)}\n",
+      "assets/fonts/flisk-sans/flisk-sans-latin.woff2": "font-bytes-latin",
+      "assets/fonts/flisk-sans/OFL.txt": "SIL OPEN FONT LICENSE Version 1.1\n"
+    }
+  },
+  {
+    "name": "a copy in another folder that matches",
+    "label": "good",
+    "cfg": {
+      "flisk_sans": {
+        "manifest": {
+          "source": "flisk-sh/flisk-themes",
+          "files": {
+            "flisk-sans.css": {
+              "sha256": "2ad456a1688622e980f022d0534a664d8ab66fe3f5c5eafae53931f300b2a0c9",
+              "size": 69
+            },
+            "flisk-sans-latin.woff2": {
+              "sha256": "3bf58c608bdea6668c9032b5fcf6b960bdbdc1024bf77bc86fe4af8194330501",
+              "size": 16
+            },
+            "OFL.txt": {
+              "sha256": "0872a9b00a706382293c752852b31b5878c70e5b5a0c7988d81c0b6cd9458eb0",
+              "size": 34
+            }
+          }
+        }
+      }
+    },
+    "files": {
+      "public/f/flisk-sans.css": "@font-face{font-family:'Flisk Sans';src:url(flisk-sans-latin.woff2)}\n",
+      "public/f/flisk-sans-latin.woff2": "font-bytes-latin",
+      "public/f/OFL.txt": "SIL OPEN FONT LICENSE Version 1.1\n"
+    }
+  },
+  {
+    "name": "a stylesheet edited by hand",
+    "label": "bad",
+    "cfg": {
+      "flisk_sans": {
+        "manifest": {
+          "source": "flisk-sh/flisk-themes",
+          "files": {
+            "flisk-sans.css": {
+              "sha256": "2ad456a1688622e980f022d0534a664d8ab66fe3f5c5eafae53931f300b2a0c9",
+              "size": 69
+            },
+            "flisk-sans-latin.woff2": {
+              "sha256": "3bf58c608bdea6668c9032b5fcf6b960bdbdc1024bf77bc86fe4af8194330501",
+              "size": 16
+            },
+            "OFL.txt": {
+              "sha256": "0872a9b00a706382293c752852b31b5878c70e5b5a0c7988d81c0b6cd9458eb0",
+              "size": 34
+            }
+          }
+        }
+      }
+    },
+    "files": {
+      "assets/fonts/flisk-sans/flisk-sans.css": "@font-face{font-family:'Satoshi';src:url(flisk-sans-latin.woff2)}\n",
+      "assets/fonts/flisk-sans/flisk-sans-latin.woff2": "font-bytes-latin",
+      "assets/fonts/flisk-sans/OFL.txt": "SIL OPEN FONT LICENSE Version 1.1\n"
+    }
+  },
+  {
+    "name": "a font file replaced",
+    "label": "bad",
+    "cfg": {
+      "flisk_sans": {
+        "manifest": {
+          "source": "flisk-sh/flisk-themes",
+          "files": {
+            "flisk-sans.css": {
+              "sha256": "2ad456a1688622e980f022d0534a664d8ab66fe3f5c5eafae53931f300b2a0c9",
+              "size": 69
+            },
+            "flisk-sans-latin.woff2": {
+              "sha256": "3bf58c608bdea6668c9032b5fcf6b960bdbdc1024bf77bc86fe4af8194330501",
+              "size": 16
+            },
+            "OFL.txt": {
+              "sha256": "0872a9b00a706382293c752852b31b5878c70e5b5a0c7988d81c0b6cd9458eb0",
+              "size": 34
+            }
+          }
+        }
+      }
+    },
+    "files": {
+      "assets/fonts/flisk-sans/flisk-sans.css": "@font-face{font-family:'Flisk Sans';src:url(flisk-sans-latin.woff2)}\n",
+      "assets/fonts/flisk-sans/flisk-sans-latin.woff2": "another font",
+      "assets/fonts/flisk-sans/OFL.txt": "SIL OPEN FONT LICENSE Version 1.1\n"
+    }
+  },
+  {
+    "name": "a font file missing",
+    "label": "bad",
+    "cfg": {
+      "flisk_sans": {
+        "manifest": {
+          "source": "flisk-sh/flisk-themes",
+          "files": {
+            "flisk-sans.css": {
+              "sha256": "2ad456a1688622e980f022d0534a664d8ab66fe3f5c5eafae53931f300b2a0c9",
+              "size": 69
+            },
+            "flisk-sans-latin.woff2": {
+              "sha256": "3bf58c608bdea6668c9032b5fcf6b960bdbdc1024bf77bc86fe4af8194330501",
+              "size": 16
+            },
+            "OFL.txt": {
+              "sha256": "0872a9b00a706382293c752852b31b5878c70e5b5a0c7988d81c0b6cd9458eb0",
+              "size": 34
+            }
+          }
+        }
+      }
+    },
+    "files": {
+      "assets/fonts/flisk-sans/flisk-sans.css": "@font-face{font-family:'Flisk Sans';src:url(flisk-sans-latin.woff2)}\n",
+      "assets/fonts/flisk-sans/OFL.txt": "SIL OPEN FONT LICENSE Version 1.1\n"
+    }
+  },
+  {
+    "name": "the licence left out",
+    "label": "bad",
+    "cfg": {
+      "flisk_sans": {
+        "manifest": {
+          "source": "flisk-sh/flisk-themes",
+          "files": {
+            "flisk-sans.css": {
+              "sha256": "2ad456a1688622e980f022d0534a664d8ab66fe3f5c5eafae53931f300b2a0c9",
+              "size": 69
+            },
+            "flisk-sans-latin.woff2": {
+              "sha256": "3bf58c608bdea6668c9032b5fcf6b960bdbdc1024bf77bc86fe4af8194330501",
+              "size": 16
+            },
+            "OFL.txt": {
+              "sha256": "0872a9b00a706382293c752852b31b5878c70e5b5a0c7988d81c0b6cd9458eb0",
+              "size": 34
+            }
+          }
+        }
+      }
+    },
+    "files": {
+      "assets/fonts/flisk-sans/flisk-sans.css": "@font-face{font-family:'Flisk Sans';src:url(flisk-sans-latin.woff2)}\n",
+      "assets/fonts/flisk-sans/flisk-sans-latin.woff2": "font-bytes-latin"
+    }
+  }
+]

@@ -54,6 +54,7 @@ export const GROUPS = [
     ["public-tmp-dir", "eye", "Fixed paths in the shared temp directory"],
     ["sri-integrity", "lock", "Script and style tags from other hosts with no integrity hash"],
     ["third-party-hosts", "lock", "Fonts, styles and scripts loaded from another company's host"],
+    ["flisk-sans", "lock", "A copy of the Flisk Sans typeface that was pasted or edited by hand"],
     ["docker-pip-binary", "lock", "pip install in a Dockerfile that can run setup scripts"],
     ["workflow-pipe-to-shell", "lock", "curl piped into a shell in a workflow"],
     ["vite-client-types", "bug", "Vite TypeScript apps with no vite/client types"],

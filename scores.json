@@ -1,5 +1,16 @@
 [
  {
+  "guard": "flisk-sans",
+  "cases": 7,
+  "good": 3,
+  "bad": 4,
+  "recall": 1,
+  "precision": 1,
+  "falseBlocks": 0,
+  "wrong": [],
+  "ok": true
+ },
+ {
   "guard": "secret-scan",
   "cases": 15,
   "good": 9,

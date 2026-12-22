@@ -57,6 +57,8 @@ The pure rewrites in `lib/<name>.mjs` stay as they are, and their tests too. Onl
 
    `icons` is the tenth: it delivers the icon files that flisk-sh/flisk-emoji builds, to the repos in its `consumers.json`. It writes images, so a producer may return a file as `base64`.
 
+   `flisk-sans` is the thirteenth: in flisk-sh/gel it keeps `guards/flisk-sans/manifest.mjs` (the sha256 list of Flisk Sans) in step with flisk-sh/flisk-themes main, and in a repo whose `docs/gel.json` says `"flisk_sans": {"dir": "<folder>"}` it copies the files into that folder, only while the source hashes to the manifest. A repo that has not asked is left alone. The files are binary, so it returns them as `base64`.
+
    `dependabot-alerts` is the ninth producer (ADR 0013): every repo, private ones included. A private repo gets its `gel/dependabot-alert` PR only once the producer left its batch. The red-twice rule is built too: the PR body keeps a hidden `<!-- gel-batch … -->` marker of the red head commits it saw, and of the producers that left. A red head counts against the producers on it that are not `gelOnly` (all of them, when every one is). One that was on two different red heads leaves the batch for that repo; a comment says which and why. The rebuild then drops its commit, so its own job no longer sees `gel/batch` carrying it and opens it on `gel/<name>` again. The marker lives as long as the PR, so a producer gets another try in the next batch PR. Each move adds `gel/batch` to the producer's skip check and closes its own open PRs once `gel/batch` carries the same files (the `close … already done` path the scripts have).
 3. When no producer opens its own branch any more, `ORG_JOBS` keeps `gel/batch` plus the fallback branches.
 
