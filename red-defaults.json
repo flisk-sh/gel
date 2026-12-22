@@ -1,22 +1,28 @@
 {
-  "at": "2026-12-22T16:16:52.135Z",
+  "at": "2026-12-22T20:41:59.331Z",
   "red": [
+    {
+      "repo": "flisk-sh/flisk-cli",
+      "branch": "main",
+      "private": false,
+      "failing": [
+        "PR bot (cancelled)"
+      ]
+    },
+    {
+      "repo": "flisk-sh/secrets",
+      "branch": "main",
+      "private": false,
+      "failing": [
+        "rotate"
+      ]
+    },
     {
       "repo": "flisk-sh/fliskos",
       "branch": "main",
       "private": false,
       "failing": [
         "Mac app (cancelled)"
-      ]
-    },
-    {
-      "repo": "flisk-sh/run-my-agents",
-      "branch": "main",
-      "private": false,
-      "failing": [
-        "SonarCloud Code Analysis",
-        "Mac app compiles (cancelled)",
-        "release-gate / Release gate"
       ]
     },
     {
@@ -33,38 +39,6 @@
       "private": false,
       "failing": [
         "SonarCloud Code Analysis"
-      ]
-    },
-    {
-      "repo": "flisk-sh/gel",
-      "branch": "main",
-      "private": false,
-      "failing": [
-        "endowment"
-      ]
-    },
-    {
-      "repo": "flisk-sh/flisk-cli",
-      "branch": "main",
-      "private": false,
-      "failing": [
-        "Grant seats and sync levels"
-      ]
-    },
-    {
-      "repo": "flisk-sh/secrets",
-      "branch": "main",
-      "private": false,
-      "failing": [
-        "rotate"
-      ]
-    },
-    {
-      "repo": "flisk-sh/business",
-      "branch": "main",
-      "private": false,
-      "failing": [
-        "deploy / Deploy"
       ]
     }
   ],
@@ -281,7 +255,7 @@
     "flisk-sh/flisk-cli": {
       "since": "2026-12-22T16:16:52.135Z",
       "failing": [
-        "Grant seats and sync levels"
+        "PR bot (cancelled)"
       ]
     },
     "flisk-sh/releases": {
@@ -372,7 +346,9 @@
       "since": "2026-12-22T16:16:52.135Z",
       "failing": [
         "deploy / Deploy"
-      ]
+      ],
+      "fixedAt": "2026-12-22T20:41:59.331Z",
+      "pr": "https://github.com/flisk-sh/business/pull/1"
     }
   }
 }
