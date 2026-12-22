@@ -68,3 +68,7 @@ test("install-ignore-scripts fixes an unpinned runner of a dependency, and leave
   assert.equal(res.unresolved.length, 1);
   assert.match(readFileSync(join(root, wf), "utf8"), /bunx --no-install vitest run/);
 });
+
+test("a bin name maps to the package that ships it (biome is @biomejs/biome)", () => {
+  assert.equal(noInstallRunner("run: bun x --bun biome check .", "biome", new Set(["@biomejs/biome"])), "run: bun x --no-install --bun biome check .");
+});
