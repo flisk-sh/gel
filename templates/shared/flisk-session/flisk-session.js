@@ -50,8 +50,9 @@ export const safeNext = (next) => (next && /^\/(?!\/)[\x21-\x7e]{0,600}$/.test(n
 export async function verifyLoginToken(token, publicKey, audience, now = Date.now()) {
   if (!token || !publicKey) return null;
   try {
-    const [payload, sig, extra] = token.split('.');
-    if (!payload || !sig || extra !== undefined) return null;
+    const parts = token.split('.');
+    const [payload, sig] = parts;
+    if (parts.length !== 2 || !payload || !sig) return null;
     const key = await crypto.subtle.importKey('raw', bytes(publicKey), 'Ed25519', false, ['verify']);
     if (!(await crypto.subtle.verify('Ed25519', key, bytes(sig), enc.encode(payload)))) return null;
     const p = parse(payload);
@@ -142,8 +143,9 @@ export function fliskSession({ slug, days = 30, donePath = '/auth/done' }) {
 
     /** The signed-in person, or null. @param {Request} request @param {SessionEnv} env @returns {Promise<User | null>} */
     async read(request, env, now = Date.now()) {
-      const [head, claims, sig, extra] = cookieOf(request, names(env).session).split('.');
-      if (!env.SESSION_SECRET || !head || !claims || !sig || extra !== undefined) return null;
+      const parts = cookieOf(request, names(env).session).split('.');
+      const [head, claims, sig] = parts;
+      if (!env.SESSION_SECRET || parts.length !== 3 || !head || !claims || !sig) return null;
       try {
         if (parse(head).alg !== 'HS256') return null;
         if (!(await crypto.subtle.verify('HMAC', await macKey(env.SESSION_SECRET), bytes(sig), enc.encode(`${head}.${claims}`)))) return null;
