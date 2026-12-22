@@ -1,0 +1,46 @@
+# CodeQL alerts no fixed rule covers: GitHub's autofix writes the change, scripts/alert-fix.mjs checks it (docs/adr/0021). Fixes of a
+# local kind merge once the scanner confirms them, the others are drafts. Every run prints the org's open alerts by severity.
+# Kill switch: the repository variable GEL_PAUSE. Without the App token it is a dry run.
+name: Code alerts
+on:
+  schedule:
+    - cron: "11 6 * * *" # after the nightly autofix (04:41), so its merged fixes are already scanned
+  workflow_dispatch:
+    inputs:
+      max:
+        description: Most PRs to open in this run
+        default: "15"
+      repo:
+        description: One repo (owner/name) instead of the whole org
+        default: ""
+      dry_run:
+        description: Report only, open nothing
+        type: boolean
+        default: false
+permissions:
+  contents: read
+concurrency:
+  group: code-alerts
+  cancel-in-progress: false
+jobs:
+  code-alerts:
+    runs-on: ubuntu-latest
+    timeout-minutes: 40
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - name: GEL token
+        id: token
+        uses: ./.github/actions/gel-token
+        with:
+          app-id: ${{ secrets.GEL_APP_ID }}
+          private-key: ${{ secrets.GEL_APP_PRIVATE_KEY }}
+      - name: Ask for fixes and open PRs
+        env:
+          GH_TOKEN: ${{ steps.token.outputs.token }}
+          MAX: ${{ inputs.max || '15' }}
+          GEL_PAUSE: ${{ vars.GEL_PAUSE }}
+          REPO: ${{ inputs.repo }}
+          DRY: ${{ inputs.dry_run && '--dry-run' || '' }}
+        run: node scripts/alert-fix.mjs --max "$MAX" --wip 30 --minutes 30 ${REPO:+--repo "$REPO"} $DRY
