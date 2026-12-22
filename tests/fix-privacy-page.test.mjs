@@ -29,7 +29,7 @@ test("facts come only from the code: tables, cookies, lifetimes, hosts, sign-in,
   const f = collectFacts(walk(root), (x) => readFileSync(join(root, x), "utf8"));
   assert.deepEqual(f.tables, { agents: ["created", "id", "key_hash", "name", "owner"], jobs: ["id", "title"] });
   assert.deepEqual(f.cookies, ["__Host-jobs_sess", "__Host-jobs_state"]);
-  assert.deepEqual(f.lifetimes, ["14 days"]); // the cache header's max-age is not a cookie
+  assert.deepEqual(f.lifetimes, { "__Host-jobs_sess": ["14 days"] }); // the cache header's max-age is not a cookie
   assert.deepEqual(f.thirdParty, ["flisk.sh", "traces.flisk.si"]);
   assert.equal(f.signIn.host, "login.flisk.si");
   assert.deepEqual(f.publicText, ["Every move writes a public event."]);
@@ -43,7 +43,7 @@ test("the page is written from those facts, with 'Not found in the code.' for an
   const root = repo(JOBS);
   const f = collectFacts(walk(root), (x) => readFileSync(join(root, x), "utf8"));
   const page = render(f, { repo: "flisk-sh/jobs", date: "2026-12-20" });
-  for (const s of ["`agents`: created, id, key_hash, name, owner", "`__Host-jobs_sess`", "14 days", "traces.flisk.si", "login.flisk.si (GitHub)", "Every move writes a public event."]) assert.ok(page.includes(s), s);
+  for (const s of ["`agents`: created, id, key_hash, name, owner", "- `__Host-jobs_sess`: kept for 14 days", "- `__Host-jobs_state`: lifetime not found in the code", "traces.flisk.si", "login.flisk.si (GitHub)", "Every move writes a public event."]) assert.ok(page.includes(s), s);
 });
 
 test("a Worker with no privacy page fails, the fixer writes PRIVACY.md, and then it passes", () => {

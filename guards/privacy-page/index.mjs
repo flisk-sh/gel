@@ -4,7 +4,7 @@
 // PRIVACY.md at the root, docs/privacy.md, or a `/privacy` route in the code. A PRIVACY.md that GEL generated (it carries a
 // `gel:privacy facts=<hash>` marker) is also reported when the facts it was written from have changed (stale). A PRIVACY.md a person wrote is never judged.
 // The facts (collectFacts) are the only source of the generated page (lib/fix-privacy-page.mjs): tables and columns from migrations/*.sql,
-// cookie names and lifetimes, third-party hosts the code calls or loads, public wording, sign-in. Whole tree.
+// cookie names and the lifetime of each (literal or from a constant), third-party hosts the code calls or loads, public wording, sign-in. Whole tree.
 // Tune in docs/gel.json: "privacy_page": { "skip": true } for a repo that is not public.
 export const name = "privacy-page";
 
@@ -42,6 +42,147 @@ function tablesOf(sqlFiles, read) {
   return Object.fromEntries(Object.keys(t).sort(byName).map((k) => [k, uniq(t[k])]));
 }
 
+// ---- Cookies: which names the code sets, and how long each one is kept. ----
+// Cuts `text` from `start` at each top-level `sep` until a top-level character of `end` (or an unmatched closing bracket), stepping over
+// strings and templates. Returns { parts, at } (at: where it stopped). It reads LOOK characters at most, so a page or a data table held in one
+// string costs little; the part it was cut off in is dropped.
+const LOOK = 2000;
+function split(text, start, sep, end = "") {
+  const parts = [], open = [];
+  let cur = "", quote = "", i = start;
+  for (; i < text.length; i++) {
+    if (i - start > LOOK) return { parts, at: i };
+    const c = text[i];
+    if (quote) {
+      if (c === "\\") { cur += c + (text[++i] ?? ""); continue; }
+      if (c === quote) quote = "";
+      else if (quote === "`" && c === "$" && text[i + 1] === "{") { open.push("`"); quote = ""; cur += "${"; i++; continue; }
+    } else if (c === '"' || c === "'" || c === "`") quote = c;
+    else if (c === "(" || c === "[" || c === "{") open.push(c);
+    else if (c === ")" || c === "]" || c === "}") {
+      if (!open.length) break;
+      if (open.pop() === "`") quote = "`";
+    } else if (!open.length && end.includes(c)) break;
+    else if (!open.length && c === sep) { parts.push(cur.trim()); cur = ""; continue; }
+    cur += c;
+  }
+  if (cur.trim()) parts.push(cur.trim());
+  return { parts, at: i };
+}
+// "days: number = DAYS" -> ["days", "DAYS"]
+const declared = (p) => { const m = /^(\w+)\s*(?::[^=]*)?(?:=(?!>)\s*([\s\S]+))?$/.exec(p); return m && [m[1], m[2]?.trim()]; };
+
+// What each file declares: values ({ name: expression }) and functions ({ name, at, params: [[name, default]] }).
+function declarations(text) {
+  const values = new Map(), fns = [];
+  for (const m of text.matchAll(/\b(?:const|let|var)\s+(?=\w)/g)) for (const p of split(text, m.index + m[0].length, ",", ";\n").parts) {
+    const d = declared(p.split("//")[0].trim());
+    if (d?.[1]) values.set(d[0], d[1]);
+  }
+  for (const m of text.matchAll(/\b(?:const|let|var)\s+(\w+)\s*=\s*(?:async\s*)?\(|\bfunction\s+(\w+)\s*\(/g)) {
+    const { parts, at } = split(text, m.index + m[0].length, ",");
+    if (m[1] && !/^\)\s*(?::[^=;\n]*)?=>/.test(text.slice(at, at + 80))) continue;
+    fns.push({ name: m[1] ?? m[2], at: m.index, params: parts.map((x) => declared(x) ?? ["", undefined]) });
+  }
+  return { text, values, fns };
+}
+
+// Resolves an expression at a place in a file to the plain values it can have: a literal, a constant (of this file, or imported), a product
+// (7 * 24 * 3600), both sides of `a ? b : c`, or a parameter (its default and what the callers pass). What it cannot read gives no value.
+function resolver(texts) {
+  const files = texts.map(([, t]) => declarations(t));
+  const imports = (file, id) => [...file.text.matchAll(/\bimport\s*\{([^}]*)\}/g)].some((m) => m[1].split(",").some((x) => x.trim() === id));
+  const literal = (e) => { const s = /^(['"`])([\w-]*)\1$/.exec(e); if (s) return s[2]; return /^\d[\d_]*(?:e\d)?$/.test(e) ? Number(e.replace(/_/g, "")) : null; };
+  const callers = (file, fn, i, depth) => {
+    const out = [];
+    for (const f of files) {
+      if (f !== file && (!imports(f, fn.name) || f.fns.some((x) => x.name === fn.name))) continue;
+      for (const m of f.text.matchAll(new RegExp(`(?<![\\w.$]|function\\s)${fn.name}\\(`, "g"))) {
+        const arg = split(f.text, m.index + m[0].length, ",").parts[i] ?? fn.params[i][1];
+        if (arg) out.push(...values(arg, f, m.index, depth));
+      }
+    }
+    return out;
+  };
+  function identifier(id, file, at, depth) {
+    if (file.values.has(id)) { const v = values(file.values.get(id), file, at, depth); if (v.length) return v; }
+    const fn = file.fns.filter((f) => f.at < at && f.params.some(([p]) => p === id)).pop();
+    if (fn) { const i = fn.params.findIndex(([p]) => p === id); const def = fn.params[i][1]; return [...(def ? values(def, file, fn.at, depth) : []), ...callers(file, fn, i, depth)]; }
+    if (!imports(file, id)) return [];
+    const there = files.filter((f) => f !== file && new RegExp(`\\bexport\\s+(?:const|let|var)\\s+${id}\\b`).test(f.text)).map((f) => values(f.values.get(id) ?? "", f, f.text.length, depth));
+    return there.length === 1 ? there[0] : []; // two files export this name: do not guess
+  }
+  function values(expr, file, at, depth = 0) {
+    const e = expr.trim();
+    if (!e || depth > 6) return [];
+    const lit = literal(e);
+    if (lit !== null) return [lit];
+    if (/^\w+$/.test(e)) return identifier(e, file, at, depth + 1);
+    const prop = /^\w+\.(\w+)$/.exec(e); // n.sess, with { sess: '__Host-x_sess' } in the same file
+    if (prop) {
+      const all = [...file.text.matchAll(new RegExp(`\\b${prop[1]}\\s*:\\s*['"]([\\w-]+)['"]`, "g"))].map((m) => m[1]);
+      const host = all.filter((n) => /^__(?:Host|Secure)-/.test(n)); // the bare name next to it is for plain-http localhost
+      return host.length ? host : all;
+    }
+    if (e[0] === "(") { const s = split(e, 1, ","); if (s.at === e.length - 1 && s.parts.length === 1) return values(s.parts[0], file, at, depth + 1); }
+    const cond = split(e, 0, "?").parts;
+    if (cond.length === 2) return split(cond[1], 0, ":").parts.flatMap((x) => values(x, file, at, depth + 1));
+    const factors = split(e, 0, "*").parts;
+    if (factors.length < 2) return [];
+    return factors.map((x) => values(x, file, at, depth + 1).filter((v) => typeof v === "number")).reduce((acc, vs) => acc.flatMap((a) => vs.map((v) => a * v)), [1]);
+  }
+  return { files, values };
+}
+
+const START = /['"`](\$\{\w+(?:\.\w+)?\}|[A-Za-z_][\w-]*)=/g;
+const ATTRIBUTE = /;\s*(?:Path=|HttpOnly|Secure\b|SameSite=|Max-Age=|Expires=)/i;
+// Cookies as they are written: a string that starts with `name=` and has a cookie attribute behind a `;`, on that line and before the next such string.
+function written(text) {
+  const starts = [...text.matchAll(START)];
+  return starts.map((m, i) => {
+    const from = m.index + m[0].length, line = text.indexOf("\n", from);
+    return { at: m.index, name: m[1], rest: text.slice(from, Math.min(line < 0 ? text.length : line, starts[i + 1]?.index ?? text.length)) };
+  }).filter((c) => ATTRIBUTE.test(c.rest));
+}
+const span = (n) => { for (const [size, unit] of [[86400, "day"], [3600, "hour"]]) if (n % size === 0) return `${n / size} ${unit}${n === size ? "" : "s"}`; return `${n} seconds`; };
+
+function cookiesOf(texts) {
+  const { files, values } = resolver(texts);
+  const found = new Map();
+  const add = (n) => { if (!found.has(n)) found.set(n, new Set()); return found.get(n); };
+  for (const file of files) {
+    for (const m of file.text.matchAll(/['"`]((?:__Host-|__Secure-)[\w-]*\w)['"`]/g)) add(m[1]);
+    for (const m of file.text.matchAll(/\bcookies?\.set\(\s*['"`]([A-Za-z_][\w-]*)['"`]/gi)) add(m[1]);
+    for (const [id, e] of file.values) if (/cookie(?:_?name)?$/i.test(id)) { const v = /^['"`]([A-Za-z]\w*[_-][\w-]*)['"`]$/.exec(e); if (v) add(v[1]); }
+    for (const c of written(file.text)) {
+      const age = /;\s*Max-Age=(?:(\d+)|\$\{)/i.exec(c.rest);
+      // the name and the age can be parameters of one helper: read them call by call, so one cookie does not get another's lifetime
+      for (const [n, secs] of pairs(file, c, age)) if (typeof n === "string" && /^[A-Za-z_]/.test(n)) { const s = add(n); if (secs > 0) s.add(secs); } // 0 deletes the cookie
+    }
+  }
+  function pairs(file, cookie, age) {
+    const nameExpr = cookie.name.startsWith("$") ? cookie.name.slice(2, -1) : `"${cookie.name}"`;
+    const ageExpr = !age ? "" : age[1] ?? split(cookie.rest, age.index + age[0].length, ",").parts[0] ?? "";
+    const fn = file.fns.filter((f) => f.at < cookie.at).pop();
+    const i = fn ? fn.params.findIndex(([p]) => p && p === nameExpr) : -1;
+    const cross = (names, ages) => names.flatMap((n) => (ages.length ? ages.map((a) => [n, a]) : [[n, 0]]));
+    if (i < 0) return cross(values(nameExpr, file, cookie.at), values(ageExpr, file, cookie.at));
+    const out = [];
+    for (const f of files) {
+      if (f !== file && !f.text.includes(fn.name)) continue;
+      for (const c of f.text.matchAll(new RegExp(`(?<![\\w.$]|function\\s)${fn.name}\\(`, "g"))) {
+        const args = split(f.text, c.index + c[0].length, ",").parts;
+        const j = fn.params.findIndex(([p]) => p && p === ageExpr);
+        const ages = j < 0 ? values(ageExpr, file, cookie.at) : args[j] ? values(args[j], f, c.index) : values(fn.params[j][1] ?? "", file, fn.at);
+        out.push(...cross(values(args[i] ?? "", f, c.index), ages));
+      }
+    }
+    return out;
+  }
+  const cookies = [...found.keys()].sort(byName);
+  return { cookies, lifetimes: Object.fromEntries(cookies.filter((n) => found.get(n).size).map((n) => [n, [...found.get(n)].sort((a, b) => a - b).map(span)])) };
+}
+
 // What the code does, as plain data. Only things found in the text; nothing is guessed.
 export function collectFacts(files, read) {
   const src = code(files);
@@ -52,20 +193,7 @@ export function collectFacts(files, read) {
   const sql = files.filter((f) => /(^|\/)migrations\/.+\.sql$/.test(f)).sort();
   const tables = tablesOf(sql, read);
 
-  const names = [];
-  for (const m of all.matchAll(/['"`]((?:__Host-|__Secure-)[\w-]+)['"`]/g)) names.push(m[1]);
-  for (const line of all.split("\n")) if (/set-?cookie|cookies?\.set|cookie\s*[:=]/i.test(line)) for (const m of line.matchAll(/['"`]([A-Za-z][\w-]*)['"`]/g)) if (!/^(set-cookie|content-type|cache-control)$/i.test(m[1]) && /[_]|^__/.test(m[1])) names.push(m[1]);
-  for (const m of all.matchAll(/['"`]([\w-]+)=(?:\$\{|[^'"`;]*;\s*(?:Path|HttpOnly|Max-Age))/g)) if (/[_-]/.test(m[1])) names.push(m[1]);
-  const lifetimes = [];
-  const consts = Object.fromEntries([...all.matchAll(/\bconst\s+([A-Z_]+)\s*=\s*(\d+)\b/g)].map((m) => [m[1], Number(m[2])]));
-  const seconds = (n) => (n % 86400 === 0 ? `${n / 86400} day${n / 86400 === 1 ? "" : "s"}` : n % 3600 === 0 ? `${n / 3600} hour${n / 3600 === 1 ? "" : "s"}` : `${n} seconds`);
-  if (names.length) {
-    for (const line of all.split("\n")) {
-      if (!/cookie|HttpOnly|SameSite/i.test(line)) continue; // a cache header has max-age too: only cookie lines count
-      for (const m of line.matchAll(/Max-Age=(\d+)/gi)) if (Number(m[1]) > 0) lifetimes.push(seconds(Number(m[1])));
-      for (const m of line.matchAll(/\b([A-Z_]+|\d+)\s*\*\s*86400\b/g)) { const n = /^\d+$/.test(m[1]) ? Number(m[1]) : consts[m[1]]; if (n) lifetimes.push(seconds(n * 86400)); }
-    }
-  }
+  const { cookies, lifetimes } = cookiesOf(texts);
 
   const hosts = [];
   for (const m of all.matchAll(/\bfetch\([^)'"`]*['"`]https?:\/\/([a-z0-9.-]+\.[a-z]{2,})/gi)) hosts.push(m[1].toLowerCase());
@@ -82,7 +210,7 @@ export function collectFacts(files, read) {
   for (const m of all.matchAll(/(?:^|[\s"'`>*/#])([A-Z][^.\n"'`{};=<>]{0,110}\bpublic\b[^.\n"'`{};=<>]{0,90})\./g)) if (/\b(events?|board|record|log|jobs?|profiles?|pages?)\b/i.test(m[1]) && !/\b(HTTP|GET|POST|class|interface|export)\b/.test(m[1])) said.push(`${m[1].trim()}.`);
   const publicText = uniq(said).slice(0, 4);
 
-  return { tables, cookies: uniq(names), lifetimes: uniq(lifetimes), thirdParty, scripts, signIn, publicText };
+  return { tables, cookies, lifetimes: cookies.length ? lifetimes : [], thirdParty, scripts, signIn, publicText };
 }
 export const factsHash = (facts) => hash(JSON.stringify(facts));
 export const MARKER = /<!--\s*gel:privacy facts=([0-9a-f]{8})\s*-->/;
