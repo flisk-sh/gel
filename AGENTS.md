@@ -181,6 +181,14 @@ The same `Open issues` run (`scripts/open-prs.mjs`, `lib/open-prs.mjs`) also wri
 
 The `Red default branches` workflow (hourly; `scripts/red-defaults.mjs`, `lib/red-defaults.mjs`) lists every repository whose default branch GitHub shows red (failed, timed out or cancelled check runs, failed commit statuses) on the `red-defaults` branch, and the cloud tasks "Flisk: fix red default branches" (four shards) open the fixes. A repository whose checks are still running is not counted as fixed. A repository is left to an open pull request only when that one repairs its CI (a `claude/` branch titled `fix(ci)` or named `…-fix-main…`); an ordinary bug fix does not hold it back. `red-defaults.md` there also names what no code change can clear: jobs GitHub does not start because of billing, and SonarCloud on private repositories. The list is turned by 8 every hour so a repository the fixer cannot fix does not starve the others.
 
+## The account's Workers requests are watched every hour
+
+The `Workers quota watch` workflow (`.github/workflows/quota-watch.yml`, `scripts/quota-watch.mjs`, rules in `lib/quota-watch.mjs`) keeps one issue open here while the Cloudflare account is heading for its 100,000 free requests a day, one Worker jumps, or a connector list does not answer 200. It closes itself. The issue lists the fixes in the order to try them; the plan and the target are in [ADR 0019](docs/adr/0019-the-account-stays-under-the-workers-limit.md). Do not start with a firewall rule.
+
+```bash
+gh workflow run "Workers quota watch" -R flisk-sh/gel -f dry_run=true   # report only
+```
+
 ## Do not fix Dependabot alerts by hand
 
 The `Fix Dependabot alerts` workflow (`.github/workflows/dependabot-alerts.yml`, `scripts/dependabot-alerts.mjs`, logic in `lib/dependabot-alerts.mjs`) runs three times a day. It moves each vulnerable package in an npm `package-lock.json` to its patched version, one PR per repo on the branch `gel/dependabot-alert`, merged by the merge-green job. The run log lists every alert it cannot fix, with the reason (bundled inside another package, no patch yet, not npm).

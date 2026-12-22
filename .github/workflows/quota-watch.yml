@@ -1,0 +1,38 @@
+# Hourly: is the account heading for Cloudflare's 100,000 free Workers requests a day? One issue in flisk-sh/gel while it is, or
+# while one Worker jumps or a connector list is missing; it closes itself. docs/adr/0019-the-account-stays-under-the-workers-limit.md,
+# scripts/quota-watch.mjs. CLOUDFLARE_ANALYTICS_TOKEN (Account Analytics Read) comes from flisk-sh/secrets; CLOUDFLARE_ACCOUNT_ID
+# is an organization secret. Kill switch: set the repository variable GEL_PAUSE to 1.
+name: Workers quota watch
+on:
+  schedule:
+    - cron: "7 * * * *"
+  workflow_dispatch:
+    inputs:
+      dry_run:
+        description: Report only, open nothing
+        type: boolean
+        default: false
+permissions:
+  contents: read
+concurrency:
+  group: quota-watch
+  cancel-in-progress: false
+jobs:
+  watch:
+    permissions:
+      contents: read
+      issues: write
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - name: Read the counts and raise or close the alarm
+        env:
+          GH_TOKEN: ${{ github.token }}
+          GEL_PAUSE: ${{ vars.GEL_PAUSE }}
+          CLOUDFLARE_ANALYTICS_TOKEN: ${{ secrets.CLOUDFLARE_ANALYTICS_TOKEN }}
+          CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
+          APPLY: ${{ !inputs.dry_run && '--apply' || '' }}
+        run: node scripts/quota-watch.mjs $APPLY
