@@ -1,4 +1,4 @@
-# Open pull requests (2026-12-22 10:28 UTC)
+# Open pull requests (2026-12-22 13:03 UTC)
 
 97 pull requests need an agent: 94 from contributors, 1 Dependabot, 2 GEL, 0 ours.
 
