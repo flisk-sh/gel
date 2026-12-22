@@ -1,6 +1,6 @@
-# Open issues (2026-12-22 19:26 UTC)
+# Open issues (2026-12-22 23:09 UTC)
 
-1154 open issues in 100 repositories; 400 are in the queues below (at most 20 each).
+1156 open issues in 100 repositories; 401 are in the queues below (at most 20 each).
 
 | Repository | Open | In queue | Taken by an open PR | Hunts to close |
 |---|---|---|---|---|
@@ -10,7 +10,7 @@
 | flisk-sh/chat | 130 | 20 | 0 | 0 |
 | flisk-sh/founder | 38 | 20 | 0 | 0 |
 | flisk-sh/run-my-agents | 36 | 20 | 0 | 0 |
-| flisk-sh/gel | 30 | 20 | 0 | 0 |
+| flisk-sh/gel | 31 | 20 | 0 | 0 |
 | flisk-sh/grow | 20 | 12 | 0 | 0 |
 | flisk-sh/fliskos | 18 | 13 | 0 | 0 |
 | flisk-sh/flisk-inference | 16 | 13 | 0 | 0 |
@@ -66,6 +66,7 @@
 | flisk-sh/flisk-template-launch | 2 | 1 | 0 | 0 |
 | flisk-sh/live-preview | 2 | 1 | 0 | 0 |
 | flisk-sh/flisk-template-portal | 2 | 1 | 0 | 0 |
+| flisk-sh/login | 2 | 2 | 0 | 0 |
 | flisk-sh/bot | 2 | 1 | 0 | 0 |
 | flisk-sh/flisk-labs | 1 | 0 | 0 | 0 |
 | flisk-sh/flisk-service-definitions | 1 | 0 | 0 | 0 |
@@ -80,7 +81,6 @@
 | flisk-sh/flisk-marketplaces | 1 | 1 | 0 | 0 |
 | flisk-sh/flisk-model | 1 | 1 | 0 | 0 |
 | flisk-sh/awesome-model-training | 1 | 1 | 0 | 0 |
-| flisk-sh/login | 1 | 1 | 0 | 0 |
 | flisk-sh/cilytics | 1 | 0 | 0 | 0 |
 | flisk-sh/cfworker2browser | 1 | 0 | 0 | 0 |
 | flisk-sh/linux2wasm | 1 | 0 | 0 | 0 |
