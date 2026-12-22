@@ -1,11 +1,12 @@
-# Red default branches (2026-12-22 16:16 UTC)
+# Red default branches (2026-12-22 20:41 UTC)
 
-31 fixed, 8 still red.
+32 fixed, 7 still red.
 
 ## Fixed
 
 | Repository | Was failing | Red since | Fixed | Pull request |
 |---|---|---|---|---|
+| flisk-sh/business | deploy / Deploy | 2026-12-22 16:16 | 2026-12-22 20:41 | https://github.com/flisk-sh/business/pull/1 |
 | flisk-sh/bot | test | 2026-12-22 14:39 | 2026-12-22 16:16 | https://github.com/flisk-sh/bot/pull/68 |
 | flisk-sh/fleet | Test | 2026-12-22 14:39 | 2026-12-22 16:16 | https://github.com/flisk-sh/fleet/pull/253 |
 | flisk-sh/chat | test, check | 2026-12-22 14:39 | 2026-12-22 16:16 | https://github.com/flisk-sh/chat/pull/1118 |
@@ -48,5 +49,4 @@
 | flisk-sh/fliskos | Mac app (cancelled) | 2026-12-22 13:41 |
 | flisk-sh/gel | endowment | 2026-12-22 13:41 |
 | flisk-sh/secrets | rotate | 2026-12-22 16:16 |
-| flisk-sh/flisk-cli | Grant seats and sync levels | 2026-12-22 16:16 |
-| flisk-sh/business | deploy / Deploy | 2026-12-22 16:16 |
+| flisk-sh/flisk-cli | PR bot (cancelled) | 2026-12-22 16:16 |
