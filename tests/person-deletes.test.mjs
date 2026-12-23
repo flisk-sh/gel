@@ -14,3 +14,8 @@ test("the issue names the services and tells the owner", () => {
   assert.equal(address("ship"), "https://ship.flisk.si/person-data?check=limit");
   assert.equal(new Set(SERVICES).size, SERVICES.length);
 });
+
+test("Login is watched, at its own address", () => {
+  assert.ok(SERVICES.includes("login"));
+  assert.equal(address("login"), "https://login.flisk.si/person-data?check=limit");
+});
