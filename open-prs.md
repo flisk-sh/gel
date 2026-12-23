@@ -1,6 +1,6 @@
-# Open pull requests (2026-12-23 01:10 UTC)
+# Open pull requests (2026-12-23 01:33 UTC)
 
-114 pull requests need an agent: 95 from contributors, 16 Dependabot, 2 GEL, 1 ours.
+110 pull requests need an agent: 91 from contributors, 16 Dependabot, 2 GEL, 1 ours.
 
 | Repository | Need an agent | Contributors | Bots | Ours |
 |---|---|---|---|---|
@@ -11,7 +11,6 @@
 | flisk-sh/fliskos | 6 | 6 | 0 | 0 |
 | flisk-sh/host | 5 | 5 | 0 | 0 |
 | flisk-sh/browser | 5 | 5 | 0 | 0 |
-| flisk-sh/run-my-agents | 4 | 4 | 0 | 0 |
 | flisk-sh/search | 4 | 4 | 0 | 0 |
 | flisk-sh/games | 3 | 3 | 0 | 0 |
 | flisk-sh/flisk-restaurant-example | 2 | 2 | 0 | 0 |
