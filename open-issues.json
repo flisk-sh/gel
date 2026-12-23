@@ -1,5 +1,5 @@
 {
-  "at": "2026-12-23T15:54:26.695Z",
+  "at": "2026-12-23T19:01:31.706Z",
   "repos": [
     {
       "repo": "flisk-sh/code",
@@ -272,17 +272,415 @@
       ]
     },
     {
+      "repo": "flisk-sh/browser",
+      "branch": "initial",
+      "open": 175,
+      "taken": 0,
+      "hunts": [],
+      "queue": [
+        {
+          "number": 29,
+          "title": "tests: engine.test.ts parent-exit check fails in any checkout path containing a space",
+          "labels": [
+            "bug",
+            "good first issue",
+            "help wanted",
+            "difficulty: easy",
+            "area: backend",
+            "area: tests",
+            "priority: P2",
+            "priority: P3",
+            "dx",
+            "dogfood",
+            "tech: javascript",
+            "area: macos",
+            "tech: bun",
+            "journey: onboarding",
+            "needs-triage",
+            "reliability"
+          ],
+          "priority": 2,
+          "author": "odykyi",
+          "created": "2026-12-04"
+        },
+        {
+          "number": 34,
+          "title": "mac: page-load errors, download and agent failures, and toasts are invisible to VoiceOver",
+          "labels": [
+            "bug",
+            "help wanted",
+            "difficulty: medium",
+            "area: frontend",
+            "priority: P2",
+            "dogfood",
+            "tech: swift",
+            "accessibility",
+            "area: ux",
+            "area: macos",
+            "tech: appkit",
+            "journey: navigation",
+            "ux-feedback",
+            "needs-triage",
+            "reliability"
+          ],
+          "priority": 2,
+          "author": "odykyi",
+          "created": "2026-12-04"
+        },
+        {
+          "number": 35,
+          "title": "mac: New Agent chooser cannot be operated with the keyboard (only Escape works)",
+          "labels": [
+            "bug",
+            "help wanted",
+            "difficulty: medium",
+            "area: frontend",
+            "priority: P2",
+            "dogfood",
+            "tech: swift",
+            "accessibility",
+            "area: ux",
+            "area: macos",
+            "tech: appkit",
+            "journey: onboarding",
+            "journey: agents",
+            "ux-feedback",
+            "needs-triage"
+          ],
+          "priority": 2,
+          "author": "odykyi",
+          "created": "2026-12-04"
+        },
+        {
+          "number": 62,
+          "title": "Add a passkey list and delete UI",
+          "labels": [
+            "P2",
+            "area: passkeys",
+            "size: M"
+          ],
+          "priority": 2,
+          "author": "odykyi",
+          "created": "2026-12-05"
+        },
+        {
+          "number": 63,
+          "title": "Passkey hardening: Public Suffix List, per-profile isolation, timeouts, keychain access flags",
+          "labels": [
+            "P2",
+            "area: passkeys",
+            "area: security",
+            "size: L"
+          ],
+          "priority": 2,
+          "author": "odykyi",
+          "created": "2026-12-05"
+        },
+        {
+          "number": 64,
+          "title": "Enable private vulnerability reporting and add SonarCloud for this repo",
+          "labels": [
+            "P2",
+            "area: security",
+            "size: S"
+          ],
+          "priority": 2,
+          "author": "odykyi",
+          "created": "2026-12-05"
+        },
+        {
+          "number": 88,
+          "title": "mcp-test.sh smoke test always exits 0: failed calls (fill_form ok:false, wait_for met:false) pass silently and are not flagged isError",
+          "labels": [
+            "bug",
+            "good first issue",
+            "difficulty: easy",
+            "area: tests",
+            "priority: P2",
+            "dx",
+            "dogfood",
+            "journey: agents",
+            "reliability",
+            "size: S"
+          ],
+          "priority": 2,
+          "author": "odykyi",
+          "created": "2026-12-10"
+        },
+        {
+          "number": 90,
+          "title": "BROWSER_DEMO has 8 undocumented states, and two break the README's \"demo launches never write\" promise (profile saves a Demo profile, agent-run starts a real agent)",
+          "labels": [
+            "bug",
+            "documentation",
+            "good first issue",
+            "difficulty: easy",
+            "area: docs",
+            "priority: P2",
+            "dx",
+            "dogfood",
+            "tech: swift",
+            "area: macos",
+            "needs: mac test",
+            "size: S"
+          ],
+          "priority": 2,
+          "author": "odykyi",
+          "created": "2026-12-10"
+        },
+        {
+          "number": 94,
+          "title": "Bun reader /?url= fetches loopback, link-local and metadata hosts (and itself), while fetch_page and search refuse them",
+          "labels": [
+            "bug",
+            "good first issue",
+            "difficulty: easy",
+            "area: backend",
+            "priority: P2",
+            "dogfood",
+            "tech: bun",
+            "reliability",
+            "security",
+            "area: security",
+            "size: S"
+          ],
+          "priority": 2,
+          "author": "odykyi",
+          "created": "2026-12-10"
+        },
+        {
+          "number": 95,
+          "title": "fetch_page and the reader report a 404 or 500 page as a success, and tell the agent a 500 \"probably needs JavaScript\"",
+          "labels": [
+            "bug",
+            "good first issue",
+            "difficulty: easy",
+            "area: backend",
+            "priority: P2",
+            "dogfood",
+            "tech: bun",
+            "journey: agents",
+            "ux-feedback",
+            "reliability",
+            "size: S"
+          ],
+          "priority": 2,
+          "author": "odykyi",
+          "created": "2026-12-10"
+        },
+        {
+          "number": 102,
+          "title": "perf: the Bun reader handles one page at a time: a 2 ms page waits 465 ms behind four large ones, and 32 parallel reads take as long as 32 serial ones",
+          "labels": [
+            "good first issue",
+            "difficulty: medium",
+            "area: backend",
+            "priority: P2",
+            "dogfood",
+            "tech: bun",
+            "performance",
+            "area: perf",
+            "size: M"
+          ],
+          "priority": 2,
+          "author": "odykyi",
+          "created": "2026-12-11"
+        },
+        {
+          "number": 107,
+          "title": "perf: toMarkdown is quadratic on unclosed `<a>` / `<hN>` tags (4000 links = 562 ms vs 1.2 ms)",
+          "labels": [
+            "bug",
+            "good first issue",
+            "difficulty: medium",
+            "area: backend",
+            "priority: P2",
+            "dogfood",
+            "tech: bun",
+            "journey: agents",
+            "performance",
+            "area: perf",
+            "size: M"
+          ],
+          "priority": 2,
+          "author": "odykyi",
+          "created": "2026-12-11"
+        },
+        {
+          "number": 112,
+          "title": "perf: favicons are decoded, re-encoded to PNG and written to disk on the main thread, with no dedupe or negative cache",
+          "labels": [
+            "bug",
+            "good first issue",
+            "difficulty: easy",
+            "priority: P2",
+            "dogfood",
+            "tech: swift",
+            "area: macos",
+            "tech: appkit",
+            "performance",
+            "area: perf",
+            "needs: mac test",
+            "size: S"
+          ],
+          "priority": 2,
+          "author": "odykyi",
+          "created": "2026-12-11"
+        },
+        {
+          "number": 117,
+          "title": "perf: sidebar builds a new RowCell for every row on each reloadSidebar, with no view reuse",
+          "labels": [
+            "bug",
+            "good first issue",
+            "difficulty: medium",
+            "priority: P2",
+            "dogfood",
+            "tech: swift",
+            "area: macos",
+            "tech: appkit",
+            "performance",
+            "area: perf",
+            "needs: mac test",
+            "size: M"
+          ],
+          "priority": 2,
+          "author": "odykyi",
+          "created": "2026-12-11"
+        },
+        {
+          "number": 118,
+          "title": "perf: ⌘K palette rebuilds every item and reloads the whole table on each keystroke",
+          "labels": [
+            "bug",
+            "good first issue",
+            "difficulty: medium",
+            "priority: P2",
+            "dogfood",
+            "tech: swift",
+            "area: macos",
+            "performance",
+            "area: perf",
+            "needs: mac test",
+            "size: M"
+          ],
+          "priority": 2,
+          "author": "odykyi",
+          "created": "2026-12-11"
+        },
+        {
+          "number": 120,
+          "title": "perf: Find bar runs WKWebView.find on every keystroke without a debounce",
+          "labels": [
+            "bug",
+            "good first issue",
+            "difficulty: easy",
+            "priority: P2",
+            "dogfood",
+            "tech: swift",
+            "area: macos",
+            "tech: webkit",
+            "performance",
+            "area: perf",
+            "needs: mac test",
+            "size: S"
+          ],
+          "priority": 2,
+          "author": "odykyi",
+          "created": "2026-12-11"
+        },
+        {
+          "number": 121,
+          "title": "perf: StatusBar.layout() calls fittingSize on four stack views in every layout pass",
+          "labels": [
+            "bug",
+            "good first issue",
+            "difficulty: medium",
+            "priority: P2",
+            "dogfood",
+            "tech: swift",
+            "area: macos",
+            "tech: appkit",
+            "performance",
+            "area: perf",
+            "needs: mac test",
+            "size: M"
+          ],
+          "priority": 2,
+          "author": "odykyi",
+          "created": "2026-12-11"
+        },
+        {
+          "number": 122,
+          "title": "perf: StatusBar.render re-creates SF Symbol images and tooltips on every tracker count change",
+          "labels": [
+            "bug",
+            "good first issue",
+            "difficulty: easy",
+            "priority: P2",
+            "dogfood",
+            "tech: swift",
+            "area: macos",
+            "performance",
+            "area: perf",
+            "needs: mac test",
+            "size: S"
+          ],
+          "priority": 2,
+          "author": "odykyi",
+          "created": "2026-12-11"
+        },
+        {
+          "number": 131,
+          "title": "perf: waitFor({text}) reads document.body.innerText every 50 ms until the timeout",
+          "labels": [
+            "bug",
+            "good first issue",
+            "difficulty: easy",
+            "priority: P2",
+            "dogfood",
+            "tech: swift",
+            "area: macos",
+            "tech: webkit",
+            "journey: agents",
+            "performance",
+            "area: perf",
+            "needs: mac test",
+            "size: S"
+          ],
+          "priority": 2,
+          "author": "odykyi",
+          "created": "2026-12-11"
+        },
+        {
+          "number": 132,
+          "title": "perf: Agent Control tree() builds selectors and names for nodes it drops past the 150-line cap",
+          "labels": [
+            "bug",
+            "good first issue",
+            "difficulty: easy",
+            "priority: P2",
+            "dogfood",
+            "tech: swift",
+            "area: macos",
+            "journey: agents",
+            "performance",
+            "area: perf",
+            "needs: mac test",
+            "size: S"
+          ],
+          "priority": 2,
+          "author": "odykyi",
+          "created": "2026-12-11"
+        }
+      ]
+    },
+    {
       "repo": "flisk-sh/flisk-cli",
       "branch": "main",
-      "open": 177,
+      "open": 166,
       "taken": 0,
-      "hunts": [
-        {
-          "number": 1052,
-          "title": "Find 10 bugs: the MCP server and AI agent setup",
-          "bugs": 10
-        }
-      ],
+      "hunts": [],
       "queue": [
         {
           "number": 993,
@@ -696,410 +1094,6 @@
           "priority": 2,
           "author": "odykyi",
           "created": "2026-12-12"
-        }
-      ]
-    },
-    {
-      "repo": "flisk-sh/browser",
-      "branch": "initial",
-      "open": 175,
-      "taken": 0,
-      "hunts": [],
-      "queue": [
-        {
-          "number": 29,
-          "title": "tests: engine.test.ts parent-exit check fails in any checkout path containing a space",
-          "labels": [
-            "bug",
-            "good first issue",
-            "help wanted",
-            "difficulty: easy",
-            "area: backend",
-            "area: tests",
-            "priority: P2",
-            "priority: P3",
-            "dx",
-            "dogfood",
-            "tech: javascript",
-            "area: macos",
-            "tech: bun",
-            "journey: onboarding",
-            "needs-triage",
-            "reliability"
-          ],
-          "priority": 2,
-          "author": "odykyi",
-          "created": "2026-12-04"
-        },
-        {
-          "number": 34,
-          "title": "mac: page-load errors, download and agent failures, and toasts are invisible to VoiceOver",
-          "labels": [
-            "bug",
-            "help wanted",
-            "difficulty: medium",
-            "area: frontend",
-            "priority: P2",
-            "dogfood",
-            "tech: swift",
-            "accessibility",
-            "area: ux",
-            "area: macos",
-            "tech: appkit",
-            "journey: navigation",
-            "ux-feedback",
-            "needs-triage",
-            "reliability"
-          ],
-          "priority": 2,
-          "author": "odykyi",
-          "created": "2026-12-04"
-        },
-        {
-          "number": 35,
-          "title": "mac: New Agent chooser cannot be operated with the keyboard (only Escape works)",
-          "labels": [
-            "bug",
-            "help wanted",
-            "difficulty: medium",
-            "area: frontend",
-            "priority: P2",
-            "dogfood",
-            "tech: swift",
-            "accessibility",
-            "area: ux",
-            "area: macos",
-            "tech: appkit",
-            "journey: onboarding",
-            "journey: agents",
-            "ux-feedback",
-            "needs-triage"
-          ],
-          "priority": 2,
-          "author": "odykyi",
-          "created": "2026-12-04"
-        },
-        {
-          "number": 62,
-          "title": "Add a passkey list and delete UI",
-          "labels": [
-            "P2",
-            "area: passkeys",
-            "size: M"
-          ],
-          "priority": 2,
-          "author": "odykyi",
-          "created": "2026-12-05"
-        },
-        {
-          "number": 63,
-          "title": "Passkey hardening: Public Suffix List, per-profile isolation, timeouts, keychain access flags",
-          "labels": [
-            "P2",
-            "area: passkeys",
-            "area: security",
-            "size: L"
-          ],
-          "priority": 2,
-          "author": "odykyi",
-          "created": "2026-12-05"
-        },
-        {
-          "number": 64,
-          "title": "Enable private vulnerability reporting and add SonarCloud for this repo",
-          "labels": [
-            "P2",
-            "area: security",
-            "size: S"
-          ],
-          "priority": 2,
-          "author": "odykyi",
-          "created": "2026-12-05"
-        },
-        {
-          "number": 88,
-          "title": "mcp-test.sh smoke test always exits 0: failed calls (fill_form ok:false, wait_for met:false) pass silently and are not flagged isError",
-          "labels": [
-            "bug",
-            "good first issue",
-            "difficulty: easy",
-            "area: tests",
-            "priority: P2",
-            "dx",
-            "dogfood",
-            "journey: agents",
-            "reliability",
-            "size: S"
-          ],
-          "priority": 2,
-          "author": "odykyi",
-          "created": "2026-12-10"
-        },
-        {
-          "number": 90,
-          "title": "BROWSER_DEMO has 8 undocumented states, and two break the README's \"demo launches never write\" promise (profile saves a Demo profile, agent-run starts a real agent)",
-          "labels": [
-            "bug",
-            "documentation",
-            "good first issue",
-            "difficulty: easy",
-            "area: docs",
-            "priority: P2",
-            "dx",
-            "dogfood",
-            "tech: swift",
-            "area: macos",
-            "needs: mac test",
-            "size: S"
-          ],
-          "priority": 2,
-          "author": "odykyi",
-          "created": "2026-12-10"
-        },
-        {
-          "number": 94,
-          "title": "Bun reader /?url= fetches loopback, link-local and metadata hosts (and itself), while fetch_page and search refuse them",
-          "labels": [
-            "bug",
-            "good first issue",
-            "difficulty: easy",
-            "area: backend",
-            "priority: P2",
-            "dogfood",
-            "tech: bun",
-            "reliability",
-            "security",
-            "area: security",
-            "size: S"
-          ],
-          "priority": 2,
-          "author": "odykyi",
-          "created": "2026-12-10"
-        },
-        {
-          "number": 95,
-          "title": "fetch_page and the reader report a 404 or 500 page as a success, and tell the agent a 500 \"probably needs JavaScript\"",
-          "labels": [
-            "bug",
-            "good first issue",
-            "difficulty: easy",
-            "area: backend",
-            "priority: P2",
-            "dogfood",
-            "tech: bun",
-            "journey: agents",
-            "ux-feedback",
-            "reliability",
-            "size: S"
-          ],
-          "priority": 2,
-          "author": "odykyi",
-          "created": "2026-12-10"
-        },
-        {
-          "number": 102,
-          "title": "perf: the Bun reader handles one page at a time: a 2 ms page waits 465 ms behind four large ones, and 32 parallel reads take as long as 32 serial ones",
-          "labels": [
-            "good first issue",
-            "difficulty: medium",
-            "area: backend",
-            "priority: P2",
-            "dogfood",
-            "tech: bun",
-            "performance",
-            "area: perf",
-            "size: M"
-          ],
-          "priority": 2,
-          "author": "odykyi",
-          "created": "2026-12-11"
-        },
-        {
-          "number": 107,
-          "title": "perf: toMarkdown is quadratic on unclosed `<a>` / `<hN>` tags (4000 links = 562 ms vs 1.2 ms)",
-          "labels": [
-            "bug",
-            "good first issue",
-            "difficulty: medium",
-            "area: backend",
-            "priority: P2",
-            "dogfood",
-            "tech: bun",
-            "journey: agents",
-            "performance",
-            "area: perf",
-            "size: M"
-          ],
-          "priority": 2,
-          "author": "odykyi",
-          "created": "2026-12-11"
-        },
-        {
-          "number": 112,
-          "title": "perf: favicons are decoded, re-encoded to PNG and written to disk on the main thread, with no dedupe or negative cache",
-          "labels": [
-            "bug",
-            "good first issue",
-            "difficulty: easy",
-            "priority: P2",
-            "dogfood",
-            "tech: swift",
-            "area: macos",
-            "tech: appkit",
-            "performance",
-            "area: perf",
-            "needs: mac test",
-            "size: S"
-          ],
-          "priority": 2,
-          "author": "odykyi",
-          "created": "2026-12-11"
-        },
-        {
-          "number": 117,
-          "title": "perf: sidebar builds a new RowCell for every row on each reloadSidebar, with no view reuse",
-          "labels": [
-            "bug",
-            "good first issue",
-            "difficulty: medium",
-            "priority: P2",
-            "dogfood",
-            "tech: swift",
-            "area: macos",
-            "tech: appkit",
-            "performance",
-            "area: perf",
-            "needs: mac test",
-            "size: M"
-          ],
-          "priority": 2,
-          "author": "odykyi",
-          "created": "2026-12-11"
-        },
-        {
-          "number": 118,
-          "title": "perf: ⌘K palette rebuilds every item and reloads the whole table on each keystroke",
-          "labels": [
-            "bug",
-            "good first issue",
-            "difficulty: medium",
-            "priority: P2",
-            "dogfood",
-            "tech: swift",
-            "area: macos",
-            "performance",
-            "area: perf",
-            "needs: mac test",
-            "size: M"
-          ],
-          "priority": 2,
-          "author": "odykyi",
-          "created": "2026-12-11"
-        },
-        {
-          "number": 120,
-          "title": "perf: Find bar runs WKWebView.find on every keystroke without a debounce",
-          "labels": [
-            "bug",
-            "good first issue",
-            "difficulty: easy",
-            "priority: P2",
-            "dogfood",
-            "tech: swift",
-            "area: macos",
-            "tech: webkit",
-            "performance",
-            "area: perf",
-            "needs: mac test",
-            "size: S"
-          ],
-          "priority": 2,
-          "author": "odykyi",
-          "created": "2026-12-11"
-        },
-        {
-          "number": 121,
-          "title": "perf: StatusBar.layout() calls fittingSize on four stack views in every layout pass",
-          "labels": [
-            "bug",
-            "good first issue",
-            "difficulty: medium",
-            "priority: P2",
-            "dogfood",
-            "tech: swift",
-            "area: macos",
-            "tech: appkit",
-            "performance",
-            "area: perf",
-            "needs: mac test",
-            "size: M"
-          ],
-          "priority": 2,
-          "author": "odykyi",
-          "created": "2026-12-11"
-        },
-        {
-          "number": 122,
-          "title": "perf: StatusBar.render re-creates SF Symbol images and tooltips on every tracker count change",
-          "labels": [
-            "bug",
-            "good first issue",
-            "difficulty: easy",
-            "priority: P2",
-            "dogfood",
-            "tech: swift",
-            "area: macos",
-            "performance",
-            "area: perf",
-            "needs: mac test",
-            "size: S"
-          ],
-          "priority": 2,
-          "author": "odykyi",
-          "created": "2026-12-11"
-        },
-        {
-          "number": 131,
-          "title": "perf: waitFor({text}) reads document.body.innerText every 50 ms until the timeout",
-          "labels": [
-            "bug",
-            "good first issue",
-            "difficulty: easy",
-            "priority: P2",
-            "dogfood",
-            "tech: swift",
-            "area: macos",
-            "tech: webkit",
-            "journey: agents",
-            "performance",
-            "area: perf",
-            "needs: mac test",
-            "size: S"
-          ],
-          "priority": 2,
-          "author": "odykyi",
-          "created": "2026-12-11"
-        },
-        {
-          "number": 132,
-          "title": "perf: Agent Control tree() builds selectors and names for nodes it drops past the 150-line cap",
-          "labels": [
-            "bug",
-            "good first issue",
-            "difficulty: easy",
-            "priority: P2",
-            "dogfood",
-            "tech: swift",
-            "area: macos",
-            "journey: agents",
-            "performance",
-            "area: perf",
-            "needs: mac test",
-            "size: S"
-          ],
-          "priority": 2,
-          "author": "odykyi",
-          "created": "2026-12-11"
         }
       ]
     },
@@ -3436,7 +3430,7 @@
     {
       "repo": "flisk-sh/fliskos",
       "branch": "main",
-      "open": 16,
+      "open": 15,
       "taken": 0,
       "hunts": [],
       "queue": [
@@ -3584,26 +3578,6 @@
           "created": "2026-10-12"
         },
         {
-          "number": 101,
-          "title": "Panel titles are not headings, so screen readers skip them",
-          "labels": [
-            "enhancement",
-            "good first issue",
-            "help wanted",
-            "hacktoberfest",
-            "accessibility",
-            "area: web ui",
-            "tech: javascript",
-            "tech: html",
-            "difficulty: easy",
-            "rank: 7 kyu",
-            "island: UI Lagoon"
-          ],
-          "priority": 5,
-          "author": "kburym",
-          "created": "2026-10-12"
-        },
-        {
           "number": 151,
           "title": "perf: the dashboard refresh starts one `flisk` process per project at once (69 processes, 2.7 GB, load average 79 with 34 projects)",
           "labels": [
@@ -3631,181 +3605,6 @@
           "priority": 5,
           "author": "odykyi",
           "created": "2026-11-11"
-        }
-      ]
-    },
-    {
-      "repo": "flisk-sh/flisk-example",
-      "branch": "master",
-      "open": 11,
-      "taken": 0,
-      "hunts": [],
-      "queue": [
-        {
-          "number": 40,
-          "title": "fix(deps): root package pins @flisk-sh/flisk 1.4.5, far behind the current 1.4.65",
-          "labels": [
-            "bug",
-            "good first issue",
-            "help wanted",
-            "difficulty: easy",
-            "dependencies",
-            "quality",
-            "developer-experience",
-            "dx",
-            "onboarding",
-            "priority: P2",
-            "flisk-cli",
-            "version-drift",
-            "ci",
-            "docs",
-            "maintenance",
-            "chore",
-            "first-run",
-            "area: cli"
-          ],
-          "priority": 2,
-          "author": "odykyi",
-          "created": "2026-11-15"
-        },
-        {
-          "number": 7,
-          "title": "docs: add SECURITY.md with a private reporting route",
-          "labels": [
-            "good first issue",
-            "help wanted",
-            "difficulty: easy",
-            "hacktoberfest",
-            "area: community"
-          ],
-          "priority": 5,
-          "author": "kburym",
-          "created": "2026-10-11"
-        },
-        {
-          "number": 8,
-          "title": "docs: add CODE_OF_CONDUCT.md",
-          "labels": [
-            "good first issue",
-            "help wanted",
-            "difficulty: easy",
-            "hacktoberfest",
-            "area: community"
-          ],
-          "priority": 5,
-          "author": "kburym",
-          "created": "2026-10-11"
-        },
-        {
-          "number": 9,
-          "title": "chore: add .editorconfig matching the existing files",
-          "labels": [
-            "good first issue",
-            "help wanted",
-            "difficulty: easy",
-            "hacktoberfest",
-            "area: community"
-          ],
-          "priority": 5,
-          "author": "kburym",
-          "created": "2026-10-11"
-        },
-        {
-          "number": 10,
-          "title": "docs: add a pull request template",
-          "labels": [
-            "good first issue",
-            "help wanted",
-            "difficulty: easy",
-            "hacktoberfest",
-            "area: community"
-          ],
-          "priority": 5,
-          "author": "kburym",
-          "created": "2026-10-11"
-        },
-        {
-          "number": 11,
-          "title": "docs: add a README to each service folder",
-          "labels": [
-            "good first issue",
-            "help wanted",
-            "difficulty: easy",
-            "hacktoberfest",
-            "area: docs"
-          ],
-          "priority": 5,
-          "author": "kburym",
-          "created": "2026-10-11"
-        },
-        {
-          "number": 12,
-          "title": "test: health route check for the two API services",
-          "labels": [
-            "help wanted",
-            "difficulty: medium",
-            "hacktoberfest",
-            "area: tests"
-          ],
-          "priority": 5,
-          "author": "kburym",
-          "created": "2026-10-11"
-        },
-        {
-          "number": 13,
-          "title": "docs: explain the .autogenerated placeholders in the README",
-          "labels": [
-            "good first issue",
-            "help wanted",
-            "difficulty: easy",
-            "hacktoberfest",
-            "area: docs"
-          ],
-          "priority": 5,
-          "author": "kburym",
-          "created": "2026-10-11"
-        },
-        {
-          "number": 14,
-          "title": "chore: pin base image tags in the API Dockerfiles",
-          "labels": [
-            "good first issue",
-            "help wanted",
-            "difficulty: easy",
-            "hacktoberfest",
-            "area: ci"
-          ],
-          "priority": 5,
-          "author": "kburym",
-          "created": "2026-10-11"
-        },
-        {
-          "number": 39,
-          "title": "perf(ci): 'Free port 5432' step purges Postgres with apt and takes 5-31 s per job (<1 s with the fixed template)",
-          "labels": [
-            "enhancement",
-            "good first issue",
-            "help wanted",
-            "difficulty: easy",
-            "hacktoberfest",
-            "area: ci",
-            "performance",
-            "yaml",
-            "tech: github-actions",
-            "tech: postgres",
-            "area: infrastructure",
-            "rank: 8 kyu",
-            "latency",
-            "quality",
-            "benchmark",
-            "developer-experience",
-            "configuration",
-            "ci-cd",
-            "dx"
-          ],
-          "priority": 5,
-          "author": "odykyi",
-          "created": "2026-11-14"
         }
       ]
     },
@@ -3973,194 +3772,6 @@
           "priority": 5,
           "author": "AK-Lmn",
           "created": "2026-11-30"
-        }
-      ]
-    },
-    {
-      "repo": "flisk-sh/flisk-restaurant-example",
-      "branch": "main",
-      "open": 11,
-      "taken": 0,
-      "hunts": [],
-      "queue": [
-        {
-          "number": 61,
-          "title": "CI: 18 of 22 Dependabot PR runs fail at 'bun install --frozen-lockfile' (lockfile had changes)",
-          "labels": [
-            "bug",
-            "good first issue",
-            "help wanted",
-            "difficulty: easy",
-            "area: ci",
-            "area: tests",
-            "dependencies",
-            "javascript",
-            "quality",
-            "developer-experience",
-            "dx",
-            "github-actions",
-            "dependabot",
-            "bun",
-            "priority: P2",
-            "tech: bun",
-            "typescript",
-            "devops"
-          ],
-          "priority": 2,
-          "author": "odykyi",
-          "created": "2026-11-14"
-        },
-        {
-          "number": 62,
-          "title": "fix(deps): root package pins @flisk-sh/flisk 1.4.47, far behind the current 1.4.65",
-          "labels": [
-            "bug",
-            "good first issue",
-            "help wanted",
-            "difficulty: easy",
-            "dependencies",
-            "quality",
-            "developer-experience",
-            "dx",
-            "priority: P2",
-            "onboarding",
-            "flisk-cli",
-            "version-drift",
-            "ci",
-            "docs",
-            "maintenance",
-            "chore",
-            "first-run",
-            "area: cli"
-          ],
-          "priority": 2,
-          "author": "odykyi",
-          "created": "2026-11-15"
-        },
-        {
-          "number": 9,
-          "title": "test: add a health smoke test for each service",
-          "labels": [
-            "help wanted",
-            "difficulty: medium",
-            "hacktoberfest",
-            "area: tests"
-          ],
-          "priority": 5,
-          "author": "kburym",
-          "created": "2026-10-11"
-        },
-        {
-          "number": 10,
-          "title": "chore: enable Dependabot",
-          "labels": [
-            "good first issue",
-            "help wanted",
-            "difficulty: easy",
-            "hacktoberfest",
-            "area: ci"
-          ],
-          "priority": 5,
-          "author": "kburym",
-          "created": "2026-10-11"
-        },
-        {
-          "number": 11,
-          "title": "docs: add CONTRIBUTING.md",
-          "labels": [
-            "good first issue",
-            "help wanted",
-            "difficulty: easy",
-            "hacktoberfest",
-            "area: community"
-          ],
-          "priority": 5,
-          "author": "kburym",
-          "created": "2026-10-11"
-        },
-        {
-          "number": 12,
-          "title": "docs: add SECURITY.md with a private reporting route",
-          "labels": [
-            "good first issue",
-            "help wanted",
-            "difficulty: easy",
-            "hacktoberfest",
-            "area: community"
-          ],
-          "priority": 5,
-          "author": "kburym",
-          "created": "2026-10-11"
-        },
-        {
-          "number": 13,
-          "title": "docs: add CODE_OF_CONDUCT.md",
-          "labels": [
-            "good first issue",
-            "help wanted",
-            "difficulty: easy",
-            "hacktoberfest",
-            "area: community"
-          ],
-          "priority": 5,
-          "author": "kburym",
-          "created": "2026-10-11"
-        },
-        {
-          "number": 14,
-          "title": "chore: add .editorconfig matching the existing files",
-          "labels": [
-            "good first issue",
-            "help wanted",
-            "difficulty: easy",
-            "hacktoberfest",
-            "area: community"
-          ],
-          "priority": 5,
-          "author": "kburym",
-          "created": "2026-10-11"
-        },
-        {
-          "number": 15,
-          "title": "docs: add a pull request template",
-          "labels": [
-            "good first issue",
-            "help wanted",
-            "difficulty: easy",
-            "hacktoberfest",
-            "area: community"
-          ],
-          "priority": 5,
-          "author": "kburym",
-          "created": "2026-10-11"
-        },
-        {
-          "number": 60,
-          "title": "perf(ci): 'Free port 5432' step purges Postgres with apt and takes 5-31 s per job (<1 s with the fixed template)",
-          "labels": [
-            "enhancement",
-            "good first issue",
-            "help wanted",
-            "difficulty: easy",
-            "hacktoberfest",
-            "area: ci",
-            "performance",
-            "yaml",
-            "tech: github-actions",
-            "tech: postgres",
-            "area: infrastructure",
-            "rank: 8 kyu",
-            "latency",
-            "quality",
-            "benchmark",
-            "developer-experience",
-            "configuration",
-            "ci-cd",
-            "dx"
-          ],
-          "priority": 5,
-          "author": "odykyi",
-          "created": "2026-11-14"
         }
       ]
     },
@@ -4544,6 +4155,327 @@
       ]
     },
     {
+      "repo": "flisk-sh/flisk-example",
+      "branch": "master",
+      "open": 10,
+      "taken": 0,
+      "hunts": [],
+      "queue": [
+        {
+          "number": 40,
+          "title": "fix(deps): root package pins @flisk-sh/flisk 1.4.5, far behind the current 1.4.65",
+          "labels": [
+            "bug",
+            "good first issue",
+            "help wanted",
+            "difficulty: easy",
+            "dependencies",
+            "quality",
+            "developer-experience",
+            "dx",
+            "onboarding",
+            "priority: P2",
+            "flisk-cli",
+            "version-drift",
+            "ci",
+            "docs",
+            "maintenance",
+            "chore",
+            "first-run",
+            "area: cli"
+          ],
+          "priority": 2,
+          "author": "odykyi",
+          "created": "2026-11-15"
+        },
+        {
+          "number": 7,
+          "title": "docs: add SECURITY.md with a private reporting route",
+          "labels": [
+            "good first issue",
+            "help wanted",
+            "difficulty: easy",
+            "hacktoberfest",
+            "area: community"
+          ],
+          "priority": 5,
+          "author": "kburym",
+          "created": "2026-10-11"
+        },
+        {
+          "number": 8,
+          "title": "docs: add CODE_OF_CONDUCT.md",
+          "labels": [
+            "good first issue",
+            "help wanted",
+            "difficulty: easy",
+            "hacktoberfest",
+            "area: community"
+          ],
+          "priority": 5,
+          "author": "kburym",
+          "created": "2026-10-11"
+        },
+        {
+          "number": 9,
+          "title": "chore: add .editorconfig matching the existing files",
+          "labels": [
+            "good first issue",
+            "help wanted",
+            "difficulty: easy",
+            "hacktoberfest",
+            "area: community"
+          ],
+          "priority": 5,
+          "author": "kburym",
+          "created": "2026-10-11"
+        },
+        {
+          "number": 10,
+          "title": "docs: add a pull request template",
+          "labels": [
+            "good first issue",
+            "help wanted",
+            "difficulty: easy",
+            "hacktoberfest",
+            "area: community"
+          ],
+          "priority": 5,
+          "author": "kburym",
+          "created": "2026-10-11"
+        },
+        {
+          "number": 11,
+          "title": "docs: add a README to each service folder",
+          "labels": [
+            "good first issue",
+            "help wanted",
+            "difficulty: easy",
+            "hacktoberfest",
+            "area: docs"
+          ],
+          "priority": 5,
+          "author": "kburym",
+          "created": "2026-10-11"
+        },
+        {
+          "number": 12,
+          "title": "test: health route check for the two API services",
+          "labels": [
+            "help wanted",
+            "difficulty: medium",
+            "hacktoberfest",
+            "area: tests"
+          ],
+          "priority": 5,
+          "author": "kburym",
+          "created": "2026-10-11"
+        },
+        {
+          "number": 13,
+          "title": "docs: explain the .autogenerated placeholders in the README",
+          "labels": [
+            "good first issue",
+            "help wanted",
+            "difficulty: easy",
+            "hacktoberfest",
+            "area: docs"
+          ],
+          "priority": 5,
+          "author": "kburym",
+          "created": "2026-10-11"
+        },
+        {
+          "number": 14,
+          "title": "chore: pin base image tags in the API Dockerfiles",
+          "labels": [
+            "good first issue",
+            "help wanted",
+            "difficulty: easy",
+            "hacktoberfest",
+            "area: ci"
+          ],
+          "priority": 5,
+          "author": "kburym",
+          "created": "2026-10-11"
+        }
+      ]
+    },
+    {
+      "repo": "flisk-sh/flisk-restaurant-example",
+      "branch": "main",
+      "open": 10,
+      "taken": 0,
+      "hunts": [],
+      "queue": [
+        {
+          "number": 61,
+          "title": "CI: 18 of 22 Dependabot PR runs fail at 'bun install --frozen-lockfile' (lockfile had changes)",
+          "labels": [
+            "bug",
+            "good first issue",
+            "help wanted",
+            "difficulty: easy",
+            "area: ci",
+            "area: tests",
+            "dependencies",
+            "javascript",
+            "quality",
+            "developer-experience",
+            "dx",
+            "github-actions",
+            "dependabot",
+            "bun",
+            "priority: P2",
+            "tech: bun",
+            "typescript",
+            "devops"
+          ],
+          "priority": 2,
+          "author": "odykyi",
+          "created": "2026-11-14"
+        },
+        {
+          "number": 62,
+          "title": "fix(deps): root package pins @flisk-sh/flisk 1.4.47, far behind the current 1.4.65",
+          "labels": [
+            "bug",
+            "good first issue",
+            "help wanted",
+            "difficulty: easy",
+            "dependencies",
+            "quality",
+            "developer-experience",
+            "dx",
+            "priority: P2",
+            "onboarding",
+            "flisk-cli",
+            "version-drift",
+            "ci",
+            "docs",
+            "maintenance",
+            "chore",
+            "first-run",
+            "area: cli"
+          ],
+          "priority": 2,
+          "author": "odykyi",
+          "created": "2026-11-15"
+        },
+        {
+          "number": 9,
+          "title": "test: add a health smoke test for each service",
+          "labels": [
+            "help wanted",
+            "difficulty: medium",
+            "hacktoberfest",
+            "area: tests"
+          ],
+          "priority": 5,
+          "author": "kburym",
+          "created": "2026-10-11"
+        },
+        {
+          "number": 10,
+          "title": "chore: enable Dependabot",
+          "labels": [
+            "good first issue",
+            "help wanted",
+            "difficulty: easy",
+            "hacktoberfest",
+            "area: ci"
+          ],
+          "priority": 5,
+          "author": "kburym",
+          "created": "2026-10-11"
+        },
+        {
+          "number": 12,
+          "title": "docs: add SECURITY.md with a private reporting route",
+          "labels": [
+            "good first issue",
+            "help wanted",
+            "difficulty: easy",
+            "hacktoberfest",
+            "area: community"
+          ],
+          "priority": 5,
+          "author": "kburym",
+          "created": "2026-10-11"
+        },
+        {
+          "number": 13,
+          "title": "docs: add CODE_OF_CONDUCT.md",
+          "labels": [
+            "good first issue",
+            "help wanted",
+            "difficulty: easy",
+            "hacktoberfest",
+            "area: community"
+          ],
+          "priority": 5,
+          "author": "kburym",
+          "created": "2026-10-11"
+        },
+        {
+          "number": 14,
+          "title": "chore: add .editorconfig matching the existing files",
+          "labels": [
+            "good first issue",
+            "help wanted",
+            "difficulty: easy",
+            "hacktoberfest",
+            "area: community"
+          ],
+          "priority": 5,
+          "author": "kburym",
+          "created": "2026-10-11"
+        },
+        {
+          "number": 15,
+          "title": "docs: add a pull request template",
+          "labels": [
+            "good first issue",
+            "help wanted",
+            "difficulty: easy",
+            "hacktoberfest",
+            "area: community"
+          ],
+          "priority": 5,
+          "author": "kburym",
+          "created": "2026-10-11"
+        },
+        {
+          "number": 60,
+          "title": "perf(ci): 'Free port 5432' step purges Postgres with apt and takes 5-31 s per job (<1 s with the fixed template)",
+          "labels": [
+            "enhancement",
+            "good first issue",
+            "help wanted",
+            "difficulty: easy",
+            "hacktoberfest",
+            "area: ci",
+            "performance",
+            "yaml",
+            "tech: github-actions",
+            "tech: postgres",
+            "area: infrastructure",
+            "rank: 8 kyu",
+            "latency",
+            "quality",
+            "benchmark",
+            "developer-experience",
+            "configuration",
+            "ci-cd",
+            "dx"
+          ],
+          "priority": 5,
+          "author": "odykyi",
+          "created": "2026-11-14"
+        }
+      ]
+    },
+    {
       "repo": "flisk-sh/flisk-auth-queue-email-example",
       "branch": "main",
       "open": 10,
@@ -4714,119 +4646,6 @@
           "priority": 5,
           "author": "kburym",
           "created": "2026-10-11"
-        }
-      ]
-    },
-    {
-      "repo": "flisk-sh/flisk-docker-compose-example",
-      "branch": "master",
-      "open": 9,
-      "taken": 0,
-      "hunts": [],
-      "queue": [
-        {
-          "number": 4,
-          "title": "chore: pin the Dockerfile base image to a digest",
-          "labels": [
-            "help wanted",
-            "difficulty: medium",
-            "hacktoberfest",
-            "area: ci"
-          ],
-          "priority": 5,
-          "author": "kburym",
-          "created": "2026-10-11"
-        },
-        {
-          "number": 5,
-          "title": "chore: pin the TDK installer instead of the latest release",
-          "labels": [
-            "help wanted",
-            "difficulty: medium",
-            "hacktoberfest",
-            "area: ci"
-          ],
-          "priority": 5,
-          "author": "kburym",
-          "created": "2026-10-11"
-        },
-        {
-          "number": 9,
-          "title": "docs: add SECURITY.md with a private reporting route",
-          "labels": [
-            "good first issue",
-            "help wanted",
-            "difficulty: easy",
-            "hacktoberfest",
-            "area: community"
-          ],
-          "priority": 5,
-          "author": "kburym",
-          "created": "2026-10-11"
-        },
-        {
-          "number": 10,
-          "title": "docs: add CODE_OF_CONDUCT.md",
-          "labels": [
-            "good first issue",
-            "help wanted",
-            "difficulty: easy",
-            "hacktoberfest",
-            "area: community"
-          ],
-          "priority": 5,
-          "author": "kburym",
-          "created": "2026-10-11"
-        },
-        {
-          "number": 11,
-          "title": "chore: add .editorconfig matching the existing files",
-          "labels": [
-            "good first issue",
-            "help wanted",
-            "difficulty: easy",
-            "hacktoberfest",
-            "area: community"
-          ],
-          "priority": 5,
-          "author": "kburym",
-          "created": "2026-10-11"
-        },
-        {
-          "number": 12,
-          "title": "docs: add a pull request template",
-          "labels": [
-            "good first issue",
-            "help wanted",
-            "difficulty: easy",
-            "hacktoberfest",
-            "area: community"
-          ],
-          "priority": 5,
-          "author": "kburym",
-          "created": "2026-10-11"
-        },
-        {
-          "number": 13,
-          "title": "docs: the README edits services/pre-alpha/api/service.json, which this repo does not contain",
-          "labels": [
-            "good first issue",
-            "help wanted",
-            "difficulty: easy",
-            "hacktoberfest",
-            "area: docs"
-          ],
-          "priority": 5,
-          "author": "kburym",
-          "created": "2026-10-11"
-        },
-        {
-          "number": 32,
-          "title": "docs: add SECURITY.md vulnerability reporting policy",
-          "labels": [],
-          "priority": 5,
-          "author": "AK-Lmn",
-          "created": "2026-11-30"
         }
       ]
     },
@@ -5048,6 +4867,105 @@
         },
         {
           "number": 26,
+          "title": "docs: add SECURITY.md vulnerability reporting policy",
+          "labels": [],
+          "priority": 5,
+          "author": "AK-Lmn",
+          "created": "2026-11-30"
+        }
+      ]
+    },
+    {
+      "repo": "flisk-sh/flisk-docker-compose-example",
+      "branch": "master",
+      "open": 8,
+      "taken": 0,
+      "hunts": [],
+      "queue": [
+        {
+          "number": 4,
+          "title": "chore: pin the Dockerfile base image to a digest",
+          "labels": [
+            "help wanted",
+            "difficulty: medium",
+            "hacktoberfest",
+            "area: ci"
+          ],
+          "priority": 5,
+          "author": "kburym",
+          "created": "2026-10-11"
+        },
+        {
+          "number": 5,
+          "title": "chore: pin the TDK installer instead of the latest release",
+          "labels": [
+            "help wanted",
+            "difficulty: medium",
+            "hacktoberfest",
+            "area: ci"
+          ],
+          "priority": 5,
+          "author": "kburym",
+          "created": "2026-10-11"
+        },
+        {
+          "number": 9,
+          "title": "docs: add SECURITY.md with a private reporting route",
+          "labels": [
+            "good first issue",
+            "help wanted",
+            "difficulty: easy",
+            "hacktoberfest",
+            "area: community"
+          ],
+          "priority": 5,
+          "author": "kburym",
+          "created": "2026-10-11"
+        },
+        {
+          "number": 10,
+          "title": "docs: add CODE_OF_CONDUCT.md",
+          "labels": [
+            "good first issue",
+            "help wanted",
+            "difficulty: easy",
+            "hacktoberfest",
+            "area: community"
+          ],
+          "priority": 5,
+          "author": "kburym",
+          "created": "2026-10-11"
+        },
+        {
+          "number": 11,
+          "title": "chore: add .editorconfig matching the existing files",
+          "labels": [
+            "good first issue",
+            "help wanted",
+            "difficulty: easy",
+            "hacktoberfest",
+            "area: community"
+          ],
+          "priority": 5,
+          "author": "kburym",
+          "created": "2026-10-11"
+        },
+        {
+          "number": 12,
+          "title": "docs: add a pull request template",
+          "labels": [
+            "good first issue",
+            "help wanted",
+            "difficulty: easy",
+            "hacktoberfest",
+            "area: community"
+          ],
+          "priority": 5,
+          "author": "kburym",
+          "created": "2026-10-11"
+        },
+        {
+          "number": 32,
           "title": "docs: add SECURITY.md vulnerability reporting policy",
           "labels": [],
           "priority": 5,
