@@ -1,4 +1,4 @@
-# Every 6 hours, 30 minutes before Bump GEL pins: release the newest green main commit when it is ahead of the latest release,
+# Every 6 hours, 30 minutes before Batch org changes: release the newest green main commit when it is ahead of the latest release,
 # so a fix on main reaches a tagged version (and `@v1`) without anyone cutting it by hand. feat → minor, anything else → patch;
 # a breaking change stops the run, since a major release moves callers off `@v1`. Kill switch: set the repository variable GEL_PAUSE to 1.
 # Publishes with the flisk-gel App token: a release made with the workflow's own token would not fire move-v1.yml.

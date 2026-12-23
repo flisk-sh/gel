@@ -1,8 +1,8 @@
 # Every 6 hours: one branch, gel/batch, and one PR per flisk-sh repo carrying every pending org change (the pin bump and the
 # CI cuts so far), one commit per producer in one push, so each repo runs CI once for all of them. Merged by the merge-green
 # job: on the required checks alone when every change is in GEL's own files, else once every check passed.
-# See scripts/batch.mjs and docs/batch-branch.md. The old Bump GEL pins and Trim CI jobs leave a repo alone once gel/batch
-# carries their change there.
+# See scripts/batch.mjs and docs/batch-branch.md. Only this job moves the GEL pin (docs/adr/0033). The old Trim CI job
+# leaves a repo alone once gel/batch carries its change there.
 # Writes with the flisk-gel App token (GEL_APP_ID and GEL_APP_PRIVATE_KEY), or GEL_AUTOFIX_GITHUB_TOKEN while the App is not
 # set up. Kill switches: the repository variable GEL_PAUSE set to 1 stops it; GEL_BATCH_SKIP=<name>,<name> turns producers off.
 name: Batch org changes

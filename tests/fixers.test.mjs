@@ -30,7 +30,7 @@ test("each fixer may touch only its own kind of file", () => {
 });
 
 test("every write workflow gets its token from the gel-token action, never the personal token alone", () => {
-  for (const f of ["autofix.yml", "bump-pins.yml", "promote.yml", "board-agent.yml"]) {
+  for (const f of ["autofix.yml", "batch.yml", "promote.yml", "board-agent.yml"]) {
     const w = src(`.github/workflows/${f}`);
     assert.match(w, /uses: \.\/\.github\/actions\/gel-token/, f);
     assert.doesNotMatch(w, /GH_TOKEN: \$\{\{ secrets\.GEL_AUTOFIX_GITHUB_TOKEN/, f);

@@ -220,7 +220,7 @@ test("a second run finds the PR and writes nothing", () => {
   assert.ok(!calls.some(([a]) => a.includes("-X ") || a.startsWith("pr create")));
 });
 
-test("the pin bump job moves the caller this job wrote, so nobody has to", () => {
+test("the batch job moves the caller this job wrote, so nobody has to", () => {
   const NEW = "c".repeat(40);
   const { stdout, calls } = runScript([
     ["^api repos/flisk-sh/gel/commits/c+/check-runs", { check_runs: ["selftest", "gel / GEL guards"].map((name) => ({ name, status: "completed", conclusion: "success" })) }],
@@ -240,9 +240,13 @@ test("the pin bump job moves the caller this job wrote, so nobody has to", () =>
     ["git/commits/h$", { tree: { sha: "t" } }],
     ["^api -X POST repos/flisk-sh/chat/git/", { sha: "new" }],
     ["^pr create", "https://github.com/flisk-sh/chat/pull/2\n"],
-    ["^search prs", []],
-  ], "scripts/bump-pins.mjs", []);
+    ["^search prs", [{ url: "https://github.com/flisk-sh/chat/pull/1", repository: { nameWithOwner: "flisk-sh/chat" } }]],
+    ["^api repos/flisk-sh/chat/pulls/1/commits", [{ author: { login: "bot" }, commit: { message: "chore(gel): bump pin to abc1234" } }]],
+    ["^pr (close|merge)", ""],
+  ], "scripts/batch.mjs", ["--only-producer", "pin"]);
   assert.match(stdout, /1 opened.*0 failed/);
+  // a pull request left on the pin's old branch would only conflict with this one
+  assert.ok(calls.some(([a]) => a.startsWith("pr close https://github.com/flisk-sh/chat/pull/1 --delete-branch")));
   const caller = JSON.parse(calls.find(([a]) => a.includes("git/trees --input"))[1]).tree.find((f) => f.path === CALLER).content;
   // gel.yml was already on the target: the caller alone being behind is reason enough, and uses and gel_ref move together
   assert.equal(caller, callerWorkflow(NEW, undefined, "FLISK_ANALYTICS_KEY"));

@@ -26,7 +26,10 @@ test("only failed checks count as red, not cancelled, skipped or running ones", 
 
 test("a red head counts against the producers that are not gelOnly, or all when every one is", () => {
   assert.deepEqual(suspects([by("pin"), by("ci-trim"), by("safe-deploy")]), ["ci-trim", "safe-deploy"]);
-  assert.deepEqual(suspects([by("pin")]), ["pin"]);
+  assert.deepEqual(suspects([by("ci-trim")]), ["ci-trim"]);
+  // the pin has no branch of its own to leave to (ADR 0033)
+  assert.deepEqual(suspects([by("pin")]), []);
+  assert.ok(pickProducers(PRODUCERS, { skip: ["pin"] }).some((p) => p.name === "pin"));
   assert.deepEqual(suspects([]), []);
 });
 

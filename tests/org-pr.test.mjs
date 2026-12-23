@@ -37,6 +37,20 @@ test("the merge job's own retry commit does not count as a hand commit, and a ti
   assert.equal(handMade([commit("someone", RETRY)], "bot", title), true);
 });
 
+test("the conflict job's merge commit is not a hand commit, a person's merge is", () => {
+  const title = /^chore\(gel\): bump pin to [0-9a-f]+$/;
+  const merge = (name, message) => ({ author: null, commit: { author: { name }, message } });
+  const bump = { author: { login: "bot" }, commit: { message: "chore(gel): bump pin to abc1234" } };
+  assert.equal(handMade([bump, merge("GEL autofix", "Merge main (GEL)")], "bot", title), false);
+  assert.equal(handMade([bump, merge("GEL autofix", "Merge main, resolving a.js, b.js (GEL)")], "bot", title), false);
+  assert.equal(handMade([bump, merge("Someone", "Merge main (GEL)")], "bot", title), true);
+  assert.equal(handMade([bump, merge("GEL autofix", "fix: something")], "bot", title), true);
+});
+
+test("one job moves the GEL pin: no other script writes it (ADR 0033)", () => {
+  assert.deepEqual(scripts.filter(([, text]) => /\bbumpPin\(/.test(text)).map(([f]) => f), []);
+});
+
 test("settling an org PR takes auto-merge off and merges nothing", () => {
   const calls = [], tally = { waiting: 0 };
   makeSettle({ gh: (...a) => calls.push(a.join(" ")), tally, log: () => {} })("o/r", "main", "u");
