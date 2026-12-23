@@ -1,0 +1,33 @@
+# Worker logs are turned on without request records, and a person merges it
+
+Date: 2026-12-23. Status: proposed. Follows [ADR 0024](0024-config-gaps-are-fixed-by-rule-in-the-autofix-loop.md).
+
+## Context
+
+`wrangler-observability` reports 34 org repos whose Workers keep no logs, so an error in production cannot be read later. Turning
+logs on is different from the other config gaps: it changes a production config, and it starts to store something. By default
+Cloudflare also keeps an invocation log per request, with the request and its metadata, for up to 7 days.
+
+## Decision
+
+- The fixer adds `[observability.logs]` with `enabled = true` and `invocation_logs = false`: errors and console lines, no record of
+  every request. Whether to keep request records is a person's choice per Worker.
+- Any mention of observability in the config, a comment or `false` included, is left alone. So are Pages projects and Workers with
+  no `main`.
+- A person merges these pull requests (`autoMerge: false`), and the fixer does not run on a pull request, where its commit would
+  merge with the rest. The owner may promote it after reading the first ones.
+- The guard accepts `observability.logs.enabled` too: `observability.enabled` is short for it.
+
+## Alternatives
+
+- `observability.enabled = true` alone, as some repos have: stores a record of each visit in 33 repos at once, which no privacy page
+  says.
+- Merge by itself: the dry run was clean (33 of 33 repos, 35 configs, each equal to the old one plus this table), but a pull
+  request's checks do not deploy the Worker.
+
+## Consequences
+
+- Console lines are stored for up to 7 days. Of the 84 found in the Workers' own source, a search for personal data found one that
+  writes a GitHub login on purpose (fleet, `src/service-callers.js`). A new line that logs personal data would be stored too.
+- The free plan takes 500 MB of logs a day for the whole account. Without request records only errors and console lines count.
+- At most 10 of these pull requests wait at once; the rest follow as they are merged or closed.

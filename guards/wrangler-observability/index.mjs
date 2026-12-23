@@ -1,49 +1,53 @@
 export const name = "wrangler-observability";
 
-// Fails when wrangler.toml, wrangler.json, or wrangler.jsonc exists and observability.enabled is not true.
+// Fails when wrangler.toml, wrangler.json, or wrangler.jsonc exists and Workers Logs are off: neither `observability.enabled`
+// nor `observability.logs.enabled` (which the first is short for) is true.
 // Offline, reads the config only. Skip repos with no wrangler file.
 
 const WRANGLER_FILE = /(?:^|\/)wrangler\.(?:toml|jsonc?)$/;
 
-function stripJsonComments(text) {
-  // Remove multi-line /* ... */ comments and single-line // comments (not inside strings)
-  return text.replace(/\/\*[\s\S]*?\*\//g, "").replace(/(^|[^\\])\/\/.*$/gm, "$1");
+/**
+ * JSONC as JSON of the same length: comments and trailing commas become spaces, text inside a string ("https://...") stays.
+ * One pass over the characters: a regular expression for this can take exponential time on a file full of comment marks.
+ */
+export function plainJson(text) {
+  const out = text.split("");
+  const wipe = (from, to) => { for (let k = from; k < to; k++) if (out[k] !== "\n") out[k] = " "; };
+  let comma = -1; // a comma with nothing after it yet
+  for (let i = 0; i < text.length; i++) {
+    const ch = text[i];
+    if (/\s/.test(ch)) continue;
+    if (ch === "/" && (text[i + 1] === "/" || text[i + 1] === "*")) {
+      const line = text[i + 1] === "/";
+      const at = text.indexOf(line ? "\n" : "*/", i + 2);
+      const end = at < 0 ? text.length : at + (line ? 0 : 2);
+      wipe(i, end);
+      i = end - 1;
+      continue;
+    }
+    if ((ch === "}" || ch === "]") && comma >= 0) out[comma] = " ";
+    comma = ch === "," ? i : -1;
+    if (ch === '"') for (i++; i < text.length && text[i] !== '"'; i++) if (text[i] === "\\") i++;
+  }
+  return out.join("");
 }
+export const parseJsonc = (text) => JSON.parse(plainJson(text));
 
 function checkWranglerConfig(content, filename) {
   if (filename.endsWith(".toml")) {
-    const lines = content.split("\n");
-    let inObsBlock = false;
-    for (let i = 0; i < lines.length; i++) {
-      const line = lines[i].replace(/#.*$/, "").trim();
-      if (!line) continue;
-      if (/^\[([^\]]+)\]$/.test(line)) {
-        inObsBlock = line === "[observability]";
-        continue;
-      }
-      if (inObsBlock) {
-        const m = line.match(/^enabled\s*=\s*(\w+)/);
-        if (m) {
-          return m[1] === "true";
-        }
-      }
-    }
-    // Also check dotted key: observability.enabled = true
-    for (const l of lines) {
+    let table = "";
+    for (const l of content.split("\n")) {
       const line = l.replace(/#.*$/, "").trim();
-      const m = line.match(/^observability\.enabled\s*=\s*(\w+)/);
-      if (m) {
-        return m[1] === "true";
-      }
+      if (line.startsWith("[") && line.endsWith("]")) { table = line.replace(/[[\]]/g, "").trim(); continue; }
+      const on = /^([\w.]+)\s*=\s*true$/.exec(line);
+      if (on && ["observability.enabled", "observability.logs.enabled"].includes(table ? `${table}.${on[1]}` : on[1])) return true;
+      if (!table && /^observability\s*=/.test(line) && line.split(/[{,}]/).some((part) => /^enabled\s*=\s*true$/.test(part.trim()))) return true;
     }
     return false;
   }
-
-  // JSON or JSONC
   try {
-    const cleaned = stripJsonComments(content);
-    const parsed = JSON.parse(cleaned);
-    return parsed?.observability?.enabled === true;
+    const o = parseJsonc(content)?.observability;
+    return o?.enabled === true || o?.logs?.enabled === true;
   } catch {
     return false;
   }
