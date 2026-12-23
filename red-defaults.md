@@ -1,18 +1,17 @@
-# Red default branches (2026-12-23 16:03 UTC)
+# Red default branches (2026-12-23 18:41 UTC)
 
-32 fixed, 12 still red.
+31 fixed, 13 still red.
 
 ## Fixed
 
 | Repository | Was failing | Red since | Fixed | Pull request |
 |---|---|---|---|---|
+| flisk-sh/flisk-cli | PR bot (cancelled) | 2026-12-23 01:50 | 2026-12-23 18:41 | https://github.com/flisk-sh/flisk-cli/pull/1224 |
 | flisk-sh/website | deploy / Deploy | 2026-12-23 14:44 | 2026-12-23 16:03 | https://github.com/flisk-sh/website/pull/376 |
 | flisk-sh/pages | CI passed, Browser E2E | 2026-12-23 07:58 | 2026-12-23 15:35 | https://github.com/flisk-sh/pages/pull/406 |
-| flisk-sh/homebrew-tap | test (macos-latest) (cancelled) | 2026-12-23 14:44 | 2026-12-23 15:35 | https://github.com/flisk-sh/homebrew-tap/pull/11 |
 | flisk-sh/chat | check | 2026-12-23 13:23 | 2026-12-23 14:44 | https://github.com/flisk-sh/chat/pull/1139 |
 | flisk-sh/founder | deploy / Deploy, check | 2026-12-23 13:23 | 2026-12-23 14:44 | https://github.com/flisk-sh/founder/pull/202 |
 | flisk-sh/grow | deploy / Deploy, test | 2026-12-23 13:23 | 2026-12-23 14:44 | https://github.com/flisk-sh/grow/pull/272 |
-| flisk-sh/fliskos | deploy / Deploy | 2026-12-22 13:41 | 2026-12-23 12:24 | https://github.com/flisk-sh/fliskos/pull/256 |
 | flisk-sh/secrets | rotate | 2026-12-23 01:35 | 2026-12-23 12:24 | https://github.com/flisk-sh/secrets/pull/139 |
 | flisk-sh/maps | Build places | 2026-12-23 07:58 | 2026-12-23 12:24 | https://github.com/flisk-sh/maps/pull/82 |
 | flisk-sh/login | deploy / Deploy | 2026-12-23 00:32 | 2026-12-23 01:50 | https://github.com/flisk-sh/login/pull/84 |
@@ -51,7 +50,8 @@
 | flisk-sh/flisk-auth-queue-email-example | Dependabot | 2026-12-23 00:32 |
 | flisk-sh/code | mac (cancelled) | 2026-12-23 01:35 |
 | flisk-sh/control | Tests and app build (cancelled) | 2026-12-23 01:35 |
-| flisk-sh/flisk-cli | PR bot (cancelled) | 2026-12-23 01:50 |
 | flisk-sh/browser | mac (cancelled) | 2026-12-23 01:50 |
 | flisk-sh/live-preview | first-run | 2026-12-23 13:23 |
 | flisk-sh/run-my-agents | Mac app compiles (cancelled) | 2026-12-23 14:44 |
+| flisk-sh/fliskos | Mac app (cancelled) | 2026-12-23 18:41 |
+| flisk-sh/homebrew-tap | test (macos-latest) (cancelled) | 2026-12-23 18:41 |
