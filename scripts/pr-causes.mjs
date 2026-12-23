@@ -16,6 +16,7 @@ const { opt, gh, firstLine, org } = orgGh(argv, () => Infinity);
 const days = Number(opt("days") ?? 14), maxRuns = Number(opt("max-runs") ?? 150), at = new Date().toISOString();
 const since = new Date(Date.parse(at) - days * 86_400_000).toISOString().slice(0, 10);
 const only = opt("only")?.split(",");
+const KEEP_CALLS = 2000;
 const partial = [];
 const run = promisify(execFile);
 const api = async (path) => JSON.parse((await run(ghBin(), ["api", path], { maxBuffer: 1 << 26 })).stdout);
@@ -64,6 +65,9 @@ const repos = JSON.parse(gh("repo", "list", org, "--limit", "400", "--no-archive
 const result = [];
 const read = new Set(); // a repo that could not be read says nothing about its causes, so its issues stay open
 for (const repo of repos) {
+  // The merge job uses the same hourly API limit: stop while there is enough left for it (asking costs nothing)
+  const left = (await api("rate_limit")).resources.core.remaining;
+  if (left < KEEP_CALLS + maxRuns) { partial.push(`${repo} and the ones after it: only ${left} API calls left this hour`); break; }
   try { result.push({ repo, steps: stepCauses(await failedRuns(repo)), conflicts: conflictCauses(conflicts(repo)) }); read.add(repo); }
   catch (e) { partial.push(`${repo}: ${firstLine(e)}`); }
 }

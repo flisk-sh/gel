@@ -29,5 +29,7 @@ one, for weeks. The repair for forks is not possible: GEL does not write to othe
 ## Consequences
 
 - One run a week reads up to 100 failed runs per repository, so a busy repository is a sample. The table says so.
+- The job shares GitHub's hourly API limit with the merge job. It stops when fewer than 2,000 calls would be left, and the table
+  names where it stopped. A repository it did not read keeps its open issues.
 - A step that fails because `main` was broken counts too. The issue asks for a cause to be found, not for a hook at any price.
 - First applied in flisk-sh/flisk-cli: `docs/design/adr-changelog-files.md` and `docs/design/adr-pre-push-checks.md`.
