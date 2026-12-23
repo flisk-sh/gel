@@ -128,7 +128,7 @@ async function one(repo) {
     if (next.enforce) {
       const pin = fileAt(".github/workflows/gel.yml")?.match(/flisk-sh\/gel\/\.github\/workflows\/gel\.yml@([0-9a-f]{40})/)?.[1];
       const known = pin && Buffer.from(api(`repos/flisk-sh/gel/contents/lib/config.mjs?ref=${pin}`).content, "base64").toString("utf8").includes("cfg.enforce");
-      if (!known) { log("  waiting for the GEL pin to reach a version with enforce (bump-pins moves it)"); return; }
+      if (!known) { log("  waiting for the GEL pin to reach a version with enforce (the batch job moves it)"); return; }
     }
     if (dry) { log(`  would promote (${week.why})`); return; }
     openPr(repo, base, PROMOTE, "docs/gel.json", JSON.stringify(next, null, 2) + "\n", "chore(gel): mcp-server now blocks", `\`mcp-server\` has been clean here: ${week.why}, it passes on today's tree, and GEL neither reverted nor got stuck on an MCP fix. From now on a change that breaks how directories see the MCP server fails CI. Only this guard changes level.\n\nTo keep it advisory, close this PR or remove the entry later: GEL does not propose it again.\n\nOpened by [scripts/mcp-promote.mjs](https://github.com/flisk-sh/gel/blob/main/scripts/mcp-promote.mjs).`);

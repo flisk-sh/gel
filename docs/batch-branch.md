@@ -1,5 +1,7 @@
 # One `gel/batch` branch per repo
 
+> Since [ADR 0036](adr/0036-one-job-moves-the-gel-pin.md) the pin is written here only: the `Bump GEL pins` job and its branch `gel/bump-pin` are gone, and the pin never leaves the batch.
+
 Design note for [ADR 0015](adr/0015-ci-minutes-are-spent-in-batches.md), point 3: every pending org change rides on one branch and one PR per repo, not one branch and one CI wave per job in `ORG_JOBS`. Status: stage 3 built, 2026-12-21: `scripts/batch.mjs`, the `Batch org changes` workflow, nine producers in `lib/batch/` (interface in `lib/batch/plan.mjs`, tests in `tests/batch-*.test.mjs`), and the red-twice rule.
 
 ## What it costs today

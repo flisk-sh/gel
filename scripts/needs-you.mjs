@@ -10,24 +10,29 @@ const g = orgGh(process.argv.slice(2).filter((a) => a !== "--apply"), () => Infi
 const { opt, org } = g;
 const gh = (...a) => retry(() => g.gh(...a));
 const home = `${org}/gel`, at = new Date().toISOString();
-const COMMON = "number title url createdAt repository{nameWithOwner} labels(first:20){nodes{name}}";
-const QUERY = `query($q:String!,$endCursor:String){search(query:$q,type:ISSUE,first:50,after:$endCursor){issueCount pageInfo{hasNextPage endCursor} nodes{... on Issue{${COMMON}} ... on PullRequest{${COMMON} isDraft isCrossRepository mergeable reviewDecision commits(last:1){nodes{commit{statusCheckRollup{state}}}}}}}}`;
-// GitHub reads org: and repo: together as "either", so a search has one of them
-const search = (q, scope = `org:${org}`) => {
-  const pages = gh("api", "graphql", "--paginate", "-f", `query=${QUERY}`, "-f", `q=${scope} is:public archived:false is:open ${q}`, "--jq", ".data.search | @json").trim().split("\n").filter(Boolean).map((l) => JSON.parse(l));
-  const nodes = pages.flatMap((p) => p.nodes);
-  // a short answer would read as "nothing waits for you"
-  if (nodes.length < (pages[0]?.issueCount ?? 0)) throw new Error(`GitHub found ${pages[0].issueCount} for "${q}" and returned ${nodes.length}`);
-  return nodes.map((n) => ({
-    repo: n.repository.nameWithOwner, number: n.number, title: n.title, url: n.url, createdAt: n.createdAt, labels: n.labels.nodes.map((l) => l.name),
-    draft: n.isDraft, fork: n.isCrossRepository, mergeable: n.mergeable, review: n.reviewDecision, checks: n.commits?.nodes[0]?.commit.statusCheckRollup?.state ?? null,
-  }));
-};
+const COMMON = "number title url createdAt labels(first:20){nodes{name}}";
+const PRS = `pullRequests(states:OPEN,first:100){totalCount nodes{${COMMON} isDraft isCrossRepository mergeable reviewDecision commits(last:1){nodes{commit{statusCheckRollup{state}}}}}}`;
+const LABELLED = `issues(states:OPEN,first:50,labels:["ready-for-human","needs: owner decision"]){totalCount nodes{${COMMON}}}`;
+const graphql = (query, jq, ...vars) => gh("api", "graphql", "--paginate", "-f", `query=${query}`, ...vars, "--jq", `${jq} | @json`).trim().split("\n").filter(Boolean).flatMap((l) => JSON.parse(l));
 
-const prs = search("is:pr");
-const labelled = search('is:issue label:"ready-for-human","needs: owner decision"');
-const own = search("is:issue", `repo:${home}`);
-const issues = [...new Map([...labelled, ...own].map((i) => [i.url, i])).values()];
+// Each repository's own lists, not GitHub's search: on a runner the search for open pull requests answered with 1,748 results,
+// the number of open issues, and stopped at 908 (2026-12-23).
+const repos = graphql(`query($org:String!,$endCursor:String){organization(login:$org){repositories(first:20,after:$endCursor,privacy:PUBLIC,isArchived:false){pageInfo{hasNextPage endCursor} nodes{nameWithOwner ${PRS} ${LABELLED}}}}}`, ".data.organization.repositories.nodes", "-f", `org=${org}`);
+if (!repos.some((r) => r.nameWithOwner === home)) throw new Error(`${home} is not in the list of repositories GitHub returned`);
+const own = graphql("query($o:String!,$n:String!,$endCursor:String){repository(owner:$o,name:$n){issues(states:OPEN,first:100,after:$endCursor){pageInfo{hasNextPage endCursor} nodes{" + COMMON + "}}}}", ".data.repository.issues.nodes", "-f", `o=${org}`, "-f", "n=gel");
+const all = (repo, list) => {
+  // a short answer would read as "nothing waits for you"
+  if (list.nodes.length < list.totalCount) throw new Error(`${repo} has ${list.totalCount} and GitHub returned ${list.nodes.length}`);
+  return list.nodes.map((n) => plain(repo, n));
+};
+const plain = (repo, n) => ({
+  repo, number: n.number, title: n.title, url: n.url, createdAt: n.createdAt, labels: n.labels.nodes.map((l) => l.name),
+  draft: n.isDraft, fork: n.isCrossRepository, mergeable: n.mergeable, review: n.reviewDecision, checks: n.commits?.nodes[0]?.commit.statusCheckRollup?.state ?? null,
+});
+const prs = repos.flatMap((r) => all(r.nameWithOwner, r.pullRequests));
+const labelled = repos.flatMap((r) => all(r.nameWithOwner, r.issues));
+const issues = [...new Map([...labelled, ...own.map((n) => plain(home, n))].map((i) => [i.url, i])).values()];
+console.error(`${repos.length} repositories, ${prs.length} open pull requests, ${labelled.length} labelled issues, ${own.length} open issues in ${home}`);
 const s = sections({ prs, issues, home });
 const text = body(s, { at });
 console.log(text);

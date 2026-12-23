@@ -1,0 +1,59 @@
+# What goes in the batch, and one page that shows every job
+
+Date: 2026-12-23. Status: accepted. Completes [ADR 0015](0015-ci-minutes-are-spent-in-batches.md), point 3.
+
+## Context
+
+GEL has 46 workflows, 13 batch producers and 22 guard fixers. Some changes go in the batch (`gel/batch`, one pull request per
+repository), some open a pull request of their own, and nothing showed which, or whether each one works. The owner lost the overview.
+
+Measured on 2026-12-23, over the pull requests opened since December 16:
+
+- The GEL version is a batch change, but its old job runs 12 minutes before the batch and takes it first: 1,145 pull requests of its
+  own against 353 in a batch. 20 of its pull requests were open with a conflict, because the batch had merged the same line.
+- 348 of 426 batches carried one change only, mostly the version.
+- Six producers never delivered through a batch. Their old jobs had done the work before the batch started, and nothing was left.
+- `safe-deploy` failed 10 of its last 32 runs. The report of what each fixer merged showed none of this.
+
+## Decision
+
+A change **goes in the batch** when GEL writes the same mechanical change into many repositories and the change does not depend on
+what the product does:
+
+| In the batch | What |
+|---|---|
+| `pin` | the GEL version |
+| `ci-trim`, `codeowners`, `deploy-event`, `deploy-workflow`, `safe-deploy` | CI, deploy and ownership files |
+| `mcp-probe`, `bench-refresh` | measurements that go stale |
+| `dependabot-alerts` | lockfile updates |
+| `icons`, `shared-pages`, `site-chrome`, `third-party-hosts` | files every site shares |
+
+A change **gets a pull request of its own** when it can fail for a reason of that repository, or a person has to read it:
+
+| Not in the batch | Why |
+|---|---|
+| every guard fixer (`gel/fix-*`) | edits product code or settings; one that fails must not hold the others, and one revert undoes it |
+| `code-alerts` | written by GitHub's autofix, not by a rule |
+| `endowment`, `bench-move`, `flisk-files`, `promote-mcp-server`, `promote-guards` | few repositories, or once |
+
+A person merges `wrangler-observability`, `crawl-trap`, `promote-guards` and the drafts of `code-alerts`. GEL merges the rest.
+
+- **The batch goes first.** A producer's old job is a fallback: it acts only where the batch did not deliver. The version job gets
+  this rule in its own pull request.
+- **One page shows everything**: [`status.md`](https://github.com/flisk-sh/gel/blob/fix-report/status.md) on the `fix-report` branch,
+  written from GitHub every 6 hours. It gives each change and each job a state by rule, with links to what needs a look.
+- **`lib/jobs.mjs` is the register.** A test fails when a workflow, a producer, a fixer or an org branch is missing, so a new job
+  cannot be added without appearing on the page.
+
+## Alternatives
+
+- Put the fixers in the batch too: fewer pull requests, but one red fixer holds eight good ones, and a revert takes all of them back.
+- A page on gel.flisk.si: needs a deploy every 6 hours to stay true. A file on a branch needs none.
+- An issue per broken job: the owner had 32 open issues in GEL that day. The morning list links the page instead.
+
+## Consequences
+
+- The tables above are the decision. The page is the truth about today.
+- "Works" means that something merged and the last run passed. It does not say the change was a good one.
+- Findings are known for public repositories only. Private repositories are counted and never named.
+- The page costs about 80 API calls each time.
