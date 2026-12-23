@@ -13,6 +13,7 @@ import { orgGh, makeSettle, heldByHand } from "../lib/org-pr.mjs";
 import { PRODUCERS } from "../lib/batch/index.mjs";
 import { titlesRe, madeBy, pickProducers, urgentFirst, planRepo, finalFiles, sameFiles, prTitle, prBody, readMarks, redChecks, suspects, noteRed, OUT_AFTER } from "../lib/batch/plan.mjs";
 import { newest } from "../lib/merge-green.mjs";
+import { askAgain } from "../lib/stale-pr.mjs";
 
 const argv = process.argv.slice(2);
 const { opt, gh, api, post, firstLine, notFound, read, apply, me, signoff, org, only, max } = orgGh(argv, parseMax);
@@ -119,7 +120,11 @@ for (const r of repos) {
     // A branch that already holds these files (its PR was closed by hand or never opened) only needs the PR.
     if (!same) push(repo, base, planned);
     let url;
-    if (pr) { gh("pr", "edit", pr.url, "--title", prTitle(planned), "--body", prBody(planned, marks)); url = pr.url; tally.moved++; log(`moved ${repo} ${url} ${what}`); }
+    if (pr) { gh("pr", "edit", pr.url, "--title", prTitle(planned), "--body", prBody(planned, marks)); url = pr.url; tally.moved++; log(`moved ${repo} ${url} ${what}`);
+      // the change a reviewer asked for comes from a producer, so whoever asked is told to look again (ADR 0036)
+      const seen = JSON.parse(gh("pr", "view", url, "--json", "reviewDecision,latestReviews"));
+      if (!same && seen.reviewDecision === "CHANGES_REQUESTED") log(`again ${repo} ${url} ${askAgain((a) => gh(...a), repo, url, seen)}`);
+    }
     else { url = gh("pr", "create", "-R", repo, "--base", base, "--head", BRANCH, "--title", prTitle(planned), "--body", prBody(planned, marks)).trim(); tally.pr++; log(`pr    ${repo} ${url} ${what}`); }
     settle(repo, base, url);
   } catch (e) { tally.fail++; log(`FAIL  ${repo} ${firstLine(e)}`); }

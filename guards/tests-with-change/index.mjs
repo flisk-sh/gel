@@ -29,11 +29,15 @@ export function isSourceFile(f, c = {}) {
 // The GEL autofix rewrites a flagged line by rule and opens its PR on a gel/fix-<fixer> branch. It adds no behaviour a test
 // could pin (flisk-sh/helpdock#95, chat#1042, host#162 were held by this guard), and the repo's own CI judges the result.
 // The same holds for gel/bump-pin: it brings new copies of GEL's shared files, and their tests are here (flisk-sh/fleet#259 was held).
-// And for gel/batch, where every commit is one of GEL's producers (flisk-sh/chat#1143, host#198 were held on the shared header).
+// And for gel/batch, where every commit is one of GEL's producers, except one that changes what a visitor gets: that one brings
+// its test (ADR 0036). Reviewers asked for it on flisk-sh/chat#1143 and flisk-cli#1225 after this guard was told to pass them.
 export const isLoopBranch = (ref) => /^gel\/(fix-[a-z0-9-]+|bump-pin|batch)$/.test(ref ?? "");
 
+const ADDS_BEHAVIOUR = /^fix\(site-chrome\): /;
+const owesTest = (ctx) => ctx.prHead === "gel/batch" && (ctx.subjects ?? []).some((s) => ADDS_BEHAVIOUR.test(s));
+
 export function run({ changes, cfg, ctx = {} }) {
-  if (!changes || isLoopBranch(ctx.prHead)) return { pass: true, findings: [] };
+  if (!changes || (isLoopBranch(ctx.prHead) && !owesTest(ctx))) return { pass: true, findings: [] };
   const c = cfg?.tests_with_change ?? {};
   const tests = c.tests ?? TESTS;
   const exempt = [...EXEMPT, ...(c.exempt ?? [])];
