@@ -106,6 +106,16 @@ It also merges the org job's pull requests (`ORG_JOBS` in `lib/merge-green.mjs`)
 - To merge at once instead of waiting for the schedule: `gh workflow run "Merge green agent PRs" -R flisk-sh/gel`.
 - `GEL_PAUSE` set to `1` stops it, as for the other org jobs.
 
+## Do not fix scanner comments on agent pull requests by hand
+
+Before each merge pass, `Merge green agent PRs` runs `scripts/pr-findings.mjs` (rules in `lib/pr-findings.mjs`, [ADR 0029](docs/adr/0029-findings-on-a-pull-request-are-fixed-where-the-scanner-points.md)): where SonarCloud or CodeQL commented on a line an open `claude/*` pull request adds and a line rewriter can prove the fix, it pushes one `[gel-findings]` commit to the branch. Pull before you push. To see what it would do on one pull request:
+
+```bash
+node scripts/pr-findings.mjs --pr learn#166          # dry run, merged pull requests too
+```
+
+A new rule is a line in `REWRITERS` with a test of what it refuses.
+
 ## Do not chase workflow startup failures by hand
 
 The `Alarm on workflow startup failures` workflow (`.github/workflows/startup-failures.yml`, `scripts/startup-failures.mjs`, logic in `lib/startup-failure.mjs`) runs daily. For every public, non-archived flisk-sh repo it lists the workflow runs of the last two days that ended as `startup_failure` (GitHub refused the workflow, so no job ran and no check went red) and raises one issue in flisk-sh/gel, `GEL workflow startup failure in <repo>`. The issue closes itself after two days without one.

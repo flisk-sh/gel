@@ -46,6 +46,16 @@ jobs:
           app-id: ${{ secrets.GEL_APP_ID }}
           private-key: ${{ secrets.GEL_APP_PRIVATE_KEY }}
           fallback: ${{ secrets.GEL_AUTOFIX_GITHUB_TOKEN }}
+      # before the merge pass, so a fix it pushes is what gets checked and merged (docs/adr/0029). It never stops a merge.
+      - name: Fix what the scanners posted on agent pull requests
+        continue-on-error: true
+        env:
+          GH_TOKEN: ${{ steps.token.outputs.token }}
+          GEL_BOT_LOGIN: ${{ steps.token.outputs.bot-login }}
+          GEL_PAUSE: ${{ vars.GEL_PAUSE }}
+          ONLY: ${{ inputs.only }}
+          APPLY: ${{ !inputs.dry_run && '--apply' || '' }}
+        run: node scripts/pr-findings.mjs ${ONLY:+--only "$ONLY"} $APPLY
       - name: Merge what is green, and stay while checks run
         env:
           GH_TOKEN: ${{ steps.token.outputs.token }}
