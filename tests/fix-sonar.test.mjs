@@ -21,8 +21,8 @@ test("bracketLine leaves what means something else in [[ ]]", () => {
 });
 
 test("sortLine adds a compare function that keeps string order", () => {
-  assert.equal(sortLine("const a = xs.sort();"), "const a = xs.sort((a, b) => (a < b ? -1 : a > b ? 1 : 0));");
-  assert.equal(sortLine("ys.toSorted( )"), "ys.toSorted((a, b) => (a < b ? -1 : a > b ? 1 : 0))");
+  assert.equal(sortLine("const a = xs.sort();"), "const a = xs.sort((a, b) => (String(a) < String(b) ? -1 : String(a) > String(b) ? 1 : 0));");
+  assert.equal(sortLine("ys.toSorted( )"), "ys.toSorted((a, b) => (String(a) < String(b) ? -1 : String(a) > String(b) ? 1 : 0))");
   const cmp = (a, b) => (a < b ? -1 : a > b ? 1 : 0);
   assert.deepEqual(["b", "B", "a", "ä"].sort(cmp), ["b", "B", "a", "ä"].sort());
 });
