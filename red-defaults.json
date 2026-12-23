@@ -1,6 +1,55 @@
 {
-  "at": "2026-12-23T20:23:23.077Z",
+  "at": "2026-12-23T21:23:16.338Z",
   "red": [
+    {
+      "repo": "flisk-sh/run-my-agents",
+      "branch": "main",
+      "private": false,
+      "failing": [
+        "release-gate / Release gate",
+        "Mac app compiles (cancelled)"
+      ]
+    },
+    {
+      "repo": "flisk-sh/scoop-bucket",
+      "branch": "main",
+      "private": false,
+      "failing": [
+        "publish"
+      ]
+    },
+    {
+      "repo": "flisk-sh/learn",
+      "branch": "main",
+      "private": false,
+      "failing": [
+        "SonarCloud Code Analysis"
+      ]
+    },
+    {
+      "repo": "flisk-sh/gel",
+      "branch": "main",
+      "private": false,
+      "failing": [
+        "watch (cancelled)"
+      ]
+    },
+    {
+      "repo": "flisk-sh/sdd",
+      "branch": "main",
+      "private": false,
+      "failing": [
+        "smoke-install (macos-latest) (cancelled)"
+      ]
+    },
+    {
+      "repo": "flisk-sh/flisk-cli",
+      "branch": "main",
+      "private": false,
+      "failing": [
+        "PR bot (cancelled)"
+      ]
+    },
     {
       "repo": "flisk-sh/connectors",
       "branch": "main",
@@ -16,14 +65,6 @@
       "failing": [
         "test",
         "deploy / Deploy"
-      ]
-    },
-    {
-      "repo": "flisk-sh/browser",
-      "branch": "initial",
-      "private": false,
-      "failing": [
-        "mac (cancelled)"
       ]
     },
     {
@@ -73,56 +114,6 @@
       "private": false,
       "failing": [
         "first-run"
-      ]
-    },
-    {
-      "repo": "flisk-sh/run-my-agents",
-      "branch": "main",
-      "private": false,
-      "failing": [
-        "release-gate / Release gate",
-        "Mac app compiles (cancelled)"
-      ]
-    },
-    {
-      "repo": "flisk-sh/scoop-bucket",
-      "branch": "main",
-      "private": false,
-      "failing": [
-        "publish"
-      ]
-    },
-    {
-      "repo": "flisk-sh/learn",
-      "branch": "main",
-      "private": false,
-      "failing": [
-        "SonarCloud Code Analysis",
-        "gel / GEL guards"
-      ]
-    },
-    {
-      "repo": "flisk-sh/traces",
-      "branch": "main",
-      "private": false,
-      "failing": [
-        "gel / GEL guards"
-      ]
-    },
-    {
-      "repo": "flisk-sh/sdd",
-      "branch": "main",
-      "private": false,
-      "failing": [
-        "smoke-install (macos-latest) (cancelled)"
-      ]
-    },
-    {
-      "repo": "flisk-sh/flisk-cli",
-      "branch": "main",
-      "private": false,
-      "failing": [
-        "PR bot (cancelled)"
       ]
     }
   ],
@@ -219,8 +210,7 @@
     "flisk-sh/gel": {
       "since": "2026-12-22T13:41:34.751Z",
       "failing": [
-        "watch (cancelled)",
-        "SonarCloud Code Analysis"
+        "watch (cancelled)"
       ]
     },
     "flisk-sh/bot": {
@@ -329,7 +319,9 @@
       "since": "2026-12-23T19:30:43.301Z",
       "failing": [
         "gel / GEL guards"
-      ]
+      ],
+      "fixedAt": "2026-12-23T21:23:16.338Z",
+      "pr": "https://github.com/flisk-sh/traces/pull/80"
     },
     "flisk-sh/flisk-cli": {
       "since": "2026-12-23T20:23:23.077Z",
@@ -400,8 +392,7 @@
     "flisk-sh/learn": {
       "since": "2026-12-22T11:23:55.191Z",
       "failing": [
-        "SonarCloud Code Analysis",
-        "gel / GEL guards"
+        "SonarCloud Code Analysis"
       ]
     },
     "flisk-sh/flisk-demo-animation": {
