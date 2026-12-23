@@ -20,7 +20,12 @@ const get = async (path) => {
 };
 // docs/gel.json plus the CI inputs; a bad input stops here, before the wait for the other checks
 let ignore = [];
-try { ignore = loadConfig(".").checks_green?.ignore ?? []; } catch (e) {
+let queuedS; // the default
+try {
+  const cfg = loadConfig(".").checks_green ?? {};
+  ignore = cfg.ignore ?? [];
+  if (cfg.allow_pending === false) queuedS = Infinity; // a pending check blocks here, so wait for it as long as the job may
+} catch (e) {
   if (e instanceof InputError) { console.error(e.message.replace(/[\r\n]+/g, " ")); process.exit(2); }
 }
 try {
@@ -30,7 +35,7 @@ try {
   if (pr) {
     ctx.claim = `${pr.title ?? ""}\n${pr.body ?? ""}`;
     ctx.prHead = pr.head?.ref ?? ""; // the branch: the GEL autofix opens gel/fix-<fixer>
-    Object.assign(ctx, await collectChecks(get, { repo, sha: pr.head.sha, ignore, waitS: Number(process.env.GEL_WAIT_SECONDS ?? DEFAULT_WAIT_SECONDS) }));
+    Object.assign(ctx, await collectChecks(get, { repo, sha: pr.head.sha, ignore, queuedS, waitS: Number(process.env.GEL_WAIT_SECONDS ?? DEFAULT_WAIT_SECONDS) }));
     ctx.deployRuns = await collectDeployRuns(get, { repo, branch: ev.repository?.default_branch ?? pr.base.ref });
   }
 } catch (e) { console.error(`gel-ctx: ${e.message}`); }
