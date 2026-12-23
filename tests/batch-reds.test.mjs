@@ -4,9 +4,12 @@ import assert from "node:assert/strict";
 import { run } from "../guards/tests-with-change/index.mjs";
 import { openCsp } from "../lib/site-chrome.mjs";
 
-test("a gel/batch pull request is not asked for a test, another branch is", () => {
+test("a gel/batch pull request is asked for a test only when it changes what a visitor gets", () => {
   const changes = [{ file: "src/index.js", status: "M" }];
-  assert.equal(run({ changes, ctx: { prHead: "gel/batch" } }).pass, true);
+  const batch = (changes, ...subjects) => run({ changes, ctx: { prHead: "gel/batch", subjects } }).pass;
+  assert.equal(batch(changes, "chore(gel): bump pin to 6d959aa"), true);
+  assert.equal(batch(changes, "chore(gel): bump pin to 6d959aa", "fix(site-chrome): add the shared Flisk header"), false);
+  assert.equal(batch([...changes, { file: "test/site-chrome.test.js", status: "A" }], "fix(site-chrome): add the shared Flisk header"), true);
   assert.equal(run({ changes, ctx: { prHead: "claude/x" } }).pass, false);
 });
 

@@ -1,4 +1,4 @@
-// Nothing GEL runs may be missing from the status page (docs/adr/0037).
+// Nothing GEL runs may be missing from the status page (docs/adr/0038).
 import { test } from "node:test";
 import assert from "node:assert/strict";
 import { existsSync, readdirSync, readFileSync } from "node:fs";
@@ -32,8 +32,8 @@ test("every org branch the merge job knows, and every branch a script opens, bel
   }
 });
 
-test("ADR 0037 names every change it decided on", () => {
-  const adr = new URL("docs/adr/0037-what-goes-in-the-batch-and-one-page-that-shows-every-job.md", root);
+test("ADR 0038 names every change it decided on", () => {
+  const adr = new URL("docs/adr/0038-what-goes-in-the-batch-and-one-page-that-shows-every-job.md", root);
   assert.ok(existsSync(adr));
   const text = readFileSync(adr, "utf8");
   for (const c of CHANGES.filter((x) => !x.fixer)) assert.ok(text.includes(`\`${c.name.split(",")[0]}\``), `${c.name} has no line in the ADR: say whether it goes in the batch`);
