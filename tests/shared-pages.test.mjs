@@ -36,6 +36,10 @@ test("it changes nothing twice, and leaves others alone", () => {
   assert.ok(planShared(...repo({ CNAME: "flisk.si\n", "index.html": `${BAR}<a href="/privacy">x</a>` })).skip);
 });
 
+test("a guard's own source is not a page", () => {
+  assert.ok(planShared(...repo({ "guards/x/index.mjs": `// ${BAR} <a href="/privacy">` })).skip);
+});
+
 test("linking the shared notice is having a privacy page", () => {
   const files = { "wrangler.toml": 'name = "x"\n', "src/index.js": 'const f = `<a href="https://flisk.si/privacy/">Privacy</a>`;' };
   assert.equal(run({ files: Object.keys(files), read: (f) => files[f] }).pass, true);
