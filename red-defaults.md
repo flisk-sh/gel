@@ -1,11 +1,16 @@
-# Red default branches (2026-12-23 07:58 UTC)
+# Red default branches (2026-12-23 12:24 UTC)
 
-27 fixed, 16 still red.
+32 fixed, 11 still red.
 
 ## Fixed
 
 | Repository | Was failing | Red since | Fixed | Pull request |
 |---|---|---|---|---|
+| flisk-sh/fliskos | deploy / Deploy | 2026-12-22 13:41 | 2026-12-23 12:24 | https://github.com/flisk-sh/fliskos/pull/256 |
+| flisk-sh/run-my-agents | deploy / Deploy | 2026-12-23 01:35 | 2026-12-23 12:24 | https://github.com/flisk-sh/run-my-agents/pull/523 |
+| flisk-sh/secrets | rotate | 2026-12-23 01:35 | 2026-12-23 12:24 | https://github.com/flisk-sh/secrets/pull/139 |
+| flisk-sh/homebrew-tap | test (macos-latest) (cancelled) | 2026-12-23 07:58 | 2026-12-23 12:24 | https://github.com/flisk-sh/homebrew-tap/pull/11 |
+| flisk-sh/maps | Build places | 2026-12-23 07:58 | 2026-12-23 12:24 | https://github.com/flisk-sh/maps/pull/82 |
 | flisk-sh/login | deploy / Deploy | 2026-12-23 00:32 | 2026-12-23 01:50 | https://github.com/flisk-sh/login/pull/84 |
 | flisk-sh/business | deploy / Deploy | 2026-12-22 16:16 | 2026-12-22 20:41 | https://github.com/flisk-sh/business/pull/1 |
 | flisk-sh/bot | test | 2026-12-22 14:39 | 2026-12-22 16:16 | https://github.com/flisk-sh/bot/pull/68 |
@@ -40,17 +45,12 @@
 |---|---|---|
 | flisk-sh/scoop-bucket | publish | 2026-12-21 20:42 |
 | flisk-sh/learn | SonarCloud Code Analysis | 2026-12-22 11:23 |
-| flisk-sh/fliskos | deploy / Deploy | 2026-12-22 13:41 |
 | flisk-sh/gel | safe-deploy | 2026-12-22 13:41 |
 | flisk-sh/connectors | SonarCloud Code Analysis | 2026-12-23 00:32 |
 | flisk-sh/releases | notify | 2026-12-23 00:32 |
 | flisk-sh/flisk-auth-queue-email-example | Dependabot | 2026-12-23 00:32 |
-| flisk-sh/run-my-agents | deploy / Deploy | 2026-12-23 01:35 |
 | flisk-sh/code | mac (cancelled) | 2026-12-23 01:35 |
-| flisk-sh/secrets | rotate | 2026-12-23 01:35 |
 | flisk-sh/control | Tests and app build (cancelled) | 2026-12-23 01:35 |
-| flisk-sh/flisk-cli | PR bot (cancelled), 🚀 Deploy Build Me an App worker | 2026-12-23 01:50 |
+| flisk-sh/flisk-cli | PR bot (cancelled) | 2026-12-23 01:50 |
 | flisk-sh/browser | mac (cancelled) | 2026-12-23 01:50 |
 | flisk-sh/pages | Dependabot | 2026-12-23 07:58 |
-| flisk-sh/homebrew-tap | test (macos-latest) (cancelled) | 2026-12-23 07:58 |
-| flisk-sh/maps | Build places | 2026-12-23 07:58 |
