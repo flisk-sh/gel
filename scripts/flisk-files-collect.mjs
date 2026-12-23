@@ -6,7 +6,7 @@
 import { execFileSync } from "node:child_process";
 import { readFileSync, writeFileSync } from "node:fs";
 import { basename, join, resolve } from "node:path";
-import { PLACEHOLDER, wanted } from "../lib/flisk-files.mjs";
+import { addedFindings, PLACEHOLDER, wanted } from "../lib/flisk-files.mjs";
 
 const [dir, out] = process.argv.slice(2);
 if (!dir || !out) { console.error("usage: flisk-files-collect.mjs <clone> <out.json>"); process.exit(2); }
@@ -29,5 +29,7 @@ catch (e) { console.error(String(e.stdout ?? "").slice(-3000), String(e.stderr ?
 
 // modified, not new: a file the repo does not commit is not this job's to add
 const files = lines(run("git", ["diff", "--name-only", "--diff-filter=M"])).filter(wanted).map((path) => ({ path, content: readFileSync(join(cwd, path), "utf8") }));
+const worse = addedFindings(files, (path) => run("git", ["show", `HEAD:${path}`]));
+if (worse.length) { console.error(worse.join("\n")); throw new Error(`flisk ${version} adds ${worse.length} security findings: fix the generator in flisk-cli and release it, no PR is opened`); }
 writeFileSync(out, JSON.stringify({ repo: basename(cwd), head, version, files }));
 console.log(`${basename(cwd)}: ${focus.length} services, ${files.length} generated files changed with flisk ${version}`);
