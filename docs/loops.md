@@ -105,6 +105,8 @@ A fourth fixer, `mcp-server` (`gel fix mcp-server`, branch `gel/fix-mcp-server`)
 
 The config fixers (`lib/fix-config.mjs`, [ADR 0024](adr/0024-config-gaps-are-fixed-by-rule-in-the-autofix-loop.md)) write one known setting, in the `code-scanning` matrix of `autofix.yml`. `dependabot-config` (branch `gel/fix-dependabot-config`) writes `.github/dependabot.yml` when it is missing and otherwise adds the entries it lacks: one per ecosystem, pointed at the folders that hold a lockfile, monthly, one grouped pull request at a time, no majors, and never the GEL pins. It never edits an entry a person wrote, and leaves an unknown shape, a binary `bun.lockb` or an ecosystem in more than 20 folders for a person. Not run on pull requests. `workflow-timeouts` adds `timeout-minutes: 60` to a job that has none, and checks that the workflow reads the same apart from that key; a job on a self-hosted runner, or with a step limit of an hour or more, is left for a person.
 
+`.github/workflows/fix-report.yml` counts each night what every fixer found, proposed, merged, had closed and had reverted over 30 days, and how its findings moved in 7 days. The result is `fix-report.md` on the [`fix-report` branch](https://github.com/flisk-sh/gel/blob/fix-report/fix-report.md): numbers only, no repository names. Locally: `node scripts/fix-report.mjs`.
+
 ### Factory metrics
 
 ```bash

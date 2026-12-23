@@ -1,0 +1,50 @@
+# Each night, after the autofix: what every GEL fixer found, proposed, merged and had reverted in the last 30 days, as
+# fix-report.md and fix-report.json on the `fix-report` branch of this repository. It reads the org and changes no repository.
+# Kill switch: set the repository variable GEL_PAUSE to 1.
+name: Fix report
+on:
+  schedule:
+    - cron: "53 7 * * *"
+  workflow_dispatch:
+permissions:
+  contents: read
+concurrency:
+  group: fix-report
+  cancel-in-progress: false
+jobs:
+  report:
+    if: vars.GEL_PAUSE != '1'
+    permissions:
+      contents: read
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - name: GEL token
+        id: token
+        uses: ./.github/actions/gel-token
+        with:
+          app-id: ${{ secrets.GEL_APP_ID }}
+          private-key: ${{ secrets.GEL_APP_PRIVATE_KEY }}
+          fallback: ${{ secrets.GEL_AUTOFIX_GITHUB_TOKEN }}
+      - name: Count
+        env:
+          GH_TOKEN: ${{ steps.token.outputs.token }}
+          REPO: ${{ github.repository }}
+        run: |
+          set -euo pipefail
+          gh api "repos/$REPO/contents/fix-report.json?ref=fix-report" --jq .content 2>/dev/null | base64 -d > previous.json || true
+          node scripts/fix-report.mjs --previous previous.json >> "$GITHUB_STEP_SUMMARY"
+      - name: Publish on the fix-report branch
+        env:
+          GH_TOKEN: ${{ steps.token.outputs.token }}
+          REPO: ${{ github.repository }}
+        run: |
+          set -euo pipefail
+          gh api "repos/$REPO/git/ref/heads/fix-report" >/dev/null 2>&1 || gh api "repos/$REPO/git/refs" -f ref=refs/heads/fix-report -f sha="$GITHUB_SHA" >/dev/null
+          for f in fix-report.json fix-report.md; do
+            cur=$(gh api "repos/$REPO/contents/$f?ref=fix-report" --jq .sha 2>/dev/null || true)
+            gh api -X PUT "repos/$REPO/contents/$f" -f message="chore: fix report" -f content="$(base64 -w0 "$f")" -f branch=fix-report ${cur:+-f sha="$cur"} >/dev/null
+          done
