@@ -14,8 +14,10 @@ what keeps behaviour. A missing setting has no behaviour to keep, so each fixer 
 - A second run changes nothing. A shape the fixer does not know is listed as unresolved, never guessed.
 - `dependabot-config`: each new entry is monthly, one grouped pull request at a time, without majors, in the folders that hold a
   lockfile. The GEL pins are ignored there, because `scripts/bump-pins.mjs` moves them.
-- `gel fix` marks a file a fixer creates as known to git (`git add -N`) before it scores the result: guards read tracked files,
-  so a fixer that creates a file always looked "not better".
+- `workflow-timeouts`: 60 minutes. The longest finished run of any org job without a limit took 21 minutes on that day. The
+  result must read as the same workflow plus that key, or nothing is written.
+- `gel fix` marks a file a fixer creates as known to git (`git add -N`) before it scores the result: guards list tracked files,
+  so a fixer that creates the very file its guard looks for scored "not better".
 
 ## Alternatives
 
