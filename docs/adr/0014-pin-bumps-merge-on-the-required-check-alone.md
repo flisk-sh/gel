@@ -20,8 +20,8 @@ these PRs merge on every repo without waiting for CI.
 - every commit was written by GEL (`flisk-gel[bot]`, `flisk-gel`, or the conflict job's `GEL autofix`).
 
 A pin bump merges as soon as the checks the base branch's rules require have passed (usually just `gel / GEL guards`; read from
-`repos/<repo>/rules/branches/<base>`). Other checks are not waited for, and a failed one does not hold it. With no required check,
-it merges on the first pass. Drafts, the `hold` label, conflicts and requested changes still keep it open. A PR that fails any
+`repos/<repo>/rules/branches/<base>`). Other checks are not waited for, and a failed one does not hold it. It always waits for
+the GEL guards too, where no rule requires them (amended 2026-12-24, below). Drafts, the `hold` label, conflicts and requested changes still keep it open. A PR that fails any
 condition, for instance because someone pushed a fix to the branch, goes through the normal rules of ADR 0006.
 
 Where GitHub has no rules to read (a private repository on a free plan answers HTTP 403), nothing says which check is required,
@@ -29,6 +29,14 @@ so the pull request waits for every check, like any other.
 
 The required GEL check stays. It is the one check a bump can turn red (new guards), GitHub enforces it at merge anyway, and when
 it fails the bump has found something real in that repo (the PR body says so).
+
+## Amended 2026-12-24
+
+With no required check, a pin used to merge on the first pass. flisk-sh/founder#207 merged 12 seconds before its GEL guards finished,
+so a pin with a newly failing guard would have turned the default branch red. The merge job now waits for the GEL guards on every
+pin, by their check name (`gel / GEL guards`, or `gel` where a repo runs the action in its own job), and still for no other check that
+is not required. 28 public repositories also got the "GEL required" ruleset. `homebrew-tap`, `scoop-bucket` and `skill-news` did not:
+their own workflows push to the default branch, which the ruleset would refuse.
 
 ## Alternatives
 
