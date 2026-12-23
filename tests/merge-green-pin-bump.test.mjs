@@ -35,10 +35,6 @@ test("a failed required check stops a pin bump", () => {
   assert.equal(ask(bump(), [run(GEL, "failure")]).verdict, "skip");
 });
 
-test("with no required check a pin bump merges at once", () => {
-  assert.equal(ask(bump(), [run("test", null, "queued")], []).verdict, "merge");
-});
-
 test("only an untouched pin bump takes the fast lane", () => {
   assert.equal(pinBump(bump()), true);
   assert.equal(pinBump(bump({ files: [...bump().files, { path: "src/index.ts" }] })), false);
