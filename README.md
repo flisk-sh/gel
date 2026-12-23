@@ -4,6 +4,8 @@ GEL is a GitHub Action and a command line tool that runs 33 checks (guards) on e
 
 It is plain Node with no dependencies, no model and no network. It starts in report mode for most guards (a few block by default, see below), so little blocks until you promote a guard. This repo scans in about 0.1 s.
 
+What GEL is doing across flisk-sh right now, job by job: [status page](https://github.com/flisk-sh/gel/blob/fix-report/status.md), written again every 6 hours.
+
 ## Quick start
 
 Add it as a step in a workflow you already have:
