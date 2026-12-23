@@ -2,6 +2,8 @@
 // of the PR branch, keep only edits to files the PR already changes, and push one commit to the PR branch.
 //
 //   node scripts/fix-pr.mjs --base <base sha> --repo owner/name [--branch name] [--remote origin] [--dry-run]
+//     [--no-push]       commit and stop: the caller pushes (scripts/pr-findings.mjs, so no fixer ever sees its token)
+//     [--self-merging]  only the fixers whose change may merge unread (autoMerge in lib/fixers.mjs)
 //
 // Run from the root of the PR checkout (full history, so `base...HEAD` works), by .github/workflows/gel-fix.yml with a token
 // that may push (a commit pushed with the job's own GITHUB_TOKEN starts no workflow, so CI would never re-run on the fix).
@@ -11,7 +13,7 @@ import { appendFileSync } from "node:fs";
 import { dirname, join } from "node:path";
 import { fileURLToPath } from "node:url";
 import { isPaused } from "../lib/brakes.mjs";
-import { PR_FIXERS } from "../lib/fixers.mjs";
+import { FIXERS as ALL, PR_FIXERS } from "../lib/fixers.mjs";
 import { CO_AUTHOR } from "../lib/credit.mjs";
 
 // The fixers that run offline (lib/fixers.mjs): mcp-server needs the network and a model, so only the nightly loop runs it.
@@ -52,7 +54,7 @@ export function run(argv, env = process.env) {
   // a file a fixer created has no version in HEAD to go back to: it is removed instead
   const inHead = (f) => { try { git("cat-file", "-e", `HEAD:${f}`); return true; } catch { return false; } };
   const fixed = [];
-  for (const fixer of FIXERS) {
+  for (const fixer of argv.includes("--self-merging") ? FIXERS.filter((n) => ALL[n].autoMerge) : FIXERS) {
     let better = false, report = {};
     try {
       const o = execFileSync(process.execPath, [join(here, "bin", "gel.mjs"), "fix", fixer, "--root", ".", "--repo", repo, "--json"], { encoding: "utf8", stdio: ["ignore", "pipe", "pipe"], env: { ...env, GITHUB_REPOSITORY: "" } });
@@ -75,6 +77,7 @@ export function run(argv, env = process.env) {
   if (dry) { log(`Dry run: would commit ${keep.join(", ")} to ${branch}.`); return { pushed: false, fixed, keep, log: out }; }
   git("add", "--", ...keep);
   git("-c", "user.name=GEL fix", "-c", "user.email=noreply@flisk.sh", "commit", "-q", "-s", "--trailer", CO_AUTHOR, "-m", message(fixed));
+  if (argv.includes("--no-push")) return { pushed: false, fixed, keep, log: out };
   git("push", "-q", remote, `HEAD:refs/heads/${branch}`);
   log(`Pushed ${keep.join(", ")} to ${branch}.`);
   return { pushed: true, fixed, keep, log: out };

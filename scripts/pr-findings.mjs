@@ -1,15 +1,19 @@
 #!/usr/bin/env node
 // Fix what the scanners posted on open claude/* pull requests, before the merge job looks at them (ADR 0029, lib/pr-findings.mjs).
 //   node scripts/pr-findings.mjs [--apply] [--org flisk-sh] [--only repo,repo] [--pr repo#N] [--max 10]
+// Two jobs: rewrite the lines the scanners named, and where GEL guards failed in a repository without gel-fix.yml, run the
+// fixers that workflow runs (scripts/fix-pr.mjs).
 // Without --apply it says what it would push. --pr looks at one pull request, merged or closed ones too (dry run only).
 // GH_TOKEN needs code scanning alerts: read, contents and pull requests: write. GEL_PAUSE=1 stops it. No repository code runs.
 import { execFileSync } from "node:child_process";
 import { appendFileSync, existsSync, mkdtempSync, rmSync } from "node:fs";
 import { tmpdir } from "node:os";
-import { join } from "node:path";
+import { dirname, join } from "node:path";
+import { fileURLToPath } from "node:url";
 import { CO_AUTHOR } from "../lib/credit.mjs";
 import { orgGh } from "../lib/org-pr.mjs";
-import { MARK, message, mine, plan, rewrite } from "../lib/pr-findings.mjs";
+import { MARK as FIXED } from "./fix-pr.mjs";
+import { guardsFailed, leftAlone, MARK, message, mine, plan, rewrite } from "../lib/pr-findings.mjs";
 
 const GIT = ["/usr/bin/git", "/opt/homebrew/bin/git", "/usr/local/bin/git"].find((p) => existsSync(p)) ?? "/usr/bin/git";
 
@@ -47,6 +51,29 @@ export function fixOne({ api, git, remote, pr, repo, push, signoff = "" }) {
   } finally { rmSync(dir, { recursive: true, force: true }); }
 }
 
+const FIX_PR = join(dirname(fileURLToPath(import.meta.url)), "fix-pr.mjs");
+// the fixers read a branch anyone with push access wrote: they get no token
+const bare = () => Object.fromEntries(Object.entries(process.env).filter(([k]) => !/TOKEN|KEY|SECRET|GITHUB_|GIT_CONFIG/.test(k)));
+
+/** The guard fixers of gel-fix.yml on one pull request, in a clone of it. Returns the files it would push, or why not. */
+export function guardFix({ api, git, remote, pr, repo, push, fixPr = FIX_PR }) {
+  const commits = api(`repos/${repo}/pulls/${pr.number}/commits?per_page=100`);
+  if (commits.some((c) => c.commit.message.includes(FIXED))) return { files: [], why: "GEL already pushed once to this pull request" };
+  const dir = mkdtempSync(join(tmpdir(), "pr-guards-"));
+  try {
+    git(dir, "init", "-q");
+    git(dir, "fetch", "-q", remote(repo), `refs/pull/${pr.number}/head`, pr.base.sha);
+    git(dir, "checkout", "-q", "-B", pr.head.ref, pr.head.sha);
+    const out = execFileSync(process.execPath, [fixPr, "--base", pr.base.sha, "--repo", repo, "--branch", pr.head.ref, "--no-push", "--self-merging"], { cwd: dir, encoding: "utf8", stdio: ["ignore", "pipe", "pipe"], env: bare(), timeout: 180_000 });
+    if (git(dir, "rev-parse", "HEAD").trim() === pr.head.sha) return { files: [], why: "no fixer for what failed" };
+    const files = git(dir, "diff", "--name-only", pr.head.sha, "HEAD").split("\n").filter(Boolean);
+    const no = files.map((f) => leftAlone(f) && `${f}: ${leftAlone(f)}`).find(Boolean);
+    if (no) return { files: [], why: `not pushed, ${no}` };
+    if (push) git(dir, "push", "-q", remote(repo), `HEAD:refs/heads/${pr.head.ref}`);
+    return { files, log: out };
+  } finally { rmSync(dir, { recursive: true, force: true }); }
+}
+
 function main(argv) {
   const g = orgGh(argv, (v) => Number(v ?? 10));
   const { api, gh, apply, opt, org, only, max, signoff, firstLine } = g;
@@ -57,24 +84,36 @@ function main(argv) {
   let list;
   if (one) {
     const [name, number] = one.split("#");
-    list = [{ repo: `${org}/${name}`, number: Number(number) }];
+    list = [{ repo: `${org}/${name}`, number: Number(number), scanned: true, red: true }];
   } else {
     // one search for the org, then only the pull requests a scanner said something on are read
     const q = `org:${org} is:pr is:open is:public draft:false archived:false`;
-    const found = api("graphql", "-f", `q=${q}`, "-f", "query=query($q:String!){search(query:$q,type:ISSUE,first:100){nodes{...on PullRequest{number headRefName isCrossRepository repository{nameWithOwner} reviewThreads(last:50){nodes{isResolved isOutdated comments(first:1){nodes{author{login}}}}}}}}}");
+    const found = api("graphql", "-f", `q=${q}`, "-f", "query=query($q:String!){search(query:$q,type:ISSUE,first:100){nodes{...on PullRequest{number headRefName isCrossRepository repository{nameWithOwner} reviewThreads(last:50){nodes{isResolved isOutdated comments(first:1){nodes{author{login}}}}} commits(last:1){nodes{commit{statusCheckRollup{contexts(first:100){nodes{...on CheckRun{name conclusion}}}}}}}}}}}");
     list = found.data.search.nodes
       .filter((p) => !p.isCrossRepository && p.headRefName?.startsWith("claude/") && (!only || only.includes(p.repository.nameWithOwner.split("/")[1])))
-      .filter((p) => p.reviewThreads.nodes.some((t) => !t.isResolved && !t.isOutdated && t.comments.nodes[0]?.author?.login === "github-advanced-security"))
-      .map((p) => ({ repo: p.repository.nameWithOwner, number: p.number }));
+      .map((p) => ({
+        repo: p.repository.nameWithOwner, number: p.number,
+        scanned: p.reviewThreads.nodes.some((t) => !t.isResolved && !t.isOutdated && t.comments.nodes[0]?.author?.login === "github-advanced-security"),
+        red: guardsFailed((p.commits.nodes[0]?.commit.statusCheckRollup?.contexts.nodes ?? []).map((c) => ({ name: c.name ? `${c.name}` : "", conclusion: c.conclusion?.toLowerCase() }))),
+      }))
+      .filter((p) => p.scanned || p.red);
   }
-  log(`## GEL pull request findings${apply && !one ? "" : " (dry run)"}: ${list.length} pull request(s) with open scanner comments`);
+  log(`## GEL pull request findings${apply && !one ? "" : " (dry run)"}: ${list.length} pull request(s) with scanner comments or failed guards`);
   let pushed = 0;
-  for (const { repo, number } of list) {
+  const optedIn = (repo) => { try { api(`repos/${repo}/contents/.github/workflows/gel-fix.yml`); return true; } catch { return false; } };
+  for (const { repo, number, scanned, red } of list) {
     if (pushed >= max) break;
     try {
       const pr = api(`repos/${repo}/pulls/${number}`);
       if (!one && !mine(pr)) continue;
-      const r = fixOne({ api, git, remote, pr, repo, push: apply && !one, signoff });
+      const push = apply && !one;
+      const r = scanned ? fixOne({ api, git, remote, pr, repo, push, signoff }) : null;
+      // a branch the line fixes just moved is checked again first
+      if (red && !(push && r?.files.length) && !optedIn(repo)) {
+        const g = guardFix({ api, git, remote, pr, repo, push });
+        if (g.files.length) { pushed++; log(`- ${repo}#${number}: ${push ? "pushed" : "would push"} guard fixes in ${g.files.join(", ")}`); }
+        else log(`- ${repo}#${number}: guards left, ${g.why}`);
+      }
       if (!r) continue;
       if (r.files.length) { pushed++; log(`- ${repo}#${number}: ${apply && !one ? "rewrote" : "would rewrite"} alert(s) ${r.fixed.map((n) => `#${n}`).join(", ")} in ${r.files.length} file(s)`); }
       for (const l of r.left) log(`- ${repo}#${number}: alert #${l.number} left, ${l.why}`);
