@@ -4,8 +4,8 @@ import { execFileSync } from "node:child_process";
 import { mkdtempSync, mkdirSync, writeFileSync } from "node:fs";
 import { tmpdir } from "node:os";
 import { join } from "node:path";
-import { addedLines, guardsFailed, leftAlone, mine, plan } from "../lib/pr-findings.mjs";
-import { fixOne, gitWith, guardFix } from "../scripts/pr-findings.mjs";
+import { addedLines, behind, guardsFailed, leftAlone, mine, plan } from "../lib/pr-findings.mjs";
+import { fixOne, gitWith, guardFix, rescan } from "../scripts/pr-findings.mjs";
 
 const RULE = "js/incomplete-sanitization";
 const BAD = `export const q = (s) => s.replace(/"/g, "\\\\$&");`;
@@ -119,4 +119,33 @@ test("a guard fix in a sign-in file is not pushed", () => {
   const r = guardFix({ ...w.io, pr: { ...w.pr, base: { sha: w.base } }, push: true, fixPr: fixPr("src/auth.js") });
   assert.match(r.why, /sign-in/);
   assert.equal(w.file(), BAD);
+});
+
+// flisk-sh/learn#166 at dcf41b34: the check failed at 14:17:12 although SonarCloud had closed both issues at 14:16:41
+const RUNS = [
+  { name: "SonarCloud", conclusion: "failure", app: "github-advanced-security", completed_at: "2026-12-23T14:17:12Z" },
+  { name: "SonarCloud Code Analysis", conclusion: "success", app: "sonarqubecloud", completed_at: "2026-12-23T14:17:07Z" },
+];
+const LATER = Date.parse("2026-12-23T14:40:00Z");
+
+test("a SonarCloud check is behind only when the gate passed and no alert is open", () => {
+  assert.ok(behind(RUNS, 0, LATER));
+  assert.ok(!behind(RUNS, 1, LATER), "an open alert");
+  assert.ok(!behind([RUNS[0], { ...RUNS[1], conclusion: "failure" }], 0, LATER), "the gate failed");
+  assert.ok(!behind([RUNS[0]], 0, LATER), "no gate");
+  assert.ok(!behind(RUNS, 0, Date.parse("2026-12-23T14:20:00Z")), "too fresh");
+});
+
+test("one empty commit, on the same tree and never forced, and never twice", () => {
+  const sent = [];
+  let commits = [];
+  const api = (path) => (path.includes("check-runs") ? { check_runs: RUNS.map((r) => ({ ...r, app: { slug: r.app } })) } : path.includes("alerts") ? [] : path.includes("/git/commits/") ? { tree: { sha: "T" } } : commits);
+  const post = (path, body, method = "POST") => { sent.push([method, path, body]); return { sha: "NEW" }; };
+  const go = (push) => rescan({ api, post, repo: "o/r", pr: { number: 1, head: { sha: "H", ref: "claude/x" } }, push, now: LATER });
+  assert.ok(go(false));
+  assert.equal(sent.length, 0);
+  assert.ok(go(true));
+  assert.deepEqual([sent[0][2].tree, sent[0][2].parents, sent[1][0], sent[1][2]], ["T", ["H"], "PATCH", { sha: "NEW", force: false }]);
+  commits = [{ commit: { message: sent[0][2].message } }];
+  assert.ok(!go(true));
 });

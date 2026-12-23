@@ -1,7 +1,7 @@
 #!/usr/bin/env node
 // Fix what the scanners posted on open claude/* pull requests, before the merge job looks at them (ADR 0029, lib/pr-findings.mjs).
 //   node scripts/pr-findings.mjs [--apply] [--org flisk-sh] [--only repo,repo] [--pr repo#N] [--max 10]
-// Two jobs: rewrite the lines the scanners named, and where GEL guards failed in a repository without gel-fix.yml, run the
+// Three jobs: recompute a `SonarCloud` check that is behind with an empty commit, rewrite the lines the scanners named, and where GEL guards failed in a repository without gel-fix.yml, run the
 // fixers that workflow runs (scripts/fix-pr.mjs).
 // Without --apply it says what it would push. --pr looks at one pull request, merged or closed ones too (dry run only).
 // GH_TOKEN needs code scanning alerts: read, contents and pull requests: write. GEL_PAUSE=1 stops it. No repository code runs.
@@ -11,9 +11,10 @@ import { tmpdir } from "node:os";
 import { dirname, join } from "node:path";
 import { fileURLToPath } from "node:url";
 import { CO_AUTHOR } from "../lib/credit.mjs";
+import { RETRY } from "../lib/merge-green.mjs";
 import { orgGh } from "../lib/org-pr.mjs";
 import { MARK as FIXED } from "./fix-pr.mjs";
-import { guardsFailed, leftAlone, MARK, message, mine, plan, rewrite } from "../lib/pr-findings.mjs";
+import { behind, guardsFailed, leftAlone, RESCAN, MARK, message, mine, plan, rewrite } from "../lib/pr-findings.mjs";
 
 const GIT = ["/usr/bin/git", "/opt/homebrew/bin/git", "/usr/local/bin/git"].find((p) => existsSync(p)) ?? "/usr/bin/git";
 
@@ -74,9 +75,23 @@ export function guardFix({ api, git, remote, pr, repo, push, fixPr = FIX_PR }) {
   } finally { rmSync(dir, { recursive: true, force: true }); }
 }
 
+/** Adds one empty commit where the SonarCloud check is behind the alerts. True when it did (or would). */
+export function rescan({ api, post, repo, pr, push, signoff = "", now = Date.now() }) {
+  const runs = api(`repos/${repo}/commits/${pr.head.sha}/check-runs?per_page=100`).check_runs.map((r) => ({ name: r.name, conclusion: r.conclusion, app: r.app?.slug, completed_at: r.completed_at }));
+  const open = () => api(`repos/${repo}/code-scanning/alerts?ref=refs/pull/${pr.number}/merge&tool_name=SonarCloud&state=open&per_page=1`).length;
+  if (!runs.some((r) => r.name === "SonarCloud" && r.conclusion === "failure") || !behind(runs, open(), now)) return false;
+  if (api(`repos/${repo}/pulls/${pr.number}/commits?per_page=100`).some((c) => c.commit.message.includes(RESCAN))) return false;
+  if (!push) return true;
+  const { tree } = api(`repos/${repo}/git/commits/${pr.head.sha}`);
+  // merge-green's own "run the checks again" headline, so org jobs do not count it as a hand commit
+  const commit = post(`repos/${repo}/git/commits`, { message: `${RETRY}\n\nThe SonarCloud check was behind the closed alerts ${RESCAN}\n\n${signoff}`.trim(), tree: tree.sha, parents: [pr.head.sha] });
+  post(`repos/${repo}/git/refs/heads/${pr.head.ref}`, { sha: commit.sha, force: false }, "PATCH");
+  return true;
+}
+
 function main(argv) {
   const g = orgGh(argv, (v) => Number(v ?? 10));
-  const { api, gh, apply, opt, org, only, max, signoff, firstLine } = g;
+  const { api, gh, post, apply, opt, org, only, max, signoff, firstLine } = g;
   const log = (s) => { console.log(s); if (process.env.GITHUB_STEP_SUMMARY) appendFileSync(process.env.GITHUB_STEP_SUMMARY, `${s}\n`); };
   const git = gitWith(process.env.GH_TOKEN || gh("auth", "token").trim());
   const remote = (repo) => `https://github.com/${repo}.git`;
@@ -84,7 +99,7 @@ function main(argv) {
   let list;
   if (one) {
     const [name, number] = one.split("#");
-    list = [{ repo: `${org}/${name}`, number: Number(number), scanned: true, red: true }];
+    list = [{ repo: `${org}/${name}`, number: Number(number), scanned: true, red: true, sonar: true }];
   } else {
     // one search for the org, then only the pull requests a scanner said something on are read
     const q = `org:${org} is:pr is:open is:public draft:false archived:false`;
@@ -94,14 +109,15 @@ function main(argv) {
       .map((p) => ({
         repo: p.repository.nameWithOwner, number: p.number,
         scanned: p.reviewThreads.nodes.some((t) => !t.isResolved && !t.isOutdated && t.comments.nodes[0]?.author?.login === "github-advanced-security"),
-        red: guardsFailed((p.commits.nodes[0]?.commit.statusCheckRollup?.contexts.nodes ?? []).map((c) => ({ name: c.name ? `${c.name}` : "", conclusion: c.conclusion?.toLowerCase() }))),
+        checks: (p.commits.nodes[0]?.commit.statusCheckRollup?.contexts.nodes ?? []).map((c) => ({ name: c.name ?? "", conclusion: c.conclusion?.toLowerCase() })),
       }))
-      .filter((p) => p.scanned || p.red);
+      .map((p) => ({ ...p, red: guardsFailed(p.checks), sonar: p.checks.some((c) => c.name === "SonarCloud" && c.conclusion === "failure") }))
+      .filter((p) => p.scanned || p.red || p.sonar);
   }
   log(`## GEL pull request findings${apply && !one ? "" : " (dry run)"}: ${list.length} pull request(s) with scanner comments or failed guards`);
   let pushed = 0;
   const optedIn = (repo) => { try { api(`repos/${repo}/contents/.github/workflows/gel-fix.yml`); return true; } catch { return false; } };
-  for (const { repo, number, scanned, red } of list) {
+  for (const { repo, number, scanned, red, sonar } of list) {
     if (pushed >= max) break;
     try {
       const pr = api(`repos/${repo}/pulls/${number}`);
@@ -114,6 +130,7 @@ function main(argv) {
         if (g.files.length) { pushed++; log(`- ${repo}#${number}: ${push ? "pushed" : "would push"} guard fixes in ${g.files.join(", ")}`); }
         else log(`- ${repo}#${number}: guards left, ${g.why}`);
       }
+      if (sonar && !(push && r?.files.length) && rescan({ api, post, repo, pr, push, signoff })) log(`- ${repo}#${number}: ${push ? "added" : "would add"} an empty commit, the SonarCloud check is behind its alerts`);
       if (!r) continue;
       if (r.files.length) { pushed++; log(`- ${repo}#${number}: ${apply && !one ? "rewrote" : "would rewrite"} alert(s) ${r.fixed.map((n) => `#${n}`).join(", ")} in ${r.files.length} file(s)`); }
       for (const l of r.left) log(`- ${repo}#${number}: alert #${l.number} left, ${l.why}`);
