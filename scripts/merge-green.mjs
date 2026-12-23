@@ -2,7 +2,7 @@
 // Squash merges agent pull requests (branch claude/*, by --author) and GEL's org pull requests (ORG_JOBS) across --org once every check passed, so nobody has to
 // click merge. Dry run unless --apply. Stays while a pull request's checks run, up to --wait minutes.
 // The rules are lib/merge-green.mjs. Why a job and not `gh pr merge --auto`: docs/adr/0006. Pin bumps: docs/adr/0014.
-import { verdict, requiredOnly, requiredChecks, newest, backlogStep, capped, readStatuses, retryDue, cannotPass, RETRY, ORG_PREFIX, SINCE, BACKLOG, DEPENDABOT } from "../lib/merge-green.mjs";
+import { verdict, requiredOnly, requiredChecks, newest, backlogStep, capped, readStatuses, retryDue, cannotPass, needsFresh, freshStep, RETRY, ORG_PREFIX, SINCE, BACKLOG, DEPENDABOT } from "../lib/merge-green.mjs";
 import { contributorVerdict, approvals, CONTRIBUTOR_EXCLUDED, CONTRIBUTORS_PER_RUN } from "../lib/merge-contributor.mjs";
 import { orgGh } from "../lib/org-pr.mjs";
 
@@ -14,6 +14,8 @@ const FIELDS = "url,createdAt,isDraft,labels,isCrossRepository,headRefName,headR
 // each merge deploys: one Dependabot merge per repo and ten in all per run, so a bad one is easy to find
 const bumped = new Set();
 const MAX_BUMPS = 10;
+// gel's pull request this run brought up to main: repository -> url (docs/adr/0040)
+const testing = new Map();
 // backlog pull requests this run merged or updated: url -> repository
 const backlog = new Map();
 const mergedOld = () => JSON.parse(gh("search", "prs", "--owner", org, "--author", author, "--created", `<${SINCE}`, "--merged", "--merged-at", `>=${new Date(Date.now() - 3600_000).toISOString().slice(0, 19)}Z`, "--limit", "50", "--json", "url")).map((p) => p.url);
@@ -69,6 +71,10 @@ async function pass() {
         used.delete(url);
         const behind = api(`repos/${repo}/compare/${baseOf(repo)}...${pr.headRefOid}`).behind_by;
         v = backlogStep({ used: used.size, repoTaken: [...backlog].some(([u, r]) => r === repo && u !== url), red: redBase(repo), behind });
+      }
+      if (needsFresh(v, pr, name)) {
+        v = freshStep(v, { behind: api(`repos/${repo}/compare/${baseOf(repo)}...${pr.headRefOid}`).behind_by, testing: testing.has(repo) && testing.get(repo) !== url });
+        if (v.verdict === "update" && apply) { testing.set(repo, url); post(`repos/${repo}/pulls/${url.split("/").pop()}/update-branch`, { expected_head_sha: pr.headRefOid }, "PUT"); waiting++; }
       }
       const bot = pr.author?.login === DEPENDABOT;
       v = capped(v, { bot, repo, bumped, max: MAX_BUMPS });
