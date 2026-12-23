@@ -4,8 +4,8 @@
 import { parseYaml } from "../../lib/yaml-lite.mjs";
 
 export const name = "dependabot-config";
-const SKIP = /(^|\/)(node_modules|vendor|fixtures?|testdata|tests?|__tests__|examples?|third_party)\//;
-const MANIFESTS = [
+export const SKIP = /(^|\/)(node_modules|vendor|fixtures?|testdata|tests?|__tests__|examples?|third_party)\//;
+export const MANIFESTS = [
   ["npm", /(^|\/)package\.json$/],
   ["pip", /(^|\/)(requirements[\w.-]*\.txt|pyproject\.toml|Pipfile|setup\.py)$/],
   ["gomod", /(^|\/)go\.mod$/],

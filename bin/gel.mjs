@@ -30,6 +30,7 @@ import { fixCheckout } from "../lib/fix-checkout.mjs";
 import { fixPermissions } from "../lib/fix-permissions.mjs";
 import { fixMcp } from "../lib/fix-mcp.mjs";
 import { fixCodeScan } from "../lib/fix-codescan.mjs";
+import { CONFIG_FIXERS } from "../lib/fix-config.mjs";
 import { repairLocks } from "../lib/docker-install.mjs";
 import { syncDriftedLocks, keepSynced } from "../lib/lock-sync.mjs";
 import { probe as mcpProbe } from "../lib/mcp-probe.mjs";
@@ -166,14 +167,16 @@ async function fix() {
   }
   if (what === "directory-policy" && args.includes("--regenerate")) syncGenerated(root);
   const before = await scanTree(root);
-  const CODESCAN = ["install-ignore-scripts", "workflow-global-install", "workflow-pipe-to-shell", "frozen-install", "docker-hardening", "html-sanitization", "curl-https-only", "shell-install-scripts", "vite-client-types"];
+  const CODESCAN = ["install-ignore-scripts", "workflow-global-install", "workflow-pipe-to-shell", "frozen-install", "docker-hardening", "html-sanitization", "curl-https-only", "shell-install-scripts", "vite-client-types", ...Object.keys(CONFIG_FIXERS)];
   const installFix = what === "frozen-install" || what === "install-ignore-scripts";
   const synced = installFix ? syncDriftedLocks(root, walk(root)) : [];
-  let res = CODESCAN.includes(what) ? fixCodeScan(what, root, before[what]?.findings ?? [], walk(root)) : what === "privacy-page" ? fixPrivacyPage(root, before[what]?.findings ?? []) : what === "third-party-hosts" ? await fixThirdPartyHosts(root, before[what]?.findings ?? []) : what === "shared-files" ? fixSharedFiles(root, before[what]?.findings ?? []) : what === "directory-policy" ? fixDirectoryPolicy(root, before[what]?.findings ?? []) : what === "crawl-trap" ? fixCrawlTrap(root, before[what]?.findings ?? []) : what === "workflow-job-permissions" ? fixPermissions(root, before[what]?.findings ?? []) : what === "workflow-checkout-safety" ? fixCheckout(root, before[what]?.findings ?? []) : fixPinned(root, before[what]?.findings ?? [], lsRemoteResolver());
+  let res = Object.hasOwn(CONFIG_FIXERS, what) ? CONFIG_FIXERS[what](root, before[what]?.findings ?? [], walk(root)) : CODESCAN.includes(what) ? fixCodeScan(what, root, before[what]?.findings ?? [], walk(root)) : what === "privacy-page" ? fixPrivacyPage(root, before[what]?.findings ?? []) : what === "third-party-hosts" ? await fixThirdPartyHosts(root, before[what]?.findings ?? []) : what === "shared-files" ? fixSharedFiles(root, before[what]?.findings ?? []) : what === "directory-policy" ? fixDirectoryPolicy(root, before[what]?.findings ?? []) : what === "crawl-trap" ? fixCrawlTrap(root, before[what]?.findings ?? []) : what === "workflow-job-permissions" ? fixPermissions(root, before[what]?.findings ?? []) : what === "workflow-checkout-safety" ? fixCheckout(root, before[what]?.findings ?? []) : fixPinned(root, before[what]?.findings ?? [], lsRemoteResolver());
   if (what === "directory-policy" && args.includes("--regenerate")) res = regenerate(root, res);
   if (what === "docker-hardening" && res.fixed) res.files = [...res.files, ...repairLocks(root, walk(root))];
   if (installFix) res.files = [...res.files, ...keepSynced(root, synced, res.fixed)];
   if (what === "crawl-trap" || what === "directory-policy" || what === "workflow-checkout-safety" || what === "privacy-page" || what === "third-party-hosts" || what === "shared-files" || what === "workflow-job-permissions" || CODESCAN.includes(what)) res.pinned = res.fixed;
+  // the guards read tracked files: a file the fixer just wrote has to be visible to the after-score
+  if (res.files.length) try { execFileSync(GIT_BIN, ["-C", root, "add", "-N", "--", ...res.files], { stdio: "ignore" }); } catch { /* not a git checkout: the folder is walked */ }
   const after = await scanTree(root);
   const counts = (s) => Object.fromEntries(Object.entries(s).map(([k, v]) => [k, v.count]));
   const worse = Object.keys(after).filter((k) => after[k].count > (before[k]?.count ?? 0));
