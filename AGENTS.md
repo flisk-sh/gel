@@ -12,27 +12,18 @@ The run log has a `block` line, with the reason, for every alert it cannot fix (
 
 ## Do not bump GEL pins by hand
 
-Every flisk-sh repo pins GEL to a commit SHA in `.github/workflows/gel.yml`. The `Bump GEL pins` workflow (`.github/workflows/bump-pins.yml`, `scripts/bump-pins.mjs`) moves them for you:
+Every flisk-sh repo pins GEL to a commit SHA in `.github/workflows/gel.yml`. The `Batch org changes` workflow moves it (producer `pin`, `lib/batch/pin.mjs`), on the branch `gel/batch`. It is the only job that does: a second one on its own branch conflicted with it ([ADR 0036](docs/adr/0036-one-job-moves-the-gel-pin.md)).
 
-- It runs every 6 hours, so merges are batched (a wave per push filled the org's runners); to move pins sooner, run `gh workflow run bump-pins.yml`. It waits for gel's own `selftest` and `GEL guards` checks on the new commit, then opens or updates one PR per repo on the branch `gel/bump-pin`.
-- The merge-green job merges each PR once every check on it passed (below). Every run of the bump job also heals the open bump PRs: it takes off auto-merge an earlier run armed and re-runs checks that were cancelled.
-- One run opens or moves at most 25 PRs (`--max N`, `--max all` for no cap); the daily run and the next push continue where it left off. A repo whose bump PR is already on the target is skipped and does not count against the cap.
+- It runs every 6 hours, and waits for gel's own `selftest` and `GEL guards` checks on the new commit.
+- One run opens or moves at most 25 PRs (`max`, `all` for no cap). A repo already on the target does not count.
 - In a repo with `"mode": "block"`, guards new to it are listed in `docs/gel.json` as `"report"`, so a bump does not turn CI red by itself. The same holds when `mode` comes from the caller's `with:` inputs.
 
 To bump now, dispatch the workflow instead of opening PRs yourself:
 
 ```bash
-gh workflow run "Bump GEL pins" -R flisk-sh/gel                    # every repo
-gh workflow run "Bump GEL pins" -R flisk-sh/gel -f only=flisk-cli  # some repos
-gh workflow run "Bump GEL pins" -R flisk-sh/gel -f dry_run=true    # report only
-```
-
-Local fallback when the workflow does not start (the org queue is busy, or a newer push replaced the waiting run): run the script by hand with a `gh` that is logged in with access to the org. Without `--apply` it only reports.
-
-```bash
-node scripts/bump-pins.mjs --only flisk-cli          # dry run
-node scripts/bump-pins.mjs --apply --wait            # every repo, up to --max PRs
-node scripts/bump-pins.mjs --apply --max all
+gh workflow run "Batch org changes" -R flisk-sh/gel                    # every repo
+gh workflow run "Batch org changes" -R flisk-sh/gel -f only=flisk-cli  # some repos
+gh workflow run "Batch org changes" -R flisk-sh/gel -f dry_run=true    # report only
 ```
 
 Set the repository variable `GEL_PAUSE` to `1` to stop it.
@@ -42,7 +33,7 @@ Set the repository variable `GEL_PAUSE` to `1` to stop it.
 A file several repos use has one source in `templates/shared/<name>` ([ADR-0014](docs/adr/0014-shared-files-have-one-source-in-gel.md)). A repo's copy is the same text under a first line `// gel:shared <name> <hash>`, in a file that keeps the source's file name (`counter.js`). The `shared-files` guard fails a copy that was edited by hand or is behind its source.
 
 - Change the source, then `node scripts/sync-shared-files.mjs --write` (it rewrites `guards/shared-files/manifest.mjs`; a test fails when you forget).
-- The `Bump GEL pins` job brings every marked copy to the new source in the same commit as the pin (`copyUpdates` in `scripts/bump-pins.mjs`), so the guard is never red on a bump PR and nobody has to act. `gel fix shared-files` does the same by hand.
+- The pin producer brings every marked copy to the new source in the same commit as the pin (`sharedCopies` in `lib/batch/pin.mjs`), so the guard is never red on a bump PR and nobody has to act. `gel fix shared-files` does the same by hand.
 - A new copy: `// gel:shared <name> <hash>` plus the source text, from `copyOf` in `lib/shared-files.mjs`; keep the source's file name so the bump job finds it.
 - Sign-in for a Flisk site is `flisk-session/flisk-session.js` (flisk-sh/connectors ADR 0142). Never write a session cookie or a GitHub sign-in in a site; its tests are `tests/flisk-session.test.mjs`.
 

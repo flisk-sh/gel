@@ -12,7 +12,7 @@ import { parseMax } from "../lib/bump-pin.mjs";
 import { orgGh, makeSettle, heldByHand } from "../lib/org-pr.mjs";
 import { PRODUCERS } from "../lib/batch/index.mjs";
 import { titlesRe, madeBy, pickProducers, urgentFirst, planRepo, finalFiles, sameFiles, prTitle, prBody, readMarks, redChecks, suspects, noteRed, OUT_AFTER } from "../lib/batch/plan.mjs";
-import { newest } from "../lib/merge-green.mjs";
+import { BUMP_BRANCH, newest } from "../lib/merge-green.mjs";
 
 const argv = process.argv.slice(2);
 const { opt, gh, api, post, firstLine, notFound, read, apply, me, signoff, org, only, max } = orgGh(argv, parseMax);
@@ -60,6 +60,19 @@ const settle = makeSettle({ gh, tally });
 const repos = urgentFirst(JSON.parse(gh("repo", "list", org, "--limit", "400", "--no-archived", "--json", "name,defaultBranchRef,isFork,isPrivate"))
   .filter((r) => r.defaultBranchRef?.name && (!only || only.includes(r.name))), live, states, org);
 let touched = 0;
+
+// gel/bump-pin was the pin's own branch until ADR 0036. This job writes the pin now, so a PR left there only conflicts with it.
+if (apply && live.some((p) => p.name === "pin")) {
+  for (const old of JSON.parse(gh("search", "prs", "--owner", org, "--head", BUMP_BRANCH, "--state", "open", "--limit", "300", "--json", "url,repository"))) {
+    const repo = old.repository.nameWithOwner;
+    if (only && !only.includes(repo.split("/")[1])) continue;
+    try {
+      if (heldByHand(api, repo, old.url, me.login, HAND)) { log(`left  ${repo} ${old.url} has commits no job made, not closed`); continue; }
+      gh("pr", "close", old.url, "--delete-branch", "--comment", "GEL moves its pin on `gel/batch` only now (flisk-sh/gel ADR 0036), so this branch is not needed.");
+      log(`close ${repo} ${old.url} (the pin moves on ${BRANCH})`);
+    } catch (e) { tally.fail++; log(`FAIL  ${repo} ${old.url} ${firstLine(e)}`); }
+  }
+}
 
 for (const r of repos) {
   const repo = `${org}/${r.name}`;
