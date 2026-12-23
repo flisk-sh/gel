@@ -23,7 +23,7 @@ else if (a[0] === "pr" && a[1] === "view") out({ state: "CLOSED" });
 else if (a[0] === "pr") require("node:fs").appendFileSync(${JSON.stringify(log)}, a.join(" ") + "\\n");
 else if (a[1] === "graphql") out({ data: { search: { pageInfo: { hasNextPage: false }, nodes: [["app", 1], ["app", 2], ["gel", 3]].map(([name, number]) => ({ number, isCrossRepository: true, repository: { name }, reviews: { totalCount: 1 } })) } } });
 else if (/\\/pulls\\/\\d+$/.test(path)) out({ state: "open", draft: false, user: { login: "x", type: "User" }, head: { sha: "abc", repo: { full_name: "x/" + repo } }, base: { ref: "main", repo: { full_name: "o/" + repo } }, changed_files: 1, mergeable: true, mergeable_state: "clean", labels: held() });
-else if (path.includes("/reviews")) paged([{ state: "APPROVED", commit_id: "abc", submitted_at: at, user: { login: "maint", type: "User" } }]);
+else if (path.includes("/reviews")) paged([{ state: "APPROVED", commit_id: "abc", submitted_at: at, user: { login: "AK-Lmn", type: "User" } }]);
 else if (path.includes("/permission")) out({ permission: "write" });
 else if (path.includes("/files")) paged([{ filename: "a.js" }]);
 else if (path.includes("/timeline")) paged([]);
