@@ -484,6 +484,17 @@
   "ok": true
  },
  {
+  "guard": "crawl-loop",
+  "cases": 11,
+  "good": 7,
+  "bad": 4,
+  "recall": 1,
+  "precision": 1,
+  "falseBlocks": 0,
+  "wrong": [],
+  "ok": true
+ },
+ {
   "guard": "install-ignore-scripts",
   "cases": 21,
   "good": 11,

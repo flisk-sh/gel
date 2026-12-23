@@ -124,6 +124,26 @@ Correction: the 13% for our own jobs is too high. Part of it was another secrets
 | Form buttons in place of endless links (tools, translate) | Live Dec 22, full day not measured yet |
 | Block by network for the scanner on rented servers (Dec 22, 12:39 UTC) | No scan seen in the first hour. It comes in waves, so not proven |
 | Files for the rest of the connector questions on search | Not possible, see below |
+| Form buttons in place of the search links on videos (Dec 23, 22:32 UTC) | Live; the hourly count after it is not measured yet |
+| GEL finds such links by itself (`crawl-loop`, ADR 0038) | New on Dec 23; no repository fixed by it yet |
+
+### The scraper on videos.flisk.si (Dec 23)
+
+- 87,360 Worker requests by 22:30 UTC, about 95,000 for the day. `flisk-videos` had 28,758 (a quiet day: 197): 200 to 700 an hour
+  from 08:00, then about 3,400 an hour from 15:00. `flisk-apex-headers` had 17,055 (a quiet day: 2,769), in bursts at 00:00, 01:00
+  and 11:00 UTC. Nobody looked into those bursts on that day.
+- It walked a loop: watch page, "More like this" (a search for the title), twenty more watch pages. A live tail of 29 requests
+  showed only `/?q=<a video title>` and `/watch`.
+- It came through rented proxy networks (Bright Data, Code200, RCN, LeaseWeb and others): over 400 addresses in under three hours,
+  none with more than 14 requests. Three fixed browser names (Edge 148, Firefox 151 and Chrome 149 on a Mac), full browser headers,
+  no referrer. robots.txt already disallowed `/?` and `/watch`; it did not read it. So neither an address, a browser name nor a
+  missing header marks it.
+- Fix: flisk-sh/videos#44. "More like this", the filters and the pager are form buttons. Results still link to their videos.
+- A trap when reading the numbers: the zone showed 31,000 more requests to `/cache/watch/v1`, `/cache/sepia/v1` and
+  `/cache/archive/v1` with no browser name. Those are the Worker's own Cache API reads and writes. They are not Worker requests.
+- The watch issue cannot name a Worker that no public repository names, and `wrangler`'s login cannot read the numbers. They are in
+  the dashboard: `workersInvocationsAdaptive` by `scriptName` and hour, then `httpRequestsAdaptiveGroups` for the host, then
+  `wrangler tail <worker> --format json` for the addresses and networks.
 
 ### Connector calls on search.flisk.si (Dec 22)
 
