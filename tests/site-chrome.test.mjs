@@ -1,4 +1,4 @@
-// ADR 0029: every page of a Flisk site carries the shared bar; GEL adds it and opens the policy that would block it.
+// ADR 0030: every page of a Flisk site carries the shared bar; GEL adds it and opens the policy that would block it.
 import { test } from "node:test";
 import assert from "node:assert/strict";
 import { addChrome, openCsp, builtCsp, planChrome } from "../lib/site-chrome.mjs";
