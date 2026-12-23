@@ -1,5 +1,5 @@
 {
-  "at": "2026-12-23T22:17:56.849Z",
+  "at": "2026-12-23T22:34:52.190Z",
   "days": 30,
   "fixers": [
     {
@@ -76,8 +76,8 @@
     },
     {
       "fixer": "privacy-page",
-      "repos": 2,
-      "findings": 2,
+      "repos": 0,
+      "findings": 0,
       "change": null,
       "proposed": 73,
       "merged": 71,
@@ -220,8 +220,8 @@
     },
     {
       "fixer": "dependabot-config",
-      "repos": 54,
-      "findings": 71,
+      "repos": 46,
+      "findings": 62,
       "change": null,
       "proposed": 28,
       "merged": 26,
@@ -235,9 +235,9 @@
       "repos": 56,
       "findings": 765,
       "change": null,
-      "proposed": 1,
-      "merged": 0,
-      "open": 1,
+      "proposed": 9,
+      "merged": 2,
+      "open": 7,
       "turnedDown": 0,
       "reverted": 0,
       "stuck": 0
@@ -289,7 +289,7 @@
         "directory-policy": 1415,
         "workflow-checkout-safety": 0,
         "shared-files": 0,
-        "privacy-page": 2,
+        "privacy-page": 0,
         "third-party-hosts": 36,
         "workflow-job-permissions": 0,
         "install-ignore-scripts": 1,
@@ -301,7 +301,7 @@
         "shell-install-scripts": 6,
         "html-sanitization": 159,
         "vite-client-types": 0,
-        "dependabot-config": 71,
+        "dependabot-config": 62,
         "package-metadata": 765,
         "workflow-timeouts": 21,
         "wrangler-observability": 31,
