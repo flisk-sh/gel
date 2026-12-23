@@ -129,11 +129,11 @@ export function builders(text) {
   return { values, fns };
 }
 
-const named = (n) => new RegExp(`(^|[^\\w$.])${n.replace(/\$/g, "\\$")}(?![\\w$.])`);
+const named = (n) => new RegExp(`(^|[^\\w$.])${n.replace(/\\/g, "\\\\").replace(/\$/g, "\\$")}(?![\\w$.])`);
 /** A call of a builder function whose search word comes from the page: the name, or null. */
 function callFromPage(expr, fns) {
   for (const n of fns) {
-    const m = new RegExp(`(^|[^\\w$.])${n.replace(/\$/g, "\\$")}\\(`).exec(expr);
+    const m = new RegExp(`(^|[^\\w$.])${n.replace(/\\/g, "\\\\").replace(/\$/g, "\\$")}\\(`).exec(expr);
     if (!m) continue;
     const open = m.index + m[0].length - 1;
     let depth = 0, end = -1;
@@ -156,7 +156,7 @@ export function loopHref(value, { values = new Set(), fns = new Set() } = {}) {
   if (/^(?:\/(?!\/)|\?)/.test(value)) return wordsOf(value).some(fromPage) ? value : null;
   if (!/^\$\{[\s\S]*\}$/.test(value) || exprEnd(value, 0) !== value.length - 1) return null;
   const expr = value.slice(2, -1);
-  for (const n of values) if (named(n).test(expr) && !new RegExp(`${n.replace(/\$/g, "\\$")}\\(`).test(expr)) return n;
+  for (const n of values) if (named(n).test(expr) && !new RegExp(`${n.replace(/\\/g, "\\\\").replace(/\$/g, "\\$")}\\(`).test(expr)) return n;
   return callFromPage(expr, fns);
 }
 
