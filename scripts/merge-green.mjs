@@ -98,7 +98,7 @@ async function pass() {
   return waiting;
 }
 
-// Pull requests from forks that someone with write access approved (lib/merge-contributor.mjs, docs/adr/0032). One pass,
+// Pull requests from forks that a named approver approved (lib/merge-contributor.mjs, docs/adr/0032). One pass,
 // after ours: an approved one that still waits for checks is taken up by the next run. A merge commit, never a squash.
 const APPROVED_FORKS = `query($q: String!, $after: String) { search(query: $q, type: ISSUE, first: 100, after: $after) {
   pageInfo { hasNextPage endCursor }

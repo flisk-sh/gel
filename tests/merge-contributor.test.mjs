@@ -8,7 +8,7 @@ const user = (login, type = "User") => ({ login, type });
 const review = (state, o = {}) => ({ state, commit_id: "head", submitted_at: at, user: user("maint"), ...o });
 const run = (name, o = {}) => ({ name, app: { slug: "github-actions" }, status: "completed", conclusion: "success", started_at: at, completed_at: at, ...o });
 const good = () => ({
-  repo: "app", base: "main", now,
+  repo: "app", base: "main", now, approvers: ["maint", "boss", "reader"],
   pr: { state: "open", draft: false, labels: [], user: user("outsider"), head: { sha: "head", repo: { full_name: "outsider/app" } }, base: { ref: "main", repo: { full_name: "o/app" } }, changed_files: 1, mergeable: true, mergeable_state: "clean" },
   files: [{ filename: "src/a.js" }],
   reviews: [review("APPROVED")],
@@ -26,6 +26,12 @@ test("an approved, green fork pull request merges", () => {
   assert.equal(judge().verdict, "merge");
   assert.equal(judge((x) => { x.pr.mergeable_state = "unstable"; }).verdict, "merge");
   assert.equal(judge((x) => { x.reviews.push(review("COMMENTED")); }).verdict, "merge", "a later comment takes nothing back");
+});
+
+test("only a named approver ships: write access alone is not enough", () => {
+  refused((x) => { x.approvers = ["boss"]; }, /named approver/);
+  refused((x) => { delete x.approvers; }, /named approver/);
+  assert.equal(judge((x) => { delete x.approvers; x.reviews[0].user = user("AK-Lmn"); x.permissions["AK-Lmn"] = "write"; }).verdict, "merge");
 });
 
 test("the approval is current, by a person with write access who is not the author", () => {
