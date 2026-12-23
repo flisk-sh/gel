@@ -19,6 +19,8 @@ the loop filled up once a night, so 44 repositories meant about five nights. The
 - One per repository and ten per run, as for Dependabot, so a bad one is easy to find.
 - The autofix no longer waits. It still merges a green one it finds open and rebuilds a red or conflicting one.
 - The code-scanning and config fixers run at 04:41, 10:41, 16:41 and 22:41 UTC instead of once. Not `docker-hardening`: it builds images.
+- A check that ended because GitHub had no machine for it is started again, at most every six hours, as one GitHub never started
+  already was. That holds for every pull request the merge job looks at.
 - `mcp-server` stays as it was: its merge depends on the repository's last deploy. So do the fixers with `autoMerge: false`.
 
 ## Alternatives
