@@ -29,3 +29,12 @@ test("at most one retry every six hours", () => {
   assert.equal(retryDue({ pr: pr(at(1)), failed: [run()], notes: notStarted, now }), false);
   assert.equal(retryDue({ pr: pr(at(7)), failed: [run()], notes: notStarted, now }), true);
 });
+
+test("a job GitHub had no machine for is started again, at most every six hours", () => {
+  const notes = { 1: ["The job was not acquired by Runner of type hosted even after multiple attempts", "Due to capacity constraints, jobs targeting macOS arm64 runners may experience longer queue times."] };
+  const v = verdict({ pr: pr(), repo: "r", base: "main", runs: [run({ name: "Mac app compiles", conclusion: "cancelled" })], now });
+  assert.equal(retryDue({ pr: pr(), failed: v.failedRuns, notes, now }), true);
+  const at = (h) => [{ messageHeadline: RETRY, committedDate: new Date(now - h * 60 * 60_000).toISOString() }];
+  assert.equal(retryDue({ pr: pr(at(1)), failed: v.failedRuns, notes, now }), false);
+  assert.equal(retryDue({ pr: pr(at(7)), failed: v.failedRuns, notes, now }), true);
+});

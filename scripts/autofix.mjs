@@ -14,6 +14,7 @@ import { appendFileSync, mkdtempSync, readFileSync } from "node:fs";
 import { tmpdir } from "node:os";
 import { join, dirname } from "node:path";
 import { fileURLToPath } from "node:url";
+import { LANDED_FIXERS, PERSON } from "../lib/merge-green.mjs";
 import { isPaused, budget } from "../lib/brakes.mjs";
 import { findingCounts, stuckReasons, stuckTitle, stuckRepos, revertTitle, findIssue, raise, resolve } from "../lib/stuck.mjs";
 import { isRebuildable, isRed, rebuildChangesNothing, isRejected, askAgain } from "../lib/stale-pr.mjs";
@@ -197,7 +198,7 @@ for (const repo of repos) {
   if (existing && !rebuild) {
     let merged = false;
     // unless its body hands it to a person (crawler policy, a Dockerfile that did not build)
-    if (!dry && FIXERS[FIXER].autoMerge) { try { merged = !sh("gh", ["pr", "view", existing, "--json", "body", "-q", ".body"]).includes("**A person merges this:**") && mergeGreen(existing); } catch (e) { log(`  ${firstLine(e)}`); } }
+    if (!dry && FIXERS[FIXER].autoMerge) { try { merged = !sh("gh", ["pr", "view", existing, "--json", "body", "-q", ".body"]).includes(PERSON) && mergeGreen(existing); } catch (e) { log(`  ${firstLine(e)}`); } }
     if (merged) alarm(repo, []); // the fix landed: nothing else clears an alarm once the repo has no findings left
     log(`- ${repo}: ${merged ? "merged, every check green," : "already open"} ${existing}`); continue;
   }
@@ -304,7 +305,8 @@ for (const repo of repos) {
     // A robots.txt change decides what search and AI crawlers may read: a person merges it, so no auto-merge for crawl-trap.
     // An MCP fix merges itself only where GEL can probe the live server afterwards and revert it (lib/fixers.mjs).
     const why = !FIXERS[FIXER].autoMerge ? (FIXER === "crawl-trap" ? "it changes crawler policy" : "this fixer does not merge its own pull requests") : selfMergeBlock;
-    const result = why ? null : mergeWhenGreen(url);
+    // the merge job lands the others, so this run goes on to the next repository (docs/adr/0038)
+    const result = why ? null : LANDED_FIXERS.includes(FIXER) ? "the merge job lands it once every check is green" : mergeWhenGreen(url);
     log(`  ${why ? `left for a person (${why})` : `merge: ${result}`}`);
     // a rebuild that is red again stays alarmed; one still running leaves the alarm for a later run to clear
     let red = false;
