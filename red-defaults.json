@@ -1,6 +1,22 @@
 {
-  "at": "2026-12-23T00:32:11.431Z",
+  "at": "2026-12-23T01:35:44.075Z",
   "red": [
+    {
+      "repo": "flisk-sh/secrets",
+      "branch": "main",
+      "private": false,
+      "failing": [
+        "rotate"
+      ]
+    },
+    {
+      "repo": "flisk-sh/control",
+      "branch": "main",
+      "private": false,
+      "failing": [
+        "Tests and app build (cancelled)"
+      ]
+    },
     {
       "repo": "flisk-sh/releases",
       "branch": "main",
@@ -26,6 +42,14 @@
       ]
     },
     {
+      "repo": "flisk-sh/run-my-agents",
+      "branch": "main",
+      "private": false,
+      "failing": [
+        "deploy / Deploy"
+      ]
+    },
+    {
       "repo": "flisk-sh/scoop-bucket",
       "branch": "main",
       "private": false,
@@ -42,19 +66,11 @@
       ]
     },
     {
-      "repo": "flisk-sh/login",
-      "branch": "main",
-      "private": false,
-      "failing": [
-        "deploy / Deploy"
-      ]
-    },
-    {
       "repo": "flisk-sh/gel",
       "branch": "main",
       "private": false,
       "failing": [
-        "collect (flisk-person-crud-example)"
+        "watch (cancelled)"
       ]
     },
     {
@@ -63,6 +79,14 @@
       "private": false,
       "failing": [
         "SonarCloud Code Analysis"
+      ]
+    },
+    {
+      "repo": "flisk-sh/code",
+      "branch": "main",
+      "private": false,
+      "failing": [
+        "mac (cancelled)"
       ]
     }
   ],
@@ -141,14 +165,10 @@
       "pr": "https://github.com/flisk-sh/flisk-model/pull/60"
     },
     "flisk-sh/run-my-agents": {
-      "since": "2026-12-22T00:22:03.140Z",
+      "since": "2026-12-23T01:35:44.075Z",
       "failing": [
-        "SonarCloud Code Analysis",
-        "Mac app compiles (cancelled)",
-        "release-gate / Release gate"
-      ],
-      "fixedAt": "2026-12-22T21:28:06.923Z",
-      "pr": "https://github.com/flisk-sh/run-my-agents/pull/513"
+        "deploy / Deploy"
+      ]
     },
     "flisk-sh/host": {
       "since": "2026-12-20T22:15:43.582Z",
@@ -161,7 +181,7 @@
     "flisk-sh/gel": {
       "since": "2026-12-22T13:41:34.751Z",
       "failing": [
-        "collect (flisk-person-crud-example)"
+        "watch (cancelled)"
       ]
     },
     "flisk-sh/bot": {
@@ -203,13 +223,10 @@
       "pr": "https://github.com/flisk-sh/videos/pull/25"
     },
     "flisk-sh/code": {
-      "since": "2026-12-20T22:15:43.582Z",
+      "since": "2026-12-23T01:35:44.075Z",
       "failing": [
-        "SonarCloud Code Analysis",
-        "lint"
-      ],
-      "fixedAt": "2026-12-21T17:31:56.583Z",
-      "pr": "https://github.com/flisk-sh/code/pull/605"
+        "mac (cancelled)"
+      ]
     },
     "flisk-sh/fleet": {
       "since": "2026-12-22T14:39:32.467Z",
@@ -220,12 +237,10 @@
       "pr": "https://github.com/flisk-sh/fleet/pull/253"
     },
     "flisk-sh/secrets": {
-      "since": "2026-12-22T16:16:52.135Z",
+      "since": "2026-12-23T01:35:44.075Z",
       "failing": [
         "rotate"
-      ],
-      "fixedAt": "2026-12-23T00:32:11.431Z",
-      "pr": "https://github.com/flisk-sh/secrets/pull/138"
+      ]
     },
     "flisk-sh/chat": {
       "since": "2026-12-22T14:39:32.467Z",
@@ -386,6 +401,12 @@
       "since": "2026-12-23T00:32:11.431Z",
       "failing": [
         "deploy / Deploy"
+      ]
+    },
+    "flisk-sh/control": {
+      "since": "2026-12-23T01:35:44.075Z",
+      "failing": [
+        "Tests and app build (cancelled)"
       ]
     }
   }
