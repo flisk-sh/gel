@@ -748,6 +748,17 @@
   "ok": true
  },
  {
+  "guard": "site-chrome",
+  "cases": 8,
+  "good": 5,
+  "bad": 3,
+  "recall": 1,
+  "precision": 1,
+  "falseBlocks": 0,
+  "wrong": [],
+  "ok": true
+ },
+ {
   "guard": "directory-policy",
   "cases": 14,
   "good": 4,
