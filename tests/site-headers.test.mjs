@@ -45,3 +45,19 @@ test("the site has a 404 page setting and the _headers file ships with the asset
   assert.ok(existsSync(new URL("../site/public/index.html", import.meta.url)));
   assert.match(readFileSync(new URL("../site/wrangler.toml", import.meta.url), "utf8"), /not_found_handling = "404-page"/);
 });
+
+// Flisk Sans: every page links the shared stylesheet, the CSP lets it and its fonts through, and no old text font is left.
+test("every site page uses Flisk Sans and no old text font", () => {
+  const dir = new URL("../site/public/", import.meta.url);
+  const csp = rules["/*"]["content-security-policy"][0];
+  assert.match(csp, /style-src [^;]*https:\/\/flisk\.si/);
+  assert.match(csp, /font-src [^;]*https:\/\/raw\.githubusercontent\.com/);
+  assert.doesNotMatch(csp, /fonts\.(googleapis|gstatic)\.com/);
+  for (const page of ["index", "about", "privacy", "terms"]) {
+    const html = readFileSync(new URL(`${page}.html`, dir), "utf8");
+    assert.match(html, /<link rel="stylesheet" href="https:\/\/flisk\.si\/assets\/fonts\/flisk-sans\.css\?v=1">/, page);
+    assert.match(html, /"Flisk Sans"|--sans:"Flisk Sans"/, page);
+    assert.doesNotMatch(html, /fonts\.(googleapis|gstatic)\.com|Inter,|Geist|Space Grotesk/, page);
+  }
+  assert.match(readFileSync(new URL("privacy.html", dir), "utf8"), /Flisk Sans loads from GitHub[^<]*IP address/);
+});

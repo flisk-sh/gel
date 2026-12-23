@@ -111,14 +111,13 @@ const html = `<!doctype html>
 <link rel="icon" href="/icon.svg" type="image/svg+xml">
 <link rel="icon" href="/favicon.ico" sizes="48x48">
 <link rel="apple-touch-icon" href="/apple-touch-icon.png">
-<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Inter:wght@200;300;400;500;600&family=Geist+Mono:wght@400;500;600&family=Space+Grotesk:wght@700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://flisk.si/assets/fonts/flisk-sans.css?v=1">
 <style>
 :root{--bg:#000;--card:#0a0a0b;--card2:#111113;--ink:#fff;--soft:#d6d3cc;--muted:#9a9690;--faint:#85817b;--line:rgba(255,255,255,.1);--line2:rgba(255,255,255,.18);
  --holo:linear-gradient(120deg,#7fe3f5 0%,#b49cff 50%,#ff9fd8 100%);--pink:#ff9fd8;--violet:#b49cff;--cyan:#7fe3f5;--green:#4ade80;
- --sans:Inter,system-ui,-apple-system,"Segoe UI",sans-serif;--mono:"Geist Mono",ui-monospace,"SF Mono",Menlo,monospace;color-scheme:dark}
+ --sans:"Flisk Sans",system-ui,-apple-system,"Segoe UI",sans-serif;--mono:ui-monospace,"SF Mono",Menlo,monospace;color-scheme:dark}
 *{box-sizing:border-box}html{scroll-behavior:smooth;overflow-x:clip}
-body{margin:0;background:var(--bg);color:var(--ink);font:300 16px/1.6 var(--sans);-webkit-font-smoothing:antialiased;overflow-x:hidden}
+body{margin:0;background:var(--bg);color:var(--ink);font:400 16px/1.6 var(--sans);-webkit-font-smoothing:antialiased;overflow-x:hidden}
 a{color:inherit}code,.mono{font-family:var(--mono);font-size:.86em}
 :focus-visible{outline:2px solid var(--violet);outline-offset:3px;border-radius:6px}
 .wrap{max-width:1120px;margin:0 auto;padding:0 32px}
@@ -147,7 +146,7 @@ a{color:inherit}code,.mono{font-family:var(--mono);font-size:.86em}
 .hero{position:relative;padding:88px 0 40px}
 .hero::before{content:"";position:absolute;inset:-120px -20% auto;height:720px;background:radial-gradient(ellipse 50% 45% at 30% 30%,rgba(66,92,255,.28),transparent 70%),radial-gradient(ellipse 35% 35% at 75% 55%,rgba(180,156,255,.16),transparent 70%);pointer-events:none;z-index:-1}
 .hero-grid{display:grid;grid-template-columns:1.15fr .85fr;gap:40px;align-items:center}
-h1{font:200 clamp(42px,6vw,76px)/1.02 var(--sans);letter-spacing:-.035em;margin:18px 0 24px}
+h1{font:450 clamp(42px,6vw,76px)/1.02 var(--sans);letter-spacing:-.016em;margin:18px 0 24px}
 h1 .l2{display:block}
 .lead{font-size:19px;color:var(--soft);max-width:33em;margin:0 0 30px}
 .cta{display:flex;gap:10px;flex-wrap:wrap}
@@ -157,11 +156,11 @@ h1 .l2{display:block}
 .sphere figcaption b{color:var(--pink);font-weight:500}
 .proof{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin-top:64px}
 .proof div{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:20px 22px}
-.proof b{display:block;font:200 40px/1.05 var(--sans);letter-spacing:-.03em}.proof span{font-size:14px;color:var(--muted)}.proof a{color:var(--soft)}
+.proof b{display:block;font:450 40px/1.05 var(--sans);letter-spacing:-.016em}.proof span{font-size:14px;color:var(--muted)}.proof a{color:var(--soft)}
 
 .grps{display:grid;grid-template-columns:repeat(2,1fr);gap:12px}
 .grp{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:22px}
-.grp-h{display:flex;gap:14px;align-items:center;margin-bottom:14px}.grp-h h3{margin:0;font:500 16px var(--sans)}.grp-h p{margin:2px 0 0;font-size:13.5px;color:var(--muted)}
+.grp-h{display:flex;gap:14px;align-items:center;margin-bottom:14px}.grp-h h3{margin:0;font:450 16px var(--sans);letter-spacing:-.016em}.grp-h p{margin:2px 0 0;font-size:13.5px;color:var(--muted)}
 .cnt{margin-left:auto;font:500 12px var(--mono);color:var(--violet);border:1px solid var(--line2);border-radius:999px;padding:3px 10px}
 .ic{width:18px;height:18px;flex:none}.ic.big{width:34px;height:34px;padding:7px;border-radius:10px;color:var(--violet);background:rgba(180,156,255,.1);border:1px solid rgba(180,156,255,.3)}
 .grp ul{list-style:none;margin:0;padding:0}.grp li{display:flex;gap:12px;padding:9px 0;border-top:1px solid var(--line)}
@@ -172,7 +171,7 @@ h1 .l2{display:block}
 .step .ic,.card .ic.tg{color:var(--violet);vertical-align:-4px;margin-right:6px}
 @media(max-width:900px){.grps{grid-template-columns:1fr}}
 section{padding:100px 0 20px}
-h2{font:200 clamp(32px,4.2vw,52px)/1.08 var(--sans);letter-spacing:-.03em;margin:14px 0 18px}
+h2{font:450 clamp(32px,4.2vw,52px)/1.08 var(--sans);letter-spacing:-.016em;margin:14px 0 18px}
 h2 .l2{display:block;color:var(--muted)}
 .sub{color:var(--soft);max-width:44em;font-size:17px;margin:0 0 40px}
 
@@ -199,14 +198,14 @@ h2 .l2{display:block;color:var(--muted)}
 .cards{display:grid;grid-template-columns:repeat(4,1fr);gap:12px}.cards.three{grid-template-columns:repeat(3,1fr)}.cards.two{grid-template-columns:repeat(2,1fr)}
 .card{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:22px}
 .card .tag{font:500 10.5px var(--mono);letter-spacing:.14em;text-transform:uppercase;color:var(--muted)}
-.card b.n{display:block;font:200 52px/1 var(--sans);letter-spacing:-.04em;margin:14px 0 4px}
+.card b.n{display:block;font:450 52px/1 var(--sans);letter-spacing:-.016em;margin:14px 0 4px}
 .card .was{font:400 12px var(--mono);color:var(--faint);text-decoration:line-through}
 .card p{margin:10px 0 0;color:var(--muted);font-size:14.5px}
 .card.hot{border:1px solid transparent;background:linear-gradient(var(--card),var(--card)) padding-box,var(--holo) border-box}
 .card.hot b.n{background:var(--holo);-webkit-background-clip:text;background-clip:text;color:transparent}
 
 .quote{margin:100px 0 0;padding:56px 0;border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
-.quote p{font:200 clamp(26px,3.4vw,40px)/1.2 var(--sans);letter-spacing:-.025em;margin:0;max-width:24em}
+.quote p{font:450 clamp(26px,3.4vw,40px)/1.2 var(--sans);letter-spacing:-.016em;margin:0;max-width:24em}
 
 .table{border:1px solid var(--line);border-radius:16px;overflow:auto;background:var(--card)}
 table{width:100%;border-collapse:collapse;font-size:14.5px}
