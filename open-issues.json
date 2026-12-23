@@ -1,5 +1,5 @@
 {
-  "at": "2026-12-23T13:03:07.966Z",
+  "at": "2026-12-23T15:54:26.695Z",
   "repos": [
     {
       "repo": "flisk-sh/code",
@@ -1509,7 +1509,7 @@
     {
       "repo": "flisk-sh/founder",
       "branch": "main",
-      "open": 38,
+      "open": 37,
       "taken": 0,
       "hunts": [],
       "queue": [
@@ -2018,7 +2018,7 @@
     {
       "repo": "flisk-sh/gel",
       "branch": "main",
-      "open": 33,
+      "open": 31,
       "taken": 0,
       "hunts": [],
       "queue": [
@@ -2641,568 +2641,6 @@
       ]
     },
     {
-      "repo": "flisk-sh/host",
-      "branch": "main",
-      "open": 16,
-      "taken": 0,
-      "hunts": [],
-      "queue": [
-        {
-          "number": 12,
-          "title": "chore(repo): flisk-sh/host has no GitHub topics, so it cannot be found in search",
-          "labels": [
-            "documentation",
-            "enhancement",
-            "good first issue",
-            "help wanted",
-            "json-output",
-            "cli",
-            "starters",
-            "developer-experience",
-            "tests",
-            "chore",
-            "area: runtime",
-            "difficulty: easy",
-            "priority: P3",
-            "hygiene",
-            "automation",
-            "agents",
-            "consistency",
-            "dependencies"
-          ],
-          "priority": 3,
-          "author": "odykyi",
-          "created": "2026-11-15"
-        },
-        {
-          "number": 13,
-          "title": "ci: repo has no GitHub Actions workflow, so pushes and pull requests are never built or tested",
-          "labels": [
-            "documentation",
-            "enhancement",
-            "good first issue",
-            "help wanted",
-            "json-output",
-            "cli",
-            "starters",
-            "developer-experience",
-            "tests",
-            "chore",
-            "area: runtime",
-            "difficulty: easy",
-            "priority: P3",
-            "hygiene",
-            "automation",
-            "agents",
-            "consistency",
-            "dependencies"
-          ],
-          "priority": 3,
-          "author": "odykyi",
-          "created": "2026-11-15"
-        },
-        {
-          "number": 19,
-          "title": "chore: set the repository homepage URL in the GitHub About box so visitors can reach the live site",
-          "labels": [
-            "documentation",
-            "enhancement",
-            "good first issue",
-            "help wanted",
-            "json-output",
-            "cli",
-            "starters",
-            "developer-experience",
-            "tests",
-            "chore",
-            "area: runtime",
-            "difficulty: easy",
-            "priority: P3",
-            "hygiene",
-            "automation",
-            "agents",
-            "consistency",
-            "dependencies"
-          ],
-          "priority": 3,
-          "author": "odykyi",
-          "created": "2026-11-15"
-        },
-        {
-          "number": 23,
-          "title": "fix(a11y): the host.flisk.si home page has no main landmark, so screen-reader users cannot jump to the content",
-          "labels": [
-            "documentation",
-            "enhancement",
-            "good first issue",
-            "help wanted",
-            "json-output",
-            "cli",
-            "starters",
-            "developer-experience",
-            "tests",
-            "chore",
-            "area: runtime",
-            "difficulty: easy",
-            "priority: P3",
-            "hygiene",
-            "automation",
-            "agents",
-            "consistency",
-            "dependencies"
-          ],
-          "priority": 3,
-          "author": "odykyi",
-          "created": "2026-11-15"
-        },
-        {
-          "number": 25,
-          "title": "fix(a11y): host.flisk.si has no skip-to-content link for keyboard users",
-          "labels": [
-            "documentation",
-            "enhancement",
-            "good first issue",
-            "help wanted",
-            "json-output",
-            "cli",
-            "starters",
-            "developer-experience",
-            "tests",
-            "chore",
-            "area: runtime",
-            "difficulty: easy",
-            "priority: P3",
-            "hygiene",
-            "automation",
-            "agents",
-            "consistency",
-            "dependencies"
-          ],
-          "priority": 3,
-          "author": "odykyi",
-          "created": "2026-11-15"
-        },
-        {
-          "number": 28,
-          "title": "chore(deps): no lockfile is committed, so installs resolve different dependency versions each time",
-          "labels": [
-            "documentation",
-            "enhancement",
-            "good first issue",
-            "help wanted",
-            "json-output",
-            "cli",
-            "starters",
-            "developer-experience",
-            "tests",
-            "chore",
-            "area: runtime",
-            "difficulty: easy",
-            "priority: P3",
-            "hygiene",
-            "automation",
-            "agents",
-            "consistency",
-            "dependencies"
-          ],
-          "priority": 3,
-          "author": "odykyi",
-          "created": "2026-11-15"
-        },
-        {
-          "number": 31,
-          "title": "chore(package): package.json has no license field although the repo ships an MIT LICENSE",
-          "labels": [
-            "documentation",
-            "enhancement",
-            "good first issue",
-            "help wanted",
-            "json-output",
-            "cli",
-            "starters",
-            "developer-experience",
-            "tests",
-            "chore",
-            "area: runtime",
-            "difficulty: easy",
-            "priority: P3",
-            "hygiene",
-            "automation",
-            "agents",
-            "consistency",
-            "dependencies"
-          ],
-          "priority": 3,
-          "author": "odykyi",
-          "created": "2026-11-15"
-        },
-        {
-          "number": 32,
-          "title": "chore(repo): automatically delete head branches is off, so merged branches pile up",
-          "labels": [
-            "documentation",
-            "enhancement",
-            "good first issue",
-            "help wanted",
-            "json-output",
-            "cli",
-            "starters",
-            "developer-experience",
-            "tests",
-            "chore",
-            "area: runtime",
-            "difficulty: easy",
-            "priority: P3",
-            "hygiene",
-            "automation",
-            "agents",
-            "consistency",
-            "dependencies"
-          ],
-          "priority": 3,
-          "author": "odykyi",
-          "created": "2026-11-15"
-        },
-        {
-          "number": 37,
-          "title": "feat(security): send Content-Security-Policy and Permissions-Policy headers on host.flisk.si",
-          "labels": [
-            "documentation",
-            "enhancement",
-            "good first issue",
-            "help wanted",
-            "json-output",
-            "cli",
-            "starters",
-            "developer-experience",
-            "tests",
-            "chore",
-            "area: runtime",
-            "difficulty: easy",
-            "priority: P3",
-            "hygiene",
-            "automation",
-            "agents",
-            "consistency",
-            "dependencies"
-          ],
-          "priority": 3,
-          "author": "odykyi",
-          "created": "2026-11-15"
-        },
-        {
-          "number": 118,
-          "title": "fix(hosts): delete the provider resource on Stop even after the provider key is disconnected",
-          "labels": [
-            "bug",
-            "good first issue",
-            "area: runtime",
-            "backend"
-          ],
-          "priority": 5,
-          "author": "odykyi",
-          "created": "2026-12-08"
-        },
-        {
-          "number": 120,
-          "title": "docs(readme): align the D1 database name with wrangler.toml before deploy",
-          "labels": [
-            "documentation",
-            "good first issue",
-            "consistency",
-            "dx"
-          ],
-          "priority": 5,
-          "author": "odykyi",
-          "created": "2026-12-08"
-        },
-        {
-          "number": 121,
-          "title": "fix(providers): roll back the created resource when a later connector step fails in Render and SnapDeploy",
-          "labels": [
-            "bug",
-            "good first issue",
-            "difficulty: easy",
-            "backend"
-          ],
-          "priority": 5,
-          "author": "odykyi",
-          "created": "2026-12-08"
-        },
-        {
-          "number": 125,
-          "title": "fix(console): disconnecting the default provider keeps it as \"Your pods run on\" after it is gone from the picker",
-          "labels": [
-            "bug",
-            "good first issue",
-            "difficulty: easy",
-            "user-experience",
-            "area: pages"
-          ],
-          "priority": 5,
-          "author": "odykyi",
-          "created": "2026-12-08"
-        },
-        {
-          "number": 143,
-          "title": "Help wanted: try the Sevalla connector on a real Sevalla account",
-          "labels": [
-            "help wanted"
-          ],
-          "priority": 5,
-          "author": "odykyi",
-          "created": "2026-12-11"
-        }
-      ]
-    },
-    {
-      "repo": "flisk-sh/fliskos",
-      "branch": "main",
-      "open": 18,
-      "taken": 0,
-      "hunts": [],
-      "queue": [
-        {
-          "number": 159,
-          "title": "Mobile: header and hero links are 21-24px tall, below tap-target minimum",
-          "labels": [
-            "bug",
-            "good first issue",
-            "help wanted",
-            "accessibility",
-            "area: web ui",
-            "area: css",
-            "tech: html",
-            "tech: css",
-            "difficulty: easy",
-            "frontend",
-            "user-experience",
-            "ui",
-            "journey: first-visit",
-            "journey: mobile",
-            "priority: P3",
-            "quality",
-            "typescript",
-            "javascript"
-          ],
-          "priority": 3,
-          "author": "odykyi",
-          "created": "2026-11-15"
-        },
-        {
-          "number": 3,
-          "title": "[feature] Explore a desktop command center for TDK",
-          "labels": [
-            "enhancement"
-          ],
-          "priority": 5,
-          "author": "odykyi",
-          "created": "2026-10-09"
-        },
-        {
-          "number": 72,
-          "title": "Browser tab title does not show the open project",
-          "labels": [
-            "enhancement",
-            "good first issue",
-            "help wanted",
-            "hacktoberfest",
-            "dx",
-            "area: web ui",
-            "tech: javascript",
-            "difficulty: easy",
-            "rank: 8 kyu",
-            "island: UI Lagoon"
-          ],
-          "priority": 5,
-          "author": "kburym",
-          "created": "2026-10-10"
-        },
-        {
-          "number": 73,
-          "title": "Local session dot is explained only by a hover tooltip",
-          "labels": [
-            "bug",
-            "good first issue",
-            "help wanted",
-            "hacktoberfest",
-            "design",
-            "accessibility",
-            "area: web ui",
-            "tech: html",
-            "difficulty: easy",
-            "rank: 8 kyu",
-            "island: UI Lagoon"
-          ],
-          "priority": 5,
-          "author": "kburym",
-          "created": "2026-10-10"
-        },
-        {
-          "number": 74,
-          "title": "Refresh interval is hard-coded in both the footer text and the timer",
-          "labels": [
-            "good first issue",
-            "help wanted",
-            "hacktoberfest",
-            "area: web ui",
-            "tech: javascript",
-            "difficulty: easy",
-            "rank: 8 kyu",
-            "island: UI Lagoon",
-            "refactor"
-          ],
-          "priority": 5,
-          "author": "kburym",
-          "created": "2026-10-10"
-        },
-        {
-          "number": 76,
-          "title": "Merge duplicate CSS layers and focus rules in index.html",
-          "labels": [
-            "help wanted",
-            "hacktoberfest",
-            "design",
-            "area: css",
-            "tech: css",
-            "difficulty: medium",
-            "rank: 6 kyu",
-            "island: UI Lagoon",
-            "refactor"
-          ],
-          "priority": 5,
-          "author": "kburym",
-          "created": "2026-10-10"
-        },
-        {
-          "number": 80,
-          "title": "test: add direct tests for cleanupCandidates",
-          "labels": [
-            "good first issue",
-            "help wanted",
-            "hacktoberfest",
-            "difficulty: easy",
-            "rank: 8 kyu",
-            "area: tests"
-          ],
-          "priority": 5,
-          "author": "kburym",
-          "created": "2026-10-11"
-        },
-        {
-          "number": 82,
-          "title": "ci: run npm test on pull requests",
-          "labels": [
-            "good first issue",
-            "help wanted",
-            "hacktoberfest",
-            "difficulty: easy",
-            "area: ci"
-          ],
-          "priority": 5,
-          "author": "kburym",
-          "created": "2026-10-11"
-        },
-        {
-          "number": 87,
-          "title": "docs: add SECURITY.md with a private reporting route",
-          "labels": [
-            "good first issue",
-            "help wanted",
-            "hacktoberfest",
-            "difficulty: easy",
-            "area: community"
-          ],
-          "priority": 5,
-          "author": "kburym",
-          "created": "2026-10-11"
-        },
-        {
-          "number": 88,
-          "title": "docs: add CODE_OF_CONDUCT.md",
-          "labels": [
-            "good first issue",
-            "help wanted",
-            "hacktoberfest",
-            "difficulty: easy",
-            "area: community"
-          ],
-          "priority": 5,
-          "author": "kburym",
-          "created": "2026-10-11"
-        },
-        {
-          "number": 96,
-          "title": "Small grey text in light mode is 3.4 to 3.6:1, below WCAG AA",
-          "labels": [
-            "bug",
-            "good first issue",
-            "help wanted",
-            "hacktoberfest",
-            "design",
-            "accessibility",
-            "area: css",
-            "tech: css",
-            "difficulty: easy",
-            "rank: 8 kyu",
-            "island: UI Lagoon"
-          ],
-          "priority": 5,
-          "author": "kburym",
-          "created": "2026-10-12"
-        },
-        {
-          "number": 101,
-          "title": "Panel titles are not headings, so screen readers skip them",
-          "labels": [
-            "enhancement",
-            "good first issue",
-            "help wanted",
-            "hacktoberfest",
-            "accessibility",
-            "area: web ui",
-            "tech: javascript",
-            "tech: html",
-            "difficulty: easy",
-            "rank: 7 kyu",
-            "island: UI Lagoon"
-          ],
-          "priority": 5,
-          "author": "kburym",
-          "created": "2026-10-12"
-        },
-        {
-          "number": 151,
-          "title": "perf: the dashboard refresh starts one `flisk` process per project at once (69 processes, 2.7 GB, load average 79 with 34 projects)",
-          "labels": [
-            "bug",
-            "enhancement",
-            "good first issue",
-            "help wanted",
-            "dx",
-            "area: web ui",
-            "tech: javascript",
-            "difficulty: medium",
-            "rank: 7 kyu",
-            "island: UI Lagoon",
-            "refactor",
-            "area: tests",
-            "performance",
-            "resource-usage",
-            "benchmark",
-            "macos",
-            "local-development",
-            "observability",
-            "area: server",
-            "tech: node"
-          ],
-          "priority": 5,
-          "author": "odykyi",
-          "created": "2026-11-11"
-        }
-      ]
-    },
-    {
       "repo": "flisk-sh/flisk-inference",
       "branch": "main",
       "open": 16,
@@ -3704,6 +3142,495 @@
           "priority": 5,
           "author": "odykyi",
           "created": "2026-12-06"
+        }
+      ]
+    },
+    {
+      "repo": "flisk-sh/host",
+      "branch": "main",
+      "open": 14,
+      "taken": 0,
+      "hunts": [],
+      "queue": [
+        {
+          "number": 12,
+          "title": "chore(repo): flisk-sh/host has no GitHub topics, so it cannot be found in search",
+          "labels": [
+            "documentation",
+            "enhancement",
+            "good first issue",
+            "help wanted",
+            "json-output",
+            "cli",
+            "starters",
+            "developer-experience",
+            "tests",
+            "chore",
+            "area: runtime",
+            "difficulty: easy",
+            "priority: P3",
+            "hygiene",
+            "automation",
+            "agents",
+            "consistency",
+            "dependencies"
+          ],
+          "priority": 3,
+          "author": "odykyi",
+          "created": "2026-11-15"
+        },
+        {
+          "number": 13,
+          "title": "ci: repo has no GitHub Actions workflow, so pushes and pull requests are never built or tested",
+          "labels": [
+            "documentation",
+            "enhancement",
+            "good first issue",
+            "help wanted",
+            "json-output",
+            "cli",
+            "starters",
+            "developer-experience",
+            "tests",
+            "chore",
+            "area: runtime",
+            "difficulty: easy",
+            "priority: P3",
+            "hygiene",
+            "automation",
+            "agents",
+            "consistency",
+            "dependencies"
+          ],
+          "priority": 3,
+          "author": "odykyi",
+          "created": "2026-11-15"
+        },
+        {
+          "number": 19,
+          "title": "chore: set the repository homepage URL in the GitHub About box so visitors can reach the live site",
+          "labels": [
+            "documentation",
+            "enhancement",
+            "good first issue",
+            "help wanted",
+            "json-output",
+            "cli",
+            "starters",
+            "developer-experience",
+            "tests",
+            "chore",
+            "area: runtime",
+            "difficulty: easy",
+            "priority: P3",
+            "hygiene",
+            "automation",
+            "agents",
+            "consistency",
+            "dependencies"
+          ],
+          "priority": 3,
+          "author": "odykyi",
+          "created": "2026-11-15"
+        },
+        {
+          "number": 23,
+          "title": "fix(a11y): the host.flisk.si home page has no main landmark, so screen-reader users cannot jump to the content",
+          "labels": [
+            "documentation",
+            "enhancement",
+            "good first issue",
+            "help wanted",
+            "json-output",
+            "cli",
+            "starters",
+            "developer-experience",
+            "tests",
+            "chore",
+            "area: runtime",
+            "difficulty: easy",
+            "priority: P3",
+            "hygiene",
+            "automation",
+            "agents",
+            "consistency",
+            "dependencies"
+          ],
+          "priority": 3,
+          "author": "odykyi",
+          "created": "2026-11-15"
+        },
+        {
+          "number": 25,
+          "title": "fix(a11y): host.flisk.si has no skip-to-content link for keyboard users",
+          "labels": [
+            "documentation",
+            "enhancement",
+            "good first issue",
+            "help wanted",
+            "json-output",
+            "cli",
+            "starters",
+            "developer-experience",
+            "tests",
+            "chore",
+            "area: runtime",
+            "difficulty: easy",
+            "priority: P3",
+            "hygiene",
+            "automation",
+            "agents",
+            "consistency",
+            "dependencies"
+          ],
+          "priority": 3,
+          "author": "odykyi",
+          "created": "2026-11-15"
+        },
+        {
+          "number": 28,
+          "title": "chore(deps): no lockfile is committed, so installs resolve different dependency versions each time",
+          "labels": [
+            "documentation",
+            "enhancement",
+            "good first issue",
+            "help wanted",
+            "json-output",
+            "cli",
+            "starters",
+            "developer-experience",
+            "tests",
+            "chore",
+            "area: runtime",
+            "difficulty: easy",
+            "priority: P3",
+            "hygiene",
+            "automation",
+            "agents",
+            "consistency",
+            "dependencies"
+          ],
+          "priority": 3,
+          "author": "odykyi",
+          "created": "2026-11-15"
+        },
+        {
+          "number": 31,
+          "title": "chore(package): package.json has no license field although the repo ships an MIT LICENSE",
+          "labels": [
+            "documentation",
+            "enhancement",
+            "good first issue",
+            "help wanted",
+            "json-output",
+            "cli",
+            "starters",
+            "developer-experience",
+            "tests",
+            "chore",
+            "area: runtime",
+            "difficulty: easy",
+            "priority: P3",
+            "hygiene",
+            "automation",
+            "agents",
+            "consistency",
+            "dependencies"
+          ],
+          "priority": 3,
+          "author": "odykyi",
+          "created": "2026-11-15"
+        },
+        {
+          "number": 32,
+          "title": "chore(repo): automatically delete head branches is off, so merged branches pile up",
+          "labels": [
+            "documentation",
+            "enhancement",
+            "good first issue",
+            "help wanted",
+            "json-output",
+            "cli",
+            "starters",
+            "developer-experience",
+            "tests",
+            "chore",
+            "area: runtime",
+            "difficulty: easy",
+            "priority: P3",
+            "hygiene",
+            "automation",
+            "agents",
+            "consistency",
+            "dependencies"
+          ],
+          "priority": 3,
+          "author": "odykyi",
+          "created": "2026-11-15"
+        },
+        {
+          "number": 37,
+          "title": "feat(security): send Content-Security-Policy and Permissions-Policy headers on host.flisk.si",
+          "labels": [
+            "documentation",
+            "enhancement",
+            "good first issue",
+            "help wanted",
+            "json-output",
+            "cli",
+            "starters",
+            "developer-experience",
+            "tests",
+            "chore",
+            "area: runtime",
+            "difficulty: easy",
+            "priority: P3",
+            "hygiene",
+            "automation",
+            "agents",
+            "consistency",
+            "dependencies"
+          ],
+          "priority": 3,
+          "author": "odykyi",
+          "created": "2026-11-15"
+        },
+        {
+          "number": 118,
+          "title": "fix(hosts): delete the provider resource on Stop even after the provider key is disconnected",
+          "labels": [
+            "bug",
+            "good first issue",
+            "area: runtime",
+            "backend"
+          ],
+          "priority": 5,
+          "author": "odykyi",
+          "created": "2026-12-08"
+        },
+        {
+          "number": 120,
+          "title": "docs(readme): align the D1 database name with wrangler.toml before deploy",
+          "labels": [
+            "documentation",
+            "good first issue",
+            "consistency",
+            "dx"
+          ],
+          "priority": 5,
+          "author": "odykyi",
+          "created": "2026-12-08"
+        },
+        {
+          "number": 143,
+          "title": "Help wanted: try the Sevalla connector on a real Sevalla account",
+          "labels": [
+            "help wanted"
+          ],
+          "priority": 5,
+          "author": "odykyi",
+          "created": "2026-12-11"
+        }
+      ]
+    },
+    {
+      "repo": "flisk-sh/fliskos",
+      "branch": "main",
+      "open": 16,
+      "taken": 0,
+      "hunts": [],
+      "queue": [
+        {
+          "number": 3,
+          "title": "[feature] Explore a desktop command center for TDK",
+          "labels": [
+            "enhancement"
+          ],
+          "priority": 5,
+          "author": "odykyi",
+          "created": "2026-10-09"
+        },
+        {
+          "number": 73,
+          "title": "Local session dot is explained only by a hover tooltip",
+          "labels": [
+            "bug",
+            "good first issue",
+            "help wanted",
+            "hacktoberfest",
+            "design",
+            "accessibility",
+            "area: web ui",
+            "tech: html",
+            "difficulty: easy",
+            "rank: 8 kyu",
+            "island: UI Lagoon"
+          ],
+          "priority": 5,
+          "author": "kburym",
+          "created": "2026-10-10"
+        },
+        {
+          "number": 74,
+          "title": "Refresh interval is hard-coded in both the footer text and the timer",
+          "labels": [
+            "good first issue",
+            "help wanted",
+            "hacktoberfest",
+            "area: web ui",
+            "tech: javascript",
+            "difficulty: easy",
+            "rank: 8 kyu",
+            "island: UI Lagoon",
+            "refactor"
+          ],
+          "priority": 5,
+          "author": "kburym",
+          "created": "2026-10-10"
+        },
+        {
+          "number": 76,
+          "title": "Merge duplicate CSS layers and focus rules in index.html",
+          "labels": [
+            "help wanted",
+            "hacktoberfest",
+            "design",
+            "area: css",
+            "tech: css",
+            "difficulty: medium",
+            "rank: 6 kyu",
+            "island: UI Lagoon",
+            "refactor"
+          ],
+          "priority": 5,
+          "author": "kburym",
+          "created": "2026-10-10"
+        },
+        {
+          "number": 80,
+          "title": "test: add direct tests for cleanupCandidates",
+          "labels": [
+            "good first issue",
+            "help wanted",
+            "hacktoberfest",
+            "difficulty: easy",
+            "rank: 8 kyu",
+            "area: tests"
+          ],
+          "priority": 5,
+          "author": "kburym",
+          "created": "2026-10-11"
+        },
+        {
+          "number": 82,
+          "title": "ci: run npm test on pull requests",
+          "labels": [
+            "good first issue",
+            "help wanted",
+            "hacktoberfest",
+            "difficulty: easy",
+            "area: ci"
+          ],
+          "priority": 5,
+          "author": "kburym",
+          "created": "2026-10-11"
+        },
+        {
+          "number": 87,
+          "title": "docs: add SECURITY.md with a private reporting route",
+          "labels": [
+            "good first issue",
+            "help wanted",
+            "hacktoberfest",
+            "difficulty: easy",
+            "area: community"
+          ],
+          "priority": 5,
+          "author": "kburym",
+          "created": "2026-10-11"
+        },
+        {
+          "number": 88,
+          "title": "docs: add CODE_OF_CONDUCT.md",
+          "labels": [
+            "good first issue",
+            "help wanted",
+            "hacktoberfest",
+            "difficulty: easy",
+            "area: community"
+          ],
+          "priority": 5,
+          "author": "kburym",
+          "created": "2026-10-11"
+        },
+        {
+          "number": 96,
+          "title": "Small grey text in light mode is 3.4 to 3.6:1, below WCAG AA",
+          "labels": [
+            "bug",
+            "good first issue",
+            "help wanted",
+            "hacktoberfest",
+            "design",
+            "accessibility",
+            "area: css",
+            "tech: css",
+            "difficulty: easy",
+            "rank: 8 kyu",
+            "island: UI Lagoon"
+          ],
+          "priority": 5,
+          "author": "kburym",
+          "created": "2026-10-12"
+        },
+        {
+          "number": 101,
+          "title": "Panel titles are not headings, so screen readers skip them",
+          "labels": [
+            "enhancement",
+            "good first issue",
+            "help wanted",
+            "hacktoberfest",
+            "accessibility",
+            "area: web ui",
+            "tech: javascript",
+            "tech: html",
+            "difficulty: easy",
+            "rank: 7 kyu",
+            "island: UI Lagoon"
+          ],
+          "priority": 5,
+          "author": "kburym",
+          "created": "2026-10-12"
+        },
+        {
+          "number": 151,
+          "title": "perf: the dashboard refresh starts one `flisk` process per project at once (69 processes, 2.7 GB, load average 79 with 34 projects)",
+          "labels": [
+            "bug",
+            "enhancement",
+            "good first issue",
+            "help wanted",
+            "dx",
+            "area: web ui",
+            "tech: javascript",
+            "difficulty: medium",
+            "rank: 7 kyu",
+            "island: UI Lagoon",
+            "refactor",
+            "area: tests",
+            "performance",
+            "resource-usage",
+            "benchmark",
+            "macos",
+            "local-development",
+            "observability",
+            "area: server",
+            "tech: node"
+          ],
+          "priority": 5,
+          "author": "odykyi",
+          "created": "2026-11-11"
         }
       ]
     },
