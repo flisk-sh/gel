@@ -1,12 +1,28 @@
 {
-  "at": "2026-12-23T15:35:37.927Z",
+  "at": "2026-12-23T16:03:52.495Z",
   "red": [
     {
-      "repo": "flisk-sh/website",
-      "branch": "master",
+      "repo": "flisk-sh/browser",
+      "branch": "initial",
       "private": false,
       "failing": [
-        "deploy / Deploy"
+        "mac (cancelled)"
+      ]
+    },
+    {
+      "repo": "flisk-sh/code",
+      "branch": "main",
+      "private": false,
+      "failing": [
+        "mac (cancelled)"
+      ]
+    },
+    {
+      "repo": "flisk-sh/control",
+      "branch": "main",
+      "private": false,
+      "failing": [
+        "Tests and app build (cancelled)"
       ]
     },
     {
@@ -58,35 +74,19 @@
       ]
     },
     {
+      "repo": "flisk-sh/flisk-cli",
+      "branch": "main",
+      "private": false,
+      "failing": [
+        "PR bot (cancelled)"
+      ]
+    },
+    {
       "repo": "flisk-sh/connectors",
       "branch": "main",
       "private": false,
       "failing": [
         "SonarCloud Code Analysis"
-      ]
-    },
-    {
-      "repo": "flisk-sh/browser",
-      "branch": "initial",
-      "private": false,
-      "failing": [
-        "mac (cancelled)"
-      ]
-    },
-    {
-      "repo": "flisk-sh/code",
-      "branch": "main",
-      "private": false,
-      "failing": [
-        "mac (cancelled)"
-      ]
-    },
-    {
-      "repo": "flisk-sh/control",
-      "branch": "main",
-      "private": false,
-      "failing": [
-        "Tests and app build (cancelled)"
       ]
     }
   ],
@@ -336,7 +336,9 @@
       "since": "2026-12-23T14:44:08.871Z",
       "failing": [
         "deploy / Deploy"
-      ]
+      ],
+      "fixedAt": "2026-12-23T16:03:52.495Z",
+      "pr": "https://github.com/flisk-sh/website/pull/376"
     },
     "flisk-sh/live-preview": {
       "since": "2026-12-23T13:23:23.539Z",
