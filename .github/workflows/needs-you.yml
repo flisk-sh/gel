@@ -1,0 +1,29 @@
+# Each morning: one issue in this repository with what only the owner can decide, across the public repositories (ADR 0034).
+# It reads the org and writes nothing but that issue. Kill switch: set the repository variable GEL_PAUSE to 1.
+name: Morning list
+on:
+  schedule:
+    - cron: "37 4 * * *"
+  workflow_dispatch:
+permissions:
+  contents: read
+concurrency:
+  group: needs-you
+  cancel-in-progress: false
+jobs:
+  list:
+    if: vars.GEL_PAUSE != '1'
+    permissions:
+      contents: read
+      pull-requests: read
+      issues: write # the one issue, in this repository only
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - name: Write the list
+        env:
+          GH_TOKEN: ${{ github.token }} # reads any public repository; the GEL App has no issues permission
+        run: node scripts/needs-you.mjs --apply >> "$GITHUB_STEP_SUMMARY"
