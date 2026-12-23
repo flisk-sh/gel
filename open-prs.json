@@ -1,10 +1,39 @@
 {
-  "at": "2026-12-23T21:42:46.304Z",
+  "at": "2026-12-23T21:55:36.335Z",
   "repos": [
     {
       "repo": "flisk-sh/flisk-cli",
       "branch": "main",
       "prs": [
+        {
+          "number": 1197,
+          "title": "fix(upgrade): detect bun-linked git checkouts regardless of clone folder or parent path",
+          "kind": "contributor",
+          "author": "jay23606",
+          "branch": "pr-go/1113-flisk-upgrade-misclassifies-a-bun-link-e",
+          "base": "main",
+          "draft": false,
+          "labels": [
+            "release-input",
+            "area: cli",
+            "area: tests",
+            "tech: typescript",
+            "tech: bun",
+            "tech: javascript",
+            "tech: vitest"
+          ],
+          "created": "2026-12-22",
+          "ageDays": 0,
+          "ageHours": 22,
+          "state": "clean",
+          "failing": [],
+          "files": 3,
+          "additions": 85,
+          "deletions": 27,
+          "maintainerCanModify": true,
+          "major": false,
+          "asked": null
+        },
         {
           "number": 850,
           "title": "flisk down: kill a SIGTERM-ignoring supervisor and report it when it survives",
@@ -27,7 +56,10 @@
           "ageDays": 11,
           "ageHours": 275,
           "state": "blocked",
-          "failing": [],
+          "failing": [
+            "📋 Summary",
+            "🧪 Test"
+          ],
           "files": 13,
           "additions": 427,
           "deletions": 50,
@@ -101,7 +133,7 @@
           ],
           "created": "2026-12-12",
           "ageDays": 11,
-          "ageHours": 266,
+          "ageHours": 267,
           "state": "blocked",
           "failing": [
             "📋 Summary",
@@ -225,7 +257,7 @@
           ],
           "created": "2026-12-18",
           "ageDays": 5,
-          "ageHours": 135,
+          "ageHours": 136,
           "state": "dirty",
           "failing": [
             "📋 Summary",
@@ -353,7 +385,7 @@
           ],
           "created": "2026-12-19",
           "ageDays": 4,
-          "ageHours": 108,
+          "ageHours": 109,
           "state": "blocked",
           "failing": [
             "📋 Summary",
@@ -386,7 +418,7 @@
           ],
           "created": "2026-12-19",
           "ageDays": 4,
-          "ageHours": 108,
+          "ageHours": 109,
           "state": "dirty",
           "failing": [
             "gel / GEL guards"
@@ -479,7 +511,7 @@
           ],
           "created": "2026-12-21",
           "ageDays": 2,
-          "ageHours": 68,
+          "ageHours": 69,
           "state": "blocked",
           "failing": [],
           "files": 4,
@@ -515,35 +547,6 @@
           "files": 15,
           "additions": 270,
           "deletions": 7,
-          "maintainerCanModify": true,
-          "major": false,
-          "asked": null
-        },
-        {
-          "number": 1197,
-          "title": "fix(upgrade): detect bun-linked git checkouts regardless of clone folder or parent path",
-          "kind": "contributor",
-          "author": "jay23606",
-          "branch": "pr-go/1113-flisk-upgrade-misclassifies-a-bun-link-e",
-          "base": "main",
-          "draft": false,
-          "labels": [
-            "release-input",
-            "area: cli",
-            "area: tests",
-            "tech: typescript",
-            "tech: bun",
-            "tech: javascript",
-            "tech: vitest"
-          ],
-          "created": "2026-12-22",
-          "ageDays": 0,
-          "ageHours": 22,
-          "state": "blocked",
-          "failing": [],
-          "files": 3,
-          "additions": 85,
-          "deletions": 27,
           "maintainerCanModify": true,
           "major": false,
           "asked": null
@@ -600,7 +603,7 @@
           ],
           "created": "2026-12-23",
           "ageDays": 0,
-          "ageHours": 1,
+          "ageHours": 2,
           "state": "blocked",
           "failing": [],
           "files": 6,
@@ -630,7 +633,7 @@
           ],
           "created": "2026-12-23",
           "ageDays": 0,
-          "ageHours": 1,
+          "ageHours": 2,
           "state": "blocked",
           "failing": [],
           "files": 9,
@@ -825,7 +828,7 @@
           "labels": [],
           "created": "2026-12-08",
           "ageDays": 15,
-          "ageHours": 363,
+          "ageHours": 364,
           "state": "dirty",
           "failing": [],
           "files": 3,
@@ -846,7 +849,7 @@
           "labels": [],
           "created": "2026-12-09",
           "ageDays": 14,
-          "ageHours": 344,
+          "ageHours": 345,
           "state": "dirty",
           "failing": [],
           "files": 2,
@@ -1235,7 +1238,7 @@
           "labels": [],
           "created": "2026-12-23",
           "ageDays": 0,
-          "ageHours": 5,
+          "ageHours": 6,
           "state": "unstable",
           "failing": [
             "Mac app compiles"
@@ -1287,7 +1290,7 @@
           "labels": [],
           "created": "2026-12-02",
           "ageDays": 21,
-          "ageHours": 507,
+          "ageHours": 508,
           "state": "dirty",
           "failing": [],
           "files": 4,
@@ -1308,7 +1311,7 @@
           "labels": [],
           "created": "2026-12-02",
           "ageDays": 21,
-          "ageHours": 507,
+          "ageHours": 508,
           "state": "dirty",
           "failing": [],
           "files": 6,
@@ -1329,7 +1332,7 @@
           "labels": [],
           "created": "2026-12-04",
           "ageDays": 18,
-          "ageHours": 454,
+          "ageHours": 455,
           "state": "dirty",
           "failing": [],
           "files": 6,
@@ -1445,7 +1448,7 @@
           "labels": [],
           "created": "2026-12-11",
           "ageDays": 12,
-          "ageHours": 297,
+          "ageHours": 298,
           "state": "unstable",
           "failing": [
             "SonarCloud Code Analysis"
@@ -1506,6 +1509,82 @@
       ]
     },
     {
+      "repo": "flisk-sh/pages",
+      "branch": "main",
+      "prs": [
+        {
+          "number": 396,
+          "title": "Publish @rankandrent/tripod-height-6ft-flisk",
+          "kind": "contributor",
+          "author": "rankandrent",
+          "branch": "publish/tripod-height-6ft-flisk-mxzl8osn",
+          "base": "main",
+          "draft": false,
+          "labels": [],
+          "created": "2026-12-23",
+          "ageDays": 0,
+          "ageHours": 18,
+          "state": "blocked",
+          "failing": [
+            "Check and publish"
+          ],
+          "files": 1,
+          "additions": 47,
+          "deletions": 0,
+          "maintainerCanModify": true,
+          "major": false,
+          "asked": null
+        },
+        {
+          "number": 405,
+          "title": "chore(gel): bump pin to 88b85a4",
+          "kind": "gel",
+          "author": "flisk-gel[bot]",
+          "branch": "gel/bump-pin",
+          "base": "main",
+          "draft": false,
+          "labels": [],
+          "created": "2026-12-23",
+          "ageDays": 0,
+          "ageHours": 7,
+          "state": "blocked",
+          "failing": [
+            "CI passed",
+            "Browser E2E"
+          ],
+          "files": 2,
+          "additions": 4,
+          "deletions": 4,
+          "maintainerCanModify": false,
+          "major": false,
+          "asked": null
+        },
+        {
+          "number": 407,
+          "title": "chore(gel): batched changes (pin v1.30.0 (+7c0a354))",
+          "kind": "gel",
+          "author": "flisk-gel[bot]",
+          "branch": "gel/batch",
+          "base": "main",
+          "draft": false,
+          "labels": [],
+          "created": "2026-12-23",
+          "ageDays": 0,
+          "ageHours": 7,
+          "state": "blocked",
+          "failing": [
+            "gel / GEL guards"
+          ],
+          "files": 2,
+          "additions": 4,
+          "deletions": 4,
+          "maintainerCanModify": false,
+          "major": false,
+          "asked": null
+        }
+      ]
+    },
+    {
       "repo": "flisk-sh/bot",
       "branch": "main",
       "prs": [
@@ -1520,7 +1599,7 @@
           "labels": [],
           "created": "2026-11-28",
           "ageDays": 25,
-          "ageHours": 614,
+          "ageHours": 615,
           "state": "clean",
           "failing": [],
           "files": 2,
@@ -1591,7 +1670,7 @@
           "labels": [],
           "created": "2026-12-04",
           "ageDays": 18,
-          "ageHours": 454,
+          "ageHours": 455,
           "state": "clean",
           "failing": [],
           "files": 2,
@@ -1612,7 +1691,7 @@
           "labels": [],
           "created": "2026-12-04",
           "ageDays": 18,
-          "ageHours": 454,
+          "ageHours": 455,
           "state": "clean",
           "failing": [],
           "files": 6,
@@ -1694,59 +1773,6 @@
       ]
     },
     {
-      "repo": "flisk-sh/pages",
-      "branch": "main",
-      "prs": [
-        {
-          "number": 396,
-          "title": "Publish @rankandrent/tripod-height-6ft-flisk",
-          "kind": "contributor",
-          "author": "rankandrent",
-          "branch": "publish/tripod-height-6ft-flisk-mxzl8osn",
-          "base": "main",
-          "draft": false,
-          "labels": [],
-          "created": "2026-12-23",
-          "ageDays": 0,
-          "ageHours": 17,
-          "state": "blocked",
-          "failing": [
-            "Check and publish"
-          ],
-          "files": 1,
-          "additions": 47,
-          "deletions": 0,
-          "maintainerCanModify": true,
-          "major": false,
-          "asked": null
-        },
-        {
-          "number": 405,
-          "title": "chore(gel): bump pin to 88b85a4",
-          "kind": "gel",
-          "author": "flisk-gel[bot]",
-          "branch": "gel/bump-pin",
-          "base": "main",
-          "draft": false,
-          "labels": [],
-          "created": "2026-12-23",
-          "ageDays": 0,
-          "ageHours": 7,
-          "state": "blocked",
-          "failing": [
-            "CI passed",
-            "Browser E2E"
-          ],
-          "files": 2,
-          "additions": 4,
-          "deletions": 4,
-          "maintainerCanModify": false,
-          "major": false,
-          "asked": null
-        }
-      ]
-    },
-    {
       "repo": "flisk-sh/homebrew-tap",
       "branch": "main",
       "prs": [
@@ -1788,58 +1814,6 @@
           "state": "dirty",
           "failing": [
             "test (macos-latest)"
-          ],
-          "files": 1,
-          "additions": 2,
-          "deletions": 2,
-          "maintainerCanModify": false,
-          "major": false,
-          "asked": null
-        }
-      ]
-    },
-    {
-      "repo": "flisk-sh/account",
-      "branch": "main",
-      "prs": [
-        {
-          "number": 33,
-          "title": "docs(privacy): write PRIVACY.md from what the code does (GEL)",
-          "kind": "gel",
-          "author": "flisk-gel[bot]",
-          "branch": "gel/fix-privacy-page",
-          "base": "main",
-          "draft": false,
-          "labels": [],
-          "created": "2026-12-23",
-          "ageDays": 0,
-          "ageHours": 2,
-          "state": "unstable",
-          "failing": [
-            "test"
-          ],
-          "files": 1,
-          "additions": 2,
-          "deletions": 2,
-          "maintainerCanModify": false,
-          "major": false,
-          "asked": null
-        },
-        {
-          "number": 34,
-          "title": "chore(gel): bump pin to 2ee4bd2",
-          "kind": "gel",
-          "author": "flisk-gel[bot]",
-          "branch": "gel/bump-pin",
-          "base": "main",
-          "draft": false,
-          "labels": [],
-          "created": "2026-12-23",
-          "ageDays": 0,
-          "ageHours": 2,
-          "state": "dirty",
-          "failing": [
-            "test"
           ],
           "files": 1,
           "additions": 2,
@@ -2246,7 +2220,7 @@
           "labels": [],
           "created": "2026-12-06",
           "ageDays": 17,
-          "ageHours": 418,
+          "ageHours": 419,
           "state": "dirty",
           "failing": [],
           "files": 4,
@@ -2312,6 +2286,35 @@
           "files": 61,
           "additions": 274,
           "deletions": 274,
+          "maintainerCanModify": false,
+          "major": false,
+          "asked": null
+        }
+      ]
+    },
+    {
+      "repo": "flisk-sh/account",
+      "branch": "main",
+      "prs": [
+        {
+          "number": 34,
+          "title": "chore(gel): bump pin to 2ee4bd2",
+          "kind": "gel",
+          "author": "flisk-gel[bot]",
+          "branch": "gel/bump-pin",
+          "base": "main",
+          "draft": false,
+          "labels": [],
+          "created": "2026-12-23",
+          "ageDays": 0,
+          "ageHours": 2,
+          "state": "dirty",
+          "failing": [
+            "test"
+          ],
+          "files": 1,
+          "additions": 2,
+          "deletions": 2,
           "maintainerCanModify": false,
           "major": false,
           "asked": null
