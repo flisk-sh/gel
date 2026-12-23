@@ -107,6 +107,8 @@ The config fixers (`lib/fix-config.mjs`, [ADR 0024](adr/0024-config-gaps-are-fix
 
 `.github/workflows/fix-report.yml` counts each night what every fixer found, proposed, merged, had closed and had reverted over 30 days, and how its findings moved in 7 days. The result is `fix-report.md` on the [`fix-report` branch](https://github.com/flisk-sh/gel/blob/fix-report/fix-report.md): numbers only, no repository names. Locally: `node scripts/fix-report.mjs`.
 
+`.github/workflows/pr-causes.yml` counts each Monday why pull requests in the public repos got stuck: which CI step failed in how many of them, and which file conflicts ([ADR 0026](adr/0026-a-cause-that-blocks-several-pull-requests-is-fixed-at-its-source.md)). A step that only failed because an earlier job did is left out. The table is `pr-causes.md` on the `pr-causes` branch. A cause in 3 or more pull requests that a file per change or a check before the push would end becomes an issue here, at most 3 new ones a week, closed by the job when the cause is gone. Locally: `node scripts/pr-causes.mjs --only <repo>`.
+
 ### Factory metrics
 
 ```bash
