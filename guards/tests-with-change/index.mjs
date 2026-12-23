@@ -29,7 +29,8 @@ export function isSourceFile(f, c = {}) {
 // The GEL autofix rewrites a flagged line by rule and opens its PR on a gel/fix-<fixer> branch. It adds no behaviour a test
 // could pin (flisk-sh/helpdock#95, chat#1042, host#162 were held by this guard), and the repo's own CI judges the result.
 // The same holds for gel/bump-pin: it brings new copies of GEL's shared files, and their tests are here (flisk-sh/fleet#259 was held).
-export const isLoopBranch = (ref) => /^gel\/(fix-[a-z0-9-]+|bump-pin)$/.test(ref ?? "");
+// And for gel/batch, where every commit is one of GEL's producers (flisk-sh/chat#1143, host#198 were held on the shared header).
+export const isLoopBranch = (ref) => /^gel\/(fix-[a-z0-9-]+|bump-pin|batch)$/.test(ref ?? "");
 
 export function run({ changes, cfg, ctx = {} }) {
   if (!changes || isLoopBranch(ctx.prHead)) return { pass: true, findings: [] };
