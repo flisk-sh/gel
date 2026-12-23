@@ -19,3 +19,8 @@ test("Login is watched, at its own address", () => {
   assert.ok(SERVICES.includes("login"));
   assert.equal(address("login"), "https://login.flisk.si/person-data?check=limit");
 });
+
+test("host and inference are watched", () => {
+  assert.ok(SERVICES.includes("host"));
+  assert.equal(address("inference"), "https://inference.flisk.si/person-data?check=limit");
+});
