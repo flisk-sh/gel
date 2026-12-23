@@ -25,7 +25,16 @@ const ALIAS = { yarn: "npm", pnpm: "npm", bun: "npm", poetry: "pip", uv: "pip" }
 // (flisk-sh/flisk-tools#127, flisk-sh/readme-score#137).
 const LOCK = /^(bun\.lockb?|package-lock\.json|yarn\.lock|pnpm-lock\.yaml|npm-shrinkwrap\.json)$/;
 const JS = new Set(["npm", "bun", "yarn", "pnpm"]);
-function workspaceLockMisses(updates, files, cfgFile, text) {
+// The folders the root package.json names as workspaces. A member can keep a lockfile of its own and still be listed in the
+// root's: a bump of that folder leaves the root lockfile behind all the same (flisk-sh/flisk-saas-starter#106 to #117).
+export function workspaceMember(read) {
+  let list;
+  try { const w = JSON.parse(read("package.json") ?? "{}").workspaces; list = Array.isArray(w) ? w : w?.packages; } catch { /* no workspaces */ }
+  const res = (Array.isArray(list) ? list : []).filter((g) => typeof g === "string" && !g.startsWith("!"))
+    .map((g) => new RegExp(`^${g.replace(/^\.\/|\/+$/g, "").replace(/[.+?^${}()|[\]\\]/g, "\\$&").replace(/\*+/g, (m) => (m.length > 1 ? ".*" : "[^/]*"))}$`));
+  return (dir) => res.some((re) => re.test(dir));
+}
+function workspaceLockMisses(updates, files, cfgFile, text, member) {
   const rootLock = files.find((f) => LOCK.test(f));
   if (!rootLock) return [];
   const out = [];
@@ -36,9 +45,10 @@ function workspaceLockMisses(updates, files, cfgFile, text) {
     for (const d of dirs) {
       const dir = d.split("/").filter(Boolean).join("/");
       if (!dir || /[*?]/.test(dir)) continue;
-      if (files.some((f) => f.startsWith(`${dir}/`) && LOCK.test(f.slice(dir.length + 1)))) continue;
+      const own = files.some((f) => f.startsWith(`${dir}/`) && LOCK.test(f.slice(dir.length + 1)));
+      if (own && !member(dir)) continue;
       const line = String(text ?? "").split("\n").findIndex((l) => new RegExp(`^\\s*-?\\s*directory:\\s*["']?/?${dir.replace(/[.*+?^${}()|[\]\\]/g, "\\$&")}/?["']?\\s*$`).test(l)) + 1;
-      out.push({ file: cfgFile, line, message: `${eco} updates read /${dir}, which has no lockfile; the workspace's lockfile is ${rootLock} at the root, so a bump there leaves it behind and every frozen install fails: use directory: /` });
+      out.push({ file: cfgFile, line, dir: `/${dir}`, message: `${eco} updates read /${dir}, which ${own ? "is a workspace member" : "has no lockfile"}; the workspace's lockfile is ${rootLock} at the root, so a bump there leaves it behind and every frozen install fails: use directory: /` });
     }
   }
   return out;
@@ -60,6 +70,6 @@ export function run({ files, read }) {
   if (!doc || !Array.isArray(doc.updates)) return { pass: true, findings: [] };
   const covered = new Set(doc.updates.map((u) => String(u?.["package-ecosystem"] ?? "")).map((e) => ALIAS[e] ?? e));
   const findings = [...used].filter((e) => !covered.has(e)).map((e) => ({ file: cfgFile, line: 0, message: `${e} is used but has no "package-ecosystem: ${e}" entry` }));
-  findings.push(...workspaceLockMisses(doc.updates, files, cfgFile, text));
+  findings.push(...workspaceLockMisses(doc.updates, files, cfgFile, text, workspaceMember(read)));
   return { pass: findings.length === 0, findings };
 }

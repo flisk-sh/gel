@@ -76,12 +76,11 @@ test("refuses what it does not know and writes nothing", () => {
   assert.match(res.unresolved[0].why, /bun\.lockb/);
 });
 
-test("an entry pointed at a workspace member is a person's: reported, not moved", () => {
+test("an entry pointed at a workspace member is moved to the root (ADR-0027)", () => {
   const cfg = "version: 2\nupdates:\n  - package-ecosystem: npm\n    directory: /web\n    schedule:\n      interval: weekly\n";
   const { res, text } = fix({ [CFG]: cfg, "package.json": "{}", "package-lock.json": "{}", "web/package.json": "{}" });
-  assert.deepEqual(res.files, []);
-  assert.equal(text, cfg);
-  assert.match(res.unresolved[0].why, /no lockfile/);
+  assert.deepEqual(res.files, [CFG]);
+  assert.equal(text, cfg.replace("directory: /web", 'directory: "/"'));
 });
 
 test("may touch only Dependabot's file, and never runs on a pull request", () => {
