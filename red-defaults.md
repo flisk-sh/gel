@@ -1,11 +1,19 @@
-# Red default branches (2026-12-23 22:24 UTC)
+# Red default branches (2026-12-23 23:29 UTC)
 
-38 fixed, 10 still red.
+46 fixed, 2 still red.
 
 ## Fixed
 
 | Repository | Was failing | Red since | Fixed | Pull request |
 |---|---|---|---|---|
+| flisk-sh/connectors | SonarCloud Code Analysis | 2026-12-23 00:32 | 2026-12-23 23:29 | https://github.com/flisk-sh/connectors/pull/408 |
+| flisk-sh/code | mac (cancelled) | 2026-12-23 01:35 | 2026-12-23 23:29 | https://github.com/flisk-sh/code/pull/610 |
+| flisk-sh/flisk-cli | PR bot (cancelled) | 2026-12-23 20:23 | 2026-12-23 23:29 | https://github.com/flisk-sh/flisk-cli/pull/1226 |
+| flisk-sh/scoop-bucket | publish | 2026-12-21 20:42 | 2026-12-23 23:29 | https://github.com/flisk-sh/scoop-bucket/pull/35 |
+| flisk-sh/live-preview | first-run | 2026-12-23 13:23 | 2026-12-23 23:29 | https://github.com/flisk-sh/live-preview/pull/52 |
+| flisk-sh/flisk-demo-animation | deploy | 2026-12-23 19:30 | 2026-12-23 23:29 | https://github.com/flisk-sh/flisk-demo-animation/pull/47 |
+| flisk-sh/browser | mac (cancelled) | 2026-12-23 01:50 | 2026-12-23 23:29 | https://github.com/flisk-sh/browser/pull/301 |
+| flisk-sh/sdd | smoke-install (macos-latest) (cancelled) | 2026-12-23 20:23 | 2026-12-23 23:29 | https://github.com/flisk-sh/sdd/pull/14 |
 | flisk-sh/fliskos | deploy / Deploy | 2026-12-23 18:41 | 2026-12-23 22:24 | https://github.com/flisk-sh/fliskos/pull/264 |
 | flisk-sh/run-my-agents | release-gate / Release gate, Mac app compiles (cancelled) | 2026-12-23 14:44 | 2026-12-23 22:24 | https://github.com/flisk-sh/run-my-agents/pull/529 |
 | flisk-sh/control | Tests and app build (cancelled) | 2026-12-23 01:35 | 2026-12-23 22:24 | https://github.com/flisk-sh/control/pull/32 |
@@ -49,13 +57,5 @@
 
 | Repository | Failing | Red since |
 |---|---|---|
-| flisk-sh/scoop-bucket | publish | 2026-12-21 20:42 |
 | flisk-sh/learn | SonarCloud Code Analysis | 2026-12-22 11:23 |
-| flisk-sh/gel | report, selftest | 2026-12-22 13:41 |
-| flisk-sh/connectors | SonarCloud Code Analysis | 2026-12-23 00:32 |
-| flisk-sh/code | mac (cancelled) | 2026-12-23 01:35 |
-| flisk-sh/browser | mac (cancelled) | 2026-12-23 01:50 |
-| flisk-sh/live-preview | first-run | 2026-12-23 13:23 |
-| flisk-sh/flisk-demo-animation | deploy | 2026-12-23 19:30 |
-| flisk-sh/flisk-cli | PR bot (cancelled) | 2026-12-23 20:23 |
-| flisk-sh/sdd | smoke-install (macos-latest) (cancelled) | 2026-12-23 20:23 |
+| flisk-sh/gel | watch (cancelled), selftest | 2026-12-22 13:41 |
