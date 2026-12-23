@@ -14,3 +14,16 @@ test("a policy where nothing loads and nothing is listed is left as it is", () =
   const same = `h.set("content-security-policy", "default-src 'none'; frame-ancestors 'self'; base-uri 'none'");`;
   assert.equal(openCsp(same), same);
 });
+
+import { planChrome } from "../lib/site-chrome.mjs";
+
+// flisk-sh/ship#108 opened an SVG badge's policy; flisk-sh/pages#407 broke the test that holds seal.js and its CLI copy identical.
+test("a picture's policy stays, and both copies of a bare file get the same reason", () => {
+  const svg = `return new Response(s, { headers: { 'content-type': 'image/svg+xml', 'content-security-policy': "default-src 'none'; style-src 'unsafe-inline'" } });`;
+  assert.equal(openCsp(svg), svg);
+  const files = { "public/a.js": "// https://flisk.sh/a.js", "bin/seal.js": "const p = 1;\n", "services/app/web/static/seal.js": "const p = 1;\n", "public/index.html": '<!doctype html><title>x</title><link href="https://flisk.si/assets/a.css">' };
+  files["public/a.js"] = '<script src="https://flisk.sh/a.js"></script>';
+  const got = Object.fromEntries(planChrome((f) => files[f] ?? null, Object.keys(files), "pages").files.map((f) => [f.path, f.content]));
+  assert.equal(got["bin/seal.js"], got["services/app/web/static/seal.js"]);
+  assert.match(got["bin/seal.js"], /gel:no-site-chrome/);
+});
