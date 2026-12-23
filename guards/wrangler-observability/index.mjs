@@ -6,23 +6,42 @@ export const name = "wrangler-observability";
 
 const WRANGLER_FILE = /(?:^|\/)wrangler\.(?:toml|jsonc?)$/;
 
-/** JSONC as JSON: comments and trailing commas go, text inside a string ("https://...") stays. */
-export function parseJsonc(text) {
-  const keep = (m, str) => str ?? "";
-  const plain = text.replace(/("(?:[^"\\]|\\.)*")|\/\/[^\n]*|\/\*[\s\S]*?\*\//g, keep);
-  return JSON.parse(plain.replace(/("(?:[^"\\]|\\.)*")|,(?=\s*[}\]])/g, keep));
+/**
+ * JSONC as JSON of the same length: comments and trailing commas become spaces, text inside a string ("https://...") stays.
+ * One pass over the characters: a regular expression for this can take exponential time on a file full of comment marks.
+ */
+export function plainJson(text) {
+  const out = text.split("");
+  const wipe = (from, to) => { for (let k = from; k < to; k++) if (out[k] !== "\n") out[k] = " "; };
+  let comma = -1; // a comma with nothing after it yet
+  for (let i = 0; i < text.length; i++) {
+    const ch = text[i];
+    if (/\s/.test(ch)) continue;
+    if (ch === "/" && (text[i + 1] === "/" || text[i + 1] === "*")) {
+      const line = text[i + 1] === "/";
+      const at = text.indexOf(line ? "\n" : "*/", i + 2);
+      const end = at < 0 ? text.length : at + (line ? 0 : 2);
+      wipe(i, end);
+      i = end - 1;
+      continue;
+    }
+    if ((ch === "}" || ch === "]") && comma >= 0) out[comma] = " ";
+    comma = ch === "," ? i : -1;
+    if (ch === '"') for (i++; i < text.length && text[i] !== '"'; i++) if (text[i] === "\\") i++;
+  }
+  return out.join("");
 }
+export const parseJsonc = (text) => JSON.parse(plainJson(text));
 
 function checkWranglerConfig(content, filename) {
   if (filename.endsWith(".toml")) {
     let table = "";
     for (const l of content.split("\n")) {
       const line = l.replace(/#.*$/, "").trim();
-      const head = /^\[+([^\]]+)\]+$/.exec(line);
-      if (head) { table = head[1].trim(); continue; }
+      if (line.startsWith("[") && line.endsWith("]")) { table = line.replace(/[[\]]/g, "").trim(); continue; }
       const on = /^([\w.]+)\s*=\s*true$/.exec(line);
       if (on && ["observability.enabled", "observability.logs.enabled"].includes(table ? `${table}.${on[1]}` : on[1])) return true;
-      if (!table && /^observability\s*=\s*\{(?:.*[\s,{])?enabled\s*=\s*true\b/.test(line)) return true;
+      if (!table && /^observability\s*=/.test(line) && line.split(/[{,}]/).some((part) => /^enabled\s*=\s*true$/.test(part.trim()))) return true;
     }
     return false;
   }

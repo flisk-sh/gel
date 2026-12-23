@@ -53,3 +53,21 @@ test("on disk: a test's config stays as it is", () => {
   assert.equal(readFileSync(join(root, files[1]), "utf8"), t);
   assert.deepEqual(outsideOf("wrangler-observability", ["web/wrangler.jsonc", "src/a.ts"]), ["src/a.ts"]);
 });
+
+test("a file full of comment marks is read in one pass", () => {
+  const t = `${"/**/".repeat(50_000)}/*${"*//*".repeat(50_000)}`;
+  const start = Date.now();
+  assert.match(logsOn(t, "wrangler.jsonc"), /not JSON/);
+  assert.ok(Date.now() - start < 2000);
+});
+
+test("JSONC: escapes in strings, a brace in a leading comment, a comma before a comment", () => {
+  const t = '/* { */\n{\n\t"main": "a\\\\", // ,}\n\t"x": ["// no", "\\"/*",], /* end */\n}\n';
+  assert.deepEqual(parseJsonc(t), { main: "a\\", x: ["// no", '"/*'] });
+  assert.deepEqual(parseJsonc(logsOn(t, "wrangler.jsonc")).observability, { logs: { enabled: true, invocation_logs: false } });
+});
+
+test("inline tables: only the Worker's own logs count", () => {
+  assert.ok(passes("wrangler.toml", "observability = { head_sampling_rate = 1, enabled = true }\n"));
+  assert.ok(!passes("wrangler.toml", "observability = { enabled = false }\n"));
+});
