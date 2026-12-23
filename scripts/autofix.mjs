@@ -7,6 +7,7 @@
 // docs/gel.json. It runs on every repo that has the guard, even when the baseline hides the hits from Cilytics.
 // Brakes: GEL_PAUSE=1 stops the run (kill switch); --wip caps how many loop PRs may be open at once across the org.
 // GH_TOKEN must be able to push branches and open PRs in the target repos. Without it the run is a dry run.
+import { changesRequested } from "../lib/reviews.mjs";
 import { declaredMcpRepos } from "../lib/nightly-coverage.mjs";
 import { biomeRuns } from "../lib/fix-format.mjs";
 import { execFileSync } from "node:child_process";
@@ -14,6 +15,7 @@ import { appendFileSync, mkdtempSync, readFileSync } from "node:fs";
 import { tmpdir } from "node:os";
 import { join, dirname } from "node:path";
 import { fileURLToPath } from "node:url";
+import { LANDED_FIXERS, PERSON } from "../lib/merge-green.mjs";
 import { isPaused, budget } from "../lib/brakes.mjs";
 import { findingCounts, stuckReasons, stuckTitle, stuckRepos, revertTitle, findIssue, raise, resolve } from "../lib/stuck.mjs";
 import { isRebuildable, isRed, rebuildChangesNothing, isRejected, askAgain } from "../lib/stale-pr.mjs";
@@ -148,9 +150,9 @@ const firstLine = (e) => String(e?.stderr ?? e?.message ?? e).split("\n")[0];
 // later run (below); a red one is rebuilt.
 const DEADLINE = Date.now() + 18 * 60_000;
 const mergeGreen = (url) => {
-  const v = JSON.parse(sh("gh", ["pr", "view", url, "--json", "mergeStateStatus,statusCheckRollup,reviewDecision,headRefOid"]));
+  const v = JSON.parse(sh("gh", ["pr", "view", url, "--json", "mergeStateStatus,statusCheckRollup,reviewDecision,reviews,headRefOid"]));
   const ok = (c) => ["SUCCESS", "SKIPPED", "NEUTRAL"].includes(c.conclusion || c.state);
-  if (v.reviewDecision === "CHANGES_REQUESTED" || v.mergeStateStatus !== "CLEAN" || !(v.statusCheckRollup ?? []).every(ok)) return false;
+  if (changesRequested(v) || v.mergeStateStatus !== "CLEAN" || !(v.statusCheckRollup ?? []).every(ok)) return false;
   // a job that waits on another has no check yet: the PR looks green while its workflow still runs (flisk-sh/gel#303)
   if (runsGoing(url, v.headRefOid)) return false;
   sh("gh", ["pr", "merge", url, "--squash", "--delete-branch", "--match-head-commit", v.headRefOid]);
@@ -181,7 +183,7 @@ if (!opt("repo")) {
 }
 const waiting = new Map(repos.map((r) => [r, openPr(r)]));
 // a PR a reviewer rejected is built again with today's rules; it waits for its reviewer, so it does not use up the cap
-const view = (url) => { try { return JSON.parse(sh("gh", ["pr", "view", url, "--json", "statusCheckRollup,commits,reviewDecision,latestReviews,files,mergeable,mergeStateStatus"])); } catch { return null; } };
+const view = (url) => { try { return JSON.parse(sh("gh", ["pr", "view", url, "--json", "statusCheckRollup,commits,reviewDecision,reviews,latestReviews,files,mergeable,mergeStateStatus"])); } catch { return null; } };
 const views = new Map(repos.filter((r) => waiting.get(r)).map((r) => [r, view(waiting.get(r))]));
 const rejected = new Set(FIXER === "mcp-server" ? [] : repos.filter((r) => isRejected(views.get(r))));
 const open = repos.filter((r) => waiting.get(r) && !rejected.has(r)).length;
@@ -197,7 +199,7 @@ for (const repo of repos) {
   if (existing && !rebuild) {
     let merged = false;
     // unless its body hands it to a person (crawler policy, a Dockerfile that did not build)
-    if (!dry && FIXERS[FIXER].autoMerge) { try { merged = !sh("gh", ["pr", "view", existing, "--json", "body", "-q", ".body"]).includes("**A person merges this:**") && mergeGreen(existing); } catch (e) { log(`  ${firstLine(e)}`); } }
+    if (!dry && FIXERS[FIXER].autoMerge) { try { merged = !sh("gh", ["pr", "view", existing, "--json", "body", "-q", ".body"]).includes(PERSON) && mergeGreen(existing); } catch (e) { log(`  ${firstLine(e)}`); } }
     if (merged) alarm(repo, []); // the fix landed: nothing else clears an alarm once the repo has no findings left
     log(`- ${repo}: ${merged ? "merged, every check green," : "already open"} ${existing}`); continue;
   }
@@ -304,7 +306,8 @@ for (const repo of repos) {
     // A robots.txt change decides what search and AI crawlers may read: a person merges it, so no auto-merge for crawl-trap.
     // An MCP fix merges itself only where GEL can probe the live server afterwards and revert it (lib/fixers.mjs).
     const why = !FIXERS[FIXER].autoMerge ? (FIXER === "crawl-trap" ? "it changes crawler policy" : "this fixer does not merge its own pull requests") : selfMergeBlock;
-    const result = why ? null : mergeWhenGreen(url);
+    // the merge job lands the others, so this run goes on to the next repository (docs/adr/0038)
+    const result = why ? null : LANDED_FIXERS.includes(FIXER) ? "the merge job lands it once every check is green" : mergeWhenGreen(url);
     log(`  ${why ? `left for a person (${why})` : `merge: ${result}`}`);
     // a rebuild that is red again stays alarmed; one still running leaves the alarm for a later run to clear
     let red = false;

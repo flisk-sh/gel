@@ -8,6 +8,7 @@
 // Dry run unless --apply. --only a,b limits the repos, --only-producer a,b the producers (and runs them even when not due),
 // --max N (default 25, "all" for no cap) the PRs one run opens or moves. --sha and --wait are the pin producer's.
 // GEL_PAUSE stops the run; GEL_BATCH_SKIP=<name>,<name> turns producers off.
+import { changesRequested } from "../lib/reviews.mjs";
 import { parseMax } from "../lib/bump-pin.mjs";
 import { orgGh, makeSettle, heldByHand } from "../lib/org-pr.mjs";
 import { PRODUCERS } from "../lib/batch/index.mjs";
@@ -135,8 +136,8 @@ for (const r of repos) {
     let url;
     if (pr) { gh("pr", "edit", pr.url, "--title", prTitle(planned), "--body", prBody(planned, marks)); url = pr.url; tally.moved++; log(`moved ${repo} ${url} ${what}`);
       // the change a reviewer asked for comes from a producer, so whoever asked is told to look again (ADR 0037)
-      const seen = JSON.parse(gh("pr", "view", url, "--json", "reviewDecision,latestReviews"));
-      if (!same && seen.reviewDecision === "CHANGES_REQUESTED") log(`again ${repo} ${url} ${askAgain((a) => gh(...a), repo, url, seen)}`);
+      const seen = JSON.parse(gh("pr", "view", url, "--json", "reviewDecision,reviews,latestReviews"));
+      if (!same && changesRequested(seen)) log(`again ${repo} ${url} ${askAgain((a) => gh(...a), repo, url, seen)}`);
     }
     else { url = gh("pr", "create", "-R", repo, "--base", base, "--head", BRANCH, "--title", prTitle(planned), "--body", prBody(planned, marks)).trim(); tally.pr++; log(`pr    ${repo} ${url} ${what}`); }
     settle(repo, base, url);

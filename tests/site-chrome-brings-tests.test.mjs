@@ -83,3 +83,12 @@ test("a policy that lets no script run stays closed beside one that does, and is
   assert.equal(noScripts("default-src 'self'; script-src 'none'"), true);
   assert.equal(noScripts("default-src \\'none\\'; script-src \\'self\\'"), false);
 });
+
+// flisk-sh/gel#585 review: a policy with no script-src runs what default-src lets it
+test("a policy that runs scripts through default-src keeps a script-free one closed", () => {
+  const open = `export const A = "default-src 'self'; img-src data:";\n`;
+  const closed = `export const B = "default-src 'none'; style-src 'unsafe-inline'";`;
+  const { got, notes } = plan({ ...site(BUN), "src/index.js": `${open}${closed}\n` });
+  assert.equal(got["src/index.js"].split("\n")[1], closed);
+  assert.ok(notes.some((n) => n.startsWith("src/index.js:2: ")));
+});

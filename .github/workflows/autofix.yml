@@ -12,6 +12,8 @@ on:
   schedule:
     - cron: "41 4 * * *"
     - cron: "23 * * * *"
+    # the code-scanning fixers again: the merge job has landed the last batch by then, so there is room for the next (ADR 0038)
+    - cron: "41 10,16,22 * * *"
   workflow_dispatch:
     inputs:
       max:
@@ -65,7 +67,7 @@ jobs:
           REPO: ${{ inputs.repo }}
           DRY: ${{ inputs.dry_run && '--dry-run' || '' }}
         run: node scripts/autofix.mjs --max "$MAX" --wip "$WIP" ${REPO:+--repo "$REPO"} $DRY
-  # SonarCloud findings the sonar-patterns guard knows (`[ ]` in bash, bare `.sort()`): fix up to 15 files per PR in flisk-sh/flisk-cli.
+  # SonarCloud findings the sonar-patterns guard knows (`[ ]` in bash, bare `.sort()`): fix up to 15 files per PR, the repo with the most findings first.
   sonar-patterns:
     if: (github.event_name != 'schedule' || github.event.schedule == '41 4 * * *') && (!inputs.fixer || inputs.fixer == 'sonar-patterns')
     permissions: { contents: read, issues: write }
@@ -89,9 +91,9 @@ jobs:
           MAX: ${{ inputs.max || '5' }}
           WIP: ${{ inputs.wip || '3' }}
           GEL_PAUSE: ${{ vars.GEL_PAUSE }}
-          REPO: ${{ inputs.repo || 'flisk-sh/flisk-cli' }}
+          REPO: ${{ inputs.repo }}
           DRY: ${{ inputs.dry_run && '--dry-run' || '' }}
-        run: node scripts/autofix.mjs --fixer sonar-patterns --max "$MAX" --wip "$WIP" --repo "$REPO" $DRY
+        run: node scripts/autofix.mjs --fixer sonar-patterns --max "$MAX" --wip "$WIP" ${REPO:+--repo "$REPO"} $DRY
   # A robots.txt that lets crawlers into pages a Worker proxies from another API (crawl-trap): one PR per repo, never auto-merged.
   crawl-trap:
     if: (github.event_name != 'schedule' || github.event.schedule == '41 4 * * *') && (!inputs.fixer || inputs.fixer == 'crawl-trap')
@@ -263,7 +265,7 @@ jobs:
   # Code-scanning alerts GEL fixes with a fixed rule (lib/fix-codescan.mjs): repos come from their open SonarCloud and CodeQL
   # alerts and from Cilytics. One PR per fixer per repo, merged on green CI; a docker-hardening PR only once the job built each changed image.
   code-scanning:
-    if: (github.event_name != 'schedule' || github.event.schedule == '41 4 * * *') && !inputs.fixer
+    if: (github.event_name != 'schedule' || github.event.schedule != '23 * * * *') && !inputs.fixer
     permissions: { contents: read, issues: write }
     runs-on: ubuntu-latest
     timeout-minutes: 45
@@ -287,6 +289,8 @@ jobs:
         with:
           bun-version: 1.4.5 # lib/fix-codescan.mjs asks bun whether a lockfile is in sync before it freezes an install
       - name: Fix and open PRs
+        # docker-hardening builds every changed image: once a night is enough
+        if: matrix.fixer != 'docker-hardening' || github.event.schedule != '41 10,16,22 * * *'
         env:
           GH_TOKEN: ${{ steps.token.outputs.token }}
           ISSUES_TOKEN: ${{ github.token }} # alarms as issues in this repo (lib/stuck.mjs); the App has no issues permission

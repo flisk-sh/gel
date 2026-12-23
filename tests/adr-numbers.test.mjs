@@ -4,7 +4,7 @@ import assert from "node:assert/strict";
 import { readdirSync } from "node:fs";
 
 // taken twice before this test: links point at them, so they keep their names
-const OLD = ["0010", "0014", "0019", "0021", "0033", "0036"];
+const OLD = ["0010", "0014", "0019", "0021", "0033"];
 
 test("an ADR number is used once", () => {
   const files = readdirSync(new URL("../docs/adr/", import.meta.url)).filter((f) => /^\d{4}-.+\.md$/.test(f));

@@ -2,7 +2,7 @@
 // Squash merges agent pull requests (branch claude/*, by --author) and GEL's org pull requests (ORG_JOBS) across --org once every check passed, so nobody has to
 // click merge. Dry run unless --apply. Stays while a pull request's checks run, up to --wait minutes.
 // The rules are lib/merge-green.mjs. Why a job and not `gh pr merge --auto`: docs/adr/0006. Pin bumps: docs/adr/0014.
-import { verdict, requiredOnly, requiredChecks, newest, backlogStep, capped, readStatuses, retryDue, cannotPass, needsFresh, freshStep, RETRY, ORG_PREFIX, SINCE, BACKLOG, DEPENDABOT } from "../lib/merge-green.mjs";
+import { verdict, requiredOnly, requiredChecks, newest, backlogStep, capped, readStatuses, retryDue, cannotPass, needsFresh, freshStep, isFixPr, RETRY, ORG_PREFIX, SINCE, BACKLOG, DEPENDABOT } from "../lib/merge-green.mjs";
 import { contributorVerdict, approvals, CONTRIBUTOR_EXCLUDED, CONTRIBUTORS_PER_RUN } from "../lib/merge-contributor.mjs";
 import { orgGh } from "../lib/org-pr.mjs";
 
@@ -10,12 +10,14 @@ const argv = process.argv.slice(2);
 const { opt, gh, api, post, firstLine, apply, signoff, org, only } = orgGh(argv, () => Infinity);
 const author = opt("author") ?? "odykyi";
 const deadline = Date.now() + Number(opt("wait") ?? 0) * 60_000;
-const FIELDS = "url,createdAt,isDraft,labels,isCrossRepository,headRefName,headRefOid,baseRefName,reviewDecision,mergeable,commits,state,author,title,body,files";
+const FIELDS = "url,createdAt,isDraft,labels,isCrossRepository,headRefName,headRefOid,baseRefName,reviewDecision,reviews,mergeable,commits,state,author,title,body,files";
 // each merge deploys: one Dependabot merge per repo and ten in all per run, so a bad one is easy to find
 const bumped = new Set();
 const MAX_BUMPS = 10;
 // gel's pull request this run brought up to main: repository -> url (docs/adr/0040)
 const testing = new Map();
+// the same for the autofix pull requests (docs/adr/0038)
+const landed = new Set();
 // backlog pull requests this run merged or updated: url -> repository
 const backlog = new Map();
 const mergedOld = () => JSON.parse(gh("search", "prs", "--owner", org, "--author", author, "--created", `<${SINCE}`, "--merged", "--merged-at", `>=${new Date(Date.now() - 3600_000).toISOString().slice(0, 19)}Z`, "--limit", "50", "--json", "url")).map((p) => p.url);
@@ -78,6 +80,12 @@ async function pass() {
       }
       const bot = pr.author?.login === DEPENDABOT;
       v = capped(v, { bot, repo, bumped, max: MAX_BUMPS });
+      const fix = isFixPr(pr);
+      if (fix) {
+        v = capped(v, { bot: fix, repo, bumped: landed, max: MAX_BUMPS, what: "autofix merge" });
+        // a job that waits on another has no check yet: the pull request looks green while its workflow still runs (gel#303)
+        if (v.verdict === "merge" && api(`repos/${repo}/actions/runs?head_sha=${pr.headRefOid}&per_page=100`).workflow_runs.some((r) => r.status !== "completed")) v = { verdict: "wait", why: "a workflow is still running" };
+      }
       console.log(`${v.verdict.padEnd(5)} ${url} ${v.why}`);
       if (old && v.verdict !== "hold") backlog.set(url, repo);
       if (old && apply && v.verdict === "update") { post(`repos/${repo}/pulls/${url.split("/").pop()}/update-branch`, { expected_head_sha: pr.headRefOid }, "PUT"); waiting++; }
@@ -96,7 +104,7 @@ async function pass() {
       }
       // --match-head-commit: merge exactly the commit whose checks were read.
       if (bot && v.verdict === "update" && apply) { bumped.add(repo); post(`repos/${repo}/pulls/${url.split("/").pop()}/update-branch`, { expected_head_sha: pr.headRefOid }, "PUT"); }
-      if (v.verdict === "merge" && apply) { if (bot) bumped.add(repo); gh("pr", "merge", url, "--squash", "--match-head-commit", pr.headRefOid); }
+      if (v.verdict === "merge" && apply) { if (bot) bumped.add(repo); if (fix) landed.add(repo); gh("pr", "merge", url, "--squash", ...(fix ? ["--delete-branch"] : []), "--match-head-commit", pr.headRefOid); }
     } catch (e) {
       console.log(`fail  ${url} ${firstLine(e)}`);
     }
