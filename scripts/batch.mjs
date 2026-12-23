@@ -129,7 +129,7 @@ function push(repo, base, planned) {
   let parent = api(`repos/${repo}/git/ref/heads/${base}`).object.sha;
   let tree = api(`repos/${repo}/git/commits/${parent}`).tree.sha;
   for (const p of planned) {
-    tree = post(`repos/${repo}/git/trees`, { base_tree: tree, tree: p.files.map((f) => ({ path: f.path, mode: "100644", type: "blob", ...(f.base64 ? { sha: post(`repos/${repo}/git/blobs`, { content: f.base64, encoding: "base64" }).sha } : { content: f.content }) })) }).sha;
+    tree = post(`repos/${repo}/git/trees`, { base_tree: tree, tree: p.files.map((f) => ({ path: f.path, mode: "100644", type: "blob", ...(f.content === null ? { sha: null } : f.base64 ? { sha: post(`repos/${repo}/git/blobs`, { content: f.base64, encoding: "base64" }).sha } : { content: f.content }) })) }).sha;
     parent = post(`repos/${repo}/git/commits`, { message: `${p.title}${p.message ? `\n\n${p.message}` : ""}\n\n${signoff}`, tree, parents: [parent] }).sha;
   }
   try { post(`repos/${repo}/git/refs`, { ref: `refs/heads/${BRANCH}`, sha: parent }); }

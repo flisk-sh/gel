@@ -1,6 +1,6 @@
 # 0021. The privacy page says what it could not read, and is served as a static file
 
-Date: 2026-12-22. Status: accepted. Not legal advice: a lawyer has not reviewed it.
+Date: 2026-12-22. Status: accepted; serving a page from each repo is replaced by [ADR 0023](0023-every-flisk-site-uses-the-shared-privacy-terms-about-and-contact-pages.md). Not legal advice: a lawyer has not reviewed it.
 
 ## Context
 

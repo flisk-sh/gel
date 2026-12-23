@@ -1,0 +1,47 @@
+[
+  {
+    "name": "links the shared pages",
+    "label": "good",
+    "files": {
+      "public/index.html": "<script src=\"https://flisk.si/assets/bar.js\"></script><a href=\"https://flisk.si/privacy/\">Privacy</a>"
+    }
+  },
+  {
+    "name": "not a Flisk site keeps its own pages",
+    "label": "good",
+    "files": {
+      "public/index.html": "<a href=\"/privacy\">Privacy</a>",
+      "public/privacy/index.html": "x"
+    }
+  },
+  {
+    "name": "the repo that holds the shared pages",
+    "label": "good",
+    "files": {
+      "CNAME": "flisk.si\n",
+      "index.html": "<script src=\"https://flisk.si/assets/bar.js\"></script><a href=\"/privacy/\">Privacy</a>"
+    }
+  },
+  {
+    "name": "own privacy link",
+    "label": "bad",
+    "files": {
+      "public/index.html": "<script src=\"https://flisk.si/assets/bar.js\"></script><a href=\"/privacy\">Privacy</a>"
+    }
+  },
+  {
+    "name": "own page file",
+    "label": "bad",
+    "files": {
+      "public/index.html": "<script src=\"https://flisk.si/assets/bar.js\"></script>",
+      "public/terms/index.html": "x"
+    }
+  },
+  {
+    "name": "own about link in code",
+    "label": "bad",
+    "files": {
+      "src/page.ts": "const p = `<script src=\"https://flisk.si/assets/bar.js\"></script><a href=\"/about/\">About</a>`;"
+    }
+  }
+]

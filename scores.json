@@ -737,6 +737,17 @@
   "ok": true
  },
  {
+  "guard": "shared-legal-pages",
+  "cases": 6,
+  "good": 3,
+  "bad": 3,
+  "recall": 1,
+  "precision": 1,
+  "falseBlocks": 0,
+  "wrong": [],
+  "ok": true
+ },
+ {
   "guard": "directory-policy",
   "cases": 14,
   "good": 4,
