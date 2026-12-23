@@ -1,6 +1,22 @@
 {
-  "at": "2026-12-23T01:35:44.075Z",
+  "at": "2026-12-23T01:50:43.521Z",
   "red": [
+    {
+      "repo": "flisk-sh/browser",
+      "branch": "initial",
+      "private": false,
+      "failing": [
+        "mac (cancelled)"
+      ]
+    },
+    {
+      "repo": "flisk-sh/code",
+      "branch": "main",
+      "private": false,
+      "failing": [
+        "mac (cancelled)"
+      ]
+    },
     {
       "repo": "flisk-sh/secrets",
       "branch": "main",
@@ -38,7 +54,7 @@
       "branch": "main",
       "private": false,
       "failing": [
-        "Mac app (cancelled)"
+        "deploy / Deploy"
       ]
     },
     {
@@ -66,11 +82,11 @@
       ]
     },
     {
-      "repo": "flisk-sh/gel",
+      "repo": "flisk-sh/flisk-cli",
       "branch": "main",
       "private": false,
       "failing": [
-        "watch (cancelled)"
+        "🚀 Deploy Build Me an App worker"
       ]
     },
     {
@@ -79,14 +95,6 @@
       "private": false,
       "failing": [
         "SonarCloud Code Analysis"
-      ]
-    },
-    {
-      "repo": "flisk-sh/code",
-      "branch": "main",
-      "private": false,
-      "failing": [
-        "mac (cancelled)"
       ]
     }
   ],
@@ -112,7 +120,7 @@
     "flisk-sh/fliskos": {
       "since": "2026-12-22T13:41:34.751Z",
       "failing": [
-        "Mac app (cancelled)"
+        "deploy / Deploy"
       ]
     },
     "flisk-sh/flisk-service-definitions": {
@@ -294,12 +302,10 @@
       "pr": "https://github.com/flisk-sh/traces/pull/58"
     },
     "flisk-sh/flisk-cli": {
-      "since": "2026-12-22T16:16:52.135Z",
+      "since": "2026-12-23T01:50:43.521Z",
       "failing": [
-        "PR bot (cancelled)"
-      ],
-      "fixedAt": "2026-12-23T00:32:11.431Z",
-      "pr": "https://github.com/flisk-sh/flisk-cli/pull/1199"
+        "🚀 Deploy Build Me an App worker"
+      ]
     },
     "flisk-sh/releases": {
       "since": "2026-12-23T00:32:11.431Z",
@@ -401,12 +407,20 @@
       "since": "2026-12-23T00:32:11.431Z",
       "failing": [
         "deploy / Deploy"
-      ]
+      ],
+      "fixedAt": "2026-12-23T01:50:43.521Z",
+      "pr": "https://github.com/flisk-sh/login/pull/84"
     },
     "flisk-sh/control": {
       "since": "2026-12-23T01:35:44.075Z",
       "failing": [
         "Tests and app build (cancelled)"
+      ]
+    },
+    "flisk-sh/browser": {
+      "since": "2026-12-23T01:50:43.521Z",
+      "failing": [
+        "mac (cancelled)"
       ]
     }
   }
