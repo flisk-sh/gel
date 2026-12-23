@@ -1,4 +1,4 @@
-# 0038. A page does not link to a search for its own words
+# 0041. A page does not link to a search for its own words
 
 Date: 2026-12-23. Status: accepted (the owner asked GEL to find and fix this in every repository, not only in videos).
 
