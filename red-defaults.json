@@ -1,6 +1,47 @@
 {
-  "at": "2026-12-23T13:23:23.539Z",
+  "at": "2026-12-23T14:44:08.871Z",
   "red": [
+    {
+      "repo": "flisk-sh/run-my-agents",
+      "branch": "main",
+      "private": false,
+      "failing": [
+        "Mac app compiles (cancelled)"
+      ]
+    },
+    {
+      "repo": "flisk-sh/homebrew-tap",
+      "branch": "main",
+      "private": false,
+      "failing": [
+        "test (macos-latest) (cancelled)"
+      ]
+    },
+    {
+      "repo": "flisk-sh/scoop-bucket",
+      "branch": "main",
+      "private": false,
+      "failing": [
+        "publish"
+      ]
+    },
+    {
+      "repo": "flisk-sh/learn",
+      "branch": "main",
+      "private": false,
+      "failing": [
+        "SonarCloud Code Analysis"
+      ]
+    },
+    {
+      "repo": "flisk-sh/gel",
+      "branch": "main",
+      "private": false,
+      "failing": [
+        "watch (cancelled)",
+        "SonarCloud Code Analysis"
+      ]
+    },
     {
       "repo": "flisk-sh/connectors",
       "branch": "main",
@@ -34,6 +75,14 @@
       ]
     },
     {
+      "repo": "flisk-sh/website",
+      "branch": "master",
+      "private": false,
+      "failing": [
+        "deploy / Deploy"
+      ]
+    },
+    {
       "repo": "flisk-sh/releases",
       "branch": "main",
       "private": false,
@@ -56,64 +105,6 @@
       "failing": [
         "CI passed",
         "Browser E2E"
-      ]
-    },
-    {
-      "repo": "flisk-sh/live-preview",
-      "branch": "main",
-      "private": false,
-      "failing": [
-        "second-run"
-      ]
-    },
-    {
-      "repo": "flisk-sh/scoop-bucket",
-      "branch": "main",
-      "private": false,
-      "failing": [
-        "publish"
-      ]
-    },
-    {
-      "repo": "flisk-sh/chat",
-      "branch": "main",
-      "private": false,
-      "failing": [
-        "check"
-      ]
-    },
-    {
-      "repo": "flisk-sh/learn",
-      "branch": "main",
-      "private": false,
-      "failing": [
-        "SonarCloud Code Analysis"
-      ]
-    },
-    {
-      "repo": "flisk-sh/grow",
-      "branch": "main",
-      "private": false,
-      "failing": [
-        "deploy / Deploy",
-        "test"
-      ]
-    },
-    {
-      "repo": "flisk-sh/flisk-cli",
-      "branch": "main",
-      "private": false,
-      "failing": [
-        "PR bot (cancelled)"
-      ]
-    },
-    {
-      "repo": "flisk-sh/founder",
-      "branch": "main",
-      "private": false,
-      "failing": [
-        "deploy / Deploy",
-        "check"
       ]
     }
   ],
@@ -192,12 +183,10 @@
       "pr": "https://github.com/flisk-sh/flisk-model/pull/60"
     },
     "flisk-sh/run-my-agents": {
-      "since": "2026-12-23T01:35:44.075Z",
+      "since": "2026-12-23T14:44:08.871Z",
       "failing": [
-        "deploy / Deploy"
-      ],
-      "fixedAt": "2026-12-23T12:24:43.133Z",
-      "pr": "https://github.com/flisk-sh/run-my-agents/pull/523"
+        "Mac app compiles (cancelled)"
+      ]
     },
     "flisk-sh/host": {
       "since": "2026-12-20T22:15:43.582Z",
@@ -210,7 +199,8 @@
     "flisk-sh/gel": {
       "since": "2026-12-22T13:41:34.751Z",
       "failing": [
-        "safe-deploy"
+        "watch (cancelled)",
+        "SonarCloud Code Analysis"
       ]
     },
     "flisk-sh/bot": {
@@ -277,7 +267,9 @@
       "since": "2026-12-23T13:23:23.539Z",
       "failing": [
         "check"
-      ]
+      ],
+      "fixedAt": "2026-12-23T14:44:08.871Z",
+      "pr": "https://github.com/flisk-sh/chat/pull/1139"
     },
     "flisk-sh/md2html": {
       "since": "2026-12-21T01:08:46.531Z",
@@ -292,7 +284,9 @@
       "failing": [
         "deploy / Deploy",
         "check"
-      ]
+      ],
+      "fixedAt": "2026-12-23T14:44:08.871Z",
+      "pr": "https://github.com/flisk-sh/founder/pull/202"
     },
     "flisk-sh/studio": {
       "since": "2026-12-21T16:24:23.446Z",
@@ -332,12 +326,10 @@
       ]
     },
     "flisk-sh/homebrew-tap": {
-      "since": "2026-12-23T07:58:42.556Z",
+      "since": "2026-12-23T14:44:08.871Z",
       "failing": [
         "test (macos-latest) (cancelled)"
-      ],
-      "fixedAt": "2026-12-23T12:24:43.133Z",
-      "pr": "https://github.com/flisk-sh/homebrew-tap/pull/11"
+      ]
     },
     "flisk-sh/scoop-bucket": {
       "since": "2026-12-21T20:42:07.846Z",
@@ -355,12 +347,10 @@
       "pr": "https://github.com/flisk-sh/demos/pull/49"
     },
     "flisk-sh/website": {
-      "since": "2026-12-21T23:51:26.893Z",
+      "since": "2026-12-23T14:44:08.871Z",
       "failing": [
-        "build"
-      ],
-      "fixedAt": "2026-12-22T00:22:03.140Z",
-      "pr": "https://github.com/flisk-sh/website/pull/352"
+        "deploy / Deploy"
+      ]
     },
     "flisk-sh/live-preview": {
       "since": "2026-12-23T13:23:23.539Z",
@@ -444,7 +434,9 @@
       "failing": [
         "deploy / Deploy",
         "test"
-      ]
+      ],
+      "fixedAt": "2026-12-23T14:44:08.871Z",
+      "pr": "https://github.com/flisk-sh/grow/pull/272"
     }
   }
 }
