@@ -7,7 +7,7 @@ export const name = "shared-legal-pages";
 export const PAGES = ["privacy", "terms", "about", "contact"];
 export const shared = (p) => `https://flisk.si/${p}/`;
 const SOURCE = /\.(?:html?|[cm]?[jt]s|[jt]sx)$/;
-const SKIP = /(^|\/)(node_modules|tests?|__tests__|fixtures?|dist|build|vendor|\.wrangler|docs)\/|\.(?:test|spec)\.[a-z]+$|\.min\.js$/;
+const SKIP = /(^|\/)(node_modules|tests?|__tests__|fixtures?|dist|build|vendor|\.wrangler|docs|guards)\/|\.(?:test|spec)\.[a-z]+$|\.min\.js$/;
 const FLISK = /https:\/\/(?:flisk\.si\/assets\/|flisk\.sh\/a\.js)/;
 // a link to the site's own page: href="/privacy", href='/terms/', href="/about#team"
 export const OWN_LINK = /(\bhref\s*[=:]\s*\\?["'`])(?:\.?\/)?(privacy|terms|about|contact)(?:\/(?:index\.html)?|\.html)?(?=\\?["'`#?])/g;
