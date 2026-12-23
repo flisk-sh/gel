@@ -1,6 +1,6 @@
 # 0030. Every Flisk page carries the shared header
 
-Date: 2026-12-23. Status: accepted by the owner on 2026-12-23.
+Date: 2026-12-23. Status: accepted by the owner on 2026-12-23. Point 3 is narrowed by [ADR 0037](0037-a-change-to-what-a-visitor-gets-brings-its-test.md).
 
 ## Context
 
