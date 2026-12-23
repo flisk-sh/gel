@@ -1,5 +1,5 @@
 {
-  "at": "2026-12-23T19:01:31.706Z",
+  "at": "2026-12-23T19:13:33.586Z",
   "repos": [
     {
       "repo": "flisk-sh/code",
@@ -2012,7 +2012,7 @@
     {
       "repo": "flisk-sh/gel",
       "branch": "main",
-      "open": 31,
+      "open": 32,
       "taken": 0,
       "hunts": [],
       "queue": [
