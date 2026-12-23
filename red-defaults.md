@@ -1,11 +1,13 @@
-# Red default branches (2026-12-23 14:44 UTC)
+# Red default branches (2026-12-23 15:35 UTC)
 
-29 fixed, 15 still red.
+31 fixed, 13 still red.
 
 ## Fixed
 
 | Repository | Was failing | Red since | Fixed | Pull request |
 |---|---|---|---|---|
+| flisk-sh/pages | CI passed, Browser E2E | 2026-12-23 07:58 | 2026-12-23 15:35 | https://github.com/flisk-sh/pages/pull/406 |
+| flisk-sh/homebrew-tap | test (macos-latest) (cancelled) | 2026-12-23 14:44 | 2026-12-23 15:35 | https://github.com/flisk-sh/homebrew-tap/pull/11 |
 | flisk-sh/chat | check | 2026-12-23 13:23 | 2026-12-23 14:44 | https://github.com/flisk-sh/chat/pull/1139 |
 | flisk-sh/founder | deploy / Deploy, check | 2026-12-23 13:23 | 2026-12-23 14:44 | https://github.com/flisk-sh/founder/pull/202 |
 | flisk-sh/grow | deploy / Deploy, test | 2026-12-23 13:23 | 2026-12-23 14:44 | https://github.com/flisk-sh/grow/pull/272 |
@@ -50,8 +52,6 @@
 | flisk-sh/control | Tests and app build (cancelled) | 2026-12-23 01:35 |
 | flisk-sh/flisk-cli | PR bot (cancelled) | 2026-12-23 01:50 |
 | flisk-sh/browser | mac (cancelled) | 2026-12-23 01:50 |
-| flisk-sh/pages | CI passed, Browser E2E | 2026-12-23 07:58 |
-| flisk-sh/live-preview | second-run | 2026-12-23 13:23 |
+| flisk-sh/live-preview | first-run | 2026-12-23 13:23 |
 | flisk-sh/run-my-agents | Mac app compiles (cancelled) | 2026-12-23 14:44 |
-| flisk-sh/homebrew-tap | test (macos-latest) (cancelled) | 2026-12-23 14:44 |
 | flisk-sh/website | deploy / Deploy | 2026-12-23 14:44 |
