@@ -1,5 +1,5 @@
 # Each Monday: why pull requests in the public repos got stuck, by CI step and by conflicting file, as pr-causes.md and
-# pr-causes.json on the `pr-causes` branch, and an issue here for each cause that several pull requests share (ADR 0026).
+# pr-causes.json on the `pr-causes` branch, and an issue here for each cause that several pull requests share (ADR 0028).
 # It changes no other repository. Kill switch: set the repository variable GEL_PAUSE to 1.
 name: PR causes
 on:

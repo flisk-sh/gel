@@ -1,5 +1,5 @@
 #!/usr/bin/env node
-// Each week: why pull requests got stuck in every public repo, by CI step and by conflicting file (lib/pr-causes.mjs, ADR 0026).
+// Each week: why pull requests got stuck in every public repo, by CI step and by conflicting file (lib/pr-causes.mjs, ADR 0028).
 //   node scripts/pr-causes.mjs [--org flisk-sh] [--only repo,repo] [--days 14] [--max-runs 150] [--out .] [--issues] [--max-issues 3]
 // Reads only, except with --issues: then one issue per clear cause in <org>/gel, updated each week and closed when it is gone.
 import { execFile, execFileSync } from "node:child_process";
