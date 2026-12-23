@@ -146,16 +146,17 @@ Correction: the 13% for our own jobs is too high. Part of it was another secrets
   the title written with `%20`, the form only the removed link produced (a form and an address bar send `+`). It no longer finds
   new searches, but each search it already holds still lists twenty videos. So removing the links stops the loop from growing; it
   does not stop a crawler that is already inside it. That takes step 4 of the plan, or waiting until its list is empty.
-- The owner then allowed step 4. One more condition in the challenge rule of flisk.si (rule 5) matches page loads on
-  videos.flisk.si that lack something every real browser sends. Real Chrome and the app's own browser still open the search and
-  watch pages, `/api/search` is not touched, and the runs fell within a minute. What it matches is kept in the dashboard, not here.
+- The owner then allowed step 4. One more condition in the challenge rule of flisk.si (rule 5) matches page loads that name
+  Chrome, Edge or Firefox but lack something those browsers always send. Real Chrome and the app's own browser still open the
+  search and watch pages, `/api/search` is not touched, and the runs fell within a minute. What it matches is kept in the
+  dashboard, not here.
   The rules as they were are in the dashboard's localStorage key `flisk-waf-backup-1223`.
 - Correction to "no missing header marks it" above: one does. A third tail (48 requests in 46 seconds, 45 addresses, all the
   scraper) showed one thing that real Chrome, Edge and Firefox send on every page load and the scraper never does.
 - The same condition is on the challenge rule of flisk.sh too (rule 1), and on flisk.si it holds for every host, because the
   same tool can move to another site. It skips `/mcp` and verified bots.
 - A trap: Safari and every iPhone browser do not send that thing either, on any page load. A condition that only asks whether it
-  is missing was live on videos.flisk.si from 23:19 to about 23:25 UTC and showed the challenge to Safari visitors. The
+  is missing was live on videos.flisk.si from 23:19 to 23:29 UTC and showed the challenge to Safari visitors. The
   condition that stays also asks for something only the browsers the scraper names send. Before saving a rule on what browsers
   send, load the page once with Safari's engine and once with Chrome, and read both in `wrangler tail`.
 - Checked after saving: a request shaped like the scraper gets the challenge; the same request with the missing part, a
