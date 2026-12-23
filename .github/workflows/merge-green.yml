@@ -1,6 +1,8 @@
 # Squash merges agent pull requests (claude/*) and Dependabot updates across flisk-sh once every check passed, so nobody
 # has to click merge. Dependabot: no runtime major, a passing test or build check, a few per run (lib/merge-green.mjs).
-# Never: flisk-sh/secrets, drafts, pull requests labelled `hold`, forks
+# Forks merge only with an approval of the head commit by someone with write access, as a merge commit, never in gel,
+# .github, secrets or ship, never touching .github/ (docs/adr/0032). GEL_CONTRIBUTORS_PAUSE stops that part alone.
+# Never: flisk-sh/secrets, drafts, pull requests labelled `hold`. Pull requests opened before the job
 # (those are merged three an hour, one per repository, after an update: backlogStep, lib/merge-green.mjs). A SonarCloud analysis that was cancelled without a verdict
 # (private repo, or no project) does not hold a pull request; a failed quality gate does.
 # Writes with the flisk-gel App token, so the merge starts the repository's deploy. See scripts/merge-green.mjs.
@@ -64,6 +66,7 @@ jobs:
           STATUS_TOKEN: ${{ secrets.GEL_AUTOFIX_GITHUB_TOKEN }}
           GEL_BOT_LOGIN: ${{ steps.token.outputs.bot-login }}
           GEL_PAUSE: ${{ vars.GEL_PAUSE }}
+          GEL_CONTRIBUTORS_PAUSE: ${{ vars.GEL_CONTRIBUTORS_PAUSE }}
           ONLY: ${{ inputs.only }}
           APPLY: ${{ !inputs.dry_run && '--apply' || '' }}
           # one pass after each dogfood run: the schedule and dispatch runs are the ones that stay while checks run (docs/adr/0015)
