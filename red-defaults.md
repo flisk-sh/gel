@@ -1,11 +1,12 @@
-# Red default branches (2026-12-23 15:35 UTC)
+# Red default branches (2026-12-23 16:03 UTC)
 
-31 fixed, 13 still red.
+32 fixed, 12 still red.
 
 ## Fixed
 
 | Repository | Was failing | Red since | Fixed | Pull request |
 |---|---|---|---|---|
+| flisk-sh/website | deploy / Deploy | 2026-12-23 14:44 | 2026-12-23 16:03 | https://github.com/flisk-sh/website/pull/376 |
 | flisk-sh/pages | CI passed, Browser E2E | 2026-12-23 07:58 | 2026-12-23 15:35 | https://github.com/flisk-sh/pages/pull/406 |
 | flisk-sh/homebrew-tap | test (macos-latest) (cancelled) | 2026-12-23 14:44 | 2026-12-23 15:35 | https://github.com/flisk-sh/homebrew-tap/pull/11 |
 | flisk-sh/chat | check | 2026-12-23 13:23 | 2026-12-23 14:44 | https://github.com/flisk-sh/chat/pull/1139 |
@@ -54,4 +55,3 @@
 | flisk-sh/browser | mac (cancelled) | 2026-12-23 01:50 |
 | flisk-sh/live-preview | first-run | 2026-12-23 13:23 |
 | flisk-sh/run-my-agents | Mac app compiles (cancelled) | 2026-12-23 14:44 |
-| flisk-sh/website | deploy / Deploy | 2026-12-23 14:44 |
