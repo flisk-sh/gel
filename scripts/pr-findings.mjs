@@ -102,7 +102,7 @@ function main(argv) {
     list = [{ repo: `${org}/${name}`, number: Number(number), scanned: true, red: true, sonar: true }];
   } else {
     // one search for the org, then only the pull requests a scanner said something on are read
-    const q = `org:${org} is:pr is:open is:public draft:false archived:false`;
+    const q = `org:${org} is:pr is:open is:public draft:false archived:false head:claude/`; // only agent branches: one page holds them all
     const found = api("graphql", "-f", `q=${q}`, "-f", "query=query($q:String!){search(query:$q,type:ISSUE,first:100){nodes{...on PullRequest{number headRefName isCrossRepository repository{nameWithOwner} reviewThreads(last:50){nodes{isResolved isOutdated comments(first:1){nodes{author{login}}}}} commits(last:1){nodes{commit{statusCheckRollup{contexts(first:100){nodes{...on CheckRun{name conclusion}}}}}}}}}}}");
     list = found.data.search.nodes
       .filter((p) => !p.isCrossRepository && p.headRefName?.startsWith("claude/") && (!only || only.includes(p.repository.nameWithOwner.split("/")[1])))
