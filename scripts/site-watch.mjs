@@ -1,7 +1,7 @@
 #!/usr/bin/env node
 // Opens every live site of the public repositories of --org (default flisk-sh) in headless Chrome and prints the broken ones as
 // JSON: { at, checked, repos: { "<owner/repo>": ["Live site <url>: <problem>"] } }. Rules in lib/site-watch.mjs, reasons in ADR-0026.
-// A site is a custom domain in a Wrangler config, or a repository homepage under flisk.si or flisk.sh, so a new one is watched
+// A site is a custom domain in a Wrangler config, the CNAME of a GitHub Pages site, or a repository homepage under flisk.si or flisk.sh, so a new one is watched
 // with nobody adding it. --links N (default 2) also opens the first N pages each front page links to. --only a,b limits the
 // repositories. It reads only: scripts/red-defaults.mjs hands the result to the fixers.
 import { execFile } from "node:child_process";
@@ -9,7 +9,7 @@ import { promisify } from "node:util";
 import { withChrome } from "../lib/cdp.mjs";
 import { ghBin } from "../lib/org-pr.mjs";
 import { siteUrls } from "../lib/safe-deploy.mjs";
-import { byRepo, CHROME_ARGS, visit } from "../lib/site-watch.mjs";
+import { byRepo, CHROME_ARGS, ownersOf, visit } from "../lib/site-watch.mjs";
 
 const argv = process.argv.slice(2);
 const opt = (k) => { const i = argv.indexOf(`--${k}`); return i >= 0 ? argv[i + 1] : undefined; };
@@ -28,24 +28,23 @@ async function pool(items, size, fn) {
 }
 
 const CONFIG = /(^|\/)wrangler\.(toml|jsonc?)$/;
+const PAGES = /^(docs\/)?CNAME$/; // the domain of a GitHub Pages site
 const NOT_LIVE = /(^|\/)(node_modules|examples?|fixtures?|templates?|tests?|spikes|solutions)\//;
 const repos = JSON.parse(await gh("repo", "list", org, "--limit", "400", "--no-archived", "--source", "--visibility", "public", "--json", "name,homepageUrl,isTemplate,defaultBranchRef")).filter((r) => r.defaultBranchRef?.name);
 let unread = 0;
 const found = await pool(repos, 12, async (r) => {
   const base = `repos/${org}/${r.name}`;
   try {
-    const paths = (await gh("api", `${base}/git/trees/${r.defaultBranchRef.name}?recursive=1`, "--jq", ".tree[].path")).split("\n").filter((p) => CONFIG.test(p) && !NOT_LIVE.test(p));
-    const urls = [];
-    for (const p of paths) urls.push(...siteUrls(await gh("api", `${base}/contents/${p}`, "-H", "Accept: application/vnd.github.raw")));
-    return urls;
-  } catch (e) { unread++; console.error(`skip  ${r.name} ${String(e.stderr ?? e.message).split("\n")[0]}`); return []; }
+    const paths = (await gh("api", `${base}/git/trees/${r.defaultBranchRef.name}?recursive=1`, "--jq", ".tree[].path")).split("\n").filter((p) => (CONFIG.test(p) || PAGES.test(p)) && !NOT_LIVE.test(p));
+    const urls = [], cname = [];
+    for (const p of paths) {
+      const text = await gh("api", `${base}/contents/${p}`, "-H", "Accept: application/vnd.github.raw");
+      if (PAGES.test(p)) cname.push(text.trim()); else urls.push(...siteUrls(text));
+    }
+    return { urls, cname };
+  } catch (e) { unread++; console.error(`skip  ${r.name} ${String(e.stderr ?? e.message).split("\n")[0]}`); return { urls: [], cname: [] }; }
 });
-const owner = new Map(); // host → repo. A Wrangler config wins over a homepage, which may only point at another repo's site.
-repos.forEach((r, i) => { for (const u of found[i]) if (!owner.has(new URL(u).host)) owner.set(new URL(u).host, `${org}/${r.name}`); });
-for (const r of repos) {
-  const h = /^https:\/\/((?:[a-z0-9-]+\.)*flisk\.(?:si|sh))\/?$/.exec(r.homepageUrl ?? "")?.[1];
-  if (h && !owner.has(h)) owner.set(h, `${org}/${r.name}`);
-}
+const owner = ownersOf(repos.map((r, i) => ({ repo: `${org}/${r.name}`, homepage: r.homepageUrl, ...found[i] })));
 const sites = [...owner].filter(([, repo]) => !only || only.includes(repo.split("/")[1])).map(([h]) => `https://${h}/`);
 console.error(`${sites.length} live sites in ${repos.length} repositories`);
 
@@ -56,6 +55,8 @@ const visits = await withChrome(async (browser) => {
     const v = { url: u, ...(await visit(browser, u, ours)) };
     // A template's config names an address that need not exist.
     if (templates.has(owner.get(new URL(u).host)) && v.problems.some((p) => p.text.includes("ERR_NAME_NOT_RESOLVED"))) { v.state = "skipped"; v.problems = []; }
+    // People copy a template for a site of their own, so its page does not carry our header (ADR-0042).
+    if (templates.has(owner.get(new URL(u).host)) && v.problems.length && v.problems.every((p) => p.text.includes("has no Flisk header"))) { v.state = "ok"; v.problems = []; }
     console.error(`${v.state.padEnd(7)} ${u}${v.problems.map((p) => `\n        ${p.host}: ${p.text}`).join("")}`);
     return v;
   };

@@ -1,6 +1,6 @@
 import { test } from "node:test";
 import assert from "node:assert/strict";
-import { brokenSites, byRepo, judge, visit } from "../lib/site-watch.mjs";
+import { brokenSites, byRepo, judge, ownersOf, visit } from "../lib/site-watch.mjs";
 import { siteUrl, siteUrls } from "../lib/safe-deploy.mjs";
 
 const URL_ = "https://games.flisk.si/";
@@ -98,4 +98,34 @@ test("every custom domain of a config is read, and siteUrl still gives the first
   assert.deepEqual(siteUrls(config), ["https://a.flisk.si", "https://b.flisk.si"]);
   assert.equal(siteUrl(config), "https://a.flisk.si");
   assert.equal(siteUrl("name = 'x'"), null);
+});
+
+const FLISK = (h) => h.endsWith("flisk.si");
+const withHeader = (over) => judge({ url: URL_, events: [page()], seen: { ...drawn, url: URL_, front: true, bare: false, header: "named", ...over } }, FLISK);
+
+test("the small header without a name is a problem of flisk.si, on inner pages too", () => {
+  assert.equal(withHeader({}).state, "ok");
+  const r = withHeader({ header: "small", front: false });
+  assert.equal(r.problems[0].host, "flisk.si");
+  assert.match(r.problems[0].text, /no name on games\.flisk\.si: add this site to _data\/catalog\.yml/);
+});
+
+test("a front page with no header is the site's own problem; an inner page is left to the site-chrome guard", () => {
+  assert.equal(withHeader({ header: "none" }).problems[0].host, "games.flisk.si");
+  assert.equal(withHeader({ header: "none", front: false }).state, "ok");
+});
+
+test("a page that says why it is bare, and a redirect to another site, are left alone", () => {
+  assert.equal(withHeader({ header: "none", bare: true }).state, "ok");
+  assert.equal(withHeader({ header: "none", url: "https://login.example/" }).state, "ok");
+});
+
+test("a shared host belongs to the repository that serves it, not to the first one that names it as homepage", () => {
+  const owner = ownersOf([
+    { repo: "o/live-preview", urls: [], cname: [], homepage: "https://flisk.si" },
+    { repo: "o/flisk.si", urls: [], cname: ["flisk.si"], homepage: "https://flisk.si" },
+    { repo: "o/games", urls: ["https://games.flisk.si"], cname: [], homepage: "" },
+    { repo: "o/studio", urls: [], cname: [], homepage: "https://studio.flisk.si/" },
+  ]);
+  assert.deepEqual([...owner], [["games.flisk.si", "o/games"], ["flisk.si", "o/flisk.si"], ["studio.flisk.si", "o/studio"]]);
 });
