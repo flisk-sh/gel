@@ -1,0 +1,9 @@
+# One page each for every Flisk site (ADR 0023).
+/privacy https://flisk.si/privacy/ 301
+/privacy/ https://flisk.si/privacy/ 301
+/terms https://flisk.si/terms/ 301
+/terms/ https://flisk.si/terms/ 301
+/about https://flisk.si/about/ 301
+/about/ https://flisk.si/about/ 301
+/contact https://flisk.si/contact/ 301
+/contact/ https://flisk.si/contact/ 301

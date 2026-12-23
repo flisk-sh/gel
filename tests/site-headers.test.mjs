@@ -53,11 +53,11 @@ test("every site page uses Flisk Sans and no old text font", () => {
   assert.match(csp, /style-src [^;]*https:\/\/flisk\.si/);
   assert.match(csp, /font-src [^;]*https:\/\/raw\.githubusercontent\.com/);
   assert.doesNotMatch(csp, /fonts\.(googleapis|gstatic)\.com/);
-  for (const page of ["index", "about", "privacy", "terms"]) {
+  for (const page of ["index"]) {
     const html = readFileSync(new URL(`${page}.html`, dir), "utf8");
     assert.match(html, /<link rel="stylesheet" href="https:\/\/flisk\.si\/assets\/fonts\/flisk-sans\.css\?v=1">/, page);
     assert.match(html, /"Flisk Sans"|--sans:"Flisk Sans"/, page);
     assert.doesNotMatch(html, /fonts\.(googleapis|gstatic)\.com|Inter,|Geist|Space Grotesk/, page);
   }
-  assert.match(readFileSync(new URL("privacy.html", dir), "utf8"), /Flisk Sans loads from GitHub[^<]*IP address/);
+  assert.match(readFileSync(new URL("_redirects", dir), "utf8"), /\/privacy https:\/\/flisk\.si\/privacy\/ 301/);
 });
