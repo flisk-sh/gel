@@ -17,7 +17,8 @@ fix them all at once and to stop it happening again.
 3. **The batch producer `site-chrome` fixes**, in the same `gel/batch` pull request as the pin that brings the guard. It opens a
    Content-Security-Policy it can read whole for exactly the sources the bar needs, and names the ones it cannot.
 4. **A bare page says why**: `gel:no-site-chrome <reason>`. Pages that are someone else's (a visitor's site, a published page), frames,
-   redirects and pages that promise no scripts stay bare; the producer writes the reason for the ones known today.
+   redirects and pages that promise no scripts stay bare; the producer writes the reason for the ones known today. It also leaves
+   the Content-Security-Policy of a file that carries the reason as it is.
 
 ## Alternatives
 
