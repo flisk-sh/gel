@@ -1,15 +1,6 @@
 {
-  "at": "2026-12-23T21:23:16.338Z",
+  "at": "2026-12-23T21:40:02.071Z",
   "red": [
-    {
-      "repo": "flisk-sh/run-my-agents",
-      "branch": "main",
-      "private": false,
-      "failing": [
-        "release-gate / Release gate",
-        "Mac app compiles (cancelled)"
-      ]
-    },
     {
       "repo": "flisk-sh/scoop-bucket",
       "branch": "main",
@@ -27,27 +18,11 @@
       ]
     },
     {
-      "repo": "flisk-sh/gel",
-      "branch": "main",
-      "private": false,
-      "failing": [
-        "watch (cancelled)"
-      ]
-    },
-    {
       "repo": "flisk-sh/sdd",
       "branch": "main",
       "private": false,
       "failing": [
         "smoke-install (macos-latest) (cancelled)"
-      ]
-    },
-    {
-      "repo": "flisk-sh/flisk-cli",
-      "branch": "main",
-      "private": false,
-      "failing": [
-        "PR bot (cancelled)"
       ]
     },
     {
@@ -104,8 +79,7 @@
       "branch": "main",
       "private": false,
       "failing": [
-        "deploy / Deploy",
-        "release-gate / Release gate"
+        "deploy / Deploy"
       ]
     },
     {
@@ -139,8 +113,7 @@
     "flisk-sh/fliskos": {
       "since": "2026-12-23T18:41:17.348Z",
       "failing": [
-        "deploy / Deploy",
-        "release-gate / Release gate"
+        "deploy / Deploy"
       ]
     },
     "flisk-sh/flisk-service-definitions": {
