@@ -71,6 +71,8 @@ The `Trim CI` workflow (`.github/workflows/ci-trim.yml`, `scripts/ci-trim.mjs`, 
 
 The `Batch org changes` workflow (`.github/workflows/batch.yml`, `scripts/batch.mjs`, every 6 hours) puts every pending org change for a repo on `gel/batch`, one commit per producer in one push, so CI runs once for all of them ([docs/batch-branch.md](docs/batch-branch.md)). Producers live in `lib/batch/` (list in `lib/batch/index.mjs`, interface in `lib/batch/plan.mjs`); so far the pin bump, `ci-trim`, `deploy-event`, `safe-deploy`, `deploy-workflow`, `codeowners`, `mcp-probe` and `bench-refresh`. Their own jobs (`Bump GEL pins`, `Trim CI`, `Ensure deploy event`, `Ensure safe deploy`, `Ensure deploy workflow`, `Ensure reviewers CODEOWNERS`, `Refresh MCP bench files`, and the probe refresh of `GEL MCP promote`) still run, but leave a repo alone where `gel/batch` carries their change. A producer that turns the batch PR red twice leaves it for that repo and goes back to its own branch. A `gel/batch` PR whose producers are all `gelOnly` merges on the required checks alone (`batchGelOnly` in `lib/merge-green.mjs`); add a new gelOnly producer's title to `GEL_ONLY_TITLES`.
 
+A producer that changes what a visitor gets writes the test in the same commit, and its title goes into `ADDS_BEHAVIOUR` in `guards/tests-with-change/index.mjs` ([ADR 0037](docs/adr/0037-a-change-to-what-a-visitor-gets-brings-its-test.md)). When a guard is red on GEL's own pull request, fix the producer; do not exempt the branch.
+
 ```sh
 gh workflow run "Batch org changes" -R flisk-sh/gel -f dry_run=true                 # report only
 gh workflow run "Batch org changes" -R flisk-sh/gel -f only=grow -f producers=pin   # one repo, one producer
