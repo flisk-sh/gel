@@ -125,7 +125,7 @@ Correction: the 13% for our own jobs is too high. Part of it was another secrets
 | Block by network for the scanner on rented servers (Dec 22, 12:39 UTC) | No scan seen in the first hour. It comes in waves, so not proven |
 | Files for the rest of the connector questions on search | Not possible, see below |
 | Form buttons in place of the search links on videos (Dec 23, 22:32 UTC) | Live; the hourly count after it is not measured yet |
-| GEL finds such links by itself (`crawl-loop`, ADR 0038) | New on Dec 23; no repository fixed by it yet |
+| GEL finds such links by itself (`crawl-loop`, ADR 0041) | New on Dec 23; no repository fixed by it yet |
 
 ### The scraper on videos.flisk.si (Dec 23)
 

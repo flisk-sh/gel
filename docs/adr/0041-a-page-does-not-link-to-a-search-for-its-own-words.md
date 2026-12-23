@@ -1,4 +1,6 @@
-# 0038. A page does not link to a search for its own words
+# 0041. A page does not link to a search for its own words
+
+Was 0038 for an hour, a number another ADR took at the same time.
 
 Date: 2026-12-23. Status: accepted (the owner asked GEL to find and fix this in every repository, not only in videos).
 
