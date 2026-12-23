@@ -66,6 +66,7 @@
     "shared-files": "block",
     "legal-pages": "report",
     "shared-legal-pages": "report",
+    "site-chrome": "block",
     "shared-ci": "block",
     "stale-base": "block"
   }

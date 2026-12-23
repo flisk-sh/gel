@@ -19,6 +19,7 @@
     "sri-integrity": "report",
     "third-party-hosts": "report",
     "shared-legal-pages": "report",
+    "site-chrome": "block",
     "docker-pip-binary": "report",
     "workflow-pipe-to-shell": "report",
     "vite-client-types": "report",

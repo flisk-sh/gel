@@ -1,0 +1,61 @@
+[
+  {
+    "name": "has the bar",
+    "label": "good",
+    "files": {
+      "public/index.html": "<!doctype html><title>x</title><script src=\"https://flisk.si/assets/bar.js\" defer></script><p>x</p>"
+    }
+  },
+  {
+    "name": "not a Flisk site",
+    "label": "good",
+    "files": {
+      "public/index.html": "<!doctype html><title>x</title><p>x</p>"
+    }
+  },
+  {
+    "name": "says why it stays bare",
+    "label": "good",
+    "files": {
+      "public/a.js": "<script src=\"https://flisk.sh/a.js\"></script>",
+      "public/frame.html": "<!doctype html><title>x</title><!-- gel:no-site-chrome runs in a frame --><p>x</p>"
+    }
+  },
+  {
+    "name": "a test page",
+    "label": "good",
+    "files": {
+      "public/a.js": "<script src=\"https://flisk.sh/a.js\"></script>",
+      "tests/page.html": "<!doctype html><title>x</title><p>x</p>"
+    }
+  },
+  {
+    "name": "a doctype that is only compared",
+    "label": "good",
+    "files": {
+      "src/a.js": "// https://flisk.si/assets/site.css\nconst isHtml = (s) => /^<!doctype html/i.test(s);"
+    }
+  },
+  {
+    "name": "page with no bar",
+    "label": "bad",
+    "files": {
+      "public/index.html": "<!doctype html><title>x</title><link rel=\"stylesheet\" href=\"https://flisk.si/assets/fonts/flisk-sans.css\"><h1>Your data</h1>"
+    }
+  },
+  {
+    "name": "page drawn in code",
+    "label": "bad",
+    "files": {
+      "src/index.js": "const HEAD = `<!doctype html><title>x</title><link href=\"https://flisk.si/assets/fonts/flisk-sans.css\">`;"
+    }
+  },
+  {
+    "name": "a new inner page",
+    "label": "bad",
+    "files": {
+      "public/index.html": "<!doctype html><title>x</title><script src=\"https://flisk.si/assets/bar.js\" defer></script>",
+      "public/new/index.html": "<!doctype html><title>x</title><p>x</p>"
+    }
+  }
+]
