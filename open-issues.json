@@ -1,5 +1,5 @@
 {
-  "at": "2026-12-23T10:20:39.796Z",
+  "at": "2026-12-23T13:03:07.966Z",
   "repos": [
     {
       "repo": "flisk-sh/code",
@@ -272,415 +272,17 @@
       ]
     },
     {
-      "repo": "flisk-sh/browser",
-      "branch": "initial",
-      "open": 175,
-      "taken": 0,
-      "hunts": [],
-      "queue": [
-        {
-          "number": 29,
-          "title": "tests: engine.test.ts parent-exit check fails in any checkout path containing a space",
-          "labels": [
-            "bug",
-            "good first issue",
-            "help wanted",
-            "difficulty: easy",
-            "area: backend",
-            "area: tests",
-            "priority: P2",
-            "priority: P3",
-            "dx",
-            "dogfood",
-            "tech: javascript",
-            "area: macos",
-            "tech: bun",
-            "journey: onboarding",
-            "needs-triage",
-            "reliability"
-          ],
-          "priority": 2,
-          "author": "odykyi",
-          "created": "2026-12-04"
-        },
-        {
-          "number": 34,
-          "title": "mac: page-load errors, download and agent failures, and toasts are invisible to VoiceOver",
-          "labels": [
-            "bug",
-            "help wanted",
-            "difficulty: medium",
-            "area: frontend",
-            "priority: P2",
-            "dogfood",
-            "tech: swift",
-            "accessibility",
-            "area: ux",
-            "area: macos",
-            "tech: appkit",
-            "journey: navigation",
-            "ux-feedback",
-            "needs-triage",
-            "reliability"
-          ],
-          "priority": 2,
-          "author": "odykyi",
-          "created": "2026-12-04"
-        },
-        {
-          "number": 35,
-          "title": "mac: New Agent chooser cannot be operated with the keyboard (only Escape works)",
-          "labels": [
-            "bug",
-            "help wanted",
-            "difficulty: medium",
-            "area: frontend",
-            "priority: P2",
-            "dogfood",
-            "tech: swift",
-            "accessibility",
-            "area: ux",
-            "area: macos",
-            "tech: appkit",
-            "journey: onboarding",
-            "journey: agents",
-            "ux-feedback",
-            "needs-triage"
-          ],
-          "priority": 2,
-          "author": "odykyi",
-          "created": "2026-12-04"
-        },
-        {
-          "number": 62,
-          "title": "Add a passkey list and delete UI",
-          "labels": [
-            "P2",
-            "area: passkeys",
-            "size: M"
-          ],
-          "priority": 2,
-          "author": "odykyi",
-          "created": "2026-12-05"
-        },
-        {
-          "number": 63,
-          "title": "Passkey hardening: Public Suffix List, per-profile isolation, timeouts, keychain access flags",
-          "labels": [
-            "P2",
-            "area: passkeys",
-            "area: security",
-            "size: L"
-          ],
-          "priority": 2,
-          "author": "odykyi",
-          "created": "2026-12-05"
-        },
-        {
-          "number": 64,
-          "title": "Enable private vulnerability reporting and add SonarCloud for this repo",
-          "labels": [
-            "P2",
-            "area: security",
-            "size: S"
-          ],
-          "priority": 2,
-          "author": "odykyi",
-          "created": "2026-12-05"
-        },
-        {
-          "number": 88,
-          "title": "mcp-test.sh smoke test always exits 0: failed calls (fill_form ok:false, wait_for met:false) pass silently and are not flagged isError",
-          "labels": [
-            "bug",
-            "good first issue",
-            "difficulty: easy",
-            "area: tests",
-            "priority: P2",
-            "dx",
-            "dogfood",
-            "journey: agents",
-            "reliability",
-            "size: S"
-          ],
-          "priority": 2,
-          "author": "odykyi",
-          "created": "2026-12-10"
-        },
-        {
-          "number": 90,
-          "title": "BROWSER_DEMO has 8 undocumented states, and two break the README's \"demo launches never write\" promise (profile saves a Demo profile, agent-run starts a real agent)",
-          "labels": [
-            "bug",
-            "documentation",
-            "good first issue",
-            "difficulty: easy",
-            "area: docs",
-            "priority: P2",
-            "dx",
-            "dogfood",
-            "tech: swift",
-            "area: macos",
-            "needs: mac test",
-            "size: S"
-          ],
-          "priority": 2,
-          "author": "odykyi",
-          "created": "2026-12-10"
-        },
-        {
-          "number": 94,
-          "title": "Bun reader /?url= fetches loopback, link-local and metadata hosts (and itself), while fetch_page and search refuse them",
-          "labels": [
-            "bug",
-            "good first issue",
-            "difficulty: easy",
-            "area: backend",
-            "priority: P2",
-            "dogfood",
-            "tech: bun",
-            "reliability",
-            "security",
-            "area: security",
-            "size: S"
-          ],
-          "priority": 2,
-          "author": "odykyi",
-          "created": "2026-12-10"
-        },
-        {
-          "number": 95,
-          "title": "fetch_page and the reader report a 404 or 500 page as a success, and tell the agent a 500 \"probably needs JavaScript\"",
-          "labels": [
-            "bug",
-            "good first issue",
-            "difficulty: easy",
-            "area: backend",
-            "priority: P2",
-            "dogfood",
-            "tech: bun",
-            "journey: agents",
-            "ux-feedback",
-            "reliability",
-            "size: S"
-          ],
-          "priority": 2,
-          "author": "odykyi",
-          "created": "2026-12-10"
-        },
-        {
-          "number": 102,
-          "title": "perf: the Bun reader handles one page at a time: a 2 ms page waits 465 ms behind four large ones, and 32 parallel reads take as long as 32 serial ones",
-          "labels": [
-            "good first issue",
-            "difficulty: medium",
-            "area: backend",
-            "priority: P2",
-            "dogfood",
-            "tech: bun",
-            "performance",
-            "area: perf",
-            "size: M"
-          ],
-          "priority": 2,
-          "author": "odykyi",
-          "created": "2026-12-11"
-        },
-        {
-          "number": 107,
-          "title": "perf: toMarkdown is quadratic on unclosed `<a>` / `<hN>` tags (4000 links = 562 ms vs 1.2 ms)",
-          "labels": [
-            "bug",
-            "good first issue",
-            "difficulty: medium",
-            "area: backend",
-            "priority: P2",
-            "dogfood",
-            "tech: bun",
-            "journey: agents",
-            "performance",
-            "area: perf",
-            "size: M"
-          ],
-          "priority": 2,
-          "author": "odykyi",
-          "created": "2026-12-11"
-        },
-        {
-          "number": 112,
-          "title": "perf: favicons are decoded, re-encoded to PNG and written to disk on the main thread, with no dedupe or negative cache",
-          "labels": [
-            "bug",
-            "good first issue",
-            "difficulty: easy",
-            "priority: P2",
-            "dogfood",
-            "tech: swift",
-            "area: macos",
-            "tech: appkit",
-            "performance",
-            "area: perf",
-            "needs: mac test",
-            "size: S"
-          ],
-          "priority": 2,
-          "author": "odykyi",
-          "created": "2026-12-11"
-        },
-        {
-          "number": 117,
-          "title": "perf: sidebar builds a new RowCell for every row on each reloadSidebar, with no view reuse",
-          "labels": [
-            "bug",
-            "good first issue",
-            "difficulty: medium",
-            "priority: P2",
-            "dogfood",
-            "tech: swift",
-            "area: macos",
-            "tech: appkit",
-            "performance",
-            "area: perf",
-            "needs: mac test",
-            "size: M"
-          ],
-          "priority": 2,
-          "author": "odykyi",
-          "created": "2026-12-11"
-        },
-        {
-          "number": 118,
-          "title": "perf: ⌘K palette rebuilds every item and reloads the whole table on each keystroke",
-          "labels": [
-            "bug",
-            "good first issue",
-            "difficulty: medium",
-            "priority: P2",
-            "dogfood",
-            "tech: swift",
-            "area: macos",
-            "performance",
-            "area: perf",
-            "needs: mac test",
-            "size: M"
-          ],
-          "priority": 2,
-          "author": "odykyi",
-          "created": "2026-12-11"
-        },
-        {
-          "number": 120,
-          "title": "perf: Find bar runs WKWebView.find on every keystroke without a debounce",
-          "labels": [
-            "bug",
-            "good first issue",
-            "difficulty: easy",
-            "priority: P2",
-            "dogfood",
-            "tech: swift",
-            "area: macos",
-            "tech: webkit",
-            "performance",
-            "area: perf",
-            "needs: mac test",
-            "size: S"
-          ],
-          "priority": 2,
-          "author": "odykyi",
-          "created": "2026-12-11"
-        },
-        {
-          "number": 121,
-          "title": "perf: StatusBar.layout() calls fittingSize on four stack views in every layout pass",
-          "labels": [
-            "bug",
-            "good first issue",
-            "difficulty: medium",
-            "priority: P2",
-            "dogfood",
-            "tech: swift",
-            "area: macos",
-            "tech: appkit",
-            "performance",
-            "area: perf",
-            "needs: mac test",
-            "size: M"
-          ],
-          "priority": 2,
-          "author": "odykyi",
-          "created": "2026-12-11"
-        },
-        {
-          "number": 122,
-          "title": "perf: StatusBar.render re-creates SF Symbol images and tooltips on every tracker count change",
-          "labels": [
-            "bug",
-            "good first issue",
-            "difficulty: easy",
-            "priority: P2",
-            "dogfood",
-            "tech: swift",
-            "area: macos",
-            "performance",
-            "area: perf",
-            "needs: mac test",
-            "size: S"
-          ],
-          "priority": 2,
-          "author": "odykyi",
-          "created": "2026-12-11"
-        },
-        {
-          "number": 131,
-          "title": "perf: waitFor({text}) reads document.body.innerText every 50 ms until the timeout",
-          "labels": [
-            "bug",
-            "good first issue",
-            "difficulty: easy",
-            "priority: P2",
-            "dogfood",
-            "tech: swift",
-            "area: macos",
-            "tech: webkit",
-            "journey: agents",
-            "performance",
-            "area: perf",
-            "needs: mac test",
-            "size: S"
-          ],
-          "priority": 2,
-          "author": "odykyi",
-          "created": "2026-12-11"
-        },
-        {
-          "number": 132,
-          "title": "perf: Agent Control tree() builds selectors and names for nodes it drops past the 150-line cap",
-          "labels": [
-            "bug",
-            "good first issue",
-            "difficulty: easy",
-            "priority: P2",
-            "dogfood",
-            "tech: swift",
-            "area: macos",
-            "journey: agents",
-            "performance",
-            "area: perf",
-            "needs: mac test",
-            "size: S"
-          ],
-          "priority": 2,
-          "author": "odykyi",
-          "created": "2026-12-11"
-        }
-      ]
-    },
-    {
       "repo": "flisk-sh/flisk-cli",
       "branch": "main",
-      "open": 167,
+      "open": 177,
       "taken": 0,
-      "hunts": [],
+      "hunts": [
+        {
+          "number": 1052,
+          "title": "Find 10 bugs: the MCP server and AI agent setup",
+          "bugs": 10
+        }
+      ],
       "queue": [
         {
           "number": 993,
@@ -1094,6 +696,410 @@
           "priority": 2,
           "author": "odykyi",
           "created": "2026-12-12"
+        }
+      ]
+    },
+    {
+      "repo": "flisk-sh/browser",
+      "branch": "initial",
+      "open": 175,
+      "taken": 0,
+      "hunts": [],
+      "queue": [
+        {
+          "number": 29,
+          "title": "tests: engine.test.ts parent-exit check fails in any checkout path containing a space",
+          "labels": [
+            "bug",
+            "good first issue",
+            "help wanted",
+            "difficulty: easy",
+            "area: backend",
+            "area: tests",
+            "priority: P2",
+            "priority: P3",
+            "dx",
+            "dogfood",
+            "tech: javascript",
+            "area: macos",
+            "tech: bun",
+            "journey: onboarding",
+            "needs-triage",
+            "reliability"
+          ],
+          "priority": 2,
+          "author": "odykyi",
+          "created": "2026-12-04"
+        },
+        {
+          "number": 34,
+          "title": "mac: page-load errors, download and agent failures, and toasts are invisible to VoiceOver",
+          "labels": [
+            "bug",
+            "help wanted",
+            "difficulty: medium",
+            "area: frontend",
+            "priority: P2",
+            "dogfood",
+            "tech: swift",
+            "accessibility",
+            "area: ux",
+            "area: macos",
+            "tech: appkit",
+            "journey: navigation",
+            "ux-feedback",
+            "needs-triage",
+            "reliability"
+          ],
+          "priority": 2,
+          "author": "odykyi",
+          "created": "2026-12-04"
+        },
+        {
+          "number": 35,
+          "title": "mac: New Agent chooser cannot be operated with the keyboard (only Escape works)",
+          "labels": [
+            "bug",
+            "help wanted",
+            "difficulty: medium",
+            "area: frontend",
+            "priority: P2",
+            "dogfood",
+            "tech: swift",
+            "accessibility",
+            "area: ux",
+            "area: macos",
+            "tech: appkit",
+            "journey: onboarding",
+            "journey: agents",
+            "ux-feedback",
+            "needs-triage"
+          ],
+          "priority": 2,
+          "author": "odykyi",
+          "created": "2026-12-04"
+        },
+        {
+          "number": 62,
+          "title": "Add a passkey list and delete UI",
+          "labels": [
+            "P2",
+            "area: passkeys",
+            "size: M"
+          ],
+          "priority": 2,
+          "author": "odykyi",
+          "created": "2026-12-05"
+        },
+        {
+          "number": 63,
+          "title": "Passkey hardening: Public Suffix List, per-profile isolation, timeouts, keychain access flags",
+          "labels": [
+            "P2",
+            "area: passkeys",
+            "area: security",
+            "size: L"
+          ],
+          "priority": 2,
+          "author": "odykyi",
+          "created": "2026-12-05"
+        },
+        {
+          "number": 64,
+          "title": "Enable private vulnerability reporting and add SonarCloud for this repo",
+          "labels": [
+            "P2",
+            "area: security",
+            "size: S"
+          ],
+          "priority": 2,
+          "author": "odykyi",
+          "created": "2026-12-05"
+        },
+        {
+          "number": 88,
+          "title": "mcp-test.sh smoke test always exits 0: failed calls (fill_form ok:false, wait_for met:false) pass silently and are not flagged isError",
+          "labels": [
+            "bug",
+            "good first issue",
+            "difficulty: easy",
+            "area: tests",
+            "priority: P2",
+            "dx",
+            "dogfood",
+            "journey: agents",
+            "reliability",
+            "size: S"
+          ],
+          "priority": 2,
+          "author": "odykyi",
+          "created": "2026-12-10"
+        },
+        {
+          "number": 90,
+          "title": "BROWSER_DEMO has 8 undocumented states, and two break the README's \"demo launches never write\" promise (profile saves a Demo profile, agent-run starts a real agent)",
+          "labels": [
+            "bug",
+            "documentation",
+            "good first issue",
+            "difficulty: easy",
+            "area: docs",
+            "priority: P2",
+            "dx",
+            "dogfood",
+            "tech: swift",
+            "area: macos",
+            "needs: mac test",
+            "size: S"
+          ],
+          "priority": 2,
+          "author": "odykyi",
+          "created": "2026-12-10"
+        },
+        {
+          "number": 94,
+          "title": "Bun reader /?url= fetches loopback, link-local and metadata hosts (and itself), while fetch_page and search refuse them",
+          "labels": [
+            "bug",
+            "good first issue",
+            "difficulty: easy",
+            "area: backend",
+            "priority: P2",
+            "dogfood",
+            "tech: bun",
+            "reliability",
+            "security",
+            "area: security",
+            "size: S"
+          ],
+          "priority": 2,
+          "author": "odykyi",
+          "created": "2026-12-10"
+        },
+        {
+          "number": 95,
+          "title": "fetch_page and the reader report a 404 or 500 page as a success, and tell the agent a 500 \"probably needs JavaScript\"",
+          "labels": [
+            "bug",
+            "good first issue",
+            "difficulty: easy",
+            "area: backend",
+            "priority: P2",
+            "dogfood",
+            "tech: bun",
+            "journey: agents",
+            "ux-feedback",
+            "reliability",
+            "size: S"
+          ],
+          "priority": 2,
+          "author": "odykyi",
+          "created": "2026-12-10"
+        },
+        {
+          "number": 102,
+          "title": "perf: the Bun reader handles one page at a time: a 2 ms page waits 465 ms behind four large ones, and 32 parallel reads take as long as 32 serial ones",
+          "labels": [
+            "good first issue",
+            "difficulty: medium",
+            "area: backend",
+            "priority: P2",
+            "dogfood",
+            "tech: bun",
+            "performance",
+            "area: perf",
+            "size: M"
+          ],
+          "priority": 2,
+          "author": "odykyi",
+          "created": "2026-12-11"
+        },
+        {
+          "number": 107,
+          "title": "perf: toMarkdown is quadratic on unclosed `<a>` / `<hN>` tags (4000 links = 562 ms vs 1.2 ms)",
+          "labels": [
+            "bug",
+            "good first issue",
+            "difficulty: medium",
+            "area: backend",
+            "priority: P2",
+            "dogfood",
+            "tech: bun",
+            "journey: agents",
+            "performance",
+            "area: perf",
+            "size: M"
+          ],
+          "priority": 2,
+          "author": "odykyi",
+          "created": "2026-12-11"
+        },
+        {
+          "number": 112,
+          "title": "perf: favicons are decoded, re-encoded to PNG and written to disk on the main thread, with no dedupe or negative cache",
+          "labels": [
+            "bug",
+            "good first issue",
+            "difficulty: easy",
+            "priority: P2",
+            "dogfood",
+            "tech: swift",
+            "area: macos",
+            "tech: appkit",
+            "performance",
+            "area: perf",
+            "needs: mac test",
+            "size: S"
+          ],
+          "priority": 2,
+          "author": "odykyi",
+          "created": "2026-12-11"
+        },
+        {
+          "number": 117,
+          "title": "perf: sidebar builds a new RowCell for every row on each reloadSidebar, with no view reuse",
+          "labels": [
+            "bug",
+            "good first issue",
+            "difficulty: medium",
+            "priority: P2",
+            "dogfood",
+            "tech: swift",
+            "area: macos",
+            "tech: appkit",
+            "performance",
+            "area: perf",
+            "needs: mac test",
+            "size: M"
+          ],
+          "priority": 2,
+          "author": "odykyi",
+          "created": "2026-12-11"
+        },
+        {
+          "number": 118,
+          "title": "perf: ⌘K palette rebuilds every item and reloads the whole table on each keystroke",
+          "labels": [
+            "bug",
+            "good first issue",
+            "difficulty: medium",
+            "priority: P2",
+            "dogfood",
+            "tech: swift",
+            "area: macos",
+            "performance",
+            "area: perf",
+            "needs: mac test",
+            "size: M"
+          ],
+          "priority": 2,
+          "author": "odykyi",
+          "created": "2026-12-11"
+        },
+        {
+          "number": 120,
+          "title": "perf: Find bar runs WKWebView.find on every keystroke without a debounce",
+          "labels": [
+            "bug",
+            "good first issue",
+            "difficulty: easy",
+            "priority: P2",
+            "dogfood",
+            "tech: swift",
+            "area: macos",
+            "tech: webkit",
+            "performance",
+            "area: perf",
+            "needs: mac test",
+            "size: S"
+          ],
+          "priority": 2,
+          "author": "odykyi",
+          "created": "2026-12-11"
+        },
+        {
+          "number": 121,
+          "title": "perf: StatusBar.layout() calls fittingSize on four stack views in every layout pass",
+          "labels": [
+            "bug",
+            "good first issue",
+            "difficulty: medium",
+            "priority: P2",
+            "dogfood",
+            "tech: swift",
+            "area: macos",
+            "tech: appkit",
+            "performance",
+            "area: perf",
+            "needs: mac test",
+            "size: M"
+          ],
+          "priority": 2,
+          "author": "odykyi",
+          "created": "2026-12-11"
+        },
+        {
+          "number": 122,
+          "title": "perf: StatusBar.render re-creates SF Symbol images and tooltips on every tracker count change",
+          "labels": [
+            "bug",
+            "good first issue",
+            "difficulty: easy",
+            "priority: P2",
+            "dogfood",
+            "tech: swift",
+            "area: macos",
+            "performance",
+            "area: perf",
+            "needs: mac test",
+            "size: S"
+          ],
+          "priority": 2,
+          "author": "odykyi",
+          "created": "2026-12-11"
+        },
+        {
+          "number": 131,
+          "title": "perf: waitFor({text}) reads document.body.innerText every 50 ms until the timeout",
+          "labels": [
+            "bug",
+            "good first issue",
+            "difficulty: easy",
+            "priority: P2",
+            "dogfood",
+            "tech: swift",
+            "area: macos",
+            "tech: webkit",
+            "journey: agents",
+            "performance",
+            "area: perf",
+            "needs: mac test",
+            "size: S"
+          ],
+          "priority": 2,
+          "author": "odykyi",
+          "created": "2026-12-11"
+        },
+        {
+          "number": 132,
+          "title": "perf: Agent Control tree() builds selectors and names for nodes it drops past the 150-line cap",
+          "labels": [
+            "bug",
+            "good first issue",
+            "difficulty: easy",
+            "priority: P2",
+            "dogfood",
+            "tech: swift",
+            "area: macos",
+            "journey: agents",
+            "performance",
+            "area: perf",
+            "needs: mac test",
+            "size: S"
+          ],
+          "priority": 2,
+          "author": "odykyi",
+          "created": "2026-12-11"
         }
       ]
     },
@@ -2012,7 +2018,7 @@
     {
       "repo": "flisk-sh/gel",
       "branch": "main",
-      "open": 32,
+      "open": 33,
       "taken": 0,
       "hunts": [],
       "queue": [
