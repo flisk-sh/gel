@@ -1,5 +1,22 @@
 # 0041. A page does not link to a search for its own words
 
+Was 0038 for an hour, a number another ADR took at the same time.
+
+Date: 2026-12-23. Status: accepted (the owner asked GEL to find and fix this in every repository, not only in videos).
+
+## Context
+
+On 2026-12-23 `flisk-videos` ran 28,758 times against 197 on a quiet day, and the account ended the day near 95,000 of its 100,000
+Worker requests (flisk-sh/gel#545, ADR 0019). A scraper on rented proxy networks walked one loop: a watch page links to a search for
+the video's title ("More like this"), and that search lists twenty more watch pages. It never runs out of links.
+
+GEL did not see it. `crawl-trap` reads robots.txt, and videos already disallowed `/?` and `/watch`: this scraper ignores robots.txt.
+The fix in flisk-sh/videos#44 was written by hand, as the ones on tools and translate were on Dec 22.
+
+## Decision
+
+1. **A new guard, `crawl-loop`,** reports a link in a Worker's page that leads to the site's own search with words taken from the
+
 Date: 2026-12-23. Status: accepted (the owner asked GEL to find and fix this in every repository, not only in videos).
 
 ## Context
