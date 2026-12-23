@@ -1,0 +1,55 @@
+import { test } from "node:test";
+import assert from "node:assert/strict";
+import { mkdtempSync, writeFileSync, readFileSync, mkdirSync } from "node:fs";
+import { tmpdir } from "node:os";
+import { join } from "node:path";
+import { logsOn, fixWorkerLogs } from "../lib/fix-worker-logs.mjs";
+import { run, parseJsonc } from "../guards/wrangler-observability/index.mjs";
+import { outsideOf } from "../lib/fixers.mjs";
+
+const passes = (f, t) => run({ files: [f], read: () => t }).pass;
+
+test("TOML: a table at the end, every line above it kept", () => {
+  const t = 'name = "w"\nmain = "src/index.ts"\n\n[vars]\nA = "1"\n\n\n';
+  const out = logsOn(t, "wrangler.toml");
+  assert.ok(out.startsWith(t.trimEnd()));
+  assert.match(out, /\n\[observability\.logs\]\nenabled = true\ninvocation_logs = false\n$/);
+  assert.ok(passes("wrangler.toml", out));
+  assert.match(logsOn(out, "wrangler.toml"), /^!/, "a second run changes nothing");
+});
+
+test("JSONC: comments, addresses and a trailing comma survive", () => {
+  const t = '// ours\n{\n  // the name\n  "name": "w", "main": "a.ts",\n  "vars": { "U": "https://x.example/" },\n}\n';
+  const out = logsOn(t, "wrangler.jsonc");
+  assert.deepEqual(parseJsonc(out), { observability: { logs: { enabled: true, invocation_logs: false } }, name: "w", main: "a.ts", vars: { U: "https://x.example/" } });
+  assert.equal(out.replace(/ {2}"observability".*\n/, ""), t);
+  assert.ok(passes("wrangler.jsonc", out));
+});
+
+test("does not start to record every request", () => {
+  assert.match(logsOn('main = "a"\n', "wrangler.toml"), /invocation_logs = false/);
+});
+
+test("leaves for a person: a choice already made, Pages, no code, files it cannot read", () => {
+  for (const [why, f, t] of [
+    [/already says/, "wrangler.toml", 'main = "a"\n[observability]\nenabled = false\n'],
+    [/already says/, "wrangler.toml", 'main = "a"\n# [observability] costs too much\n'],
+    [/Pages/, "wrangler.toml", 'name = "p"\npages_build_output_dir = "dist"\n'],
+    [/no `main`/, "wrangler.toml", 'name = "p"\n[assets]\ndirectory = "dist"\n'],
+    [/not closed/, "wrangler.toml", 'main = "a"\nx = """\n'],
+    [/not JSON/, "wrangler.json", '{ "main": '],
+    [/one key per line/, "wrangler.json", '{ "main": "a" }'],
+    [/Windows/, "wrangler.toml", 'main = "a"\r\n'],
+  ]) assert.match(logsOn(t, f), why, t);
+});
+
+test("on disk: a test's config stays as it is", () => {
+  const root = mkdtempSync(join(tmpdir(), "gel-logs-"));
+  mkdirSync(join(root, "tests/fixtures"), { recursive: true });
+  const t = 'main = "a"\n', files = ["wrangler.toml", "tests/fixtures/wrangler.toml"];
+  for (const f of files) writeFileSync(join(root, f), t);
+  const res = fixWorkerLogs(root, files.map((file) => ({ file, line: 0 })));
+  assert.deepEqual([res.files, res.fixed, res.unresolved.length], [["wrangler.toml"], 1, 1]);
+  assert.equal(readFileSync(join(root, files[1]), "utf8"), t);
+  assert.deepEqual(outsideOf("wrangler-observability", ["web/wrangler.jsonc", "src/a.ts"]), ["src/a.ts"]);
+});

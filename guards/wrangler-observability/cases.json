@@ -62,5 +62,33 @@
     "files": {
       "wrangler.jsonc": "{\n  // Worker config\n  \"name\": \"my-worker\",\n  \"observability\": {\n    \"enabled\": false\n  }\n}\n"
     }
+  },
+  {
+    "name": "logs turned on in the logs table (citable, 2026-12-23)",
+    "label": "good",
+    "files": {
+      "wrangler.toml": "name = \"w\"\n\n[observability.logs]\nenabled = true\ninvocation_logs = true\n"
+    }
+  },
+  {
+    "name": "logs turned on as an inline table",
+    "label": "good",
+    "files": {
+      "wrangler.toml": "name = \"w\"\nobservability = { enabled = true }\n"
+    }
+  },
+  {
+    "name": "wrangler.jsonc with an address in a string and a trailing comma",
+    "label": "good",
+    "files": {
+      "wrangler.jsonc": "{\n  \"vars\": { \"URL\": \"https://x.example/\" },\n  \"observability\": { \"enabled\": true },\n}\n"
+    }
+  },
+  {
+    "name": "only traces are on",
+    "label": "bad",
+    "files": {
+      "wrangler.toml": "name = \"w\"\n[observability.traces]\nenabled = true\n"
+    }
   }
 ]

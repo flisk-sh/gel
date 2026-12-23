@@ -1,49 +1,34 @@
 export const name = "wrangler-observability";
 
-// Fails when wrangler.toml, wrangler.json, or wrangler.jsonc exists and observability.enabled is not true.
+// Fails when wrangler.toml, wrangler.json, or wrangler.jsonc exists and Workers Logs are off: neither `observability.enabled`
+// nor `observability.logs.enabled` (which the first is short for) is true.
 // Offline, reads the config only. Skip repos with no wrangler file.
 
 const WRANGLER_FILE = /(?:^|\/)wrangler\.(?:toml|jsonc?)$/;
 
-function stripJsonComments(text) {
-  // Remove multi-line /* ... */ comments and single-line // comments (not inside strings)
-  return text.replace(/\/\*[\s\S]*?\*\//g, "").replace(/(^|[^\\])\/\/.*$/gm, "$1");
+/** JSONC as JSON: comments and trailing commas go, text inside a string ("https://...") stays. */
+export function parseJsonc(text) {
+  const keep = (m, str) => str ?? "";
+  const plain = text.replace(/("(?:[^"\\]|\\.)*")|\/\/[^\n]*|\/\*[\s\S]*?\*\//g, keep);
+  return JSON.parse(plain.replace(/("(?:[^"\\]|\\.)*")|,(?=\s*[}\]])/g, keep));
 }
 
 function checkWranglerConfig(content, filename) {
   if (filename.endsWith(".toml")) {
-    const lines = content.split("\n");
-    let inObsBlock = false;
-    for (let i = 0; i < lines.length; i++) {
-      const line = lines[i].replace(/#.*$/, "").trim();
-      if (!line) continue;
-      if (/^\[([^\]]+)\]$/.test(line)) {
-        inObsBlock = line === "[observability]";
-        continue;
-      }
-      if (inObsBlock) {
-        const m = line.match(/^enabled\s*=\s*(\w+)/);
-        if (m) {
-          return m[1] === "true";
-        }
-      }
-    }
-    // Also check dotted key: observability.enabled = true
-    for (const l of lines) {
+    let table = "";
+    for (const l of content.split("\n")) {
       const line = l.replace(/#.*$/, "").trim();
-      const m = line.match(/^observability\.enabled\s*=\s*(\w+)/);
-      if (m) {
-        return m[1] === "true";
-      }
+      const head = /^\[+([^\]]+)\]+$/.exec(line);
+      if (head) { table = head[1].trim(); continue; }
+      const on = /^([\w.]+)\s*=\s*true$/.exec(line);
+      if (on && ["observability.enabled", "observability.logs.enabled"].includes(table ? `${table}.${on[1]}` : on[1])) return true;
+      if (!table && /^observability\s*=\s*\{(?:.*[\s,{])?enabled\s*=\s*true\b/.test(line)) return true;
     }
     return false;
   }
-
-  // JSON or JSONC
   try {
-    const cleaned = stripJsonComments(content);
-    const parsed = JSON.parse(cleaned);
-    return parsed?.observability?.enabled === true;
+    const o = parseJsonc(content)?.observability;
+    return o?.enabled === true || o?.logs?.enabled === true;
   } catch {
     return false;
   }
