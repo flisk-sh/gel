@@ -1,46 +1,6 @@
 {
-  "at": "2026-12-23T12:24:43.133Z",
+  "at": "2026-12-23T13:23:23.539Z",
   "red": [
-    {
-      "repo": "flisk-sh/releases",
-      "branch": "main",
-      "private": false,
-      "failing": [
-        "notify"
-      ]
-    },
-    {
-      "repo": "flisk-sh/flisk-auth-queue-email-example",
-      "branch": "main",
-      "private": false,
-      "failing": [
-        "Dependabot"
-      ]
-    },
-    {
-      "repo": "flisk-sh/scoop-bucket",
-      "branch": "main",
-      "private": false,
-      "failing": [
-        "publish"
-      ]
-    },
-    {
-      "repo": "flisk-sh/learn",
-      "branch": "main",
-      "private": false,
-      "failing": [
-        "SonarCloud Code Analysis"
-      ]
-    },
-    {
-      "repo": "flisk-sh/flisk-cli",
-      "branch": "main",
-      "private": false,
-      "failing": [
-        "PR bot (cancelled)"
-      ]
-    },
     {
       "repo": "flisk-sh/connectors",
       "branch": "main",
@@ -63,6 +23,97 @@
       "private": false,
       "failing": [
         "mac (cancelled)"
+      ]
+    },
+    {
+      "repo": "flisk-sh/control",
+      "branch": "main",
+      "private": false,
+      "failing": [
+        "Tests and app build (cancelled)"
+      ]
+    },
+    {
+      "repo": "flisk-sh/releases",
+      "branch": "main",
+      "private": false,
+      "failing": [
+        "notify"
+      ]
+    },
+    {
+      "repo": "flisk-sh/flisk-auth-queue-email-example",
+      "branch": "main",
+      "private": false,
+      "failing": [
+        "Dependabot"
+      ]
+    },
+    {
+      "repo": "flisk-sh/pages",
+      "branch": "main",
+      "private": false,
+      "failing": [
+        "CI passed",
+        "Browser E2E"
+      ]
+    },
+    {
+      "repo": "flisk-sh/live-preview",
+      "branch": "main",
+      "private": false,
+      "failing": [
+        "second-run"
+      ]
+    },
+    {
+      "repo": "flisk-sh/scoop-bucket",
+      "branch": "main",
+      "private": false,
+      "failing": [
+        "publish"
+      ]
+    },
+    {
+      "repo": "flisk-sh/chat",
+      "branch": "main",
+      "private": false,
+      "failing": [
+        "check"
+      ]
+    },
+    {
+      "repo": "flisk-sh/learn",
+      "branch": "main",
+      "private": false,
+      "failing": [
+        "SonarCloud Code Analysis"
+      ]
+    },
+    {
+      "repo": "flisk-sh/grow",
+      "branch": "main",
+      "private": false,
+      "failing": [
+        "deploy / Deploy",
+        "test"
+      ]
+    },
+    {
+      "repo": "flisk-sh/flisk-cli",
+      "branch": "main",
+      "private": false,
+      "failing": [
+        "PR bot (cancelled)"
+      ]
+    },
+    {
+      "repo": "flisk-sh/founder",
+      "branch": "main",
+      "private": false,
+      "failing": [
+        "deploy / Deploy",
+        "check"
       ]
     }
   ],
@@ -112,7 +163,8 @@
     "flisk-sh/pages": {
       "since": "2026-12-23T07:58:42.556Z",
       "failing": [
-        "Dependabot"
+        "CI passed",
+        "Browser E2E"
       ]
     },
     "flisk-sh/flisk-marketplaces": {
@@ -222,13 +274,10 @@
       "pr": "https://github.com/flisk-sh/secrets/pull/139"
     },
     "flisk-sh/chat": {
-      "since": "2026-12-22T14:39:32.467Z",
+      "since": "2026-12-23T13:23:23.539Z",
       "failing": [
-        "test",
         "check"
-      ],
-      "fixedAt": "2026-12-22T16:16:52.135Z",
-      "pr": "https://github.com/flisk-sh/chat/pull/1118"
+      ]
     },
     "flisk-sh/md2html": {
       "since": "2026-12-21T01:08:46.531Z",
@@ -239,13 +288,11 @@
       "pr": "https://github.com/flisk-sh/md2html/pull/39"
     },
     "flisk-sh/founder": {
-      "since": "2026-12-21T01:08:46.531Z",
+      "since": "2026-12-23T13:23:23.539Z",
       "failing": [
-        "deploy",
+        "deploy / Deploy",
         "check"
-      ],
-      "fixedAt": "2026-12-21T07:28:35.463Z",
-      "pr": "https://github.com/flisk-sh/founder/pull/174"
+      ]
     },
     "flisk-sh/studio": {
       "since": "2026-12-21T16:24:23.446Z",
@@ -316,12 +363,10 @@
       "pr": "https://github.com/flisk-sh/website/pull/352"
     },
     "flisk-sh/live-preview": {
-      "since": "2026-12-21T23:51:26.893Z",
+      "since": "2026-12-23T13:23:23.539Z",
       "failing": [
-        "first-run"
-      ],
-      "fixedAt": "2026-12-22T01:04:54.544Z",
-      "pr": "https://github.com/flisk-sh/live-preview/pull/36"
+        "second-run"
+      ]
     },
     "flisk-sh/maps": {
       "since": "2026-12-23T07:58:42.556Z",
@@ -392,6 +437,13 @@
       "since": "2026-12-23T01:50:43.521Z",
       "failing": [
         "mac (cancelled)"
+      ]
+    },
+    "flisk-sh/grow": {
+      "since": "2026-12-23T13:23:23.539Z",
+      "failing": [
+        "deploy / Deploy",
+        "test"
       ]
     }
   }
