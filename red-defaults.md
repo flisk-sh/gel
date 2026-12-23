@@ -1,11 +1,12 @@
-# Red default branches (2026-12-23 20:23 UTC)
+# Red default branches (2026-12-23 21:23 UTC)
 
-32 fixed, 16 still red.
+33 fixed, 15 still red.
 
 ## Fixed
 
 | Repository | Was failing | Red since | Fixed | Pull request |
 |---|---|---|---|---|
+| flisk-sh/traces | gel / GEL guards | 2026-12-23 19:30 | 2026-12-23 21:23 | https://github.com/flisk-sh/traces/pull/80 |
 | flisk-sh/releases | notify | 2026-12-23 00:32 | 2026-12-23 20:23 | https://github.com/flisk-sh/releases/pull/22 |
 | flisk-sh/homebrew-tap | test (macos-latest) (cancelled) | 2026-12-23 18:41 | 2026-12-23 20:23 | https://github.com/flisk-sh/homebrew-tap/pull/11 |
 | flisk-sh/flisk-auth-queue-email-example | Dependabot | 2026-12-23 00:32 | 2026-12-23 20:23 | https://github.com/flisk-sh/flisk-auth-queue-email-example/pull/23 |
@@ -44,8 +45,8 @@
 | Repository | Failing | Red since |
 |---|---|---|
 | flisk-sh/scoop-bucket | publish | 2026-12-21 20:42 |
-| flisk-sh/learn | SonarCloud Code Analysis, gel / GEL guards | 2026-12-22 11:23 |
-| flisk-sh/gel | watch (cancelled), SonarCloud Code Analysis | 2026-12-22 13:41 |
+| flisk-sh/learn | SonarCloud Code Analysis | 2026-12-22 11:23 |
+| flisk-sh/gel | watch (cancelled) | 2026-12-22 13:41 |
 | flisk-sh/connectors | SonarCloud Code Analysis | 2026-12-23 00:32 |
 | flisk-sh/code | mac (cancelled) | 2026-12-23 01:35 |
 | flisk-sh/control | Tests and app build (cancelled) | 2026-12-23 01:35 |
@@ -53,7 +54,6 @@
 | flisk-sh/live-preview | first-run | 2026-12-23 13:23 |
 | flisk-sh/run-my-agents | release-gate / Release gate, Mac app compiles (cancelled) | 2026-12-23 14:44 |
 | flisk-sh/fliskos | deploy / Deploy, release-gate / Release gate | 2026-12-23 18:41 |
-| flisk-sh/traces | gel / GEL guards | 2026-12-23 19:30 |
 | flisk-sh/flisk-demo-animation | deploy | 2026-12-23 19:30 |
 | flisk-sh/account | test, deploy / Deploy | 2026-12-23 19:30 |
 | flisk-sh/flisk-cli | PR bot (cancelled) | 2026-12-23 20:23 |
