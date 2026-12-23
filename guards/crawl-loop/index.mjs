@@ -1,5 +1,5 @@
 // No node imports here: this file also runs in a browser. `read(file)` returns file text or null.
-// crawl-loop (ADR 0038): a Worker's page links to its own search with words taken from the page, for example a video page with
+// crawl-loop (ADR 0041): a Worker's page links to its own search with words taken from the page, for example a video page with
 // "More like this" -> /?q=<the title>. That search lists more pages, each with the same link, so a crawler that follows links
 // never runs out, and every step runs the Worker. robots.txt does not help: the scraper that walked videos.flisk.si on
 // 2026-12-23 ignored it (28,758 Worker requests that day against 197 on a quiet one). A form button leads a person to the same
