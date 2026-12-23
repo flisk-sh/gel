@@ -121,6 +121,10 @@ The north star of the software factory: **human touch points per merged PR** (lo
 
 `.github/workflows/bump-pins.yml` moves the GEL pin in every flisk-sh repo to the newest green `main` commit: in `gel.yml` and, where the repo has them, in the `gel-fix.yml` and `endowment.yml` callers. It runs every 6 hours (waiting for gel's own selftest and GEL checks first), not on every push, so merges are batched. It opens one PR per repo on `gel/bump-pin` and turns on squash auto-merge, so the pin lands once the repo's required checks pass. Under `"mode": "block"`, guards new to a repo are listed as `"report"` so a bump never turns CI red by itself. Kill switch: the repository variable `GEL_PAUSE`. Details and manual runs: [AGENTS.md](../AGENTS.md).
 
+## Morning list
+
+`.github/workflows/needs-you.yml` runs each morning and rewrites one issue in this repository, "Needs you: the morning list" ([ADR 0034](adr/0034-what-waits-for-the-owner-is-one-issue.md)): our draft and held pull requests, issues labelled for the owner, contributors' pull requests that are ready for review, and GEL's open alarms with the same alarm in many repositories as one line. It reads public repositories only and closes the issue when nothing is left. Dry run: `node scripts/needs-you.mjs`.
+
 ## Nightly meta-eval
 
 `.github/workflows/meta-eval.yml` runs every night: the selftest (recall and precision per guard), then the bench, then `docs/bench/check.mjs`, which fails if any guard catches fewer planted defects or raises more findings on clean repos than `docs/bench/baseline.json`. Changing the baseline is lane C.
