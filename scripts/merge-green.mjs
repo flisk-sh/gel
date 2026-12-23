@@ -3,6 +3,7 @@
 // click merge. Dry run unless --apply. Stays while a pull request's checks run, up to --wait minutes.
 // The rules are lib/merge-green.mjs. Why a job and not `gh pr merge --auto`: docs/adr/0006. Pin bumps: docs/adr/0014.
 import { verdict, requiredOnly, requiredChecks, newest, backlogStep, capped, readStatuses, retryDue, cannotPass, RETRY, ORG_PREFIX, SINCE, BACKLOG, DEPENDABOT } from "../lib/merge-green.mjs";
+import { contributorVerdict, approvals, CONTRIBUTOR_EXCLUDED, CONTRIBUTORS_PER_RUN } from "../lib/merge-contributor.mjs";
 import { orgGh } from "../lib/org-pr.mjs";
 
 const argv = process.argv.slice(2);
@@ -97,4 +98,77 @@ async function pass() {
   return waiting;
 }
 
+// Pull requests from forks that someone with write access approved (lib/merge-contributor.mjs, docs/adr/0032). One pass,
+// after ours: an approved one that still waits for checks is taken up by the next run. A merge commit, never a squash.
+const APPROVED_FORKS = `query($q: String!, $after: String) { search(query: $q, type: ISSUE, first: 100, after: $after) {
+  pageInfo { hasNextPage endCursor }
+  nodes { ... on PullRequest { number isCrossRepository repository { name } reviews(states: APPROVED) { totalCount } } } } }`;
+function approvedForks() {
+  const found = [];
+  let after = null;
+  do {
+    const page = JSON.parse(gh("api", "graphql", "-f", `query=${APPROVED_FORKS}`, "-f", `q=org:${org} is:pr is:open draft:false archived:false sort:created-asc`, ...(after ? ["-f", `after=${after}`] : []))).data.search;
+    found.push(...page.nodes.filter((p) => p.isCrossRepository && p.reviews.totalCount > 0));
+    after = page.pageInfo.hasNextPage ? page.pageInfo.endCursor : null;
+  } while (after);
+  return found;
+}
+const all = (path) => JSON.parse(gh("api", "--paginate", "--slurp", path)).flat();
+
+// Everything the verdict on one fork pull request rests on, read fresh.
+async function judgeFork(name, number) {
+  const repo = `${org}/${name}`;
+  const pr = api(`repos/${repo}/pulls/${number}`);
+  const head = pr.head.sha;
+  const base = baseOf(repo);
+  const reviews = all(`repos/${repo}/pulls/${number}/reviews?per_page=100`);
+  const permissions = Object.fromEntries(approvals(reviews, head, pr.user?.login).map((r) => [r.user.login, api(`repos/${repo}/collaborators/${encodeURIComponent(r.user.login)}/permission`).permission]));
+  const checks = api(`repos/${repo}/commits/${head}/check-runs?per_page=100`);
+  if (checks.total_count > checks.check_runs.length) return { verdict: "skip", why: "more than 100 check runs", head };
+  const readStatus = () => api(`repos/${repo}/commits/${head}/status?per_page=100`);
+  // unlike our own pull requests, unreadable statuses are not taken as none: this one fails and stays open
+  const { statuses } = readStatuses(readStatus, process.env.STATUS_TOKEN && (() => withToken(process.env.STATUS_TOKEN, readStatus)));
+  return {
+    head,
+    ...contributorVerdict({
+      pr, repo: name, base, reviews, permissions, statuses,
+      files: all(`repos/${repo}/pulls/${number}/files?per_page=100`),
+      timeline: all(`repos/${repo}/issues/${number}/timeline?per_page=100`),
+      workflows: api(`repos/${repo}/actions/runs?head_sha=${head}&per_page=100`),
+      runs: await withoutImpossible(repo, checks.check_runs),
+      required: requiredChecks(() => api(`repos/${repo}/rules/branches/${base}`)),
+    }),
+  };
+}
+
+async function contributorPass() {
+  if (["1", "true", "on", "yes"].includes(String(process.env.GEL_CONTRIBUTORS_PAUSE ?? "").toLowerCase())) { console.log("GEL_CONTRIBUTORS_PAUSE is set: contributor pull requests are left alone"); return; }
+  // each merge deploys: one per repository and a few in all per run, so a bad one is easy to find
+  const merged = new Set();
+  for (const { number, repository: { name } } of approvedForks()) {
+    const repo = `${org}/${name}`;
+    const url = `https://github.com/${repo}/pull/${number}`;
+    if ((only && !only.includes(name)) || CONTRIBUTOR_EXCLUDED.includes(name)) continue;
+    try {
+      let v = await judgeFork(name, number);
+      if (v.verdict === "merge") {
+        const red = redBase(repo);
+        if (merged.has(repo) || merged.size >= CONTRIBUTORS_PER_RUN) Object.assign(v, { verdict: "hold", why: "its repository or this run already had its contributor merge" });
+        else if (red.length) Object.assign(v, { verdict: "hold", why: `the default branch fails ${red.join(", ")}` });
+      }
+      console.log(`${v.verdict.padEnd(5)} ${url} contributor: ${v.why}`);
+      if (v.verdict !== "merge") continue;
+      // reading it all took a while: a new review, a hold label or another base since then must count
+      const again = await judgeFork(name, number);
+      if (again.verdict !== "merge" || again.head !== v.head) { console.log(`hold  ${url} contributor: changed while it was read: ${again.why}`); continue; }
+      merged.add(repo);
+      // --match-head-commit: merge exactly the commit that was approved and checked.
+      if (apply) gh("pr", "merge", url, "--merge", "--match-head-commit", v.head);
+    } catch (e) {
+      console.log(`fail  ${url} ${firstLine(e)}`);
+    }
+  }
+}
+
 while ((await pass()) && Date.now() < deadline) await new Promise((r) => setTimeout(r, 60_000));
+try { await contributorPass(); } catch (e) { console.log(`fail  contributor pull requests: ${firstLine(e)}`); }
