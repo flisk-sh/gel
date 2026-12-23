@@ -1,4 +1,4 @@
-# Red default branches (2026-12-23 21:23 UTC)
+# Red default branches (2026-12-23 21:40 UTC)
 
 33 fixed, 15 still red.
 
@@ -53,7 +53,7 @@
 | flisk-sh/browser | mac (cancelled) | 2026-12-23 01:50 |
 | flisk-sh/live-preview | first-run | 2026-12-23 13:23 |
 | flisk-sh/run-my-agents | release-gate / Release gate, Mac app compiles (cancelled) | 2026-12-23 14:44 |
-| flisk-sh/fliskos | deploy / Deploy, release-gate / Release gate | 2026-12-23 18:41 |
+| flisk-sh/fliskos | deploy / Deploy | 2026-12-23 18:41 |
 | flisk-sh/flisk-demo-animation | deploy | 2026-12-23 19:30 |
 | flisk-sh/account | test, deploy / Deploy | 2026-12-23 19:30 |
 | flisk-sh/flisk-cli | PR bot (cancelled) | 2026-12-23 20:23 |
