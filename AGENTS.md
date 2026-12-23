@@ -108,7 +108,7 @@ It also merges the org job's pull requests (`ORG_JOBS` in `lib/merge-green.mjs`)
 
 ## Do not fix scanner comments on agent pull requests by hand
 
-Before each merge pass, `Merge green agent PRs` runs `scripts/pr-findings.mjs` (rules in `lib/pr-findings.mjs`, [ADR 0029](docs/adr/0029-findings-on-a-pull-request-are-fixed-where-the-scanner-points.md)): where SonarCloud or CodeQL commented on a line an open `claude/*` pull request adds and a line rewriter can prove the fix, it pushes one `[gel-findings]` commit to the branch. Where `GEL guards` failed and the repository has no `gel-fix.yml`, it runs that workflow's fixers (those that may merge unread) and pushes one `[gel-fix]` commit. Pull before you push. To see what it would do on one pull request:
+Before each merge pass, `Merge green agent PRs` runs `scripts/pr-findings.mjs` (rules in `lib/pr-findings.mjs`, [ADR 0029](docs/adr/0029-findings-on-a-pull-request-are-fixed-where-the-scanner-points.md)): where SonarCloud or CodeQL commented on a line an open `claude/*` pull request adds and a line rewriter can prove the fix, it pushes one `[gel-findings]` commit to the branch. Where `GEL guards` failed and the repository has no `gel-fix.yml`, it runs that workflow's fixers (those that may merge unread) and pushes one `[gel-fix]` commit. Where the `SonarCloud` check failed although its quality gate passed and no SonarCloud alert is open, it adds one empty commit so the check is computed again. Pull before you push. To see what it would do on one pull request:
 
 ```bash
 node scripts/pr-findings.mjs --pr learn#166          # dry run, merged pull requests too
