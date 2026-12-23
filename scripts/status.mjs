@@ -1,5 +1,5 @@
 #!/usr/bin/env node
-// Writes status.md and status.json: every GEL job, batched or not, and what it did (lib/status.mjs, docs/adr/0036).
+// Writes status.md and status.json: every GEL job, batched or not, and what it did (lib/status.mjs, docs/adr/0037).
 //   node scripts/status.mjs [--org flisk-sh] [--days 7] [--out .]
 // Reads only. .github/workflows/fix-report.yml publishes both files on the `fix-report` branch.
 import { execFile } from "node:child_process";
