@@ -260,6 +260,8 @@ export function collectFacts(files, read) {
   // Hosts a Content-Security-Policy lets the page send data to (connect-src), e.g. where an analytics script reports.
   for (const m of all.matchAll(/\bconnect-src\b([^;"`\n]*)/g)) for (const h of m[1].matchAll(/https?:\/\/([a-z0-9.-]+\.[a-z]{2,})/gi)) hosts.push(h[1].toLowerCase());
   const thirdParty = uniq(hosts.filter((h) => !NOISE_HOSTS.test(h)));
+  // Flisk Sans (flisk-themes ADR 0001): the stylesheet is on flisk.si, the font files come from GitHub, which sees the visitor's address.
+  const fliskSans = /\bflisk\.si\/assets\/fonts\/flisk-sans\.css/.test(all);
   const scripts = uniq([...all.matchAll(/<script\b[^>]*\bsrc\s*=\s*["'](https?:\/\/[a-z0-9.-]+\.[a-z]{2,}[^"'\s]*)/gi)].map((m) => m[1].replace(/^https?:\/\//, "")));
 
   const signIn = /login\.flisk\.si/.test(all) ? { host: "login.flisk.si", github: /github/i.test(all) || sql.some((f) => /github/i.test(read(f) ?? "")) } : /github\.com\/login\/oauth/.test(all) ? { host: "github.com", github: true } : null;
@@ -268,7 +270,7 @@ export function collectFacts(files, read) {
   for (const m of all.matchAll(/(?:^|[\s"'`>*/#])([A-Z][^.\n"'`{};=<>]{0,110}\bpublic\b[^.\n"'`{};=<>]{0,90})\./g)) if (/\b(events?|board|record|log|jobs?|profiles?|pages?)\b/i.test(m[1]) && !/\b(HTTP|GET|POST|class|interface|export)\b/.test(m[1])) said.push(`${m[1].trim()}.`);
   const publicText = uniq(said).slice(0, 4);
 
-  return { tables, bindings, browserStorage, cookies, lifetimes: cookies.length ? lifetimes : [], thirdParty, scripts, signIn, publicText };
+  return { tables, bindings, browserStorage, cookies, lifetimes: cookies.length ? lifetimes : [], thirdParty, scripts, signIn, publicText, ...(fliskSans ? { fliskSans } : {}) };
 }
 export const factsHash = (facts) => hash(JSON.stringify(facts));
 export const MARKER = /<!--\s*gel:privacy facts=([0-9a-f]{8})\s*-->/;
