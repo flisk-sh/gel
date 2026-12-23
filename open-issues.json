@@ -1,5 +1,5 @@
 {
-  "at": "2026-12-22T23:09:41.456Z",
+  "at": "2026-12-23T01:07:00.733Z",
   "repos": [
     {
       "repo": "flisk-sh/code",
@@ -2012,7 +2012,7 @@
     {
       "repo": "flisk-sh/gel",
       "branch": "main",
-      "open": 31,
+      "open": 30,
       "taken": 0,
       "hunts": [],
       "queue": [
@@ -7840,6 +7840,42 @@
         {
           "number": 1,
           "title": "chore(repo): flisk-sh/awesome-model-training has no GitHub topics, so it cannot be found in search",
+          "labels": [
+            "documentation",
+            "enhancement",
+            "good first issue",
+            "help wanted",
+            "json-output",
+            "cli",
+            "starters",
+            "developer-experience",
+            "tests",
+            "chore",
+            "area: runtime",
+            "difficulty: easy",
+            "priority: P3",
+            "hygiene",
+            "automation",
+            "agents",
+            "consistency",
+            "dependencies"
+          ],
+          "priority": 3,
+          "author": "odykyi",
+          "created": "2026-11-15"
+        }
+      ]
+    },
+    {
+      "repo": "flisk-sh/flisk-themes",
+      "branch": "main",
+      "open": 1,
+      "taken": 0,
+      "hunts": [],
+      "queue": [
+        {
+          "number": 2,
+          "title": "chore(repo): flisk-themes has no topics and no homepage URL, so it cannot be found by topic search",
           "labels": [
             "documentation",
             "enhancement",
