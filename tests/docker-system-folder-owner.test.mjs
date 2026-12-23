@@ -38,6 +38,14 @@ test("regenerated Dockerfiles that add a finding are named, better or equal ones
   assert.deepEqual(addedFindings([{ path, content: root }], () => root), []);
 });
 
+test("crafted input is read at once, not by backtracking", () => {
+  const started = Date.now();
+  hitsFor("Dockerfile", 'FROM a\nRUN echo "$' + "00$".repeat(5000) + "\nUSER b\n");
+  hitsFor("Dockerfile", file("COPY --chown=a x " + '"'.repeat(20000) + "y"));
+  rootOwnedCopy("COPY --chown=a " + " x".repeat(20000) + " ".repeat(20000) + "/etc/a");
+  assert.ok(Date.now() - started < 2000);
+});
+
 test("an echo that prints the words of an install is not an install", () => {
   const hits = (run) => hitsFor("Dockerfile", `FROM a\nRUN ${run}\nUSER b\n`).map((h) => /\((S\d+)\)/.exec(h.message)[1]);
   assert.deepEqual(hits('echo "bun install stalled or failed, retry $n of 2"; done'), []);

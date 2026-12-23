@@ -19,7 +19,22 @@ const SYSTEM_DIR = /^\/(?:etc|(?:usr\/(?:local\/)?)?(?:s?bin|lib|share))\//;
 export function systemOwner(rest) {
   const owner = /(?:^|\s)--chown=([^\s:]+)/.exec(rest)?.[1];
   if (!owner || /^(?:root|0)$/.test(owner)) return null;
-  return SYSTEM_DIR.test(rest.trim().split(/\s+/).pop().replace(/["'\]]+$/, "").replace(/^["']/, "")) ? owner : null;
+  // the last word is the target; the exec form `["a", "/etc/a"]` leaves quotes and a bracket around it
+  let target = rest.trim().split(/\s+/).pop();
+  while (target && `"']`.includes(target.at(-1))) target = target.slice(0, -1);
+  if (target.startsWith('"') || target.startsWith("'")) target = target.slice(1);
+  return SYSTEM_DIR.test(target) ? owner : null;
+}
+
+// `echo "bun install stalled, retry"` only prints the words. Read with string checks: a pattern for this backtracks.
+function onlyPrints(cmd) {
+  const t = cmd.trim();
+  if (!/^(?:echo|printf)\s/.test(t)) return false;
+  const arg = t.slice(t.search(/\s/)).trim();
+  const quote = arg[0];
+  if (arg.length < 2 || (quote !== '"' && quote !== "'") || arg.at(-1) !== quote) return false;
+  const inner = arg.slice(1, -1);
+  return !inner.includes(quote) && (quote === "'" || !(inner.includes("`") || inner.includes("$(")));
 }
 
 // Instructions with `\` continuations joined, each with its first line number.
@@ -49,8 +64,7 @@ export function hitsFor(file, text) {
     if (kw === "FROM") { from = { line, image: rest }; user = null; }
     if (kw === "USER") user = rest.trim();
     if (kw === "RUN") {
-      // `echo "bun install stalled, retry"` only prints the words
-      const cmds = rest.split(/&&|;|\|\|/).filter((c) => !/^\s*(?:echo|printf)\s+(?:"[^"$`]*(?:\$\w+[^"$`]*)*"|'[^']*')\s*$/.test(c));
+      const cmds = rest.split(/&&|;|\|\|/).filter((c) => !onlyPrints(c));
       for (const cmd of cmds) if (INSTALL.test(cmd) && !/--ignore-scripts/.test(cmd)) out.push({ file, line, message: `install runs dependency scripts, add --ignore-scripts (S6505): ${cmd.trim().slice(0, 80)}` });
       for (const cmd of cmds) if (INSTALL.test(cmd) && !FROZEN.test(cmd) && !ADDS.test(cmd)) out.push({ file, line, message: `install without a frozen lockfile, use npm ci or --frozen-lockfile (S8543): ${cmd.trim().slice(0, 80)}` });
       // `npx --yes` installs the package on demand and runs its lifecycle scripts, pinned or not (S6505)
