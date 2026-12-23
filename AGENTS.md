@@ -195,6 +195,18 @@ The same `Open issues` run (`scripts/open-prs.mjs`, `lib/open-prs.mjs`) also wri
 
 The `Red default branches` workflow (hourly; `scripts/red-defaults.mjs`, `lib/red-defaults.mjs`) lists every repository whose default branch GitHub shows red (failed, timed out or cancelled check runs, failed commit statuses) on the `red-defaults` branch, and the cloud tasks "Flisk: fix red default branches" (four shards) open the fixes. A repository whose checks are still running is not counted as fixed. A repository is left to an open pull request only when that one repairs its CI (a `claude/` branch titled `fix(ci)` or named `…-fix-main…`); an ordinary bug fix does not hold it back. `red-defaults.md` there also names what no code change can clear: jobs GitHub does not start because of billing, and SonarCloud on private repositories. The list is turned by 8 every hour so a repository the fixer cannot fix does not starve the others.
 
+## Do not check by hand whether a site works
+
+The `Site watch` workflow (`.github/workflows/site-watch.yml`, `scripts/site-watch.mjs`, rules in `lib/site-watch.mjs`, [ADR 0026](docs/adr/0026-gel-opens-every-live-site-in-a-browser.md)) runs every 6 hours. It opens each live site in Chrome and finds what a `200` hides: a script that throws or does not parse, a script or stylesheet that is gone, an empty page. The result is `site-watch.json` on the `site-watch` branch; `Red default branches` adds it to its list, so the cloud fixers repair the repository that serves the faulty file.
+
+- A site is a custom domain in a Wrangler config or a repository homepage under flisk.si or flisk.sh. Nobody registers one.
+- A problem needs two looks in a row. A site paused on purpose answers `503` with `Retry-After` and is left alone.
+- `could not be judged` means Cloudflare challenged the runner: the site is not watched. The run log names it.
+
+```bash
+gh workflow run "Site watch" -R flisk-sh/gel -f dry_run=true   # report only
+```
+
 ## The account's Workers requests are watched every hour
 
 The `Workers quota watch` workflow (`.github/workflows/quota-watch.yml`, `scripts/quota-watch.mjs`, rules in `lib/quota-watch.mjs`) keeps one issue open here while the Cloudflare account is heading for its 100,000 free requests a day, one Worker jumps, or a connector list does not answer 200. It closes itself. The issue lists the fixes in the order to try them; the plan and the target are in [ADR 0019](docs/adr/0019-the-account-stays-under-the-workers-limit.md). Do not start with a firewall rule.

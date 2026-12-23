@@ -1,0 +1,101 @@
+import { test } from "node:test";
+import assert from "node:assert/strict";
+import { brokenSites, byRepo, judge, visit } from "../lib/site-watch.mjs";
+import { siteUrl, siteUrls } from "../lib/safe-deploy.mjs";
+
+const URL_ = "https://games.flisk.si/";
+const page = (over = {}) => ({ method: "Network.responseReceived", params: { type: "Document", response: { url: URL_, status: 200, mimeType: "text/html", headers: {}, ...over } } });
+const thrown = (url, description) => ({ method: "Runtime.exceptionThrown", params: { exceptionDetails: { url, lineNumber: 224, text: "Uncaught", exception: { description } } } });
+const drawn = { empty: false, links: [] };
+const bad = [page(), thrown(`${URL_}app.js`, "SyntaxError: Unexpected token ')'")];
+
+test("a script that does not parse and an empty page are found although everything answers 200", () => {
+  const r = judge({ url: URL_, events: bad, seen: { empty: true } });
+  assert.equal(r.state, "broken");
+  assert.match(r.problems[0].text, /SyntaxError: Unexpected token '\)' \(\/app\.js:225\)/);
+  assert.match(r.problems[1].text, /the page is empty/);
+});
+
+test("a page that draws and throws nothing works", () => {
+  assert.deepEqual(judge({ url: URL_, events: [page()], seen: drawn }), { state: "ok", problems: [] });
+});
+
+test("a third party's script error is not ours; one from a shared Flisk host is", () => {
+  const events = [page(), thrown("https://cdn.example/x.js", "Error: x"), thrown("https://flisk.si/assets/bar.js", "TypeError: y")];
+  assert.equal(judge({ url: URL_, events: events.slice(0, 2), seen: drawn }).state, "ok");
+  assert.equal(judge({ url: URL_, events, seen: drawn }, (h) => h.endsWith("flisk.si")).problems[0].host, "flisk.si");
+});
+
+test("a missing script of the site is found; one this watch blocks is not", () => {
+  const missing = { method: "Network.responseReceived", params: { type: "Script", response: { url: `${URL_}gone.js`, status: 404 } } };
+  const sent = { method: "Network.requestWillBeSent", params: { requestId: "1", request: { url: `${URL_}a.js` } } };
+  const failed = (over) => ({ method: "Network.loadingFailed", params: { requestId: "1", type: "Script", errorText: "net::ERR_FAILED", ...over } });
+  assert.match(judge({ url: URL_, events: [page(), missing], seen: drawn }).problems[0].text, /\/gone\.js answers 404/);
+  assert.match(judge({ url: URL_, events: [page(), sent, failed({ blockedReason: "csp" })], seen: drawn }).problems[0].text, /\/a\.js did not load: csp/);
+  assert.equal(judge({ url: URL_, events: [page(), sent, failed({ blockedReason: "inspector" })], seen: drawn }).state, "ok");
+});
+
+test("a server error is broken; an announced pause, a sign-in wall and an API are not", () => {
+  const state = (over) => judge({ url: URL_, events: [page(over)], seen: { empty: true } }).state;
+  assert.equal(state({ status: 503 }), "broken");
+  assert.equal(state({ status: 503, headers: { "Retry-After": "3600" } }), "skipped");
+  assert.equal(state({ status: 401 }), "skipped");
+  assert.equal(state({ mimeType: "application/json" }), "skipped");
+});
+
+test("a page Cloudflare does not let us see is unknown, never broken", () => {
+  assert.equal(judge({ url: URL_, events: [page({ status: 403, headers: { "cf-mitigated": "challenge" } })], seen: { empty: true } }).state, "unknown");
+  assert.equal(judge({ url: URL_, events: [], seen: drawn }).state, "unknown");
+});
+
+// Each look is one entry: the events Chrome sent, and what the page showed.
+const browserOf = (looks) => {
+  const events = [];
+  let n = 0;
+  const open = async () => {
+    const { events: sent, seen, fail } = looks[n];
+    const sessionId = `s${n++}`;
+    if (fail) throw new Error(fail);
+    events.push(...sent.map((e) => ({ ...e, sessionId })));
+    return { sessionId, evaluate: async () => { if (seen instanceof Error) throw seen; return seen; }, close: async () => {} };
+  };
+  return { browser: { events }, open, looks: () => n };
+};
+
+test("a problem counts only when the second look sees it too", async () => {
+  const once = browserOf([{ events: bad, seen: { empty: true } }, { events: [page()], seen: drawn }]);
+  assert.equal((await visit(once.browser, URL_, undefined, { open: once.open })).state, "ok");
+  const twice = browserOf([{ events: bad, seen: { empty: true } }, { events: bad, seen: { empty: true } }]);
+  assert.equal((await visit(twice.browser, URL_, undefined, { open: twice.open })).problems.length, 2);
+  const fine = browserOf([{ events: [page()], seen: drawn }]);
+  await visit(fine.browser, URL_, undefined, { open: fine.open });
+  assert.equal(fine.looks(), 1);
+});
+
+test("a look that fails by itself does not make a site broken; a site that does not open is", async () => {
+  const odd = browserOf([{ events: [page()], seen: new Error("Uncaught") }]);
+  assert.equal((await visit(odd.browser, URL_, undefined, { open: odd.open })).state, "ok");
+  const down = browserOf([{ fail: "net::ERR_NAME_NOT_RESOLVED" }, { fail: "net::ERR_NAME_NOT_RESOLVED" }]);
+  assert.match((await visit(down.browser, URL_, undefined, { open: down.open })).problems[0].text, /does not open/);
+});
+
+test("a problem goes to the repository that serves the faulty host", () => {
+  const repoOf = (h) => ({ "games.flisk.si": "o/games", "flisk.si": "o/flisk.si" })[h];
+  const visits = [{ url: URL_, problems: [{ host: "games.flisk.si", text: "a" }, { host: "flisk.si", text: "b" }] }];
+  assert.deepEqual(byRepo(visits, repoOf), { "o/games": [`Live site ${URL_}: a`], "o/flisk.si": [`Live site ${URL_}: b`] });
+});
+
+test("a list older than a day, or an unreadable one, reports nothing", () => {
+  const now = Date.parse("2026-12-23T12:00:00Z");
+  const json = (at) => JSON.stringify({ at, repos: { "o/a": ["x"] } });
+  assert.deepEqual(brokenSites(json("2026-12-23T06:00:00Z"), now), { "o/a": ["x"] });
+  assert.deepEqual(brokenSites(json("2026-12-21T06:00:00Z"), now), {});
+  assert.deepEqual(brokenSites("", now), {});
+});
+
+test("every custom domain of a config is read, and siteUrl still gives the first", () => {
+  const config = 'routes = [{ pattern = "a.flisk.si", custom_domain = true }, { pattern = "b.flisk.si", custom_domain = true }]';
+  assert.deepEqual(siteUrls(config), ["https://a.flisk.si", "https://b.flisk.si"]);
+  assert.equal(siteUrl(config), "https://a.flisk.si");
+  assert.equal(siteUrl("name = 'x'"), null);
+});

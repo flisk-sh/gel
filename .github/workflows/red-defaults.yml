@@ -35,7 +35,8 @@ jobs:
           GEL_PAUSE: ${{ vars.GEL_PAUSE }}
         run: |
           gh api "repos/${{ github.repository }}/contents/red-defaults.json?ref=red-defaults" --jq .content 2>/dev/null | base64 -d > previous.json || true
-          node scripts/red-defaults.mjs --previous previous.json --report red-defaults.md > red-defaults.json
+          gh api "repos/${{ github.repository }}/contents/site-watch.json?ref=site-watch" --jq .content 2>/dev/null | base64 -d > site-watch.json || true
+          node scripts/red-defaults.mjs --previous previous.json --sites site-watch.json --report red-defaults.md > red-defaults.json
           cat red-defaults.md >> "$GITHUB_STEP_SUMMARY"
       - name: Publish on the red-defaults branch
         env:
