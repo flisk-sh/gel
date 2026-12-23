@@ -10,7 +10,7 @@ const argv = process.argv.slice(2);
 const { opt, gh, api, post, firstLine, apply, signoff, org, only } = orgGh(argv, () => Infinity);
 const author = opt("author") ?? "odykyi";
 const deadline = Date.now() + Number(opt("wait") ?? 0) * 60_000;
-const FIELDS = "url,createdAt,isDraft,labels,isCrossRepository,headRefName,headRefOid,baseRefName,reviewDecision,mergeable,commits,state,author,title,body,files";
+const FIELDS = "url,createdAt,isDraft,labels,isCrossRepository,headRefName,headRefOid,baseRefName,reviewDecision,reviews,mergeable,commits,state,author,title,body,files";
 // each merge deploys: one Dependabot merge per repo and ten in all per run, so a bad one is easy to find
 const bumped = new Set();
 const MAX_BUMPS = 10;

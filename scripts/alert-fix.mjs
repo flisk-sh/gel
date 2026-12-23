@@ -38,7 +38,7 @@ for (const a of alerts.filter((x) => sharedSource(x) && !skip.has(x.repository.f
 log(`Open code-scanning alerts on the default branches:\n\n${overview(alerts, can).join("\n")}\n`);
 
 const work = groups(can).filter((g) => !ONLY || g.repo === ONLY);
-const FIELDS = "url,number,isDraft,reviewDecision,mergeStateStatus,statusCheckRollup,headRefOid,headRefName,potentialMergeCommit";
+const FIELDS = "url,number,isDraft,reviewDecision,reviews,mergeStateStatus,statusCheckRollup,headRefOid,headRefName,potentialMergeCommit";
 const openPrs = (repo) => json("pr", "list", "-R", repo, "--state", "open", "--limit", "100", "--json", FIELDS).filter((p) => isAlertBranch(p.headRefName));
 const open = new Map([...new Set(work.map((g) => g.repo))].flatMap((repo) => openPrs(repo).map((p) => [`${repo} ${p.headRefName}`, p])));
 for (const [key, p] of open) {

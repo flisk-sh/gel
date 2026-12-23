@@ -48,3 +48,10 @@ A red guard on a GEL pull request is a finding about GEL. Exempting the branch i
   A reviewer can still ask for that, and the pull request still names such a policy.
 - A repository with no test in one of the three runners gets no test. The pull request says so, and the guard reports it there.
 - GEL rewrites only a test file that starts with its own first line. One a person took over stays as it is.
+
+## Amendment, 2026-12-23: a request for changes counts, and `default-src` counts
+
+flisk-sh/gel#585 merged seven minutes after a reviewer requested changes on it.
+
+- The reviewer is an organization member with read access. GitHub fills `reviewDecision` only from reviewers with write access, and every GEL merge path read only that field. They now ask `changesRequested` (`lib/reviews.mjs`), which also reads the reviews of owners, members, collaborators and the named approvers. A stranger's review holds nothing.
+- The review itself was right: a policy with no `script-src` runs what `default-src` allows, and GEL did not count it as a policy with scripts. It does now.
