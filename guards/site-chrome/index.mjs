@@ -1,5 +1,5 @@
 // No node imports here: this file also runs in a browser. `read(file)` returns file text or null.
-// site-chrome (ADR 0029): every page of a Flisk site loads the shared Flisk bar (the header). A page with no bar that also has no
+// site-chrome (ADR 0030): every page of a Flisk site loads the shared Flisk bar (the header). A page with no bar that also has no
 // footer of its own gets the shared footer.js with it, unless it is an app shell (an empty #root or #app). A page that must not have
 // them says why in `gel:no-site-chrome <reason>`. The site-chrome batch producer adds the tags (lib/site-chrome.mjs). Whole tree.
 import { isFliskSite } from "../shared-legal-pages/index.mjs";
