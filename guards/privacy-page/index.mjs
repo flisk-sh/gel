@@ -275,15 +275,8 @@ export function collectFacts(files, read) {
 export const factsHash = (facts) => hash(JSON.stringify(facts));
 export const MARKER = /<!--\s*gel:privacy facts=([0-9a-f]{8})\s*-->/;
 
-// Is /privacy answered? A privacy/index.html in the assets folder of wrangler.toml (or public/), or a /privacy route in the code.
-const served = (files, read) => {
-  const dirs = new Set(["public"]);
-  for (const f of files.filter((x) => /^wrangler\.(?:toml|jsonc?)$/.test(x))) {
-    const d = /\bdirectory\s*[=:]\s*"([^"]+)"/.exec(read(f) ?? "")?.[1];
-    if (d) dirs.add(d.replace(/^\.\//, "").replace(/\/$/, ""));
-  }
-  return [...dirs].some((d) => files.includes(`${d}/privacy/index.html`)) || code(files).some((f) => /['"`]\/privacy(?:[-_]policy)?\/?['"`]/.test(read(f) ?? ""));
-};
+// The shared notice (ADR 0023): linking it is having a privacy page.
+const SHARED = /https:\/\/flisk\.si\/privacy\b/;
 
 export function run({ files, read, cfg = {} }) {
   const c = cfg.privacy_page ?? cfg["privacy-page"] ?? {};
@@ -293,10 +286,9 @@ export function run({ files, read, cfg = {} }) {
   if (page) {
     const m = MARKER.exec(read(page) ?? "");
     if (m && m[1] !== factsHash(collectFacts(files, read))) return { pass: false, findings: [{ file: page, line: 1, message: "privacy-page: the generated privacy page is stale: the code's facts (tables, cookies, hosts) changed since it was written. Regenerate it (gel fix privacy-page)" }] };
-    // The page must also be served: a static page in a folder of wrangler assets, or a /privacy route in the code. The privacy-served batch producer adds the former.
-    if (m && /^privacy\.md$/i.test(page) && !served(files, read)) return { pass: false, findings: [{ file: page, line: 1, message: "privacy-page: PRIVACY.md is not served at /privacy: no <assets folder>/privacy/index.html and no /privacy route in the code. `gel fix privacy-page` and the org job \"privacy-served\" add the page; link /privacy from the footer" }] };
     return { pass: true, findings: [] };
   }
+  if (code(files).some((f) => SHARED.test(read(f) ?? ""))) return { pass: true, findings: [] };
   if (code(files).some((f) => /['"`]\/privacy(?:[-_]policy)?\/?['"`]/.test(read(f) ?? ""))) return { pass: true, findings: [] };
   return { pass: false, findings: [{ file: wr, line: 1, message: "privacy-page: a Worker that serves pages from code has no privacy page (no PRIVACY.md, no docs/privacy.md, no /privacy route). Add PRIVACY.md; gel fix privacy-page writes it from what the code does" }] };
 }

@@ -54,7 +54,7 @@ test("a Worker with no privacy page fails, the fixer writes PRIVACY.md, and then
   const before = scan(root);
   assert.equal(before.pass, false);
   const res = fixPrivacyPage(root, before.findings, { repo: "flisk-sh/jobs", date: "2026-12-20" });
-  assert.deepEqual(res.files, ["PRIVACY.md", "wrangler.toml", "public/privacy/index.html"]); // and it is served at /privacy
+  assert.deepEqual(res.files, ["PRIVACY.md"]); // facts only: no page is served from a repo (ADR 0023)
   assert.equal(scan(root).pass, true);
   assert.ok(FIXERS["privacy-page"].allowed("PRIVACY.md") && !FIXERS["privacy-page"].allowed("src/a.ts"));
 });
@@ -76,7 +76,7 @@ test("when the facts change the page goes stale, and the fixer regenerates it", 
   assert.equal(stale.pass, false);
   assert.match(stale.findings[0].message, /stale/);
   const res = fixPrivacyPage(root, stale.findings, { repo: "flisk-sh/jobs", date: "2027-01-05" });
-  assert.deepEqual(res.files, ["PRIVACY.md", "public/privacy/index.html"]);
+  assert.deepEqual(res.files, ["PRIVACY.md"]);
   assert.match(readFileSync(join(root, "PRIVACY.md"), "utf8"), /jobs`: id, price, title[\s\S]*Last generated: 2027-01-05/);
   assert.equal(scan(root).pass, true);
 });

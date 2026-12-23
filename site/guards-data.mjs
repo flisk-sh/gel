@@ -119,6 +119,7 @@ export const GROUPS = [
     ["seo-meta", "globe", "A page with no title, description, canonical or social tags"],
     ["site-files", "globe", "No robots.txt, sitemap or llms.txt"],
     ["legal-pages", "shield", "No privacy policy, terms or contact address"],
+    ["shared-legal-pages", "shield", "A Flisk site with its own privacy, terms, about or contact page"],
     ["agent-readiness", "bot", "llms.txt promises an MCP server the site does not describe"],
     ["agent-surface", "bot", "The OpenAPI, JSON-LD, llms.txt or trust pages an agent reads are missing or hollow"],
     ["mcp-server", "plug", "MCP servers that directories cannot verify"],

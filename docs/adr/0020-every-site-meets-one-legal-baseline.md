@@ -1,6 +1,6 @@
 # 0020. Every site meets one legal baseline, written from what the code does
 
-Date: 2026-12-22. Status: accepted. Not legal advice: a lawyer has not reviewed it.
+Date: 2026-12-22. Status: accepted; rule 2 replaced by [ADR 0023](0023-every-flisk-site-uses-the-shared-privacy-terms-about-and-contact-pages.md). Not legal advice: a lawyer has not reviewed it.
 
 ## Context
 

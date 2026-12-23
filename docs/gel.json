@@ -18,6 +18,7 @@
     "public-tmp-dir": "report",
     "sri-integrity": "report",
     "third-party-hosts": "report",
+    "shared-legal-pages": "report",
     "docker-pip-binary": "report",
     "workflow-pipe-to-shell": "report",
     "vite-client-types": "report",

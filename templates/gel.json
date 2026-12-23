@@ -65,6 +65,7 @@
     "privacy-page": "report",
     "shared-files": "block",
     "legal-pages": "report",
+    "shared-legal-pages": "report",
     "shared-ci": "block",
     "stale-base": "block"
   }
