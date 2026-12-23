@@ -4,8 +4,8 @@ import { execFileSync } from "node:child_process";
 import { mkdtempSync, mkdirSync, writeFileSync } from "node:fs";
 import { tmpdir } from "node:os";
 import { join } from "node:path";
-import { addedLines, leftAlone, mine, plan } from "../lib/pr-findings.mjs";
-import { fixOne, gitWith } from "../scripts/pr-findings.mjs";
+import { addedLines, guardsFailed, leftAlone, mine, plan } from "../lib/pr-findings.mjs";
+import { fixOne, gitWith, guardFix } from "../scripts/pr-findings.mjs";
 
 const RULE = "js/incomplete-sanitization";
 const BAD = `export const q = (s) => s.replace(/"/g, "\\\\$&");`;
@@ -59,8 +59,9 @@ function world({ source = `${BAD}\n`, commits = [] } = {}) {
     if (path.includes("/files")) return [{ filename: "src/a.js", patch: patchOf(1) }];
     return commits;
   };
-  const run = (push) => fixOne({ api, git: gitWith(""), remote: () => remote, repo: "o/r", pr: { number: 1, head: { sha, ref: "claude/x" } }, push });
-  return { run, head: () => git(remote, "log", "-1", "--format=%B", "claude/x"), file: () => git(remote, "show", "claude/x:src/a.js"), sha };
+  const io = { api, git: gitWith(""), remote: () => remote, repo: "o/r" }, pr = { number: 1, head: { sha, ref: "claude/x" } };
+  const run = (push) => fixOne({ ...io, pr, push });
+  return { run, io, pr, base: git(work, "rev-parse", "main"), head: () => git(remote, "log", "-1", "--format=%B", "claude/x"), file: () => git(remote, "show", "claude/x:src/a.js"), sha };
 }
 
 test("the alert's line is rewritten and pushed to the branch, once", () => {
@@ -86,4 +87,36 @@ test("a line the rule cannot prove stays as written", () => {
   const r = w.run(true);
   assert.deepEqual(r.files, []);
   assert.match(r.left[0].why, /cannot prove/);
+});
+
+test("only a failed GEL guards check asks for the guard fixers", () => {
+  assert.ok(guardsFailed([{ name: "gel / GEL guards", conclusion: "failure" }]));
+  assert.ok(!guardsFailed([{ name: "gel / GEL guards", conclusion: "success" }, { name: "test", conclusion: "failure" }]));
+});
+
+// a stand-in for fix-pr.mjs that writes a file and commits, and says which tokens it could see
+function fixPr(file) {
+  const path = join(mkdtempSync(join(tmpdir(), "gel-fixstub-")), "fix.mjs");
+  writeFileSync(path, `import { execFileSync } from "node:child_process"; import { writeFileSync, mkdirSync } from "node:fs";
+if (process.env.GH_TOKEN) process.exit(3);
+mkdirSync("src", { recursive: true }); writeFileSync("${file}", "fixed\\n");
+execFileSync("git", ["add", "-A"]); execFileSync("git", ["-c", "user.name=t", "-c", "user.email=t@t", "commit", "-qm", "fix(gel): x [gel-fix]"]);`);
+  return path;
+}
+
+test("the guard fixers run without a token, and their commit is pushed", () => {
+  const w = world();
+  process.env.GH_TOKEN = "secret";
+  try {
+    const r = guardFix({ ...w.io, pr: { ...w.pr, base: { sha: w.base } }, push: true, fixPr: fixPr("src/a.js") });
+    assert.deepEqual(r.files, ["src/a.js"]);
+    assert.equal(w.file(), "fixed");
+  } finally { delete process.env.GH_TOKEN; }
+});
+
+test("a guard fix in a sign-in file is not pushed", () => {
+  const w = world();
+  const r = guardFix({ ...w.io, pr: { ...w.pr, base: { sha: w.base } }, push: true, fixPr: fixPr("src/auth.js") });
+  assert.match(r.why, /sign-in/);
+  assert.equal(w.file(), BAD);
 });

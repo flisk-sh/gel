@@ -49,6 +49,7 @@ jobs:
       # before the merge pass, so a fix it pushes is what gets checked and merged (docs/adr/0029). It never stops a merge.
       - name: Fix what the scanners posted on agent pull requests
         continue-on-error: true
+        timeout-minutes: 10
         env:
           GH_TOKEN: ${{ steps.token.outputs.token }}
           GEL_BOT_LOGIN: ${{ steps.token.outputs.bot-login }}
