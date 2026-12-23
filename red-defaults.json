@@ -1,71 +1,6 @@
 {
-  "at": "2026-12-23T19:30:43.301Z",
+  "at": "2026-12-23T20:23:23.077Z",
   "red": [
-    {
-      "repo": "flisk-sh/flisk-auth-queue-email-example",
-      "branch": "main",
-      "private": false,
-      "failing": [
-        "Dependabot"
-      ]
-    },
-    {
-      "repo": "flisk-sh/fliskos",
-      "branch": "main",
-      "private": false,
-      "failing": [
-        "Mac app (cancelled)"
-      ]
-    },
-    {
-      "repo": "flisk-sh/live-preview",
-      "branch": "main",
-      "private": false,
-      "failing": [
-        "first-run"
-      ]
-    },
-    {
-      "repo": "flisk-sh/run-my-agents",
-      "branch": "main",
-      "private": false,
-      "failing": [
-        "Mac app compiles (cancelled)"
-      ]
-    },
-    {
-      "repo": "flisk-sh/scoop-bucket",
-      "branch": "main",
-      "private": false,
-      "failing": [
-        "publish"
-      ]
-    },
-    {
-      "repo": "flisk-sh/analytics",
-      "branch": "main",
-      "private": false,
-      "failing": [
-        "build-test / Build and test"
-      ]
-    },
-    {
-      "repo": "flisk-sh/learn",
-      "branch": "main",
-      "private": false,
-      "failing": [
-        "SonarCloud Code Analysis",
-        "gel / GEL guards"
-      ]
-    },
-    {
-      "repo": "flisk-sh/traces",
-      "branch": "main",
-      "private": false,
-      "failing": [
-        "gel / GEL guards"
-      ]
-    },
     {
       "repo": "flisk-sh/connectors",
       "branch": "main",
@@ -108,19 +43,86 @@
       ]
     },
     {
-      "repo": "flisk-sh/releases",
-      "branch": "main",
-      "private": false,
-      "failing": [
-        "notify"
-      ]
-    },
-    {
       "repo": "flisk-sh/flisk-demo-animation",
       "branch": "main",
       "private": false,
       "failing": [
         "deploy"
+      ]
+    },
+    {
+      "repo": "flisk-sh/flisk-labs",
+      "branch": "main",
+      "private": false,
+      "failing": [
+        "build"
+      ]
+    },
+    {
+      "repo": "flisk-sh/fliskos",
+      "branch": "main",
+      "private": false,
+      "failing": [
+        "deploy / Deploy",
+        "release-gate / Release gate"
+      ]
+    },
+    {
+      "repo": "flisk-sh/live-preview",
+      "branch": "main",
+      "private": false,
+      "failing": [
+        "first-run"
+      ]
+    },
+    {
+      "repo": "flisk-sh/run-my-agents",
+      "branch": "main",
+      "private": false,
+      "failing": [
+        "release-gate / Release gate",
+        "Mac app compiles (cancelled)"
+      ]
+    },
+    {
+      "repo": "flisk-sh/scoop-bucket",
+      "branch": "main",
+      "private": false,
+      "failing": [
+        "publish"
+      ]
+    },
+    {
+      "repo": "flisk-sh/learn",
+      "branch": "main",
+      "private": false,
+      "failing": [
+        "SonarCloud Code Analysis",
+        "gel / GEL guards"
+      ]
+    },
+    {
+      "repo": "flisk-sh/traces",
+      "branch": "main",
+      "private": false,
+      "failing": [
+        "gel / GEL guards"
+      ]
+    },
+    {
+      "repo": "flisk-sh/sdd",
+      "branch": "main",
+      "private": false,
+      "failing": [
+        "smoke-install (macos-latest) (cancelled)"
+      ]
+    },
+    {
+      "repo": "flisk-sh/flisk-cli",
+      "branch": "main",
+      "private": false,
+      "failing": [
+        "PR bot (cancelled)"
       ]
     }
   ],
@@ -146,7 +148,8 @@
     "flisk-sh/fliskos": {
       "since": "2026-12-23T18:41:17.348Z",
       "failing": [
-        "Mac app (cancelled)"
+        "deploy / Deploy",
+        "release-gate / Release gate"
       ]
     },
     "flisk-sh/flisk-service-definitions": {
@@ -201,6 +204,7 @@
     "flisk-sh/run-my-agents": {
       "since": "2026-12-23T14:44:08.871Z",
       "failing": [
+        "release-gate / Release gate",
         "Mac app compiles (cancelled)"
       ]
     },
@@ -328,24 +332,26 @@
       ]
     },
     "flisk-sh/flisk-cli": {
-      "since": "2026-12-23T01:50:43.521Z",
+      "since": "2026-12-23T20:23:23.077Z",
       "failing": [
         "PR bot (cancelled)"
-      ],
-      "fixedAt": "2026-12-23T18:41:17.348Z",
-      "pr": "https://github.com/flisk-sh/flisk-cli/pull/1224"
+      ]
     },
     "flisk-sh/releases": {
       "since": "2026-12-23T00:32:11.431Z",
       "failing": [
         "notify"
-      ]
+      ],
+      "fixedAt": "2026-12-23T20:23:23.077Z",
+      "pr": "https://github.com/flisk-sh/releases/pull/22"
     },
     "flisk-sh/homebrew-tap": {
       "since": "2026-12-23T18:41:17.348Z",
       "failing": [
         "test (macos-latest) (cancelled)"
-      ]
+      ],
+      "fixedAt": "2026-12-23T20:23:23.077Z",
+      "pr": "https://github.com/flisk-sh/homebrew-tap/pull/11"
     },
     "flisk-sh/scoop-bucket": {
       "since": "2026-12-21T20:42:07.846Z",
@@ -424,7 +430,9 @@
       "since": "2026-12-23T00:32:11.431Z",
       "failing": [
         "Dependabot"
-      ]
+      ],
+      "fixedAt": "2026-12-23T20:23:23.077Z",
+      "pr": "https://github.com/flisk-sh/flisk-auth-queue-email-example/pull/23"
     },
     "flisk-sh/login": {
       "since": "2026-12-23T00:32:11.431Z",
@@ -459,13 +467,27 @@
       "since": "2026-12-23T19:30:43.301Z",
       "failing": [
         "build-test / Build and test"
-      ]
+      ],
+      "fixedAt": "2026-12-23T20:23:23.077Z",
+      "pr": "https://github.com/flisk-sh/analytics/pull/248"
     },
     "flisk-sh/account": {
       "since": "2026-12-23T19:30:43.301Z",
       "failing": [
         "test",
         "deploy / Deploy"
+      ]
+    },
+    "flisk-sh/flisk-labs": {
+      "since": "2026-12-23T20:23:23.077Z",
+      "failing": [
+        "build"
+      ]
+    },
+    "flisk-sh/sdd": {
+      "since": "2026-12-23T20:23:23.077Z",
+      "failing": [
+        "smoke-install (macos-latest) (cancelled)"
       ]
     }
   }
