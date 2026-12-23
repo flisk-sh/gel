@@ -1,4 +1,4 @@
-# Open pull requests (2026-12-23 21:42 UTC)
+# Open pull requests (2026-12-23 21:55 UTC)
 
 88 pull requests need an agent: 53 from contributors, 12 Dependabot, 23 GEL, 0 ours.
 
@@ -10,12 +10,11 @@
 | flisk-sh/run-my-agents | 6 | 3 | 3 | 0 |
 | flisk-sh/learn | 6 | 6 | 0 | 0 |
 | flisk-sh/browser | 4 | 3 | 1 | 0 |
+| flisk-sh/pages | 3 | 1 | 2 | 0 |
 | flisk-sh/bot | 3 | 2 | 1 | 0 |
 | flisk-sh/search | 3 | 3 | 0 | 0 |
 | flisk-sh/flisk-import | 2 | 2 | 0 | 0 |
-| flisk-sh/pages | 2 | 1 | 1 | 0 |
 | flisk-sh/homebrew-tap | 2 | 0 | 2 | 0 |
-| flisk-sh/account | 2 | 0 | 2 | 0 |
 | flisk-sh/website | 1 | 0 | 1 | 0 |
 | flisk-sh/create-flisk | 1 | 1 | 0 | 0 |
 | flisk-sh/flisk-sh.github.io | 1 | 0 | 1 | 0 |
@@ -32,5 +31,6 @@
 | flisk-sh/grow | 1 | 1 | 0 | 0 |
 | flisk-sh/brain | 1 | 0 | 1 | 0 |
 | flisk-sh/sdd | 1 | 0 | 1 | 0 |
+| flisk-sh/account | 1 | 0 | 1 | 0 |
 | flisk-sh/code | 1 | 0 | 1 | 0 |
 | flisk-sh/control | 1 | 0 | 1 | 0 |
