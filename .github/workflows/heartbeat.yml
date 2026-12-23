@@ -1,0 +1,32 @@
+# GitHub runs GEL's schedules hours late or not at all, and the schedule watchdog is itself started by a schedule or a CI
+# run, so a quiet repository merged nothing (2026-12-23: no merge run from 16:49 to 18:36 UTC). This is a chain that needs
+# neither: the heartbeat environment holds each run for 15 minutes on no runner, the run starts the merge job and the
+# watchdog, then starts the next run (ADR 0031). The schedule only restarts a broken chain. Kill switch: GEL_PAUSE=1.
+name: Heartbeat
+on:
+  schedule:
+    - cron: "7 * * * *"
+  workflow_dispatch:
+permissions:
+  contents: read
+# one beat is held and one can wait behind it, so extra starts never make a second chain
+concurrency:
+  group: heartbeat
+  cancel-in-progress: false
+jobs:
+  beat:
+    if: vars.GEL_PAUSE != '1'
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    environment: heartbeat # wait timer 15 minutes, a repository setting
+    permissions:
+      contents: read
+      actions: write
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - name: Start what is due, then the next beat
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: node scripts/heartbeat.mjs
