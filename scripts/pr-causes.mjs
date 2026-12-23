@@ -16,10 +16,16 @@ const { opt, gh, firstLine, org } = orgGh(argv, () => Infinity);
 const days = Number(opt("days") ?? 14), maxRuns = Number(opt("max-runs") ?? 150), at = new Date().toISOString();
 const since = new Date(Date.parse(at) - days * 86_400_000).toISOString().slice(0, 10);
 const only = opt("only")?.split(",");
+const GIT = "/usr/bin/git"; // by absolute path, so nothing on PATH can stand in for it
 const KEEP_CALLS = 2000;
 const partial = [];
 const run = promisify(execFile);
 const api = async (path) => JSON.parse((await run(ghBin(), ["api", path], { maxBuffer: 1 << 26 })).stdout);
+/** From the headers of a real call: /rate_limit can say 4,999 while every call is refused. */
+const callsLeft = async (repo) => {
+  const { stdout } = await run(ghBin(), ["api", "-i", `repos/${repo}`]).catch((e) => ({ stdout: String(e.stdout ?? "") }));
+  return Number(stdout.match(/^x-ratelimit-remaining: *(\d+)/im)?.[1] ?? 0);
+};
 const seconds = (s) => Math.max(0, (Date.parse(s.completed_at) - Date.parse(s.started_at)) / 1000) || 0;
 
 /** `fn` over `items`, eight at a time. */
@@ -49,9 +55,9 @@ function conflicts(repo) {
   const stuck = prs.filter((p) => p.mergeable === "CONFLICTING");
   if (stuck.length < MIN_PRS) return [];
   const dir = mkdtempSync(join(tmpdir(), "pr-causes-"));
-  const git = (...a) => execFileSync("git", ["-C", dir, ...a], { encoding: "utf8", stdio: ["ignore", "pipe", "pipe"], maxBuffer: 1 << 26 });
+  const git = (...a) => execFileSync(GIT, ["-C", dir, ...a], { encoding: "utf8", stdio: ["ignore", "pipe", "pipe"], maxBuffer: 1 << 26 });
   try {
-    execFileSync("git", ["clone", "-q", "--bare", "--filter=blob:none", `https://github.com/${repo}.git`, dir], { stdio: "pipe" });
+    execFileSync(GIT, ["clone", "-q", "--bare", "--filter=blob:none", `https://github.com/${repo}.git`, dir], { stdio: "pipe" });
     return stuck.map(({ number, baseRefName }) => {
       git("fetch", "-q", "--filter=blob:none", "origin", `+refs/pull/${number}/head:refs/pr/${number}`);
       try { git("merge-tree", "--write-tree", "--name-only", "--no-messages", baseRefName, `refs/pr/${number}`); return { pr: number, files: [] }; }
@@ -65,8 +71,8 @@ const repos = JSON.parse(gh("repo", "list", org, "--limit", "400", "--no-archive
 const result = [];
 const read = new Set(); // a repo that could not be read says nothing about its causes, so its issues stay open
 for (const repo of repos) {
-  // The merge job uses the same hourly API limit: stop while there is enough left for it (asking costs nothing)
-  const left = (await api("rate_limit")).resources.core.remaining;
+  // The merge job uses the same hourly API limit: stop while there is enough left for it
+  const left = await callsLeft(repo);
   if (left < KEEP_CALLS + maxRuns) { partial.push(`${repo} and the ones after it: only ${left} API calls left this hour`); break; }
   try { result.push({ repo, steps: stepCauses(await failedRuns(repo)), conflicts: conflictCauses(conflicts(repo)) }); read.add(repo); }
   catch (e) { partial.push(`${repo}: ${firstLine(e)}`); }
