@@ -49,6 +49,8 @@ export function run(argv, env = process.env) {
   const changedInPr = lines(git("diff", "--name-only", `${base}...HEAD`));
   if (!changedInPr.length) { log("The pull request changes no files."); return { pushed: false, fixed: [], log: out }; }
 
+  // a file a fixer created has no version in HEAD to go back to: it is removed instead
+  const inHead = (f) => { try { git("cat-file", "-e", `HEAD:${f}`); return true; } catch { return false; } };
   const fixed = [];
   for (const fixer of FIXERS) {
     let better = false, report = {};
@@ -57,6 +59,7 @@ export function run(argv, env = process.env) {
       report = JSON.parse(o); better = true;
     } catch (e) { try { report = JSON.parse(e.stdout || "{}"); } catch { report = {}; } }
     if (!better) {
+      for (const f of report.files ?? []) if (!inHead(f)) git("rm", "-qf", "--ignore-unmatch", "--", f);
       git("checkout", "--", "."); // a fixer writes before the guards judge it: drop its edits (earlier fixers' are staged, so they stay)
       log(`- ${fixer}: nothing to fix${report.worse?.length ? ` (would make ${report.worse.join(", ")} worse)` : ""}`);
       continue;
@@ -67,7 +70,7 @@ export function run(argv, env = process.env) {
   }
   const edited = lines(git("diff", "--name-only", "HEAD"));
   const { keep, revert } = plan(edited, changedInPr);
-  for (const f of revert) { git("reset", "-q", "HEAD", "--", f); git("checkout", "HEAD", "--", f); log(`- left alone ${f}: this pull request does not change it`); }
+  for (const f of revert) { if (inHead(f)) { git("reset", "-q", "HEAD", "--", f); git("checkout", "HEAD", "--", f); } else git("rm", "-qf", "--", f); log(`- left alone ${f}: this pull request does not change it`); }
   if (!keep.length) { log("Nothing to push: no fix lands in a file this pull request changes."); return { pushed: false, fixed: [], log: out }; }
   if (dry) { log(`Dry run: would commit ${keep.join(", ")} to ${branch}.`); return { pushed: false, fixed, keep, log: out }; }
   git("add", "--", ...keep);
