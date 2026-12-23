@@ -5,7 +5,7 @@ import { orgGh } from "../lib/org-pr.mjs";
 import { body, isEmpty, sections, TITLE } from "../lib/needs-you.mjs";
 import { retry } from "../lib/open-issues.mjs";
 import { raise, resolve } from "../lib/stuck.mjs";
-import { BRANCH, TASKS, issueTitle, stopped } from "../lib/cloud-tasks.mjs";
+import { BRANCH, watchTasks } from "../lib/cloud-tasks.mjs";
 
 const g = orgGh(process.argv.slice(2).filter((a) => a !== "--apply"), () => Infinity);
 const { opt, org } = g;
@@ -35,17 +35,12 @@ const labelled = repos.flatMap((r) => all(r.nameWithOwner, r.issues));
 const issues = [...new Map([...labelled, ...own.map((n) => plain(home, n))].map((i) => [i.url, i])).values()];
 console.error(`${repos.length} repositories, ${prs.length} open pull requests, ${labelled.length} labelled issues, ${own.length} open issues in ${home}`);
 // a cloud task that stopped gets an issue of its own, which GitHub sends a notification for (docs/adr/0040)
-for (const t of TASKS) {
+const lastRun = (name) => {
   // no branch or no file is "never reported"; any other error must not read as "stopped"
-  let last = null;
-  try { last = JSON.parse(gh("api", `repos/${home}/commits?sha=${BRANCH}&path=${t.name}&per_page=1`))[0]?.commit.committer.date ?? null; }
-  catch (e) { if (!g.notFound(e)) throw e; }
-  const why = stopped(t, last);
-  console.error(`cloud task ${t.name}: ${why ? "stopped" : "runs"}, last ${last ?? "never"}`);
-  if (!process.argv.includes("--apply")) continue;
-  if (why) raise((...a) => g.gh(...a), home, issueTitle(t), why);
-  else resolve((...a) => g.gh(...a), home, issueTitle(t), "It runs again.");
-}
+  try { return JSON.parse(g.gh("api", `repos/${home}/commits?sha=${BRANCH}&path=${name}&per_page=1`))[0]?.commit.committer.date ?? null; }
+  catch (e) { if (g.notFound(e)) return null; throw e; }
+};
+for (const line of watchTasks({ lastRun, home, gh: process.argv.includes("--apply") ? (a) => g.gh(...a) : null })) console.error(line);
 const s = sections({ prs, issues, home });
 const text = body(s, { at });
 console.log(text);

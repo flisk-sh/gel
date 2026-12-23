@@ -2,7 +2,7 @@
 import { test } from "node:test";
 import assert from "node:assert/strict";
 import { readFileSync } from "node:fs";
-import { TASKS, issueTitle, stopped } from "../lib/cloud-tasks.mjs";
+import { TASKS, issueTitle, stopped, watchTasks } from "../lib/cloud-tasks.mjs";
 import { sections } from "../lib/needs-you.mjs";
 
 const now = Date.parse("2026-12-24T12:00:00Z");
@@ -23,4 +23,17 @@ test("its issue also shows in the morning list", () => {
 test("AGENTS.md says what each task does, so it can be created again", () => {
   const agents = readFileSync(new URL("../AGENTS.md", import.meta.url), "utf8");
   for (const t of TASKS) assert.ok(agents.includes(`"${t.title}"`), t.title);
+});
+
+test("a stopped task opens its issue, a running one closes it, and a dry run writes nothing", () => {
+  const calls = [];
+  const open = [{ number: 7, title: issueTitle({ name: "b" }), url: "u" }];
+  const gh = (args) => { assert.ok(Array.isArray(args), "gh takes its arguments as one list"); calls.push(args.slice(0, 3).join(" ")); return args[1] === "list" ? JSON.stringify(open) : args[0] === "api" ? JSON.stringify(open) : "u"; };
+  const tasks = [{ ...task, name: "a" }, { ...task, name: "b" }];
+  const lastRun = (n) => (n === "a" ? null : ago(1));
+  assert.deepEqual(watchTasks({ lastRun, home: "o/gel", gh: null, tasks, now }).map((l) => l.split(",")[0]), ["cloud task a: stopped", "cloud task b: runs"]);
+  assert.equal(calls.length, 0);
+  watchTasks({ lastRun, home: "o/gel", gh, tasks, now });
+  assert.ok(calls.some((c) => c.startsWith("issue create")), calls.join("; "));
+  assert.ok(calls.includes("issue close 7"), calls.join("; "));
 });
