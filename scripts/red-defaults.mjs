@@ -5,9 +5,13 @@ import { readFileSync } from "node:fs";
 import { redRuns, isCiRepair, billingBlocked, sonarBlocked, running, rotate, updateHistory, reportMarkdown } from "../lib/red-defaults.mjs";
 import { newest } from "../lib/merge-green.mjs";
 import { orgGh } from "../lib/org-pr.mjs";
+import { brokenSites } from "../lib/site-watch.mjs";
 
 const { opt, gh, api, firstLine, org, only } = orgGh(process.argv.slice(2), () => Infinity);
 const repos = JSON.parse(gh("api", "--paginate", `orgs/${org}/repos?per_page=100&type=all`, "--jq", "[.[]|select(.archived==false and .fork==false)|{name,private,branch:.default_branch}]").replace(/\]\s*\[/g, ","));
+// Sites that answer but do not work (scripts/site-watch.mjs, ADR-0026): no check is red for them, so they are added here.
+let sites = {};
+try { sites = brokenSites(readFileSync(opt("sites") ?? "/dev/null", "utf8")); } catch { /* the watch has not run yet */ }
 const red = [];
 const everRed = [];
 const blocked = [];
@@ -24,7 +28,7 @@ for (const r of repos.filter((x) => !only || only.includes(x.name))) {
     const unpaid = sonarBlocked(runs, { isPrivate: r.private });
     if (unpaid.length) sonar.push({ repo: `${org}/${r.name}`, checks: unpaid });
     if (stuck.length || running(runs, statuses)) held.add(`${org}/${r.name}`);
-    const failing = redRuns(runs, { isPrivate: r.private, statuses });
+    const failing = [...redRuns(runs, { isPrivate: r.private, statuses }), ...(sites[`${org}/${r.name}`] ?? [])];
     if (!failing.length) continue;
     const open = api(`repos/${org}/${r.name}/pulls?state=open&per_page=100`).filter(isCiRepair);
     everRed.push({ repo: `${org}/${r.name}`, failing });

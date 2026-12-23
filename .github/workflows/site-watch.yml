@@ -1,0 +1,48 @@
+# Opens every live flisk-sh site in Chrome and publishes the broken ones as site-watch.json on the `site-watch` branch.
+# The hourly "Red default branches" job adds them to its list, so the cloud fixers open the fix in the right repository.
+# Reasons in docs/adr/0026. Kill switch: set the repository variable GEL_PAUSE to 1.
+name: Site watch
+on:
+  schedule:
+    - cron: "35 */6 * * *"
+  workflow_dispatch:
+    inputs:
+      dry_run:
+        description: Report only, publish nothing
+        type: boolean
+        default: false
+permissions:
+  contents: read
+concurrency:
+  group: site-watch
+  cancel-in-progress: false
+jobs:
+  watch:
+    permissions:
+      contents: write # the site-watch branch
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - name: Open every live site
+        env:
+          GH_TOKEN: ${{ github.token }}
+          GEL_PAUSE: ${{ vars.GEL_PAUSE }}
+        run: |
+          node scripts/site-watch.mjs > site-watch.json
+          { echo '```json'; cat site-watch.json; echo '```'; } >> "$GITHUB_STEP_SUMMARY"
+      - name: Publish on the site-watch branch
+        if: ${{ !inputs.dry_run }}
+        env:
+          GH_TOKEN: ${{ github.token }}
+          REPO: ${{ github.repository }}
+        run: |
+          set -euo pipefail
+          [ -s site-watch.json ] || exit 0 # paused
+          if ! gh api "repos/$REPO/git/ref/heads/site-watch" >/dev/null 2>&1; then
+            gh api "repos/$REPO/git/refs" -f ref=refs/heads/site-watch -f sha="$GITHUB_SHA" >/dev/null
+          fi
+          cur=$(gh api "repos/$REPO/contents/site-watch.json?ref=site-watch" --jq .sha 2>/dev/null || true)
+          gh api -X PUT "repos/$REPO/contents/site-watch.json" -f message="chore: live sites" -f content="$(base64 -w0 site-watch.json)" -f branch=site-watch ${cur:+-f sha="$cur"} >/dev/null
