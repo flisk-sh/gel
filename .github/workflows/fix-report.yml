@@ -1,4 +1,4 @@
-# Every 6 hours, once of them after the nightly autofix: status.md, every GEL job and what it did (docs/adr/0038), and what every GEL fixer found, proposed, merged and had reverted in the last 30 days, as
+# Every 6 hours, once of them after the nightly autofix: status.md, every GEL job and what it did (docs/adr/0039), and what every GEL fixer found, proposed, merged and had reverted in the last 30 days, as
 # fix-report.md and fix-report.json on the `fix-report` branch of this repository. It reads the org and changes no repository.
 # Kill switch: set the repository variable GEL_PAUSE to 1.
 name: Fix report

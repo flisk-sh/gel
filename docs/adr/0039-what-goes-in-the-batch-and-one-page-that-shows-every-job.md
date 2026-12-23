@@ -1,7 +1,7 @@
 # What goes in the batch, and one page that shows every job
 
 Date: 2026-12-23. Status: accepted. Completes [ADR 0015](0015-ci-minutes-are-spent-in-batches.md), point 3.
-Was 0036 and 0037 for a few minutes, numbers that other ADRs also took.
+Was 0036 to 0038 for a while, numbers that other ADRs also took.
 
 ## Context
 
