@@ -1,0 +1,89 @@
+import { test } from "node:test";
+import assert from "node:assert/strict";
+import { execFileSync } from "node:child_process";
+import { mkdtempSync, mkdirSync, writeFileSync } from "node:fs";
+import { tmpdir } from "node:os";
+import { join } from "node:path";
+import { addedLines, leftAlone, mine, plan } from "../lib/pr-findings.mjs";
+import { fixOne, gitWith } from "../scripts/pr-findings.mjs";
+
+const RULE = "js/incomplete-sanitization";
+const BAD = `export const q = (s) => s.replace(/"/g, "\\\\$&");`;
+const alert = (number, path, line, sha, rule = RULE) => ({ number, rule: { id: rule }, most_recent_instance: { commit_sha: sha, location: { path, start_line: line } } });
+const patchOf = (n) => `@@ -0,0 +1,${n} @@\n${Array(n).fill("+x").join("\n")}`;
+
+test("addedLines counts only what the patch adds", () => {
+  assert.deepEqual([...addedLines("@@ -1,3 +1,4 @@\n a\n-b\n+c\n+d\n e")], [2, 3]);
+  assert.deepEqual([...addedLines(undefined)], []);
+});
+
+test("plan refuses test files, sign-in and production files, unknown rules and lines the pull request did not add", () => {
+  const files = ["src/a.js", "test/a.test.js", "src/auth.js", "wrangler.toml", ".github/workflows/deploy.yml", "src/a.py"];
+  const changed = files.map((filename) => ({ filename, patch: patchOf(2) }));
+  const alerts = [
+    ...files.map((f, i) => alert(i, f, 1, "s")),
+    alert(10, "src/a.js", 2, "s", "jssecurity:S8476"),
+    alert(11, "src/a.js", 9, "s"),
+    alert(12, "src/other.js", 1, "s"),
+  ];
+  const { todo, left } = plan(alerts, changed);
+  assert.deepEqual(todo.map((t) => t.number), [0]);
+  assert.deepEqual(left.map((l) => l.number).sort((a, b) => a - b), [1, 2, 3, 4, 5, 10]);
+  assert.equal(leftAlone("src/session-store.ts"), "its path names sign-in or secrets");
+  assert.equal(leftAlone("src/app.ts"), null);
+});
+
+test("only open claude/* branches of the repository itself, not held or draft", () => {
+  const pr = { draft: false, labels: [], head: { ref: "claude/x", repo: { full_name: "o/r" } }, base: { repo: { full_name: "o/r" } } };
+  assert.ok(mine(pr));
+  for (const bad of [{ draft: true }, { labels: [{ name: "hold" }] }, { head: { ref: "feature", repo: { full_name: "o/r" } } }, { head: { ref: "claude/x", repo: { full_name: "fork/r" } } }]) assert.ok(!mine({ ...pr, ...bad }));
+});
+
+// a bare "remote" with a pull request ref, and an api that answers for it
+function world({ source = `${BAD}\n`, commits = [] } = {}) {
+  const git = (cwd, ...a) => execFileSync("git", a, { cwd, encoding: "utf8", stdio: ["ignore", "pipe", "pipe"] }).trim();
+  const top = mkdtempSync(join(tmpdir(), "gel-findings-"));
+  const remote = join(top, "remote.git"), work = join(top, "work");
+  git(top, "init", "-q", "--bare", "-b", "main", remote);
+  git(top, "clone", "-q", remote, work);
+  git(work, "config", "user.name", "t"); git(work, "config", "user.email", "t@t");
+  git(work, "commit", "-qm", "main", "--allow-empty"); git(work, "push", "-q", "origin", "main");
+  git(work, "checkout", "-q", "-b", "claude/x");
+  mkdirSync(join(work, "src"));
+  writeFileSync(join(work, "src/a.js"), source);
+  git(work, "add", "-A"); git(work, "commit", "-qm", "pr");
+  const sha = git(work, "rev-parse", "HEAD");
+  git(work, "push", "-q", "origin", "claude/x", "claude/x:refs/pull/1/head");
+  const api = (path) => {
+    if (path.includes("code-scanning")) return [alert(7, "src/a.js", 1, sha)];
+    if (path.includes("/files")) return [{ filename: "src/a.js", patch: patchOf(1) }];
+    return commits;
+  };
+  const run = (push) => fixOne({ api, git: gitWith(""), remote: () => remote, repo: "o/r", pr: { number: 1, head: { sha, ref: "claude/x" } }, push });
+  return { run, head: () => git(remote, "log", "-1", "--format=%B", "claude/x"), file: () => git(remote, "show", "claude/x:src/a.js"), sha };
+}
+
+test("the alert's line is rewritten and pushed to the branch, once", () => {
+  const w = world();
+  assert.deepEqual(w.run(false).files, ["src/a.js"]);
+  assert.equal(w.file(), BAD); // a dry run pushes nothing
+  assert.deepEqual(w.run(true).fixed, [7]);
+  assert.match(w.file(), /\.replace\(\/\\\\\/g, "\\\\\\\\"\)\.replace/);
+  assert.match(w.head(), /alert #7 \[gel-findings\]/);
+  assert.match(w.head(), /Signed-off-by: /);
+});
+
+test("a second commit is never pushed", () => {
+  const w = world({ commits: [{ commit: { message: "fix(gel): x [gel-findings]" } }] });
+  const r = w.run(true);
+  assert.deepEqual(r.files, []);
+  assert.match(r.left[0].why, /already pushed once/);
+  assert.equal(w.file(), BAD);
+});
+
+test("a line the rule cannot prove stays as written", () => {
+  const w = world({ source: "export const q = (s) => s;\n" });
+  const r = w.run(true);
+  assert.deepEqual(r.files, []);
+  assert.match(r.left[0].why, /cannot prove/);
+});
