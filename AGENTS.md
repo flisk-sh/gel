@@ -12,7 +12,7 @@ The run log has a `block` line, with the reason, for every alert it cannot fix (
 
 ## Do not bump GEL pins by hand
 
-Every flisk-sh repo pins GEL to a commit SHA in `.github/workflows/gel.yml`. The `Batch org changes` workflow moves it (producer `pin`, `lib/batch/pin.mjs`), on the branch `gel/batch`. It is the only job that does: a second one on its own branch conflicted with it ([ADR 0033](docs/adr/0033-one-job-moves-the-gel-pin.md)).
+Every flisk-sh repo pins GEL to a commit SHA in `.github/workflows/gel.yml`. The `Batch org changes` workflow moves it (producer `pin`, `lib/batch/pin.mjs`), on the branch `gel/batch`. It is the only job that does: a second one on its own branch conflicted with it ([ADR 0036](docs/adr/0036-one-job-moves-the-gel-pin.md)).
 
 - It runs every 6 hours, and waits for gel's own `selftest` and `GEL guards` checks on the new commit.
 - One run opens or moves at most 25 PRs (`max`, `all` for no cap). A repo already on the target does not count.

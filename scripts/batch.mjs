@@ -61,14 +61,14 @@ const repos = urgentFirst(JSON.parse(gh("repo", "list", org, "--limit", "400", "
   .filter((r) => r.defaultBranchRef?.name && (!only || only.includes(r.name))), live, states, org);
 let touched = 0;
 
-// gel/bump-pin was the pin's own branch until ADR 0033. This job writes the pin now, so a PR left there only conflicts with it.
+// gel/bump-pin was the pin's own branch until ADR 0036. This job writes the pin now, so a PR left there only conflicts with it.
 if (apply && live.some((p) => p.name === "pin")) {
   for (const old of JSON.parse(gh("search", "prs", "--owner", org, "--head", BUMP_BRANCH, "--state", "open", "--limit", "300", "--json", "url,repository"))) {
     const repo = old.repository.nameWithOwner;
     if (only && !only.includes(repo.split("/")[1])) continue;
     try {
       if (heldByHand(api, repo, old.url, me.login, HAND)) { log(`left  ${repo} ${old.url} has commits no job made, not closed`); continue; }
-      gh("pr", "close", old.url, "--delete-branch", "--comment", "GEL moves its pin on `gel/batch` only now (flisk-sh/gel ADR 0033), so this branch is not needed.");
+      gh("pr", "close", old.url, "--delete-branch", "--comment", "GEL moves its pin on `gel/batch` only now (flisk-sh/gel ADR 0036), so this branch is not needed.");
       log(`close ${repo} ${old.url} (the pin moves on ${BRANCH})`);
     } catch (e) { tally.fail++; log(`FAIL  ${repo} ${old.url} ${firstLine(e)}`); }
   }
