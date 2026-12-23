@@ -1,4 +1,4 @@
-# 0036. A change to what a visitor gets brings its test
+# 0037. A change to what a visitor gets brings its test
 
 Date: 2026-12-23. Status: accepted (the owner asked for the root cause to be fixed in GEL).
 
@@ -19,7 +19,7 @@ the `site-chrome` producer (ADR 0030). What went wrong:
 Agents repaired chat#1143 and flisk-cli#1225 by hand: they wrote the tests and closed the policy again.
 
 The reviewer also turned down pin bumps that came without the page fixes (chat#1142, host#197, fleet#278, founder#204). That has
-another cause, two jobs that move the same pin, and is not decided here.
+another cause, two jobs that moved the same pin ([ADR 0036](0036-one-job-moves-the-gel-pin.md)).
 
 ## Decision
 

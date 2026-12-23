@@ -30,7 +30,7 @@ export function isSourceFile(f, c = {}) {
 // could pin (flisk-sh/helpdock#95, chat#1042, host#162 were held by this guard), and the repo's own CI judges the result.
 // The same holds for gel/bump-pin: it brings new copies of GEL's shared files, and their tests are here (flisk-sh/fleet#259 was held).
 // And for gel/batch, where every commit is one of GEL's producers, except one that changes what a visitor gets: that one brings
-// its test (ADR 0036). Reviewers asked for it on flisk-sh/chat#1143 and flisk-cli#1225 after this guard was told to pass them.
+// its test (ADR 0037). Reviewers asked for it on flisk-sh/chat#1143 and flisk-cli#1225 after this guard was told to pass them.
 export const isLoopBranch = (ref) => /^gel\/(fix-[a-z0-9-]+|bump-pin|batch)$/.test(ref ?? "");
 
 const ADDS_BEHAVIOUR = /^fix\(site-chrome\): /;

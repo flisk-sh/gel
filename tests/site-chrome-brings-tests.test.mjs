@@ -1,5 +1,5 @@
 // flisk-sh/chat#1143 and flisk-cli#1225: a reviewer requested changes because the shared header came without a test, and because
-// GEL let scripts into the policy of a page that has none (ADR 0036).
+// GEL let scripts into the policy of a page that has none (ADR 0037).
 import { test } from "node:test";
 import assert from "node:assert/strict";
 import { execFileSync } from "node:child_process";

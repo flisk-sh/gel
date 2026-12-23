@@ -134,7 +134,7 @@ for (const r of repos) {
     if (!same) push(repo, base, planned);
     let url;
     if (pr) { gh("pr", "edit", pr.url, "--title", prTitle(planned), "--body", prBody(planned, marks)); url = pr.url; tally.moved++; log(`moved ${repo} ${url} ${what}`);
-      // the change a reviewer asked for comes from a producer, so whoever asked is told to look again (ADR 0036)
+      // the change a reviewer asked for comes from a producer, so whoever asked is told to look again (ADR 0037)
       const seen = JSON.parse(gh("pr", "view", url, "--json", "reviewDecision,latestReviews"));
       if (!same && seen.reviewDecision === "CHANGES_REQUESTED") log(`again ${repo} ${url} ${askAgain((a) => gh(...a), repo, url, seen)}`);
     }
