@@ -1,0 +1,48 @@
+# Each Monday: why pull requests in the public repos got stuck, by CI step and by conflicting file, as pr-causes.md and
+# pr-causes.json on the `pr-causes` branch, and an issue here for each cause that several pull requests share (ADR 0028).
+# It changes no other repository. Kill switch: set the repository variable GEL_PAUSE to 1.
+name: PR causes
+on:
+  schedule:
+    - cron: "23 6 * * 1"
+  workflow_dispatch:
+permissions:
+  contents: read
+concurrency:
+  group: pr-causes
+  cancel-in-progress: false
+jobs:
+  report:
+    if: vars.GEL_PAUSE != '1'
+    permissions:
+      contents: read
+      issues: write # the issues for repeated causes, in this repository only
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - name: GEL token
+        id: token
+        uses: ./.github/actions/gel-token
+        with:
+          app-id: ${{ secrets.GEL_APP_ID }}
+          private-key: ${{ secrets.GEL_APP_PRIVATE_KEY }}
+          fallback: ${{ secrets.GEL_AUTOFIX_GITHUB_TOKEN }}
+      - name: Count
+        env:
+          GH_TOKEN: ${{ steps.token.outputs.token }}
+          ISSUES_TOKEN: ${{ github.token }}
+        run: node scripts/pr-causes.mjs --max-runs 100 --issues >> "$GITHUB_STEP_SUMMARY"
+      - name: Publish on the pr-causes branch
+        env:
+          GH_TOKEN: ${{ steps.token.outputs.token }}
+          REPO: ${{ github.repository }}
+        run: |
+          set -euo pipefail
+          gh api "repos/$REPO/git/ref/heads/pr-causes" >/dev/null 2>&1 || gh api "repos/$REPO/git/refs" -f ref=refs/heads/pr-causes -f sha="$GITHUB_SHA" >/dev/null
+          for f in pr-causes.json pr-causes.md; do
+            cur=$(gh api "repos/$REPO/contents/$f?ref=pr-causes" --jq .sha 2>/dev/null || true)
+            gh api -X PUT "repos/$REPO/contents/$f" -f message="chore: pr causes" -f content="$(base64 -w0 "$f")" -f branch=pr-causes ${cur:+-f sha="$cur"} >/dev/null
+          done
