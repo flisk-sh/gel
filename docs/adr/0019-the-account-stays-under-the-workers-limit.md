@@ -126,7 +126,7 @@ Correction: the 13% for our own jobs is too high. Part of it was another secrets
 | Files for the rest of the connector questions on search | Not possible, see below |
 | Form buttons in place of the search links on videos (Dec 23, 22:32 UTC) | No drop in the first 45 minutes: it works through a list of addresses it had already collected (below) |
 | A challenge for the scraper on videos, on what its requests lack (Dec 23, 23:18 UTC, in the dashboard) | Worked at once: `flisk-videos` fell from about 60 runs a minute to 1 to 3. One night is not a full day |
-| GEL finds such links by itself (`crawl-loop`, ADR 0038) | New on Dec 23; no repository fixed by it yet |
+| GEL finds such links by itself (`crawl-loop`, ADR 0041) | New on Dec 23; no repository fixed by it yet |
 
 ### The scraper on videos.flisk.si (Dec 23)
 

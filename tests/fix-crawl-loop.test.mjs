@@ -56,7 +56,7 @@ test("on a checkout: the guard passes after the fix, and the change brings its t
   assert.equal(res.fixed, 1);
   assert.equal(run({ files: [...tree, "test/crawl-loop.test.js"], read }).pass, true);
   const t = read("test/crawl-loop.test.js");
-  assert.match(t, /^\/\/ Written by GEL \(flisk-sh\/gel ADR 0038\)/);
+  assert.match(t, /^\/\/ Written by GEL \(flisk-sh\/gel ADR 0041\)/);
   assert.match(t, /from "bun:test"/);
   assert.match(t, /const PAGES = \["\.\.\/src\/page\.js"\];/);
 });
