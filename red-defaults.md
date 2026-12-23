@@ -1,11 +1,16 @@
-# Red default branches (2026-12-23 21:40 UTC)
+# Red default branches (2026-12-23 22:24 UTC)
 
-33 fixed, 15 still red.
+38 fixed, 10 still red.
 
 ## Fixed
 
 | Repository | Was failing | Red since | Fixed | Pull request |
 |---|---|---|---|---|
+| flisk-sh/fliskos | deploy / Deploy | 2026-12-23 18:41 | 2026-12-23 22:24 | https://github.com/flisk-sh/fliskos/pull/264 |
+| flisk-sh/run-my-agents | release-gate / Release gate, Mac app compiles (cancelled) | 2026-12-23 14:44 | 2026-12-23 22:24 | https://github.com/flisk-sh/run-my-agents/pull/529 |
+| flisk-sh/control | Tests and app build (cancelled) | 2026-12-23 01:35 | 2026-12-23 22:24 | https://github.com/flisk-sh/control/pull/32 |
+| flisk-sh/account | test, deploy / Deploy | 2026-12-23 19:30 | 2026-12-23 22:24 | https://github.com/flisk-sh/account/pull/36 |
+| flisk-sh/flisk-labs | build | 2026-12-23 20:23 | 2026-12-23 22:24 | https://github.com/flisk-sh/flisk-labs/pull/112 |
 | flisk-sh/traces | gel / GEL guards | 2026-12-23 19:30 | 2026-12-23 21:23 | https://github.com/flisk-sh/traces/pull/80 |
 | flisk-sh/releases | notify | 2026-12-23 00:32 | 2026-12-23 20:23 | https://github.com/flisk-sh/releases/pull/22 |
 | flisk-sh/homebrew-tap | test (macos-latest) (cancelled) | 2026-12-23 18:41 | 2026-12-23 20:23 | https://github.com/flisk-sh/homebrew-tap/pull/11 |
@@ -46,16 +51,11 @@
 |---|---|---|
 | flisk-sh/scoop-bucket | publish | 2026-12-21 20:42 |
 | flisk-sh/learn | SonarCloud Code Analysis | 2026-12-22 11:23 |
-| flisk-sh/gel | watch (cancelled) | 2026-12-22 13:41 |
+| flisk-sh/gel | report, selftest | 2026-12-22 13:41 |
 | flisk-sh/connectors | SonarCloud Code Analysis | 2026-12-23 00:32 |
 | flisk-sh/code | mac (cancelled) | 2026-12-23 01:35 |
-| flisk-sh/control | Tests and app build (cancelled) | 2026-12-23 01:35 |
 | flisk-sh/browser | mac (cancelled) | 2026-12-23 01:50 |
 | flisk-sh/live-preview | first-run | 2026-12-23 13:23 |
-| flisk-sh/run-my-agents | release-gate / Release gate, Mac app compiles (cancelled) | 2026-12-23 14:44 |
-| flisk-sh/fliskos | deploy / Deploy | 2026-12-23 18:41 |
 | flisk-sh/flisk-demo-animation | deploy | 2026-12-23 19:30 |
-| flisk-sh/account | test, deploy / Deploy | 2026-12-23 19:30 |
 | flisk-sh/flisk-cli | PR bot (cancelled) | 2026-12-23 20:23 |
-| flisk-sh/flisk-labs | build | 2026-12-23 20:23 |
 | flisk-sh/sdd | smoke-install (macos-latest) (cancelled) | 2026-12-23 20:23 |
