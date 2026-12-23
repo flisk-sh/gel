@@ -1,10 +1,11 @@
 # What goes in the batch, and one page that shows every job
 
 Date: 2026-12-23. Status: accepted. Completes [ADR 0015](0015-ci-minutes-are-spent-in-batches.md), point 3.
+Was 0036 to 0038 for a while, numbers that other ADRs also took.
 
 ## Context
 
-GEL has 46 workflows, 13 batch producers and 22 guard fixers. Some changes go in the batch (`gel/batch`, one pull request per
+GEL has 45 workflows, 13 batch producers and 22 guard fixers. Some changes go in the batch (`gel/batch`, one pull request per
 repository), some open a pull request of their own, and nothing showed which, or whether each one works. The owner lost the overview.
 
 Measured on 2026-12-23, over the pull requests opened since December 16:
@@ -38,8 +39,8 @@ A change **gets a pull request of its own** when it can fail for a reason of tha
 
 A person merges `wrangler-observability`, `crawl-trap`, `promote-guards` and the drafts of `code-alerts`. GEL merges the rest.
 
-- **The batch goes first.** A producer's old job is a fallback: it acts only where the batch did not deliver. The version job gets
-  this rule in its own pull request.
+- **The batch goes first.** A producer's old job is a fallback: it stands back where the batch carries its change. The version has no
+  old job any more: only the batch moves it ([ADR 0036](0036-one-job-moves-the-gel-pin.md)).
 - **One page shows everything**: [`status.md`](https://github.com/flisk-sh/gel/blob/fix-report/status.md) on the `fix-report` branch,
   written from GitHub every 6 hours. It gives each change and each job a state by rule, with links to what needs a look.
 - **`lib/jobs.mjs` is the register.** A test fails when a workflow, a producer, a fixer or an org branch is missing, so a new job
