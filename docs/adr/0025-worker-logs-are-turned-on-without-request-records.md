@@ -31,3 +31,12 @@ Cloudflare also keeps an invocation log per request, with the request and its me
   writes a GitHub login on purpose (fleet, `src/service-callers.js`). A new line that logs personal data would be stored too.
 - The free plan takes 500 MB of logs a day for the whole account. Without request records only errors and console lines count.
 - At most 10 of these pull requests wait at once; the rest follow as they are merged or closed.
+
+## Changed on 2026-12-24: the fixer finds the Workers itself
+
+Eleven Workers still had no logs. Three waited for a person to merge the pull request. Those three also filled the cap of a run started by hand
+(3 open at once; a scheduled run has 10), so two more waited behind them. The other six were never seen: the fixer took its list from Cilytics,
+which knows a repository only when it runs GEL with this guard, and most of the six do not run GEL.
+
+Now the fixer searches the organization for Wrangler configs, in any folder, and reads each one. Private repositories are left out, because the
+log of this job is public: a person turns their logs on. A person still merges each pull request.
