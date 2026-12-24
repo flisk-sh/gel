@@ -61,6 +61,7 @@ export async function run({ argv = [], env = {}, read = readGroups, io, log = (s
   if (isPaused(env.GEL_PAUSE)) { log("Paused: GEL_PAUSE is set, nothing was done."); return ""; }
   const answer = await read({ days: 14 });
   if (!answer) { log(NO_ACCESS); return ""; }
+  if (answer.cut > 0) log(`::warning::Traces has ${answer.cut} more groups than it sent, the ones with the fewest events: they are not on the list`);
   let previous = {};
   try { previous = previousOf(readFile(opt("previous") ?? "/dev/null")); } catch { /* the first run */ }
   const github = io ?? githubIo();
