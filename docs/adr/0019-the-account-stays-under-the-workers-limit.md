@@ -124,7 +124,8 @@ Correction: the 13% for our own jobs is too high. Part of it was another secrets
 | Form buttons in place of endless links (tools, translate) | Live Dec 22, full day not measured yet |
 | Block by network for the scanner on rented servers (Dec 22, 12:39 UTC) | No scan seen in the first hour. It comes in waves, so not proven |
 | Files for the rest of the connector questions on search | Not possible, see below |
-| Form buttons in place of the search links on videos (Dec 23, 22:32 UTC) | Live; the hourly count after it is not measured yet |
+| Form buttons in place of the search links on videos (Dec 23, 22:32 UTC) | No drop in the first 45 minutes: it works through a list of addresses it had already collected (below) |
+| A challenge for the scraper on videos, on what its requests lack (Dec 23, 23:18 UTC, in the dashboard) | Worked at once: `flisk-videos` fell from about 60 runs a minute to 1 to 3. One night is not a full day |
 | GEL finds such links by itself (`crawl-loop`, ADR 0041) | New on Dec 23; no repository fixed by it yet |
 
 ### The scraper on videos.flisk.si (Dec 23)
@@ -138,6 +139,14 @@ Correction: the 13% for our own jobs is too high. Part of it was another secrets
   none with more than 14 requests. Three fixed browser names (Edge 148, Firefox 151 and Chrome 149 on a Mac), full browser headers,
   no referrer. robots.txt already disallowed `/?` and `/watch`; it did not read it. So neither an address, a browser name nor a
   missing header marks it.
+- After the fix it kept the same pace, about 300 requests per 5 minutes. A second tail showed why: 30 of 31 searches still had
+  the title written with `%20`, the form only the removed link produced (a form and an address bar send `+`). It no longer finds
+  new searches, but each search it already holds still lists twenty videos. So removing the links stops the loop from growing; it
+  does not stop a crawler that is already inside it. That takes step 4 of the plan, or waiting until its list is empty.
+- The owner then allowed step 4. One more condition in the challenge rule of flisk.si (rule 5) matches page loads on
+  videos.flisk.si that lack something every real browser sends. Real Chrome and the app's own browser still open the search and
+  watch pages, `/api/search` is not touched, and the runs fell within a minute. What it matches is kept in the dashboard, not here.
+  The rules as they were are in the dashboard's localStorage key `flisk-waf-backup-1223`.
 - Fix: flisk-sh/videos#44. "More like this", the filters and the pager are form buttons. Results still link to their videos.
 - A trap when reading the numbers: the zone showed 31,000 more requests to `/cache/watch/v1`, `/cache/sepia/v1` and
   `/cache/archive/v1` with no browser name. Those are the Worker's own Cache API reads and writes. They are not Worker requests.
