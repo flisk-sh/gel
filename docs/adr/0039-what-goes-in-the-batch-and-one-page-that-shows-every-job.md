@@ -29,7 +29,7 @@ what the product does:
 | `dependabot-alerts` | lockfile updates |
 | `icons`, `shared-pages`, `site-chrome`, `third-party-hosts` | files every site shares |
 | `principles` | the block in `AGENTS.md` that points to the org's principles (added 2026-12-24, [ADR-0008](https://github.com/flisk-sh/.github/blob/main/docs/adr/0008-principles-and-threat-model-live-in-this-repository.md)) |
-| `service-jwt` | the service token file from flisk-sh/connectors (added 2026-12-24, [ADR 0046](0046-a-synced-copy-needs-no-test-and-no-hand-made-pull-request.md)) |
+| `service-jwt` | the service token file from flisk-sh/connectors (added 2026-12-24, [ADR 0047](0047-a-synced-copy-needs-no-test-and-no-hand-made-pull-request.md)) |
 
 A change **gets a pull request of its own** when it can fail for a reason of that repository, or a person has to read it:
 

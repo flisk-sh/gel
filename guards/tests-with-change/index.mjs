@@ -36,7 +36,7 @@ export const isLoopBranch = (ref) => /^gel\/(fix-[a-z0-9-]+|bump-pin|batch)$/.te
 const ADDS_BEHAVIOUR = /^fix\(site-chrome\): /;
 const owesTest = (ctx) => ctx.prHead === "gel/batch" && (ctx.subjects ?? []).some((s) => ADDS_BEHAVIOUR.test(s));
 
-// A file that is an exact copy of one in another flisk-sh repository has its tests there (ADR 0046). The copy is proven, not
+// A file that is an exact copy of one in another flisk-sh repository has its tests there (ADR 0047). The copy is proven, not
 // assumed: a workflow runs scripts/sync-<name>.mjs with --check, the script names the file and the source, and this pull request
 // changes neither of the two.
 const WORKFLOW = /^\.github\/workflows\/[^/]+\.ya?ml$/;

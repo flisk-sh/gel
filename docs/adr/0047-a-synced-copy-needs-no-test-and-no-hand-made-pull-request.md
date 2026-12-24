@@ -1,4 +1,4 @@
-# 0046. A synced copy needs no test of its own, and no pull request by hand
+# 0047. A synced copy needs no test of its own, and no pull request by hand
 
 Date: 2026-12-24. Status: accepted (the owner asked for the cause to be fixed in GEL).
 

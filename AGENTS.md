@@ -207,7 +207,7 @@ The `principles` producer of `Batch org changes` (`lib/batch/principles.mjs`) ke
 
 ## Do not copy service-jwt.js by hand
 
-Its source and tests are in flisk-sh/connectors (`worker/src/service-jwt.js`). The `service-jwt` producer of `Batch org changes` (`lib/batch/service-jwt.mjs`, [ADR 0046](docs/adr/0046-a-synced-copy-needs-no-test-and-no-hand-made-pull-request.md)) brings it to every repository with `scripts/sync-service-jwt.mjs`. After a change there, run it at once, because each repository's sync check is red until it lands:
+Its source and tests are in flisk-sh/connectors (`worker/src/service-jwt.js`). The `service-jwt` producer of `Batch org changes` (`lib/batch/service-jwt.mjs`, [ADR 0047](docs/adr/0047-a-synced-copy-needs-no-test-and-no-hand-made-pull-request.md)) brings it to every repository with `scripts/sync-service-jwt.mjs`. After a change there, run it at once, because each repository's sync check is red until it lands:
 
 ```bash
 gh workflow run "Batch org changes" -R flisk-sh/gel -f producers=service-jwt
