@@ -244,7 +244,7 @@ export function collectFacts(files, read) {
   const all = texts.map(([, t]) => t).join("\n") + "\n" + wr;
 
   // SQL: every .sql file (schema.sql, db/*.sql, migrations/) and SQL written in code. Each file is read up to FILE_LOOK characters.
-  const sql = files.filter((f) => SQL_FILE.test(f) && !isTest(f)).sort();
+  const sql = files.filter((f) => SQL_FILE.test(f) && !isTest(f)).sort((a, b) => (String(a) < String(b) ? -1 : String(a) > String(b) ? 1 : 0));
   const sqlTexts = [...sql.map((f) => (read(f) ?? "").slice(0, FILE_LOOK)), ...texts.map(([, t]) => t).filter((t) => /CREATE\s+TABLE/i.test(t))];
   const tables = tablesOf(sqlTexts);
   const bindings = bindingsOf(wr);
