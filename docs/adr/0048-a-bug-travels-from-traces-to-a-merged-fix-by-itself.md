@@ -39,6 +39,7 @@ So the path existed on paper and no bug could reach its end.
 6. **A course report stays on the list for three days.** It is made once, so silence says nothing.
 7. **An error known only from Cloudflare never causes a revert.** Those logs come late, so the start of the error cannot be matched to a deploy.
 8. **Error text is data.** The fixer is told so, and every change still has to pass the repository's checks.
+9. **Every line gets its turn.** The fixer takes 4 entries a run, red checks first. The old order moved by 8 every hour, for a fixer that ran in four shards; between two runs of today's fixer that is 48, so with 6 entries (the list of 2026-12-24) the same four stayed in front for ever, and the Translate report was last. Now each run starts further on, and course reports, which leave the list after three days, are in front of the other Trace groups on every second run. Four or more red checks still take the whole run.
 
 ## Options
 

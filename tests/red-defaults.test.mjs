@@ -74,7 +74,7 @@ test("a cancelled or failed SonarCloud analysis of a private repository is repor
   assert.match(md, /o\/p: SonarCloud Code Analysis/);
 });
 
-import { running, rotate } from "../lib/red-defaults.mjs";
+import { running } from "../lib/red-defaults.mjs";
 
 test("a failed commit status is red, a pending one is not", () => {
   assert.deepEqual(redRuns([], { isPrivate: false, statuses: [{ context: "render", state: "error" }, { context: "x", state: "pending" }] }), ["render"]);
@@ -86,13 +86,4 @@ test("a repository whose checks are still running is not marked fixed", () => {
   assert.equal(running([], [{ state: "success" }]), false);
   const h = updateHistory({ "o/a": { since: "2026-12-20T10:00:00Z", failing: ["ci"] } }, [], "2026-12-20T11:00:00Z", undefined, new Set(["o/a"]));
   assert.equal(h["o/a"].fixedAt, undefined);
-});
-
-test("over the hours every repository reaches the front of a shard", () => {
-  for (const n of [1, 5, 12, 13, 20, 24]) {
-    const list = Array.from({ length: n }, (_, i) => i);
-    const handled = new Set();
-    for (let hour = 0; hour < 48; hour++) for (const x of rotate(list, new Date(hour * 3_600_000).toISOString()).slice(0, 8)) handled.add(x);
-    assert.equal(handled.size, n, `${n} repositories`);
-  }
 });
