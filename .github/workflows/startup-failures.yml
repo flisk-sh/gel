@@ -1,5 +1,5 @@
 # Daily: raise an issue in flisk-sh/gel for every public flisk-sh repo whose workflows ended as startup_failure in the last two days
-# (GitHub refused the workflow, no job ran, no check went red). The issue closes itself after two days without one.
+# (GitHub refused the workflow, no job ran, no check went red). The issue closes itself once the workflow starts again, or after two days without one.
 # See scripts/startup-failures.mjs. Kill switch: set the repository variable GEL_PAUSE to 1.
 name: Alarm on workflow startup failures
 on:

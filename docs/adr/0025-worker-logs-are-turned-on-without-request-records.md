@@ -1,6 +1,6 @@
-# Worker logs are turned on without request records, and a person merges it
+# Worker logs are turned on without request records
 
-Date: 2026-12-23. Status: proposed. Follows [ADR 0024](0024-config-gaps-are-fixed-by-rule-in-the-autofix-loop.md).
+Date: 2026-12-23. Status: accepted, except who merges: GEL does since 2026-12-24 ([ADR 0050](0050-gel-merges-the-worker-logs-pull-requests.md)). Follows [ADR 0024](0024-config-gaps-are-fixed-by-rule-in-the-autofix-loop.md).
 
 ## Context
 

@@ -100,7 +100,7 @@ It also merges the org job's pull requests (`ORG_JOBS` in `lib/merge-green.mjs`)
 - A team member's "request changes" holds a pull request until they approve or the review is dismissed, also from a reader, whom GitHub leaves out of `reviewDecision` (`changesRequested` in `lib/reviews.mjs`; a job that merges asks it).
 - It never merges `secrets` or `ship` (`NO_APP_MERGE`: ship's ruleset `main: trusted people only` refuses the App, org pull requests included). It does merge `gel` and `.github`.
 - A pull request from a fork merges only when a named approver (`CONTRIBUTOR_APPROVERS` in `lib/reviews.mjs`) approved its head commit and every rule of [ADR 0032](docs/adr/0032-approved-contributor-pull-requests-merge-by-themselves.md) holds: a merge commit, never in `gel`, `.github`, `secrets` or `ship`, never one that changes `.github/`. Approving is therefore merging: do not approve what should not ship. `hold` keeps it open; the repository variable `GEL_CONTRIBUTORS_PAUSE` stops all of them. An agent opens the pull request and leaves the merge to this job.
-- In `gel` itself a green `claude/*` pull request that is behind `main` is brought up to date and tested again before it merges, one at a time ([ADR 0040](docs/adr/0040-fewer-jobs-and-none-that-stops-unseen.md)). Pull before you push.
+- In `gel` itself a green `claude/*` pull request that is behind `main` is brought up to date and tested again before it merges, one at a time ([ADR 0040](docs/adr/0040-fewer-jobs-and-none-that-stops-unseen.md)); the next one follows in the same run ([ADR 0051](docs/adr/0051-the-next-green-pull-request-takes-its-turn-in-the-same-run.md)). Pull before you push.
 - To merge at once instead of waiting for the schedule: `gh workflow run "Merge green agent PRs" -R flisk-sh/gel`.
 - `GEL_PAUSE` set to `1` stops it, as for the other org jobs.
 
@@ -116,7 +116,7 @@ A new rule is a line in `REWRITERS` with a test of what it refuses.
 
 ## Do not chase workflow startup failures by hand
 
-The `Alarm on workflow startup failures` workflow (`.github/workflows/startup-failures.yml`, `scripts/startup-failures.mjs`, logic in `lib/startup-failure.mjs`) runs daily. For every public, non-archived flisk-sh repo it lists the workflow runs of the last two days that ended as `startup_failure` (GitHub refused the workflow, so no job ran and no check went red) and raises one issue in flisk-sh/gel, `GEL workflow startup failure in <repo>`. The issue closes itself after two days without one.
+The `Alarm on workflow startup failures` workflow (`.github/workflows/startup-failures.yml`, `scripts/startup-failures.mjs`, logic in `lib/startup-failure.mjs`) runs daily. For every public, non-archived flisk-sh repo it lists the workflow runs of the last two days that ended as `startup_failure` (GitHub refused the workflow, so no job ran and no check went red) and raises one issue in flisk-sh/gel, `GEL workflow startup failure in <repo>`. The issue closes itself once the refused workflow starts again on the same event, or after two days without one.
 
 - The run's error annotation says why. Fix the cause (an Actions policy, a pin that does not resolve, permissions the caller does not grant), not the alarm.
 - It only reads other repos and writes issues here, with the workflow's own token.

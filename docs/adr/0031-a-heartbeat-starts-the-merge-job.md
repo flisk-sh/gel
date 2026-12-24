@@ -11,7 +11,7 @@ jobs, but it too is started by a schedule or a CI run. On 2026-12-23, with `flis
 ## Decision
 
 `heartbeat.yml` is a chain of runs. The `heartbeat` environment holds each run for 15 minutes, on no runner. The run starts the
-merge job if the last one is 15 minutes old, starts the schedule watchdog, and starts the next beat. `GITHUB_TOKEN` may dispatch
+merge job if the last full one is 15 minutes old (a run after a dogfood run or a cancelled one does not count), starts the schedule watchdog, and starts the next beat. `GITHUB_TOKEN` may dispatch
 workflows, so it needs no new credential. An hourly schedule restarts a broken chain.
 
 The environment is a repository setting: `gh api -X PUT repos/flisk-sh/gel/environments/heartbeat -F wait_timer=15`. A run that
