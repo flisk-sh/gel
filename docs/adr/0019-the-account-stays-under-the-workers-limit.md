@@ -131,6 +131,10 @@ Correction: the 13% for our own jobs is too high. Part of it was another secrets
 | GEL finds such links by itself (`crawl-loop`, ADR 0041) | New on Dec 23; no repository fixed by it yet |
 | The icon of flisk.sh skips its Worker (Dec 23) | Live: one run less per page load, about 5,200 on Dec 23 |
 
+### Picking a Flisk project (Dec 24, an estimate)
+
+Ship and Analytics can ask Flisk Platform for a person's projects ([connectors ADR 0151](https://github.com/flisk-sh/connectors/blob/main/docs/adr/0151-one-project-a-practice-account-and-switching.md)). Read from the code, not measured: at most 2 more Worker requests each time a signed-in person opens the page, one on the service and one on Platform. The second is skipped for 60 seconds after an answer. 500 opens a day would be about 1,000 requests, 1% of the limit. Crawlers do not cause it, because it needs a sign-in. Compare Ship, Analytics and Platform with their quiet days before Grow and README Score get the same.
+
 ### The scraper on videos.flisk.si (Dec 23)
 
 - 87,360 Worker requests by 22:30 UTC, about 95,000 for the day. `flisk-videos` had 28,758 (a quiet day: 197): 200 to 700 an hour
