@@ -12,10 +12,26 @@ const api = (path) => {
   if (path.includes("/.github/commits?")) return [commit(NEWEST, "2026-12-24T00:00:00Z"), commit(ACTION, "2026-12-20T00:00:00Z"), commit(OLD, "2026-12-01T00:00:00Z")];
   throw new Error(`not expected: ${path}`);
 };
+const workflow = (sha) => `name: Deploy
+on:
+  push:
+    branches: [main]
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: flisk-sh/.github/actions/safe-deploy@${sha} # v1.5.0
+        env:
+          CLOUDFLARE_API_TOKEN: \${{ secrets.CLOUDFLARE_API_TOKEN }}
+        with:
+          url: https://x.flisk.si
+          wrangler: npx --yes wrangler@4
+          deploy: npx --yes wrangler@4 deploy
+`;
 const plan = (sha) => safeDeploy.plan({
   repo: "flisk-sh/flisk-cli", fork: false, state: safeDeploy.setup({ api, org: "flisk-sh" }), answer: async () => "",
   workflows: () => [".github/workflows/deploy.yml"],
-  read: (p) => (p.endsWith("deploy.yml") ? `on:\n  push:\njobs:\n  d:\n    steps:\n      - uses: flisk-sh/.github/actions/safe-deploy@${sha} # v1.5.0\n` : null),
+  read: (p) => (p.endsWith("deploy.yml") ? workflow(sha) : null),
 });
 
 test("a repo Dependabot already moved past the action's last change is left alone", async () => {
