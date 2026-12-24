@@ -1,5 +1,5 @@
 {
-  "at": "2026-12-24T18:53:58.135Z",
+  "at": "2026-12-24T21:55:12.263Z",
   "repos": [
     {
       "repo": "flisk-sh/code",
@@ -678,15 +678,9 @@
     {
       "repo": "flisk-sh/flisk-cli",
       "branch": "main",
-      "open": 161,
+      "open": 151,
       "taken": 0,
-      "hunts": [
-        {
-          "number": 1050,
-          "title": "Find 10 bugs: databases, secrets and dependsOn",
-          "bugs": 10
-        }
-      ],
+      "hunts": [],
       "queue": [
         {
           "number": 993,
@@ -1509,328 +1503,6 @@
       ]
     },
     {
-      "repo": "flisk-sh/gel",
-      "branch": "main",
-      "open": 34,
-      "taken": 0,
-      "hunts": [],
-      "queue": [
-        {
-          "number": 598,
-          "title": "Tracking: everything the GEL status page showed as broken, stuck or stopped (2026-12-23)",
-          "labels": [
-            "github-actions",
-            "ci-cd",
-            "reliability",
-            "developer-experience",
-            "automation",
-            "hygiene",
-            "dogfood",
-            "priority: P1",
-            "tracking",
-            "root-cause-known",
-            "visibility",
-            "cross-repo",
-            "status-page",
-            "area: autofix",
-            "area: status-page"
-          ],
-          "priority": 1,
-          "author": "odykyi",
-          "created": "2026-12-23"
-        },
-        {
-          "number": 592,
-          "title": "safe-deploy: one failed deploy in any repository turns the whole job red (10 of its last 32 runs)",
-          "labels": [
-            "bug",
-            "github-actions",
-            "reliability",
-            "automation",
-            "has-repro",
-            "difficulty: medium",
-            "priority: P2",
-            "ready-for-agent",
-            "root-cause-known",
-            "ci-failure",
-            "false-alarm",
-            "cross-repo",
-            "status-page",
-            "area: deploy",
-            "area: observability",
-            "state: failing",
-            "cloudflare-workers",
-            "agent-safe"
-          ],
-          "priority": 2,
-          "author": "odykyi",
-          "created": "2026-12-23"
-        },
-        {
-          "number": 593,
-          "title": "directory-policy: the fixer removes backticks that sdd needs, so its pull request can never merge (969 findings)",
-          "labels": [
-            "bug",
-            "automation",
-            "consistency",
-            "testing",
-            "has-repro",
-            "difficulty: medium",
-            "priority: P2",
-            "directory-finding",
-            "ready-for-agent",
-            "root-cause-known",
-            "blocked",
-            "cross-repo",
-            "status-page",
-            "area: autofix",
-            "area: claude-directory",
-            "fixer: directory-policy",
-            "state: stuck",
-            "agent-safe"
-          ],
-          "priority": 2,
-          "author": "odykyi",
-          "created": "2026-12-23"
-        },
-        {
-          "number": 596,
-          "title": "frozen-install: 165 findings left that its fixer has no rule for, mostly a package.json without a lockfile",
-          "labels": [
-            "bug",
-            "enhancement",
-            "good first issue",
-            "automation",
-            "consistency",
-            "dependencies",
-            "has-repro",
-            "difficulty: medium",
-            "priority: P2",
-            "ready-for-agent",
-            "root-cause-known",
-            "cross-repo",
-            "status-page",
-            "area: autofix",
-            "area: supply-chain",
-            "fixer: frozen-install",
-            "state: stopped",
-            "security",
-            "agent-safe"
-          ],
-          "priority": 2,
-          "author": "odykyi",
-          "created": "2026-12-23"
-        },
-        {
-          "number": 597,
-          "title": "wrangler-observability: 6 pull requests wait for the owner, and they keep the fixer from opening more",
-          "labels": [
-            "enhancement",
-            "good first issue",
-            "reliability",
-            "difficulty: easy",
-            "automation",
-            "low-effort",
-            "priority: P2",
-            "ready-for-human",
-            "root-cause-known",
-            "blocked",
-            "cross-repo",
-            "status-page",
-            "area: autofix",
-            "area: observability",
-            "fixer: wrangler-observability",
-            "state: waits-for-owner",
-            "cloudflare-workers"
-          ],
-          "priority": 2,
-          "author": "odykyi",
-          "created": "2026-12-23"
-        },
-        {
-          "number": 594,
-          "title": "Status page: pinned-actions shows as broken, but its only finding is planted on purpose in gel-e2e",
-          "labels": [
-            "bug",
-            "difficulty: easy",
-            "priority: P3",
-            "consistency",
-            "javascript",
-            "low-effort",
-            "has-repro",
-            "ready-for-agent",
-            "root-cause-known",
-            "false-alarm",
-            "visibility",
-            "status-page",
-            "area: status-page",
-            "area: supply-chain",
-            "fixer: pinned-actions",
-            "state: delivers-nothing",
-            "security",
-            "agent-safe"
-          ],
-          "priority": 3,
-          "author": "odykyi",
-          "created": "2026-12-23"
-        },
-        {
-          "number": 1,
-          "title": "chore(repo): flisk-sh/gel has no GitHub topics, so it cannot be found in search",
-          "labels": [
-            "documentation",
-            "enhancement",
-            "good first issue",
-            "help wanted",
-            "github-actions",
-            "ci-cd",
-            "yaml",
-            "shell",
-            "developer-experience",
-            "difficulty: easy",
-            "priority: P3",
-            "automation",
-            "consistency",
-            "chore",
-            "hygiene",
-            "discoverability",
-            "seo"
-          ],
-          "priority": 3,
-          "author": "odykyi",
-          "created": "2026-11-16"
-        },
-        {
-          "number": 75,
-          "title": "feat(queue): merge-queue readiness gates from flisk's 5 weeks of queue incidents",
-          "labels": [
-            "enhancement",
-            "github-actions",
-            "ci-cd",
-            "yaml",
-            "shell",
-            "reliability",
-            "developer-experience",
-            "priority: P3",
-            "automation",
-            "consistency",
-            "chore",
-            "hygiene",
-            "area-repo",
-            "testing",
-            "unit-tests",
-            "javascript",
-            "node",
-            "coverage",
-            "dx"
-          ],
-          "priority": 3,
-          "author": "odykyi",
-          "created": "2026-11-22"
-        },
-        {
-          "number": 209,
-          "title": "directory: Flisk App Builder (flisk-sh/flisk-cli)",
-          "labels": [
-            "directory-finding"
-          ],
-          "priority": 5,
-          "author": "github-actions[bot]",
-          "created": "2026-12-19"
-        },
-        {
-          "number": 210,
-          "title": "directory: AI Agent Jobs Board (flisk-sh/jobs)",
-          "labels": [
-            "directory-finding"
-          ],
-          "priority": 5,
-          "author": "github-actions[bot]",
-          "created": "2026-12-19"
-        },
-        {
-          "number": 226,
-          "title": "GEL misses these SonarCloud rules",
-          "labels": [],
-          "priority": 5,
-          "author": "github-actions[bot]",
-          "created": "2026-12-20"
-        },
-        {
-          "number": 477,
-          "title": "GEL workflow startup failure in flisk-sh/bot",
-          "labels": [],
-          "priority": 5,
-          "author": "github-actions[bot]",
-          "created": "2026-12-22"
-        },
-        {
-          "number": 478,
-          "title": "GEL workflow startup failure in flisk-sh/learn",
-          "labels": [],
-          "priority": 5,
-          "author": "github-actions[bot]",
-          "created": "2026-12-22"
-        },
-        {
-          "number": 479,
-          "title": "GEL workflow startup failure in flisk-sh/ranker",
-          "labels": [],
-          "priority": 5,
-          "author": "github-actions[bot]",
-          "created": "2026-12-22"
-        },
-        {
-          "number": 480,
-          "title": "GEL workflow startup failure in flisk-sh/flisk.si",
-          "labels": [],
-          "priority": 5,
-          "author": "github-actions[bot]",
-          "created": "2026-12-22"
-        },
-        {
-          "number": 481,
-          "title": "GEL workflow startup failure in flisk-sh/flisk-import",
-          "labels": [],
-          "priority": 5,
-          "author": "github-actions[bot]",
-          "created": "2026-12-22"
-        },
-        {
-          "number": 482,
-          "title": "GEL workflow startup failure in flisk-sh/cilytics",
-          "labels": [],
-          "priority": 5,
-          "author": "github-actions[bot]",
-          "created": "2026-12-22"
-        },
-        {
-          "number": 483,
-          "title": "GEL workflow startup failure in flisk-sh/live-preview",
-          "labels": [],
-          "priority": 5,
-          "author": "github-actions[bot]",
-          "created": "2026-12-22"
-        },
-        {
-          "number": 484,
-          "title": "GEL workflow startup failure in flisk-sh/readme-score",
-          "labels": [],
-          "priority": 5,
-          "author": "github-actions[bot]",
-          "created": "2026-12-22"
-        },
-        {
-          "number": 485,
-          "title": "GEL workflow startup failure in flisk-sh/helpdock",
-          "labels": [],
-          "priority": 5,
-          "author": "github-actions[bot]",
-          "created": "2026-12-22"
-        }
-      ]
-    },
-    {
       "repo": "flisk-sh/founder",
       "branch": "main",
       "open": 34,
@@ -2309,6 +1981,290 @@
           "priority": 5,
           "author": "odykyi",
           "created": "2026-11-02"
+        }
+      ]
+    },
+    {
+      "repo": "flisk-sh/gel",
+      "branch": "main",
+      "open": 33,
+      "taken": 0,
+      "hunts": [],
+      "queue": [
+        {
+          "number": 598,
+          "title": "Tracking: everything the GEL status page showed as broken, stuck or stopped (2026-12-23)",
+          "labels": [
+            "github-actions",
+            "ci-cd",
+            "reliability",
+            "developer-experience",
+            "automation",
+            "hygiene",
+            "dogfood",
+            "priority: P1",
+            "tracking",
+            "root-cause-known",
+            "visibility",
+            "cross-repo",
+            "status-page",
+            "area: autofix",
+            "area: status-page"
+          ],
+          "priority": 1,
+          "author": "odykyi",
+          "created": "2026-12-23"
+        },
+        {
+          "number": 593,
+          "title": "directory-policy: the fixer removes backticks that sdd needs, so its pull request can never merge (969 findings)",
+          "labels": [
+            "bug",
+            "automation",
+            "consistency",
+            "testing",
+            "has-repro",
+            "difficulty: medium",
+            "priority: P2",
+            "directory-finding",
+            "ready-for-agent",
+            "root-cause-known",
+            "blocked",
+            "cross-repo",
+            "status-page",
+            "area: autofix",
+            "area: claude-directory",
+            "fixer: directory-policy",
+            "state: stuck",
+            "agent-safe"
+          ],
+          "priority": 2,
+          "author": "odykyi",
+          "created": "2026-12-23"
+        },
+        {
+          "number": 596,
+          "title": "frozen-install: 165 findings left that its fixer has no rule for, mostly a package.json without a lockfile",
+          "labels": [
+            "bug",
+            "enhancement",
+            "good first issue",
+            "automation",
+            "consistency",
+            "dependencies",
+            "has-repro",
+            "difficulty: medium",
+            "priority: P2",
+            "ready-for-agent",
+            "root-cause-known",
+            "cross-repo",
+            "status-page",
+            "area: autofix",
+            "area: supply-chain",
+            "fixer: frozen-install",
+            "state: stopped",
+            "security",
+            "agent-safe"
+          ],
+          "priority": 2,
+          "author": "odykyi",
+          "created": "2026-12-23"
+        },
+        {
+          "number": 597,
+          "title": "wrangler-observability: 6 pull requests wait for the owner, and they keep the fixer from opening more",
+          "labels": [
+            "enhancement",
+            "good first issue",
+            "reliability",
+            "difficulty: easy",
+            "automation",
+            "low-effort",
+            "priority: P2",
+            "ready-for-human",
+            "root-cause-known",
+            "blocked",
+            "cross-repo",
+            "status-page",
+            "area: autofix",
+            "area: observability",
+            "fixer: wrangler-observability",
+            "state: waits-for-owner",
+            "cloudflare-workers"
+          ],
+          "priority": 2,
+          "author": "odykyi",
+          "created": "2026-12-23"
+        },
+        {
+          "number": 1,
+          "title": "chore(repo): flisk-sh/gel has no GitHub topics, so it cannot be found in search",
+          "labels": [
+            "documentation",
+            "enhancement",
+            "good first issue",
+            "help wanted",
+            "github-actions",
+            "ci-cd",
+            "yaml",
+            "shell",
+            "developer-experience",
+            "difficulty: easy",
+            "priority: P3",
+            "automation",
+            "consistency",
+            "chore",
+            "hygiene",
+            "discoverability",
+            "seo"
+          ],
+          "priority": 3,
+          "author": "odykyi",
+          "created": "2026-11-16"
+        },
+        {
+          "number": 75,
+          "title": "feat(queue): merge-queue readiness gates from flisk's 5 weeks of queue incidents",
+          "labels": [
+            "enhancement",
+            "github-actions",
+            "ci-cd",
+            "yaml",
+            "shell",
+            "reliability",
+            "developer-experience",
+            "priority: P3",
+            "automation",
+            "consistency",
+            "chore",
+            "hygiene",
+            "area-repo",
+            "testing",
+            "unit-tests",
+            "javascript",
+            "node",
+            "coverage",
+            "dx"
+          ],
+          "priority": 3,
+          "author": "odykyi",
+          "created": "2026-11-22"
+        },
+        {
+          "number": 209,
+          "title": "directory: Flisk App Builder (flisk-sh/flisk-cli)",
+          "labels": [
+            "directory-finding"
+          ],
+          "priority": 5,
+          "author": "github-actions[bot]",
+          "created": "2026-12-19"
+        },
+        {
+          "number": 210,
+          "title": "directory: AI Agent Jobs Board (flisk-sh/jobs)",
+          "labels": [
+            "directory-finding"
+          ],
+          "priority": 5,
+          "author": "github-actions[bot]",
+          "created": "2026-12-19"
+        },
+        {
+          "number": 226,
+          "title": "GEL misses these SonarCloud rules",
+          "labels": [],
+          "priority": 5,
+          "author": "github-actions[bot]",
+          "created": "2026-12-20"
+        },
+        {
+          "number": 477,
+          "title": "GEL workflow startup failure in flisk-sh/bot",
+          "labels": [],
+          "priority": 5,
+          "author": "github-actions[bot]",
+          "created": "2026-12-22"
+        },
+        {
+          "number": 478,
+          "title": "GEL workflow startup failure in flisk-sh/learn",
+          "labels": [],
+          "priority": 5,
+          "author": "github-actions[bot]",
+          "created": "2026-12-22"
+        },
+        {
+          "number": 479,
+          "title": "GEL workflow startup failure in flisk-sh/ranker",
+          "labels": [],
+          "priority": 5,
+          "author": "github-actions[bot]",
+          "created": "2026-12-22"
+        },
+        {
+          "number": 480,
+          "title": "GEL workflow startup failure in flisk-sh/flisk.si",
+          "labels": [],
+          "priority": 5,
+          "author": "github-actions[bot]",
+          "created": "2026-12-22"
+        },
+        {
+          "number": 481,
+          "title": "GEL workflow startup failure in flisk-sh/flisk-import",
+          "labels": [],
+          "priority": 5,
+          "author": "github-actions[bot]",
+          "created": "2026-12-22"
+        },
+        {
+          "number": 482,
+          "title": "GEL workflow startup failure in flisk-sh/cilytics",
+          "labels": [],
+          "priority": 5,
+          "author": "github-actions[bot]",
+          "created": "2026-12-22"
+        },
+        {
+          "number": 483,
+          "title": "GEL workflow startup failure in flisk-sh/live-preview",
+          "labels": [],
+          "priority": 5,
+          "author": "github-actions[bot]",
+          "created": "2026-12-22"
+        },
+        {
+          "number": 484,
+          "title": "GEL workflow startup failure in flisk-sh/readme-score",
+          "labels": [],
+          "priority": 5,
+          "author": "github-actions[bot]",
+          "created": "2026-12-22"
+        },
+        {
+          "number": 485,
+          "title": "GEL workflow startup failure in flisk-sh/helpdock",
+          "labels": [],
+          "priority": 5,
+          "author": "github-actions[bot]",
+          "created": "2026-12-22"
+        },
+        {
+          "number": 487,
+          "title": "GEL workflow startup failure in flisk-sh/fliskos",
+          "labels": [],
+          "priority": 5,
+          "author": "github-actions[bot]",
+          "created": "2026-12-22"
+        },
+        {
+          "number": 488,
+          "title": "GEL workflow startup failure in flisk-sh/analytics",
+          "labels": [],
+          "priority": 5,
+          "author": "github-actions[bot]",
+          "created": "2026-12-22"
         }
       ]
     },
