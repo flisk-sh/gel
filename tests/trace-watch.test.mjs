@@ -317,3 +317,15 @@ test("the notes go to a repository that the workflow has checked to be private",
   assert.ok(step.indexOf("!= private") > 0 && step.indexOf("!= private") < step.indexOf("-X PUT"));
   assert.equal(yml.match(/trace-notes\.json/g).length, 5, "the file is named only where it is made, checked and sent");
 });
+
+test("a settled group stays settled while its error is not seen again, and comes back when it is", async () => {
+  const seen = (h) => group({ last_seen: ago(h), first_seen: ago(40), commits: [{ sha: null, count: 3, first: ago(40), last: ago(h) }], count: 3 });
+  const run = async (g, was) => (await plan({ groups: [g], previous: { [ID]: was }, now: NOW, io: fake().io })).out;
+  const done = { repo: "flisk-sh/chat", since: ago(40), last: ago(20), status: "done", doneAt: ago(6), how: "stopped after a merge" };
+  for (const was of [done, { ...done, how: "reverted" }, { ...done, status: "quiet", how: undefined }]) {
+    const out = await run(seen(20), was);
+    assert.deepEqual([out.repos, out.groups[ID]], [{}, was]);
+    assert.equal((await run(seen(1), was)).repos["flisk-sh/chat"].length, 1, "seen again: listed again");
+  }
+  assert.equal((await run(seen(20), { ...done, how: "marked" })).repos["flisk-sh/chat"].length, 1, "a person opened it again in Traces");
+});
