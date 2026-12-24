@@ -1,5 +1,5 @@
 {
-  "at": "2026-12-24T16:49:38.992Z",
+  "at": "2026-12-24T19:42:46.423Z",
   "days": 30,
   "fixers": [
     {
@@ -16,8 +16,8 @@
     },
     {
       "fixer": "sonar-patterns",
-      "repos": 21,
-      "findings": 112,
+      "repos": 20,
+      "findings": 110,
       "change": null,
       "proposed": 46,
       "merged": 46,
@@ -76,8 +76,8 @@
     },
     {
       "fixer": "privacy-page",
-      "repos": 1,
-      "findings": 1,
+      "repos": 0,
+      "findings": 0,
       "change": null,
       "proposed": 75,
       "merged": 73,
@@ -268,12 +268,12 @@
     },
     {
       "fixer": "wrangler-observability",
-      "repos": 23,
-      "findings": 23,
+      "repos": 21,
+      "findings": 21,
       "change": null,
-      "proposed": 18,
-      "merged": 10,
-      "open": 8,
+      "proposed": 20,
+      "merged": 18,
+      "open": 2,
       "turnedDown": 0,
       "reverted": 0,
       "stuck": 0
@@ -336,12 +336,12 @@
       "day": "2026-12-24",
       "findings": {
         "pinned-actions": 0,
-        "sonar-patterns": 112,
+        "sonar-patterns": 110,
         "crawl-trap": 0,
         "directory-policy": 1144,
         "workflow-checkout-safety": 0,
         "shared-files": 4,
-        "privacy-page": 1,
+        "privacy-page": 0,
         "third-party-hosts": 36,
         "workflow-job-permissions": 0,
         "install-ignore-scripts": 1,
@@ -357,7 +357,7 @@
         "package-metadata": 420,
         "redundant-npm-install": 0,
         "workflow-timeouts": 0,
-        "wrangler-observability": 23,
+        "wrangler-observability": 21,
         "crawl-loop": 0,
         "mcp-server": 0
       }
