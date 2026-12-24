@@ -1,0 +1,20 @@
+[
+  {"name":"learn#192: an open box says it was never tried on the real thing","label":"bad","files":{"README.md":"x\n","web/app.js":"2\n"},"ctx":{"claim":"feat: x\n## Tested\n- [x] unit tests\n- [ ] Not tried on a real Fleet computer"},"base":{"README.md":"x\n","web/app.js":"1\n"}},
+  {"name":"an open box in other words","label":"bad","files":{"README.md":"x\n","web/app.js":"2\n"},"ctx":{"claim":"fix\n- [ ] never been verified against production"},"base":{"README.md":"x\n","web/app.js":"1\n"}},
+  {"name":"a sentence that opens with it","label":"bad","files":{"README.md":"x\n","web/app.js":"2\n"},"ctx":{"claim":"fix\n\nNot tested on Safari."},"base":{"README.md":"x\n","web/app.js":"1\n"}},
+  {"name":"untested as the first word","label":"bad","files":{"README.md":"x\n","web/app.js":"2\n"},"ctx":{"claim":"fix\n* **Untested** with a real key"},"base":{"README.md":"x\n","web/app.js":"1\n"}},
+  {"name":"an open box with a hyphen","label":"bad","files":{"README.md":"x\n","web/app.js":"2\n"},"ctx":{"claim":"fix\n- [ ] un-tested on Windows"},"base":{"README.md":"x\n","web/app.js":"1\n"}},
+  {"name":"the box is ticked","label":"good","files":{"README.md":"x\n","web/app.js":"2\n"},"ctx":{"claim":"fix\n- [x] Not tried on a real computer before; done now, output below"},"base":{"README.md":"x\n","web/app.js":"1\n"}},
+  {"name":"a follow-up is named on the line","label":"good","files":{"README.md":"x\n","web/app.js":"2\n"},"ctx":{"claim":"fix\n- [ ] Not tried on a real computer, tracked in #12"},"base":{"README.md":"x\n","web/app.js":"1\n"}},
+  {"name":"a follow-up in another repository","label":"good","files":{"README.md":"x\n","web/app.js":"2\n"},"ctx":{"claim":"fix\n- [ ] Not tried live, tracked in flisk-sh/fleet#300"},"base":{"README.md":"x\n","web/app.js":"1\n"}},
+  {"name":"a draft waits for somebody","label":"good","files":{"README.md":"x\n","web/app.js":"2\n"},"ctx":{"claim":"fix\n- [ ] Not tested yet","draft":true},"base":{"README.md":"x\n","web/app.js":"1\n"}},
+  {"name":"documentation only","label":"good","files":{"README.md":"x\n","docs/x.md":"2\n"},"ctx":{"claim":"docs\n- [ ] Not tested yet"},"base":{"README.md":"x\n","docs/x.md":"1\n"}},
+  {"name":"test files only","label":"good","files":{"README.md":"x\n","test/x.test.js":"2\n"},"ctx":{"claim":"test\n- [ ] Not tested yet"},"base":{"README.md":"x\n","test/x.test.js":"1\n"}},
+  {"name":"a bug is described, nothing is admitted","label":"good","files":{"README.md":"x\n","web/app.js":"2\n"},"ctx":{"claim":"fix: the queue\n\nThe retry path was not tested before, so the bug stayed. This adds the test."},"base":{"README.md":"x\n","web/app.js":"1\n"}},
+  {"name":"an open box from a template that says nothing of the kind","label":"good","files":{"README.md":"x\n","web/app.js":"2\n"},"ctx":{"claim":"fix\n- [ ] One change per pull request\n- [ ] No secret in the diff"},"base":{"README.md":"x\n","web/app.js":"1\n"}},
+  {"name":"the words are in a code block","label":"good","files":{"README.md":"x\n","web/app.js":"2\n"},"ctx":{"claim":"fix\n```\nNot tested\n- [ ] not tested\n```"},"base":{"README.md":"x\n","web/app.js":"1\n"}},
+  {"name":"the words are in a comment of the template","label":"good","files":{"README.md":"x\n","web/app.js":"2\n"},"ctx":{"claim":"fix\n<!--\nNot tested? Say so.\n-->\nWorks."},"base":{"README.md":"x\n","web/app.js":"1\n"}},
+  {"name":"the words are a quote","label":"good","files":{"README.md":"x\n","web/app.js":"2\n"},"ctx":{"claim":"fix\n> Not tested on Safari.\n\nTested on Safari now."},"base":{"README.md":"x\n","web/app.js":"1\n"}},
+  {"name":"GEL's own branch","label":"good","files":{"README.md":"x\n","web/app.js":"2\n"},"ctx":{"claim":"chore\n- [ ] Not tested","prHead":"gel/batch"},"base":{"README.md":"x\n","web/app.js":"1\n"}},
+  {"name":"nothing said","label":"good","files":{"README.md":"x\n","web/app.js":"2\n"},"ctx":{"claim":"feat: a button"},"base":{"README.md":"x\n","web/app.js":"1\n"}}
+]
