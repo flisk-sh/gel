@@ -74,7 +74,7 @@ test("a cancelled or failed SonarCloud analysis of a private repository is repor
   assert.match(md, /o\/p: SonarCloud Code Analysis/);
 });
 
-import { running, rotate } from "../lib/red-defaults.mjs";
+import { running, inTurn, besideRepair } from "../lib/red-defaults.mjs";
 
 test("a failed commit status is red, a pending one is not", () => {
   assert.deepEqual(redRuns([], { isPrivate: false, statuses: [{ context: "render", state: "error" }, { context: "x", state: "pending" }] }), ["render"]);
@@ -88,11 +88,39 @@ test("a repository whose checks are still running is not marked fixed", () => {
   assert.equal(h["o/a"].fixedAt, undefined);
 });
 
-test("over the hours every repository reaches the front of a shard", () => {
-  for (const n of [1, 5, 12, 13, 20, 24]) {
-    const list = Array.from({ length: n }, (_, i) => i);
-    const handled = new Set();
-    for (let hour = 0; hour < 48; hour++) for (const x of rotate(list, new Date(hour * 3_600_000).toISOString()).slice(0, 8)) handled.add(x);
+const check = (repo) => ({ repo, failing: ["ci"] });
+const trace = (repo, app = "chat") => ({ repo, failing: [`Trace group 0123456789abcdef: ${app} /x error, 1 events`] });
+const runs = Array.from({ length: 48 }, (_, i) => new Date(Date.parse("2026-12-24T03:20:00Z") + i * 6 * 3_600_000).toISOString()); // when the fixer runs
+
+test("over its runs the fixer reaches every red check, whatever the length of the list", () => {
+  for (let n = 1; n <= 24; n++) {
+    const list = Array.from({ length: n }, (_, i) => check(`o/${i}`));
+    const handled = new Set(runs.flatMap((at) => inTurn(list, at).slice(0, 4).map((r) => r.repo)));
     assert.equal(handled.size, n, `${n} repositories`);
   }
+});
+
+test("Trace groups get their turn behind three red checks", () => {
+  for (let n = 1; n <= 12; n++) {
+    const list = [...Array.from({ length: n }, (_, i) => trace(`t/${i}`)), check("o/a"), check("o/b"), check("o/c")];
+    const handled = new Set(runs.flatMap((at) => inTurn(list, at).slice(0, 4).map((r) => r.repo)));
+    assert.equal([...handled].filter((r) => r.startsWith("t/")).length, n, `${n} groups`);
+  }
+});
+
+test("red checks come first, then what a course reported, then other Trace groups; nothing is lost", () => {
+  const both = { repo: "o/both", failing: [...trace("x").failing, "ci"] };
+  const list = [trace("t/a"), trace("t/b"), trace("t/course", "learn"), check("o/a"), both];
+  for (const at of runs) {
+    const order = inTurn(list, at).map((r) => r.repo);
+    assert.deepEqual(new Set(order.slice(0, 2)), new Set(["o/a", "o/both"]));
+    assert.equal(order[2], "t/course");
+    assert.equal(new Set(order).size, 5);
+  }
+  assert.deepEqual(inTurn([], runs[0]), []);
+});
+
+test("an open CI repair holds back the red checks of its repository, not its Trace groups", () => {
+  assert.deepEqual(besideRepair(["ci", ...trace("x").failing]), trace("x").failing);
+  assert.deepEqual(besideRepair(["ci"]), []);
 });
