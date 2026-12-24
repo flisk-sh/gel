@@ -1,19 +1,19 @@
-# Open issues (2026-12-23 21:52 UTC)
+# Open issues (2026-12-24 00:59 UTC)
 
-1139 open issues in 101 repositories; 388 are in the queues below (at most 20 each).
+1130 open issues in 101 repositories; 384 are in the queues below (at most 20 each).
 
 | Repository | Open | In queue | Taken by an open PR | Hunts to close |
 |---|---|---|---|---|
 | flisk-sh/code | 207 | 20 | 0 | 0 |
-| flisk-sh/browser | 174 | 20 | 0 | 0 |
-| flisk-sh/flisk-cli | 164 | 20 | 0 | 0 |
+| flisk-sh/browser | 173 | 20 | 0 | 0 |
+| flisk-sh/flisk-cli | 155 | 20 | 0 | 0 |
 | flisk-sh/chat | 130 | 20 | 0 | 0 |
-| flisk-sh/founder | 37 | 20 | 0 | 0 |
-| flisk-sh/run-my-agents | 35 | 20 | 0 | 0 |
-| flisk-sh/gel | 32 | 20 | 0 | 0 |
+| flisk-sh/gel | 42 | 20 | 0 | 0 |
+| flisk-sh/founder | 34 | 20 | 0 | 0 |
+| flisk-sh/run-my-agents | 33 | 20 | 0 | 0 |
 | flisk-sh/grow | 20 | 12 | 0 | 0 |
 | flisk-sh/flisk-inference | 16 | 13 | 0 | 0 |
-| flisk-sh/learn | 16 | 15 | 0 | 0 |
+| flisk-sh/learn | 15 | 14 | 0 | 0 |
 | flisk-sh/fliskos | 13 | 8 | 0 | 0 |
 | flisk-sh/flisk-user-management | 11 | 10 | 0 | 0 |
 | flisk-sh/flisk-sh.github.io | 11 | 10 | 0 | 0 |
@@ -30,7 +30,6 @@
 | flisk-sh/gardener | 7 | 6 | 0 | 0 |
 | flisk-sh/fleet | 7 | 5 | 0 | 0 |
 | flisk-sh/jobs | 7 | 6 | 0 | 0 |
-| flisk-sh/search | 7 | 4 | 0 | 0 |
 | flisk-sh/releases | 6 | 5 | 0 | 0 |
 | flisk-sh/flisk-thor-storefront | 6 | 5 | 0 | 0 |
 | flisk-sh/awesome-flisk-framework | 5 | 5 | 0 | 0 |
@@ -38,6 +37,7 @@
 | flisk-sh/flisk-import | 5 | 3 | 0 | 0 |
 | flisk-sh/create-microservices | 5 | 2 | 0 | 0 |
 | flisk-sh/readme-score | 5 | 4 | 0 | 0 |
+| flisk-sh/search | 5 | 2 | 0 | 0 |
 | flisk-sh/create-flisk | 4 | 3 | 0 | 0 |
 | flisk-sh/flisk-tools | 4 | 3 | 0 | 0 |
 | flisk-sh/homebrew-tap | 4 | 3 | 0 | 0 |
@@ -67,7 +67,6 @@
 | flisk-sh/live-preview | 2 | 1 | 0 | 0 |
 | flisk-sh/flisk-template-portal | 2 | 1 | 0 | 0 |
 | flisk-sh/login | 2 | 2 | 0 | 0 |
-| flisk-sh/bot | 2 | 1 | 0 | 0 |
 | flisk-sh/flisk-labs | 1 | 0 | 0 | 0 |
 | flisk-sh/flisk-service-definitions | 1 | 0 | 0 | 0 |
 | flisk-sh/flisk-cli-starter | 1 | 0 | 0 | 0 |
@@ -83,6 +82,7 @@
 | flisk-sh/awesome-model-training | 1 | 1 | 0 | 0 |
 | flisk-sh/flisk-themes | 1 | 1 | 0 | 0 |
 | flisk-sh/cilytics | 1 | 0 | 0 | 0 |
+| flisk-sh/bot | 1 | 0 | 0 | 0 |
 | flisk-sh/cfworker2browser | 1 | 0 | 0 | 0 |
 | flisk-sh/linux2wasm | 1 | 0 | 0 | 0 |
 | flisk-sh/brain | 1 | 0 | 0 | 0 |
