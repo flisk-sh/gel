@@ -16,6 +16,7 @@ Every flisk-sh repo pins GEL to a commit SHA in `.github/workflows/gel.yml`. The
 
 - It runs every 6 hours, and waits for gel's own `selftest` and `GEL guards` checks on the new commit.
 - One run opens or moves at most 25 PRs (`max`, `all` for no cap). A repo already on the target does not count.
+- A repo with a deploy or release workflow of its own cannot take the pin ([ADR 0009](docs/adr/0009-deploy-and-release-go-through-the-shared-ci.md)). The run opens an issue here, "GEL autofix stuck: pin in <repo>", and closes it once the repo moved to the shared workflow (`lib/held.mjs`).
 - In a repo with `"mode": "block"`, guards new to it are listed in `docs/gel.json` as `"report"`, so a bump does not turn CI red by itself. The same holds when `mode` comes from the caller's `with:` inputs.
 
 To bump now, dispatch the workflow instead of opening PRs yourself:

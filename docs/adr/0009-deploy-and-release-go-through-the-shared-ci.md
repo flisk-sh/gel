@@ -34,3 +34,9 @@ own install, test, database and `wrangler deploy` lines around it, and a fix to 
 Consequence: a repo with a Worker deployed through its own `safe-deploy` job cannot take a new GEL pin until it calls
 `deploy-worker.yml` (ADR-0009 hold in `bump-pins`). The workflow takes `build` (extra steps), `test`, `database`,
 `environment` and `bun_version` for what a repo does differently.
+
+## Update (2026-12-24): a held repo is an issue, not a line nobody reads
+
+flisk-cli and flisk-demo-worker were held from 2026-12-21, and no log or alarm said so. flisk-cli ran a GEL 159 commits old, whose
+fixed bugs still blocked its pull requests. `Batch org changes` now opens one issue per held repo in flisk-sh/gel and closes it
+once the pin gets through.
