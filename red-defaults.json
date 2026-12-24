@@ -1,15 +1,6 @@
 {
-  "at": "2026-12-24T13:36:16.930Z",
-  "red": [
-    {
-      "repo": "flisk-sh/flisk.si",
-      "branch": "main",
-      "private": false,
-      "failing": [
-        "live"
-      ]
-    }
-  ],
+  "at": "2026-12-24T14:22:41.503Z",
+  "red": [],
   "blocked": [],
   "sonar": [],
   "history": {
@@ -429,7 +420,9 @@
       "since": "2026-12-24T07:28:20.243Z",
       "failing": [
         "live"
-      ]
+      ],
+      "fixedAt": "2026-12-24T14:22:41.503Z",
+      "pr": "https://github.com/flisk-sh/flisk.si/pull/212"
     }
   }
 }
