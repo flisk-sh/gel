@@ -1,5 +1,5 @@
 {
-  "at": "2026-12-24T15:24:07.205Z",
+  "at": "2026-12-24T16:28:23.261Z",
   "red": [
     {
       "repo": "flisk-sh/analytics",
@@ -7,6 +7,14 @@
       "private": false,
       "failing": [
         "deploy / Deploy"
+      ]
+    },
+    {
+      "repo": "flisk-sh/flisk-cli",
+      "branch": "main",
+      "private": false,
+      "failing": [
+        "PR bot (cancelled)"
       ]
     }
   ],
@@ -224,12 +232,10 @@
       "pr": "https://github.com/flisk-sh/traces/pull/80"
     },
     "flisk-sh/flisk-cli": {
-      "since": "2026-12-24T09:25:03.120Z",
+      "since": "2026-12-24T16:28:23.261Z",
       "failing": [
         "PR bot (cancelled)"
-      ],
-      "fixedAt": "2026-12-24T12:34:35.534Z",
-      "pr": "https://github.com/flisk-sh/flisk-cli/pull/1231"
+      ]
     },
     "flisk-sh/releases": {
       "since": "2026-12-24T01:35:40.911Z",
