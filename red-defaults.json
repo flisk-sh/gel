@@ -1,38 +1,6 @@
 {
-  "at": "2026-12-24T00:22:43.930Z",
+  "at": "2026-12-24T01:35:40.911Z",
   "red": [
-    {
-      "repo": "flisk-sh/flisk-docker-compose-example",
-      "branch": "master",
-      "private": false,
-      "failing": [
-        "🐳 Docker Compose project setup E2E"
-      ]
-    },
-    {
-      "repo": "flisk-sh/create-microservices",
-      "branch": "main",
-      "private": false,
-      "failing": [
-        "Test"
-      ]
-    },
-    {
-      "repo": "flisk-sh/learn",
-      "branch": "main",
-      "private": false,
-      "failing": [
-        "SonarCloud Code Analysis"
-      ]
-    },
-    {
-      "repo": "flisk-sh/gel",
-      "branch": "main",
-      "private": false,
-      "failing": [
-        "watch (cancelled)"
-      ]
-    },
     {
       "repo": "flisk-sh/skill-news",
       "branch": "main",
@@ -42,11 +10,19 @@
       ]
     },
     {
-      "repo": "flisk-sh/flisk-cli",
+      "repo": "flisk-sh/releases",
       "branch": "main",
       "private": false,
       "failing": [
-        "PR bot (cancelled)"
+        "notify"
+      ]
+    },
+    {
+      "repo": "flisk-sh/learn",
+      "branch": "main",
+      "private": false,
+      "failing": [
+        "SonarCloud Code Analysis"
       ]
     }
   ],
@@ -267,15 +243,15 @@
       "since": "2026-12-24T00:22:43.930Z",
       "failing": [
         "PR bot (cancelled)"
-      ]
+      ],
+      "fixedAt": "2026-12-24T01:35:40.911Z",
+      "pr": "https://github.com/flisk-sh/flisk-cli/pull/1231"
     },
     "flisk-sh/releases": {
-      "since": "2026-12-23T00:32:11.431Z",
+      "since": "2026-12-24T01:35:40.911Z",
       "failing": [
         "notify"
-      ],
-      "fixedAt": "2026-12-23T20:23:23.077Z",
-      "pr": "https://github.com/flisk-sh/releases/pull/22"
+      ]
     },
     "flisk-sh/homebrew-tap": {
       "since": "2026-12-23T18:41:17.348Z",
@@ -441,13 +417,17 @@
       "since": "2026-12-24T00:22:43.930Z",
       "failing": [
         "🐳 Docker Compose project setup E2E"
-      ]
+      ],
+      "fixedAt": "2026-12-24T01:35:40.911Z",
+      "pr": "https://github.com/flisk-sh/flisk-docker-compose-example/pull/67"
     },
     "flisk-sh/create-microservices": {
       "since": "2026-12-24T00:22:43.930Z",
       "failing": [
         "Test"
-      ]
+      ],
+      "fixedAt": "2026-12-24T01:35:40.911Z",
+      "pr": "https://github.com/flisk-sh/create-microservices/pull/49"
     },
     "flisk-sh/skill-news": {
       "since": "2026-12-24T00:22:43.930Z",
