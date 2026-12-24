@@ -1,6 +1,15 @@
 {
-  "at": "2026-12-24T14:22:41.503Z",
-  "red": [],
+  "at": "2026-12-24T15:24:07.205Z",
+  "red": [
+    {
+      "repo": "flisk-sh/analytics",
+      "branch": "main",
+      "private": false,
+      "failing": [
+        "deploy / Deploy"
+      ]
+    }
+  ],
   "blocked": [],
   "sonar": [],
   "history": {
@@ -360,12 +369,10 @@
       "pr": "https://github.com/flisk-sh/grow/pull/272"
     },
     "flisk-sh/analytics": {
-      "since": "2026-12-23T19:30:43.301Z",
+      "since": "2026-12-24T15:24:07.205Z",
       "failing": [
-        "build-test / Build and test"
-      ],
-      "fixedAt": "2026-12-23T20:23:23.077Z",
-      "pr": "https://github.com/flisk-sh/analytics/pull/248"
+        "deploy / Deploy"
+      ]
     },
     "flisk-sh/account": {
       "since": "2026-12-23T19:30:43.301Z",
