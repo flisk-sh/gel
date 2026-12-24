@@ -1,6 +1,14 @@
 {
-  "at": "2026-12-24T01:35:40.911Z",
+  "at": "2026-12-24T02:00:47.222Z",
   "red": [
+    {
+      "repo": "flisk-sh/learn",
+      "branch": "main",
+      "private": false,
+      "failing": [
+        "SonarCloud Code Analysis"
+      ]
+    },
     {
       "repo": "flisk-sh/skill-news",
       "branch": "main",
@@ -10,19 +18,12 @@
       ]
     },
     {
-      "repo": "flisk-sh/releases",
+      "repo": "flisk-sh/pages",
       "branch": "main",
       "private": false,
       "failing": [
-        "notify"
-      ]
-    },
-    {
-      "repo": "flisk-sh/learn",
-      "branch": "main",
-      "private": false,
-      "failing": [
-        "SonarCloud Code Analysis"
+        "CI passed",
+        "Browser E2E (cancelled)"
       ]
     }
   ],
@@ -70,13 +71,11 @@
       "pr": "https://github.com/flisk-sh/flisk-template-launch/pull/30"
     },
     "flisk-sh/pages": {
-      "since": "2026-12-23T07:58:42.556Z",
+      "since": "2026-12-24T02:00:47.222Z",
       "failing": [
         "CI passed",
-        "Browser E2E"
-      ],
-      "fixedAt": "2026-12-23T15:35:37.927Z",
-      "pr": "https://github.com/flisk-sh/pages/pull/406"
+        "Browser E2E (cancelled)"
+      ]
     },
     "flisk-sh/flisk-marketplaces": {
       "since": "2026-12-20T22:15:43.582Z",
@@ -251,7 +250,9 @@
       "since": "2026-12-24T01:35:40.911Z",
       "failing": [
         "notify"
-      ]
+      ],
+      "fixedAt": "2026-12-24T02:00:47.222Z",
+      "pr": "https://github.com/flisk-sh/releases/pull/22"
     },
     "flisk-sh/homebrew-tap": {
       "since": "2026-12-23T18:41:17.348Z",
