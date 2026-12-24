@@ -1,6 +1,7 @@
 #!/usr/bin/env node
 // Squash merges agent pull requests (branch claude/*, by --author) and GEL's org pull requests (ORG_JOBS) across --org once every check passed, so nobody has to
-// click merge. Dry run unless --apply. Stays while a pull request's checks run, up to --wait minutes.
+// click merge. Dry run unless --apply. Stays while a pull request's checks run, up to --wait minutes; with --wait-for <repo,repo>
+// only a pull request of those repositories keeps it.
 // The rules are lib/merge-green.mjs. Why a job and not `gh pr merge --auto`: docs/adr/0006. Pin bumps: docs/adr/0014.
 import { verdict, requiredOnly, requiredChecks, newest, backlogStep, capped, readStatuses, retryDue, cannotPass, needsFresh, freshStep, isFixPr, needsPushes, pushesPath, RETRY, ORG_PREFIX, SINCE, BACKLOG, DEPENDABOT } from "../lib/merge-green.mjs";
 import { contributorVerdict, approvals, CONTRIBUTOR_EXCLUDED, CONTRIBUTORS_PER_RUN } from "../lib/merge-contributor.mjs";
@@ -10,11 +11,13 @@ const argv = process.argv.slice(2);
 const { opt, gh, api, post, firstLine, apply, signoff, org, only } = orgGh(argv, () => Infinity);
 const author = opt("author") ?? "odykyi";
 const deadline = Date.now() + Number(opt("wait") ?? 0) * 60_000;
+const waitFor = opt("wait-for")?.split(",").filter(Boolean);
 const FIELDS = "url,createdAt,isDraft,labels,isCrossRepository,headRefName,headRefOid,baseRefName,reviewDecision,reviews,mergeable,commits,state,author,title,body,files";
 // each merge deploys: one Dependabot merge per repo and ten in all per run, so a bad one is easy to find
 const bumped = new Set();
 const MAX_BUMPS = 10;
-// gel's pull request this run brought up to main: repository -> url (docs/adr/0040)
+// gel's pull request this run brought up to main and is still testing: repository -> url (docs/adr/0040). Once that one is
+// merged, closed or refused, the next one takes its turn in the same run (docs/adr/0051).
 const testing = new Map();
 // the same for the autofix pull requests (docs/adr/0038)
 const landed = new Set();
@@ -52,9 +55,11 @@ async function pass() {
   // per branch was 16 a pass, and two passes in a minute broke GitHub's limit of 30 searches a minute.
   found.push(...search("--head", ORG_PREFIX));
   for (const url of BACKLOG) found.push({ url, repository: { name: url.split("/")[4] } });
+  for (const [repo, url] of testing) if (!found.some((p) => p.url === url)) testing.delete(repo);
   let waiting = 0;
   for (const { url, repository } of new Map(found.map((p) => [p.url, p])).values()) {
     const name = repository.name;
+    const stay = () => { if (!waitFor || waitFor.includes(name)) waiting++; };
     const repo = `${org}/${name}`;
     if (only && !only.includes(name)) continue;
     try {
@@ -76,9 +81,11 @@ async function pass() {
         const behind = api(`repos/${repo}/compare/${baseOf(repo)}...${pr.headRefOid}`).behind_by;
         v = backlogStep({ used: used.size, repoTaken: [...backlog].some(([u, r]) => r === repo && u !== url), red: redBase(repo), behind });
       }
+      if (v.verdict === "skip" && testing.get(repo) === url) testing.delete(repo);
       if (needsFresh(v, pr, name)) {
         v = freshStep(v, { behind: api(`repos/${repo}/compare/${baseOf(repo)}...${pr.headRefOid}`).behind_by, testing: testing.has(repo) && testing.get(repo) !== url });
-        if (v.verdict === "update" && apply) { testing.set(repo, url); post(`repos/${repo}/pulls/${url.split("/").pop()}/update-branch`, { expected_head_sha: pr.headRefOid }, "PUT"); waiting++; }
+        if (v.verdict === "hold") stay();
+        if (v.verdict === "update" && apply) { testing.set(repo, url); post(`repos/${repo}/pulls/${url.split("/").pop()}/update-branch`, { expected_head_sha: pr.headRefOid }, "PUT"); stay(); }
       }
       const bot = pr.author?.login === DEPENDABOT;
       v = capped(v, { bot, repo, bumped, max: MAX_BUMPS });
@@ -90,8 +97,8 @@ async function pass() {
       }
       console.log(`${v.verdict.padEnd(5)} ${url} ${v.why}`);
       if (old && v.verdict !== "hold") backlog.set(url, repo);
-      if (old && apply && v.verdict === "update") { post(`repos/${repo}/pulls/${url.split("/").pop()}/update-branch`, { expected_head_sha: pr.headRefOid }, "PUT"); waiting++; }
-      if (v.verdict === "wait") waiting++;
+      if (old && apply && v.verdict === "update") { post(`repos/${repo}/pulls/${url.split("/").pop()}/update-branch`, { expected_head_sha: pr.headRefOid }, "PUT"); stay(); }
+      if (v.verdict === "wait") stay();
       if (v.failedRuns) {
         const notes = Object.fromEntries(v.failedRuns.map((r) => [r.id, api(`repos/${repo}/check-runs/${r.id}/annotations`).map((a) => a.message ?? "")]));
         if (retryDue({ pr, failed: v.failedRuns, notes })) {
@@ -106,7 +113,7 @@ async function pass() {
       }
       // --match-head-commit: merge exactly the commit whose checks were read.
       if (bot && v.verdict === "update" && apply) { bumped.add(repo); post(`repos/${repo}/pulls/${url.split("/").pop()}/update-branch`, { expected_head_sha: pr.headRefOid }, "PUT"); }
-      if (v.verdict === "merge" && apply) { if (bot) bumped.add(repo); if (fix) landed.add(repo); gh("pr", "merge", url, "--squash", ...(fix ? ["--delete-branch"] : []), "--match-head-commit", pr.headRefOid); }
+      if (v.verdict === "merge" && apply) { if (bot) bumped.add(repo); if (fix) landed.add(repo); gh("pr", "merge", url, "--squash", ...(fix ? ["--delete-branch"] : []), "--match-head-commit", pr.headRefOid); if (testing.get(repo) === url) testing.delete(repo); }
     } catch (e) {
       console.log(`fail  ${url} ${firstLine(e)}`);
     }
@@ -186,5 +193,5 @@ async function contributorPass() {
   }
 }
 
-while ((await pass()) && Date.now() < deadline) await new Promise((r) => setTimeout(r, 60_000));
+while ((await pass()) && Date.now() < deadline) await new Promise((r) => setTimeout(r, Number(opt("every") ?? 60) * 1000));
 try { await contributorPass(); } catch (e) { console.log(`fail  contributor pull requests: ${firstLine(e)}`); }
