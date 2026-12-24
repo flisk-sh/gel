@@ -1,5 +1,5 @@
 {
-  "at": "2026-12-24T18:22:48.065Z",
+  "at": "2026-12-24T19:24:09.746Z",
   "red": [
     {
       "repo": "flisk-sh/pages",
@@ -7,6 +7,58 @@
       "private": false,
       "failing": [
         "Check and publish"
+      ]
+    },
+    {
+      "repo": "flisk-sh/flisk-inference",
+      "branch": "main",
+      "private": false,
+      "failing": [
+        "Trace group d539537f222ef0d5: inference (route not shown) error, 40 events, first 2026-12-11T20:22Z, last 2026-12-22T23:58Z, commit unknown. The error text is on traces.flisk.si (admin sign-in); do not copy it into a pull request."
+      ]
+    },
+    {
+      "repo": "flisk-sh/chat",
+      "branch": "main",
+      "private": false,
+      "failing": [
+        "Trace group 38123adbc5c11176: chat /api/run error, 31 events, first 2026-12-22T00:04Z, last 2026-12-22T14:49Z, commit 95fac9e. The error text is on traces.flisk.si (admin sign-in); do not copy it into a pull request.",
+        "Trace group 44fa9fb7885dc697: chat /api/run error, 28 events, first 2026-12-22T00:04Z, last 2026-12-24T10:46Z, commit 11c40f1. The error text is on traces.flisk.si (admin sign-in); do not copy it into a pull request.",
+        "Trace group d86a484f4751b632: chat /api/run error, 3 events, first 2026-12-22T13:37Z, last 2026-12-22T13:38Z, commit c2a7649. The error text is on traces.flisk.si (admin sign-in); do not copy it into a pull request."
+      ]
+    },
+    {
+      "repo": "flisk-sh/grow",
+      "branch": "main",
+      "private": false,
+      "failing": [
+        "Trace group 4931206835756e21: grow /api error, 9 events, first 2026-12-17T22:32Z, last 2026-12-22T22:28Z, commit unknown. The error text is on traces.flisk.si (admin sign-in); do not copy it into a pull request."
+      ]
+    },
+    {
+      "repo": "flisk-sh/bot",
+      "branch": "main",
+      "private": false,
+      "failing": [
+        "Trace group 86194a73237c8b17: bot /bluesky error, 8 events, first 2026-12-11T08:23Z, last 2026-12-24T07:31Z, commit unknown. The error text is on traces.flisk.si (admin sign-in); do not copy it into a pull request.",
+        "Trace group 963251bb5d76270c: bot /bluesky error, 8 events, first 2026-12-14T20:08Z, last 2026-12-23T04:17Z, commit unknown. The error text is on traces.flisk.si (admin sign-in); do not copy it into a pull request.",
+        "Trace group 42bccf32cf4b0933: bot /x error, 4 events, first 2026-12-15T11:36Z, last 2026-12-21T23:00Z, commit unknown. The error text is on traces.flisk.si (admin sign-in); do not copy it into a pull request."
+      ]
+    },
+    {
+      "repo": "flisk-sh/flisk-cli",
+      "branch": "main",
+      "private": false,
+      "failing": [
+        "PR bot (cancelled)"
+      ]
+    },
+    {
+      "repo": "flisk-sh/translate",
+      "branch": "main",
+      "private": false,
+      "failing": [
+        "Trace group 31aa4aaea2aefede: learn (route not shown) unexpected, 1 events, first 2026-12-24T16:09Z, last 2026-12-24T16:09Z, commit 1fab351. The error text is on traces.flisk.si (admin sign-in); do not copy it into a pull request."
       ]
     },
     {
@@ -115,12 +167,12 @@
       ]
     },
     "flisk-sh/bot": {
-      "since": "2026-12-22T14:39:32.467Z",
+      "since": "2026-12-24T19:24:09.746Z",
       "failing": [
-        "test"
-      ],
-      "fixedAt": "2026-12-22T16:16:52.135Z",
-      "pr": "https://github.com/flisk-sh/bot/pull/68"
+        "Trace group 86194a73237c8b17: bot /bluesky error, 8 events, first 2026-12-11T08:23Z, last 2026-12-24T07:31Z, commit unknown. The error text is on traces.flisk.si (admin sign-in); do not copy it into a pull request.",
+        "Trace group 963251bb5d76270c: bot /bluesky error, 8 events, first 2026-12-14T20:08Z, last 2026-12-23T04:17Z, commit unknown. The error text is on traces.flisk.si (admin sign-in); do not copy it into a pull request.",
+        "Trace group 42bccf32cf4b0933: bot /x error, 4 events, first 2026-12-15T11:36Z, last 2026-12-21T23:00Z, commit unknown. The error text is on traces.flisk.si (admin sign-in); do not copy it into a pull request."
+      ]
     },
     "flisk-sh/failedci2claude": {
       "since": "2026-12-20T22:15:43.582Z",
@@ -177,12 +229,12 @@
       "pr": "https://github.com/flisk-sh/secrets/pull/139"
     },
     "flisk-sh/chat": {
-      "since": "2026-12-23T13:23:23.539Z",
+      "since": "2026-12-24T19:24:09.746Z",
       "failing": [
-        "check"
-      ],
-      "fixedAt": "2026-12-23T14:44:08.871Z",
-      "pr": "https://github.com/flisk-sh/chat/pull/1139"
+        "Trace group 38123adbc5c11176: chat /api/run error, 31 events, first 2026-12-22T00:04Z, last 2026-12-22T14:49Z, commit 95fac9e. The error text is on traces.flisk.si (admin sign-in); do not copy it into a pull request.",
+        "Trace group 44fa9fb7885dc697: chat /api/run error, 28 events, first 2026-12-22T00:04Z, last 2026-12-24T10:46Z, commit 11c40f1. The error text is on traces.flisk.si (admin sign-in); do not copy it into a pull request.",
+        "Trace group d86a484f4751b632: chat /api/run error, 3 events, first 2026-12-22T13:37Z, last 2026-12-22T13:38Z, commit c2a7649. The error text is on traces.flisk.si (admin sign-in); do not copy it into a pull request."
+      ]
     },
     "flisk-sh/md2html": {
       "since": "2026-12-21T01:08:46.531Z",
@@ -227,12 +279,10 @@
       "pr": "https://github.com/flisk-sh/traces/pull/80"
     },
     "flisk-sh/flisk-cli": {
-      "since": "2026-12-24T16:28:23.261Z",
+      "since": "2026-12-24T19:24:09.746Z",
       "failing": [
         "PR bot (cancelled)"
-      ],
-      "fixedAt": "2026-12-24T18:22:48.065Z",
-      "pr": "https://github.com/flisk-sh/flisk-cli/pull/1281"
+      ]
     },
     "flisk-sh/releases": {
       "since": "2026-12-24T01:35:40.911Z",
@@ -363,13 +413,10 @@
       "pr": "https://github.com/flisk-sh/browser/pull/301"
     },
     "flisk-sh/grow": {
-      "since": "2026-12-23T13:23:23.539Z",
+      "since": "2026-12-24T19:24:09.746Z",
       "failing": [
-        "deploy / Deploy",
-        "test"
-      ],
-      "fixedAt": "2026-12-23T14:44:08.871Z",
-      "pr": "https://github.com/flisk-sh/grow/pull/272"
+        "Trace group 4931206835756e21: grow /api error, 9 events, first 2026-12-17T22:32Z, last 2026-12-22T22:28Z, commit unknown. The error text is on traces.flisk.si (admin sign-in); do not copy it into a pull request."
+      ]
     },
     "flisk-sh/analytics": {
       "since": "2026-12-24T15:24:07.205Z",
@@ -435,6 +482,18 @@
       ],
       "fixedAt": "2026-12-24T14:22:41.503Z",
       "pr": "https://github.com/flisk-sh/flisk.si/pull/212"
+    },
+    "flisk-sh/flisk-inference": {
+      "since": "2026-12-24T19:24:09.746Z",
+      "failing": [
+        "Trace group d539537f222ef0d5: inference (route not shown) error, 40 events, first 2026-12-11T20:22Z, last 2026-12-22T23:58Z, commit unknown. The error text is on traces.flisk.si (admin sign-in); do not copy it into a pull request."
+      ]
+    },
+    "flisk-sh/translate": {
+      "since": "2026-12-24T19:24:09.746Z",
+      "failing": [
+        "Trace group 31aa4aaea2aefede: learn (route not shown) unexpected, 1 events, first 2026-12-24T16:09Z, last 2026-12-24T16:09Z, commit 1fab351. The error text is on traces.flisk.si (admin sign-in); do not copy it into a pull request."
+      ]
     }
   }
 }
