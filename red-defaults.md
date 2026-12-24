@@ -1,4 +1,4 @@
-# Red default branches (2026-12-24 16:55 UTC)
+# Red default branches (2026-12-24 18:22 UTC)
 
 49 fixed, 3 still red.
 
@@ -6,6 +6,7 @@
 
 | Repository | Was failing | Red since | Fixed | Pull request |
 |---|---|---|---|---|
+| flisk-sh/flisk-cli | PR bot (cancelled) | 2026-12-24 16:28 | 2026-12-24 18:22 | https://github.com/flisk-sh/flisk-cli/pull/1281 |
 | flisk-sh/analytics | deploy / Deploy | 2026-12-24 15:24 | 2026-12-24 16:55 | https://github.com/flisk-sh/analytics/pull/255 |
 | flisk-sh/flisk.si | live | 2026-12-24 07:28 | 2026-12-24 14:22 | https://github.com/flisk-sh/flisk.si/pull/212 |
 | flisk-sh/skill-news | Live site https://skills.flisk.si/: the front page has no Flisk header: add the script https://flisk.si/assets/bar.js to it, or write gel:no-site-chrome and the reason in the page | 2026-12-24 00:22 | 2026-12-24 07:28 | https://github.com/flisk-sh/skill-news/pull/38 |
@@ -14,7 +15,6 @@
 | flisk-sh/flisk-docker-compose-example | 🐳 Docker Compose project setup E2E | 2026-12-24 00:22 | 2026-12-24 01:35 | https://github.com/flisk-sh/flisk-docker-compose-example/pull/67 |
 | flisk-sh/create-microservices | Test | 2026-12-24 00:22 | 2026-12-24 01:35 | https://github.com/flisk-sh/create-microservices/pull/49 |
 | flisk-sh/connectors | SonarCloud Code Analysis | 2026-12-23 00:32 | 2026-12-23 23:29 | https://github.com/flisk-sh/connectors/pull/408 |
-| flisk-sh/code | mac (cancelled) | 2026-12-23 01:35 | 2026-12-23 23:29 | https://github.com/flisk-sh/code/pull/610 |
 | flisk-sh/scoop-bucket | publish | 2026-12-21 20:42 | 2026-12-23 23:29 | https://github.com/flisk-sh/scoop-bucket/pull/35 |
 | flisk-sh/live-preview | first-run | 2026-12-23 13:23 | 2026-12-23 23:29 | https://github.com/flisk-sh/live-preview/pull/52 |
 | flisk-sh/flisk-demo-animation | deploy | 2026-12-23 19:30 | 2026-12-23 23:29 | https://github.com/flisk-sh/flisk-demo-animation/pull/47 |
@@ -61,5 +61,5 @@
 | Repository | Failing | Red since |
 |---|---|---|
 | flisk-sh/gel | watch (cancelled) | 2026-12-22 13:41 |
-| flisk-sh/flisk-cli | PR bot (cancelled) | 2026-12-24 16:28 |
 | flisk-sh/pages | Check and publish | 2026-12-24 16:55 |
+| flisk-sh/code | mac (cancelled) | 2026-12-24 18:22 |
