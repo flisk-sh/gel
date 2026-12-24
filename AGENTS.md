@@ -201,6 +201,14 @@ The same `Open issues` run (`scripts/open-prs.mjs`, `lib/open-prs.mjs`) also wri
 
 The `Red default branches` workflow (hourly; `scripts/red-defaults.mjs`, `lib/red-defaults.mjs`) lists every repository whose default branch GitHub shows red (failed, timed out or cancelled check runs, failed commit statuses) on the `red-defaults` branch, and the cloud task "Flisk: fix red default branches" (every 6 hours) opens the fixes. A cloud task that stops raises an issue here, "GEL loop stopped" (`lib/cloud-tasks.mjs`, [ADR 0040](docs/adr/0040-fewer-jobs-and-none-that-stops-unseen.md)). A repository whose checks are still running is not counted as fixed. A repository is left to an open pull request only when that one repairs its CI (a `claude/` branch titled `fix(ci)` or named `…-fix-main…`); an ordinary bug fix does not hold it back. `red-defaults.md` there also names what no code change can clear: jobs GitHub does not start because of billing, and SonarCloud on private repositories. The list is turned by 8 every hour so a repository the fixer cannot fix does not starve the others.
 
+## Do not write the principles block by hand
+
+The `principles` producer of `Batch org changes` (`lib/batch/principles.mjs`) keeps a short block in the `AGENTS.md` of every public product repository. It points to the product, design and security principles in flisk-sh/.github ([ADR-0008](https://github.com/flisk-sh/.github/blob/main/docs/adr/0008-principles-and-threat-model-live-in-this-repository.md)). Text outside its two markers is never touched. Templates, starters, examples, demos and labs do not get it, because people copy them. To change a principle, change it there.
+
+## Upkeep nobody asks for runs once a week
+
+The cloud task "Flisk: weekly upkeep" (Mondays, [ADR 0045](docs/adr/0045-one-weekly-task-does-the-upkeep-no-rule-can.md)) takes one theme a week, in turn: dead code, flaky tests, slow CI, page weight, documents that are no longer true, crashes. It picks the repositories where the theme costs the most, opens at most 4 pull requests, and leaves the merge to the merge-green job. Do not add a task per theme.
+
 ## Do not check by hand whether a site works
 
 The `Site watch` workflow (`.github/workflows/site-watch.yml`, `scripts/site-watch.mjs`, rules in `lib/site-watch.mjs`, [ADR 0026](docs/adr/0026-gel-opens-every-live-site-in-a-browser.md)) runs every 6 hours. It opens each live site in Chrome and finds what a `200` hides: a script that throws or does not parse, a script or stylesheet that is gone, an empty page. The result is `site-watch.json` on the `site-watch` branch; `Red default branches` adds it to its list, so the cloud fixers repair the repository that serves the faulty file.
@@ -228,3 +236,15 @@ The `Many deletions watch` workflow (`.github/workflows/person-deletes-watch.yml
 ## Do not fix Dependabot alerts by hand
 
 The `Fix Dependabot alerts` workflow (`.github/workflows/dependabot-alerts.yml`, `scripts/dependabot-alerts.mjs`, logic in `lib/dependabot-alerts.mjs`) runs three times a day. It moves each vulnerable package in an npm `package-lock.json` to its patched version, one PR per repo on the branch `gel/dependabot-alert`, merged by the merge-green job. The run log lists every alert it cannot fix, with the reason (bundled inside another package, no patch yet, not npm).
+
+<!-- gel:principles:start -->
+## Flisk principles
+
+These hold for every Flisk repository. This repository's own documents win where they differ.
+
+- Before you change what a person sees, or decide what to build: [product principles](https://github.com/flisk-sh/.github/blob/main/docs/PRODUCT.md) and [design principles](https://github.com/flisk-sh/.github/blob/main/docs/DESIGN.md).
+- Before you add or judge a security measure: the [threat model](https://github.com/flisk-sh/.github/blob/main/docs/SECURITY.md). It says what we accept, too.
+- Before you open a pull request: run `/code-review` on the change and check the result in the running product ([why](https://github.com/flisk-sh/.github/blob/main/docs/adr/0009-claude-reviews-and-the-merge-job-approves.md)).
+
+GEL writes this block. Change it in flisk-sh/gel, `lib/batch/principles.mjs`.
+<!-- gel:principles:end -->
