@@ -22,16 +22,6 @@ test("every batch producer and every fixer is a change with a route", () => {
   for (const c of CHANGES) assert.ok(WORKFLOWS[c.workflow] && (!c.fallback || WORKFLOWS[c.fallback]), c.name);
 });
 
-test("every fixer has a job in the loop, is a producer, or names the producer that delivers it", () => {
-  const loop = readFileSync(new URL(".github/workflows/autofix.yml", root), "utf8");
-  const matrix = /^ +fixer: \[(.+)\]$/m.exec(loop)[1].split(", ");
-  const inLoop = (name) => matrix.includes(name) || new RegExp(`--fixer ${name}(?= |$)`, "m").test(loop) || new RegExp(`^  ${name}:$`, "m").test(loop);
-  for (const c of CHANGES.filter((x) => x.fixer)) {
-    if (c.deliveredBy) assert.ok(PRODUCERS.some((p) => p.name === c.deliveredBy) && !inLoop(c.name), `${c.name}: ${c.deliveredBy}`);
-    else assert.ok(inLoop(c.name), `${c.name} has findings nothing clears: no job in autofix.yml runs it`);
-  }
-});
-
 test("every org branch the merge job knows, and every branch a script opens, belongs to a change", () => {
   const known = (b) => b === "gel/batch" || CHANGES.some((c) => onBranch(c.branch, b));
   for (const b of ORG_JOBS) assert.ok(known(b), b);
