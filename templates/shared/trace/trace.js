@@ -68,7 +68,11 @@ export function sendTrace(env, ctx, event) {
   ctx?.waitUntil?.(work);
 }
 
-/** Wraps a Worker's fetch. The answer, or the error it throws, is unchanged. */
+/**
+ * Wraps a Worker's fetch. The answer, or the error it throws, is unchanged.
+ * @param {(request: Request, env: any, ctx?: any) => Response | Promise<Response>} handler
+ * @param {{ routes?: string[], slowMs?: number }} [options] routes: fixed paths to report in full; slowMs: a longer answer is slow
+ */
 export function traced(handler, { routes = [], slowMs = 15_000 } = {}) {
   return async (request, env, ctx) => {
     const started = Date.now();
