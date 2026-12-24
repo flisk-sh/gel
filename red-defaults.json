@@ -1,12 +1,12 @@
 {
-  "at": "2026-12-24T16:28:23.261Z",
+  "at": "2026-12-24T16:55:04.585Z",
   "red": [
     {
-      "repo": "flisk-sh/analytics",
+      "repo": "flisk-sh/pages",
       "branch": "main",
       "private": false,
       "failing": [
-        "deploy / Deploy"
+        "Check and publish"
       ]
     },
     {
@@ -62,13 +62,10 @@
       "pr": "https://github.com/flisk-sh/flisk-template-launch/pull/30"
     },
     "flisk-sh/pages": {
-      "since": "2026-12-24T02:00:47.222Z",
+      "since": "2026-12-24T16:55:04.585Z",
       "failing": [
-        "CI passed",
-        "Browser E2E (cancelled)"
-      ],
-      "fixedAt": "2026-12-24T03:37:17.274Z",
-      "pr": "https://github.com/flisk-sh/pages/pull/412"
+        "Check and publish"
+      ]
     },
     "flisk-sh/flisk-marketplaces": {
       "since": "2026-12-20T22:15:43.582Z",
@@ -378,7 +375,9 @@
       "since": "2026-12-24T15:24:07.205Z",
       "failing": [
         "deploy / Deploy"
-      ]
+      ],
+      "fixedAt": "2026-12-24T16:55:04.585Z",
+      "pr": "https://github.com/flisk-sh/analytics/pull/255"
     },
     "flisk-sh/account": {
       "since": "2026-12-23T19:30:43.301Z",
