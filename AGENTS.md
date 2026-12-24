@@ -8,7 +8,7 @@ The `Batch org changes` workflow fixes them in every flisk-sh repo, public and p
 gh workflow run "Batch org changes" -R flisk-sh/gel -f producers=dependabot-alerts
 ```
 
-The run log has a `block` line, with the reason, for every alert it cannot fix (no patch, bundled package, yarn). Those are the only ones a person fixes. First ask whether the repository needs the package at all: an npm pinned for trusted publishing it does not, and `redundant-npm-install` takes it out ([ADR 0043](docs/adr/0043-a-release-job-uses-the-npm-its-node-ships.md)).
+The run log has a `block` line, with the reason, for every alert it cannot fix (no patch, bundled package, yarn). Those are the only ones a person fixes. The `Fix Dependabot alerts` workflow is the fallback, three times a day, for a repo where the batch dropped the fix; it uses the branch `gel/dependabot-alert`. First ask whether the repository needs the package at all: an npm pinned for trusted publishing it does not, and `redundant-npm-install` takes it out ([ADR 0043](docs/adr/0043-a-release-job-uses-the-npm-its-node-ships.md)).
 
 ## Do not bump GEL pins by hand
 
@@ -69,7 +69,7 @@ The `Trim CI` workflow (`.github/workflows/ci-trim.yml`, `scripts/ci-trim.mjs`, 
 
 ## Org changes ride on one branch
 
-The `Batch org changes` workflow (`.github/workflows/batch.yml`, `scripts/batch.mjs`, every 6 hours) puts every pending org change for a repo on `gel/batch`, one commit per producer in one push, so CI runs once for all of them ([docs/batch-branch.md](docs/batch-branch.md)). Producers live in `lib/batch/` (list in `lib/batch/index.mjs`, interface in `lib/batch/plan.mjs`); so far the pin bump, `ci-trim`, `deploy-event`, `safe-deploy`, `deploy-workflow`, `codeowners`, `mcp-probe` and `bench-refresh`. Their own jobs (`Bump GEL pins`, `Trim CI`, `Ensure deploy event`, `Ensure safe deploy`, `Ensure deploy workflow`, `Ensure reviewers CODEOWNERS`, `Refresh MCP bench files`, and the probe refresh of `GEL MCP promote`) still run, but leave a repo alone where `gel/batch` carries their change. A producer that turns the batch PR red twice leaves it for that repo and goes back to its own branch. A `gel/batch` PR whose producers are all `gelOnly` merges on the required checks alone (`batchGelOnly` in `lib/merge-green.mjs`); add a new gelOnly producer's title to `GEL_ONLY_TITLES`.
+The `Batch org changes` workflow (`.github/workflows/batch.yml`, `scripts/batch.mjs`, every 6 hours) puts every pending org change for a repo on `gel/batch`, one commit per producer in one push, so CI runs once for all of them ([docs/batch-branch.md](docs/batch-branch.md)). Producers live in `lib/batch/` (list in `lib/batch/index.mjs`, interface in `lib/batch/plan.mjs`); today `pin`, `ci-trim`, `deploy-event`, `safe-deploy`, `deploy-workflow`, `codeowners`, `mcp-probe`, `bench-refresh`, `dependabot-alerts`, `icons`, `shared-pages`, `site-chrome`, `third-party-hosts` and `principles`. Eight of them also have a job of their own (`Trim CI`, `Ensure deploy event`, `Ensure safe deploy`, `Ensure deploy workflow`, `Ensure reviewers CODEOWNERS`, `Refresh MCP bench files`, `Fix Dependabot alerts`, and the probe refresh in `Autofix`, job `mcp-promote`), which leaves a repo alone where `gel/batch` carries its change. The other six exist only here. A producer that turns the batch PR red twice leaves it for that repo: its own job then opens the change on its own branch, and one without a job waits for the next batch PR. A `gel/batch` PR whose producers are all `gelOnly` merges on the required checks alone (`batchGelOnly` in `lib/merge-green.mjs`); add a new gelOnly producer's title to `GEL_ONLY_TITLES`.
 
 A producer that changes what a visitor gets writes the test in the same commit, and its title goes into `ADDS_BEHAVIOUR` in `guards/tests-with-change/index.mjs` ([ADR 0037](docs/adr/0037-a-change-to-what-a-visitor-gets-brings-its-test.md)). When a guard is red on GEL's own pull request, fix the producer; do not exempt the branch.
 
@@ -244,10 +244,6 @@ gh workflow run "Workers quota watch" -R flisk-sh/gel -f dry_run=true   # report
 ## Many deletions of people's data raise an issue
 
 The `Many deletions watch` workflow (`.github/workflows/person-deletes-watch.yml`, `scripts/person-deletes-watch.mjs`, rules in `lib/person-deletes.mjs`) asks every service with `/person-data` twice an hour whether 10 or more people were deleted in the last hour, and opens one issue here for the owner. A service refuses the 21st by itself. The issue never names a person and does not close itself: someone must look. A new service with `/person-data` goes into `SERVICES` there. Decision: flisk-sh/connectors ADR 0136.
-
-## Do not fix Dependabot alerts by hand
-
-The `Fix Dependabot alerts` workflow (`.github/workflows/dependabot-alerts.yml`, `scripts/dependabot-alerts.mjs`, logic in `lib/dependabot-alerts.mjs`) runs three times a day. It moves each vulnerable package in an npm `package-lock.json` to its patched version, one PR per repo on the branch `gel/dependabot-alert`, merged by the merge-green job. The run log lists every alert it cannot fix, with the reason (bundled inside another package, no patch yet, not npm).
 
 <!-- gel:principles:start -->
 ## Flisk principles
