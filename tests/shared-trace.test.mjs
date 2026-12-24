@@ -1,0 +1,79 @@
+// templates/shared/trace/trace.js: a Worker's problems go to Flisk Traces without a key (connectors ADR 0149).
+import { test } from "node:test";
+import assert from "node:assert/strict";
+import { cleanMessage, failed, placeOf, sendTrace, traced } from "../templates/shared/trace/trace.js";
+
+const SHA = "0123456789abcdef0123456789abcdef01234567";
+function setup(report = async () => ({ ok: true })) {
+  const rows = [], work = [];
+  const env = { TRACES: { report: async (row) => { rows.push(row); return report(row); } }, CF_VERSION_METADATA: { tag: SHA } };
+  return { rows, env, ctx: { waitUntil: (p) => work.push(p) }, done: () => Promise.all(work) };
+}
+const req = (path = "/api/check?email=a@b.c") => new Request(`https://learn.flisk.si${path}`);
+const quiet = async (fn) => { const { warn } = console; console.warn = () => {}; try { return await fn(); } finally { console.warn = warn; } };
+
+test("a normal answer sends nothing and is the same object", async () => {
+  const s = setup(), res = new Response("ok");
+  assert.equal(await traced(async () => res)(req(), s.env, s.ctx), res);
+  await s.done();
+  assert.deepEqual(s.rows, []);
+});
+
+test("an error the app caught is reported with its name, place and commit, once", async () => {
+  const s = setup();
+  const handler = async (r) => { try { null.x; } catch (e) { failed(r, e); return new Response("no", { status: 500 }); } };
+  assert.equal((await traced(handler)(req(), s.env, s.ctx)).status, 500);
+  await s.done();
+  assert.equal(s.rows.length, 1);
+  const [row] = s.rows;
+  assert.match(row.why, /^TypeError: Cannot read properties of null \(reading 'x'\)$/);
+  assert.match(row.detail, /shared-trace\.test\.mjs:\d+:\d+$/);
+  assert.deepEqual([row.route, row.kind, row.status, row.sha], ["/api", "error", 500, SHA]);
+});
+
+test("a thrown error is reported and still thrown", async () => {
+  const s = setup(), boom = new RangeError("boom");
+  await assert.rejects(traced(async () => { throw boom; })(req(), s.env, s.ctx), (e) => e === boom);
+  await s.done();
+  assert.equal(s.rows[0].why, "RangeError: boom");
+});
+
+test("a 5xx without an error, a 429 and a slow answer are rows; a 404 is not", async () => {
+  const s = setup();
+  for (const status of [502, 429, 404]) await traced(async () => new Response("", { status }))(req(), s.env, s.ctx);
+  await traced(async () => { await new Promise((r) => setTimeout(r, 15)); return new Response(""); }, { slowMs: 1 })(req(), s.env, s.ctx);
+  await s.done();
+  assert.deepEqual(s.rows.map((r) => r.kind), ["error", "capped", "slow"]);
+});
+
+test("the route is the first part of the path, or a fixed path the app listed", async () => {
+  const s = setup(), h = traced(async () => new Response("", { status: 500 }), { routes: ["/api/check"] });
+  await h(req("/api/check?q=secret"), s.env, s.ctx);
+  await h(req("/people/jane-doe"), s.env, s.ctx);
+  await s.done();
+  assert.deepEqual(s.rows.map((r) => r.route), ["/api/check", "/people"]);
+});
+
+test("a message loses quoted text, addresses, emails, keys and ids", () => {
+  assert.equal(cleanMessage(`Unexpected token 'h', "hello from Jane" is not valid JSON`), "Unexpected token 'h', [text] is not valid JSON");
+  assert.equal(cleanMessage('bad "never closed Jane'), "bad [text]");
+  assert.equal(cleanMessage("fetch https://x.dev/u/jane?k=1 failed for jane@x.dev"), "fetch [address] failed for [email]");
+  assert.equal(cleanMessage("key sk_live12345678 refused, Bearer abc.def"), "key [key] refused, [key]");
+  assert.equal(cleanMessage("no row 3f2a9c1e-1111-2222-3333-444455556666"), "no row [id]");
+  assert.equal(cleanMessage("x".repeat(999)).length, 160);
+});
+
+test("the place skips code that is not ours, and a missing stack is fine", () => {
+  assert.equal(placeOf({ stack: "Error: x\n    at fetch (node:internal/x:1:2)\n    at async save (file:///srv/app/index.js:12:7)" }), "save index.js:12:7");
+  assert.equal(placeOf({ stack: "Error: x\n    at index.js:3:4" }), "index.js:3:4");
+  assert.equal(placeOf("just text"), undefined);
+});
+
+test("without the binding nothing happens, and a broken Traces changes nothing", async () => {
+  assert.doesNotThrow(() => sendTrace({}, undefined, { route: "/", kind: "error", why: "x" }));
+  const s = setup(async () => { throw new Error("down"); });
+  await quiet(async () => {
+    assert.equal((await traced(async () => new Response("", { status: 500 }))(req(), s.env, s.ctx)).status, 500);
+    await s.done();
+  });
+});
