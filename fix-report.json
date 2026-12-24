@@ -1,5 +1,5 @@
 {
-  "at": "2026-12-24T02:34:24.833Z",
+  "at": "2026-12-24T07:56:53.993Z",
   "days": 30,
   "fixers": [
     {
@@ -16,12 +16,12 @@
     },
     {
       "fixer": "sonar-patterns",
-      "repos": 34,
-      "findings": 157,
+      "repos": 30,
+      "findings": 119,
       "change": null,
-      "proposed": 27,
-      "merged": 26,
-      "open": 1,
+      "proposed": 33,
+      "merged": 33,
+      "open": 0,
       "turnedDown": 0,
       "reverted": 0,
       "stuck": 0
@@ -196,8 +196,8 @@
     },
     {
       "fixer": "html-sanitization",
-      "repos": 31,
-      "findings": 162,
+      "repos": 29,
+      "findings": 141,
       "change": null,
       "proposed": 29,
       "merged": 28,
@@ -336,7 +336,7 @@
       "day": "2026-12-24",
       "findings": {
         "pinned-actions": 1,
-        "sonar-patterns": 157,
+        "sonar-patterns": 119,
         "crawl-trap": 0,
         "directory-policy": 1144,
         "workflow-checkout-safety": 0,
@@ -351,7 +351,7 @@
         "docker-hardening": 527,
         "curl-https-only": 39,
         "shell-install-scripts": 6,
-        "html-sanitization": 162,
+        "html-sanitization": 141,
         "vite-client-types": 0,
         "dependabot-config": 17,
         "package-metadata": 420,
