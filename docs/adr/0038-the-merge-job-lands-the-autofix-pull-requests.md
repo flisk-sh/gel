@@ -14,7 +14,7 @@ the loop filled up once a night, so 44 repositories meant about five nights. The
 
 - The merge job lands a pull request on `gel/fix-<fixer>` when the fixer may merge its own (`autoMerge` in `lib/fixers.mjs`).
 - It keeps the autofix's rules: every check green, required or not, and no workflow of that commit still running. It also asks
-  that the GEL App opened it, that only GEL committed to it, that it changes only files the fixer may change, and that its text
+  that the GEL App opened it, that only GEL committed and pushed to it (GitHub's push record, ADR 0014), that it changes only files the fixer may change, and that its text
   does not hand it to a person. The hold label, drafts, change requests and the 10 minutes after a push count as for any other.
 - One per repository and ten per run, as for Dependabot, so a bad one is easy to find.
 - The autofix no longer waits. It still merges a green one it finds open and rebuilds a red or conflicting one.

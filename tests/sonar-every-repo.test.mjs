@@ -18,8 +18,8 @@ test("no autofix job has a repository of its own: without the input it reads the
 test("the rewritten sort gives the order it gave before, for every type", () => {
   const sorted = (line, xs) => new Function("xs", `return ${line}`)([...xs]);
   for (const xs of [[10, 9, 1, 100], ["b", "B", "a", "ä", "10", "9"], [3, "20", null, undefined, true, 1], [[2, "b"], [10, "a"]], [-1, -20, 5]]) {
-    assert.deepEqual(sorted(sortLine("xs.sort()"), xs), [...xs].sort());
-    assert.deepEqual(sorted(sortLine("xs.toSorted()"), xs), [...xs].sort());
+    assert.deepEqual(sorted(sortLine("[...xs].sort()"), xs), [...xs].sort());
+    assert.deepEqual(sorted(sortLine("[...xs].toSorted()"), xs), [...xs].sort());
   }
 });
 
@@ -28,5 +28,5 @@ test("the short form is only for what is always strings", () => {
   assert.match(sortLine("readdirSync(dir).sort()"), /sort\(\(a, b\) => \(a < b/);
   assert.match(sortLine("Object.keys(o).map(Number).sort()"), /String\(a\)/);
   assert.match(sortLine("Object.values(o).sort()"), /String\(a\)/);
-  assert.match(sortLine("  .sort()"), /String\(a\)/);
+  assert.equal(sortLine("  .sort()"), null);
 });
