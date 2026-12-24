@@ -1,6 +1,22 @@
 {
-  "at": "2026-12-24T19:24:09.746Z",
+  "at": "2026-12-24T20:26:52.068Z",
   "red": [
+    {
+      "repo": "flisk-sh/translate",
+      "branch": "main",
+      "private": false,
+      "failing": [
+        "Trace group 31aa4aaea2aefede: learn (route not shown) unexpected, 1 events, first 2026-12-24T16:09Z, last 2026-12-24T16:09Z, commit 1fab351. The error text is on traces.flisk.si (admin sign-in); do not copy it into a pull request."
+      ]
+    },
+    {
+      "repo": "flisk-sh/code",
+      "branch": "main",
+      "private": false,
+      "failing": [
+        "mac (cancelled)"
+      ]
+    },
     {
       "repo": "flisk-sh/pages",
       "branch": "main",
@@ -22,6 +38,7 @@
       "branch": "main",
       "private": false,
       "failing": [
+        "test",
         "Trace group 38123adbc5c11176: chat /api/run error, 31 events, first 2026-12-22T00:04Z, last 2026-12-22T14:49Z, commit 95fac9e. The error text is on traces.flisk.si (admin sign-in); do not copy it into a pull request.",
         "Trace group 44fa9fb7885dc697: chat /api/run error, 28 events, first 2026-12-22T00:04Z, last 2026-12-24T10:46Z, commit 11c40f1. The error text is on traces.flisk.si (admin sign-in); do not copy it into a pull request.",
         "Trace group d86a484f4751b632: chat /api/run error, 3 events, first 2026-12-22T13:37Z, last 2026-12-22T13:38Z, commit c2a7649. The error text is on traces.flisk.si (admin sign-in); do not copy it into a pull request."
@@ -33,6 +50,14 @@
       "private": false,
       "failing": [
         "Trace group 4931206835756e21: grow /api error, 9 events, first 2026-12-17T22:32Z, last 2026-12-22T22:28Z, commit unknown. The error text is on traces.flisk.si (admin sign-in); do not copy it into a pull request."
+      ]
+    },
+    {
+      "repo": "flisk-sh/gel",
+      "branch": "main",
+      "private": false,
+      "failing": [
+        "selftest"
       ]
     },
     {
@@ -51,22 +76,6 @@
       "private": false,
       "failing": [
         "PR bot (cancelled)"
-      ]
-    },
-    {
-      "repo": "flisk-sh/translate",
-      "branch": "main",
-      "private": false,
-      "failing": [
-        "Trace group 31aa4aaea2aefede: learn (route not shown) unexpected, 1 events, first 2026-12-24T16:09Z, last 2026-12-24T16:09Z, commit 1fab351. The error text is on traces.flisk.si (admin sign-in); do not copy it into a pull request."
-      ]
-    },
-    {
-      "repo": "flisk-sh/code",
-      "branch": "main",
-      "private": false,
-      "failing": [
-        "mac (cancelled)"
       ]
     }
   ],
@@ -163,7 +172,7 @@
     "flisk-sh/gel": {
       "since": "2026-12-22T13:41:34.751Z",
       "failing": [
-        "watch (cancelled)"
+        "selftest"
       ]
     },
     "flisk-sh/bot": {
@@ -231,6 +240,7 @@
     "flisk-sh/chat": {
       "since": "2026-12-24T19:24:09.746Z",
       "failing": [
+        "test",
         "Trace group 38123adbc5c11176: chat /api/run error, 31 events, first 2026-12-22T00:04Z, last 2026-12-22T14:49Z, commit 95fac9e. The error text is on traces.flisk.si (admin sign-in); do not copy it into a pull request.",
         "Trace group 44fa9fb7885dc697: chat /api/run error, 28 events, first 2026-12-22T00:04Z, last 2026-12-24T10:46Z, commit 11c40f1. The error text is on traces.flisk.si (admin sign-in); do not copy it into a pull request.",
         "Trace group d86a484f4751b632: chat /api/run error, 3 events, first 2026-12-22T13:37Z, last 2026-12-22T13:38Z, commit c2a7649. The error text is on traces.flisk.si (admin sign-in); do not copy it into a pull request."
