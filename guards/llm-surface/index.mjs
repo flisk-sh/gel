@@ -118,7 +118,7 @@ const ACTION_SINKS = [
 // Workers AI also runs speech, image and embedding models; they are not an LLM prompt surface.
 const NON_LLM = /MELO|WHISPER|\bTTS\b|EMBED|\bBGE|FLUX|DIFFUSION|\bIMAGE|RESNET|M2M|DETR|whisper|melotts|\bbge-/;
 
-const QUOTED_MODEL = /["'`](@cf\/[\w./-]+|(?:[\w-]+\/)?(?:claude|gpt|gemini|llama|mistral|qwen|deepseek|glm)-?\d*[\w.:-]*)["'`]/i;
+const QUOTED_MODEL = /["'`](@cf\/[\w./-]+|(?:[\w-]+\/)?(?:claude|gpt|gemini|llama|mistral|qwen|deepseek|glm)[\w.:-]*)["'`]/i;
 /** The call around position `at`, from the bracket that opens it to the one that closes it; "" when `at` is in no call. */
 function callAt(t, at) {
   let depth = 0;
