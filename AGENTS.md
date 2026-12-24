@@ -69,7 +69,7 @@ The `Trim CI` workflow (`.github/workflows/ci-trim.yml`, `scripts/ci-trim.mjs`, 
 
 ## Org changes ride on one branch
 
-The `Batch org changes` workflow (`.github/workflows/batch.yml`, `scripts/batch.mjs`, every 6 hours) puts every pending org change for a repo on `gel/batch`, one commit per producer in one push, so CI runs once for all of them ([docs/batch-branch.md](docs/batch-branch.md)). Producers live in `lib/batch/` (list in `lib/batch/index.mjs`, interface in `lib/batch/plan.mjs`); today `pin`, `ci-trim`, `deploy-event`, `safe-deploy`, `deploy-workflow`, `codeowners`, `mcp-probe`, `bench-refresh`, `dependabot-alerts`, `icons`, `shared-pages`, `site-chrome`, `third-party-hosts` and `principles`. Eight of them also have a job of their own (`Trim CI`, `Ensure deploy event`, `Ensure safe deploy`, `Ensure deploy workflow`, `Ensure reviewers CODEOWNERS`, `Refresh MCP bench files`, `Fix Dependabot alerts`, and the probe refresh in `Autofix`, job `mcp-promote`), which leaves a repo alone where `gel/batch` carries its change. The other six exist only here. A producer that turns the batch PR red twice leaves it for that repo: its own job then opens the change on its own branch, and one without a job waits for the next batch PR. A `gel/batch` PR whose producers are all `gelOnly` merges on the required checks alone (`batchGelOnly` in `lib/merge-green.mjs`); add a new gelOnly producer's title to `GEL_ONLY_TITLES`.
+The `Batch org changes` workflow (`.github/workflows/batch.yml`, `scripts/batch.mjs`, every 6 hours) puts every pending org change for a repo on `gel/batch`, one commit per producer in one push, so CI runs once for all of them ([docs/batch-branch.md](docs/batch-branch.md)). Producers live in `lib/batch/` (list in `lib/batch/index.mjs`, interface in `lib/batch/plan.mjs`); today `pin`, `ci-trim`, `deploy-event`, `safe-deploy`, `deploy-workflow`, `codeowners`, `mcp-probe`, `bench-refresh`, `dependabot-alerts`, `icons`, `shared-pages`, `site-chrome`, `third-party-hosts`, `principles` and `service-jwt`. Eight of them also have a job of their own (`Trim CI`, `Ensure deploy event`, `Ensure safe deploy`, `Ensure deploy workflow`, `Ensure reviewers CODEOWNERS`, `Refresh MCP bench files`, `Fix Dependabot alerts`, and the probe refresh in `Autofix`, job `mcp-promote`), which leaves a repo alone where `gel/batch` carries its change. The other seven exist only here. A producer that turns the batch PR red twice leaves it for that repo: its own job then opens the change on its own branch, and one without a job waits for the next batch PR. A `gel/batch` PR whose producers are all `gelOnly` merges on the required checks alone (`batchGelOnly` in `lib/merge-green.mjs`); add a new gelOnly producer's title to `GEL_ONLY_TITLES`.
 
 A producer that changes what a visitor gets writes the test in the same commit, and its title goes into `ADDS_BEHAVIOUR` in `guards/tests-with-change/index.mjs` ([ADR 0037](docs/adr/0037-a-change-to-what-a-visitor-gets-brings-its-test.md)). When a guard is red on GEL's own pull request, fix the producer; do not exempt the branch.
 
@@ -204,6 +204,14 @@ The `Red default branches` workflow (hourly; `scripts/red-defaults.mjs`, `lib/re
 ## Do not write the principles block by hand
 
 The `principles` producer of `Batch org changes` (`lib/batch/principles.mjs`) keeps a short block in the `AGENTS.md` of every public product repository. It points to the product, design and security principles in flisk-sh/.github ([ADR-0008](https://github.com/flisk-sh/.github/blob/main/docs/adr/0008-principles-and-threat-model-live-in-this-repository.md)). Text outside its two markers is never touched. Templates, starters, examples, demos and labs do not get it, because people copy them. To change a principle, change it there.
+
+## Do not copy service-jwt.js by hand
+
+Its source and tests are in flisk-sh/connectors (`worker/src/service-jwt.js`). The `service-jwt` producer of `Batch org changes` (`lib/batch/service-jwt.mjs`, [ADR 0046](docs/adr/0046-a-synced-copy-needs-no-test-and-no-hand-made-pull-request.md)) brings it to every repository with `scripts/sync-service-jwt.mjs`. After a change there, run it at once, because each repository's sync check is red until it lands:
+
+```bash
+gh workflow run "Batch org changes" -R flisk-sh/gel -f producers=service-jwt
+```
 
 ## Upkeep nobody asks for runs once a week
 
