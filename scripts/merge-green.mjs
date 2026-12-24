@@ -2,7 +2,7 @@
 // Squash merges agent pull requests (branch claude/*, by --author) and GEL's org pull requests (ORG_JOBS) across --org once every check passed, so nobody has to
 // click merge. Dry run unless --apply. Stays while a pull request's checks run, up to --wait minutes.
 // The rules are lib/merge-green.mjs. Why a job and not `gh pr merge --auto`: docs/adr/0006. Pin bumps: docs/adr/0014.
-import { verdict, requiredOnly, requiredChecks, newest, backlogStep, capped, readStatuses, retryDue, cannotPass, needsFresh, freshStep, isFixPr, needsPushes, RETRY, ORG_PREFIX, SINCE, BACKLOG, DEPENDABOT } from "../lib/merge-green.mjs";
+import { verdict, requiredOnly, requiredChecks, newest, backlogStep, capped, readStatuses, retryDue, cannotPass, needsFresh, freshStep, isFixPr, needsPushes, pushesPath, RETRY, ORG_PREFIX, SINCE, BACKLOG, DEPENDABOT } from "../lib/merge-green.mjs";
 import { contributorVerdict, approvals, CONTRIBUTOR_EXCLUDED, CONTRIBUTORS_PER_RUN } from "../lib/merge-contributor.mjs";
 import { orgGh } from "../lib/org-pr.mjs";
 
@@ -61,7 +61,7 @@ async function pass() {
       const pr = JSON.parse(gh("pr", "view", url, "--json", FIELDS));
       if (pr.state !== "OPEN") continue;
       // who pushed, by GitHub's record: a commit's author is only what the pusher wrote (pushedOnlyBy, lib/merge-green.mjs)
-      if (needsPushes(pr)) pr.pushes = api(`repos/${repo}/activity?ref=${encodeURIComponent(`refs/heads/${pr.headRefName}`)}&per_page=100`);
+      if (needsPushes(pr)) pr.pushes = api(pushesPath(repo, pr.headRefName));
       const checks = api(`repos/${repo}/commits/${pr.headRefOid}/check-runs?per_page=100`);
       if (checks.total_count > checks.check_runs.length) { console.log(`skip  ${url} more than 100 check runs`); continue; }
       const readStatus = () => api(`repos/${repo}/commits/${pr.headRefOid}/status?per_page=100`);

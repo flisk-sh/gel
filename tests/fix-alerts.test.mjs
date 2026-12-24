@@ -44,12 +44,15 @@ test("a workflow rule may change the workflow its alert names", () => {
 });
 
 test("a pull request merges only when tests passed and the scanner confirmed the fix", () => {
-  const pr = (more = {}) => ({ mergeStateStatus: "CLEAN", statusCheckRollup: [{ name: "test", conclusion: "SUCCESS" }, { name: "deploy", conclusion: "SKIPPED" }], ...more });
+  const byGel = { activity_type: "branch_creation", after: "abc", actor: { login: "flisk-gel[bot]" } };
+  const pr = (more = {}) => ({ headRefOid: "abc", pushes: [byGel], mergeStateStatus: "CLEAN", statusCheckRollup: [{ name: "test", conclusion: "SUCCESS" }, { name: "deploy", conclusion: "SKIPPED" }], ...more });
   const yes = { fixed: true, running: false };
   assert.equal(holdMerge(pr(), yes), null);
   assert.match(holdMerge(pr(), { ...yes, fixed: false }), /scanner/);
   assert.match(holdMerge(pr(), { ...yes, running: true }), /running/);
   assert.match(holdMerge(pr({ isDraft: true }), yes), /draft/);
+  assert.match(holdMerge(pr({ pushes: [{ ...byGel, activity_type: "push", actor: { login: "someone" } }, { ...byGel, after: "old" }] }), yes), /push record/);
+  assert.match(holdMerge(pr({ pushes: undefined }), yes), /push record/);
   assert.match(holdMerge(pr({ reviewDecision: "CHANGES_REQUESTED" }), yes), /changes requested/);
   assert.match(holdMerge(pr({ statusCheckRollup: [{ name: "test", conclusion: "FAILURE" }] }), yes), /failed/);
   assert.match(holdMerge(pr({ statusCheckRollup: [{ name: "CodeQL", conclusion: "SUCCESS" }] }), yes), /no test/);
