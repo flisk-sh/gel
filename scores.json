@@ -243,9 +243,9 @@
  },
  {
   "guard": "agent-readiness",
-  "cases": 35,
-  "good": 12,
-  "bad": 23,
+  "cases": 37,
+  "good": 13,
+  "bad": 24,
   "recall": 1,
   "precision": 1,
   "falseBlocks": 0,

@@ -94,7 +94,7 @@ test("an Article's publisher Organization is not judged", () => {
 
 test("an @graph Organization needs contactPoint and address", () => {
   const res = grade({
-    "index.html": '<script type="application/ld+json">{"@graph":[{"@type":"Organization","contactPoint":{"@type":"ContactPoint"},"address":{"@type":"PostalAddress","addressCountry":"SI"}}]}</script>',
+    "index.html": '<script type="application/ld+json">{"@graph":[{"@type":"Organization","contactPoint":{"@type":"ContactPoint","contactType":"support","email":"a@example.com"},"address":{"@type":"PostalAddress","addressCountry":"SI"}}]}</script>',
   });
   assert.equal(res.pass, true);
 });
