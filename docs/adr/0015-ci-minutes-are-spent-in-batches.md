@@ -1,6 +1,6 @@
 # 0015. CI minutes are spent in batches, not one event at a time
 
-Date: 2026-12-21. Status: accepted.
+Date: 2026-12-21. Status: accepted. ADR 0051 changes point 1 for gel's own pull requests.
 
 ## Context
 

@@ -69,6 +69,8 @@ jobs:
           GEL_CONTRIBUTORS_PAUSE: ${{ vars.GEL_CONTRIBUTORS_PAUSE }}
           ONLY: ${{ inputs.only }}
           APPLY: ${{ !inputs.dry_run && '--apply' || '' }}
-          # one pass after each dogfood run: the schedule and dispatch runs are the ones that stay while checks run (docs/adr/0015)
-          WAIT: ${{ github.event_name == 'workflow_run' && '0' || '30' }}
-        run: node scripts/merge-green.mjs --wait "$WAIT" ${ONLY:+--only "$ONLY"} $APPLY
+          # the run after a dogfood run stays for gel's own pull requests alone (docs/adr/0051): it starts minutes before the
+          # 10 minutes after a push are over. Schedule and dispatch runs stay for every repository (docs/adr/0015).
+          WAIT: ${{ github.event_name == 'workflow_run' && '15' || '30' }}
+          WAIT_FOR: ${{ github.event_name == 'workflow_run' && 'gel' || '' }}
+        run: node scripts/merge-green.mjs --wait "$WAIT" ${WAIT_FOR:+--wait-for "$WAIT_FOR"} ${ONLY:+--only "$ONLY"} $APPLY
