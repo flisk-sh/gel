@@ -3,7 +3,9 @@ import assert from "node:assert/strict";
 import { rejectedFix, turnedDown } from "../lib/fix-alerts.mjs";
 
 const title = "fix(security): change the code behind code-scanning alert";
-const pr = (more = {}) => ({ isDraft: true, commits: [{ messageHeadline: `${title} #1` }], statusCheckRollup: [{ name: "test", conclusion: "FAILURE" }, { name: "lint", conclusion: "SUCCESS" }], ...more });
+const push = (login, after, activity_type = "push") => ({ activity_type, after, actor: { login } });
+const pushes = [push("flisk-gel[bot]", "c2"), push("flisk-gel[bot]", "c1", "branch_creation")]; // newest first, as GitHub answers
+const pr = (more = {}) => ({ isDraft: true, headRefOid: "c2", pushes, commits: [{ messageHeadline: `${title} #1` }], statusCheckRollup: [{ name: "test", conclusion: "FAILURE" }, { name: "lint", conclusion: "SUCCESS" }], ...more });
 
 test("a draft the repository's own checks reject is closed", () => {
   assert.equal(rejectedFix(pr()), true);

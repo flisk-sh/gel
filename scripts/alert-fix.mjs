@@ -7,7 +7,7 @@ import { execFileSync } from "node:child_process";
 import { appendFileSync } from "node:fs";
 import { budget, isPaused } from "../lib/brakes.mjs";
 import { CO_AUTHOR } from "../lib/credit.mjs";
-import { editsFlagged, fixable, groups, holdMerge, isAlertBranch, overview, refusal, refuse, rejectedFix, scannedClean, sharedSource, turnedDown } from "../lib/fix-alerts.mjs";
+import { editsFlagged, fixable, groups, holdMerge, isAlertBranch, looksOurs, overview, refusal, refuse, rejectedFix, scannedClean, sharedSource, turnedDown } from "../lib/fix-alerts.mjs";
 import { pushesPath } from "../lib/merge-green.mjs";
 import { readinessLines } from "../lib/pr-body.mjs";
 import { SANDBOXES } from "../lib/sandbox.mjs";
@@ -46,7 +46,10 @@ const open = new Map([...new Set(work.map((g) => g.repo))].flatMap((repo) => ope
 for (const [key, p] of open) {
   if (dry) continue;
   try {
-    if (!rejectedFix(json("pr", "view", p.url, "--json", "isDraft,commits,statusCheckRollup"))) continue;
+    const pr = json("pr", "view", p.url, "--json", "isDraft,commits,statusCheckRollup,headRefOid");
+    if (!looksOurs(pr)) continue;
+    pr.pushes = json("api", pushesPath(key.split(" ")[0], p.headRefName));
+    if (!rejectedFix(pr)) continue;
     gh("pr", "close", p.url, "--delete-branch", "--comment", "Closed by GEL: this repository's own checks reject the generated fix. GEL does not open it again. The alert stays open for a rule, a person or a dismissal.");
     open.delete(key); log(`- closed ${p.url}: the repository's checks reject the fix`);
   } catch (e) { log(`- ${p.url}: ${why(e)}`); }
