@@ -1,8 +1,8 @@
 # What GEL's fixers did
 
-Pull requests of the last 30 days. Written 2026-12-24T02:34:24.833Z by `scripts/fix-report.mjs`.
+Pull requests of the last 30 days. Written 2026-12-24T07:56:53.993Z by `scripts/fix-report.mjs`.
 
-**502 of 521 fixes merged (96%), 8 closed without merging, 11 open, 0 reverted.**
+**509 of 527 fixes merged (97%), 8 closed without merging, 10 open, 0 reverted.**
 
 | Fixer | Findings left | In 7 days | Repos | Proposed | Merged | Closed | Open | Reverted | Stuck |
 |---|---|---|---|---|---|---|---|---|---|
@@ -10,8 +10,8 @@ Pull requests of the last 30 days. Written 2026-12-24T02:34:24.833Z by `scripts/
 | `docker-hardening` | 527 | - | 21 | 34 | 33 | 1 | 0 | 0 | 0 |
 | `package-metadata` | 420 | - | 54 | 41 | 41 | 0 | 0 | 0 | 0 |
 | `frozen-install` | 165 | - | 26 | 7 | 4 | 3 | 0 | 0 | 0 |
-| `html-sanitization` | 162 | - | 31 | 29 | 28 | 1 | 0 | 0 | 0 |
-| `sonar-patterns` | 157 | - | 34 | 27 | 26 | 0 | 1 | 0 | 0 |
+| `html-sanitization` | 141 | - | 29 | 29 | 28 | 1 | 0 | 0 | 0 |
+| `sonar-patterns` | 119 | - | 30 | 33 | 33 | 0 | 0 | 0 | 0 |
 | `curl-https-only` | 39 | - | 13 | 21 | 21 | 0 | 0 | 0 | 0 |
 | `third-party-hosts` | 36 | - | 7 | 0 | 0 | 0 | 0 | 0 | 0 |
 | `wrangler-observability` | 25 | - | 24 | 18 | 8 | 0 | 10 | 0 | 0 |
