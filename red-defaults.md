@@ -1,11 +1,12 @@
-# Red default branches (2026-12-24 06:26 UTC)
+# Red default branches (2026-12-24 07:28 UTC)
 
-49 fixed, 2 still red.
+50 fixed, 2 still red.
 
 ## Fixed
 
 | Repository | Was failing | Red since | Fixed | Pull request |
 |---|---|---|---|---|
+| flisk-sh/skill-news | Live site https://skills.flisk.si/: the front page has no Flisk header: add the script https://flisk.si/assets/bar.js to it, or write gel:no-site-chrome and the reason in the page | 2026-12-24 00:22 | 2026-12-24 07:28 | https://github.com/flisk-sh/skill-news/pull/38 |
 | flisk-sh/learn | SonarCloud Code Analysis | 2026-12-22 11:23 | 2026-12-24 04:23 | https://github.com/flisk-sh/learn/pull/183 |
 | flisk-sh/pages | CI passed, Browser E2E (cancelled) | 2026-12-24 02:00 | 2026-12-24 03:37 | https://github.com/flisk-sh/pages/pull/412 |
 | flisk-sh/releases | notify | 2026-12-24 01:35 | 2026-12-24 02:00 | https://github.com/flisk-sh/releases/pull/22 |
@@ -61,4 +62,4 @@
 | Repository | Failing | Red since |
 |---|---|---|
 | flisk-sh/gel | watch (cancelled) | 2026-12-22 13:41 |
-| flisk-sh/skill-news | Live site https://skills.flisk.si/: the front page has no Flisk header: add the script https://flisk.si/assets/bar.js to it, or write gel:no-site-chrome and the reason in the page | 2026-12-24 00:22 |
+| flisk-sh/flisk.si | Live site https://skills.flisk.si/: the shared header shows no name on skills.flisk.si: add this site to _data/catalog.yml (an item, or bar.sites) with its name, icon and one sentence, see docs/adr/0003 | 2026-12-24 07:28 |
