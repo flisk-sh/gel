@@ -1,5 +1,5 @@
 {
-  "at": "2026-12-24T07:00:24.082Z",
+  "at": "2026-12-24T10:03:23.956Z",
   "repos": [
     {
       "repo": "flisk-sh/flisk-cli",
@@ -25,9 +25,9 @@
             "tech: hono"
           ],
           "created": "2026-12-19",
-          "ageDays": 4,
-          "ageHours": 118,
-          "state": "unknown",
+          "ageDays": 5,
+          "ageHours": 121,
+          "state": "blocked",
           "failing": [
             "📋 Summary",
             "⚡ Quick checks"
@@ -58,9 +58,9 @@
             "tech: vitest"
           ],
           "created": "2026-12-19",
-          "ageDays": 4,
-          "ageHours": 118,
-          "state": "unknown",
+          "ageDays": 5,
+          "ageHours": 121,
+          "state": "blocked",
           "failing": [
             "📋 Summary",
             "⚡ Quick checks"
@@ -71,19 +71,67 @@
           "maintainerCanModify": true,
           "major": false,
           "asked": null
-        }
-      ]
-    },
-    {
-      "repo": "flisk-sh/flisk-export",
-      "branch": "main",
-      "prs": [
+        },
         {
-          "number": 96,
-          "title": "chore(deps): bump the minor-and-patch group with 5 updates",
+          "number": 1233,
+          "title": "build(deps): bump oven/bun from 1.4.5-alpine to 1.5.0-alpine in /runtime/engine/assets/docker/wake-gateway",
           "kind": "dependabot",
           "author": "dependabot[bot]",
-          "branch": "dependabot/bun/minor-and-patch-ebb826b141",
+          "branch": "dependabot/docker/runtime/engine/assets/docker/wake-gateway/oven/bun-1.5.0-alpine",
+          "base": "main",
+          "draft": false,
+          "labels": [
+            "dependencies",
+            "docker"
+          ],
+          "created": "2026-12-24",
+          "ageDays": 0,
+          "ageHours": 4,
+          "state": "blocked",
+          "failing": [
+            "📋 Summary",
+            "🧰 Repo script checks"
+          ],
+          "files": 1,
+          "additions": 1,
+          "deletions": 1,
+          "maintainerCanModify": false,
+          "major": false,
+          "asked": null
+        },
+        {
+          "number": 1234,
+          "title": "build(deps): bump flisk-sh/.github/.github/workflows/release-gate.yml from 1320d44c23cf0c31c4433fe11c563f2404aa3210 to 5780d67422f4671b3154b0cd5826fa1c6f887aa9",
+          "kind": "dependabot",
+          "author": "dependabot[bot]",
+          "branch": "dependabot/github_actions/flisk-sh/dot-github/dot-github/workflows/release-gate.yml-5780d67422f4671b3154b0cd5826fa1c6f887aa9",
+          "base": "main",
+          "draft": false,
+          "labels": [
+            "dependencies",
+            "github_actions"
+          ],
+          "created": "2026-12-24",
+          "ageDays": 0,
+          "ageHours": 4,
+          "state": "blocked",
+          "failing": [
+            "📋 Summary",
+            "🧰 Repo script checks"
+          ],
+          "files": 2,
+          "additions": 3,
+          "deletions": 3,
+          "maintainerCanModify": false,
+          "major": true,
+          "asked": null
+        },
+        {
+          "number": 1239,
+          "title": "build(deps-dev): bump @biomejs/biome from 2.6.10 to 2.6.11",
+          "kind": "dependabot",
+          "author": "dependabot[bot]",
+          "branch": "dependabot/bun/biomejs/biome-2.6.11",
           "base": "main",
           "draft": false,
           "labels": [
@@ -92,51 +140,106 @@
           ],
           "created": "2026-12-24",
           "ageDays": 0,
-          "ageHours": 6,
-          "state": "unstable",
+          "ageHours": 4,
+          "state": "blocked",
           "failing": [
-            "test"
+            "📋 Summary",
+            "🧰 Repo script checks",
+            "gel / GEL guards"
           ],
-          "files": 2,
-          "additions": 63,
-          "deletions": 57,
+          "files": 12,
+          "additions": 23,
+          "deletions": 55,
           "maintainerCanModify": false,
           "major": false,
           "asked": null
-        }
-      ]
-    },
-    {
-      "repo": "flisk-sh/run-my-agents",
-      "branch": "main",
-      "prs": [
+        },
         {
-          "number": 535,
-          "title": "build(deps): Bump preact from 10.27.3 to 11.3.0",
+          "number": 1241,
+          "title": "build(deps): bump flisk-sh/.github/actions/safe-deploy from 1320d44c23cf0c31c4433fe11c563f2404aa3210 to 5780d67422f4671b3154b0cd5826fa1c6f887aa9",
           "kind": "dependabot",
           "author": "dependabot[bot]",
-          "branch": "dependabot/bun/preact-11.3.0",
+          "branch": "dependabot/github_actions/flisk-sh/dot-github/actions/safe-deploy-5780d67422f4671b3154b0cd5826fa1c6f887aa9",
           "base": "main",
           "draft": false,
           "labels": [
             "dependencies",
-            "javascript"
+            "github_actions"
           ],
-          "created": "2026-12-23",
+          "created": "2026-12-24",
           "ageDays": 0,
-          "ageHours": 7,
-          "state": "unstable",
+          "ageHours": 4,
+          "state": "blocked",
           "failing": [
-            "Mac app compiles",
-            "Board",
-            "Check",
-            "Web"
+            "📋 Summary",
+            "🧰 Repo script checks"
           ],
-          "files": 2,
-          "additions": 3,
-          "deletions": 3,
+          "files": 1,
+          "additions": 1,
+          "deletions": 1,
           "maintainerCanModify": false,
           "major": true,
+          "asked": null
+        },
+        {
+          "number": 1243,
+          "title": "fix(security): change the code behind code-scanning alert #19",
+          "kind": "gel",
+          "author": "flisk-gel[bot]",
+          "branch": "gel/fix-alert-js-incomplete-sanitization",
+          "base": "main",
+          "draft": false,
+          "labels": [],
+          "created": "2026-12-24",
+          "ageDays": 0,
+          "ageHours": 3,
+          "state": "blocked",
+          "failing": [
+            "📋 Summary",
+            "📦 Package Smoke Test",
+            "🛡️ Lint, typecheck, fuzz and schema",
+            "📦 Pack CLI and published package smoke test"
+          ],
+          "files": 1,
+          "additions": 1,
+          "deletions": 1,
+          "maintainerCanModify": false,
+          "major": false,
+          "asked": null
+        },
+        {
+          "number": 1245,
+          "title": "fix(traefik): keep unshared backend hosts on every path (#1203)",
+          "kind": "contributor",
+          "author": "draarivpatel-ui",
+          "branch": "fix/1203-traefik-host",
+          "base": "main",
+          "draft": false,
+          "labels": [
+            "documentation",
+            "release-input",
+            "area: cli",
+            "area: infrastructure",
+            "area: engine",
+            "area: tests",
+            "tech: typescript",
+            "tech: bun",
+            "tech: vitest",
+            "tech: docker",
+            "tech: tilt",
+            "tech: starlark",
+            "tech: traefik"
+          ],
+          "created": "2026-12-24",
+          "ageDays": 0,
+          "ageHours": 1,
+          "state": "blocked",
+          "failing": [],
+          "files": 5,
+          "additions": 104,
+          "deletions": 14,
+          "maintainerCanModify": true,
+          "major": false,
           "asked": null
         }
       ]
@@ -156,7 +259,7 @@
           "labels": [],
           "created": "2026-12-23",
           "ageDays": 0,
-          "ageHours": 7,
+          "ageHours": 10,
           "state": "blocked",
           "failing": [
             "Test"
@@ -165,6 +268,174 @@
           "additions": 4,
           "deletions": 4,
           "maintainerCanModify": false,
+          "major": false,
+          "asked": null
+        },
+        {
+          "number": 282,
+          "title": "chore(gel): refresh MCP probe and Worker usage",
+          "kind": "gel",
+          "author": "flisk-gel[bot]",
+          "branch": "gel/bench-refresh",
+          "base": "main",
+          "draft": false,
+          "labels": [],
+          "created": "2026-12-24",
+          "ageDays": 0,
+          "ageHours": 2,
+          "state": "blocked",
+          "failing": [
+            "gel / GEL guards",
+            "Test"
+          ],
+          "files": 2,
+          "additions": 10,
+          "deletions": 10,
+          "maintainerCanModify": false,
+          "major": false,
+          "asked": null
+        }
+      ]
+    },
+    {
+      "repo": "flisk-sh/flisk-import",
+      "branch": "main",
+      "prs": [
+        {
+          "number": 190,
+          "title": "fix(import): route mail catcher web ports",
+          "kind": "contributor",
+          "author": "draarivpatel-ui",
+          "branch": "fix/mail-catcher-web-port",
+          "base": "main",
+          "draft": false,
+          "labels": [],
+          "created": "2026-12-24",
+          "ageDays": 0,
+          "ageHours": 0,
+          "state": "clean",
+          "failing": [],
+          "files": 4,
+          "additions": 56,
+          "deletions": 6,
+          "maintainerCanModify": true,
+          "major": false,
+          "asked": null
+        }
+      ]
+    },
+    {
+      "repo": "flisk-sh/flisk-thor-storefront",
+      "branch": "main",
+      "prs": [
+        {
+          "number": 74,
+          "title": "chore(deps): bump graphql from 16.14.2 to 17.1.0",
+          "kind": "dependabot",
+          "author": "dependabot[bot]",
+          "branch": "dependabot/bun/graphql-17.1.0",
+          "base": "main",
+          "draft": false,
+          "labels": [
+            "dependencies",
+            "javascript"
+          ],
+          "created": "2026-12-24",
+          "ageDays": 0,
+          "ageHours": 2,
+          "state": "unstable",
+          "failing": [
+            "check"
+          ],
+          "files": 3,
+          "additions": 13,
+          "deletions": 5,
+          "maintainerCanModify": false,
+          "major": true,
+          "asked": null
+        }
+      ]
+    },
+    {
+      "repo": "flisk-sh/flisk-template-next-app",
+      "branch": "main",
+      "prs": [
+        {
+          "number": 45,
+          "title": "fix(docker): honor FLISK_HEALTH_PATH in the health check",
+          "kind": "contributor",
+          "author": "draarivpatel-ui",
+          "branch": "fix/next-health-path",
+          "base": "main",
+          "draft": false,
+          "labels": [],
+          "created": "2026-12-24",
+          "ageDays": 0,
+          "ageHours": 0,
+          "state": "clean",
+          "failing": [],
+          "files": 2,
+          "additions": 16,
+          "deletions": 4,
+          "maintainerCanModify": true,
+          "major": false,
+          "asked": null
+        }
+      ]
+    },
+    {
+      "repo": "flisk-sh/learn",
+      "branch": "main",
+      "prs": [
+        {
+          "number": 180,
+          "title": "feat(courses): your first client, a five-day project on Flisk Platform, and a course for business owners",
+          "kind": "own",
+          "author": "odykyi",
+          "branch": "claude/learn-build-platform-course-5e8d13",
+          "base": "main",
+          "draft": false,
+          "labels": [],
+          "created": "2026-12-24",
+          "ageDays": 0,
+          "ageHours": 8,
+          "state": "blocked",
+          "failing": [
+            "SonarCloud",
+            "SonarCloud Code Analysis",
+            "gel / GEL guards"
+          ],
+          "files": 41,
+          "additions": 1132,
+          "deletions": 18,
+          "maintainerCanModify": false,
+          "major": false,
+          "asked": null
+        }
+      ]
+    },
+    {
+      "repo": "flisk-sh/linux2wasm",
+      "branch": "main",
+      "prs": [
+        {
+          "number": 30,
+          "title": "fix: preserve a leading UTF-8 BOM in unkernel reads",
+          "kind": "contributor",
+          "author": "draarivpatel-ui",
+          "branch": "fix/unkernel-read-bom",
+          "base": "main",
+          "draft": false,
+          "labels": [],
+          "created": "2026-12-24",
+          "ageDays": 0,
+          "ageHours": 1,
+          "state": "clean",
+          "failing": [],
+          "files": 2,
+          "additions": 7,
+          "deletions": 1,
+          "maintainerCanModify": true,
           "major": false,
           "asked": null
         }
@@ -185,7 +456,7 @@
           "labels": [],
           "created": "2026-12-24",
           "ageDays": 0,
-          "ageHours": 5,
+          "ageHours": 8,
           "state": "unstable",
           "failing": [
             "SonarCloud Code Analysis"
