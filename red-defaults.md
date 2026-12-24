@@ -1,4 +1,4 @@
-# Red default branches (2026-12-24 09:31 UTC)
+# Red default branches (2026-12-24 10:32 UTC)
 
 49 fixed, 3 still red.
 
@@ -61,5 +61,5 @@
 | Repository | Failing | Red since |
 |---|---|---|
 | flisk-sh/gel | watch (cancelled) | 2026-12-22 13:41 |
-| flisk-sh/flisk.si | Live site https://skills.flisk.si/: the shared header shows no name on skills.flisk.si: add this site to _data/catalog.yml (an item, or bar.sites) with its name, icon and one sentence, see docs/adr/0003 | 2026-12-24 07:28 |
+| flisk-sh/flisk.si | live, Live site https://skills.flisk.si/: the shared header shows no name on skills.flisk.si: add this site to _data/catalog.yml (an item, or bar.sites) with its name, icon and one sentence, see docs/adr/0003 | 2026-12-24 07:28 |
 | flisk-sh/flisk-cli | PR bot (cancelled) | 2026-12-24 09:25 |
