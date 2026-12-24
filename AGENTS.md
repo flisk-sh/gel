@@ -115,7 +115,7 @@ A new rule is a line in `REWRITERS` with a test of what it refuses.
 
 ## Do not chase workflow startup failures by hand
 
-The `Alarm on workflow startup failures` workflow (`.github/workflows/startup-failures.yml`, `scripts/startup-failures.mjs`, logic in `lib/startup-failure.mjs`) runs daily. For every public, non-archived flisk-sh repo it lists the workflow runs of the last two days that ended as `startup_failure` (GitHub refused the workflow, so no job ran and no check went red) and raises one issue in flisk-sh/gel, `GEL workflow startup failure in <repo>`. The issue closes itself after two days without one.
+The `Alarm on workflow startup failures` workflow (`.github/workflows/startup-failures.yml`, `scripts/startup-failures.mjs`, logic in `lib/startup-failure.mjs`) runs daily. For every public, non-archived flisk-sh repo it lists the workflow runs of the last two days that ended as `startup_failure` (GitHub refused the workflow, so no job ran and no check went red) and raises one issue in flisk-sh/gel, `GEL workflow startup failure in <repo>`. The issue closes itself once the refused workflow starts again on the same event, or after two days without one.
 
 - The run's error annotation says why. Fix the cause (an Actions policy, a pin that does not resolve, permissions the caller does not grant), not the alarm.
 - It only reads other repos and writes issues here, with the workflow's own token.

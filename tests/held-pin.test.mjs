@@ -19,7 +19,7 @@ const fake = (issues) => {
   };
   return { gh, calls };
 };
-const run = (issues, visited) => { const f = fake(issues), out = []; heldAlarms({ gh: f.gh, home: HOME, visited, log: (l) => out.push(l) }); return { ...f, out }; };
+const run = (issues, visited, privateTotal) => { const f = fake(issues), out = []; heldAlarms({ gh: f.gh, home: HOME, visited, privateTotal, log: (l) => out.push(l) }); return { ...f, out }; };
 const held = [{ name: "pin", why: "own deploy" }];
 
 test("a held repo opens one alarm, and a second run only updates it", () => {
@@ -54,4 +54,25 @@ test("the pin of a repo with its own Worker deploy is planned as held, with the 
   const { planned, skipped } = await planRepo([pin], { repo: "flisk-sh/x", read: (p) => files[p] ?? null, workflows: () => Object.keys(files), states: new Map([["pin", state]]), tree: () => ({ tree: [] }) });
   assert.deepEqual(planned, []);
   assert.match(skipped[0].held, /own deploy or release workflow: \.github\/workflows\/deploy\.yml/);
+});
+
+test("private repositories share one alarm that names none of them, and only a full look closes it", () => {
+  const issues = new Map(), hush = { repo: "o/hush", isPrivate: true };
+  const calls = [];
+  const f = fake(issues);
+  heldAlarms({ gh: (a) => { calls.push(a.join(" ")); return f.gh(a); }, home: HOME, visited: [{ ...hush, held }], privateTotal: 1, log: () => {} });
+  assert.deepEqual([...issues.keys()], [title("a private repository")]);
+  assert.doesNotMatch(calls.join("\n"), /hush|own deploy/);
+  run(issues, [{ ...hush, held: [] }], null);
+  run(issues, [{ ...hush, held: [] }], 2);
+  assert.equal(issues.size, 1, "a run that saw only some private repositories proves nothing");
+  run(issues, [{ ...hush, held: [] }], 1);
+  assert.equal(issues.size, 0);
+});
+
+test("a repo whose name starts another repo's name neither takes nor closes that one's alarm", () => {
+  const issues = new Map([[title("o/a-b"), 1], [title("o/a.si"), 2]]);
+  assert.ok(run(issues, [{ repo: "o/a", held }]).calls.includes("issue create"));
+  run(issues, [{ repo: "o/a", held: [] }]);
+  assert.deepEqual([...issues.keys()], [title("o/a-b"), title("o/a.si")]);
 });

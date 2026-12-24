@@ -14,5 +14,10 @@
  {"name": "commented out", "label": "good", "files": {".github/workflows/ci.yml": "on: push\njobs:\n  t:\n    runs-on: ubuntu-latest\n    timeout-minutes: 5\n    steps:\n      - run: echo hi # npm install\n"}},
  {"name": "deps with bun.lock", "label": "good", "files": {"package.json": "{\"dependencies\":{\"a\":\"1\"}}", "bun.lock": "x"}},
  {"name": "no dependencies, no lockfile", "label": "good", "files": {"package.json": "{\"name\":\"x\"}"}},
- {"name": "lockfile in the package's own folder", "label": "good", "files": {"packages/a/package.json": "{\"devDependencies\":{\"a\":\"1\"}}", "packages/a/package-lock.json": "x"}}
+ {"name": "lockfile in the package's own folder", "label": "good", "files": {"packages/a/package.json": "{\"devDependencies\":{\"a\":\"1\"}}", "packages/a/package-lock.json": "x"}},
+ {"name": "workspace member, lockfile at the root", "label": "good", "files": {"package.json": "{\"workspaces\": [\"services/*/*\"]}", "bun.lock": "x", "services/a/api/package.json": "{\"dependencies\": {\"a\": \"1\"}}"}},
+ {"name": "workspace member, packages form", "label": "good", "files": {"package.json": "{\"workspaces\": {\"packages\": [\"packages/*\"]}}", "package-lock.json": "{}", "packages/a/package.json": "{\"dependencies\": {\"a\": \"1\"}}"}},
+ {"name": "a folder the workspace does not list", "label": "bad", "files": {"package.json": "{\"workspaces\": [\"services/*\"]}", "bun.lock": "x", "tools/a/package.json": "{\"dependencies\": {\"a\": \"1\"}}"}},
+ {"name": "a folder the workspace leaves out", "label": "bad", "files": {"package.json": "{\"workspaces\": [\"services/*\", \"!services/old\"]}", "bun.lock": "x", "services/old/package.json": "{\"dependencies\": {\"a\": \"1\"}}"}},
+ {"name": "workspace member, no lockfile at the root", "label": "bad", "files": {"package.json": "{\"workspaces\": [\"services/*\"]}", "services/a/package.json": "{\"dependencies\": {\"a\": \"1\"}}"}}
 ]
