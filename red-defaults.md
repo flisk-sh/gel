@@ -1,4 +1,4 @@
-# Red default branches (2026-12-24 01:35 UTC)
+# Red default branches (2026-12-24 02:00 UTC)
 
 47 fixed, 4 still red.
 
@@ -6,6 +6,7 @@
 
 | Repository | Was failing | Red since | Fixed | Pull request |
 |---|---|---|---|---|
+| flisk-sh/releases | notify | 2026-12-24 01:35 | 2026-12-24 02:00 | https://github.com/flisk-sh/releases/pull/22 |
 | flisk-sh/flisk-cli | PR bot (cancelled) | 2026-12-24 00:22 | 2026-12-24 01:35 | https://github.com/flisk-sh/flisk-cli/pull/1231 |
 | flisk-sh/flisk-docker-compose-example | 🐳 Docker Compose project setup E2E | 2026-12-24 00:22 | 2026-12-24 01:35 | https://github.com/flisk-sh/flisk-docker-compose-example/pull/67 |
 | flisk-sh/create-microservices | Test | 2026-12-24 00:22 | 2026-12-24 01:35 | https://github.com/flisk-sh/create-microservices/pull/49 |
@@ -26,7 +27,6 @@
 | flisk-sh/flisk-auth-queue-email-example | Dependabot | 2026-12-23 00:32 | 2026-12-23 20:23 | https://github.com/flisk-sh/flisk-auth-queue-email-example/pull/23 |
 | flisk-sh/analytics | build-test / Build and test | 2026-12-23 19:30 | 2026-12-23 20:23 | https://github.com/flisk-sh/analytics/pull/248 |
 | flisk-sh/website | deploy / Deploy | 2026-12-23 14:44 | 2026-12-23 16:03 | https://github.com/flisk-sh/website/pull/376 |
-| flisk-sh/pages | CI passed, Browser E2E | 2026-12-23 07:58 | 2026-12-23 15:35 | https://github.com/flisk-sh/pages/pull/406 |
 | flisk-sh/chat | check | 2026-12-23 13:23 | 2026-12-23 14:44 | https://github.com/flisk-sh/chat/pull/1139 |
 | flisk-sh/founder | deploy / Deploy, check | 2026-12-23 13:23 | 2026-12-23 14:44 | https://github.com/flisk-sh/founder/pull/202 |
 | flisk-sh/grow | deploy / Deploy, test | 2026-12-23 13:23 | 2026-12-23 14:44 | https://github.com/flisk-sh/grow/pull/272 |
@@ -61,4 +61,4 @@
 | flisk-sh/learn | SonarCloud Code Analysis | 2026-12-22 11:23 |
 | flisk-sh/gel | watch (cancelled) | 2026-12-22 13:41 |
 | flisk-sh/skill-news | Live site https://skills.flisk.si/: the front page has no Flisk header: add the script https://flisk.si/assets/bar.js to it, or write gel:no-site-chrome and the reason in the page | 2026-12-24 00:22 |
-| flisk-sh/releases | notify | 2026-12-24 01:35 |
+| flisk-sh/pages | CI passed, Browser E2E (cancelled) | 2026-12-24 02:00 |
