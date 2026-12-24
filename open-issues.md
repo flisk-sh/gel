@@ -1,18 +1,18 @@
-# Open issues (2026-12-24 15:55 UTC)
+# Open issues (2026-12-24 18:53 UTC)
 
-1136 open issues in 102 repositories; 385 are in the queues below (at most 20 each).
+1134 open issues in 102 repositories; 390 are in the queues below (at most 20 each).
 
 | Repository | Open | In queue | Taken by an open PR | Hunts to close |
 |---|---|---|---|---|
 | flisk-sh/code | 207 | 20 | 0 | 0 |
 | flisk-sh/browser | 173 | 20 | 0 | 0 |
-| flisk-sh/flisk-cli | 164 | 20 | 0 | 1 |
+| flisk-sh/flisk-cli | 161 | 20 | 0 | 1 |
 | flisk-sh/chat | 130 | 20 | 0 | 0 |
-| flisk-sh/gel | 38 | 20 | 0 | 0 |
+| flisk-sh/gel | 34 | 20 | 0 | 0 |
 | flisk-sh/founder | 34 | 20 | 0 | 0 |
 | flisk-sh/run-my-agents | 33 | 20 | 0 | 0 |
 | flisk-sh/grow | 20 | 12 | 0 | 0 |
-| flisk-sh/flisk-inference | 16 | 13 | 0 | 0 |
+| flisk-sh/flisk-inference | 17 | 14 | 0 | 0 |
 | flisk-sh/learn | 15 | 14 | 0 | 0 |
 | flisk-sh/fliskos | 13 | 8 | 0 | 0 |
 | flisk-sh/flisk-user-management | 11 | 10 | 0 | 0 |
@@ -64,9 +64,13 @@
 | flisk-sh/helpdock | 2 | 1 | 0 | 0 |
 | flisk-sh/command-comparer | 2 | 1 | 0 | 0 |
 | flisk-sh/flisk-template-launch | 2 | 1 | 0 | 0 |
+| flisk-sh/pages | 2 | 1 | 0 | 0 |
 | flisk-sh/live-preview | 2 | 1 | 0 | 0 |
 | flisk-sh/flisk-template-portal | 2 | 1 | 0 | 0 |
 | flisk-sh/login | 2 | 2 | 0 | 0 |
+| flisk-sh/bot | 2 | 1 | 0 | 0 |
+| flisk-sh/games | 2 | 1 | 0 | 0 |
+| flisk-sh/translate | 2 | 1 | 0 | 0 |
 | flisk-sh/flisk-labs | 1 | 0 | 0 | 0 |
 | flisk-sh/flisk-service-definitions | 1 | 0 | 0 | 0 |
 | flisk-sh/flisk-cli-starter | 1 | 0 | 0 | 0 |
@@ -76,13 +80,11 @@
 | flisk-sh/md2html | 1 | 0 | 0 | 0 |
 | flisk-sh/roadmap | 1 | 0 | 0 | 0 |
 | flisk-sh/citable | 1 | 0 | 0 | 0 |
-| flisk-sh/pages | 1 | 0 | 0 | 0 |
 | flisk-sh/flisk-marketplaces | 1 | 1 | 0 | 0 |
 | flisk-sh/flisk-model | 1 | 1 | 0 | 0 |
 | flisk-sh/awesome-model-training | 1 | 1 | 0 | 0 |
 | flisk-sh/flisk-themes | 1 | 1 | 0 | 0 |
 | flisk-sh/cilytics | 1 | 0 | 0 | 0 |
-| flisk-sh/bot | 1 | 0 | 0 | 0 |
 | flisk-sh/cfworker2browser | 1 | 0 | 0 | 0 |
 | flisk-sh/linux2wasm | 1 | 0 | 0 | 0 |
 | flisk-sh/brain | 1 | 0 | 0 | 0 |
@@ -93,9 +95,7 @@
 | flisk-sh/studio | 1 | 0 | 0 | 0 |
 | flisk-sh/sdd | 1 | 0 | 0 | 0 |
 | flisk-sh/ads | 1 | 0 | 0 | 0 |
-| flisk-sh/games | 1 | 0 | 0 | 0 |
 | flisk-sh/searx | 1 | 0 | 0 | 0 |
-| flisk-sh/translate | 1 | 0 | 0 | 0 |
 | flisk-sh/library | 1 | 0 | 0 | 0 |
 | flisk-sh/videos | 1 | 0 | 0 | 0 |
 | flisk-sh/voto | 1 | 0 | 0 | 0 |
