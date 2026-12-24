@@ -1,5 +1,5 @@
 {
-  "at": "2026-12-24T13:06:18.384Z",
+  "at": "2026-12-24T15:55:28.390Z",
   "repos": [
     {
       "repo": "flisk-sh/code",
@@ -678,9 +678,15 @@
     {
       "repo": "flisk-sh/flisk-cli",
       "branch": "main",
-      "open": 154,
+      "open": 164,
       "taken": 0,
-      "hunts": [],
+      "hunts": [
+        {
+          "number": 1050,
+          "title": "Find 10 bugs: databases, secrets and dependsOn",
+          "bugs": 10
+        }
+      ],
       "queue": [
         {
           "number": 993,
@@ -7713,6 +7719,23 @@
           "priority": 3,
           "author": "odykyi",
           "created": "2026-11-15"
+        }
+      ]
+    },
+    {
+      "repo": "flisk-sh/websites",
+      "branch": "main",
+      "open": 1,
+      "taken": 0,
+      "hunts": [],
+      "queue": [
+        {
+          "number": 14,
+          "title": "Missing games made with Claude Opus 5.6: Ikar, Smuk, Volan",
+          "labels": [],
+          "priority": 5,
+          "author": "nikb12e",
+          "created": "2026-12-24"
         }
       ]
     }
