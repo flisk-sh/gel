@@ -1,29 +1,12 @@
 {
-  "at": "2026-12-24T02:00:47.222Z",
+  "at": "2026-12-24T03:37:17.274Z",
   "red": [
-    {
-      "repo": "flisk-sh/learn",
-      "branch": "main",
-      "private": false,
-      "failing": [
-        "SonarCloud Code Analysis"
-      ]
-    },
     {
       "repo": "flisk-sh/skill-news",
       "branch": "main",
       "private": false,
       "failing": [
         "Live site https://skills.flisk.si/: the front page has no Flisk header: add the script https://flisk.si/assets/bar.js to it, or write gel:no-site-chrome and the reason in the page"
-      ]
-    },
-    {
-      "repo": "flisk-sh/pages",
-      "branch": "main",
-      "private": false,
-      "failing": [
-        "CI passed",
-        "Browser E2E (cancelled)"
       ]
     }
   ],
@@ -75,7 +58,9 @@
       "failing": [
         "CI passed",
         "Browser E2E (cancelled)"
-      ]
+      ],
+      "fixedAt": "2026-12-24T03:37:17.274Z",
+      "pr": "https://github.com/flisk-sh/pages/pull/412"
     },
     "flisk-sh/flisk-marketplaces": {
       "since": "2026-12-20T22:15:43.582Z",
