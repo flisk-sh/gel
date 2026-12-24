@@ -14,7 +14,8 @@ permissions:
   contents: read
 concurrency:
   group: schedule-watchdog
-  cancel-in-progress: true
+  # A newer run waits. Cancelling the running one left a red "watch (cancelled)" check on main after every burst of CI runs.
+  cancel-in-progress: false
 jobs:
   watch:
     if: vars.GEL_PAUSE != '1'
