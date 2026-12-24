@@ -15,13 +15,13 @@ import { ghBin, orgGh } from "../lib/org-pr.mjs";
 import { overdue, scheduled } from "../lib/schedule-watchdog.mjs";
 
 const g = orgGh(process.argv.slice(2), () => Infinity);
-const { opt, org, firstLine } = g;
+const { opt, org, firstLine, notFound } = g;
 const run = promisify(execFile);
 // GitHub answers a busy moment with an HTML error page: try again before giving up
 async function gh(...a) {
   for (let n = 1; ; n++) {
     try { return (await run(ghBin(), a, { encoding: "utf8", maxBuffer: 1 << 26 })).stdout; }
-    catch (e) { if (n === 3) throw e; await new Promise((done) => setTimeout(done, n * 5000)); }
+    catch (e) { if (n === 3 || notFound(e)) throw e; await new Promise((done) => setTimeout(done, n * 5000)); }
   }
 }
 /** Runs the jobs, six at a time, and keeps their order. */
@@ -55,14 +55,22 @@ for (let i = 0; i <= days; i++) {
 const prs = (await all(searches)).flat();
 
 const files = Object.keys(WORKFLOWS).filter((f) => WORKFLOWS[f].kind !== "called");
-const workflows = Object.fromEntries(await all(files.map((file) => async () => {
+// A register entry without a file, or one GitHub does not know, is one red row, not the end of the page (#590). Any other error still stops it.
+const missing = (file, why) => { console.error(`${file} is in lib/jobs.mjs, but ${why}: shown as never ran`); return [file, runState([])]; };
+async function workflowRow(file) {
+  let text;
+  try { text = readFileSync(join(import.meta.dirname, "..", ".github/workflows", file), "utf8"); }
+  catch (e) { if (e.code !== "ENOENT") throw e; return missing(file, "it has no file in .github/workflows"); }
   // a run of a pull request or of another branch says something about that change, not about the job
   const runs = JSON.parse(await gh("api", `repos/${home}/actions/workflows/${file}/runs?per_page=40&exclude_pull_requests=true`)).workflow_runs
     .filter((r) => r.event !== "pull_request" && (r.head_branch === "main" || ["release", "pull_request_target"].includes(r.event))).map((r) => ({ conclusion: r.conclusion, at: r.created_at, url: r.html_url }));
-  const cron = scheduled(file, readFileSync(join(import.meta.dirname, "..", ".github/workflows", file), "utf8"));
+  const cron = scheduled(file, text);
   // 8 days: longer than the longest schedule, a week
   const isNew = !runs.length && Date.parse(at) - Date.parse(JSON.parse(await gh("api", `repos/${home}/actions/workflows/${file}`)).created_at) < 8 * 86_400_000;
   return [file, runState(runs, { isNew, overdue: Boolean(cron && runs.length && overdue(cron.crons, runs[0].at, new Date(at), 90)) })];
+}
+const workflows = Object.fromEntries(await all(files.map((file) => async () => {
+  try { return await workflowRow(file); } catch (e) { if (!notFound(e)) throw e; return missing(file, "GitHub does not know it"); }
 })));
 
 let data = null;
