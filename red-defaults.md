@@ -1,11 +1,12 @@
-# Red default branches (2026-12-24 03:37 UTC)
+# Red default branches (2026-12-24 04:23 UTC)
 
-48 fixed, 3 still red.
+49 fixed, 2 still red.
 
 ## Fixed
 
 | Repository | Was failing | Red since | Fixed | Pull request |
 |---|---|---|---|---|
+| flisk-sh/learn | SonarCloud Code Analysis | 2026-12-22 11:23 | 2026-12-24 04:23 | https://github.com/flisk-sh/learn/pull/183 |
 | flisk-sh/pages | CI passed, Browser E2E (cancelled) | 2026-12-24 02:00 | 2026-12-24 03:37 | https://github.com/flisk-sh/pages/pull/412 |
 | flisk-sh/releases | notify | 2026-12-24 01:35 | 2026-12-24 02:00 | https://github.com/flisk-sh/releases/pull/22 |
 | flisk-sh/flisk-cli | PR bot (cancelled) | 2026-12-24 00:22 | 2026-12-24 01:35 | https://github.com/flisk-sh/flisk-cli/pull/1231 |
@@ -59,6 +60,5 @@
 
 | Repository | Failing | Red since |
 |---|---|---|
-| flisk-sh/learn | SonarCloud Code Analysis | 2026-12-22 11:23 |
 | flisk-sh/gel | watch (cancelled) | 2026-12-22 13:41 |
 | flisk-sh/skill-news | Live site https://skills.flisk.si/: the front page has no Flisk header: add the script https://flisk.si/assets/bar.js to it, or write gel:no-site-chrome and the reason in the page | 2026-12-24 00:22 |
