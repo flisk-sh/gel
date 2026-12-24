@@ -1,10 +1,68 @@
 {
-  "at": "2026-12-24T18:55:29.463Z",
+  "at": "2026-12-24T21:56:16.423Z",
   "repos": [
+    {
+      "repo": "flisk-sh/flisk-export",
+      "branch": "main",
+      "prs": [
+        {
+          "number": 103,
+          "title": "fix(render): include required secret names",
+          "kind": "own",
+          "author": "Zabeeh-Ullah-Dev",
+          "branch": "fix/1259-render-required-secrets",
+          "base": "main",
+          "draft": false,
+          "labels": [],
+          "created": "2026-12-24",
+          "ageDays": 0,
+          "ageHours": 2,
+          "state": "unstable",
+          "failing": [
+            "SonarCloud Code Analysis"
+          ],
+          "files": 2,
+          "additions": 49,
+          "deletions": 7,
+          "maintainerCanModify": false,
+          "major": false,
+          "asked": null
+        }
+      ]
+    },
     {
       "repo": "flisk-sh/flisk-cli",
       "branch": "main",
       "prs": [
+        {
+          "number": 1251,
+          "title": "fix(connect): ignore unreadable global codex config in project scope",
+          "kind": "contributor",
+          "author": "CodedStars-hub",
+          "branch": "fix/1213-connect-codex-unreadable-global-config",
+          "base": "main",
+          "draft": false,
+          "labels": [
+            "release-input",
+            "area: cli",
+            "area: tests",
+            "tech: typescript",
+            "tech: bun",
+            "tech: javascript",
+            "tech: vitest"
+          ],
+          "created": "2026-12-24",
+          "ageDays": 0,
+          "ageHours": 8,
+          "state": "clean",
+          "failing": [],
+          "files": 3,
+          "additions": 40,
+          "deletions": 16,
+          "maintainerCanModify": true,
+          "major": false,
+          "asked": null
+        },
         {
           "number": 1069,
           "title": "fix(resource): state where the prisma migrator went with --path (#799)",
@@ -26,8 +84,8 @@
           ],
           "created": "2026-12-19",
           "ageDays": 5,
-          "ageHours": 130,
-          "state": "unknown",
+          "ageHours": 133,
+          "state": "blocked",
           "failing": [
             "📋 Summary",
             "⚡ Quick checks"
@@ -59,8 +117,8 @@
           ],
           "created": "2026-12-19",
           "ageDays": 5,
-          "ageHours": 130,
-          "state": "unknown",
+          "ageHours": 133,
+          "state": "blocked",
           "failing": [
             "📋 Summary",
             "⚡ Quick checks"
@@ -86,7 +144,7 @@
           ],
           "created": "2026-12-24",
           "ageDays": 0,
-          "ageHours": 13,
+          "ageHours": 16,
           "state": "blocked",
           "failing": [
             "📋 Summary",
@@ -97,331 +155,6 @@
           "additions": 23,
           "deletions": 55,
           "maintainerCanModify": false,
-          "major": false,
-          "asked": null
-        },
-        {
-          "number": 1247,
-          "title": "fix(mcp): serialize pipelined stdio requests",
-          "kind": "contributor",
-          "author": "CodedStars-hub",
-          "branch": "fix/1208-mcp-serialize-requests",
-          "base": "main",
-          "draft": false,
-          "labels": [
-            "release-input",
-            "area: cli",
-            "area: tests",
-            "tech: typescript",
-            "tech: bun",
-            "tech: javascript",
-            "tech: vitest"
-          ],
-          "created": "2026-12-24",
-          "ageDays": 0,
-          "ageHours": 8,
-          "state": "unknown",
-          "failing": [
-            "📋 Summary",
-            "🧪 Test"
-          ],
-          "files": 4,
-          "additions": 292,
-          "deletions": 30,
-          "maintainerCanModify": true,
-          "major": false,
-          "asked": null
-        },
-        {
-          "number": 1251,
-          "title": "fix(connect): ignore unreadable global codex config in project scope",
-          "kind": "contributor",
-          "author": "CodedStars-hub",
-          "branch": "fix/1213-connect-codex-unreadable-global-config",
-          "base": "main",
-          "draft": false,
-          "labels": [
-            "release-input",
-            "area: cli",
-            "area: tests",
-            "tech: typescript",
-            "tech: bun",
-            "tech: javascript",
-            "tech: vitest"
-          ],
-          "created": "2026-12-24",
-          "ageDays": 0,
-          "ageHours": 5,
-          "state": "unknown",
-          "failing": [
-            "📋 Summary",
-            "📦 Package Smoke Test"
-          ],
-          "files": 3,
-          "additions": 40,
-          "deletions": 16,
-          "maintainerCanModify": true,
-          "major": false,
-          "asked": null
-        },
-        {
-          "number": 1263,
-          "title": "fix(doctor): report unknown and disabled dependsOn targets",
-          "kind": "contributor",
-          "author": "CodedStars-hub",
-          "branch": "fix/1252-doctor-unknown-disabled-dependson",
-          "base": "main",
-          "draft": false,
-          "labels": [
-            "release-input",
-            "area: cli",
-            "area: tests",
-            "tech: typescript",
-            "tech: bun",
-            "tech: javascript",
-            "tech: vitest"
-          ],
-          "created": "2026-12-24",
-          "ageDays": 0,
-          "ageHours": 4,
-          "state": "unknown",
-          "failing": [],
-          "files": 9,
-          "additions": 90,
-          "deletions": 5,
-          "maintainerCanModify": true,
-          "major": false,
-          "asked": null
-        },
-        {
-          "number": 1264,
-          "title": "fix(config): filter local-process unknown dependsOn suggestions",
-          "kind": "contributor",
-          "author": "CodedStars-hub",
-          "branch": "fix/1253-unknown-dependson-suggestions",
-          "base": "main",
-          "draft": false,
-          "labels": [
-            "release-input",
-            "area: cli",
-            "area: tests",
-            "tech: typescript",
-            "tech: bun",
-            "tech: javascript",
-            "tech: vitest"
-          ],
-          "created": "2026-12-24",
-          "ageDays": 0,
-          "ageHours": 4,
-          "state": "unknown",
-          "failing": [],
-          "files": 3,
-          "additions": 29,
-          "deletions": 4,
-          "maintainerCanModify": true,
-          "major": false,
-          "asked": null
-        },
-        {
-          "number": 1266,
-          "title": "fix(up): report profile-skipped dependsOn with --profile hint",
-          "kind": "contributor",
-          "author": "CodedStars-hub",
-          "branch": "fix/1254-native-profile-dependson-error",
-          "base": "main",
-          "draft": false,
-          "labels": [
-            "release-input",
-            "area: cli",
-            "area: tests",
-            "tech: typescript",
-            "tech: bun",
-            "tech: javascript",
-            "tech: vitest"
-          ],
-          "created": "2026-12-24",
-          "ageDays": 0,
-          "ageHours": 4,
-          "state": "unknown",
-          "failing": [],
-          "files": 6,
-          "additions": 56,
-          "deletions": 3,
-          "maintainerCanModify": true,
-          "major": false,
-          "asked": null
-        },
-        {
-          "number": 1267,
-          "title": "fix(secrets): do not redact bare ${VAR} placeholders",
-          "kind": "contributor",
-          "author": "CodedStars-hub",
-          "branch": "fix/1255-doctor-unset-env-var-name",
-          "base": "main",
-          "draft": false,
-          "labels": [
-            "release-input",
-            "area: cli",
-            "area: tests",
-            "tech: typescript",
-            "tech: bun",
-            "tech: javascript",
-            "tech: vitest"
-          ],
-          "created": "2026-12-24",
-          "ageDays": 0,
-          "ageHours": 4,
-          "state": "unknown",
-          "failing": [],
-          "files": 3,
-          "additions": 16,
-          "deletions": 2,
-          "maintainerCanModify": true,
-          "major": false,
-          "asked": null
-        },
-        {
-          "number": 1268,
-          "title": "fix(up): omit unreferenced shared database resources on --no-database",
-          "kind": "contributor",
-          "author": "CodedStars-hub",
-          "branch": "fix/1256-no-database-mixed-runtime",
-          "base": "main",
-          "draft": false,
-          "labels": [
-            "release-input",
-            "area: cli",
-            "area: tests",
-            "tech: typescript",
-            "tech: bun",
-            "tech: javascript",
-            "tech: vitest"
-          ],
-          "created": "2026-12-24",
-          "ageDays": 0,
-          "ageHours": 4,
-          "state": "unknown",
-          "failing": [],
-          "files": 4,
-          "additions": 38,
-          "deletions": 6,
-          "maintainerCanModify": true,
-          "major": false,
-          "asked": null
-        },
-        {
-          "number": 1269,
-          "title": "fix(up): skip platform env key check for local-process --env-file",
-          "kind": "contributor",
-          "author": "CodedStars-hub",
-          "branch": "fix/1257-native-env-file-validation",
-          "base": "main",
-          "draft": false,
-          "labels": [
-            "release-input",
-            "area: cli",
-            "area: tests",
-            "tech: typescript",
-            "tech: bun",
-            "tech: javascript",
-            "tech: vitest"
-          ],
-          "created": "2026-12-24",
-          "ageDays": 0,
-          "ageHours": 4,
-          "state": "unknown",
-          "failing": [],
-          "files": 8,
-          "additions": 121,
-          "deletions": 29,
-          "maintainerCanModify": true,
-          "major": false,
-          "asked": null
-        },
-        {
-          "number": 1270,
-          "title": "fix(export): reject circular dependsOn before compose export",
-          "kind": "contributor",
-          "author": "CodedStars-hub",
-          "branch": "fix/1258-export-compose-cycle",
-          "base": "main",
-          "draft": false,
-          "labels": [
-            "release-input",
-            "area: cli",
-            "area: tests",
-            "tech: typescript",
-            "tech: bun",
-            "tech: javascript",
-            "tech: vitest"
-          ],
-          "created": "2026-12-24",
-          "ageDays": 0,
-          "ageHours": 4,
-          "state": "unknown",
-          "failing": [],
-          "files": 3,
-          "additions": 88,
-          "deletions": 0,
-          "maintainerCanModify": true,
-          "major": false,
-          "asked": null
-        },
-        {
-          "number": 1271,
-          "title": "fix(doctor): warn when capabilities.database is false with postgres users",
-          "kind": "contributor",
-          "author": "CodedStars-hub",
-          "branch": "fix/1260-disabled-database-warning",
-          "base": "main",
-          "draft": false,
-          "labels": [
-            "release-input",
-            "area: cli",
-            "area: tests",
-            "tech: typescript",
-            "tech: bun",
-            "tech: javascript",
-            "tech: vitest"
-          ],
-          "created": "2026-12-24",
-          "ageDays": 0,
-          "ageHours": 4,
-          "state": "unknown",
-          "failing": [],
-          "files": 6,
-          "additions": 107,
-          "deletions": 14,
-          "maintainerCanModify": true,
-          "major": false,
-          "asked": null
-        },
-        {
-          "number": 1272,
-          "title": "fix(up): warn on --dry-run when required .env variables are missing",
-          "kind": "contributor",
-          "author": "CodedStars-hub",
-          "branch": "fix/1261-up-dry-run-missing-db-password",
-          "base": "main",
-          "draft": false,
-          "labels": [
-            "release-input",
-            "area: cli",
-            "area: tests",
-            "tech: typescript",
-            "tech: bun",
-            "tech: javascript",
-            "tech: vitest"
-          ],
-          "created": "2026-12-24",
-          "ageDays": 0,
-          "ageHours": 4,
-          "state": "unknown",
-          "failing": [],
-          "files": 3,
-          "additions": 61,
-          "deletions": 2,
-          "maintainerCanModify": true,
           "major": false,
           "asked": null
         },
@@ -443,119 +176,13 @@
           ],
           "created": "2026-12-24",
           "ageDays": 0,
-          "ageHours": 1,
-          "state": "unknown",
+          "ageHours": 4,
+          "state": "blocked",
           "failing": [],
           "files": 6,
           "additions": 207,
           "deletions": 15,
           "maintainerCanModify": true,
-          "major": false,
-          "asked": null
-        }
-      ]
-    },
-    {
-      "repo": "flisk-sh/fleet",
-      "branch": "main",
-      "prs": [
-        {
-          "number": 282,
-          "title": "chore(gel): refresh MCP probe and Worker usage",
-          "kind": "gel",
-          "author": "flisk-gel[bot]",
-          "branch": "gel/bench-refresh",
-          "base": "main",
-          "draft": false,
-          "labels": [],
-          "created": "2026-12-24",
-          "ageDays": 0,
-          "ageHours": 11,
-          "state": "blocked",
-          "failing": [
-            "gel / GEL guards",
-            "Test"
-          ],
-          "files": 2,
-          "additions": 8,
-          "deletions": 8,
-          "maintainerCanModify": false,
-          "major": false,
-          "asked": null
-        },
-        {
-          "number": 283,
-          "title": "chore(service-jwt): take the practice token rules",
-          "kind": "own",
-          "author": "odykyi",
-          "branch": "claude/fleet-ship-practice-token-421a7e",
-          "base": "main",
-          "draft": false,
-          "labels": [],
-          "created": "2026-12-24",
-          "ageDays": 0,
-          "ageHours": 2,
-          "state": "blocked",
-          "failing": [
-            "gel / GEL guards",
-            "Test"
-          ],
-          "files": 1,
-          "additions": 35,
-          "deletions": 9,
-          "maintainerCanModify": false,
-          "major": false,
-          "asked": null
-        }
-      ]
-    },
-    {
-      "repo": "flisk-sh/learn",
-      "branch": "main",
-      "prs": [
-        {
-          "number": 186,
-          "title": "chore(gel): batched changes (icons)",
-          "kind": "gel",
-          "author": "flisk-gel[bot]",
-          "branch": "gel/batch",
-          "base": "main",
-          "draft": false,
-          "labels": [],
-          "created": "2026-12-24",
-          "ageDays": 0,
-          "ageHours": 2,
-          "state": "unstable",
-          "failing": [
-            "service-jwt"
-          ],
-          "files": 5,
-          "additions": 5,
-          "deletions": 5,
-          "maintainerCanModify": false,
-          "major": false,
-          "asked": null
-        },
-        {
-          "number": 187,
-          "title": "chore(service-jwt): take the practice token rules",
-          "kind": "own",
-          "author": "odykyi",
-          "branch": "claude/learn-ship-practice-token-421a7e",
-          "base": "main",
-          "draft": false,
-          "labels": [],
-          "created": "2026-12-24",
-          "ageDays": 0,
-          "ageHours": 2,
-          "state": "blocked",
-          "failing": [
-            "gel / GEL guards"
-          ],
-          "files": 1,
-          "additions": 35,
-          "deletions": 9,
-          "maintainerCanModify": false,
           "major": false,
           "asked": null
         }
@@ -576,7 +203,7 @@
           "labels": [],
           "created": "2026-12-24",
           "ageDays": 0,
-          "ageHours": 9,
+          "ageHours": 12,
           "state": "clean",
           "failing": [],
           "files": 4,
@@ -603,101 +230,13 @@
           "labels": [],
           "created": "2026-12-24",
           "ageDays": 0,
-          "ageHours": 9,
+          "ageHours": 12,
           "state": "clean",
           "failing": [],
           "files": 2,
           "additions": 16,
           "deletions": 4,
           "maintainerCanModify": true,
-          "major": false,
-          "asked": null
-        }
-      ]
-    },
-    {
-      "repo": "flisk-sh/flisk-inference",
-      "branch": "main",
-      "prs": [
-        {
-          "number": 236,
-          "title": "chore(service-jwt): take the practice token rules",
-          "kind": "own",
-          "author": "odykyi",
-          "branch": "claude/inference-ship-practice-token-421a7e",
-          "base": "main",
-          "draft": false,
-          "labels": [],
-          "created": "2026-12-24",
-          "ageDays": 0,
-          "ageHours": 2,
-          "state": "blocked",
-          "failing": [
-            "gel / GEL guards",
-            "Web"
-          ],
-          "files": 1,
-          "additions": 35,
-          "deletions": 9,
-          "maintainerCanModify": false,
-          "major": false,
-          "asked": null
-        }
-      ]
-    },
-    {
-      "repo": "flisk-sh/host",
-      "branch": "main",
-      "prs": [
-        {
-          "number": 202,
-          "title": "chore(service-jwt): take the practice token rules",
-          "kind": "own",
-          "author": "odykyi",
-          "branch": "claude/host-ship-practice-token-421a7e",
-          "base": "main",
-          "draft": false,
-          "labels": [],
-          "created": "2026-12-24",
-          "ageDays": 0,
-          "ageHours": 2,
-          "state": "blocked",
-          "failing": [
-            "gel / GEL guards"
-          ],
-          "files": 1,
-          "additions": 35,
-          "deletions": 9,
-          "maintainerCanModify": false,
-          "major": false,
-          "asked": null
-        }
-      ]
-    },
-    {
-      "repo": "flisk-sh/bot",
-      "branch": "main",
-      "prs": [
-        {
-          "number": 96,
-          "title": "chore(service-jwt): take the practice token rules",
-          "kind": "own",
-          "author": "odykyi",
-          "branch": "claude/bot-ship-practice-token-421a7e",
-          "base": "main",
-          "draft": false,
-          "labels": [],
-          "created": "2026-12-24",
-          "ageDays": 0,
-          "ageHours": 2,
-          "state": "blocked",
-          "failing": [
-            "gel / GEL guards"
-          ],
-          "files": 1,
-          "additions": 35,
-          "deletions": 9,
-          "maintainerCanModify": false,
           "major": false,
           "asked": null
         }
@@ -718,42 +257,13 @@
           "labels": [],
           "created": "2026-12-24",
           "ageDays": 0,
-          "ageHours": 10,
+          "ageHours": 13,
           "state": "clean",
           "failing": [],
           "files": 2,
           "additions": 7,
           "deletions": 1,
           "maintainerCanModify": true,
-          "major": false,
-          "asked": null
-        }
-      ]
-    },
-    {
-      "repo": "flisk-sh/platform",
-      "branch": "main",
-      "prs": [
-        {
-          "number": 45,
-          "title": "chore(service-jwt): take the practice token rules",
-          "kind": "own",
-          "author": "odykyi",
-          "branch": "claude/platform-ship-practice-token-421a7e",
-          "base": "main",
-          "draft": false,
-          "labels": [],
-          "created": "2026-12-24",
-          "ageDays": 0,
-          "ageHours": 2,
-          "state": "blocked",
-          "failing": [
-            "gel / GEL guards"
-          ],
-          "files": 1,
-          "additions": 35,
-          "deletions": 9,
-          "maintainerCanModify": false,
           "major": false,
           "asked": null
         }
