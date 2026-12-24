@@ -22,6 +22,12 @@ test("the text people wrote stays, before and after the block, and an old block 
   assert.equal(withBlock(next), null);
 });
 
+// flisk-cli fails its CI on a path in AGENTS.md that is not in the repository, and this block goes into every repository.
+test("the block names no file as if it were in the repository that gets it", () => {
+  assert.deepEqual([...BLOCK.matchAll(/`([^`]+)`/g)].map((m) => m[1]).filter((s) => /\.\w+$/.test(s)), []);
+  for (const [, to] of BLOCK.matchAll(/\]\(([^)]+)\)/g)) assert.match(to, /^https:/);
+});
+
 test("a marker without the other is an error, so nothing is cut", () => {
   assert.throws(() => withBlock("a\n<!-- gel:principles:start -->\nb\n"), /without the other/);
   assert.throws(() => withBlock("a\n<!-- gel:principles:end -->\nb\n"), /without the other/);

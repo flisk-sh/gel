@@ -45,7 +45,7 @@ const actionSha = ["actions/safe-deploy", "scripts/safe-deploy.mjs"]
   .map((path) => api(`repos/${org}/.github/commits?path=${path}&per_page=1`)[0])
   .sort((a, b) => a.commit.committer.date.localeCompare(b.commit.committer.date))
   .at(-1).sha;
-const pin = actionPin(actionSha, api(`repos/${org}/.github/releases/latest`).tag_name);
+const pin = actionPin(actionSha, api(`repos/${org}/.github/releases/latest`).tag_name, api(`repos/${org}/.github/commits?per_page=100`));
 
 const tally = { batch: 0, pr: 0, moved: 0, done: 0, none: 0, left: 0, merged: 0, waiting: 0, held: 0, capped: 0, stuck: 0, fail: 0 };
 const settle = (repo, prUrl) => {

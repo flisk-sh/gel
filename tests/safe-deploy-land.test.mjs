@@ -65,6 +65,16 @@ test("a current pin stays, and a cut wrangler line is completed", () => {
   assert.equal(repin("      - run: npx wrangler deploy\n", PIN), null);
 });
 
+test("a pin newer than the action's last change stays, an older or unknown one moves", () => {
+  const sha = (c) => ({ sha: c.repeat(40) });
+  const pin = actionPin(SHA, "v1.5.0", [sha("c"), sha("b"), sha("a"), sha("9")]);
+  const uses = (c, comment = " # v1.5.0") => `      - uses: flisk-sh/.github/actions/safe-deploy@${c.repeat(40)}${comment}\n`;
+  assert.equal(repin(uses("b"), pin), null);
+  assert.equal(repin(uses("c"), pin), null);
+  for (const old of ["9", "d"]) assert.match(repin(uses(old), pin), new RegExp(`@${SHA} `), old);
+  assert.match(repin(uses("b", ""), pin), new RegExp(`@${SHA} `), "a pin with no version is written whole");
+});
+
 test("a branch with a commit the job did not make is not overwritten", () => {
   const commit = (login, message) => ({ author: login && { login }, commit: { message } });
   const own = commit("flisk-gel[bot]", "ci: t\n\nSigned-off-by: x");
