@@ -1,6 +1,6 @@
-# Red default branches (2026-12-24 14:22 UTC)
+# Red default branches (2026-12-24 15:24 UTC)
 
-51 fixed, 1 still red.
+50 fixed, 2 still red.
 
 ## Fixed
 
@@ -29,7 +29,6 @@
 | flisk-sh/traces | gel / GEL guards | 2026-12-23 19:30 | 2026-12-23 21:23 | https://github.com/flisk-sh/traces/pull/80 |
 | flisk-sh/homebrew-tap | test (macos-latest) (cancelled) | 2026-12-23 18:41 | 2026-12-23 20:23 | https://github.com/flisk-sh/homebrew-tap/pull/11 |
 | flisk-sh/flisk-auth-queue-email-example | Dependabot | 2026-12-23 00:32 | 2026-12-23 20:23 | https://github.com/flisk-sh/flisk-auth-queue-email-example/pull/23 |
-| flisk-sh/analytics | build-test / Build and test | 2026-12-23 19:30 | 2026-12-23 20:23 | https://github.com/flisk-sh/analytics/pull/248 |
 | flisk-sh/website | deploy / Deploy | 2026-12-23 14:44 | 2026-12-23 16:03 | https://github.com/flisk-sh/website/pull/376 |
 | flisk-sh/chat | check | 2026-12-23 13:23 | 2026-12-23 14:44 | https://github.com/flisk-sh/chat/pull/1139 |
 | flisk-sh/founder | deploy / Deploy, check | 2026-12-23 13:23 | 2026-12-23 14:44 | https://github.com/flisk-sh/founder/pull/202 |
@@ -63,3 +62,4 @@
 | Repository | Failing | Red since |
 |---|---|---|
 | flisk-sh/gel | watch (cancelled) | 2026-12-22 13:41 |
+| flisk-sh/analytics | deploy / Deploy | 2026-12-24 15:24 |
