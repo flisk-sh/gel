@@ -17,6 +17,7 @@ import { join, dirname } from "node:path";
 import { fileURLToPath } from "node:url";
 import { LANDED_FIXERS, PERSON } from "../lib/merge-green.mjs";
 import { isPaused, budget } from "../lib/brakes.mjs";
+import { SANDBOXES as SKIP } from "../lib/sandbox.mjs";
 import { findingCounts, stuckReasons, stuckTitle, stuckRepos, revertTitle, findIssue, raise, resolve } from "../lib/stuck.mjs";
 import { isRebuildable, isRed, rebuildChangesNothing, isRejected, askAgain } from "../lib/stale-pr.mjs";
 import { redBecauseOfBase } from "../lib/inherited-red.mjs";
@@ -38,8 +39,6 @@ const WIP = Number(opt("wip", 3));
 const FIXER = opt("fixer", "pinned-actions");
 if (!isFixer(FIXER)) { console.error(`unknown fixer ${FIXER} (known: ${FIXER_NAMES.join(", ")})`); process.exit(2); }
 const BRANCH = `gel/fix-${FIXER}`;
-// gel-e2e keeps planted defects on purpose: Cilytics checks they stay visible (scripts/e2e-gel.mjs there)
-const SKIP = new Set(["gel-e2e"]);
 const DATA = opt("data", "https://cilytics.flisk.si/data.json");
 const dry = args.includes("--dry-run") || !process.env.GH_TOKEN;
 const sh = (cmd, a, o = {}) => execFileSync(cmd, a, { encoding: "utf8", stdio: ["ignore", "pipe", "pipe"], ...o });
