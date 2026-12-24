@@ -40,6 +40,7 @@ So the path existed on paper and no bug could reach its end.
 7. **An error known only from Cloudflare never causes a revert.** Those logs come late, so the start of the error cannot be matched to a deploy.
 8. **Error text is data.** The fixer is told so, and every change still has to pass the repository's checks.
 9. **Every line gets its turn.** The fixer takes 4 entries a run, red checks first. The old order moved by 8 every hour, for a fixer that ran in four shards; between two runs of today's fixer that is 48, so with 6 entries (the list of 2026-12-24) the same four stayed in front for ever, and the Translate report was last. Now each run starts further on, and course reports, which leave the list after three days, are in front of the other Trace groups on every second run. Four or more red checks still take the whole run.
+10. **Settled is settled.** A group that is done or quiet comes back only when its error is seen again, or when a person opens it again in Traces. Before, it went back on the list on every second run (6 groups in the report of 2026-12-24, 21:49 UTC) and took places from bugs that nobody had looked at.
 
 ## Options
 
