@@ -9,6 +9,7 @@ import { budget, isPaused } from "../lib/brakes.mjs";
 import { CO_AUTHOR } from "../lib/credit.mjs";
 import { editsFlagged, fixable, groups, holdMerge, isAlertBranch, overview, refusal, refuse, rejectedFix, scannedClean, sharedSource, turnedDown } from "../lib/fix-alerts.mjs";
 import { readinessLines } from "../lib/pr-body.mjs";
+import { SANDBOXES } from "../lib/sandbox.mjs";
 
 const args = process.argv.slice(2);
 const opt = (k, d) => { const i = args.indexOf(`--${k}`); return i >= 0 ? args[i + 1] : d; };
@@ -31,7 +32,7 @@ log(`## GEL code alerts${dry ? " (dry run)" : ""}`);
 if (isPaused(process.env.GEL_PAUSE)) { log("Paused: GEL_PAUSE is set, nothing was done."); process.exit(0); }
 
 const alerts = json("api", "--paginate", "--slurp", `orgs/${ORG}/code-scanning/alerts?state=open&per_page=100`).flat();
-const skip = new Set([`${ORG}/gel-e2e`]); // keeps planted defects on purpose
+const skip = new Set([...SANDBOXES].map((name) => `${ORG}/${name}`));
 for (const r of json("repo", "list", ORG, "--limit", "500", "--json", "nameWithOwner,isFork,isArchived,isPrivate")) if (r.isFork || r.isArchived || r.isPrivate) skip.add(r.nameWithOwner);
 const can = fixable(alerts, { skip });
 for (const a of alerts.filter((x) => sharedSource(x) && !skip.has(x.repository.full_name))) log(`- ${a.repository.full_name}: alert #${a.number} is in a copy of a shared file, fix templates/shared/${sharedSource(a)} in gel`);
