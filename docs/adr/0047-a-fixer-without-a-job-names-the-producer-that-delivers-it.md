@@ -1,4 +1,4 @@
-# 0046. A fixer without a job names the producer that delivers it
+# 0047. A fixer without a job names the producer that delivers it
 
 Date: 2026-12-24. Status: accepted. Adds to [ADR 0039](0039-what-goes-in-the-batch-and-one-page-that-shows-every-job.md).
 

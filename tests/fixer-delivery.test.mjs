@@ -1,4 +1,4 @@
-// Every fixer's findings are cleared by something, and the status page knows by what (docs/adr/0046).
+// Every fixer's findings are cleared by something, and the status page knows by what (docs/adr/0047).
 import { test } from "node:test";
 import assert from "node:assert/strict";
 import { readFileSync } from "node:fs";
