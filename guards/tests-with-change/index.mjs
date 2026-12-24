@@ -44,7 +44,7 @@ const escape = (s) => s.replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
 function isSyncedCopy(file, { files = [], read, changed }) {
   if (!read) return false;
   const base = file.slice(file.lastIndexOf("/") + 1);
-  const script = `sync-${base.replace(/\.[^.]+$/, "")}.mjs`;
+  const script = `sync-${base.slice(0, base.lastIndexOf("."))}.mjs`;
   const own = files.filter((f) => {
     if (changed.has(f) || !(f === `scripts/${script}` || f.endsWith(`/scripts/${script}`))) return false;
     if (!file.startsWith(f.slice(0, -`scripts/${script}`.length))) return false;
