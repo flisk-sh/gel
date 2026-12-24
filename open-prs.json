@@ -1,5 +1,5 @@
 {
-  "at": "2026-12-24T01:37:34.800Z",
+  "at": "2026-12-24T03:54:00.963Z",
   "repos": [
     {
       "repo": "flisk-sh/flisk-cli",
@@ -26,7 +26,7 @@
           ],
           "created": "2026-12-19",
           "ageDays": 4,
-          "ageHours": 112,
+          "ageHours": 115,
           "state": "blocked",
           "failing": [
             "📋 Summary",
@@ -59,7 +59,7 @@
           ],
           "created": "2026-12-19",
           "ageDays": 4,
-          "ageHours": 112,
+          "ageHours": 115,
           "state": "blocked",
           "failing": [
             "📋 Summary",
@@ -89,7 +89,7 @@
           "labels": [],
           "created": "2026-12-23",
           "ageDays": 0,
-          "ageHours": 2,
+          "ageHours": 4,
           "state": "unstable",
           "failing": [
             "SonarCloud Code Analysis"
@@ -97,6 +97,38 @@
           "files": 5,
           "additions": 24,
           "deletions": 8,
+          "maintainerCanModify": false,
+          "major": false,
+          "asked": null
+        }
+      ]
+    },
+    {
+      "repo": "flisk-sh/flisk-export",
+      "branch": "main",
+      "prs": [
+        {
+          "number": 96,
+          "title": "chore(deps): bump the minor-and-patch group with 5 updates",
+          "kind": "dependabot",
+          "author": "dependabot[bot]",
+          "branch": "dependabot/bun/minor-and-patch-ebb826b141",
+          "base": "main",
+          "draft": false,
+          "labels": [
+            "dependencies",
+            "javascript"
+          ],
+          "created": "2026-12-24",
+          "ageDays": 0,
+          "ageHours": 2,
+          "state": "unstable",
+          "failing": [
+            "test"
+          ],
+          "files": 2,
+          "additions": 63,
+          "deletions": 57,
           "maintainerCanModify": false,
           "major": false,
           "asked": null
@@ -121,7 +153,7 @@
           ],
           "created": "2026-12-23",
           "ageDays": 0,
-          "ageHours": 2,
+          "ageHours": 4,
           "state": "unstable",
           "failing": [
             "Mac app compiles",
@@ -134,6 +166,64 @@
           "deletions": 3,
           "maintainerCanModify": false,
           "major": true,
+          "asked": null
+        }
+      ]
+    },
+    {
+      "repo": "flisk-sh/fleet",
+      "branch": "main",
+      "prs": [
+        {
+          "number": 281,
+          "title": "chore(gel): batched changes (pin v1.31.0 (+ac20bc2))",
+          "kind": "gel",
+          "author": "flisk-gel[bot]",
+          "branch": "gel/batch",
+          "base": "main",
+          "draft": false,
+          "labels": [],
+          "created": "2026-12-23",
+          "ageDays": 0,
+          "ageHours": 4,
+          "state": "blocked",
+          "failing": [
+            "Test"
+          ],
+          "files": 2,
+          "additions": 4,
+          "deletions": 4,
+          "maintainerCanModify": false,
+          "major": false,
+          "asked": null
+        }
+      ]
+    },
+    {
+      "repo": "flisk-sh/traces",
+      "branch": "main",
+      "prs": [
+        {
+          "number": 90,
+          "title": "feat(groups): error groups from the rows, with a state and a repository",
+          "kind": "own",
+          "author": "odykyi",
+          "branch": "claude/traces-build-error-groups-3f9a1c",
+          "base": "main",
+          "draft": false,
+          "labels": [],
+          "created": "2026-12-24",
+          "ageDays": 0,
+          "ageHours": 2,
+          "state": "unstable",
+          "failing": [
+            "SonarCloud Code Analysis"
+          ],
+          "files": 10,
+          "additions": 440,
+          "deletions": 11,
+          "maintainerCanModify": false,
+          "major": false,
           "asked": null
         }
       ]
