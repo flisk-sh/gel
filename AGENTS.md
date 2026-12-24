@@ -8,7 +8,7 @@ The `Batch org changes` workflow fixes them in every flisk-sh repo, public and p
 gh workflow run "Batch org changes" -R flisk-sh/gel -f producers=dependabot-alerts
 ```
 
-The run log has a `block` line, with the reason, for every alert it cannot fix (no patch, bundled package, yarn). Those are the only ones a person fixes.
+The run log has a `block` line, with the reason, for every alert it cannot fix (no patch, bundled package, yarn). Those are the only ones a person fixes. First ask whether the repository needs the package at all: an npm pinned for trusted publishing it does not, and `redundant-npm-install` takes it out ([ADR 0043](docs/adr/0043-a-release-job-uses-the-npm-its-node-ships.md)).
 
 ## Do not bump GEL pins by hand
 

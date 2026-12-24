@@ -40,6 +40,7 @@ export const GROUPS = [
     ["curl-https-only", "term", "curl calls that do not force HTTPS"],
     ["docker-hardening", "pkg", "Dockerfiles that run install scripts, copy everything or run as root"],
     ["workflow-global-install", "pkg", "Global installs in CI with scripts on or no fixed version"],
+    ["redundant-npm-install", "pkg", "A release job that installs an npm its Node already ships"],
     ["bidi-chars", "eye", "Hidden direction characters that make code read differently"],
   ]],
   ["Workflow safety", "lock", "The files that run with your token.", [

@@ -273,7 +273,7 @@ jobs:
       fail-fast: false
       max-parallel: 1
       matrix:
-        fixer: [install-ignore-scripts, workflow-global-install, workflow-pipe-to-shell, frozen-install, docker-hardening, html-sanitization, curl-https-only, shell-install-scripts, vite-client-types, dependabot-config, package-metadata, workflow-timeouts, wrangler-observability, crawl-loop]
+        fixer: [install-ignore-scripts, workflow-global-install, workflow-pipe-to-shell, frozen-install, docker-hardening, html-sanitization, curl-https-only, shell-install-scripts, vite-client-types, dependabot-config, package-metadata, workflow-timeouts, redundant-npm-install, wrangler-observability, crawl-loop]
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:

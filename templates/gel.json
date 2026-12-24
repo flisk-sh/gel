@@ -47,6 +47,7 @@
     "js-regex-backtracking": "report",
     "docker-hardening": "report",
     "workflow-global-install": "report",
+    "redundant-npm-install": "report",
     "workflow-job-permissions": "report",
     "bidi-chars": "report",
     "html-sanitization": "report",
