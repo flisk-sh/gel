@@ -10,6 +10,8 @@
     "migrations-append-only": "report",
     "api-contract": "report",
     "tests-with-change": "report",
+    "said-untested": "report",
+    "browser-tests-run": "report",
     "repeat-fix": "report",
     "adr-required": "report",
     "repo-health": "report",

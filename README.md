@@ -119,6 +119,8 @@ Planted defects are ones the bench inserted itself, so "caught" measures recall 
 | `migrations-append-only` | a PR edits, renames or deletes a migration already on the base branch |
 | `api-contract` | a PR changes an OpenAPI spec so an existing client breaks |
 | `tests-with-change` | a PR changes product code and no test file |
+| `said-untested` | a pull request changes product code and its own description says that something was not tried (an open box, or a line that begins with it). A draft passes, and so does a line that names its follow-up, "tracked in #12" ([ADR 0049](docs/adr/0049-a-change-is-tried-for-real-before-it-ships.md)) |
+| `browser-tests-run` | a repository has a Playwright suite and no workflow runs it on a pull request ([ADR 0049](docs/adr/0049-a-change-is-tried-for-real-before-it-ships.md)) |
 | `repeat-fix` | a PR that fixes a file git already remembers as fixed twice or more adds no new test file (the third fix is where a bug becomes a repeat regression) |
 | `stale-base` | a PR branch was cut before the base changed its CI or scoring files |
 | `release-integrity` | a release has a non-SemVer tag, no CHANGELOG entry, a red check or assets without checksums |

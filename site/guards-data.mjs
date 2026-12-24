@@ -69,6 +69,8 @@ export const GROUPS = [
     ["checks-green", "check", "Another check on the last commit is red or misconfigured"],
     ["change-verified", "flask", "The project's own install, build and test did not pass"],
     ["tests-with-change", "flask", "Product code changed and no test did"],
+    ["said-untested", "flask", "The pull request says itself that it was not tried"],
+    ["browser-tests-run", "flask", "Browser tests that no pull request runs"],
     ["stale-base", "merge", "The branch predates a change to CI or scoring on main"],
     ["risk-history", "chart", "A touched file with a history of trouble"],
     ["repeat-fix", "flask", "A repeat fix on a file that adds no new test"],
