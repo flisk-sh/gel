@@ -1,12 +1,11 @@
-# Red default branches (2026-12-24 18:22 UTC)
+# Red default branches (2026-12-24 19:24 UTC)
 
-49 fixed, 3 still red.
+45 fixed, 9 still red.
 
 ## Fixed
 
 | Repository | Was failing | Red since | Fixed | Pull request |
 |---|---|---|---|---|
-| flisk-sh/flisk-cli | PR bot (cancelled) | 2026-12-24 16:28 | 2026-12-24 18:22 | https://github.com/flisk-sh/flisk-cli/pull/1281 |
 | flisk-sh/analytics | deploy / Deploy | 2026-12-24 15:24 | 2026-12-24 16:55 | https://github.com/flisk-sh/analytics/pull/255 |
 | flisk-sh/flisk.si | live | 2026-12-24 07:28 | 2026-12-24 14:22 | https://github.com/flisk-sh/flisk.si/pull/212 |
 | flisk-sh/skill-news | Live site https://skills.flisk.si/: the front page has no Flisk header: add the script https://flisk.si/assets/bar.js to it, or write gel:no-site-chrome and the reason in the page | 2026-12-24 00:22 | 2026-12-24 07:28 | https://github.com/flisk-sh/skill-news/pull/38 |
@@ -29,14 +28,11 @@
 | flisk-sh/homebrew-tap | test (macos-latest) (cancelled) | 2026-12-23 18:41 | 2026-12-23 20:23 | https://github.com/flisk-sh/homebrew-tap/pull/11 |
 | flisk-sh/flisk-auth-queue-email-example | Dependabot | 2026-12-23 00:32 | 2026-12-23 20:23 | https://github.com/flisk-sh/flisk-auth-queue-email-example/pull/23 |
 | flisk-sh/website | deploy / Deploy | 2026-12-23 14:44 | 2026-12-23 16:03 | https://github.com/flisk-sh/website/pull/376 |
-| flisk-sh/chat | check | 2026-12-23 13:23 | 2026-12-23 14:44 | https://github.com/flisk-sh/chat/pull/1139 |
 | flisk-sh/founder | deploy / Deploy, check | 2026-12-23 13:23 | 2026-12-23 14:44 | https://github.com/flisk-sh/founder/pull/202 |
-| flisk-sh/grow | deploy / Deploy, test | 2026-12-23 13:23 | 2026-12-23 14:44 | https://github.com/flisk-sh/grow/pull/272 |
 | flisk-sh/secrets | rotate | 2026-12-23 01:35 | 2026-12-23 12:24 | https://github.com/flisk-sh/secrets/pull/139 |
 | flisk-sh/maps | Build places | 2026-12-23 07:58 | 2026-12-23 12:24 | https://github.com/flisk-sh/maps/pull/82 |
 | flisk-sh/login | deploy / Deploy | 2026-12-23 00:32 | 2026-12-23 01:50 | https://github.com/flisk-sh/login/pull/84 |
 | flisk-sh/business | deploy / Deploy | 2026-12-22 16:16 | 2026-12-22 20:41 | https://github.com/flisk-sh/business/pull/1 |
-| flisk-sh/bot | test | 2026-12-22 14:39 | 2026-12-22 16:16 | https://github.com/flisk-sh/bot/pull/68 |
 | flisk-sh/fleet | Test | 2026-12-22 14:39 | 2026-12-22 16:16 | https://github.com/flisk-sh/fleet/pull/253 |
 | flisk-sh/portal-template | gel / GEL guards | 2026-12-22 13:41 | 2026-12-22 16:16 | https://github.com/flisk-sh/portal-template/pull/5 |
 | flisk-sh/console | deploy / Deploy | 2026-12-22 08:03 | 2026-12-22 11:23 | - |
@@ -63,3 +59,9 @@
 | flisk-sh/gel | watch (cancelled) | 2026-12-22 13:41 |
 | flisk-sh/pages | Check and publish | 2026-12-24 16:55 |
 | flisk-sh/code | mac (cancelled) | 2026-12-24 18:22 |
+| flisk-sh/bot | Trace group 86194a73237c8b17: bot /bluesky error, 8 events, first 2026-12-11T08:23Z, last 2026-12-24T07:31Z, commit unknown. The error text is on traces.flisk.si (admin sign-in); do not copy it into a pull request., Trace group 963251bb5d76270c: bot /bluesky error, 8 events, first 2026-12-14T20:08Z, last 2026-12-23T04:17Z, commit unknown. The error text is on traces.flisk.si (admin sign-in); do not copy it into a pull request., Trace group 42bccf32cf4b0933: bot /x error, 4 events, first 2026-12-15T11:36Z, last 2026-12-21T23:00Z, commit unknown. The error text is on traces.flisk.si (admin sign-in); do not copy it into a pull request. | 2026-12-24 19:24 |
+| flisk-sh/chat | Trace group 38123adbc5c11176: chat /api/run error, 31 events, first 2026-12-22T00:04Z, last 2026-12-22T14:49Z, commit 95fac9e. The error text is on traces.flisk.si (admin sign-in); do not copy it into a pull request., Trace group 44fa9fb7885dc697: chat /api/run error, 28 events, first 2026-12-22T00:04Z, last 2026-12-24T10:46Z, commit 11c40f1. The error text is on traces.flisk.si (admin sign-in); do not copy it into a pull request., Trace group d86a484f4751b632: chat /api/run error, 3 events, first 2026-12-22T13:37Z, last 2026-12-22T13:38Z, commit c2a7649. The error text is on traces.flisk.si (admin sign-in); do not copy it into a pull request. | 2026-12-24 19:24 |
+| flisk-sh/flisk-cli | PR bot (cancelled) | 2026-12-24 19:24 |
+| flisk-sh/grow | Trace group 4931206835756e21: grow /api error, 9 events, first 2026-12-17T22:32Z, last 2026-12-22T22:28Z, commit unknown. The error text is on traces.flisk.si (admin sign-in); do not copy it into a pull request. | 2026-12-24 19:24 |
+| flisk-sh/flisk-inference | Trace group d539537f222ef0d5: inference (route not shown) error, 40 events, first 2026-12-11T20:22Z, last 2026-12-22T23:58Z, commit unknown. The error text is on traces.flisk.si (admin sign-in); do not copy it into a pull request. | 2026-12-24 19:24 |
+| flisk-sh/translate | Trace group 31aa4aaea2aefede: learn (route not shown) unexpected, 1 events, first 2026-12-24T16:09Z, last 2026-12-24T16:09Z, commit 1fab351. The error text is on traces.flisk.si (admin sign-in); do not copy it into a pull request. | 2026-12-24 19:24 |
