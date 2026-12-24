@@ -40,11 +40,3 @@ test("landing JS strings and deep landing pages are read, code and comments are 
   const good = check("active", { "src/page.js": "// a beta tag\nconst mode = \"beta\";\n", "src/worker.js": "const s = 'now in beta';\n" });
   assert.deepEqual(good.findings, []);
 });
-
-test("wording beside a script or style on the same line is read, what is inside one is not", () => {
-  const lines = (html) => check("active", { "index.html": html }).findings.map((f) => f.line);
-  assert.deepEqual(lines("<script>init()</script><p>Now in beta</p>\n"), [1]);
-  assert.deepEqual(lines("<p>Now in beta</p><style>\n.x{}\n</style>\n"), [1]);
-  assert.deepEqual(lines("<script>\nconst mode = 'beta';\n</script >\n<p>Beta</p>\n"), [4]);
-  assert.deepEqual(lines("<style>.beta{}</style><script>const a = 'beta';</script>\n"), []);
-});

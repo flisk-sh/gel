@@ -6,6 +6,7 @@ import { verdict } from "../lib/merge-green.mjs";
 const now = Date.parse("2027-01-02T12:00:00Z");
 const fresh = "2027-01-02T11:55:00Z";
 const pr = (headRefName) => ({
+  headRefOid: "abc", pushes: [{ activity_type: "branch_creation", after: "abc", actor: { login: "flisk-gel[bot]" } }],
   createdAt: fresh, isDraft: false, labels: [], isCrossRepository: false, headRefName, baseRefName: "main",
   reviewDecision: "", mergeable: "MERGEABLE", commits: [{ committedDate: fresh }],
 });

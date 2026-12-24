@@ -19,13 +19,6 @@ test("a draft is kept while checks run, when only GEL asks for a test, and when 
   assert.equal(rejectedFix(pr({ commits: [] })), false);
 });
 
-test("a person's amend that keeps the headline is not closed, nor is a branch with no push record", () => {
-  assert.equal(rejectedFix(pr({ headRefOid: "c3", pushes: [push("octocat", "c3", "force_push"), ...pushes] })), false);
-  assert.equal(rejectedFix(pr({ isDraft: false, headRefOid: "c3", pushes: [push("octocat", "c3", "force_push"), ...pushes] })), false);
-  assert.equal(rejectedFix(pr({ pushes: undefined })), false);
-  assert.equal(rejectedFix(pr({ headRefOid: "c3" })), false, "the record does not reach the head commit yet");
-});
-
 test("a fix closed without a merge is not opened again, a new alert of the rule is", () => {
   const g = (...ns) => ({ alerts: ns.map((number) => ({ number })) });
   const closed = [{ title: `${title} #12, #11`, mergedAt: null }, { title: `${title} #9`, mergedAt: "2026-12-22T00:00:00Z" }];

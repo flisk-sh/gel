@@ -1,6 +1,6 @@
 import assert from "node:assert/strict";
 import { test } from "node:test";
-import { verdict } from "../lib/merge-green.mjs";
+import { needsPushes, ORG_JOBS, verdict } from "../lib/merge-green.mjs";
 
 const now = Date.parse("2027-01-02T12:00:00Z");
 const pr = {
@@ -76,11 +76,35 @@ test("week-old checks run again before a merge", () => {
 });
 
 test("GEL's org pull requests merge when green, secrets and old ones included; holds and other gel branches stay", () => {
-  const orgJob = { ...pr, headRefName: "gel/bump-pin", createdAt: "2026-12-01T00:00:00Z" };
+  const orgJob = { ...pr, headRefOid: "abc", pushes: [{ activity_type: "branch_creation", after: "abc", actor: { login: "flisk-gel[bot]" } }], headRefName: "gel/bump-pin", createdAt: "2026-12-01T00:00:00Z" };
   assert.equal(ask({ pr: orgJob }).verdict, "merge");
   assert.equal(ask({ pr: orgJob, repo: "secrets" }).verdict, "merge");
   assert.equal(ask({ pr: orgJob, runs: [run("test", "success"), run("pin check", "failure")] }).verdict, "skip");
   assert.equal(ask({ pr: { ...orgJob, labels: [{ name: "hold" }] } }).verdict, "skip");
   assert.equal(ask({ pr: { ...orgJob, isCrossRepository: true } }).verdict, "skip");
   for (const headRefName of ["gel/fix-crawl-trap", "gel/add-guards", "gel/other"]) assert.equal(ask({ pr: { ...pr, headRefName } }).verdict, "skip", headRefName);
+});
+
+test("a branch that only carries an org job's name stays, whoever its commits name, in secrets too", () => {
+  const byGel = { activity_type: "branch_creation", after: "old", actor: { login: "flisk-gel[bot]" } };
+  const push = (login, after = "abc") => ({ activity_type: "push", after, actor: { login } });
+  for (const headRefName of ORG_JOBS) {
+    const org = (pushes) => ({ ...pr, headRefName, headRefOid: "abc", pushes, commits: [{ committedDate: pr.createdAt, authors: [{ login: "flisk-gel[bot]", name: "GEL autofix" }] }] });
+    assert.ok(needsPushes(org()), headRefName);
+    for (const repo of ["chat", "secrets"]) {
+      assert.equal(ask({ repo, pr: org([push("flisk-gel[bot]"), byGel]) }).verdict, "merge", headRefName);
+      for (const [what, pushes] of Object.entries({
+        "someone else pushed last": [push("someone"), byGel],
+        "someone else pushed before GEL": [push("flisk-gel[bot]"), push("someone", "mid"), byGel],
+        "someone else created the branch": [push("flisk-gel[bot]"), { ...byGel, actor: { login: "someone" } }],
+        "the record ends before the head commit": [push("flisk-gel[bot]", "older"), byGel],
+        "the record does not reach the creation": [push("flisk-gel[bot]")],
+        "there is no record": undefined,
+      })) {
+        const v = ask({ repo, pr: org(pushes) });
+        assert.equal(v.verdict, "skip", `${headRefName} in ${repo}: ${what}`);
+        assert.match(v.why, /push record/);
+      }
+    }
+  }
 });

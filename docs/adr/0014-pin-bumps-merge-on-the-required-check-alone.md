@@ -46,6 +46,13 @@ newest must be the head commit; a record that is missing or incomplete counts as
 (ADR 0038) and Dependabot pull requests, which are then left to a person. Signed commits would prove it too, but the autofix
 commits with plain git and has no key.
 
+The same day the rule was extended to every branch in `ORG_JOBS`, `gel/batch` first. Without the fast lane such a pull request
+still merged once every check passed, whoever had pushed to it, and in `secrets` too, where no other agent pull request merges: the
+branch name was the only proof. Now a push by anyone else leaves it to a person. The jobs that merge their own
+branch ask the same before they do: `gel/safe-deploy` (`land` in `lib/safe-deploy-land.mjs`), the autofix (`mergeGreen` in
+`scripts/autofix.mjs`) and the code-scanning fixes (`holdMerge` in `lib/fix-alerts.mjs`). With the personal fallback token the
+pushes are that person's, so those pull requests wait until the App works again.
+
 ## Alternatives
 
 - **Merge with no check at all** (bypass the ruleset). The flisk-gel App is not a bypass actor, and adding it would let every org-job

@@ -32,6 +32,8 @@ function kind(file) {
 
 // A whole <script> or <style> element.
 const ELEMENT = /<(script|style)\b[^>]*>[\s\S]*?<\/\1\b[^>]*>/gi;
+/** `html` with those elements blank, line breaks kept. For reading only: the result is searched for words, never shown. */
+const blankElements = (html) => html.replace(ELEMENT, (m) => m.replace(/[^\n]+/g, " "));
 
 // The text of one line that reads as words to a visitor, or "" when there is none.
 function prose(raw, k) {
@@ -40,7 +42,8 @@ function prose(raw, k) {
     return [...raw.matchAll(STRING)].map((m) => m[2]).filter((t) => /\s/.test(t)).join(" | ");
   }
   // an element left open (one that closes on a later line of a README) hides the rest of its line
-  return raw.replace(ELEMENT, " ").replace(/<(?:script|style)\b.*/i, "").replace(/`[^`]*`/g, "");
+  const line = blankElements(raw), open = line.search(/<(?:script|style)\b/i);
+  return (open < 0 ? line : line.slice(0, open)).replace(/`[^`]*`/g, "");
 }
 
 function wording(files, read) {
@@ -52,7 +55,7 @@ function wording(files, read) {
     if (typeof text !== "string") continue;
     let fence = false;
     // in a page the element spans lines; its line breaks stay, so the line numbers hold
-    const shown = k === "html" ? text.replace(ELEMENT, (m) => m.replace(/[^\n]+/g, " ")) : text;
+    const shown = k === "html" ? blankElements(text) : text;
     shown.split("\n").forEach((raw, i) => {
       if (k !== "source" && /^\s*(```|~~~)/.test(raw)) { fence = !fence; return; }
       if (fence) return;

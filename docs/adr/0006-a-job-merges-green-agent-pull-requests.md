@@ -20,6 +20,6 @@ A green agent pull request reaches production with no human look. GitHub runs sc
 
 The same job merges Dependabot pull requests, the backlog included, at most one per repository and ten per run, so each deploy can be traced to one update. It needs a passing test or build check no older than a week (an older one gets the base merged in first). A runtime major version, a grouped update it cannot read, and `pages` stay open.
 
-The org job's own pull requests (`gel/bump-pin` and the others in `ORG_JOBS`, `lib/merge-green.mjs`) are merged by the same job. They used to arm auto-merge, which let a failing check that is not required reach the default branch, and a job cannot merge its own PR later: it moves the branch again before the checks finish.
+The org job's own pull requests (`gel/bump-pin` and the others in `ORG_JOBS`, `lib/merge-green.mjs`) are merged by the same job. They used to arm auto-merge, which let a failing check that is not required reach the default branch, and a job cannot merge its own PR later: it moves the branch again before the checks finish. Only GEL's accounts may have pushed to such a branch (ADR 0014); one a person pushed to is that person's to merge.
 
 Since 2026-12-20 the pull requests opened before the job merge too, at the owner's request: at most three an hour, one per repository, only when the default branch has no failed check, and a branch behind its base is updated first so its checks judge what would ship.

@@ -8,6 +8,7 @@ import { appendFileSync } from "node:fs";
 import { budget, isPaused } from "../lib/brakes.mjs";
 import { CO_AUTHOR } from "../lib/credit.mjs";
 import { editsFlagged, fixable, groups, holdMerge, isAlertBranch, looksOurs, overview, refusal, refuse, rejectedFix, scannedClean, sharedSource, turnedDown } from "../lib/fix-alerts.mjs";
+import { pushesPath } from "../lib/merge-green.mjs";
 import { readinessLines } from "../lib/pr-body.mjs";
 import { SANDBOXES } from "../lib/sandbox.mjs";
 
@@ -47,7 +48,7 @@ for (const [key, p] of open) {
   try {
     const pr = json("pr", "view", p.url, "--json", "isDraft,commits,statusCheckRollup,headRefOid");
     if (!looksOurs(pr)) continue;
-    pr.pushes = json("api", `repos/${key.split(" ")[0]}/activity?ref=${encodeURIComponent(`refs/heads/${p.headRefName}`)}&per_page=100`);
+    pr.pushes = json("api", pushesPath(key.split(" ")[0], p.headRefName));
     if (!rejectedFix(pr)) continue;
     gh("pr", "close", p.url, "--delete-branch", "--comment", "Closed by GEL: this repository's own checks reject the generated fix. GEL does not open it again. The alert stays open for a rule, a person or a dismissal.");
     open.delete(key); log(`- closed ${p.url}: the repository's checks reject the fix`);
@@ -140,6 +141,7 @@ while (!dry && waiting.size) {
     const { url } = open.get(`${g.repo} ${g.branch}`);
     try {
       const pr = json("pr", "view", url, "--json", FIELDS);
+      pr.pushes = json("api", pushesPath(g.repo, pr.headRefName));
       const running = json("api", `repos/${g.repo}/actions/runs?head_sha=${pr.headRefOid}&per_page=100`).workflow_runs.some((r) => r.status !== "completed");
       const hold = holdMerge(pr, { running, fixed: !running && confirmed(g, pr) });
       waiting.set(g, hold);

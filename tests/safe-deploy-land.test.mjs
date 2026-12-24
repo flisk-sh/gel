@@ -5,15 +5,17 @@ import { land, stuck, repin, actionPin } from "../lib/safe-deploy-land.mjs";
 import { findDeploy } from "../lib/safe-deploy.mjs";
 import { handMade } from "../lib/org-pr.mjs";
 
-const fake = ({ mergeError } = {}) => {
+const fake = ({ mergeError, pusher = "flisk-gel[bot]" } = {}) => {
   const calls = [];
   const gh = (...a) => {
     calls.push(a.join(" "));
-    if (a[1] === "view") return JSON.stringify({ headRefOid: "h", mergeStateStatus: "UNSTABLE" });
+    if (a[1] === "view") return JSON.stringify({ headRefName: "gel/safe-deploy", headRefOid: "h", mergeStateStatus: "UNSTABLE" });
     if (a.includes("--squash") && mergeError) throw Object.assign(new Error("x"), { stderr: `${mergeError}\nmore` });
     return "";
   };
-  return { calls, gh, api: () => ({ check_runs: [{ name: "action", conclusion: "failure" }] }) };
+  return { calls, gh, api: (path) => (path === "repos/o/r/activity?ref=refs%2Fheads%2Fgel%2Fsafe-deploy&per_page=100"
+    ? [{ activity_type: "push", after: "h", actor: { login: pusher } }, { activity_type: "branch_creation", after: "old", actor: { login: "flisk-gel[bot]" } }]
+    : { check_runs: [{ name: "action", conclusion: "failure" }] }) };
 };
 
 test("a PR with any failing check is not merged, and armed auto-merge is turned off", () => {
@@ -27,8 +29,17 @@ test("a PR with any failing check is not merged, and armed auto-merge is turned 
 test("a green PR is merged, and a branch rule that refuses it is reported, not thrown", () => {
   const ok = fake();
   assert.equal(land({ gh: ok.gh, api: ok.api, green: () => true, repo: "o/r", prUrl: "u" }).state, "merged");
+  assert.ok(ok.calls.includes("pr merge u --squash --delete-branch --match-head-commit h"), "only the commit whose checks were read");
   const no = fake({ mergeError: "policy prohibits the merge" });
   assert.deepEqual(land({ gh: no.gh, api: no.api, green: () => true, repo: "o/r", prUrl: "u" }), { state: "held", why: "policy prohibits the merge" });
+});
+
+test("a green PR somebody else pushed to is left to a person", () => {
+  const f = fake({ pusher: "someone" });
+  const { state, why } = land({ gh: f.gh, api: f.api, green: () => true, repo: "o/r", prUrl: "u" });
+  assert.equal(state, "held");
+  assert.match(why, /push record/);
+  assert.ok(!f.calls.some((c) => c.includes("--squash")));
 });
 
 test("a green PR with a change request waits for its reviewer", () => {
