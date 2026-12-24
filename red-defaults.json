@@ -1,5 +1,5 @@
 {
-  "at": "2026-12-24T03:37:17.274Z",
+  "at": "2026-12-24T04:23:16.769Z",
   "red": [
     {
       "repo": "flisk-sh/skill-news",
@@ -299,7 +299,9 @@
       "since": "2026-12-22T11:23:55.191Z",
       "failing": [
         "SonarCloud Code Analysis"
-      ]
+      ],
+      "fixedAt": "2026-12-24T04:23:16.769Z",
+      "pr": "https://github.com/flisk-sh/learn/pull/183"
     },
     "flisk-sh/flisk-demo-animation": {
       "since": "2026-12-23T19:30:43.301Z",
