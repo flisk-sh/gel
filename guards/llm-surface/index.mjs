@@ -118,7 +118,10 @@ const ACTION_SINKS = [
 // Workers AI also runs speech, image and embedding models; they are not an LLM prompt surface.
 const NON_LLM = /MELO|WHISPER|\bTTS\b|EMBED|\bBGE|FLUX|DIFFUSION|\bIMAGE|RESNET|M2M|DETR|whisper|melotts|\bbge-/;
 
-const QUOTED_MODEL = /["'`](@cf\/[\w./-]+|(?:[\w-]+\/)?(?:claude|gpt|gemini|llama|mistral|qwen|deepseek|glm)[\w.:-]*)["'`]/i;
+const MODEL_ID = /^(?:@cf\/|(?:[\w-]+\/)?(?:claude|gpt|gemini|llama|mistral|qwen|deepseek|glm))/i;
+/** The first quoted text in `code` that reads as a model id, or "". */
+const quotedModel = (code) => [...code.matchAll(/["'`]([\w@./:-]+)["'`]/g)].map((m) => m[1]).find((s) => MODEL_ID.test(s)) ?? "";
+const escapeRe = (s) => s.replace(/[\\^$.*+?()[\]{}|]/g, "\\$&");
 /** The call around position `at`, from the bracket that opens it to the one that closes it; "" when `at` is in no call. */
 function callAt(t, at) {
   let depth = 0;
@@ -178,13 +181,13 @@ export function inventory({ files, read, cfg }) {
   for (const d of defs) for (const o of defs) if (o !== d && new RegExp(`\\$\\{\\s*${d.name}\\b|\\b${d.name}\\s*\\(|[+]\\s*${d.name}\\b|\\b${d.name}\\s*[+]`).test(o.body)) partOf.set(d.name, o.name);
   // what a name means in file f: its own definition there, or the one in another file when f imports the name
   const valueIn = (f, id) => {
-    const define = new RegExp(`^[ \\t]*(?:export )?(?:const|let|var)\\s+${id.replace(/\$/g, "\\$&")}[ \\t]*(?::[^=\\n]+)?=(?![=>])\\s*`, "m");
+    const define = new RegExp(`^[ \\t]*(?:export )?(?:const|let|var)\\s+${escapeRe(id)}[ \\t]*(?::[^=\\n]+)?=(?![=>])\\s*`, "m");
     const at = (file) => { const m = define.exec(text.get(file) ?? ""); return m ? readExpr(text.get(file), m.index + m[0].length, true).trim() : null; };
     const own = at(f);
     if (own !== null) return own;
     const imported = [...text.get(f).matchAll(/\bimport\s*\{([^}]*)\}\s*from\b/g)].some((m) => m[1].split(",").some((n) => n.trim() === id));
     if (!imported) return "";
-    const from = [...text.keys()].filter((x) => x !== f && new RegExp(`\\bexport\\s+(?:const|let|var)\\s+${id.replace(/\$/g, "\\$&")}(?![\\w$])`).test(text.get(x)));
+    const from = [...text.keys()].filter((x) => x !== f && new RegExp(`\\bexport\\s+(?:const|let|var)\\s+${escapeRe(id)}(?![\\w$])`).test(text.get(x)));
     return from.length === 1 ? at(from[0]) ?? "" : ""; // two files export it: which one is meant is not clear, so neither counts
   };
   // the constants a prompt interpolates (`${SAFETY}`) say something for that prompt too
@@ -194,7 +197,7 @@ export function inventory({ files, read, cfg }) {
     const call = provider === "workers-ai" ? text.get(f).slice(text.get(f).indexOf("(", at), matchClose(text.get(f), text.get(f).indexOf("(", at), "(", ")")) : callAt(text.get(f), at);
     const named = provider === "workers-ai" ? /^\(\s*([^,)]+)/.exec(call)?.[1] : /\bmodel["']?\s*:\s*([^,}\n]+)/.exec(call)?.[1];
     const value = named?.trim() ?? "";
-    return QUOTED_MODEL.exec(/^[A-Za-z_$][\w$]*$/.test(value) ? valueIn(f, value) : value)?.[1] ?? "";
+    return quotedModel(/^[A-Za-z_$][\w$]*$/.test(value) ? valueIn(f, value) : value);
   };
   const fullText = (d) => [d.body, ...defs.filter((x) => partOf.get(x.name) === d.name).map((x) => x.body)].join("\n");
 
