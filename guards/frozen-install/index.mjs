@@ -6,13 +6,31 @@ export const name = "frozen-install";
 // Fails when:
 //   - a workflow `run:` line installs with npm, bun, yarn, pnpm or pip and uses no frozen form
 //     (`npm ci`, `--frozen-lockfile`, `--immutable`, `--require-hashes`)
-//   - a package.json lists dependencies and no lockfile sits next to it
+//   - a package.json lists dependencies and no lockfile sits next to it, nor next to the workspace root that lists it as a member
+//     (a workspace keeps one lockfile, at its root: 104 of the 111 findings in two repositories were members, flisk-sh/gel#596)
 // Global installs (`-g`, `--global`) are skipped.
+
+import { inWorkspace, workspacesOf } from "../../lib/dependabot-alerts.mjs";
 
 const INSTALL = /\b(?:(?:npm|bun|yarn|pnpm)\s+(?:install|i|add)|pip3?\s+install)\b/;
 const FROZEN = /--frozen-lockfile|--immutable|--require-hashes|--locked|\bnpm\s+ci\b/;
 const GLOBAL = /\s(?:-g|--global)\b/;
 const LOCKS = ["bun.lock", "bun.lockb", "package-lock.json", "npm-shrinkwrap.json", "yarn.lock", "pnpm-lock.yaml"];
+
+/** The folder of the workspace root above `dir` that lists it as a member ("" is the repo's root), or null. */
+function workspaceRoot(dir, read) {
+  const parts = dir.split("/");
+  for (let i = parts.length - 1; i >= 0; i--) {
+    const up = parts.slice(0, i).join("/");
+    const rel = parts.slice(i).join("/");
+    let pkg;
+    try { pkg = JSON.parse(read(up ? `${up}/package.json` : "package.json")); } catch { continue; }
+    const globs = workspacesOf(pkg).filter((w) => typeof w === "string");
+    const left = globs.filter((w) => w.startsWith("!")).map((w) => w.slice(1));
+    if (globs.some((w) => inWorkspace(w, rel)) && !left.some((w) => inWorkspace(w, rel))) return up;
+  }
+  return null;
+}
 
 export function run({ files, read }) {
   const findings = [];
@@ -37,7 +55,9 @@ export function run({ files, read }) {
     if (!deps) continue;
     const dir = f.includes("/") ? f.slice(0, f.lastIndexOf("/") + 1) : "";
     // on a pull request `files` holds only the changed files, so a lockfile the PR did not touch is looked up on disk
-    if (!LOCKS.some((l) => set.has(dir + l) || read(dir + l) !== null)) findings.push({ file: f, line: 1, message: "has dependencies and no lockfile next to it" });
+    const locked = (at) => LOCKS.some((l) => set.has(at + l) || read(at + l) !== null);
+    const root = locked(dir) || !dir ? null : workspaceRoot(dir.slice(0, -1), read);
+    if (!locked(dir) && (root === null || !locked(root && `${root}/`))) findings.push({ file: f, line: 1, message: "has dependencies and no lockfile next to it" });
   }
   return { pass: findings.length === 0, findings };
 }

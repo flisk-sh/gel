@@ -1,11 +1,12 @@
 #!/usr/bin/env node
 // Daily: for every public, non-archived repo in --org (default flisk-sh) that runs GEL, list the workflow runs of the last
 // two days that ended as startup_failure (GitHub refused the workflow, no job ran) and raise one issue per repo in flisk-sh/gel
-// (--home), titled "GEL workflow startup failure in <repo>". The issue closes itself after two days without one.
+// (--home), titled "GEL workflow startup failure in <repo>". The issue closes itself once the workflow starts again, or after two
+// days without a startup failure.
 // Dry run unless --apply. --only a,b limits the repos. Writes with the workflow's own token (issues: write in flisk-sh/gel);
 // public repos need only read. See lib/startup-failure.mjs for why nothing else catches this.
 import { execFileSync } from "node:child_process";
-import { startupFailures, alarmTitle, alarmBody } from "../lib/startup-failure.mjs";
+import { startupFailures, startsAgain, alarmTitle, alarmBody } from "../lib/startup-failure.mjs";
 import { raise, resolve } from "../lib/stuck.mjs";
 
 const argv = process.argv.slice(2);
@@ -30,12 +31,17 @@ for (const name of repos) {
   const repo = `${org}/${name}`;
   try {
     const runs = JSON.parse(gh("api", `repos/${repo}/actions/runs?status=startup_failure&per_page=100&created=>=${since}`)).workflow_runs ?? [];
-    const groups = startupFailures(runs);
+    const groups = startupFailures(runs).filter((g) => {
+      const { workflow_id: id, event } = g.latest;
+      if (!id || !startsAgain(g, JSON.parse(gh("api", `repos/${repo}/actions/workflows/${id}/runs?event=${event}&status=completed&per_page=10`)).workflow_runs)) return true;
+      console.log(`again ${repo} ${g.path ?? g.workflow} starts again since its last failure (${g.latest.created_at})`);
+      return false;
+    });
     if (groups.length) {
       tally.alarmed++;
       console.log(`alarm ${repo} ${groups.map((g) => `${g.path ?? g.workflow} x${g.count}`).join(", ")}`);
       if (apply) console.log(`      ${raise(ghArr, home, alarmTitle(repo), alarmBody(repo, groups))}`);
-    } else if (apply && resolve(ghArr, home, alarmTitle(repo), "No startup failure in the last two days, so closing.")) {
+    } else if (apply && resolve(ghArr, home, alarmTitle(repo), "Every workflow GitHub refused here starts again, or had no startup failure in the last two days, so closing.")) {
       tally.cleared++; console.log(`clear ${repo}`);
     } else tally.clean++;
   } catch (e) { tally.fail++; console.log(`FAIL  ${repo} ${firstLine(e)}`); }
