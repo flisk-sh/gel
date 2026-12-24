@@ -28,3 +28,13 @@ was not held starts no next beat, so a missing environment cannot make a loop.
 - About 96 short runs a day, and as many merge runs when nothing else started one. `gel` is public, so they are not billed (ADR 0015).
 - The environment records a deployment for each beat.
 - `GEL_PAUSE=1` stops the chain; the hourly schedule starts it again after.
+
+## Changed on 2026-12-24: only a full run counts
+
+A beat looked at the newest merge run, whatever had started it. A dogfood run starts one too, and that one stays for gel's own pull
+requests alone ([ADR 0051](0051-the-next-green-pull-request-takes-its-turn-in-the-same-run.md)). So on a busy day in gel no beat
+started a merge run: on 2026-12-24 none did between 19:37 and 23:15 UTC (some of those beats came after a manual run), and a green pull request elsewhere had only single passes. One of them
+(flisk-sh/platform#52) was seen at 23:14 and at 23:20, both times just before its 10 minutes were over, and then nothing was due to look again.
+
+Now a beat counts only runs that serve every repository, from the schedule or a dispatch, and not one that was cancelled while it
+waited. A dispatch for some repositories (`only`) or a dry run looks the same in GitHub's list, so it still counts.

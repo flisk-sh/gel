@@ -2,11 +2,11 @@
 // Starts the merge job and the schedule watchdog, then the next beat (ADR 0031). Needs GH_TOKEN with actions: write,
 // GITHUB_REPOSITORY and GITHUB_RUN_ID. --dry-run starts nothing. Kill switch: the repository variable GEL_PAUSE=1.
 import { execFileSync } from "node:child_process";
-import { mergeDue, mayBeatAgain } from "../lib/heartbeat.mjs";
+import { lastFullRun, mergeDue, mayBeatAgain } from "../lib/heartbeat.mjs";
 
 const repo = process.env.GITHUB_REPOSITORY;
 const dry = process.argv.includes("--dry-run");
-const gh = (...a) => execFileSync("gh", a, { encoding: "utf8" }); // NOSONAR S4036: the runner's gh, like every GEL workflow
+const gh = (...a) => execFileSync("gh", a, { encoding: "utf8", maxBuffer: 64 * 1024 * 1024 }); // NOSONAR S4036: the runner's gh, like every GEL workflow
 const api = (path) => JSON.parse(gh("api", `repos/${repo}/actions/${path}`));
 let failed = 0;
 const start = (file) => {
@@ -17,7 +17,7 @@ const start = (file) => {
 
 // each step stands alone: a failed read must not end the chain
 try {
-  if (mergeDue(api("workflows/merge-green.yml/runs?per_page=1").workflow_runs?.[0]?.created_at, new Date())) start("merge-green.yml");
+  if (mergeDue(lastFullRun(api("workflows/merge-green.yml/runs?per_page=100").workflow_runs), new Date())) start("merge-green.yml");
 } catch (e) { failed++; console.log(`- merge-green.yml: cannot read runs (${e.message.split("\n")[0]})`); }
 start("schedule-watchdog.yml");
 if (mayBeatAgain(api(`runs/${process.env.GITHUB_RUN_ID}`).created_at, new Date())) start("heartbeat.yml");

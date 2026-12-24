@@ -30,4 +30,4 @@ Every rule about what may merge stays: the 10 minutes, all checks, today's main,
 
 - One after another, each pull request in gel still takes about 11 to 13 minutes: its checks and the 10 minutes run again after an update.
 - The job uses more minutes in gel, a public repository. The concurrency group still allows one waiting run at a time.
-- Other repositories still depend on the schedule, a manual run or activity in gel.
+- Other repositories depend on the schedule, a manual run or the heartbeat, which counts only runs that serve every repository (ADR 0031).
