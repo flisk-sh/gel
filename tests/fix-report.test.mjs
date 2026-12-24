@@ -1,6 +1,8 @@
 import { test } from "node:test";
 import assert from "node:assert/strict";
 import { addDay, daysAgo, findingsNow, markdown, rows, KEEP_DAYS } from "../lib/fix-report.mjs";
+import { changeRows } from "../lib/status.mjs";
+import { CHANGES } from "../lib/jobs.mjs";
 
 const pr = (fixer, state, title = "t", repo = "o/secret-repo") => ({ repo, title, state, headRefName: `gel/fix-${fixer}` });
 const gel = (guard, findings) => ({ gel: { guards: [{ guard, findings }] } });
@@ -21,6 +23,17 @@ test("findings that could not be read are unknown, not zero", () => {
   assert.equal(rows({ fixers: ["x"], prs: [], reverts: [], stuck: [], now: null, before: null })[0].findings, null);
   assert.deepEqual(findingsNow({ repos: [gel("x", 3), gel("x", 0), { ...gel("x", 9), archived: true }] }, ["x"]), { x: { repos: 1, findings: 3 } });
   assert.deepEqual(addDay([{ day: "2026-12-01", findings: { x: 1 } }], "2026-12-02", null), [{ day: "2026-12-01", findings: { x: 1 } }]);
+});
+
+test("a planted defect in the sandbox is not work that is left, the same defect elsewhere is", () => {
+  const pinned = CHANGES.filter((c) => c.name === "pinned-actions");
+  const row = (repos) => {
+    const now = findingsNow({ repos }, ["pinned-actions"])["pinned-actions"];
+    return { ...now, state: changeRows({ changes: pinned, prs: [], findings: { "pinned-actions": now.findings }, workflows: {}, at: "2026-12-24T00:00:00Z" })[0].state };
+  };
+  const planted = { name: "gel-e2e", ...gel("pinned-actions", 1) };
+  assert.deepEqual(row([planted]), { repos: 0, findings: 0, state: "nothing to do" });
+  assert.deepEqual(row([planted, { name: "web", ...gel("pinned-actions", 2) }]), { repos: 1, findings: 2, state: "delivers nothing" });
 });
 
 test("history keeps one entry a day and finds the number of a week ago", () => {
