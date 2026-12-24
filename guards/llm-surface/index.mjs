@@ -118,6 +118,18 @@ const ACTION_SINKS = [
 // Workers AI also runs speech, image and embedding models; they are not an LLM prompt surface.
 const NON_LLM = /MELO|WHISPER|\bTTS\b|EMBED|\bBGE|FLUX|DIFFUSION|\bIMAGE|RESNET|M2M|DETR|whisper|melotts|\bbge-/;
 
+const QUOTED_MODEL = /["'`](@cf\/[\w./-]+|(?:[\w-]+\/)?(?:claude|gpt|gemini|llama|mistral|qwen|deepseek|glm)-?\d*[\w.:-]*)["'`]/i;
+/** The call around position `at`, from the bracket that opens it to the one that closes it; "" when `at` is in no call. */
+function callAt(t, at) {
+  let depth = 0;
+  for (let i = at; i >= 0 && at - i < 2000; i--) {
+    if (t[i] === ")") depth++;
+    else if (t[i] === "(" && depth-- === 0) return t.slice(i, matchClose(t, i, "(", ")"));
+    else if (t[i] === ";" && depth === 0) return "";
+  }
+  return "";
+}
+
 // ---- scanning one repo --------------------------------------------------------------------------------------------
 export function inventory({ files, read, cfg }) {
   const c = cfg?.llm_surface ?? {};
@@ -164,6 +176,26 @@ export function inventory({ files, read, cfg }) {
   // a prompt that another prompt includes (`${widgetPrompt()}`) is a part of it, not a prompt of its own
   const partOf = new Map();
   for (const d of defs) for (const o of defs) if (o !== d && new RegExp(`\\$\\{\\s*${d.name}\\b|\\b${d.name}\\s*\\(|[+]\\s*${d.name}\\b|\\b${d.name}\\s*[+]`).test(o.body)) partOf.set(d.name, o.name);
+  // what a name means in file f: its own definition there, or the one in another file when f imports the name
+  const valueIn = (f, id) => {
+    const define = new RegExp(`^[ \\t]*(?:export )?(?:const|let|var)\\s+${id.replace(/\$/g, "\\$&")}[ \\t]*(?::[^=\\n]+)?=(?![=>])\\s*`, "m");
+    const at = (file) => { const m = define.exec(text.get(file) ?? ""); return m ? readExpr(text.get(file), m.index + m[0].length, true).trim() : null; };
+    const own = at(f);
+    if (own !== null) return own;
+    const imported = [...text.get(f).matchAll(/\bimport\s*\{([^}]*)\}\s*from\b/g)].some((m) => m[1].split(",").some((n) => n.trim() === id));
+    if (!imported) return "";
+    const from = [...text.keys()].filter((x) => x !== f && new RegExp(`\\bexport\\s+(?:const|let|var)\\s+${id.replace(/\$/g, "\\$&")}(?![\\w$])`).test(text.get(x)));
+    return from.length === 1 ? at(from[0]) ?? "" : ""; // two files export it: which one is meant is not clear, so neither counts
+  };
+  // the constants a prompt interpolates (`${SAFETY}`) say something for that prompt too
+  const shared = (d) => [...d.body.matchAll(/\$\{\s*([A-Za-z_$][\w$]*)\s*\}/g)].map((m) => valueIn(d.file, m[1])).filter((v) => /^["'`]/.test(v)).join("\n");
+  // the model id a call names, itself or through a constant; "" when it cannot be read here (an argument, a setting)
+  const modelOf = (f, at, provider) => {
+    const call = provider === "workers-ai" ? text.get(f).slice(text.get(f).indexOf("(", at), matchClose(text.get(f), text.get(f).indexOf("(", at), "(", ")")) : callAt(text.get(f), at);
+    const named = provider === "workers-ai" ? /^\(\s*([^,)]+)/.exec(call)?.[1] : /\bmodel["']?\s*:\s*([^,}\n]+)/.exec(call)?.[1];
+    const value = named?.trim() ?? "";
+    return QUOTED_MODEL.exec(/^[A-Za-z_$][\w$]*$/.test(value) ? valueIn(f, value) : value)?.[1] ?? "";
+  };
   const fullText = (d) => [d.body, ...defs.filter((x) => partOf.get(x.name) === d.name).map((x) => x.body)].join("\n");
 
   // pre-prompts used as a `role: 'system'` message, resolved to their definition when the content is a name
@@ -188,12 +220,13 @@ export function inventory({ files, read, cfg }) {
   const codeRefusal = [...text.values()].some((t) => CODE_REFUSAL.test(t));
   const refd = (n) => [...callFiles].some((f) => new RegExp(`\\b${n}\\b`).test(text.get(f)));
   const promptList = [
-    ...defs.filter((d) => !partOf.has(d.name) && (sysUse.has(d.name) || callFiles.has(d.file) || (!d.fn && refd(d.name)))).map((d) => ({ file: d.file, line: lineOf(text.get(d.file), d.at), name: d.name, body: fullText(d), system: sysUse.has(d.name) })),
+    ...defs.filter((d) => !partOf.has(d.name) && (sysUse.has(d.name) || callFiles.has(d.file) || (!d.fn && refd(d.name)))).map((d) => ({ file: d.file, line: lineOf(text.get(d.file), d.at), name: d.name, body: fullText(d), shared: shared(d), system: sysUse.has(d.name) })),
     ...inline,
   ];
   for (const p of promptList) {
-    const safety = p.unresolved ? null : SAFETY.test(p.body);
-    const refusal = p.unresolved ? null : REFUSAL.test(p.body) || codeRefusal;
+    const said = `${p.body}\n${p.shared ?? ""}`; // the hash stays on the prompt's own text: a file that only shares a block is not in its scope
+    const safety = p.unresolved ? null : SAFETY.test(said);
+    const refusal = p.unresolved ? null : REFUSAL.test(said) || codeRefusal;
     add({ kind: "prompt", file: p.file, line: p.line, name: p.name, hash: hash(p.body || p.name), system: p.system, chars: p.body.length, safety, refusal });
   }
 
@@ -244,8 +277,14 @@ export function inventory({ files, read, cfg }) {
 
   // model calls
   for (const [f, t] of text) {
+    let start = 0; // of the line in the text
     t.split("\n").forEach((l, i) => {
-      for (const [re, provider] of CALLS) if (re.test(l) && !(provider === "workers-ai" && NON_LLM.test(l))) { add({ kind: "call", file: f, line: i + 1, name: provider, hash: hash(l), stream: /stream\s*:\s*true|stream/.test(l) }); break; }
+      for (const [re, provider] of CALLS) if (re.test(l) && !(provider === "workers-ai" && NON_LLM.test(l))) {
+        const model = modelOf(f, start + re.exec(l).index, provider);
+        add({ kind: "call", file: f, line: i + 1, name: provider, hash: hash(l), ...(model ? { model } : {}), stream: /stream\s*:\s*true|stream/.test(l) });
+        break;
+      }
+      start += l.length + 1;
     });
   }
 
@@ -299,7 +338,7 @@ export function readInventory(read, path = INVENTORY) {
 // what the inventory file says: the live entries, plus the person's "accepted" reasons carried over
 export function toInventory(entries, old) {
   const keep = new Map((old?.entries ?? []).filter((e) => e.accepted).map((e) => [e.id, e.accepted]));
-  return { _: "Every place this repo touches an LLM. Written by `gel llm-surface --write`, checked by the llm-surface guard. Add \"accepted\": \"<reason>\" to an entry to accept its finding.", entries: entries.map(({ id, kind, file, line, name, hash, ...rest }) => ({ id, kind, file, line, name, hash, ...rest, ...(keep.has(id) ? { accepted: keep.get(id) } : {}) })) };
+  return { ...(old?.redteam ? { redteam: old.redteam } : {}), _: "Every place this repo touches an LLM. Written by `gel llm-surface --write`, checked by the llm-surface guard. Add \"accepted\": \"<reason>\" to an entry to accept its finding.", entries: entries.map(({ id, kind, file, line, name, hash, ...rest }) => ({ id, kind, file, line, name, hash, ...rest, ...(keep.has(id) ? { accepted: keep.get(id) } : {}) })) };
 }
 export function findingsFor(entries, accepted = new Map()) {
   const out = [];
@@ -345,6 +384,13 @@ export function run({ files, read, cfg, changes }) {
       else if (o && !same(o, e) && inScope(e.file)) findings.push({ file: e.file, line: e.line, rule: "inventory-stale", message: `${e.id}: ${e.kind} changed${pr} but ${invPath} still has the old one; ${regen}` });
     }
     for (const o of inv.entries) if (!now.has(o.id) && inScope(o.file)) findings.push({ file: o.file, line: o.line ?? 0, rule: "inventory-stale", message: `${o.id}: listed in ${invPath} but no longer in the code; ${regen}` });
+  }
+  // opt-in: "redteam": { "date": "2026-11-29", "models": ["@cf/meta/..."] } in the inventory names the models the attack tests last passed on
+  if (Array.isArray(inv?.redteam?.models)) {
+    for (const e of entries.filter((x) => x.kind === "call" && !accepted.has(x.id) && !inv.redteam.models.includes(x.model))) {
+      const what = e.model ? `model ${e.model} was not in the last red-team run (${inv.redteam.date ?? "undated"}); test it and add it to "redteam.models"` : `the model of this call cannot be read from the code, so nothing shows that the last red-team run covered it; name it in the call, or accept the entry`;
+      findings.push({ file: e.file, line: e.line, rule: "redteam-stale", message: `${e.id}: ${what}` });
+    }
   }
   return { pass: findings.length === 0, findings };
 }
