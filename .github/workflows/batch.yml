@@ -36,6 +36,9 @@ concurrency:
 jobs:
   batch:
     runs-on: ubuntu-latest
+    permissions:
+      contents: read
+      issues: write # the alarm for a repo that cannot take the pin (lib/held.mjs)
     timeout-minutes: 75 # reads gel.yml and every workflow of about 110 repos
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
@@ -62,6 +65,7 @@ jobs:
         env:
           GH_TOKEN: ${{ steps.token.outputs.token }}
           GEL_BOT_LOGIN: ${{ steps.token.outputs.bot-login }}
+          ISSUES_TOKEN: ${{ github.token }}
           GEL_PAUSE: ${{ vars.GEL_PAUSE }}
           GEL_BATCH_SKIP: ${{ vars.GEL_BATCH_SKIP }}
           # the mcp-probe and bench-refresh producers measure the hosted MCP servers
