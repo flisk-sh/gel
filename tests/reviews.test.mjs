@@ -12,7 +12,7 @@ const pr = (reviews) => ({ reviewDecision: "", reviews });
 test("a team member's request for changes counts although reviewDecision is empty", () => {
   const no = pr([review("reader", "CHANGES_REQUESTED"), review("reader", "COMMENTED")]);
   assert.deepEqual(objectors(no), ["reader"]);
-  assert.equal(verdict({ pr: { ...no, headRefName: "claude/x", baseRefName: "main", createdAt: "2026-12-24T00:00:00Z" }, repo: "gel", base: "main" }).why, "changes requested");
+  assert.equal(verdict({ pr: { ...no, headRefOid: "abc", pushes: [{ activity_type: "branch_creation", after: "abc", actor: { login: "odykyi" } }], headRefName: "claude/x", baseRefName: "main", createdAt: "2026-12-24T00:00:00Z" }, repo: "gel", base: "main" }).why, "changes requested");
   assert.equal(canMergeGreen([{ name: "t", status: "completed", conclusion: "success" }], "CLEAN", no), false);
   assert.equal(isRejected({ ...no, commits: [{ authors: [{ name: "GEL autofix" }] }] }), true);
 });

@@ -68,7 +68,8 @@ test("a push record that proves nothing holds the pull request", () => {
 test("the merge job reads the push record of every pull request that rests on it", () => {
   for (const headRefName of ["gel/fix-package-metadata", "gel/bump-pin", "gel/batch"]) assert.ok(needsPushes({ headRefName }), headRefName);
   assert.ok(needsPushes({ headRefName: "dependabot/npm/x", author: { login: "app/dependabot" } }));
-  assert.ok(!needsPushes({ headRefName: "claude/x", author: { login: "odykyi" } }));
+  assert.ok(needsPushes({ headRefName: "claude/x", author: { login: "odykyi" } }));
+  assert.ok(!needsPushes({ headRefName: "fix/x", author: { login: "odykyi" } }));
 });
 
 test("an MCP fix stays with the autofix, which checks the deploy first", () => {

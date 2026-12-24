@@ -3,7 +3,7 @@ import assert from "node:assert/strict";
 import { verdict, backlogStep, BACKLOG, BACKLOG_PER_HOUR, SINCE } from "../lib/merge-green.mjs";
 
 const now = Date.parse(SINCE) + 24 * 60 * 60_000;
-const pr = (over) => ({ url: BACKLOG[0], createdAt: "2026-11-29T00:00:00Z", headRefName: "claude/x", baseRefName: "main", mergeable: "MERGEABLE", ...over });
+const pr = (over) => ({ url: BACKLOG[0], createdAt: "2026-11-29T00:00:00Z", headRefOid: "abc", pushes: [{ activity_type: "branch_creation", after: "abc", actor: { login: "odykyi" } }], headRefName: "claude/x", baseRefName: "main", mergeable: "MERGEABLE", ...over });
 const green = [{ name: "test", status: "completed", conclusion: "success" }];
 const judge = (p, runs = green) => verdict({ pr: p, repo: "r", base: "main", runs, now }).verdict;
 

@@ -4,7 +4,7 @@ import { verdict, retryDue, RETRY, SINCE } from "../lib/merge-green.mjs";
 
 const now = Date.parse(SINCE) + 24 * 60 * 60_000;
 const run = (over) => ({ id: 1, name: "gel / GEL guards", status: "completed", conclusion: "failure", ...over });
-const pr = (commits = []) => ({ createdAt: SINCE, headRefName: "claude/x", baseRefName: "main", mergeable: "MERGEABLE", commits });
+const pr = (commits = []) => ({ createdAt: SINCE, headRefOid: "abc", pushes: [{ activity_type: "branch_creation", after: "abc", actor: { login: "odykyi" } }], headRefName: "claude/x", baseRefName: "main", mergeable: "MERGEABLE", commits });
 const notStarted = { 1: ["The job was not started because recent account payments have failed or your spending limit needs to be increased."] };
 
 test("checks GitHub never started are started again", () => {

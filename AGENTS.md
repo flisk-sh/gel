@@ -95,6 +95,7 @@ The `Merge green agent PRs` workflow (`.github/workflows/merge-green.yml`, `scri
 
 It also merges the org job's pull requests (`ORG_JOBS` in `lib/merge-green.mjs`). An org job never arms `gh pr merge --auto`, and never force-updates a branch with a hand commit on it (`heldByHand` in `lib/org-pr.mjs`); `tests/org-pr.test.mjs` fails a job that does either.
 
+- Only the owner's account and GEL may have pushed to a `claude/*` branch, by GitHub's push record (`pushedOnlyBy`). One push by anyone else, `github-actions[bot]` included, and a person merges it; a new branch with the same change merges by itself again.
 - A pull request that needs a person's decision is opened as a **draft**, or labelled `hold`.
 - A team member's "request changes" holds a pull request until they approve or the review is dismissed, also from a reader, whom GitHub leaves out of `reviewDecision` (`changesRequested` in `lib/reviews.mjs`; a job that merges asks it).
 - It never merges `secrets` or `ship` (`NO_APP_MERGE`: ship's ruleset `main: trusted people only` refuses the App, org pull requests included). It does merge `gel` and `.github`.

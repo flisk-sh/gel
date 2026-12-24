@@ -4,6 +4,7 @@ import { needsPushes, ORG_JOBS, verdict } from "../lib/merge-green.mjs";
 
 const now = Date.parse("2027-01-02T12:00:00Z");
 const pr = {
+  headRefOid: "abc", pushes: [{ activity_type: "branch_creation", after: "abc", actor: { login: "odykyi" } }],
   createdAt: "2027-01-01T00:00:00Z", isDraft: false, labels: [], isCrossRepository: false, headRefName: "claude/x-abc123",
   baseRefName: "main", reviewDecision: "", mergeable: "MERGEABLE", commits: [{ committedDate: "2027-01-01T00:00:00Z" }],
 };
@@ -13,6 +14,32 @@ const ask = (over = {}) => verdict({ pr, repo: "chat", base: "main", runs: [run(
 test("a green agent pull request merges", () => {
   assert.equal(ask().verdict, "merge");
   assert.equal(ask({ runs: [run("test", "success"), run("docs", "skipped")], statuses: [{ context: "Sonar", state: "success" }] }).verdict, "merge");
+});
+
+test("an agent pull request someone else pushed to stays, whoever opened it and whoever its commits name", () => {
+  const push = (login, after = "abc") => ({ activity_type: "push", after, actor: { login } });
+  const made = (login) => ({ activity_type: "branch_creation", after: "old", actor: { login } });
+  const at = (pushes, over) => ask({ pr: { ...pr, author: { login: "odykyi" }, commits: [{ committedDate: pr.createdAt, authors: [{ login: "odykyi" }] }], pushes }, ...over });
+  for (const [what, pushes] of Object.entries({
+    "the owner's agent alone": [push("odykyi"), made("odykyi")],
+    "GEL updated it or fixed a finding": [push("flisk-gel[bot]"), push("odykyi", "mid"), made("odykyi")],
+    "a branch of the same name before, deleted since": [push("odykyi"), made("odykyi"), { activity_type: "branch_deletion", after: "0", actor: { login: "someone" } }],
+  })) assert.equal(at(pushes).verdict, "merge", what);
+  for (const [what, pushes] of Object.entries({
+    "someone else pushed last": [push("someone"), made("odykyi")],
+    "GEL updated it after someone else pushed": [push("flisk-gel[bot]"), push("someone", "mid"), made("odykyi")],
+    "someone else made the branch": [push("odykyi"), made("someone")],
+    "a workflow's own token pushed": [push("github-actions[bot]"), made("odykyi")],
+    "the record ends before the head commit": [push("odykyi", "older"), made("odykyi")],
+    "the record does not reach the creation": [push("odykyi")],
+    "there is no record": undefined,
+  })) {
+    const v = at(pushes);
+    assert.equal(v.verdict, "skip", what);
+    assert.match(v.why, /push record does not show that only odykyi and GEL/);
+  }
+  assert.equal(at([push("other"), made("other")], { author: "other" }).verdict, "merge");
+  assert.equal(at([push("odykyi"), made("odykyi")], { author: "other" }).verdict, "skip");
 });
 
 test("nothing merges while a check runs, or before one passed", () => {
