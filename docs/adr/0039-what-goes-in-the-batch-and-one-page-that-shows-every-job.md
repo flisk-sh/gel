@@ -28,6 +28,8 @@ what the product does:
 | `mcp-probe`, `bench-refresh` | measurements that go stale |
 | `dependabot-alerts` | lockfile updates |
 | `icons`, `shared-pages`, `site-chrome`, `third-party-hosts` | files every site shares |
+| `principles` | the block in `AGENTS.md` that points to the org's principles (added 2026-12-24, [ADR-0008](https://github.com/flisk-sh/.github/blob/main/docs/adr/0008-principles-and-threat-model-live-in-this-repository.md)) |
+| `service-jwt` | the service token file from flisk-sh/connectors (added 2026-12-24, [ADR 0046](0046-a-synced-copy-needs-no-test-and-no-hand-made-pull-request.md)) |
 
 A change **gets a pull request of its own** when it can fail for a reason of that repository, or a person has to read it:
 
@@ -39,6 +41,8 @@ A change **gets a pull request of its own** when it can fail for a reason of tha
 
 A person merges `wrangler-observability`, `crawl-trap`, `promote-guards` and the drafts of `code-alerts`. GEL merges the rest.
 
+- **`shared-files` is the one fixer without a job**: the `pin` change delivers it (added 2026-12-24,
+  [ADR 0047](0047-a-fixer-without-a-job-names-the-producer-that-delivers-it.md)).
 - **The batch goes first.** A producer's old job is a fallback: it stands back where the batch carries its change. The version has no
   old job any more: only the batch moves it ([ADR 0036](0036-one-job-moves-the-gel-pin.md)).
 - **One page shows everything**: [`status.md`](https://github.com/flisk-sh/gel/blob/fix-report/status.md) on the `fix-report` branch,

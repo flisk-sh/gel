@@ -3,7 +3,7 @@ import assert from "node:assert/strict";
 import { mkdtempSync, writeFileSync, readFileSync, mkdirSync } from "node:fs";
 import { tmpdir } from "node:os";
 import { join } from "node:path";
-import { logsOn, fixWorkerLogs } from "../lib/fix-worker-logs.mjs";
+import { logsOn, fixWorkerLogs, reposWithoutLogs } from "../lib/fix-worker-logs.mjs";
 import { run, parseJsonc } from "../guards/wrangler-observability/index.mjs";
 import { outsideOf } from "../lib/fixers.mjs";
 
@@ -70,4 +70,15 @@ test("JSONC: escapes in strings, a brace in a leading comment, a comma before a 
 test("inline tables: only the Worker's own logs count", () => {
   assert.ok(passes("wrangler.toml", "observability = { head_sampling_rate = 1, enabled = true }\n"));
   assert.ok(!passes("wrangler.toml", "observability = { enabled = false }\n"));
+});
+
+test("a Worker without logs is found wherever its config is, also when its repository does not run GEL", () => {
+  const off = 'main = "a"\n', on = logsOn(off, "wrangler.toml");
+  const files = { "o/site website/wrangler.toml": off, "o/on wrangler.toml": on, "o/two wrangler.toml": on, "o/two workers/b/wrangler.toml": off, "o/chose wrangler.toml": `${off}# observability: no\n`, "o/static wrangler.toml": 'name = "s"\n', "o/tests tests/fixtures/wrangler.toml": off, "o/try spikes/x/wrangler.toml": off };
+  const hit = (key, more) => ({ repo: key.split(" ")[0], path: key.split(" ")[1], private: false, fork: false, ...more });
+  const warned = [];
+  const hits = [...Object.keys(files).map((k) => hit(k)), hit("o/hidden wrangler.toml", { private: true }), hit("o/fork wrangler.toml", { fork: true }), hit("o/gone wrangler.toml")];
+  const read = (repo, path) => { const t = files[`${repo} ${path}`]; if (t === undefined) throw new Error("404"); return t; };
+  assert.deepEqual(reposWithoutLogs(hits, read, (m) => warned.push(m)), ["o/site", "o/two"]);
+  assert.deepEqual(warned, ["o/gone: wrangler.toml could not be read"], "a private repository or a fork is not even read");
 });

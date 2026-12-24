@@ -1,8 +1,8 @@
 #!/usr/bin/env node
 // Writes the repositories of --org whose default branch has a failed check, with the failing names, as JSON on stdout.
-// The cloud task "fix red default branches" reads it. A repository with an open CI repair pull request is left out (isCiRepair).
+// The cloud task "fix red default branches" reads it. The red checks of a repository with an open CI repair pull request are left out (isCiRepair).
 import { readFileSync } from "node:fs";
-import { redRuns, isCiRepair, billingBlocked, sonarBlocked, running, rotate, updateHistory, reportMarkdown } from "../lib/red-defaults.mjs";
+import { redRuns, isCiRepair, billingBlocked, sonarBlocked, running, inTurn, besideRepair, updateHistory, reportMarkdown } from "../lib/red-defaults.mjs";
 import { newest } from "../lib/merge-green.mjs";
 import { orgGh } from "../lib/org-pr.mjs";
 import { brokenSites } from "../lib/site-watch.mjs";
@@ -36,7 +36,8 @@ for (const r of repos.filter((x) => !only || only.includes(x.name))) {
     if (!failing.length) continue;
     const open = api(`repos/${org}/${r.name}/pulls?state=open&per_page=100`).filter(isCiRepair);
     everRed.push({ repo: `${org}/${r.name}`, failing });
-    if (!open.length) red.push({ repo: `${org}/${r.name}`, branch: r.branch, private: r.private, failing });
+    const left = open.length ? besideRepair(failing) : failing;
+    if (left.length) red.push({ repo: `${org}/${r.name}`, branch: r.branch, private: r.private, failing: left });
   } catch (e) { held.add(`${org}/${r.name}`); console.error(`skip ${r.name} ${firstLine(e)}`); }
 }
 const at = new Date().toISOString();
@@ -46,4 +47,4 @@ try { before = JSON.parse(readFileSync(opt("previous") ?? "/dev/null", "utf8")).
 const mergedFix = (repo) => { try { return api(`search/issues?q=${encodeURIComponent(`repo:${repo} is:pr is:merged head:claude/ fix(ci)`)}&sort=updated&per_page=1`).items?.[0]?.html_url; } catch { return undefined; } };
 const history = updateHistory(before, everRed, at, mergedFix, held);
 if (opt("report")) (await import("node:fs")).writeFileSync(opt("report"), reportMarkdown(history, at, blocked, sonar));
-console.log(JSON.stringify({ at, red: rotate(red, at), blocked, sonar, history }, null, 2));
+console.log(JSON.stringify({ at, red: inTurn(red, at), blocked, sonar, history }, null, 2));

@@ -15,6 +15,7 @@ import { PRODUCERS } from "../lib/batch/index.mjs";
 import { titlesRe, madeBy, pickProducers, urgentFirst, planRepo, finalFiles, sameFiles, prTitle, prBody, readMarks, redChecks, suspects, noteRed, OUT_AFTER } from "../lib/batch/plan.mjs";
 import { BUMP_BRANCH, newest } from "../lib/merge-green.mjs";
 import { askAgain } from "../lib/stale-pr.mjs";
+import { heldAlarms } from "../lib/held.mjs";
 
 const argv = process.argv.slice(2);
 const { opt, gh, api, post, firstLine, notFound, read, apply, me, signoff, org, only, max } = orgGh(argv, parseMax);
@@ -62,6 +63,7 @@ const settle = makeSettle({ gh, tally });
 const repos = urgentFirst(JSON.parse(gh("repo", "list", org, "--limit", "400", "--no-archived", "--json", "name,defaultBranchRef,isFork,isPrivate"))
   .filter((r) => r.defaultBranchRef?.name && (!only || only.includes(r.name))), live, states, org);
 let touched = 0;
+const visited = []; // repos the pin was planned for, for the alarm on one that cannot take it
 
 // gel/bump-pin was the pin's own branch until ADR 0036. This job writes the pin now, so a PR left there only conflicts with it.
 if (apply && live.some((p) => p.name === "pin")) {
@@ -106,8 +108,9 @@ for (const r of repos) {
     const listing = once(() => { try { return api(`repos/${repo}/contents/.github/workflows?ref=${base}`).filter((f) => f.type === "file" && /\.ya?ml$/.test(f.name)).map((f) => f.path); } catch (e) { if (notFound(e)) return []; throw e; } });
     const cache = new Map();
     const readBase = (path) => { if (!cache.has(path)) cache.set(path, read(repo, path, base)); return cache.get(path); };
-    const { planned, failed } = await planRepo(producers, { repo, base, fork: r.isFork, isPrivate: r.isPrivate, login: me?.login, headlines, readBranch: pr ? (path) => read(repo, path, BRANCH) : undefined, post, apply, now, read: readBase, workflows: listing, tree: once(() => api(`repos/${repo}/git/trees/${base}?recursive=1`)), log, required: once(() => requiredFor(repo, base)), api, states });
+    const { planned, skipped, failed } = await planRepo(producers, { repo, base, fork: r.isFork, isPrivate: r.isPrivate, login: me?.login, headlines, readBranch: pr ? (path) => read(repo, path, BRANCH) : undefined, post, apply, now, read: readBase, workflows: listing, tree: once(() => api(`repos/${repo}/git/trees/${base}?recursive=1`)), log, required: once(() => requiredFor(repo, base)), api, states });
     for (const f of failed) { tally.fail++; log(`FAIL  ${repo} ${f.name}: ${f.error}`); }
+    if (producers.some((p) => p.name === "pin") && !failed.some((f) => f.name === "pin")) visited.push({ repo, held: skipped.filter((s) => s.held) });
     if (pr && heldByHand(api, repo, pr.url, me?.login, HAND)) { tally.left++; log(`left  ${repo} ${pr.url} has commits no batch producer made, not overwritten`); continue; }
     if (!planned.length) {
       if (pr && apply && !failed.length) { gh("pr", "close", pr.url, "--delete-branch", "--comment", marks.out.length ? `Nothing else is pending for ${base}. ${marks.out.join(", ")} left the batch and open${marks.out.length === 1 ? "s" : ""} on its own branch.` : `Nothing is pending for ${base} any more.`); tally.closed++; log(`close ${repo} ${pr.url} (nothing pending)`); }
@@ -154,6 +157,13 @@ function push(repo, base, planned) {
   try { post(`repos/${repo}/git/refs`, { ref: `refs/heads/${BRANCH}`, sha: parent }); }
   catch { post(`repos/${repo}/git/refs/heads/${BRANCH}`, { sha: parent, force: true }, "PATCH"); }
 }
+
+// The App may not write issues, so the alarm uses the workflow's own token. Without one (a run by hand) it is only in the log.
+const issues = process.env.ISSUES_TOKEN;
+if (apply && issues) {
+  const asWorkflow = (args) => { const mine = process.env.GH_TOKEN; process.env.GH_TOKEN = issues; try { return gh(...args); } finally { process.env.GH_TOKEN = mine; } };
+  heldAlarms({ gh: asWorkflow, home: `${org}/gel`, visited, log });
+} else for (const { repo, held } of visited) for (const h of held) log(`held  ${repo} ${h.name}: ${h.why}`);
 
 if (tally.capped) log(`\n--max ${max} reached: ${tally.capped} repos left for the next run`);
 log(`\nproducers: ${live.map((p) => `${p.name} ${per[p.name]}`).join(", ")} (repos it changes this run)`);

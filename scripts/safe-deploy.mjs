@@ -5,14 +5,17 @@
 // A repo is left alone, with the reason in the log, when its deploy is not fully understood (lib/safe-deploy.mjs), its
 // Wrangler config names no custom domain, or that address does not answer 200 today (a rollback could never fire there).
 // A PR is merged by this or a later run once every check on it is green. It then checks that each repo's deploys still get
-// through, and fails when one does not.
+// through. One that does not gets an issue in <org>/gel that closes itself (lib/deploy-alarm.mjs), written with ISSUES_TOKEN.
+// The run fails only on a fault of its own, and an alarm it could not write is one.
+import { execFileSync } from "node:child_process";
 import { findDeploy, siteUrl, ACTION } from "../lib/safe-deploy.mjs";
 import { actionPin, repin, land, stuck } from "../lib/safe-deploy-land.mjs";
+import { deployAlarms, deployState, openDeployAlarms, writeDeployAlarms } from "../lib/deploy-alarm.mjs";
 import { askAgain } from "../lib/stale-pr.mjs";
 import { readinessLines } from "../lib/pr-body.mjs";
 import { skipReason } from "../lib/deploy-event.mjs";
 import { parseMax, canMergeGreen } from "../lib/bump-pin.mjs";
-import { orgGh, handMade, batchCarrying, yieldToBatch } from "../lib/org-pr.mjs";
+import { ghBin, orgGh, handMade, batchCarrying, yieldToBatch } from "../lib/org-pr.mjs";
 
 const { gh, api, post, firstLine, notFound, read, apply, me, signoff, org, only, max } = orgGh(process.argv.slice(2), parseMax);
 const BRANCH = "gel/safe-deploy";
@@ -42,7 +45,7 @@ const actionSha = ["actions/safe-deploy", "scripts/safe-deploy.mjs"]
   .map((path) => api(`repos/${org}/.github/commits?path=${path}&per_page=1`)[0])
   .sort((a, b) => a.commit.committer.date.localeCompare(b.commit.committer.date))
   .at(-1).sha;
-const pin = actionPin(actionSha, api(`repos/${org}/.github/releases/latest`).tag_name);
+const pin = actionPin(actionSha, api(`repos/${org}/.github/releases/latest`).tag_name, api(`repos/${org}/.github/commits?per_page=100`));
 
 const tally = { batch: 0, pr: 0, moved: 0, done: 0, none: 0, left: 0, merged: 0, waiting: 0, held: 0, capped: 0, stuck: 0, fail: 0 };
 const settle = (repo, prUrl) => {
@@ -53,8 +56,9 @@ const settle = (repo, prUrl) => {
 const failedChecks = (repo, ref) => [...new Set((api(`repos/${repo}/commits/${ref}/check-runs?per_page=100`).check_runs ?? []).filter((c) => c.conclusion === "failure").map((c) => c.name))];
 const lastRun = (repo, path, ref) => api(`repos/${repo}/actions/workflows/${path.split("/").pop()}/runs?branch=${ref}&status=completed&per_page=1`).workflow_runs?.[0];
 
-const repos = JSON.parse(gh("repo", "list", org, "--limit", "400", "--no-archived", "--json", "name,defaultBranchRef,isFork"))
+const repos = JSON.parse(gh("repo", "list", org, "--limit", "400", "--no-archived", "--json", "name,defaultBranchRef,isFork,isPrivate"))
   .filter((r) => r.defaultBranchRef?.name && !r.isFork && r.name !== ".github" && (!only || only.includes(r.name)));
+const seen = []; // the repos read to the end, for the alarms
 let touched = 0;
 
 for (const r of repos) {
@@ -64,6 +68,7 @@ for (const r of repos) {
   try {
     const changes = [];
     const left = [];
+    const states = [], whys = [];
     let done = 0;
     for (const path of workflows(repo, base)) {
       const text = read(repo, path, base);
@@ -71,11 +76,12 @@ for (const r of repos) {
       const deploy = findDeploy(text);
       if (deploy === null) {
         const next = repin(text, pin);
-        if (next !== null) { changes.push({ path, content: next }); continue; }
+        if (next !== null) { changes.push({ path, content: next }); states.push("unknown"); continue; }
         done++;
         const run = lastRun(repo, path, base);
         const why = stuck(run, failedChecks(repo, base), run && run.conclusion !== "success" ? read(repo, path, run.head_sha) ?? "" : undefined);
-        if (why) { tally.stuck++; console.log(`stuck ${repo} ${why}`); }
+        states.push(deployState(run, why));
+        if (why) { whys.push(why); tally.stuck++; console.log(`stuck ${repo} ${why}`); }
         continue;
       }
       if (deploy.skip) { left.push(`${path}: ${deploy.skip}`); continue; }
@@ -84,7 +90,9 @@ for (const r of repos) {
       const why = !url ? "its Wrangler config names no custom domain" : await answers(url);
       if (why) { left.push(`${path}: ${why}`); continue; }
       changes.push({ path, url, content: repin(deploy.apply(url), pin) });
+      states.push("unknown"); // it does not use the action yet
     }
+    seen.push({ repo, isPrivate: r.isPrivate, states, why: whys });
     for (const why of left) console.log(`left  ${repo} ${why}`);
     tally.left += left.length;
     const [pr] = apply ? JSON.parse(gh("pr", "list", "-R", repo, "--head", BRANCH, "--state", "open", "--json", "url,number,latestReviews")) : [];
@@ -114,6 +122,16 @@ for (const r of repos) {
   } catch (e) { tally.fail++; console.log(`FAIL  ${repo} ${firstLine(e)}`); }
 }
 
+const home = `${org}/gel`;
+const issuesGh = (a) => execFileSync(ghBin(), a, { encoding: "utf8", stdio: ["ignore", "pipe", "pipe"], env: { ...process.env, GH_TOKEN: process.env.ISSUES_TOKEN || process.env.GH_TOKEN } });
+const { GITHUB_SERVER_URL, GITHUB_REPOSITORY, GITHUB_RUN_ID } = process.env;
+try {
+  const all = only ? null : repos.map((r) => ({ repo: `${org}/${r.name}`, isPrivate: r.isPrivate }));
+  const plan = deployAlarms({ seen, open: openDeployAlarms(issuesGh, home), all });
+  if (apply) tally.fail += writeDeployAlarms({ gh: issuesGh, home, plan, runUrl: GITHUB_RUN_ID && `${GITHUB_SERVER_URL}/${GITHUB_REPOSITORY}/actions/runs/${GITHUB_RUN_ID}` });
+  else for (const k of ["raise", "close"]) for (const x of plan[k]) console.log(`would ${k} the alarm for ${x.repo}`);
+} catch (e) { tally.fail++; console.log(`FAIL  the alarms in ${home} could not be read: ${firstLine(e)}`); }
+
 if (tally.capped) console.log(`\n--max ${max} reached: ${tally.capped} repos left for the next run`);
 console.log(`\nsafe deploy: ${tally.batch} left to gel/batch, ${tally.pr} opened, ${tally.moved} moved, ${tally.done} already done, ${tally.left} deploys left to a person, ${tally.none} without one, ${tally.merged} merged, ${tally.waiting} waiting for green, ${tally.held} held by branch rules, ${tally.stuck} with stuck deploys, ${tally.capped} capped, ${tally.fail} failed${apply ? "" : " (dry run, pass --apply)"}`);
-if (tally.fail || tally.stuck) process.exit(1);
+if (tally.fail) process.exit(1);
