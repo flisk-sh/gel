@@ -28,7 +28,7 @@ test("every check counts, and it waits while one runs or right after a push", ()
   assert.equal(ask({ commits: [{ ...pr.commits[0], committedDate: "2027-01-02T11:55:00Z" }] }).verdict, "wait");
 });
 
-test("a Worker logs pull request merges, with only wrangler configs in it (ADR 0025)", () => {
+test("a Worker logs pull request merges, with only wrangler configs in it (ADR 0050)", () => {
   const logs = (path) => ask({ headRefName: "gel/fix-wrangler-observability", files: [{ path }] });
   assert.equal(logs("web/wrangler.toml").verdict, "merge");
   assert.match(logs("src/index.js").why, /src\/index\.js/);

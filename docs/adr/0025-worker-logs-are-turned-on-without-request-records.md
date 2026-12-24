@@ -1,6 +1,6 @@
 # Worker logs are turned on without request records
 
-Date: 2026-12-23. Status: accepted. GEL merges these pull requests since 2026-12-24, see the last section. Follows [ADR 0024](0024-config-gaps-are-fixed-by-rule-in-the-autofix-loop.md).
+Date: 2026-12-23. Status: accepted, except who merges: GEL does since 2026-12-24 ([ADR 0050](0050-gel-merges-the-worker-logs-pull-requests.md)). Follows [ADR 0024](0024-config-gaps-are-fixed-by-rule-in-the-autofix-loop.md).
 
 ## Context
 
@@ -40,14 +40,3 @@ which knows a repository only when it runs GEL with this guard, and most of the 
 
 Now the fixer searches the organization for Wrangler configs, in any folder, and reads each one. Private repositories are left out, because the
 log of this job is public: a person turns their logs on. A person still merges each pull request.
-
-## Changed on 2026-12-24: GEL merges them
-
-The owner read the first pull requests and promoted the fixer. 37 of them were merged, and no revert was found. `autoMerge` is now
-true: the merge job lands a pull request on `gel/fix-wrangler-observability` once every check is green (ADR 0038). This replaces "a person merges"
-in the decision and in the section above.
-
-- What is stored does not change: errors and console lines, no record of every request.
-- The fixer still does not run on someone else's pull request, and private repositories are still left out.
-- A pull request's checks do not deploy the Worker. A broken deploy shows after the merge; reverting the commit undoes it.
-- A repository opts out with any mention of observability in its config, a comment included. The `hold` label keeps one pull request open.
