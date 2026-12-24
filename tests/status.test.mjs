@@ -23,6 +23,18 @@ test("the state of a change", () => {
   assert.equal(state([], { findings: null }).findings, null, "unknown is not zero");
 });
 
+test("a fixer whose fix comes with a producer waits for the batch, and is red when that producer merges nothing", () => {
+  const pin = { name: "pin", route: "batch", producer: { title: /^bump \w+$/ }, branch: "gel/bump-pin", workflow: "batch.yml", person: false };
+  const row = (prs, left = 4) => changeRows({ changes: [pin, { ...fixer, workflow: "batch.yml", deliveredBy: "pin" }], prs, findings: { x: left }, workflows: { "batch.yml": { state: "works" } }, at })[1];
+  const bump = (state) => pr("gel/batch", state, 3, { headlines: ["bump abc"] });
+  assert.equal(row([bump("MERGED")]).state, "waits for the batch");
+  assert.equal(row([bump("MERGED")]).findings, 4, "the findings stay on the page");
+  assert.equal(row([bump("MERGED")], 0).state, "nothing to do");
+  assert.equal(row([]).state, "delivers nothing");
+  assert.equal(row([bump("CLOSED")]).state, "delivers nothing");
+  assert.equal(row([pr("gel/batch", "MERGED", 3, { headlines: ["icons"] })]).state, "delivers nothing");
+});
+
 test("a batch change is counted in the batch and alone", () => {
   const change = { name: "pin", route: "batch", producer: { title: /^bump \w+$/ }, branch: "gel/bump-pin", workflow: "batch.yml", person: false };
   const row = state([pr("gel/batch", "MERGED", 3, { headlines: ["bump abc", "icons"] }), pr("gel/batch", "MERGED", 3, { headlines: ["icons"] }), pr("gel/bump-pin", "MERGED", 3), pr("gel/bump-pin", "CLOSED", 3)], { change });

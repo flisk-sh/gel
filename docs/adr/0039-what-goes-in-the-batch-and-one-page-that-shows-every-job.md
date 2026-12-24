@@ -40,6 +40,9 @@ A change **gets a pull request of its own** when it can fail for a reason of tha
 
 A person merges `wrangler-observability`, `crawl-trap`, `promote-guards` and the drafts of `code-alerts`. GEL merges the rest.
 
+- **One fixer has no pull request of its own outside a failing one**: `shared-files`. The `pin` change brings the copies over
+  ([ADR 0014](0014-shared-files-have-one-source-in-gel.md)), so the page says its findings wait for the batch, and shows them red only
+  when the pin itself merges nothing (added 2026-12-24).
 - **The batch goes first.** A producer's old job is a fallback: it stands back where the batch carries its change. The version has no
   old job any more: only the batch moves it ([ADR 0036](0036-one-job-moves-the-gel-pin.md)).
 - **One page shows everything**: [`status.md`](https://github.com/flisk-sh/gel/blob/fix-report/status.md) on the `fix-report` branch,
