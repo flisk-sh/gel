@@ -1,5 +1,5 @@
 {
-  "at": "2026-12-24T21:12:26.663Z",
+  "at": "2026-12-24T21:51:40.156Z",
   "red": [
     {
       "repo": "flisk-sh/pages",
@@ -7,14 +7,6 @@
       "private": false,
       "failing": [
         "Check and publish"
-      ]
-    },
-    {
-      "repo": "flisk-sh/flisk-inference",
-      "branch": "main",
-      "private": false,
-      "failing": [
-        "Trace group d539537f222ef0d5: inference /v<n>/chat/completions error, 49 events, first 2026-12-11T20:22Z, last 2026-12-24T20:24Z, commit unknown. The error text is in flisk-sh/.github-private, branch trace-notes, trace-notes.json; do not copy it into a public place."
       ]
     },
     {
@@ -36,19 +28,19 @@
       ]
     },
     {
+      "repo": "flisk-sh/flisk-inference",
+      "branch": "main",
+      "private": false,
+      "failing": [
+        "Trace group d539537f222ef0d5: inference /v<n>/chat/completions error, 49 events, first 2026-12-11T20:22Z, last 2026-12-24T20:24Z, commit unknown. The error text is in flisk-sh/.github-private, branch trace-notes, trace-notes.json; do not copy it into a public place."
+      ]
+    },
+    {
       "repo": "flisk-sh/translate",
       "branch": "main",
       "private": false,
       "failing": [
         "Trace group 31aa4aaea2aefede: learn /labs/<n>-salon-build unexpected, 1 events, first 2026-12-24T16:09Z, last 2026-12-24T16:09Z, commit 1fab351. Translate: step translate failed, a learner says. The lab's command is in flisk-sh/learn, content/labs."
-      ]
-    },
-    {
-      "repo": "flisk-sh/code",
-      "branch": "main",
-      "private": false,
-      "failing": [
-        "mac (cancelled)"
       ]
     }
   ],
@@ -194,7 +186,9 @@
       "since": "2026-12-24T18:22:48.065Z",
       "failing": [
         "mac (cancelled)"
-      ]
+      ],
+      "fixedAt": "2026-12-24T21:51:40.156Z",
+      "pr": "https://github.com/flisk-sh/code/pull/614"
     },
     "flisk-sh/fleet": {
       "since": "2026-12-22T14:39:32.467Z",
