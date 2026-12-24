@@ -81,7 +81,7 @@ const standIn = (sub) => {
   const urls = sub.match(/https?:\/\/[^\s'"]+/gi) ?? [];
   return urls.length > 0 && urls.every((u) => LOCAL_HOST.test(hostOf(u))) ? "http://localhost" : "$()";
 };
-function parse(s) {
+export function parse(s) {
   const cmds = [], subs = [];
   let cmd = { words: [], end: "", list: false }, word = null, skip = false;
   const put = (t) => { word ??= { text: "", quoted: [], open: false }; word.text += t; };
