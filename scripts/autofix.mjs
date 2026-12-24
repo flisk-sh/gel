@@ -25,6 +25,7 @@ import { readinessLines } from "../lib/pr-body.mjs";
 import { dockerLeaveOut } from "../lib/fix-codescan.mjs";
 import { keepProvenInstalls } from "../lib/docker-install.mjs";
 import { alertRepos } from "../lib/alert-repos.mjs";
+import { reposWithoutLogs } from "../lib/fix-worker-logs.mjs";
 import { FIXERS, FIXER_NAMES, ALERT_RULES, isFixer, mcpNotSelfMerging } from "../lib/fixers.mjs";
 import { CO_AUTHOR } from "../lib/credit.mjs";
 
@@ -68,6 +69,14 @@ function workerRepos() {
   } catch { return []; }
 }
 
+// wrangler-observability: every public Worker of the org by code search, also one in a repo that does not run GEL. An error from the search
+// ends the run red: an empty answer would read as "all Workers have logs".
+function workersWithoutLogs() {
+  const hits = ["toml", "jsonc", "json"].flatMap((ext) => JSON.parse(sh("gh", ["api", "--paginate", "--slurp", `search/code?q=${encodeURIComponent(`org:flisk-sh filename:wrangler.${ext}`)}&per_page=100`])).flatMap((page) => page.items))
+    .map((i) => ({ repo: i.repository.full_name, path: i.path, private: i.repository.private, fork: i.repository.fork }));
+  return reposWithoutLogs(hits, (repo, path) => sh("gh", ["api", "-H", "accept: application/vnd.github.raw+json", `repos/${repo}/contents/${path}`]), (m) => log(`::warning::${m}`));
+}
+
 // The fixers for code-scanning alerts (lib/fix-codescan.mjs), with what their PR says it does.
 const CODESCAN = {
   "dependabot-config": { title: () => "ci: let Dependabot follow every ecosystem this repo uses (GEL)", what: "Writes `.github/dependabot.yml`, or adds the entries it lacked, from the manifests and lockfiles in this repo (dependabot-config guard). Each new entry is monthly, opens one grouped pull request at a time and leaves major versions out, so it does not flood the repo; GEL's own pins stay with GEL. An entry a person wrote is never changed. Revert this commit to undo it." },
@@ -92,6 +101,7 @@ const readAlerts = () => sh("gh", ["api", "--paginate", "orgs/flisk-sh/code-scan
 
 async function candidates() {
   if (opt("repo")) return [opt("repo")];
+  if (FIXER === "wrangler-observability") return workersWithoutLogs().filter((r) => !SKIP.has(r.split("/")[1]));
   if (CODESCAN[FIXER]) {
     const d = await (await fetch(DATA)).json();
     const shown = d.repos.filter((r) => !r.archived && !r.fork && r.gel?.guards?.some((g) => g.guard === FIXER && g.findings > 0)).map((r) => `${d.org}/${r.name}`);
