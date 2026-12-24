@@ -1,12 +1,19 @@
 {
-  "at": "2026-12-24T21:10:05.828Z",
+  "at": "2026-12-24T22:58:03.204Z",
   "repos": {
+    "flisk-sh/bot": [
+      "Trace group a8cac6d7dcb307c8: bot /scheduled error, 288 events, first 2026-12-23T21:44Z, last 2026-12-24T21:44Z, commit unknown. The error text is in flisk-sh/.github-private, branch trace-notes, trace-notes.json; do not copy it into a public place."
+    ],
     "flisk-sh/chat": [
-      "Trace group 44fa9fb7885dc697: chat /api/run error, 28 events, first 2026-12-22T00:04Z, last 2026-12-24T10:46Z, commit 11c40f1. The error text is in flisk-sh/.github-private, branch trace-notes, trace-notes.json; do not copy it into a public place.",
+      "Trace group 44fa9fb7885dc697: chat /api/run error, 30 events, first 2026-12-22T00:04Z, last 2026-12-24T21:45Z, commit 8b88fee. The error text is in flisk-sh/.github-private, branch trace-notes, trace-notes.json; do not copy it into a public place.",
+      "Trace group 5633ae4f01c04eb9: chat /api/run error, 4 events, first 2026-12-23T21:44Z, last 2026-12-23T21:44Z, commit unknown. The error text is in flisk-sh/.github-private, branch trace-notes, trace-notes.json; do not copy it into a public place.",
       "Trace group c50a62fa9f5ae946: chat /api/run error, 1 events, first 2026-12-24T21:07Z, last 2026-12-24T21:07Z, commit 244e2bd. The error text is in flisk-sh/.github-private, branch trace-notes, trace-notes.json; do not copy it into a public place."
     ],
+    "flisk-sh/flisk-demo-worker": [
+      "Trace group 0383bf28f50604c5: demo /v<n>/demo error, 1 events, first 2026-12-24T21:44Z, last 2026-12-24T21:44Z, commit unknown. The error text is in flisk-sh/.github-private, branch trace-notes, trace-notes.json; do not copy it into a public place."
+    ],
     "flisk-sh/flisk-inference": [
-      "Trace group d539537f222ef0d5: inference /v<n>/chat/completions error, 49 events, first 2026-12-11T20:22Z, last 2026-12-24T20:24Z, commit unknown. The error text is in flisk-sh/.github-private, branch trace-notes, trace-notes.json; do not copy it into a public place."
+      "Trace group d539537f222ef0d5: inference /v<n>/chat/completions error, 61 events, first 2026-12-11T20:22Z, last 2026-12-24T22:57Z, commit unknown. The error text is in flisk-sh/.github-private, branch trace-notes, trace-notes.json; do not copy it into a public place."
     ],
     "flisk-sh/grow": [
       "Trace group 9032f5875958e390: grow /api/plan error, 1 events, first 2026-12-24T20:25Z, last 2026-12-24T20:25Z, commit unknown. The error text is in flisk-sh/.github-private, branch trace-notes, trace-notes.json; do not copy it into a public place.",
@@ -17,40 +24,18 @@
     ]
   },
   "groups": {
+    "a8cac6d7dcb307c8": {
+      "repo": "flisk-sh/bot",
+      "since": "2026-12-24T22:58:03.204Z",
+      "listedAt": "2026-12-24T22:58:03.204Z",
+      "last": "2026-12-24T21:44:44.301Z",
+      "status": "open"
+    },
     "d539537f222ef0d5": {
       "repo": "flisk-sh/flisk-inference",
       "since": "2026-12-24T18:52:10.459Z",
-      "last": "2026-12-24T20:24:56.443Z",
-      "status": "open"
-    },
-    "44fa9fb7885dc697": {
-      "repo": "flisk-sh/chat",
-      "since": "2026-12-24T18:52:10.459Z",
-      "last": "2026-12-24T10:46:29.525Z",
-      "status": "open"
-    },
-    "c50a62fa9f5ae946": {
-      "repo": "flisk-sh/chat",
-      "since": "2026-12-24T21:10:05.828Z",
-      "last": "2026-12-24T21:07:35.561Z",
-      "status": "open"
-    },
-    "9032f5875958e390": {
-      "repo": "flisk-sh/grow",
-      "since": "2026-12-24T21:10:05.828Z",
-      "last": "2026-12-24T20:25:12.924Z",
-      "status": "open"
-    },
-    "7cfb30b467bc78ec": {
-      "repo": "flisk-sh/grow",
-      "since": "2026-12-24T21:10:05.828Z",
-      "last": "2026-12-24T19:58:27.161Z",
-      "status": "open"
-    },
-    "31aa4aaea2aefede": {
-      "repo": "flisk-sh/translate",
-      "since": "2026-12-24T18:52:10.459Z",
-      "last": "2026-12-24T16:09:55.543Z",
+      "listedAt": "2026-12-24T18:52:10.459Z",
+      "last": "2026-12-24T22:57:17.944Z",
       "status": "open"
     },
     "38123adbc5c11176": {
@@ -60,6 +45,13 @@
       "status": "done",
       "doneAt": "2026-12-24T21:10:05.828Z",
       "how": "stopped after a merge"
+    },
+    "44fa9fb7885dc697": {
+      "repo": "flisk-sh/chat",
+      "since": "2026-12-24T18:52:10.459Z",
+      "listedAt": "2026-12-24T18:52:10.459Z",
+      "last": "2026-12-24T21:45:46.917Z",
+      "status": "open"
     },
     "4931206835756e21": {
       "repo": "flisk-sh/grow",
@@ -85,6 +77,13 @@
       "doneAt": "2026-12-24T21:10:05.828Z",
       "how": "stopped after a merge"
     },
+    "5633ae4f01c04eb9": {
+      "repo": "flisk-sh/chat",
+      "since": "2026-12-24T22:58:03.204Z",
+      "listedAt": "2026-12-24T22:58:03.204Z",
+      "last": "2026-12-23T21:44:44.301Z",
+      "status": "open"
+    },
     "42bccf32cf4b0933": {
       "repo": "flisk-sh/bot",
       "since": "2026-12-24T18:52:10.459Z",
@@ -100,6 +99,41 @@
       "status": "done",
       "doneAt": "2026-12-24T21:10:05.828Z",
       "how": "stopped after a merge"
+    },
+    "0383bf28f50604c5": {
+      "repo": "flisk-sh/flisk-demo-worker",
+      "since": "2026-12-24T22:58:03.204Z",
+      "listedAt": "2026-12-24T22:58:03.204Z",
+      "last": "2026-12-24T21:44:44.301Z",
+      "status": "open"
+    },
+    "c50a62fa9f5ae946": {
+      "repo": "flisk-sh/chat",
+      "since": "2026-12-24T21:10:05.828Z",
+      "listedAt": "2026-12-24T21:10:05.828Z",
+      "last": "2026-12-24T21:07:35.561Z",
+      "status": "open"
+    },
+    "9032f5875958e390": {
+      "repo": "flisk-sh/grow",
+      "since": "2026-12-24T21:10:05.828Z",
+      "listedAt": "2026-12-24T21:10:05.828Z",
+      "last": "2026-12-24T20:25:12.924Z",
+      "status": "open"
+    },
+    "7cfb30b467bc78ec": {
+      "repo": "flisk-sh/grow",
+      "since": "2026-12-24T21:10:05.828Z",
+      "listedAt": "2026-12-24T21:10:05.828Z",
+      "last": "2026-12-24T19:58:27.161Z",
+      "status": "open"
+    },
+    "31aa4aaea2aefede": {
+      "repo": "flisk-sh/translate",
+      "since": "2026-12-24T18:52:10.459Z",
+      "listedAt": "2026-12-24T18:52:10.459Z",
+      "last": "2026-12-24T16:09:55.543Z",
+      "status": "open"
     }
   }
 }
