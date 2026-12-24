@@ -9,11 +9,11 @@
 //
 // GH_TOKEN must be able to open and comment on pull requests in the app repositories. Kill switch: GEL_PAUSE=1.
 import { execFileSync } from "node:child_process";
-import { readFileSync } from "node:fs";
+import { readFileSync, writeFileSync } from "node:fs";
 import { autoMergeWithFallback } from "../lib/bump-pin.mjs";
 import { isPaused } from "../lib/brakes.mjs";
 import { NO_ACCESS, readGroups } from "../lib/trace-read.mjs";
-import { plan, previousOf } from "../lib/trace-watch.mjs";
+import { notesOf, plan, previousOf } from "../lib/trace-watch.mjs";
 
 /** The real GitHub calls, as plan() wants them. */
 export function githubIo(gh = (...a) => execFileSync("gh", a, { encoding: "utf8", stdio: ["ignore", "pipe", "pipe"], maxBuffer: 1 << 26 })) { // NOSONAR S4036: runs the gh the user has on PATH, like any CLI
@@ -24,6 +24,13 @@ export function githubIo(gh = (...a) => execFileSync("gh", a, { encoding: "utf8"
     pulls: async (repo, sha) => api(`repos/${repo}/commits/${sha}/pulls`).map((p) => ({ number: p.number, url: p.html_url, title: p.title, merged_at: p.merged_at, base: { ref: p.base?.ref }, merge_commit_sha: p.merge_commit_sha, nodeId: p.node_id })),
     mergedSince: async (repo, iso) => api(`repos/${repo}/commits?since=${encodeURIComponent(iso)}&per_page=1`).length > 0,
     prState: async (url) => ({ OPEN: "open", MERGED: "merged", CLOSED: "closed" })[JSON.parse(gh("pr", "view", url, "--json", "state")).state] ?? "open",
+    // The newest pull request from our own branch claude/<anything>-fix-trace-<group id>, an open one first. A fork cannot make one.
+    fixOf: async (repo, id) => {
+      const ours = api(`repos/${repo}/pulls?state=all&sort=created&direction=desc&per_page=50`)
+        .filter((p) => p.head?.repo?.full_name === repo && p.head.ref.startsWith("claude/") && p.head.ref.endsWith(`-fix-trace-${id}`));
+      const p = ours.find((x) => x.state === "open") ?? ours.find((x) => x.merged_at);
+      return p ? { state: p.state, url: p.html_url, merged_at: p.merged_at } : null;
+    },
     comment: async (prUrl, body) => { gh("pr", "comment", prUrl, "--body", body); },
     // GitHub's own revert, then auto-merge for it, the way scripts/mcp-verify.mjs does.
     revert: async (repo, pr) => {
@@ -49,7 +56,7 @@ export function githubIo(gh = (...a) => execFileSync("gh", a, { encoding: "utf8"
  * The whole job with its parts as parameters, so a test can run it. Returns the text for stdout, or "" when there is nothing to publish
  * (paused, or no access to Traces: an empty file is never "all fine").
  */
-export async function run({ argv = [], env = {}, read = readGroups, io, log = (s) => console.error(s), now = Date.now(), readFile = (f) => readFileSync(f, "utf8") }) {
+export async function run({ argv = [], env = {}, read = readGroups, io, log = (s) => console.error(s), now = Date.now(), readFile = (f) => readFileSync(f, "utf8"), writeFile = writeFileSync }) {
   const opt = (k) => { const i = argv.indexOf(`--${k}`); return i >= 0 ? argv[i + 1] : undefined; };
   if (isPaused(env.GEL_PAUSE)) { log("Paused: GEL_PAUSE is set, nothing was done."); return ""; }
   const answer = await read({ days: 14 });
@@ -62,6 +69,10 @@ export async function run({ argv = [], env = {}, read = readGroups, io, log = (s
   for (const h of Object.values(previous).filter((x) => x?.status === "reverting").slice(0, 20)) if ((await github.prState(h.pr).catch(() => "open")) === "open") openReverts++;
   const { out, log: lines } = await plan({ groups: answer.groups ?? [], previous, now, io: github, dry: argv.includes("--dry-run"), openReverts });
   for (const l of lines) log(l);
+  // The text of the listed errors, for the fixer. It goes into a file of its own that the workflow sends to a private repository, never into
+  // the log, the summary or trace-watch.json.
+  const notes = opt("notes");
+  if (notes) writeFile(notes, JSON.stringify({ at: out.at, groups: notesOf(answer.groups, new Set(Object.entries(out.groups).filter(([, h]) => h.status === "open").map(([id]) => id))) }, null, 2));
   return JSON.stringify(out, null, 2);
 }
 

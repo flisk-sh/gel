@@ -44,7 +44,7 @@ jobs:
           DRY: ${{ inputs.dry_run && '--dry-run' || '' }}
         run: |
           gh api "repos/${{ github.repository }}/contents/trace-watch.json?ref=trace-watch" --jq .content 2>/dev/null | base64 -d > previous.json || true
-          node scripts/trace-watch.mjs --previous previous.json $DRY > trace-watch.json
+          node scripts/trace-watch.mjs --previous previous.json --notes trace-notes.json $DRY > trace-watch.json
           if [ -s trace-watch.json ]; then { echo '```json'; cat trace-watch.json; echo '```'; } >> "$GITHUB_STEP_SUMMARY"; fi
       - name: Publish on the trace-watch branch
         if: ${{ !inputs.dry_run }}
@@ -59,3 +59,19 @@ jobs:
           fi
           cur=$(gh api "repos/$REPO/contents/trace-watch.json?ref=trace-watch" --jq .sha 2>/dev/null || true)
           gh api -X PUT "repos/$REPO/contents/trace-watch.json" -f message="chore: trace groups" -f content="$(base64 -w0 trace-watch.json)" -f branch=trace-watch ${cur:+-f sha="$cur"} >/dev/null
+      # The text of the listed errors, for the one who fixes them (docs/adr/0048). It may go only to a private repository: the step asks GitHub first.
+      - name: Give the fixer the error text
+        if: ${{ !inputs.dry_run }}
+        env:
+          GH_TOKEN: ${{ steps.token.outputs.token }}
+          NOTES: flisk-sh/.github-private
+        run: |
+          set -euo pipefail
+          [ -s trace-notes.json ] || exit 0
+          if [ "$(gh api "repos/$NOTES" --jq .visibility)" != private ]; then echo "::error::$NOTES is not private: nothing was written"; exit 1; fi
+          if ! gh api "repos/$NOTES/git/ref/heads/trace-notes" >/dev/null 2>&1; then
+            gh api "repos/$NOTES/git/refs" -f ref=refs/heads/trace-notes -f sha="$(gh api "repos/$NOTES/commits/HEAD" --jq .sha)" >/dev/null
+          fi
+          cur=$(gh api "repos/$NOTES/contents/trace-notes.json?ref=trace-notes" --jq .sha 2>/dev/null || true)
+          case "$cur" in *message*) cur= ;; esac
+          gh api -X PUT "repos/$NOTES/contents/trace-notes.json" -f message="chore: trace notes" -f content="$(base64 -w0 trace-notes.json)" -f branch=trace-notes ${cur:+-f sha="$cur"} >/dev/null
