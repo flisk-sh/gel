@@ -1,5 +1,5 @@
 {
-  "at": "2026-12-24T11:33:16.497Z",
+  "at": "2026-12-24T12:34:35.534Z",
   "red": [
     {
       "repo": "flisk-sh/flisk.si",
@@ -8,14 +8,6 @@
       "failing": [
         "live",
         "Live site https://skills.flisk.si/: the shared header shows no name on skills.flisk.si: add this site to _data/catalog.yml (an item, or bar.sites) with its name, icon and one sentence, see docs/adr/0003"
-      ]
-    },
-    {
-      "repo": "flisk-sh/flisk-cli",
-      "branch": "main",
-      "private": false,
-      "failing": [
-        "PR bot (cancelled)"
       ]
     }
   ],
@@ -236,7 +228,9 @@
       "since": "2026-12-24T09:25:03.120Z",
       "failing": [
         "PR bot (cancelled)"
-      ]
+      ],
+      "fixedAt": "2026-12-24T12:34:35.534Z",
+      "pr": "https://github.com/flisk-sh/flisk-cli/pull/1231"
     },
     "flisk-sh/releases": {
       "since": "2026-12-24T01:35:40.911Z",
