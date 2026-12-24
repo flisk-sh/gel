@@ -39,7 +39,7 @@ A change **gets a pull request of its own** when it can fail for a reason of tha
 | `code-alerts` | written by GitHub's autofix, not by a rule |
 | `endowment`, `bench-move`, `flisk-files`, `promote-mcp-server`, `promote-guards` | few repositories, or once |
 
-A person merges `wrangler-observability`, `crawl-trap`, `promote-guards` and the drafts of `code-alerts`. GEL merges the rest.
+A person merges `crawl-trap`, `promote-guards` and the drafts of `code-alerts`. GEL merges the rest.
 
 - **`shared-files` is the one fixer without a job**: the `pin` change delivers it (added 2026-12-24,
   [ADR 0047](0047-a-fixer-without-a-job-names-the-producer-that-delivers-it.md)).
