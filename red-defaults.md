@@ -1,4 +1,4 @@
-# Red default branches (2026-12-24 19:24 UTC)
+# Red default branches (2026-12-24 20:26 UTC)
 
 45 fixed, 9 still red.
 
@@ -56,11 +56,11 @@
 
 | Repository | Failing | Red since |
 |---|---|---|
-| flisk-sh/gel | watch (cancelled) | 2026-12-22 13:41 |
+| flisk-sh/gel | selftest | 2026-12-22 13:41 |
 | flisk-sh/pages | Check and publish | 2026-12-24 16:55 |
 | flisk-sh/code | mac (cancelled) | 2026-12-24 18:22 |
 | flisk-sh/bot | Trace group 86194a73237c8b17: bot /bluesky error, 8 events, first 2026-12-11T08:23Z, last 2026-12-24T07:31Z, commit unknown. The error text is on traces.flisk.si (admin sign-in); do not copy it into a pull request., Trace group 963251bb5d76270c: bot /bluesky error, 8 events, first 2026-12-14T20:08Z, last 2026-12-23T04:17Z, commit unknown. The error text is on traces.flisk.si (admin sign-in); do not copy it into a pull request., Trace group 42bccf32cf4b0933: bot /x error, 4 events, first 2026-12-15T11:36Z, last 2026-12-21T23:00Z, commit unknown. The error text is on traces.flisk.si (admin sign-in); do not copy it into a pull request. | 2026-12-24 19:24 |
-| flisk-sh/chat | Trace group 38123adbc5c11176: chat /api/run error, 31 events, first 2026-12-22T00:04Z, last 2026-12-22T14:49Z, commit 95fac9e. The error text is on traces.flisk.si (admin sign-in); do not copy it into a pull request., Trace group 44fa9fb7885dc697: chat /api/run error, 28 events, first 2026-12-22T00:04Z, last 2026-12-24T10:46Z, commit 11c40f1. The error text is on traces.flisk.si (admin sign-in); do not copy it into a pull request., Trace group d86a484f4751b632: chat /api/run error, 3 events, first 2026-12-22T13:37Z, last 2026-12-22T13:38Z, commit c2a7649. The error text is on traces.flisk.si (admin sign-in); do not copy it into a pull request. | 2026-12-24 19:24 |
+| flisk-sh/chat | test, Trace group 38123adbc5c11176: chat /api/run error, 31 events, first 2026-12-22T00:04Z, last 2026-12-22T14:49Z, commit 95fac9e. The error text is on traces.flisk.si (admin sign-in); do not copy it into a pull request., Trace group 44fa9fb7885dc697: chat /api/run error, 28 events, first 2026-12-22T00:04Z, last 2026-12-24T10:46Z, commit 11c40f1. The error text is on traces.flisk.si (admin sign-in); do not copy it into a pull request., Trace group d86a484f4751b632: chat /api/run error, 3 events, first 2026-12-22T13:37Z, last 2026-12-22T13:38Z, commit c2a7649. The error text is on traces.flisk.si (admin sign-in); do not copy it into a pull request. | 2026-12-24 19:24 |
 | flisk-sh/flisk-cli | PR bot (cancelled) | 2026-12-24 19:24 |
 | flisk-sh/grow | Trace group 4931206835756e21: grow /api error, 9 events, first 2026-12-17T22:32Z, last 2026-12-22T22:28Z, commit unknown. The error text is on traces.flisk.si (admin sign-in); do not copy it into a pull request. | 2026-12-24 19:24 |
 | flisk-sh/flisk-inference | Trace group d539537f222ef0d5: inference (route not shown) error, 40 events, first 2026-12-11T20:22Z, last 2026-12-22T23:58Z, commit unknown. The error text is on traces.flisk.si (admin sign-in); do not copy it into a pull request. | 2026-12-24 19:24 |
