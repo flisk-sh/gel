@@ -1,6 +1,6 @@
-# Red default branches (2026-12-24 08:29 UTC)
+# Red default branches (2026-12-24 09:25 UTC)
 
-50 fixed, 2 still red.
+49 fixed, 3 still red.
 
 ## Fixed
 
@@ -10,7 +10,6 @@
 | flisk-sh/learn | SonarCloud Code Analysis | 2026-12-22 11:23 | 2026-12-24 04:23 | https://github.com/flisk-sh/learn/pull/183 |
 | flisk-sh/pages | CI passed, Browser E2E (cancelled) | 2026-12-24 02:00 | 2026-12-24 03:37 | https://github.com/flisk-sh/pages/pull/412 |
 | flisk-sh/releases | notify | 2026-12-24 01:35 | 2026-12-24 02:00 | https://github.com/flisk-sh/releases/pull/22 |
-| flisk-sh/flisk-cli | PR bot (cancelled) | 2026-12-24 00:22 | 2026-12-24 01:35 | https://github.com/flisk-sh/flisk-cli/pull/1231 |
 | flisk-sh/flisk-docker-compose-example | 🐳 Docker Compose project setup E2E | 2026-12-24 00:22 | 2026-12-24 01:35 | https://github.com/flisk-sh/flisk-docker-compose-example/pull/67 |
 | flisk-sh/create-microservices | Test | 2026-12-24 00:22 | 2026-12-24 01:35 | https://github.com/flisk-sh/create-microservices/pull/49 |
 | flisk-sh/connectors | SonarCloud Code Analysis | 2026-12-23 00:32 | 2026-12-23 23:29 | https://github.com/flisk-sh/connectors/pull/408 |
@@ -63,3 +62,4 @@
 |---|---|---|
 | flisk-sh/gel | watch (cancelled) | 2026-12-22 13:41 |
 | flisk-sh/flisk.si | Live site https://skills.flisk.si/: the shared header shows no name on skills.flisk.si: add this site to _data/catalog.yml (an item, or bar.sites) with its name, icon and one sentence, see docs/adr/0003 | 2026-12-24 07:28 |
+| flisk-sh/flisk-cli | PR bot (cancelled) | 2026-12-24 09:25 |
