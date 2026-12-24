@@ -94,7 +94,7 @@ test("an Article's publisher Organization is not judged", () => {
 
 test("an @graph Organization needs contactPoint and address", () => {
   const res = grade({
-    "index.html": '<script type="application/ld+json">{"@graph":[{"@type":"Organization","contactPoint":{"@type":"ContactPoint"},"address":{"@type":"PostalAddress","addressCountry":"SI"}}]}</script>',
+    "index.html": '<script type="application/ld+json">{"@graph":[{"@type":"Organization","contactPoint":{"@type":"ContactPoint","contactType":"support","email":"a@example.com"},"address":{"@type":"PostalAddress","addressCountry":"SI"}}]}</script>',
   });
   assert.equal(res.pass, true);
 });
@@ -141,4 +141,42 @@ test("build output is not judged", () => {
     "_site/privacy.html": "# Privacy\n",
   });
   assert.equal(res.pass, true);
+});
+
+const jsonLd = (o) => ({ "index.html": `<script type="application/ld+json">${JSON.stringify(o)}</script>` });
+const contactPoint = { "@type": "ContactPoint", contactType: "support", email: "a@example.com" };
+const address = { "@type": "PostalAddress", addressCountry: "SI" };
+
+test("an Article's publisher in @graph is not judged as the site's Organization", () => {
+  assert.deepEqual(grade(jsonLd({ "@graph": [{ "@type": "Article", publisher: { "@type": "Organization", name: "x" } }] })).findings, []);
+});
+
+test("an Organization's own fields are judged, not the words in the block", () => {
+  const count = (o) => grade(jsonLd(o)).findings.length;
+  assert.equal(count({ "@type": "Organization", contactPoint, address }), 0);
+  assert.equal(count({ "@type": "Organization", contactPoint: {}, address: "Ljubljana" }), 2);
+  assert.equal(count({ "@type": "Organization", contactPoint: { contactType: "support" }, address }), 1);
+  assert.equal(count({ "@type": ["Organization", "Brand"] }), 2);
+  assert.equal(count({ founder: { "@type": "Person" }, "@type": "Organization" }), 2);
+  assert.equal(count({ "@graph": [{ "@type": "Organization", contactPoint: [contactPoint], address: { "@id": "#address" } }] }), 0);
+  const org = { "@type": "Organization", "@id": "#org" };
+  assert.equal(count({ "@graph": [{ ...org, contactPoint, address }, org] }), 0, "a reference is not a second Organization");
+  assert.equal(count({ "@graph": [{ ...org, contactPoint }, { ...org, address }] }), 0, "one Organization in two nodes");
+});
+
+test("JSON-LD with template tags is still judged by its text", () => {
+  const page = (body) => ({ "index.html": `<script type="application/ld+json">{ "@type": "Organization", "name": {{ site.title | jsonify }}${body} }</script>` });
+  assert.equal(grade(page("")).findings.length, 2);
+  assert.equal(grade(page(', "contactPoint": {}, "address": {}')).findings.length, 0);
+});
+
+test("build output and example scripts serve nothing", () => {
+  const serve = "headers.set('content-type', 'text/markdown');\n";
+  assert.deepEqual(grade({ "_site/app.js": serve, "examples/serve.js": serve, "build/api.js": "if (path === '/api/x') return x();\n" }).findings, []);
+  assert.equal(grade({ "src/app.js": serve, "examples/ok.js": "'Vary: Accept'; 404; 'markdown'\n" }).findings.length, 2, "an example is no proof either");
+});
+
+test("every trust page is measured, not only the first of its kind", () => {
+  const long = "word ".repeat(200);
+  assert.deepEqual(grade({ "about.html": long, "a/privacy.html": long, "b/privacy.html": "short" }).findings.map((f) => f.file), ["b/privacy.html"]);
 });

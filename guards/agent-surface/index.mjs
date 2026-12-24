@@ -13,7 +13,7 @@ export const name = "agent-surface";
 
 const SRC = /\.(?:m?[jt]s|[jt]sx)$/;
 const isTest = (f) => /(^|\/)(?:tests?|__tests__|node_modules|dist)\//.test(f) || /\.(?:test|spec)\./.test(f);
-// Bench and example scripts call APIs; they do not route one.
+// Bench and example scripts call APIs; they do not route one, and they serve nothing.
 const isSupport = (f) => /(^|\/)(?:tests?|__tests__|node_modules|dist|scripts|bench|examples?)\//.test(f) || /\.(?:test|spec)\./.test(f);
 // Build output repeats the source; judging it would report every finding once per built page.
 const isBuild = (f) => /(^|\/)(?:_site|dist|build|coverage|vendor|node_modules)\//.test(f);
@@ -55,7 +55,7 @@ const ROUTES_LITERAL = routing(PATH_LITERAL);
 
 // The first source file that routes an API path, or undefined.
 function findApi(files, read) {
-  const src = files.filter((f) => SRC.test(f) && !isSupport(f));
+  const src = files.filter((f) => SRC.test(f) && !isSupport(f) && !isBuild(f));
   const exported = src.flatMap((f) => [...(read(f) ?? "").matchAll(PATH_CONST)].filter((m) => m[1]).map((m) => m[2]));
   return src.find((f) => {
     const text = read(f) ?? "";
@@ -81,6 +81,33 @@ const visibleText = (text) =>
     .replace(/\s+/g, " ")
     .trim();
 
+const isType = (node, type) => [node?.["@type"]].flat().includes(type);
+const nodes = (v) => [v].flat().filter((n) => n && typeof n === "object");
+// An `@id` with nothing but a type beside it points at a node that is described elsewhere.
+const isReference = (n) => typeof n["@id"] === "string" && Object.keys(n).every((k) => k === "@id" || k === "@type");
+
+// What the Organizations of one JSON-LD block miss: { contact, address }. Only an Organization that is the entity counts (the
+// block's own type, or a node of @graph): an Article's publisher is one too, and says nothing about the site.
+function organizationGaps(block) {
+  let data;
+  try { data = JSON.parse(block); } catch {
+    // a template (Liquid, Nunjucks) is no JSON yet, so only its text can be judged
+    const topType = (block.match(/"@type"\s*:\s*"([^"]+)"/) || [])[1] || "";
+    if (topType !== "Organization" && !(/"@graph"/.test(block) && /"Organization"/.test(block))) return {};
+    return { contact: !/"contactPoint"/.test(block), address: !/"PostalAddress"/.test(block) && !/"address"/.test(block) };
+  }
+  const byId = new Map(); // nodes with one @id are one Organization, each with part of its fields
+  for (const n of nodes(data).flatMap((top) => [top, ...nodes(top["@graph"])]).filter((x) => isType(x, "Organization") && !isReference(x))) {
+    const id = n["@id"] ?? n;
+    byId.set(id, { ...byId.get(id), ...n });
+  }
+  const orgs = [...byId.values()];
+  return {
+    contact: orgs.some((o) => !nodes(o.contactPoint).some((c) => isReference(c) || (c.contactType && c.email))),
+    address: orgs.some((o) => !nodes(o.address).some((a) => isReference(a) || isType(a, "PostalAddress"))),
+  };
+}
+
 export function run({ files, read }) {
   const findings = [];
   const seen = new Set();
@@ -90,7 +117,7 @@ export function run({ files, read }) {
     seen.add(key);
     findings.push({ file, line: 1, message });
   };
-  const src = files.filter((f) => SRC.test(f) && !isTest(f));
+  const src = files.filter((f) => SRC.test(f) && !isSupport(f) && !isBuild(f));
   const page = files.filter((f) => /\.(?:html?|liquid|njk)$/i.test(f) && !isTest(f) && !isBuild(f));
 
   // 1. A published OpenAPI spec must be self-describing: every operation needs an operationId, a description
@@ -128,14 +155,9 @@ export function run({ files, read }) {
   for (const f of page) {
     const text = read(f) ?? "";
     for (const m of text.matchAll(/<script[^>]*application\/ld\+json[^>]*>([\s\S]*?)<\/script\b[^>]*>/gi)) {
-      const block = m[1];
-      // Only a block where the Organization is the entity (its own type, or a node in @graph); an Article's
-      // publisher is an Organization too, and its missing contact fields say nothing about the site.
-      const topType = (block.match(/"@type"\s*:\s*"([^"]+)"/) || [])[1] || "";
-      const isEntity = topType === "Organization" || /"@graph"/.test(block);
-      if (!isEntity || !/Organization/.test(block)) continue;
-      if (!/"contactPoint"/.test(block)) add(f, "Organization JSON-LD has no contactPoint (contactType and email): agents cannot verify how to reach the business");
-      if (!/"PostalAddress"/.test(block) && !/"address"/.test(block)) add(f, "Organization JSON-LD has no address (PostalAddress): agents cannot verify the business");
+      const gaps = organizationGaps(m[1]);
+      if (gaps.contact) add(f, "Organization JSON-LD has no contactPoint (contactType and email): agents cannot verify how to reach the business");
+      if (gaps.address) add(f, "Organization JSON-LD has no address (PostalAddress): agents cannot verify the business");
     }
   }
 
@@ -176,11 +198,12 @@ export function run({ files, read }) {
   //    site publishes contact or privacy pages at all.
   const trust = {};
   for (const [kind, re] of Object.entries(TRUST)) {
-    const f = files.find((x) => !isBuild(x) && !isSupport(x) && re.test(x) && !/(^|\/)PRIVACY\.md$/.test(x) && !/<!--\s*gel:privacy-page /.test(read(x) ?? ""));
-    if (!f) continue;
-    trust[kind] = f;
-    const chars = visibleText(read(f)).length;
-    if (chars < 500) add(f, `is ${chars} characters of text; agents want at least 500 to verify the business`);
+    const found = files.filter((x) => !isBuild(x) && !isSupport(x) && re.test(x) && !/(^|\/)PRIVACY\.md$/.test(x) && !/<!--\s*gel:privacy-page /.test(read(x) ?? ""));
+    trust[kind] = found[0];
+    for (const f of found) {
+      const chars = visibleText(read(f)).length;
+      if (chars < 500) add(f, `is ${chars} characters of text; agents want at least 500 to verify the business`);
+    }
   }
   if (!trust.about && (trust.contact || trust.privacy)) {
     add(trust.contact || trust.privacy, "has no /about page: agents check it to verify who is behind the site");

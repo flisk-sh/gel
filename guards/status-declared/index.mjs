@@ -7,7 +7,7 @@
 // landing source (a page, strings, landing, home, console, copy, i18n or content .js/.ts file at most three folders
 // deep) still calls the product beta, alpha, preview or early access is flagged too: GEL has no beta phase, so
 // either the wording is stale or the status is experimental. Code blocks and names such as `client.beta`,
-// `anthropic-beta` or BetaList are not counted, and neither are lines that open a <script> or <style> element.
+// `anthropic-beta` or BetaList are not counted, and neither is what is inside a <script> or <style> element.
 // In a .js/.ts file only the text inside a string literal that holds a space is read, so code and comments are not.
 export const name = "status-declared";
 export const STATUSES = ["production", "active", "experimental", "archived"];
@@ -30,14 +30,17 @@ function kind(file) {
   return null;
 }
 
+// A whole <script> or <style> element.
+const ELEMENT = /<(script|style)\b[^>]*>[\s\S]*?<\/\1\b[^>]*>/gi;
+
 // The text of one line that reads as words to a visitor, or "" when there is none.
 function prose(raw, k) {
   if (k === "source") {
     if (/^\s*(\/\/|\/?\*)/.test(raw)) return "";
     return [...raw.matchAll(STRING)].map((m) => m[2]).filter((t) => /\s/.test(t)).join(" | ");
   }
-  if (/<(?:script|style)\b/i.test(raw)) return "";
-  return raw.replace(/`[^`]*`/g, "");
+  // an element left open (one that closes on a later line of a README) hides the rest of its line
+  return raw.replace(ELEMENT, " ").replace(/<(?:script|style)\b.*/i, "").replace(/`[^`]*`/g, "");
 }
 
 function wording(files, read) {
@@ -48,7 +51,9 @@ function wording(files, read) {
     const text = read(file);
     if (typeof text !== "string") continue;
     let fence = false;
-    text.split("\n").forEach((raw, i) => {
+    // in a page the element spans lines; its line breaks stay, so the line numbers hold
+    const shown = k === "html" ? text.replace(ELEMENT, (m) => m.replace(/[^\n]+/g, " ")) : text;
+    shown.split("\n").forEach((raw, i) => {
       if (k !== "source" && /^\s*(```|~~~)/.test(raw)) { fence = !fence; return; }
       if (fence) return;
       const m = prose(raw, k).match(WORDING);
