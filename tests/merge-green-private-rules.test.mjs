@@ -6,6 +6,7 @@ import { verdict, requiredChecks } from "../lib/merge-green.mjs";
 const refused = () => { throw Object.assign(new Error("Command failed"), { stderr: "gh: Upgrade to GitHub Pro or make this repository public to enable this feature. (HTTP 403)" }); };
 const at = "2027-01-02T11:58:00Z";
 const pr = {
+  headRefOid: "abc", pushes: [{ activity_type: "branch_creation", after: "abc", actor: { login: "flisk-gel[bot]" } }],
   createdAt: at, isDraft: false, labels: [], isCrossRepository: false, headRefName: "gel/batch", baseRefName: "main",
   reviewDecision: "", mergeable: "MERGEABLE", title: "chore(gel): batched changes (pin 6fbcb34)", files: [{ path: ".github/workflows/gel.yml" }],
   commits: [{ messageHeadline: "chore(gel): bump pin to 6fbcb34", committedDate: at, authors: [{ login: "flisk-gel[bot]" }] }],

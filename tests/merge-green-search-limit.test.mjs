@@ -20,6 +20,7 @@ if (a[0] === "search") {
   const head = a.includes("--head") ? a[a.indexOf("--head") + 1] : null;
   out(head === null ? [] : Object.entries(heads).filter(([, h]) => h.startsWith(head)).map(([n]) => ({ url: "https://github.com/o/app/pull/" + n, repository: { name: "app" } })));
 } else if (a[0] === "pr") out({ url: a[2], createdAt: at, isDraft: false, labels: [], isCrossRepository: false, headRefName: heads[a[2].split("/").pop()], headRefOid: "abc", baseRefName: "main", reviewDecision: "", mergeable: "MERGEABLE", commits: [{ committedDate: at }], state: "OPEN", author: { login: "gel" }, title: "t", body: "", files: [] });
+else if (a[1].includes("/activity?")) out([{ activity_type: "branch_creation", after: "abc", actor: { login: "flisk-gel[bot]" } }]);
 else if (a[1].includes("check-runs")) out({ total_count: 1, check_runs: [{ id: 1, name: "test", status: "completed", conclusion: "success", started_at: at }] });
 else if (a[1].includes("/status")) out({ statuses: [] });
 else out({ default_branch: "main", private: false, login: "gel", id: 1 });
