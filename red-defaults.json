@@ -1,5 +1,5 @@
 {
-  "at": "2026-12-24T21:55:45.288Z",
+  "at": "2026-12-24T22:16:16.593Z",
   "red": [
     {
       "repo": "flisk-sh/pages",
@@ -7,6 +7,22 @@
       "private": false,
       "failing": [
         "Check and publish"
+      ]
+    },
+    {
+      "repo": "flisk-sh/ship",
+      "branch": "main",
+      "private": false,
+      "failing": [
+        "deploy / Deploy"
+      ]
+    },
+    {
+      "repo": "flisk-sh/browser",
+      "branch": "initial",
+      "private": false,
+      "failing": [
+        "mac (cancelled)"
       ]
     },
     {
@@ -259,7 +275,9 @@
       "since": "2026-12-24T19:24:09.746Z",
       "failing": [
         "PR bot (cancelled)"
-      ]
+      ],
+      "fixedAt": "2026-12-24T22:16:16.593Z",
+      "pr": "https://github.com/flisk-sh/flisk-cli/pull/1295"
     },
     "flisk-sh/releases": {
       "since": "2026-12-24T01:35:40.911Z",
@@ -382,12 +400,10 @@
       "pr": "https://github.com/flisk-sh/control/pull/32"
     },
     "flisk-sh/browser": {
-      "since": "2026-12-23T01:50:43.521Z",
+      "since": "2026-12-24T22:16:16.593Z",
       "failing": [
         "mac (cancelled)"
-      ],
-      "fixedAt": "2026-12-23T23:29:31.972Z",
-      "pr": "https://github.com/flisk-sh/browser/pull/301"
+      ]
     },
     "flisk-sh/grow": {
       "since": "2026-12-24T19:24:09.746Z",
@@ -471,6 +487,12 @@
       "since": "2026-12-24T19:24:09.746Z",
       "failing": [
         "Trace group 31aa4aaea2aefede: learn /labs/<n>-salon-build unexpected, 1 events, first 2026-12-24T16:09Z, last 2026-12-24T16:09Z, commit 1fab351. Translate: step translate failed, a learner says. The lab's command is in flisk-sh/learn, content/labs."
+      ]
+    },
+    "flisk-sh/ship": {
+      "since": "2026-12-24T22:16:16.593Z",
+      "failing": [
+        "deploy / Deploy"
       ]
     }
   }
