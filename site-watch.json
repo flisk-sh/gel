@@ -1,5 +1,9 @@
 {
-  "at": "2026-12-23T23:28:16.644Z",
-  "checked": 122,
-  "repos": {}
+  "at": "2026-12-24T00:18:51.891Z",
+  "checked": 123,
+  "repos": {
+    "flisk-sh/skill-news": [
+      "Live site https://skills.flisk.si/: the front page has no Flisk header: add the script https://flisk.si/assets/bar.js to it, or write gel:no-site-chrome and the reason in the page"
+    ]
+  }
 }
