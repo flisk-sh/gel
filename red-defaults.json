@@ -1,6 +1,15 @@
 {
-  "at": "2026-12-24T09:31:30.069Z",
+  "at": "2026-12-24T10:32:45.974Z",
   "red": [
+    {
+      "repo": "flisk-sh/flisk.si",
+      "branch": "main",
+      "private": false,
+      "failing": [
+        "live",
+        "Live site https://skills.flisk.si/: the shared header shows no name on skills.flisk.si: add this site to _data/catalog.yml (an item, or bar.sites) with its name, icon and one sentence, see docs/adr/0003"
+      ]
+    },
     {
       "repo": "flisk-sh/flisk-cli",
       "branch": "main",
@@ -426,6 +435,7 @@
     "flisk-sh/flisk.si": {
       "since": "2026-12-24T07:28:20.243Z",
       "failing": [
+        "live",
         "Live site https://skills.flisk.si/: the shared header shows no name on skills.flisk.si: add this site to _data/catalog.yml (an item, or bar.sites) with its name, icon and one sentence, see docs/adr/0003"
       ]
     }
