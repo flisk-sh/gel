@@ -13,6 +13,7 @@ const at = "2027-01-02T11:58:00Z";
 const gel = [{ login: "flisk-gel[bot]", name: "flisk-gel[bot]" }];
 const commit = (messageHeadline, authors = gel) => ({ messageHeadline, committedDate: at, authors });
 const batchPr = (over = {}) => ({
+  headRefOid: "abc", pushes: [{ activity_type: "branch_creation", after: "abc", actor: { login: "flisk-gel[bot]" } }],
   createdAt: at, isDraft: false, labels: [], isCrossRepository: false, headRefName: "gel/batch", baseRefName: "main",
   reviewDecision: "", mergeable: "MERGEABLE", title: "chore(gel): batched changes (pin 6fbcb34)",
   files: [{ path: ".github/workflows/gel.yml" }, { path: "docs/gel.json" }],
@@ -59,6 +60,7 @@ test("ci-trim touching only gel.yml still waits: the rule follows the producers,
 test("a file outside GEL's own, a hand commit or another branch takes the normal path", () => {
   assert.equal(batchGelOnly(batchPr({ files: [{ path: "src/index.js" }] })), false);
   assert.equal(batchGelOnly(batchPr({ commits: [commit("chore(gel): bump pin to 6fbcb34"), commit("fix: by hand", [{ login: "someone", name: "someone" }])] })), false);
+  assert.equal(batchGelOnly(batchPr({ pushes: [{ ...batchPr().pushes[0], actor: { login: "someone" } }] })), false);
   assert.equal(batchGelOnly(batchPr({ headRefName: "gel/other" })), false);
   assert.equal(batchGelOnly(batchPr({ files: [] })), false);
   // the merge job's own retry commit does not count against it

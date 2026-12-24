@@ -45,7 +45,7 @@ test("two entries that would both read the root are left to a person", () => {
   assert.match(pointAtRoot(two, new Set(["/a"])), /^!/);
 });
 
-const pr = (over) => ({ title: "chore(deps): bump x from 1.0.0 to 1.0.1", author: { login: "app/dependabot" }, createdAt: "2026-12-22T00:00:00Z", baseRefName: "main", headRefName: "dependabot/x", mergeable: "MERGEABLE", commits: [], files: [{ path: "package.json" }], ...over });
+const pr = (over) => ({ title: "chore(deps): bump x from 1.0.0 to 1.0.1", author: { login: "app/dependabot" }, headRefOid: "abc", pushes: [{ activity_type: "branch_creation", after: "abc", actor: { login: "dependabot[bot]" } }], createdAt: "2026-12-22T00:00:00Z", baseRefName: "main", headRefName: "dependabot/x", mergeable: "MERGEABLE", commits: [], files: [{ path: "package.json" }], ...over });
 const ran = (name) => ({ name, status: "completed", conclusion: "success", completed_at: "2026-12-23T10:00:00Z", app: { slug: "github-actions" } });
 const judge = (over, names) => verdict({ pr: pr(over), repo: "r", base: "main", runs: names.map(ran), now: Date.parse("2026-12-23T12:00:00Z") }).verdict;
 

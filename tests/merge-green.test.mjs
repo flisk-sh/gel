@@ -44,7 +44,8 @@ test("gel and .github merge like any other repository", () => {
 });
 
 const dep = {
-  ...pr, author: { login: "app/dependabot" }, headRefName: "dependabot/npm/x", createdAt: "2026-12-01T00:00:00Z",
+  ...pr, headRefOid: "abc", pushes: [{ activity_type: "branch_creation", after: "abc", actor: { login: "dependabot[bot]" } }],
+  author: { login: "app/dependabot" }, headRefName: "dependabot/npm/x", createdAt: "2026-12-01T00:00:00Z",
   title: "chore(deps): bump x from 1.2.0 to 1.3.0", commits: [{ committedDate: "2027-01-01T00:00:00Z", authors: [{ login: "dependabot[bot]" }] }],
 };
 const tests = [run("test", "success", "completed", "2027-01-02T01:00:00Z")];
@@ -61,6 +62,13 @@ test("runtime majors, untested, hand-edited and pages updates stay", () => {
   assert.equal(bot({}, { runs: [run("codeql / Analyze", "success")] }), "skip");
   assert.equal(bot({}, { repo: "pages" }), "skip");
   assert.equal(bot({ commits: [{ committedDate: "2027-01-01T00:00:00Z", authors: [{ login: "x" }] }] }), "skip");
+});
+
+test("a Dependabot branch someone else pushed to stays, whoever its commits name; GEL's own pushes are fine", () => {
+  const record = (login) => [{ activity_type: "push", after: "abc", actor: { login } }, { ...dep.pushes[0], after: "old" }];
+  const commits = [...dep.commits, { committedDate: "2027-01-01T00:00:00Z", authors: [{ login: "", name: "GEL autofix" }] }];
+  assert.equal(bot({ commits, pushes: record("someone") }), "skip");
+  assert.equal(bot({ commits, pushes: record("flisk-gel[bot]") }), "merge");
 });
 
 test("week-old checks run again before a merge", () => {
