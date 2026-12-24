@@ -1,6 +1,22 @@
 {
-  "at": "2026-12-23T23:29:31.972Z",
+  "at": "2026-12-24T00:22:43.930Z",
   "red": [
+    {
+      "repo": "flisk-sh/flisk-docker-compose-example",
+      "branch": "master",
+      "private": false,
+      "failing": [
+        "🐳 Docker Compose project setup E2E"
+      ]
+    },
+    {
+      "repo": "flisk-sh/create-microservices",
+      "branch": "main",
+      "private": false,
+      "failing": [
+        "Test"
+      ]
+    },
     {
       "repo": "flisk-sh/learn",
       "branch": "main",
@@ -14,8 +30,23 @@
       "branch": "main",
       "private": false,
       "failing": [
-        "watch (cancelled)",
-        "selftest"
+        "watch (cancelled)"
+      ]
+    },
+    {
+      "repo": "flisk-sh/skill-news",
+      "branch": "main",
+      "private": false,
+      "failing": [
+        "Live site https://skills.flisk.si/: the front page has no Flisk header: add the script https://flisk.si/assets/bar.js to it, or write gel:no-site-chrome and the reason in the page"
+      ]
+    },
+    {
+      "repo": "flisk-sh/flisk-cli",
+      "branch": "main",
+      "private": false,
+      "failing": [
+        "PR bot (cancelled)"
       ]
     }
   ],
@@ -115,8 +146,7 @@
     "flisk-sh/gel": {
       "since": "2026-12-22T13:41:34.751Z",
       "failing": [
-        "watch (cancelled)",
-        "selftest"
+        "watch (cancelled)"
       ]
     },
     "flisk-sh/bot": {
@@ -234,12 +264,10 @@
       "pr": "https://github.com/flisk-sh/traces/pull/80"
     },
     "flisk-sh/flisk-cli": {
-      "since": "2026-12-23T20:23:23.077Z",
+      "since": "2026-12-24T00:22:43.930Z",
       "failing": [
         "PR bot (cancelled)"
-      ],
-      "fixedAt": "2026-12-23T23:29:31.972Z",
-      "pr": "https://github.com/flisk-sh/flisk-cli/pull/1226"
+      ]
     },
     "flisk-sh/releases": {
       "since": "2026-12-23T00:32:11.431Z",
@@ -408,6 +436,24 @@
       ],
       "fixedAt": "2026-12-23T23:29:31.972Z",
       "pr": "https://github.com/flisk-sh/sdd/pull/14"
+    },
+    "flisk-sh/flisk-docker-compose-example": {
+      "since": "2026-12-24T00:22:43.930Z",
+      "failing": [
+        "🐳 Docker Compose project setup E2E"
+      ]
+    },
+    "flisk-sh/create-microservices": {
+      "since": "2026-12-24T00:22:43.930Z",
+      "failing": [
+        "Test"
+      ]
+    },
+    "flisk-sh/skill-news": {
+      "since": "2026-12-24T00:22:43.930Z",
+      "failing": [
+        "Live site https://skills.flisk.si/: the front page has no Flisk header: add the script https://flisk.si/assets/bar.js to it, or write gel:no-site-chrome and the reason in the page"
+      ]
     }
   }
 }
