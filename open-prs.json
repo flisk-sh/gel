@@ -1,5 +1,5 @@
 {
-  "at": "2026-12-24T10:37:35.914Z",
+  "at": "2026-12-24T13:07:55.014Z",
   "repos": [
     {
       "repo": "flisk-sh/flisk-cli",
@@ -26,8 +26,8 @@
           ],
           "created": "2026-12-19",
           "ageDays": 5,
-          "ageHours": 121,
-          "state": "blocked",
+          "ageHours": 124,
+          "state": "unknown",
           "failing": [
             "📋 Summary",
             "⚡ Quick checks"
@@ -59,8 +59,8 @@
           ],
           "created": "2026-12-19",
           "ageDays": 5,
-          "ageHours": 121,
-          "state": "blocked",
+          "ageHours": 124,
+          "state": "unknown",
           "failing": [
             "📋 Summary",
             "⚡ Quick checks"
@@ -69,33 +69,6 @@
           "additions": 222,
           "deletions": 46,
           "maintainerCanModify": true,
-          "major": false,
-          "asked": null
-        },
-        {
-          "number": 1233,
-          "title": "build(deps): bump oven/bun from 1.4.5-alpine to 1.5.0-alpine in /runtime/engine/assets/docker/wake-gateway",
-          "kind": "dependabot",
-          "author": "dependabot[bot]",
-          "branch": "dependabot/docker/runtime/engine/assets/docker/wake-gateway/oven/bun-1.5.0-alpine",
-          "base": "main",
-          "draft": false,
-          "labels": [
-            "dependencies",
-            "docker"
-          ],
-          "created": "2026-12-24",
-          "ageDays": 0,
-          "ageHours": 4,
-          "state": "blocked",
-          "failing": [
-            "📋 Summary",
-            "🧰 Repo script checks"
-          ],
-          "files": 1,
-          "additions": 1,
-          "deletions": 1,
-          "maintainerCanModify": false,
           "major": false,
           "asked": null
         },
@@ -113,7 +86,7 @@
           ],
           "created": "2026-12-24",
           "ageDays": 0,
-          "ageHours": 4,
+          "ageHours": 7,
           "state": "blocked",
           "failing": [
             "📋 Summary",
@@ -140,7 +113,7 @@
           ],
           "created": "2026-12-24",
           "ageDays": 0,
-          "ageHours": 4,
+          "ageHours": 7,
           "state": "blocked",
           "failing": [
             "📋 Summary",
@@ -168,7 +141,7 @@
           ],
           "created": "2026-12-24",
           "ageDays": 0,
-          "ageHours": 4,
+          "ageHours": 7,
           "state": "blocked",
           "failing": [
             "📋 Summary",
@@ -179,67 +152,6 @@
           "deletions": 1,
           "maintainerCanModify": false,
           "major": true,
-          "asked": null
-        },
-        {
-          "number": 1243,
-          "title": "fix(security): change the code behind code-scanning alert #19",
-          "kind": "gel",
-          "author": "flisk-gel[bot]",
-          "branch": "gel/fix-alert-js-incomplete-sanitization",
-          "base": "main",
-          "draft": false,
-          "labels": [],
-          "created": "2026-12-24",
-          "ageDays": 0,
-          "ageHours": 3,
-          "state": "blocked",
-          "failing": [
-            "📋 Summary",
-            "📦 Package Smoke Test",
-            "🛡️ Lint, typecheck, fuzz and schema",
-            "📦 Pack CLI and published package smoke test"
-          ],
-          "files": 1,
-          "additions": 1,
-          "deletions": 1,
-          "maintainerCanModify": false,
-          "major": false,
-          "asked": null
-        },
-        {
-          "number": 1245,
-          "title": "fix(traefik): keep unshared backend hosts on every path (#1203)",
-          "kind": "contributor",
-          "author": "draarivpatel-ui",
-          "branch": "fix/1203-traefik-host",
-          "base": "main",
-          "draft": false,
-          "labels": [
-            "documentation",
-            "release-input",
-            "area: cli",
-            "area: infrastructure",
-            "area: engine",
-            "area: tests",
-            "tech: typescript",
-            "tech: bun",
-            "tech: vitest",
-            "tech: docker",
-            "tech: tilt",
-            "tech: starlark",
-            "tech: traefik"
-          ],
-          "created": "2026-12-24",
-          "ageDays": 0,
-          "ageHours": 1,
-          "state": "blocked",
-          "failing": [],
-          "files": 5,
-          "additions": 104,
-          "deletions": 14,
-          "maintainerCanModify": true,
-          "major": false,
           "asked": null
         },
         {
@@ -260,7 +172,7 @@
           ],
           "created": "2026-12-24",
           "ageDays": 0,
-          "ageHours": 0,
+          "ageHours": 2,
           "state": "blocked",
           "failing": [],
           "files": 2,
@@ -288,8 +200,8 @@
           ],
           "created": "2026-12-24",
           "ageDays": 0,
-          "ageHours": 0,
-          "state": "blocked",
+          "ageHours": 2,
+          "state": "unknown",
           "failing": [],
           "files": 2,
           "additions": 151,
@@ -316,11 +228,39 @@
           ],
           "created": "2026-12-24",
           "ageDays": 0,
-          "ageHours": 0,
+          "ageHours": 2,
           "state": "blocked",
           "failing": [],
           "files": 3,
           "additions": 41,
+          "deletions": 6,
+          "maintainerCanModify": true,
+          "major": false,
+          "asked": null
+        },
+        {
+          "number": 1249,
+          "title": "fix(mcp-check): suggest flisk up on ENOTFOUND for named resources",
+          "kind": "contributor",
+          "author": "CodedStars-hub",
+          "branch": "fix/1212-mcp-check-enotfound-hint",
+          "base": "main",
+          "draft": false,
+          "labels": [
+            "release-input",
+            "area: cli",
+            "area: tests",
+            "tech: typescript",
+            "tech: bun",
+            "tech: vitest"
+          ],
+          "created": "2026-12-24",
+          "ageDays": 0,
+          "ageHours": 2,
+          "state": "blocked",
+          "failing": [],
+          "files": 2,
+          "additions": 47,
           "deletions": 6,
           "maintainerCanModify": true,
           "major": false,
@@ -343,7 +283,7 @@
           "labels": [],
           "created": "2026-12-23",
           "ageDays": 0,
-          "ageHours": 10,
+          "ageHours": 13,
           "state": "blocked",
           "failing": [
             "Test"
@@ -366,7 +306,7 @@
           "labels": [],
           "created": "2026-12-24",
           "ageDays": 0,
-          "ageHours": 3,
+          "ageHours": 5,
           "state": "blocked",
           "failing": [
             "gel / GEL guards",
@@ -396,7 +336,7 @@
           "labels": [],
           "created": "2026-12-24",
           "ageDays": 0,
-          "ageHours": 1,
+          "ageHours": 3,
           "state": "clean",
           "failing": [],
           "files": 4,
@@ -404,38 +344,6 @@
           "deletions": 6,
           "maintainerCanModify": true,
           "major": false,
-          "asked": null
-        }
-      ]
-    },
-    {
-      "repo": "flisk-sh/flisk-thor-storefront",
-      "branch": "main",
-      "prs": [
-        {
-          "number": 74,
-          "title": "chore(deps): bump graphql from 16.14.2 to 17.1.0",
-          "kind": "dependabot",
-          "author": "dependabot[bot]",
-          "branch": "dependabot/bun/graphql-17.1.0",
-          "base": "main",
-          "draft": false,
-          "labels": [
-            "dependencies",
-            "javascript"
-          ],
-          "created": "2026-12-24",
-          "ageDays": 0,
-          "ageHours": 2,
-          "state": "unstable",
-          "failing": [
-            "check"
-          ],
-          "files": 3,
-          "additions": 13,
-          "deletions": 5,
-          "maintainerCanModify": false,
-          "major": true,
           "asked": null
         }
       ]
@@ -455,44 +363,13 @@
           "labels": [],
           "created": "2026-12-24",
           "ageDays": 0,
-          "ageHours": 1,
+          "ageHours": 3,
           "state": "clean",
           "failing": [],
           "files": 2,
           "additions": 16,
           "deletions": 4,
           "maintainerCanModify": true,
-          "major": false,
-          "asked": null
-        }
-      ]
-    },
-    {
-      "repo": "flisk-sh/learn",
-      "branch": "main",
-      "prs": [
-        {
-          "number": 180,
-          "title": "feat(courses): your first client, a five-day project on Flisk Platform, and a course for business owners",
-          "kind": "own",
-          "author": "odykyi",
-          "branch": "claude/learn-build-platform-course-5e8d13",
-          "base": "main",
-          "draft": false,
-          "labels": [],
-          "created": "2026-12-24",
-          "ageDays": 0,
-          "ageHours": 9,
-          "state": "blocked",
-          "failing": [
-            "SonarCloud",
-            "SonarCloud Code Analysis",
-            "gel / GEL guards"
-          ],
-          "files": 41,
-          "additions": 1132,
-          "deletions": 18,
-          "maintainerCanModify": false,
           "major": false,
           "asked": null
         }
@@ -513,7 +390,7 @@
           "labels": [],
           "created": "2026-12-24",
           "ageDays": 0,
-          "ageHours": 2,
+          "ageHours": 4,
           "state": "clean",
           "failing": [],
           "files": 2,
@@ -540,7 +417,7 @@
           "labels": [],
           "created": "2026-12-24",
           "ageDays": 0,
-          "ageHours": 9,
+          "ageHours": 11,
           "state": "unstable",
           "failing": [
             "SonarCloud Code Analysis"
