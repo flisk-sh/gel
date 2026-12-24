@@ -1,5 +1,5 @@
 {
-  "at": "2026-12-24T03:54:00.963Z",
+  "at": "2026-12-24T07:00:24.082Z",
   "repos": [
     {
       "repo": "flisk-sh/flisk-cli",
@@ -26,8 +26,8 @@
           ],
           "created": "2026-12-19",
           "ageDays": 4,
-          "ageHours": 115,
-          "state": "blocked",
+          "ageHours": 118,
+          "state": "unknown",
           "failing": [
             "📋 Summary",
             "⚡ Quick checks"
@@ -59,8 +59,8 @@
           ],
           "created": "2026-12-19",
           "ageDays": 4,
-          "ageHours": 115,
-          "state": "blocked",
+          "ageHours": 118,
+          "state": "unknown",
           "failing": [
             "📋 Summary",
             "⚡ Quick checks"
@@ -69,35 +69,6 @@
           "additions": 222,
           "deletions": 46,
           "maintainerCanModify": true,
-          "major": false,
-          "asked": null
-        }
-      ]
-    },
-    {
-      "repo": "flisk-sh/readme-score",
-      "branch": "main",
-      "prs": [
-        {
-          "number": 177,
-          "title": "fix(sonar): 8 mechanical fixes in 5 files (GEL)",
-          "kind": "gel",
-          "author": "flisk-gel[bot]",
-          "branch": "gel/fix-sonar-patterns",
-          "base": "main",
-          "draft": false,
-          "labels": [],
-          "created": "2026-12-23",
-          "ageDays": 0,
-          "ageHours": 4,
-          "state": "unstable",
-          "failing": [
-            "SonarCloud Code Analysis"
-          ],
-          "files": 5,
-          "additions": 24,
-          "deletions": 8,
-          "maintainerCanModify": false,
           "major": false,
           "asked": null
         }
@@ -121,7 +92,7 @@
           ],
           "created": "2026-12-24",
           "ageDays": 0,
-          "ageHours": 2,
+          "ageHours": 6,
           "state": "unstable",
           "failing": [
             "test"
@@ -153,7 +124,7 @@
           ],
           "created": "2026-12-23",
           "ageDays": 0,
-          "ageHours": 4,
+          "ageHours": 7,
           "state": "unstable",
           "failing": [
             "Mac app compiles",
@@ -185,7 +156,7 @@
           "labels": [],
           "created": "2026-12-23",
           "ageDays": 0,
-          "ageHours": 4,
+          "ageHours": 7,
           "state": "blocked",
           "failing": [
             "Test"
@@ -214,7 +185,7 @@
           "labels": [],
           "created": "2026-12-24",
           "ageDays": 0,
-          "ageHours": 2,
+          "ageHours": 5,
           "state": "unstable",
           "failing": [
             "SonarCloud Code Analysis"
