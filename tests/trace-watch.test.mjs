@@ -237,7 +237,8 @@ test("the job asks GitHub for a token for Traces only, and sends it to Traces on
   assert.equal(groups[0].id, ID);
   assert.deepEqual(w.calls, [
     ["https://run.example/token?api-version=2.0&audience=https%3A%2F%2Ftraces.flisk.si", "Bearer ask-me", "error"],
-    ["https://traces.flisk.si/api/groups?days=14", "Bearer job.token.sig", "error"],
+    ["https://traces.flisk.si/api/groups?days=14&kind=error", "Bearer job.token.sig", "error"],
+    ["https://traces.flisk.si/api/groups?days=14&kind=unexpected", "Bearer job.token.sig", "error"],
   ]);
 });
 
@@ -328,4 +329,34 @@ test("a settled group stays settled while its error is not seen again, and comes
     assert.equal((await run(seen(1), was)).repos["flisk-sh/chat"].length, 1, "seen again: listed again");
   }
   assert.equal((await run(seen(20), { ...done, how: "marked" })).repos["flisk-sh/chat"].length, 1, "a person opened it again in Traces");
+});
+
+test("groups that Traces did not send are said out loud, not lost in silence", async () => {
+  const w = web(() => Response.json({ days: 14, total: 3, groups: [group()] }));
+  assert.equal((await readGroups({ env: JOB, fetcher: w.fetcher })).cut, 4, "2 of each kind");
+  const log = [];
+  await run({ argv: [], env: {}, read: async () => ({ groups: [], cut: 4 }), io: fake().io, log: (l) => log.push(l), now: NOW });
+  assert.match(log.join("\n"), /::warning::Traces has 4 more groups/);
+});
+
+test("a group stays on the list for two looks of the fixer, also when its error is already quiet", async () => {
+  const quiet = group({ last_seen: ago(20), first_seen: ago(40), commits: [{ sha: null, count: 3, first: ago(40), last: ago(20) }], count: 3 });
+  const io = fake({ mergedSince: async () => true }).io;
+  const first = (await plan({ groups: [quiet], previous: {}, now: NOW, io })).out;
+  const at = (h, previous) => plan({ groups: [quiet], previous, now: NOW + h * 3_600_000, io }).then((r) => r.out);
+  const second = await at(6, first.groups);
+  assert.equal(second.repos["flisk-sh/chat"].length, 1, "six hours later it is still there");
+  const third = await at(12, second.groups);
+  assert.deepEqual([third.repos, third.groups[ID].status], [{}, "done"]);
+});
+
+test("a mark in Traces counts whatever the group was before, so a group opened again is listed", async () => {
+  const old = { repo: "flisk-sh/chat", since: ago(40), last: ago(20), doneAt: ago(6) };
+  const seen = { last_seen: ago(20), first_seen: ago(40), commits: [{ sha: null, count: 3, first: ago(40), last: ago(20) }], count: 3 };
+  for (const was of [{ ...old, status: "quiet" }, { ...old, status: "done", how: "stopped after a merge" }, { ...old, status: "fixing" }]) {
+    const marked = (await plan({ groups: [group({ ...seen, state: "ignored" })], previous: { [ID]: was }, now: NOW, io: fake().io })).out;
+    assert.equal(marked.groups[ID].how, "marked");
+    const again = (await plan({ groups: [group(seen)], previous: marked.groups, now: NOW, io: fake().io })).out;
+    assert.equal(again.repos["flisk-sh/chat"].length, 1, was.status);
+  }
 });
