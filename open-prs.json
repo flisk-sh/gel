@@ -1,5 +1,5 @@
 {
-  "at": "2026-12-24T01:00:54.697Z",
+  "at": "2026-12-24T01:37:34.800Z",
   "repos": [
     {
       "repo": "flisk-sh/flisk-cli",
@@ -75,27 +75,29 @@
       ]
     },
     {
-      "repo": "flisk-sh/flisk-import",
+      "repo": "flisk-sh/readme-score",
       "branch": "main",
       "prs": [
         {
-          "number": 123,
-          "title": "fix: default ports for well-known cache, broker, search and object-store images",
-          "kind": "contributor",
-          "author": "jeetsghosh09",
-          "branch": "fix/image-default-ports",
+          "number": 177,
+          "title": "fix(sonar): 8 mechanical fixes in 5 files (GEL)",
+          "kind": "gel",
+          "author": "flisk-gel[bot]",
+          "branch": "gel/fix-sonar-patterns",
           "base": "main",
           "draft": false,
           "labels": [],
-          "created": "2026-12-01",
-          "ageDays": 23,
-          "ageHours": 552,
+          "created": "2026-12-23",
+          "ageDays": 0,
+          "ageHours": 2,
           "state": "unstable",
-          "failing": [],
-          "files": 6,
-          "additions": 119,
-          "deletions": 19,
-          "maintainerCanModify": true,
+          "failing": [
+            "SonarCloud Code Analysis"
+          ],
+          "files": 5,
+          "additions": 24,
+          "deletions": 8,
+          "maintainerCanModify": false,
           "major": false,
           "asked": null
         }
@@ -122,6 +124,7 @@
           "ageHours": 2,
           "state": "unstable",
           "failing": [
+            "Mac app compiles",
             "Board",
             "Check",
             "Web"
