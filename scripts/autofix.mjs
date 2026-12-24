@@ -15,7 +15,7 @@ import { appendFileSync, mkdtempSync, readFileSync } from "node:fs";
 import { tmpdir } from "node:os";
 import { join, dirname } from "node:path";
 import { fileURLToPath } from "node:url";
-import { LANDED_FIXERS, PERSON } from "../lib/merge-green.mjs";
+import { GEL_PUSHERS, LANDED_FIXERS, PERSON, pushedOnlyBy, pushesPath, UNPROVEN } from "../lib/merge-green.mjs";
 import { isPaused, budget } from "../lib/brakes.mjs";
 import { SANDBOXES as SKIP } from "../lib/sandbox.mjs";
 import { findingCounts, stuckReasons, stuckTitle, stuckRepos, revertTitle, findIssue, raise, resolve } from "../lib/stuck.mjs";
@@ -166,12 +166,14 @@ const mergeGreen = (url) => {
   if (changesRequested(v) || v.mergeStateStatus !== "CLEAN" || !(v.statusCheckRollup ?? []).every(ok)) return false;
   // a job that waits on another has no check yet: the PR looks green while its workflow still runs (flisk-sh/gel#303)
   if (runsGoing(url, v.headRefOid)) return false;
+  // a branch somebody else pushed to is a person's to merge (docs/adr/0014)
+  if (!pushedOnlyBy({ ...v, pushes: JSON.parse(sh("gh", ["api", pushesPath(repoOf(url), BRANCH)])) }, GEL_PUSHERS)) { log(`  not merged: ${UNPROVEN}`); return false; }
   sh("gh", ["pr", "merge", url, "--squash", "--delete-branch", "--match-head-commit", v.headRefOid]);
   return true;
 };
+const repoOf = (url) => new URL(url).pathname.split("/").slice(1, 3).join("/");
 const runsGoing = (url, sha) => {
-  const repo = new URL(url).pathname.split("/").slice(1, 3).join("/");
-  return (JSON.parse(sh("gh", ["api", `repos/${repo}/actions/runs?head_sha=${sha}&per_page=100`])).workflow_runs ?? []).some((r) => r.status !== "completed");
+  return (JSON.parse(sh("gh", ["api", `repos/${repoOf(url)}/actions/runs?head_sha=${sha}&per_page=100`])).workflow_runs ?? []).some((r) => r.status !== "completed");
 };
 const mergeWhenGreen = (url) => {
   try {

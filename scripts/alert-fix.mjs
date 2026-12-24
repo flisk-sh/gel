@@ -8,6 +8,7 @@ import { appendFileSync } from "node:fs";
 import { budget, isPaused } from "../lib/brakes.mjs";
 import { CO_AUTHOR } from "../lib/credit.mjs";
 import { editsFlagged, fixable, groups, holdMerge, isAlertBranch, overview, refusal, refuse, rejectedFix, scannedClean, sharedSource, turnedDown } from "../lib/fix-alerts.mjs";
+import { pushesPath } from "../lib/merge-green.mjs";
 import { readinessLines } from "../lib/pr-body.mjs";
 import { SANDBOXES } from "../lib/sandbox.mjs";
 
@@ -137,6 +138,7 @@ while (!dry && waiting.size) {
     const { url } = open.get(`${g.repo} ${g.branch}`);
     try {
       const pr = json("pr", "view", url, "--json", FIELDS);
+      pr.pushes = json("api", pushesPath(g.repo, pr.headRefName));
       const running = json("api", `repos/${g.repo}/actions/runs?head_sha=${pr.headRefOid}&per_page=100`).workflow_runs.some((r) => r.status !== "completed");
       const hold = holdMerge(pr, { running, fixed: !running && confirmed(g, pr) });
       waiting.set(g, hold);
