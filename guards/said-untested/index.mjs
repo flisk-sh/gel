@@ -15,12 +15,17 @@ const TRACKED = /\btracked in\s+(?:[\w.-]+\/[\w.-]+)?#\d+|\btracked in\s+\[?http
 
 /** The lines of a description in which the author says that something was not tried. Code, quotes and comments are left out. */
 export function admissions(text) {
-  const plain = String(text ?? "").replace(/<!--[\s\S]*?-->/g, "").replace(/^(`{3,}|~{3,})[\s\S]*?^\1/gm, "");
   const out = [];
-  for (const raw of plain.split(/\r?\n/)) {
-    if (/^\s*>/.test(raw)) continue;
-    const box = /^\s*[-*+]\s*\[( |x|X)\]\s*(.*)$/.exec(raw);
-    const line = (box ? box[2] : raw.replace(/^\s*(?:[-*+]|\d+\.)\s+/, "").replace(/^#+\s+/, "")).trim();
+  let fence = "", comment = false;
+  for (const raw of String(text ?? "").split(/\r?\n/)) {
+    const start = raw.trimStart();
+    if (comment || start.startsWith("<!--")) { comment = !raw.includes("-->"); continue; }
+    const mark = ["```", "~~~"].find((m) => start.startsWith(m));
+    if (fence) { if (mark === fence) fence = ""; continue; }
+    if (mark) { fence = mark; continue; }
+    if (start.startsWith(">")) continue;
+    const box = /^[-*+] {1,4}\[([ xX])\](.*)$/.exec(start);
+    const line = (box ? box[2] : start.replace(/^(?:[-*+]|\d{1,3}\.|#{1,6}) /, "")).trim();
     if (box && box[1] !== " ") continue; // a ticked box says it was done
     if (box ? SAYS.test(line) : LEADS.test(line)) out.push(line);
   }

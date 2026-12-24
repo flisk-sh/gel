@@ -10,7 +10,8 @@ test("the descriptions of flisk-sh/learn#192, #193 and #194 are read as admissio
 });
 test("a long list does not slow the guard down, and a missing description is fine", () => {
   const t0 = Date.now();
-  admissions(`${"- [ ] not ".repeat(20000)}\n${"not yet ".repeat(20000)}`);
+  for (const part of ["- [ ] not ", "not yet ", "<!--", "```\n", " ", "- [ ]", "tracked in "]) admissions(part.repeat(20000));
+  run({ ctx: { claim: `- [ ] not tested ${"tracked in a/".repeat(20000)}` }, changes: [{ status: "M", file: "src/a.js" }] });
   assert.ok(Date.now() - t0 < 1000);
   assert.deepEqual(admissions(null), []);
 });
