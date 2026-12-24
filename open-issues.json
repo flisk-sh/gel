@@ -1,5 +1,5 @@
 {
-  "at": "2026-12-24T15:55:28.390Z",
+  "at": "2026-12-24T18:53:58.135Z",
   "repos": [
     {
       "repo": "flisk-sh/code",
@@ -678,7 +678,7 @@
     {
       "repo": "flisk-sh/flisk-cli",
       "branch": "main",
-      "open": 164,
+      "open": 161,
       "taken": 0,
       "hunts": [
         {
@@ -1511,95 +1511,10 @@
     {
       "repo": "flisk-sh/gel",
       "branch": "main",
-      "open": 38,
+      "open": 34,
       "taken": 0,
       "hunts": [],
       "queue": [
-        {
-          "number": 589,
-          "title": "main is red: the job register names a workflow that another pull request deleted",
-          "labels": [
-            "bug",
-            "good first issue",
-            "github-actions",
-            "ci-cd",
-            "reliability",
-            "difficulty: easy",
-            "testing",
-            "unit-tests",
-            "has-repro",
-            "priority: P1",
-            "ready-for-agent",
-            "root-cause-known",
-            "main-red",
-            "ci-failure",
-            "race-condition",
-            "status-page",
-            "area: status-page",
-            "area: merge-job",
-            "state: failing",
-            "agent-safe"
-          ],
-          "priority": 1,
-          "author": "odykyi",
-          "created": "2026-12-23"
-        },
-        {
-          "number": 590,
-          "title": "fix-report fails: status.md cannot be written, so the status page is not online",
-          "labels": [
-            "bug",
-            "github-actions",
-            "reliability",
-            "difficulty: easy",
-            "automation",
-            "javascript",
-            "node",
-            "has-repro",
-            "priority: P1",
-            "ready-for-agent",
-            "root-cause-known",
-            "ci-failure",
-            "blocked",
-            "visibility",
-            "status-page",
-            "area: status-page",
-            "state: failing",
-            "agent-safe"
-          ],
-          "priority": 1,
-          "author": "odykyi",
-          "created": "2026-12-23"
-        },
-        {
-          "number": 595,
-          "title": "sonar-patterns only scans flisk-cli: all 239 open findings are in 34 repositories it never looks at",
-          "labels": [
-            "bug",
-            "github-actions",
-            "yaml",
-            "shell",
-            "difficulty: easy",
-            "automation",
-            "javascript",
-            "low-effort",
-            "has-repro",
-            "priority: P1",
-            "ready-for-agent",
-            "root-cause-known",
-            "cross-repo",
-            "status-page",
-            "area: autofix",
-            "area: code-quality",
-            "fixer: sonar-patterns",
-            "state: stopped",
-            "sonarcloud",
-            "agent-safe"
-          ],
-          "priority": 1,
-          "author": "odykyi",
-          "created": "2026-12-23"
-        },
         {
           "number": 598,
           "title": "Tracking: everything the GEL status page showed as broken, stuck or stopped (2026-12-23)",
@@ -1621,31 +1536,6 @@
             "area: status-page"
           ],
           "priority": 1,
-          "author": "odykyi",
-          "created": "2026-12-23"
-        },
-        {
-          "number": 591,
-          "title": "Morning list: the only run on main failed, because GitHub search returned half of the pull requests",
-          "labels": [
-            "bug",
-            "github-actions",
-            "reliability",
-            "difficulty: easy",
-            "automation",
-            "javascript",
-            "has-repro",
-            "priority: P2",
-            "ready-for-agent",
-            "root-cause-known",
-            "ci-failure",
-            "visibility",
-            "status-page",
-            "area: morning-list",
-            "state: failing",
-            "agent-safe"
-          ],
-          "priority": 2,
           "author": "odykyi",
           "created": "2026-12-23"
         },
@@ -1901,6 +1791,38 @@
         {
           "number": 481,
           "title": "GEL workflow startup failure in flisk-sh/flisk-import",
+          "labels": [],
+          "priority": 5,
+          "author": "github-actions[bot]",
+          "created": "2026-12-22"
+        },
+        {
+          "number": 482,
+          "title": "GEL workflow startup failure in flisk-sh/cilytics",
+          "labels": [],
+          "priority": 5,
+          "author": "github-actions[bot]",
+          "created": "2026-12-22"
+        },
+        {
+          "number": 483,
+          "title": "GEL workflow startup failure in flisk-sh/live-preview",
+          "labels": [],
+          "priority": 5,
+          "author": "github-actions[bot]",
+          "created": "2026-12-22"
+        },
+        {
+          "number": 484,
+          "title": "GEL workflow startup failure in flisk-sh/readme-score",
+          "labels": [],
+          "priority": 5,
+          "author": "github-actions[bot]",
+          "created": "2026-12-22"
+        },
+        {
+          "number": 485,
+          "title": "GEL workflow startup failure in flisk-sh/helpdock",
           "labels": [],
           "priority": 5,
           "author": "github-actions[bot]",
@@ -2391,6 +2313,262 @@
       ]
     },
     {
+      "repo": "flisk-sh/flisk-inference",
+      "branch": "main",
+      "open": 17,
+      "taken": 0,
+      "hunts": [],
+      "queue": [
+        {
+          "number": 40,
+          "title": "chore(repo): flisk-sh/flisk-inference has no GitHub topics, so it cannot be found in search",
+          "labels": [
+            "documentation",
+            "enhancement",
+            "good first issue",
+            "help wanted",
+            "developer-experience",
+            "difficulty: easy",
+            "priority: P3",
+            "tests",
+            "chore",
+            "json-output",
+            "cli",
+            "starters",
+            "area: runtime",
+            "hygiene",
+            "automation",
+            "agents",
+            "consistency",
+            "dependencies"
+          ],
+          "priority": 3,
+          "author": "odykyi",
+          "created": "2026-11-15"
+        },
+        {
+          "number": 41,
+          "title": "fix(page): inference.flisk.si answers an unknown page with bare JSON error not found instead of an HTML 404 page",
+          "labels": [
+            "documentation",
+            "enhancement",
+            "good first issue",
+            "help wanted",
+            "developer-experience",
+            "difficulty: easy",
+            "priority: P3",
+            "tests",
+            "chore",
+            "json-output",
+            "cli",
+            "starters",
+            "area: runtime",
+            "hygiene",
+            "automation",
+            "agents",
+            "consistency",
+            "dependencies"
+          ],
+          "priority": 3,
+          "author": "odykyi",
+          "created": "2026-11-15"
+        },
+        {
+          "number": 43,
+          "title": "fix(security): inference.flisk.si sends no X-Frame-Options or frame-ancestors, so the page can be framed (clickjacking)",
+          "labels": [
+            "documentation",
+            "enhancement",
+            "good first issue",
+            "help wanted",
+            "developer-experience",
+            "difficulty: easy",
+            "priority: P3",
+            "tests",
+            "chore",
+            "json-output",
+            "cli",
+            "starters",
+            "area: runtime",
+            "hygiene",
+            "automation",
+            "agents",
+            "consistency",
+            "dependencies"
+          ],
+          "priority": 3,
+          "author": "odykyi",
+          "created": "2026-11-15"
+        },
+        {
+          "number": 45,
+          "title": "ci(deps): no dependabot.yml, so outdated or vulnerable dependencies are never flagged",
+          "labels": [
+            "documentation",
+            "enhancement",
+            "good first issue",
+            "help wanted",
+            "developer-experience",
+            "difficulty: easy",
+            "priority: P3",
+            "tests",
+            "chore",
+            "json-output",
+            "cli",
+            "starters",
+            "area: runtime",
+            "hygiene",
+            "automation",
+            "agents",
+            "consistency",
+            "dependencies"
+          ],
+          "priority": 3,
+          "author": "odykyi",
+          "created": "2026-11-15"
+        },
+        {
+          "number": 46,
+          "title": "chore(repo): automatically delete head branches is off, so merged branches pile up",
+          "labels": [
+            "documentation",
+            "enhancement",
+            "good first issue",
+            "help wanted",
+            "developer-experience",
+            "difficulty: easy",
+            "priority: P3",
+            "tests",
+            "chore",
+            "json-output",
+            "cli",
+            "starters",
+            "area: runtime",
+            "hygiene",
+            "automation",
+            "agents",
+            "consistency",
+            "dependencies"
+          ],
+          "priority": 3,
+          "author": "odykyi",
+          "created": "2026-11-15"
+        },
+        {
+          "number": 33,
+          "title": "perf(api): every /v1 request reads all users, keys and 30 days of usage from D1 (+45 ms median over /health)",
+          "labels": [
+            "enhancement",
+            "good first issue",
+            "help wanted",
+            "performance",
+            "typescript",
+            "javascript",
+            "area: api",
+            "area: database",
+            "tech: cloudflare-workers",
+            "tech: d1",
+            "tech: sqlite",
+            "difficulty: medium",
+            "rank: 6 kyu",
+            "latency",
+            "cost",
+            "quality",
+            "benchmark",
+            "developer-experience"
+          ],
+          "priority": 5,
+          "author": "odykyi",
+          "created": "2026-11-14"
+        },
+        {
+          "number": 132,
+          "title": "Add OmniRoute as an upstream provider",
+          "labels": [],
+          "priority": 5,
+          "author": "odykyi",
+          "created": "2026-12-02"
+        },
+        {
+          "number": 149,
+          "title": "deploy: owner adds CLOUDFLARE_API_TOKEN and CLOUDFLARE_ACCOUNT_ID repo secrets",
+          "labels": [
+            "chore",
+            "github_actions"
+          ],
+          "priority": 5,
+          "author": "odykyi",
+          "created": "2026-12-06"
+        },
+        {
+          "number": 150,
+          "title": "deploy: run Deploy on main, apply D1 migrations 0004-0008, smoke check",
+          "labels": [
+            "chore",
+            "github_actions"
+          ],
+          "priority": 5,
+          "author": "odykyi",
+          "created": "2026-12-06"
+        },
+        {
+          "number": 151,
+          "title": "test: verify the five Workers AI features against the live binding",
+          "labels": [
+            "documentation",
+            "enhancement"
+          ],
+          "priority": 5,
+          "author": "odykyi",
+          "created": "2026-12-06"
+        },
+        {
+          "number": 152,
+          "title": "decide: Workers AI caps and budget for the new features",
+          "labels": [
+            "chore"
+          ],
+          "priority": 5,
+          "author": "odykyi",
+          "created": "2026-12-06"
+        },
+        {
+          "number": 153,
+          "title": "fix(gel): GEL fails on main, and five findings from PR 148",
+          "labels": [
+            "bug",
+            "github_actions"
+          ],
+          "priority": 5,
+          "author": "odykyi",
+          "created": "2026-12-06"
+        },
+        {
+          "number": 169,
+          "title": "fix(status): /api/status always says ok because the Workers AI probe is never called",
+          "labels": [
+            "bug",
+            "good first issue",
+            "tech: cloudflare-workers",
+            "difficulty: easy",
+            "backend",
+            "area: portal"
+          ],
+          "priority": 5,
+          "author": "odykyi",
+          "created": "2026-12-08"
+        },
+        {
+          "number": 235,
+          "title": "Guest: a request for flisk-wolf-chat says that flisk-wolf-agent answered",
+          "labels": [],
+          "priority": 5,
+          "author": "odykyi",
+          "created": "2026-12-24"
+        }
+      ]
+    },
+    {
       "repo": "flisk-sh/learn",
       "branch": "main",
       "open": 15,
@@ -2774,254 +2952,6 @@
           "priority": 3,
           "author": "odykyi",
           "created": "2026-11-15"
-        }
-      ]
-    },
-    {
-      "repo": "flisk-sh/flisk-inference",
-      "branch": "main",
-      "open": 16,
-      "taken": 0,
-      "hunts": [],
-      "queue": [
-        {
-          "number": 40,
-          "title": "chore(repo): flisk-sh/flisk-inference has no GitHub topics, so it cannot be found in search",
-          "labels": [
-            "documentation",
-            "enhancement",
-            "good first issue",
-            "help wanted",
-            "developer-experience",
-            "difficulty: easy",
-            "priority: P3",
-            "tests",
-            "chore",
-            "json-output",
-            "cli",
-            "starters",
-            "area: runtime",
-            "hygiene",
-            "automation",
-            "agents",
-            "consistency",
-            "dependencies"
-          ],
-          "priority": 3,
-          "author": "odykyi",
-          "created": "2026-11-15"
-        },
-        {
-          "number": 41,
-          "title": "fix(page): inference.flisk.si answers an unknown page with bare JSON error not found instead of an HTML 404 page",
-          "labels": [
-            "documentation",
-            "enhancement",
-            "good first issue",
-            "help wanted",
-            "developer-experience",
-            "difficulty: easy",
-            "priority: P3",
-            "tests",
-            "chore",
-            "json-output",
-            "cli",
-            "starters",
-            "area: runtime",
-            "hygiene",
-            "automation",
-            "agents",
-            "consistency",
-            "dependencies"
-          ],
-          "priority": 3,
-          "author": "odykyi",
-          "created": "2026-11-15"
-        },
-        {
-          "number": 43,
-          "title": "fix(security): inference.flisk.si sends no X-Frame-Options or frame-ancestors, so the page can be framed (clickjacking)",
-          "labels": [
-            "documentation",
-            "enhancement",
-            "good first issue",
-            "help wanted",
-            "developer-experience",
-            "difficulty: easy",
-            "priority: P3",
-            "tests",
-            "chore",
-            "json-output",
-            "cli",
-            "starters",
-            "area: runtime",
-            "hygiene",
-            "automation",
-            "agents",
-            "consistency",
-            "dependencies"
-          ],
-          "priority": 3,
-          "author": "odykyi",
-          "created": "2026-11-15"
-        },
-        {
-          "number": 45,
-          "title": "ci(deps): no dependabot.yml, so outdated or vulnerable dependencies are never flagged",
-          "labels": [
-            "documentation",
-            "enhancement",
-            "good first issue",
-            "help wanted",
-            "developer-experience",
-            "difficulty: easy",
-            "priority: P3",
-            "tests",
-            "chore",
-            "json-output",
-            "cli",
-            "starters",
-            "area: runtime",
-            "hygiene",
-            "automation",
-            "agents",
-            "consistency",
-            "dependencies"
-          ],
-          "priority": 3,
-          "author": "odykyi",
-          "created": "2026-11-15"
-        },
-        {
-          "number": 46,
-          "title": "chore(repo): automatically delete head branches is off, so merged branches pile up",
-          "labels": [
-            "documentation",
-            "enhancement",
-            "good first issue",
-            "help wanted",
-            "developer-experience",
-            "difficulty: easy",
-            "priority: P3",
-            "tests",
-            "chore",
-            "json-output",
-            "cli",
-            "starters",
-            "area: runtime",
-            "hygiene",
-            "automation",
-            "agents",
-            "consistency",
-            "dependencies"
-          ],
-          "priority": 3,
-          "author": "odykyi",
-          "created": "2026-11-15"
-        },
-        {
-          "number": 33,
-          "title": "perf(api): every /v1 request reads all users, keys and 30 days of usage from D1 (+45 ms median over /health)",
-          "labels": [
-            "enhancement",
-            "good first issue",
-            "help wanted",
-            "performance",
-            "typescript",
-            "javascript",
-            "area: api",
-            "area: database",
-            "tech: cloudflare-workers",
-            "tech: d1",
-            "tech: sqlite",
-            "difficulty: medium",
-            "rank: 6 kyu",
-            "latency",
-            "cost",
-            "quality",
-            "benchmark",
-            "developer-experience"
-          ],
-          "priority": 5,
-          "author": "odykyi",
-          "created": "2026-11-14"
-        },
-        {
-          "number": 132,
-          "title": "Add OmniRoute as an upstream provider",
-          "labels": [],
-          "priority": 5,
-          "author": "odykyi",
-          "created": "2026-12-02"
-        },
-        {
-          "number": 149,
-          "title": "deploy: owner adds CLOUDFLARE_API_TOKEN and CLOUDFLARE_ACCOUNT_ID repo secrets",
-          "labels": [
-            "chore",
-            "github_actions"
-          ],
-          "priority": 5,
-          "author": "odykyi",
-          "created": "2026-12-06"
-        },
-        {
-          "number": 150,
-          "title": "deploy: run Deploy on main, apply D1 migrations 0004-0008, smoke check",
-          "labels": [
-            "chore",
-            "github_actions"
-          ],
-          "priority": 5,
-          "author": "odykyi",
-          "created": "2026-12-06"
-        },
-        {
-          "number": 151,
-          "title": "test: verify the five Workers AI features against the live binding",
-          "labels": [
-            "documentation",
-            "enhancement"
-          ],
-          "priority": 5,
-          "author": "odykyi",
-          "created": "2026-12-06"
-        },
-        {
-          "number": 152,
-          "title": "decide: Workers AI caps and budget for the new features",
-          "labels": [
-            "chore"
-          ],
-          "priority": 5,
-          "author": "odykyi",
-          "created": "2026-12-06"
-        },
-        {
-          "number": 153,
-          "title": "fix(gel): GEL fails on main, and five findings from PR 148",
-          "labels": [
-            "bug",
-            "github_actions"
-          ],
-          "priority": 5,
-          "author": "odykyi",
-          "created": "2026-12-06"
-        },
-        {
-          "number": 169,
-          "title": "fix(status): /api/status always says ok because the Workers AI probe is never called",
-          "labels": [
-            "bug",
-            "good first issue",
-            "tech: cloudflare-workers",
-            "difficulty: easy",
-            "backend",
-            "area: portal"
-          ],
-          "priority": 5,
-          "author": "odykyi",
-          "created": "2026-12-08"
         }
       ]
     },
@@ -7507,6 +7437,23 @@
       ]
     },
     {
+      "repo": "flisk-sh/pages",
+      "branch": "main",
+      "open": 2,
+      "taken": 0,
+      "hunts": [],
+      "queue": [
+        {
+          "number": 417,
+          "title": "The public list and llms.txt are mostly anonymous advertising",
+          "labels": [],
+          "priority": 5,
+          "author": "odykyi",
+          "created": "2026-12-24"
+        }
+      ]
+    },
+    {
       "repo": "flisk-sh/live-preview",
       "branch": "main",
       "open": 2,
@@ -7575,6 +7522,57 @@
           "priority": 3,
           "author": "odykyi",
           "created": "2026-11-15"
+        }
+      ]
+    },
+    {
+      "repo": "flisk-sh/bot",
+      "branch": "main",
+      "open": 2,
+      "taken": 0,
+      "hunts": [],
+      "queue": [
+        {
+          "number": 95,
+          "title": "The home page has two links to \"$2\"",
+          "labels": [],
+          "priority": 5,
+          "author": "odykyi",
+          "created": "2026-12-24"
+        }
+      ]
+    },
+    {
+      "repo": "flisk-sh/games",
+      "branch": "main",
+      "open": 2,
+      "taken": 0,
+      "hunts": [],
+      "queue": [
+        {
+          "number": 61,
+          "title": "/llms.txt answers with the HTML page",
+          "labels": [],
+          "priority": 5,
+          "author": "odykyi",
+          "created": "2026-12-24"
+        }
+      ]
+    },
+    {
+      "repo": "flisk-sh/translate",
+      "branch": "main",
+      "open": 2,
+      "taken": 0,
+      "hunts": [],
+      "queue": [
+        {
+          "number": 46,
+          "title": "Slovenian: \"to Saturday\" gets the wrong case, and \"online\" becomes \"na spletu\" with a wrong noun",
+          "labels": [],
+          "priority": 5,
+          "author": "odykyi",
+          "created": "2026-12-24"
         }
       ]
     },
