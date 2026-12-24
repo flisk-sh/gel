@@ -5,7 +5,8 @@
 // default branch and force-pushes it only when the planned files differ from what it holds. A branch with a commit no
 // producer made is left alone. The merge job merges the PR (lib/merge-green.mjs): on the required checks alone when every
 // producer in it is gelOnly, else once every check passed.
-// Dry run unless --apply. --only a,b limits the repos, --only-producer a,b the producers (and runs them even when not due),
+// Dry run unless --apply. --only a,b limits the repos, --only-producer a,b the producers (and runs them even when not due;
+// what an open PR already carries is still planned with them, so a limited run never drops it),
 // --max N (default 25, "all" for no cap) the PRs one run opens or moves. --sha and --wait are the pin producer's.
 // GEL_PAUSE stops the run; GEL_BATCH_SKIP=<name>,<name> turns producers off.
 import { changesRequested } from "../lib/reviews.mjs";
@@ -28,13 +29,22 @@ const log = console.log;
 const now = new Date();
 const HAND = titlesRe(PRODUCERS);
 
-// once per run: a producer whose setup fails is left out, the others still run
+// once per run: a producer whose setup fails is left out, the others still run. One that --only-producer leaves out is set
+// up only when an open PR carries its commit.
 const states = new Map();
+const stopped = new Set();
+const ready = async (p) => {
+  if (stopped.has(p.name)) return false;
+  if (states.has(p.name)) return true;
+  try { states.set(p.name, p.setup ? await p.setup({ api, opt, flag, log, sleep, org }) : undefined); return true; }
+  catch (e) { stopped.add(p.name); log(`stop  ${p.name}: ${firstLine(e)}`); return false; }
+};
+const enabled = PRODUCERS.filter((p) => !skipNames.includes(p.name));
 const live = [];
 for (const p of PRODUCERS) {
-  if (skipNames.includes(p.name) || (onlyNames?.length && !onlyNames.includes(p.name))) { log(`off   ${p.name}`); continue; }
-  try { states.set(p.name, p.setup ? await p.setup({ api, opt, flag, log, sleep, org }) : undefined); live.push(p); }
-  catch (e) { log(`stop  ${p.name}: ${firstLine(e)}`); }
+  if (!enabled.includes(p)) { log(`off   ${p.name}`); continue; }
+  if (onlyNames?.length && !onlyNames.includes(p.name)) { log(`off   ${p.name} (planned only where an open PR carries it)`); continue; }
+  if (await ready(p)) live.push(p);
 }
 if (!live.length) { log("no producer can run"); process.exit(1); }
 
@@ -57,7 +67,7 @@ const requiredFor = (repo, base) => {
 const once = (f) => { let v, done = false; return () => (done ? v : ((done = true), (v = f()))); };
 
 const tally = { out: 0, pr: 0, moved: 0, have: 0, none: 0, closed: 0, left: 0, capped: 0, fail: 0, waiting: 0 };
-const per = Object.fromEntries(live.map((p) => [p.name, 0]));
+const per = Object.fromEntries(enabled.map((p) => [p.name, 0]));
 const settle = makeSettle({ gh, tally });
 
 const repos = urgentFirst(JSON.parse(gh("repo", "list", org, "--limit", "400", "--no-archived", "--json", "name,defaultBranchRef,isFork,isPrivate"))
@@ -94,7 +104,7 @@ for (const r of repos) {
     if (pr && head) {
       const failedNow = redChecks(newest(api(`repos/${repo}/commits/${head}/check-runs?per_page=100`).check_runs ?? []));
       if (failedNow.length) {
-        const noted = noteRed(marks, head, suspects(live.filter((p) => headlines.some((h) => madeBy(p, h)))));
+        const noted = noteRed(marks, head, suspects(enabled.filter((p) => headlines.some((h) => madeBy(p, h)))));
         marks = noted.marks;
         for (const name of noted.left) {
           tally.out++; log(`out   ${repo} ${pr.url} ${name} leaves the batch (red ${OUT_AFTER} times: ${failedNow.join(", ")})`);
@@ -102,7 +112,12 @@ for (const r of repos) {
         }
       }
     }
-    const producers = pickProducers(live, { now, onlyNames, headlines, skip: marks.out });
+    const picked = pickProducers(enabled, { now, onlyNames, headlines, skip: marks.out });
+    const producers = [];
+    for (const p of picked) if (await ready(p)) producers.push(p);
+    // a producer that cannot run must not lose the change it has on the branch: a rebuild or a close would drop it
+    const lost = picked.filter((p) => !producers.includes(p) && headlines.some((h) => madeBy(p, h)));
+    if (lost.length) { log(`hold  ${repo} ${pr.url} carries ${lost.map((p) => p.name).join(", ")}, which cannot run now, not rebuilt`); continue; }
     // with an open PR and nothing left to plan, the planning below finds nothing and closes it
     if (!producers.length && !pr) { tally.none++; continue; }
     const listing = once(() => { try { return api(`repos/${repo}/contents/.github/workflows?ref=${base}`).filter((f) => f.type === "file" && /\.ya?ml$/.test(f.name)).map((f) => f.path); } catch (e) { if (notFound(e)) return []; throw e; } });
@@ -166,6 +181,6 @@ if (apply && issues) {
 } else for (const { repo, held } of visited) for (const h of held) log(`held  ${repo} ${h.name}: ${h.why}`);
 
 if (tally.capped) log(`\n--max ${max} reached: ${tally.capped} repos left for the next run`);
-log(`\nproducers: ${live.map((p) => `${p.name} ${per[p.name]}`).join(", ")} (repos it changes this run)`);
+log(`\nproducers: ${enabled.filter((p) => states.has(p.name)).map((p) => `${p.name} ${per[p.name]}`).join(", ")} (repos it changes this run)`);
 log(`batch: ${tally.pr} opened, ${tally.moved} moved, ${tally.have} already current, ${tally.none} with nothing pending, ${tally.closed} closed, ${tally.waiting} left to the merge job, ${tally.left} left to a person, ${tally.out} producers out of a batch, ${tally.capped} capped, ${tally.fail} failed${apply ? "" : " (dry run, pass --apply)"}`);
 if (tally.fail) process.exit(1);

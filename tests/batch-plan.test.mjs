@@ -47,6 +47,9 @@ test("a producer that is not due runs only where the branch already holds its co
   // GEL_BATCH_SKIP wins over everything; --only-producer runs one even when it is not due
   assert.deepEqual(pickProducers([always, daily], { skip: ["always"], headlines: ["chore(gel): daily"] }).map((p) => p.name), ["daily"]);
   assert.deepEqual(pickProducers([always, daily], { onlyNames: ["daily"] }).map((p) => p.name), ["daily"]);
+  // the branch is rebuilt whole, so a limited run also plans what the open branch carries, unless it left the batch
+  assert.deepEqual(pickProducers([always, daily], { onlyNames: ["daily"], headlines: ["chore(gel): always"] }).map((p) => p.name), ["always", "daily"]);
+  assert.deepEqual(pickProducers([always, daily], { onlyNames: ["daily"], headlines: ["chore(gel): always"], skip: ["always"] }).map((p) => p.name), ["daily"]);
 });
 
 test("ci-trim is due in the run between 06:00 and 12:00 UTC, the pin every run", () => {
