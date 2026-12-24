@@ -1,11 +1,14 @@
-# Red default branches (2026-12-24 00:22 UTC)
+# Red default branches (2026-12-24 01:35 UTC)
 
-45 fixed, 6 still red.
+47 fixed, 4 still red.
 
 ## Fixed
 
 | Repository | Was failing | Red since | Fixed | Pull request |
 |---|---|---|---|---|
+| flisk-sh/flisk-cli | PR bot (cancelled) | 2026-12-24 00:22 | 2026-12-24 01:35 | https://github.com/flisk-sh/flisk-cli/pull/1231 |
+| flisk-sh/flisk-docker-compose-example | 🐳 Docker Compose project setup E2E | 2026-12-24 00:22 | 2026-12-24 01:35 | https://github.com/flisk-sh/flisk-docker-compose-example/pull/67 |
+| flisk-sh/create-microservices | Test | 2026-12-24 00:22 | 2026-12-24 01:35 | https://github.com/flisk-sh/create-microservices/pull/49 |
 | flisk-sh/connectors | SonarCloud Code Analysis | 2026-12-23 00:32 | 2026-12-23 23:29 | https://github.com/flisk-sh/connectors/pull/408 |
 | flisk-sh/code | mac (cancelled) | 2026-12-23 01:35 | 2026-12-23 23:29 | https://github.com/flisk-sh/code/pull/610 |
 | flisk-sh/scoop-bucket | publish | 2026-12-21 20:42 | 2026-12-23 23:29 | https://github.com/flisk-sh/scoop-bucket/pull/35 |
@@ -19,7 +22,6 @@
 | flisk-sh/account | test, deploy / Deploy | 2026-12-23 19:30 | 2026-12-23 22:24 | https://github.com/flisk-sh/account/pull/36 |
 | flisk-sh/flisk-labs | build | 2026-12-23 20:23 | 2026-12-23 22:24 | https://github.com/flisk-sh/flisk-labs/pull/112 |
 | flisk-sh/traces | gel / GEL guards | 2026-12-23 19:30 | 2026-12-23 21:23 | https://github.com/flisk-sh/traces/pull/80 |
-| flisk-sh/releases | notify | 2026-12-23 00:32 | 2026-12-23 20:23 | https://github.com/flisk-sh/releases/pull/22 |
 | flisk-sh/homebrew-tap | test (macos-latest) (cancelled) | 2026-12-23 18:41 | 2026-12-23 20:23 | https://github.com/flisk-sh/homebrew-tap/pull/11 |
 | flisk-sh/flisk-auth-queue-email-example | Dependabot | 2026-12-23 00:32 | 2026-12-23 20:23 | https://github.com/flisk-sh/flisk-auth-queue-email-example/pull/23 |
 | flisk-sh/analytics | build-test / Build and test | 2026-12-23 19:30 | 2026-12-23 20:23 | https://github.com/flisk-sh/analytics/pull/248 |
@@ -58,7 +60,5 @@
 |---|---|---|
 | flisk-sh/learn | SonarCloud Code Analysis | 2026-12-22 11:23 |
 | flisk-sh/gel | watch (cancelled) | 2026-12-22 13:41 |
-| flisk-sh/flisk-cli | PR bot (cancelled) | 2026-12-24 00:22 |
-| flisk-sh/flisk-docker-compose-example | 🐳 Docker Compose project setup E2E | 2026-12-24 00:22 |
-| flisk-sh/create-microservices | Test | 2026-12-24 00:22 |
 | flisk-sh/skill-news | Live site https://skills.flisk.si/: the front page has no Flisk header: add the script https://flisk.si/assets/bar.js to it, or write gel:no-site-chrome and the reason in the page | 2026-12-24 00:22 |
+| flisk-sh/releases | notify | 2026-12-24 01:35 |
