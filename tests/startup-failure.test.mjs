@@ -1,6 +1,6 @@
 import { test } from "node:test";
 import assert from "node:assert/strict";
-import { startupFailures, alarmTitle, alarmBody } from "../lib/startup-failure.mjs";
+import { startupFailures, startsAgain, alarmTitle, alarmBody } from "../lib/startup-failure.mjs";
 
 const NOW = Date.parse("2026-12-21T12:00:00Z");
 const run = (over) => ({ name: "Contributor merged", path: ".github/workflows/contributor-merged.yml", event: "pull_request_target", conclusion: "startup_failure", created_at: "2026-12-21T07:00:00Z", html_url: "https://github.com/flisk-sh/x/actions/runs/1", ...over });
@@ -32,4 +32,16 @@ test("the alarm names the repo, the workflow and the newest run", () => {
   assert.equal(alarmTitle("flisk-sh/x"), "GEL workflow startup failure in flisk-sh/x");
   assert.match(body, /contributor-merged\.yml/);
   assert.match(body, /actions\/runs\/1/);
+});
+
+test("a workflow that starts again on the same event is no alarm, anything less still is", () => {
+  const [g] = startupFailures([run()], { now: NOW });
+  const later = (over) => run({ conclusion: "skipped", created_at: "2026-12-21T09:00:00Z", ...over });
+  assert.equal(startsAgain(g, [run(), later()]), true, "skipped by its own condition: GitHub did start it");
+  assert.equal(startsAgain(g, [run()]), false, "nothing ran since");
+  assert.equal(startsAgain(g, [later({ event: "workflow_dispatch" })]), false, "a manual run passes where pull_request_target is refused");
+  assert.equal(startsAgain(g, [later({ conclusion: null })]), false, "not finished yet");
+  assert.equal(startsAgain(g, [later({ created_at: "2026-12-21T06:00:00Z" })]), false, "older than the failure");
+  assert.equal(startsAgain(g, [later(), run({ created_at: "2026-12-21T10:00:00Z" })]), false, "refused again since");
+  assert.equal(startsAgain(g, undefined), false);
 });

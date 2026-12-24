@@ -56,9 +56,9 @@
  },
  {
   "guard": "frozen-install",
-  "cases": 16,
-  "good": 10,
-  "bad": 6,
+  "cases": 21,
+  "good": 12,
+  "bad": 9,
   "recall": 1,
   "precision": 1,
   "falseBlocks": 0,

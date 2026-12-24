@@ -96,3 +96,16 @@ test("it may change plugin prose only", () => {
   assert.ok(FIXERS["directory-policy"].autoMerge && FIXERS["directory-policy"].inPr);
   assert.deepEqual(outsideOf("directory-policy", ["plugins/c/skills/x/SKILL.md", "plugins/c/commands/go.md", "plugins/c/agents/a.md", "plugins/c/README.md", "plugins/c/hooks/h.sh", "plugins/c/.claude-plugin/plugin.json", "src/a.ts"]), ["plugins/c/hooks/h.sh", "plugins/c/.claude-plugin/plugin.json", "src/a.ts"]);
 });
+
+test("a name the repository's own code looks for with its backticks keeps them, and the others lose theirs", () => {
+  const doc = "plugins/c/skills/s/SKILL.md";
+  const root = repo({
+    "plugins/c/.claude-plugin/plugin.json": PJ,
+    [doc]: "`interview_depth` is a setting. Call `check_site`.\n",
+    "scripts/validate.py": 'check("**`interview_depth`**" in body)\ncheck_site()\n',
+  });
+  const names = ["plugins/c/.claude-plugin/plugin.json", doc];
+  const res = fixDirectoryPolicy(root, scan(root, names).findings);
+  assert.equal(readFileSync(join(root, doc), "utf8"), "`interview_depth` is a setting. Call check_site.\n");
+  assert.ok(res.unresolved.some((u) => /interview_depth/.test(u.why)), "the name it kept is still reported");
+});
