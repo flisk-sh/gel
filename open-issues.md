@@ -1,6 +1,6 @@
-# Open issues (2026-12-24 06:58 UTC)
+# Open issues (2026-12-24 10:01 UTC)
 
-1127 open issues in 101 repositories; 384 are in the queues below (at most 20 each).
+1125 open issues in 101 repositories; 384 are in the queues below (at most 20 each).
 
 | Repository | Open | In queue | Taken by an open PR | Hunts to close |
 |---|---|---|---|---|
@@ -8,7 +8,7 @@
 | flisk-sh/browser | 173 | 20 | 0 | 0 |
 | flisk-sh/flisk-cli | 154 | 20 | 0 | 0 |
 | flisk-sh/chat | 130 | 20 | 0 | 0 |
-| flisk-sh/gel | 40 | 20 | 0 | 0 |
+| flisk-sh/gel | 38 | 20 | 0 | 0 |
 | flisk-sh/founder | 34 | 20 | 0 | 0 |
 | flisk-sh/run-my-agents | 33 | 20 | 0 | 0 |
 | flisk-sh/grow | 20 | 12 | 0 | 0 |
