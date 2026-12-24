@@ -1,4 +1,5 @@
 import { test } from "node:test";
+import { readFileSync } from "node:fs";
 import assert from "node:assert/strict";
 import { lastFire, scheduled, overdue } from "../lib/schedule-watchdog.mjs";
 
@@ -30,4 +31,10 @@ test("only scheduled workflows that can be dispatched are watched", () => {
   assert.deepEqual(scheduled("a.yml", 'on:\n  schedule:\n    - cron: "17 * * * *"\n  workflow_dispatch:\njobs: {}\n'), { file: "a.yml", crons: ["17 * * * *"] });
   assert.equal(scheduled("b.yml", 'on:\n  schedule:\n    - cron: "17 * * * *"\njobs: {}\n'), null);
   assert.equal(scheduled("c.yml", "on:\n  push:\n  workflow_dispatch:\njobs: {}\n"), null);
+});
+
+test("a newer watchdog run waits for the running one instead of cancelling it (a cancelled check turns main red)", () => {
+  const workflow = readFileSync(new URL("../.github/workflows/schedule-watchdog.yml", import.meta.url), "utf8");
+  assert.match(workflow, /^ {2}group: schedule-watchdog$/m);
+  assert.match(workflow, /^ {2}cancel-in-progress: false$/m);
 });
