@@ -1,5 +1,5 @@
 {
-  "at": "2026-12-24T16:55:04.585Z",
+  "at": "2026-12-24T18:22:48.065Z",
   "red": [
     {
       "repo": "flisk-sh/pages",
@@ -10,11 +10,11 @@
       ]
     },
     {
-      "repo": "flisk-sh/flisk-cli",
+      "repo": "flisk-sh/code",
       "branch": "main",
       "private": false,
       "failing": [
-        "PR bot (cancelled)"
+        "mac (cancelled)"
       ]
     }
   ],
@@ -155,12 +155,10 @@
       "pr": "https://github.com/flisk-sh/videos/pull/25"
     },
     "flisk-sh/code": {
-      "since": "2026-12-23T01:35:44.075Z",
+      "since": "2026-12-24T18:22:48.065Z",
       "failing": [
         "mac (cancelled)"
-      ],
-      "fixedAt": "2026-12-23T23:29:31.972Z",
-      "pr": "https://github.com/flisk-sh/code/pull/610"
+      ]
     },
     "flisk-sh/fleet": {
       "since": "2026-12-22T14:39:32.467Z",
@@ -232,7 +230,9 @@
       "since": "2026-12-24T16:28:23.261Z",
       "failing": [
         "PR bot (cancelled)"
-      ]
+      ],
+      "fixedAt": "2026-12-24T18:22:48.065Z",
+      "pr": "https://github.com/flisk-sh/flisk-cli/pull/1281"
     },
     "flisk-sh/releases": {
       "since": "2026-12-24T01:35:40.911Z",
