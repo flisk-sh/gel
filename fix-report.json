@@ -1,5 +1,5 @@
 {
-  "at": "2026-12-24T07:56:53.993Z",
+  "at": "2026-12-24T14:33:20.328Z",
   "days": 30,
   "fixers": [
     {
@@ -16,12 +16,12 @@
     },
     {
       "fixer": "sonar-patterns",
-      "repos": 30,
-      "findings": 119,
+      "repos": 20,
+      "findings": 103,
       "change": null,
-      "proposed": 33,
-      "merged": 33,
-      "open": 0,
+      "proposed": 46,
+      "merged": 45,
+      "open": 1,
       "turnedDown": 0,
       "reverted": 0,
       "stuck": 0
@@ -244,8 +244,8 @@
     },
     {
       "fixer": "redundant-npm-install",
-      "repos": 0,
-      "findings": 0,
+      "repos": 1,
+      "findings": 1,
       "change": null,
       "proposed": 0,
       "merged": 0,
@@ -336,7 +336,7 @@
       "day": "2026-12-24",
       "findings": {
         "pinned-actions": 1,
-        "sonar-patterns": 119,
+        "sonar-patterns": 103,
         "crawl-trap": 0,
         "directory-policy": 1144,
         "workflow-checkout-safety": 0,
@@ -355,7 +355,7 @@
         "vite-client-types": 0,
         "dependabot-config": 17,
         "package-metadata": 420,
-        "redundant-npm-install": 0,
+        "redundant-npm-install": 1,
         "workflow-timeouts": 1,
         "wrangler-observability": 25,
         "crawl-loop": 0,
