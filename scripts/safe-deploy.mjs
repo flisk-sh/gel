@@ -9,8 +9,8 @@
 // The run fails only on a fault of its own, and an alarm it could not write is one.
 import { execFileSync } from "node:child_process";
 import { findDeploy, siteUrl, ACTION } from "../lib/safe-deploy.mjs";
-import { actionPin, repin, land, stuck } from "../lib/safe-deploy-land.mjs";
-import { deployAlarms, deployState, openDeployAlarms, writeDeployAlarms } from "../lib/deploy-alarm.mjs";
+import { actionPin, repin, land, stuck, deployOutcome } from "../lib/safe-deploy-land.mjs";
+import { deployAlarms, deployState, openDeployAlarms, PRIVATE, writeDeployAlarms } from "../lib/deploy-alarm.mjs";
 import { askAgain } from "../lib/stale-pr.mjs";
 import { readinessLines } from "../lib/pr-body.mjs";
 import { skipReason } from "../lib/deploy-event.mjs";
@@ -58,6 +58,10 @@ const lastRun = (repo, path, ref) => api(`repos/${repo}/actions/workflows/${path
 
 const repos = JSON.parse(gh("repo", "list", org, "--limit", "400", "--no-archived", "--json", "name,defaultBranchRef,isFork,isPrivate"))
   .filter((r) => r.defaultBranchRef?.name && !r.isFork && r.name !== ".github" && (!only || only.includes(r.name)));
+const home = `${org}/gel`;
+const issuesGh = (a) => execFileSync(ghBin(), a, { encoding: "utf8", stdio: ["ignore", "pipe", "pipe"], env: { ...process.env, GH_TOKEN: process.env.ISSUES_TOKEN || process.env.GH_TOKEN } });
+let alarmed = []; // the repos with an open alarm; when they cannot be read, the alarms step below says so
+try { alarmed = openDeployAlarms(issuesGh, home); } catch { /* reported below */ }
 const seen = []; // the repos read to the end, for the alarms
 let touched = 0;
 
@@ -79,8 +83,13 @@ for (const r of repos) {
         if (next !== null) { changes.push({ path, content: next }); states.push("unknown"); continue; }
         done++;
         const run = lastRun(repo, path, base);
-        const why = stuck(run, failedChecks(repo, base), run && run.conclusion !== "success" ? read(repo, path, run.head_sha) ?? "" : undefined);
-        states.push(deployState(run, why));
+        const then = run && run.conclusion !== "success" ? read(repo, path, run.head_sha) ?? "" : undefined;
+        // A failed run may have deployed all the same, or had nothing to deploy, and a green one that skipped the deploy proves
+        // nothing: the deploy's own job says which. A green run is asked only where an alarm is open, to save the calls.
+        const ask = run?.conclusion === "failure" || (run?.conclusion === "success" && alarmed.includes(r.isPrivate ? PRIVATE : repo));
+        const outcome = ask ? deployOutcome(then ?? read(repo, path, run.head_sha) ?? "", api(`repos/${repo}/actions/runs/${run.id}/jobs?per_page=100`).jobs) : null;
+        const why = stuck(run, failedChecks(repo, base), then, outcome);
+        states.push(deployState(run, why, outcome));
         if (why) { whys.push(why); tally.stuck++; console.log(`stuck ${repo} ${why}`); }
         continue;
       }
@@ -122,8 +131,6 @@ for (const r of repos) {
   } catch (e) { tally.fail++; console.log(`FAIL  ${repo} ${firstLine(e)}`); }
 }
 
-const home = `${org}/gel`;
-const issuesGh = (a) => execFileSync(ghBin(), a, { encoding: "utf8", stdio: ["ignore", "pipe", "pipe"], env: { ...process.env, GH_TOKEN: process.env.ISSUES_TOKEN || process.env.GH_TOKEN } });
 const { GITHUB_SERVER_URL, GITHUB_REPOSITORY, GITHUB_RUN_ID } = process.env;
 try {
   const all = only ? null : repos.map((r) => ({ repo: `${org}/${r.name}`, isPrivate: r.isPrivate }));

@@ -15,7 +15,7 @@ const script = fileURLToPath(new URL("../scripts/safe-deploy.mjs", import.meta.u
 const SHA = "a".repeat(40);
 const WORKFLOW = `on:\n  push:\n    branches: [main]\njobs:\n  deploy:\n    runs-on: ubuntu-latest\n    steps:\n      - uses: flisk-sh/.github/actions/safe-deploy@${SHA} # v1.5.0 (+aaaaaaa)\n        env:\n          CLOUDFLARE_API_TOKEN: \${{ secrets.CLOUDFLARE_API_TOKEN }}\n`;
 
-/** repos: name -> { conclusion, isPrivate, broken }; open: titles of open issues; refuse: an issue command that fails. */
+/** repos: name -> { conclusion, deploy (the deploy job's own, else the same), isPrivate, broken }; open: titles of open issues; refuse: an issue command that fails. */
 function run({ repos, open = [], refuse = "", args = ["--apply"] }) {
   const dir = mkdtempSync(join(tmpdir(), "safe-deploy-"));
   try {
@@ -42,7 +42,8 @@ if (r.broken) fail("HTTP 502: Bad Gateway");
 if (a.includes("/contents/.github/workflows?ref=")) out([{ type: "file", name: "deploy.yml", path: ".github/workflows/deploy.yml" }]);
 if (a.includes("/contents/.github/workflows/deploy.yml")) out({ content: ${JSON.stringify(Buffer.from(WORKFLOW).toString("base64"))} });
 if (a.includes("/check-runs")) out({ check_runs: [] });
-if (a.includes("/actions/workflows/deploy.yml/runs")) out({ workflow_runs: [{ conclusion: r.conclusion, html_url: "https://github.com/o/" + name + "/actions/runs/1", head_sha: "h" }] });
+if (a.includes("/actions/workflows/deploy.yml/runs")) out({ workflow_runs: [{ id: 1, conclusion: r.conclusion, html_url: "https://github.com/o/" + name + "/actions/runs/1", head_sha: "h" }] });
+if (a.includes("/actions/runs/1/jobs")) out({ jobs: [{ name: "deploy", conclusion: r.deploy ?? r.conclusion }, { name: "mac", conclusion: r.conclusion }] });
 fail("HTTP 404: Not Found " + a);
 `);
     chmodSync(gh, 0o755);
@@ -67,6 +68,14 @@ test("the next run updates that issue, and closes it once the deploy passes", ()
   const passed = run({ repos: { web: { conclusion: "success" } }, open });
   assert.equal(passed.status, 0, passed.out);
   assert.match(passed.calls, /^own issue close 1 .*The last deploy passed/);
+});
+
+test("only the deploy's own job counts: another job's failure raises nothing, and a green run without a deploy closes nothing", () => {
+  const open = [deployTitle("o/web")];
+  const at = (conclusion, deploy) => run({ repos: { web: { conclusion, deploy } }, open }).calls;
+  assert.equal(run({ repos: { web: { conclusion: "failure", deploy: "skipped" } } }).calls, "");
+  assert.equal(at("success", "skipped"), "");
+  assert.match(at("failure", "success"), /^own issue close 1 .*The last deploy passed/);
 });
 
 test("a fault of the job still fails it, and closes no alarm", () => {

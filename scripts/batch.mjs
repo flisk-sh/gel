@@ -125,7 +125,7 @@ for (const r of repos) {
     const readBase = (path) => { if (!cache.has(path)) cache.set(path, read(repo, path, base)); return cache.get(path); };
     const { planned, skipped, failed } = await planRepo(producers, { repo, base, fork: r.isFork, isPrivate: r.isPrivate, login: me?.login, headlines, readBranch: pr ? (path) => read(repo, path, BRANCH) : undefined, post, apply, now, read: readBase, workflows: listing, tree: once(() => api(`repos/${repo}/git/trees/${base}?recursive=1`)), log, required: once(() => requiredFor(repo, base)), api, states });
     for (const f of failed) { tally.fail++; log(`FAIL  ${repo} ${f.name}: ${f.error}`); }
-    if (producers.some((p) => p.name === "pin") && !failed.some((f) => f.name === "pin")) visited.push({ repo, held: skipped.filter((s) => s.held) });
+    if (producers.some((p) => p.name === "pin") && !failed.some((f) => f.name === "pin")) visited.push({ repo, isPrivate: r.isPrivate, held: skipped.filter((s) => s.held) });
     if (pr && heldByHand(api, repo, pr.url, me?.login, HAND)) { tally.left++; log(`left  ${repo} ${pr.url} has commits no batch producer made, not overwritten`); continue; }
     if (!planned.length) {
       if (pr && apply && !failed.length) { gh("pr", "close", pr.url, "--delete-branch", "--comment", marks.out.length ? `Nothing else is pending for ${base}. ${marks.out.join(", ")} left the batch and open${marks.out.length === 1 ? "s" : ""} on its own branch.` : `Nothing is pending for ${base} any more.`); tally.closed++; log(`close ${repo} ${pr.url} (nothing pending)`); }
@@ -177,7 +177,7 @@ function push(repo, base, planned) {
 const issues = process.env.ISSUES_TOKEN;
 if (apply && issues) {
   const asWorkflow = (args) => { const mine = process.env.GH_TOKEN; process.env.GH_TOKEN = issues; try { return gh(...args); } finally { process.env.GH_TOKEN = mine; } };
-  heldAlarms({ gh: asWorkflow, home: `${org}/gel`, visited, log });
+  heldAlarms({ gh: asWorkflow, home: `${org}/gel`, visited, privateTotal: only ? null : repos.filter((r) => r.isPrivate).length, log });
 } else for (const { repo, held } of visited) for (const h of held) log(`held  ${repo} ${h.name}: ${h.why}`);
 
 if (tally.capped) log(`\n--max ${max} reached: ${tally.capped} repos left for the next run`);
