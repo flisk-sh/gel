@@ -32,7 +32,7 @@ export function cleanMessage(text) {
 export function placeOf(error) {
   for (const line of String(error?.stack || '').split('\n')) {
     const at = /^\s*at (?:async )?(?:([\w$.<>]+) \()?([^()\s]+):(\d+):(\d+)\)?$/.exec(line);
-    if (!at || /^(?:node|cloudflare|bun):|node_modules/.test(at[2])) continue;
+    if (!at || /(?:^(?:node|cloudflare|bun):)|(?:node_modules)/.test(at[2])) continue;
     return `${at[1] ? `${at[1]} ` : ''}${at[2].slice(at[2].lastIndexOf('/') + 1)}:${at[3]}:${at[4]}`;
   }
   return undefined;
