@@ -21,10 +21,35 @@ test("bracketLine leaves what means something else in [[ ]]", () => {
 });
 
 test("sortLine adds a compare function that keeps string order", () => {
-  assert.equal(sortLine("const a = xs.sort();"), "const a = xs.sort((a, b) => (String(a) < String(b) ? -1 : String(a) > String(b) ? 1 : 0));");
-  assert.equal(sortLine("ys.toSorted( )"), "ys.toSorted((a, b) => (String(a) < String(b) ? -1 : String(a) > String(b) ? 1 : 0))");
+  assert.equal(sortLine("const a = [...xs].sort();"), "const a = [...xs].sort((a, b) => (String(a) < String(b) ? -1 : String(a) > String(b) ? 1 : 0));");
+  assert.equal(sortLine("ys.split(\",\").toSorted( )"), "ys.split(\",\").toSorted((a, b) => (String(a) < String(b) ? -1 : String(a) > String(b) ? 1 : 0))");
   const cmp = (a, b) => (a < b ? -1 : a > b ? 1 : 0);
   assert.deepEqual(["b", "B", "a", "ä"].sort(cmp), ["b", "B", "a", "ä"].sort());
+});
+
+// flisk-sh/gel#601: a typed array sorts by number, and the text comparator made [2, 10] into [10, 2].
+test("a sort that may be on a typed array is left to a person", () => {
+  for (const fn of ["sort", "toSorted"]) {
+    for (const on of ["xs", "new Uint8Array([10, 2])", "Uint8Array.from([10, 2])", "Float64Array.of(10, 2)", "new Uint8Array([10, 2]).map((x) => x)", "xs.slice(1)", "xs.filter(Boolean)", "all[0]", "f()[0]", "o.k", "(await load())", "f('[', xs)", "my.Array.from(xs)", ""]) {
+      assert.equal(sortLine(`const a = ${on}.${fn}();`), null, `${on}.${fn}()`);
+    }
+  }
+  const root = mkdtempSync(join(tmpdir(), "gel-typed-"));
+  const text = "export const a = new Uint8Array([10, 2]).sort();\nexport const b = new Uint8Array([10, 2]).toSorted();\nexport const c = [10, 9].sort();\n";
+  writeFileSync(join(root, "t.mjs"), text);
+  const res = fixSonar(root, collectHits(root, ["t.mjs"]));
+  assert.equal(res.fixed, 1);
+  assert.deepEqual(res.unresolved.map((u) => u.line), [1, 2]);
+  assert.deepEqual(readFileSync(join(root, "t.mjs"), "utf8").split("\n").slice(0, 2), text.split("\n").slice(0, 2));
+});
+
+test("a sort on what is surely an Array is rewritten and keeps its order", () => {
+  const xs = [10, 9, 1, 100];
+  for (const on of ["[10, 9, 1, 100]", "[...xs]", "[...new Uint8Array(xs)]", "Array.from(new Uint8Array(xs))", "[...xs].map((x) => x * 2)", "xs.concat([3])", "xs.flatMap((x) => [x, x])", "Object.values({ a: 10, b: 9 })", "'10,(9'.split(',')", "'10(9'.split(/\\(/)", "Object.keys({ b: 1, a: 2 }).filter((k) => k !== ')')"]) {
+    const line = `return ${on}.sort();`, next = sortLine(line);
+    assert.ok(next, on);
+    assert.deepEqual(new Function("xs", next)(xs), new Function("xs", line)(xs), on);
+  }
 });
 
 test("fixSonar edits only reported lines and the guard then passes", () => {
@@ -32,7 +57,7 @@ test("fixSonar edits only reported lines and the guard then passes", () => {
   mkdirSync(join(root, "scripts"));
   const sh = "scripts/run.sh", js = "scripts/list.mjs";
   writeFileSync(join(root, sh), '#!/usr/bin/env bash\nif [ -f x ]; then echo a; fi\n[ -f a -a -f b ] && echo both\n');
-  writeFileSync(join(root, js), "export const names = (xs) => xs.sort();\n");
+  writeFileSync(join(root, js), "export const names = (xs) => [...xs].sort();\n");
   const read = (f) => readFileSync(join(root, f), "utf8");
   const before = collectHits(root, [sh, js]);
   assert.equal(before.length, 3);
@@ -41,7 +66,7 @@ test("fixSonar edits only reported lines and the guard then passes", () => {
   assert.deepEqual(res.unresolved.map((u) => u.line), [3]);
   assert.match(read(sh), /if \[\[ -f x \]\]; then echo a; fi/);
   assert.match(read(sh), /\[ -f a -a -f b \]/);
-  assert.match(read(js), /xs\.sort\(\(a, b\)/);
+  assert.match(read(js), /\[\.\.\.xs\]\.sort\(\(a, b\)/);
   const after = guard({ files: [sh, js], cfg: {}, read });
   assert.equal(after.findings.length, 1);
 });

@@ -7,6 +7,7 @@ const now = Date.parse("2027-01-02T12:00:00Z");
 const at = "2027-01-02T11:58:00Z";
 const gel = [{ login: "flisk-gel[bot]", name: "flisk-gel[bot]" }, { login: "flisk-gel", name: "flisk-gel" }];
 const bump = (over = {}) => ({
+  headRefOid: "abc", pushes: [{ activity_type: "branch_creation", after: "abc", actor: { login: "flisk-gel[bot]" } }],
   createdAt: at, isDraft: false, labels: [], isCrossRepository: false, headRefName: "gel/bump-pin", baseRefName: "main",
   reviewDecision: "", mergeable: "MERGEABLE", title: "chore(gel): bump pin to 6fbcb34",
   files: [{ path: ".github/workflows/gel.yml" }, { path: ".github/workflows/endowment.yml" }],
@@ -39,6 +40,7 @@ test("only an untouched pin bump takes the fast lane", () => {
   assert.equal(pinBump(bump()), true);
   assert.equal(pinBump(bump({ files: [...bump().files, { path: "src/index.ts" }] })), false);
   assert.equal(pinBump(bump({ commits: [{ committedDate: at, authors: [{ login: "someone", name: "Someone" }] }] })), false);
+  assert.equal(pinBump(bump({ pushes: [{ ...bump().pushes[0], actor: { login: "someone" } }] })), false);
   assert.equal(pinBump(bump({ title: "chore(gel): bump pin to 6fbcb34 and fix tests" })), false);
   assert.equal(pinBump(bump({ headRefName: "gel/endowment" })), false);
   // a file or commit that is not a bump goes the normal way: every check, so a pending test holds it

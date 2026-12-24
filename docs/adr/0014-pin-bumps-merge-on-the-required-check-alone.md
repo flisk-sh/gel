@@ -17,7 +17,8 @@ these PRs merge on every repo without waiting for CI.
 
 - its branch is `gel/bump-pin` and its title is `chore(gel): bump pin to <hex sha>`;
 - every changed file is in `BUMP_PATHS`: `.github/workflows/gel.yml`, `gel-fix.yml`, `endowment.yml`, `docs/gel.json`;
-- every commit was written by GEL (`flisk-gel[bot]`, `flisk-gel`, or the conflict job's `GEL autofix`).
+- every commit was written by GEL (`flisk-gel[bot]`, `flisk-gel`, or the conflict job's `GEL autofix`);
+- only GEL's accounts pushed to the branch, by GitHub's push record (amended 2026-12-24, below).
 
 A pin bump merges as soon as the checks the base branch's rules require have passed (usually just `gel / GEL guards`; read from
 `repos/<repo>/rules/branches/<base>`). Other checks are not waited for, and a failed one does not hold it. It always waits for
@@ -37,6 +38,13 @@ so a pin with a newly failing guard would have turned the default branch red. Th
 pin, by their check name (`gel / GEL guards`, or `gel` where a repo runs the action in its own job), and still for no other check that
 is not required. 28 public repositories also got the "GEL required" ruleset. `homebrew-tap`, `scoop-bucket` and `skill-news` did not:
 their own workflows push to the default branch, which the ruleset would refuse.
+
+A commit's author is what its pusher wrote: git takes any name, and GitHub shows the login that belongs to the email. So a commit
+that named `GEL autofix` passed as GEL's own (flisk-sh/gel#600). The merge job now also reads `repos/<repo>/activity` for the
+branch, where GitHub records the account that signed in to push. Every push since the branch was created must be GEL's, and the
+newest must be the head commit; a record that is missing or incomplete counts as someone else's. The same holds for the autofix
+(ADR 0038) and Dependabot pull requests, which are then left to a person. Signed commits would prove it too, but the autofix
+commits with plain git and has no key.
 
 ## Alternatives
 

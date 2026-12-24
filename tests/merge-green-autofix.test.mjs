@@ -2,12 +2,14 @@ import assert from "node:assert/strict";
 import { readFileSync } from "node:fs";
 import { test } from "node:test";
 import { FIXERS } from "../lib/fixers.mjs";
-import { capped, LANDED_FIXERS, PERSON, RETRY, verdict } from "../lib/merge-green.mjs";
+import { capped, LANDED_FIXERS, needsPushes, PERSON, RETRY, verdict } from "../lib/merge-green.mjs";
 import { lastFire } from "../lib/schedule-watchdog.mjs";
 
 const now = Date.parse("2027-01-02T12:00:00Z"), at = "2027-01-02T10:00:00Z";
 const gel = [{ login: "", name: "GEL autofix" }, { login: "flisk-gel", name: "flisk-gel" }];
+const pushes = (head, ...by) => by.map((login, i) => ({ activity_type: i === by.length - 1 ? "branch_creation" : "push", after: i ? `old${i}` : head, actor: { login } }));
 const pr = {
+  headRefOid: "abc", pushes: pushes("abc", "flisk-gel[bot]", "flisk-gel[bot]"),
   createdAt: at, isDraft: false, labels: [], isCrossRepository: false, headRefName: "gel/fix-package-metadata", baseRefName: "main", reviewDecision: "", mergeable: "MERGEABLE",
   author: { login: "app/flisk-gel" }, body: "Adds a license.", files: [{ path: "package.json" }], commits: [{ committedDate: at, messageHeadline: "chore", authors: gel }],
 };
@@ -40,6 +42,33 @@ test("a branch that only looks like the autofix's does not merge", () => {
   assert.match(ask({ commits: [] }).why, /someone else/);
   assert.match(ask({ files: [{ path: "package.json" }, { path: "src/a.ts" }] }).why, /src\/a\.ts/);
   for (const headRefName of ["package-metadata", "gel/fix-alert-js-double-escaping", "gel/fix-package-metadata/mine", "gel/fix-"]) assert.equal(ask({ headRefName }).why, "not an agent branch", headRefName);
+});
+
+// flisk-sh/gel#600: the author of a commit is what the pusher wrote, name, email and so the login GitHub shows for it.
+test("a commit that names GEL as its author but was pushed by someone else does not merge", () => {
+  const forged = [[{ login: "", name: "GEL autofix" }], [{ login: "someone", name: "GEL autofix" }], [{ login: "flisk-gel[bot]", name: "flisk-gel[bot]" }]];
+  for (const authors of forged) {
+    const commits = [...pr.commits, { committedDate: at, messageHeadline: "chore", authors }];
+    const v = ask({ commits, pushes: pushes("abc", "someone", "flisk-gel[bot]") });
+    assert.equal(v.verdict, "skip", JSON.stringify(authors));
+    assert.match(v.why, /push record/);
+  }
+  assert.equal(ask({ pushes: pushes("abc", "flisk-gel[bot]", "someone", "flisk-gel[bot]") }).verdict, "skip", "a push GEL built on");
+  assert.equal(ask({ pushes: pushes("abc", "flisk-gel[bot]", "someone") }).verdict, "skip", "a branch someone else made");
+});
+
+test("a push record that proves nothing holds the pull request", () => {
+  const good = pr.pushes;
+  for (const p of [undefined, null, {}, [], good.slice(0, 1), pushes("other", "flisk-gel[bot]"), [{ ...good[0], actor: null }, good[1]]]) assert.equal(ask({ pushes: p }).verdict, "skip", JSON.stringify(p));
+  assert.equal(ask({ headRefOid: undefined, pushes: pushes(undefined, "flisk-gel[bot]") }).verdict, "skip");
+  // an earlier branch of the same name, deleted since, is not this pull request
+  assert.equal(ask({ pushes: [...good, { activity_type: "branch_deletion", after: "0", actor: { login: "someone" } }] }).verdict, "merge");
+});
+
+test("the merge job reads the push record of every pull request that rests on it", () => {
+  for (const headRefName of ["gel/fix-package-metadata", "gel/bump-pin", "gel/batch"]) assert.ok(needsPushes({ headRefName }), headRefName);
+  assert.ok(needsPushes({ headRefName: "dependabot/npm/x", author: { login: "app/dependabot" } }));
+  assert.ok(!needsPushes({ headRefName: "claude/x", author: { login: "odykyi" } }));
 });
 
 test("an MCP fix stays with the autofix, which checks the deploy first", () => {

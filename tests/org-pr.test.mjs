@@ -14,9 +14,9 @@ test("a job that force-updates a branch checks it for hand commits first", () =>
   assert.deepEqual(bad.map(([f]) => f), []);
 });
 
-test("no job arms auto-merge, except the revert of a broken MCP fix", () => {
+test("no job arms auto-merge, except the revert of a broken MCP fix and the revert of a deploy that began an error (ADR 0044)", () => {
   // the revert must land at once, on the required checks
-  const bad = scripts.filter(([f, text]) => f !== "mcp-verify.mjs" && text.includes('"--auto"'));
+  const bad = scripts.filter(([f, text]) => !["mcp-verify.mjs", "trace-watch.mjs"].includes(f) && text.includes('"--auto"'));
   assert.deepEqual(bad.map(([f]) => f), []);
 });
 

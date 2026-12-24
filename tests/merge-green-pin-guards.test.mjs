@@ -7,6 +7,7 @@ const now = Date.parse("2027-01-02T12:00:00Z");
 const at = "2027-01-02T11:58:00Z";
 const gel = [{ login: "flisk-gel[bot]", name: "flisk-gel[bot]" }];
 const pr = {
+  headRefOid: "abc", pushes: [{ activity_type: "branch_creation", after: "abc", actor: { login: "flisk-gel[bot]" } }],
   createdAt: at, isDraft: false, labels: [], isCrossRepository: false, headRefName: "gel/batch", baseRefName: "main",
   reviewDecision: "", mergeable: "MERGEABLE", title: "chore(gel): batched changes (pin 52f1593)",
   files: [{ path: ".github/workflows/gel.yml" }], commits: [{ messageHeadline: "chore(gel): bump pin to 52f1593", committedDate: at, authors: gel }],
