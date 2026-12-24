@@ -1,5 +1,5 @@
 {
-  "at": "2026-12-24T10:03:23.956Z",
+  "at": "2026-12-24T10:37:35.914Z",
   "repos": [
     {
       "repo": "flisk-sh/flisk-cli",
@@ -241,6 +241,90 @@
           "maintainerCanModify": true,
           "major": false,
           "asked": null
+        },
+        {
+          "number": 1246,
+          "title": "fix(mcp): resolve tool aliases in --tools allowlist",
+          "kind": "contributor",
+          "author": "CodedStars-hub",
+          "branch": "fix/1206-mcp-tools-allowlist-aliases",
+          "base": "main",
+          "draft": false,
+          "labels": [
+            "release-input",
+            "area: cli",
+            "area: tests",
+            "tech: typescript",
+            "tech: bun",
+            "tech: vitest"
+          ],
+          "created": "2026-12-24",
+          "ageDays": 0,
+          "ageHours": 0,
+          "state": "blocked",
+          "failing": [],
+          "files": 2,
+          "additions": 27,
+          "deletions": 8,
+          "maintainerCanModify": true,
+          "major": false,
+          "asked": null
+        },
+        {
+          "number": 1247,
+          "title": "fix(mcp): serialize pipelined stdio requests",
+          "kind": "contributor",
+          "author": "CodedStars-hub",
+          "branch": "fix/1208-mcp-serialize-requests",
+          "base": "main",
+          "draft": false,
+          "labels": [
+            "release-input",
+            "area: cli",
+            "area: tests",
+            "tech: typescript",
+            "tech: bun",
+            "tech: vitest"
+          ],
+          "created": "2026-12-24",
+          "ageDays": 0,
+          "ageHours": 0,
+          "state": "blocked",
+          "failing": [],
+          "files": 2,
+          "additions": 151,
+          "deletions": 15,
+          "maintainerCanModify": true,
+          "major": false,
+          "asked": null
+        },
+        {
+          "number": 1248,
+          "title": "fix(mcp): rewrite stack_assign CLI --move hints to move: true",
+          "kind": "contributor",
+          "author": "CodedStars-hub",
+          "branch": "fix/1210-mcp-stack-assign-suggestions",
+          "base": "main",
+          "draft": false,
+          "labels": [
+            "release-input",
+            "area: cli",
+            "area: tests",
+            "tech: typescript",
+            "tech: bun",
+            "tech: vitest"
+          ],
+          "created": "2026-12-24",
+          "ageDays": 0,
+          "ageHours": 0,
+          "state": "blocked",
+          "failing": [],
+          "files": 3,
+          "additions": 41,
+          "deletions": 6,
+          "maintainerCanModify": true,
+          "major": false,
+          "asked": null
         }
       ]
     },
@@ -282,7 +366,7 @@
           "labels": [],
           "created": "2026-12-24",
           "ageDays": 0,
-          "ageHours": 2,
+          "ageHours": 3,
           "state": "blocked",
           "failing": [
             "gel / GEL guards",
@@ -312,7 +396,7 @@
           "labels": [],
           "created": "2026-12-24",
           "ageDays": 0,
-          "ageHours": 0,
+          "ageHours": 1,
           "state": "clean",
           "failing": [],
           "files": 4,
@@ -371,7 +455,7 @@
           "labels": [],
           "created": "2026-12-24",
           "ageDays": 0,
-          "ageHours": 0,
+          "ageHours": 1,
           "state": "clean",
           "failing": [],
           "files": 2,
@@ -398,7 +482,7 @@
           "labels": [],
           "created": "2026-12-24",
           "ageDays": 0,
-          "ageHours": 8,
+          "ageHours": 9,
           "state": "blocked",
           "failing": [
             "SonarCloud",
@@ -429,7 +513,7 @@
           "labels": [],
           "created": "2026-12-24",
           "ageDays": 0,
-          "ageHours": 1,
+          "ageHours": 2,
           "state": "clean",
           "failing": [],
           "files": 2,
@@ -456,7 +540,7 @@
           "labels": [],
           "created": "2026-12-24",
           "ageDays": 0,
-          "ageHours": 8,
+          "ageHours": 9,
           "state": "unstable",
           "failing": [
             "SonarCloud Code Analysis"
