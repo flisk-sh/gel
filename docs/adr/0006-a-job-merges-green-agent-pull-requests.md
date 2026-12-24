@@ -8,6 +8,8 @@ People were asked to click merge on every pull request an agent opened. `gh pr m
 
 `scripts/merge-green.mjs` runs on a schedule and squash merges `claude/*` pull requests with the flisk-gel App once every check run and status on the head commit passed. Only `secrets` is excluded (`gel` and `.github` were too until 2026-12-20, when the owner chose no manual merges over a human look at changes that reach every repository), and drafts and the `hold` label keep a pull request open.
 
+Since 2026-12-24 only the owner's account (`AGENT_AUTHOR`, or `--author`) and GEL may have pushed to such a branch, by GitHub's push record (`pushedOnlyBy`, ADR 0014). Before, the branch name and the pull request's author decided, so a commit anyone with write access added to an open one merged by itself. The rule was tried on 269 of our own `claude/*` pull requests in `gel`, `chat`, `learn` and `flisk-cli`, opened since 2026-12-20: it holds none of them. All our agents push as one account; one that gets an account of its own must be added first, or a person merges its pull requests.
+
 ## Alternatives
 
 Auto-merge per repo (merges before tests); a workflow in every repo (needs the App key everywhere, and merges by `GITHUB_TOKEN` start no deploy); a script on one laptop (stops when it is off).

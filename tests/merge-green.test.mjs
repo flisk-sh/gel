@@ -4,6 +4,7 @@ import { needsPushes, ORG_JOBS, verdict } from "../lib/merge-green.mjs";
 
 const now = Date.parse("2027-01-02T12:00:00Z");
 const pr = {
+  headRefOid: "abc", pushes: [{ activity_type: "branch_creation", after: "abc", actor: { login: "odykyi" } }],
   createdAt: "2027-01-01T00:00:00Z", isDraft: false, labels: [], isCrossRepository: false, headRefName: "claude/x-abc123",
   baseRefName: "main", reviewDecision: "", mergeable: "MERGEABLE", commits: [{ committedDate: "2027-01-01T00:00:00Z" }],
 };

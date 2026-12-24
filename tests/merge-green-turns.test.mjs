@@ -32,6 +32,7 @@ else if (a[0] === "pr" && a[1] === "view") {
   const p = s.prs.find((x) => path.includes("/pulls/" + x.n + "/"));
   p.behind = 0; p.updated = true; s.log.push("update " + p.n); save(); out({});
 } else if (a[1] === "graphql") out({ data: { search: { pageInfo: { hasNextPage: false }, nodes: [] } } });
+else if (path.includes("/activity?")) { const n = decodeURIComponent(path).match(/claude\\/x(\\d+)/)[1]; out([{ activity_type: "branch_creation", after: "sha" + n, actor: { login: "odykyi" } }]); }
 else if (path.includes("/compare/")) out({ behind_by: bySha().behind });
 else if (path.includes("check-runs")) {
   const p = bySha(), running = p.running > 0;
