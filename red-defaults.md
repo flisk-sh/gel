@@ -1,14 +1,14 @@
-# Red default branches (2026-12-24 22:16 UTC)
+# Red default branches (2026-12-24 23:23 UTC)
 
-47 fixed, 8 still red.
+47 fixed, 10 still red.
 
 ## Fixed
 
 | Repository | Was failing | Red since | Fixed | Pull request |
 |---|---|---|---|---|
+| flisk-sh/ship | deploy / Deploy | 2026-12-24 22:16 | 2026-12-24 23:23 | https://github.com/flisk-sh/ship/pull/119 |
 | flisk-sh/flisk-cli | PR bot (cancelled) | 2026-12-24 19:24 | 2026-12-24 22:16 | https://github.com/flisk-sh/flisk-cli/pull/1295 |
 | flisk-sh/code | mac (cancelled) | 2026-12-24 18:22 | 2026-12-24 21:51 | https://github.com/flisk-sh/code/pull/614 |
-| flisk-sh/bot | Trace group 86194a73237c8b17: bot /bluesky error, 8 events, first 2026-12-11T08:23Z, last 2026-12-24T07:31Z, commit unknown. The error text is on traces.flisk.si (admin sign-in); do not copy it into a pull request., Trace group 963251bb5d76270c: bot /bluesky error, 8 events, first 2026-12-14T20:08Z, last 2026-12-23T04:17Z, commit unknown. The error text is on traces.flisk.si (admin sign-in); do not copy it into a pull request., Trace group 42bccf32cf4b0933: bot /x error, 4 events, first 2026-12-15T11:36Z, last 2026-12-21T23:00Z, commit unknown. The error text is on traces.flisk.si (admin sign-in); do not copy it into a pull request. | 2026-12-24 19:24 | 2026-12-24 21:12 | https://github.com/flisk-sh/bot/pull/99 |
 | flisk-sh/analytics | deploy / Deploy | 2026-12-24 15:24 | 2026-12-24 16:55 | https://github.com/flisk-sh/analytics/pull/255 |
 | flisk-sh/flisk.si | live | 2026-12-24 07:28 | 2026-12-24 14:22 | https://github.com/flisk-sh/flisk.si/pull/212 |
 | flisk-sh/skill-news | Live site https://skills.flisk.si/: the front page has no Flisk header: add the script https://flisk.si/assets/bar.js to it, or write gel:no-site-chrome and the reason in the page | 2026-12-24 00:22 | 2026-12-24 07:28 | https://github.com/flisk-sh/skill-news/pull/38 |
@@ -60,9 +60,11 @@
 |---|---|---|
 | flisk-sh/gel | selftest | 2026-12-22 13:41 |
 | flisk-sh/pages | Check and publish | 2026-12-24 16:55 |
-| flisk-sh/chat | Trace group 44fa9fb7885dc697: chat /api/run error, 28 events, first 2026-12-22T00:04Z, last 2026-12-24T10:46Z, commit 11c40f1. The error text is in flisk-sh/.github-private, branch trace-notes, trace-notes.json; do not copy it into a public place., Trace group c50a62fa9f5ae946: chat /api/run error, 1 events, first 2026-12-24T21:07Z, last 2026-12-24T21:07Z, commit 244e2bd. The error text is in flisk-sh/.github-private, branch trace-notes, trace-notes.json; do not copy it into a public place. | 2026-12-24 19:24 |
+| flisk-sh/chat | Trace group 44fa9fb7885dc697: chat /api/run error, 30 events, first 2026-12-22T00:04Z, last 2026-12-24T21:45Z, commit 8b88fee. The error text is in flisk-sh/.github-private, branch trace-notes, trace-notes.json; do not copy it into a public place., Trace group 5633ae4f01c04eb9: chat /api/run error, 4 events, first 2026-12-23T21:44Z, last 2026-12-23T21:44Z, commit unknown. The error text is in flisk-sh/.github-private, branch trace-notes, trace-notes.json; do not copy it into a public place., Trace group c50a62fa9f5ae946: chat /api/run error, 1 events, first 2026-12-24T21:07Z, last 2026-12-24T21:07Z, commit 244e2bd. The error text is in flisk-sh/.github-private, branch trace-notes, trace-notes.json; do not copy it into a public place. | 2026-12-24 19:24 |
 | flisk-sh/grow | Trace group 9032f5875958e390: grow /api/plan error, 1 events, first 2026-12-24T20:25Z, last 2026-12-24T20:25Z, commit unknown. The error text is in flisk-sh/.github-private, branch trace-notes, trace-notes.json; do not copy it into a public place., Trace group 7cfb30b467bc78ec: grow /api/plan error, 1 events, first 2026-12-24T19:58Z, last 2026-12-24T19:58Z, commit unknown. The error text is in flisk-sh/.github-private, branch trace-notes, trace-notes.json; do not copy it into a public place. | 2026-12-24 19:24 |
-| flisk-sh/flisk-inference | Trace group d539537f222ef0d5: inference /v<n>/chat/completions error, 49 events, first 2026-12-11T20:22Z, last 2026-12-24T20:24Z, commit unknown. The error text is in flisk-sh/.github-private, branch trace-notes, trace-notes.json; do not copy it into a public place. | 2026-12-24 19:24 |
+| flisk-sh/flisk-inference | Trace group d539537f222ef0d5: inference /v<n>/chat/completions error, 61 events, first 2026-12-11T20:22Z, last 2026-12-24T22:57Z, commit unknown. The error text is in flisk-sh/.github-private, branch trace-notes, trace-notes.json; do not copy it into a public place. | 2026-12-24 19:24 |
 | flisk-sh/translate | Trace group 31aa4aaea2aefede: learn /labs/<n>-salon-build unexpected, 1 events, first 2026-12-24T16:09Z, last 2026-12-24T16:09Z, commit 1fab351. Translate: step translate failed, a learner says. The lab's command is in flisk-sh/learn, content/labs. | 2026-12-24 19:24 |
 | flisk-sh/browser | mac (cancelled) | 2026-12-24 22:16 |
-| flisk-sh/ship | deploy / Deploy | 2026-12-24 22:16 |
+| flisk-sh/bot | Trace group a8cac6d7dcb307c8: bot /scheduled error, 288 events, first 2026-12-23T21:44Z, last 2026-12-24T21:44Z, commit unknown. The error text is in flisk-sh/.github-private, branch trace-notes, trace-notes.json; do not copy it into a public place. | 2026-12-24 23:23 |
+| flisk-sh/flisk-template-analog | Dependabot | 2026-12-24 23:23 |
+| flisk-sh/badges | build | 2026-12-24 23:23 |
