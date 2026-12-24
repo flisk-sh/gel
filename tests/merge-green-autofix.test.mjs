@@ -28,6 +28,14 @@ test("every check counts, and it waits while one runs or right after a push", ()
   assert.equal(ask({ commits: [{ ...pr.commits[0], committedDate: "2027-01-02T11:55:00Z" }] }).verdict, "wait");
 });
 
+test("a Worker logs pull request merges, with only wrangler configs in it (ADR 0025)", () => {
+  const logs = (path) => ask({ headRefName: "gel/fix-wrangler-observability", files: [{ path }] });
+  assert.equal(logs("web/wrangler.toml").verdict, "merge");
+  assert.match(logs("src/index.js").why, /src\/index\.js/);
+  const text = readFileSync(new URL("../scripts/autofix.mjs", import.meta.url), "utf8").split("\n").find((l) => l.trim().startsWith('"wrangler-observability": {'));
+  assert.ok(text && !text.includes(PERSON), "its body must not hand it to a person");
+});
+
 test("what a person decides stays with a person", () => {
   for (const n of Object.keys(FIXERS).filter((n) => !FIXERS[n].autoMerge)) assert.equal(ask({ headRefName: `gel/fix-${n}` }).why, "not an agent branch", n);
   assert.match(ask({ body: `x\n\n${PERSON} it did not build` }).why, /hands it to a person/);
