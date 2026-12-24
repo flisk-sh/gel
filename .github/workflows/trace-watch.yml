@@ -1,7 +1,8 @@
 # Reads the error groups of Flisk Traces. A group that began with a deploy gets a revert pull request; every other group becomes one line
 # in trace-watch.json on the `trace-watch` branch, which the hourly "Red default branches" job adds to its list, so the cloud fixers
 # open the fix in the right repository. No model runs here. Reasons in docs/adr/0044.
-# Until Traces lets this job in (flisk-sh/connectors ADR 0150, a draft) it reads nothing, says so in its log, and publishes nothing.
+# It proves itself to Traces with the token GitHub signs for this job (flisk-sh/connectors ADR 0150). Traces accepts this exact file on main:
+# renaming it needs a change in flisk-sh/traces too. Every step here can ask for that token, so add no third-party action to this job.
 # Kill switch: set the repository variable GEL_PAUSE to 1.
 name: Trace watch
 on:
@@ -22,6 +23,9 @@ jobs:
   watch:
     runs-on: ubuntu-latest
     timeout-minutes: 15
+    permissions:
+      contents: read
+      id-token: write # only this job: the token for traces.flisk.si
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
@@ -49,7 +53,7 @@ jobs:
           REPO: ${{ github.repository }}
         run: |
           set -euo pipefail
-          [ -s trace-watch.json ] || exit 0 # paused, or no access to Traces: an empty file is never "all fine"
+          [ -s trace-watch.json ] || exit 0 # paused: an empty file is never "all fine"
           if ! gh api "repos/$REPO/git/ref/heads/trace-watch" >/dev/null 2>&1; then
             gh api "repos/$REPO/git/refs" -f ref=refs/heads/trace-watch -f sha="$GITHUB_SHA" >/dev/null
           fi

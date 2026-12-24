@@ -1,6 +1,6 @@
 # 0044. Trace watch turns error groups into reverts and fix-list entries
 
-Date: 2026-12-24. Status: accepted by the owner's decision of the same day (flisk-sh/.github [ADR 0006](https://github.com/flisk-sh/.github/blob/main/docs/adr/0006-the-platform-course-finds-our-bugs.md), decision 5): the fixer is a GEL job, working name Trace watch, not a second bot or product, and no model runs inside it. **It does nothing yet**: it has no access to Traces until the owner accepts [flisk-sh/connectors ADR 0150](https://github.com/flisk-sh/connectors/pull/415) (a draft pull request).
+Date: 2026-12-24. Status: accepted by the owner's decision of the same day (flisk-sh/.github [ADR 0006](https://github.com/flisk-sh/.github/blob/main/docs/adr/0006-the-platform-course-finds-our-bugs.md), decision 5): the fixer is a GEL job, working name Trace watch, not a second bot or product, and no model runs inside it. It reads Traces with the token GitHub signs for the job ([flisk-sh/connectors ADR 0150](https://github.com/flisk-sh/connectors/blob/main/docs/adr/0150-gel-reads-traces-with-a-github-oidc-token.md), accepted 2026-12-24).
 
 ## Context
 
@@ -13,7 +13,7 @@ Date: 2026-12-24. Status: accepted by the owner's decision of the same day (flis
 ## Decision
 
 1. **Trace watch is a GEL job** (`.github/workflows/trace-watch.yml`, `scripts/trace-watch.mjs`, rules in `lib/trace-watch.mjs`), every 6 hours like the site watch, with the same kill switch (`GEL_PAUSE`) and a row in `lib/jobs.mjs`. It adds no model and no key.
-2. **It reads groups through one function**, `readGroups()` in `lib/trace-read.mjs`. Today it returns `null`: no access has been decided, and no key, secret or sign-in is created, read or sent from GEL. With `null` the job logs `NO_ACCESS`, changes nothing, prints nothing and publishes nothing (an empty file would read as "all fine"). When connectors ADR 0150 is accepted, only that function's body changes (and the workflow gains `id-token: write`).
+2. **It reads groups through one function**, `readGroups()` in `lib/trace-read.mjs`. It asks GitHub for a token for the audience `https://traces.flisk.si` and sends it to `GET /api/groups`; no key or secret exists for this. Without a job token (a run on a laptop) it returns `null`, and the job logs `NO_ACCESS` and publishes nothing. When GitHub or Traces refuses or does not answer, the run fails: a watch that cannot read must not look fine, and an empty file would read as "all fine".
 3. **Which groups count.** Kinds `error` and `unexpected` only: `slow`, `capped` and `rerouted` are limits and detours. A group marked `fixing`, `fixed` or `ignored` in Traces is left alone; one marked fixed and seen again comes back as open from Traces. A group whose app has no repository is skipped and named in the log. A group not seen for 3 days is not listed.
 4. **A group began with a deploy** when all of these hold, and then the job opens a revert pull request:
    - it is an `error` that is a `TypeError`, `ReferenceError`, `SyntaxError` or `RangeError` with a place in our own code. A status code alone ("a request failed with 502"), a timeout or a provider's message is not something a revert can undo;
@@ -45,7 +45,7 @@ Date: 2026-12-24. Status: accepted by the owner's decision of the same day (flis
 
 ## Consequences
 
-- No new bug is fixed until access exists: today the job runs, logs `NO_ACCESS` and stops. The tests run the whole decision with a fake reader.
+- Whoever can change `trace-watch.yml` on `main` can read the error groups (connectors ADR 0150, Risks). The tests run the whole decision with a fake reader.
 - ADR 0040 said "no new workflow". This one is a watch like the site watch and the quota watch, and it is the job ADR 0006 asked for; it is in the job register and `tests/jobs.test.mjs` checks it.
 - A revert merges by itself when its checks pass, like an MCP revert. A wrong revert is a pull request away from being put back, and it opens at most one per run (every 6 hours) and waits when two are open. The first live runs should be watched.
 - The thresholds (20 events, 45 minutes, 8 hours, 12 hours) are a first guess from 14 days of counts. They are constants in `LIMITS` with the reason beside each, and should be read again after the first weeks.

@@ -186,20 +186,14 @@ test("the fix list file is read only while it is fresh", () => {
 });
 
 test("without access the job reads nothing, changes nothing, and says so", async () => {
-  assert.equal(await readGroups(), null);
+  assert.equal(await readGroups({ env: {} }), null);
   const log = [];
   const touched = [];
   const io = new Proxy({}, { get: (_, name) => async () => { touched.push(name); } });
-  assert.equal(await run({ argv: [], env: {}, io, log: (l) => log.push(l), now: NOW }), "");
+  assert.equal(await run({ argv: [], env: {}, read: () => readGroups({ env: {} }), io, log: (l) => log.push(l), now: NOW }), "");
   assert.deepEqual(touched, []);
   assert.deepEqual(log, [NO_ACCESS]);
   assert.match(NO_ACCESS, /no access/i);
-});
-
-test("the reader is one function with no key, token or network call in it yet", () => {
-  const code = readFileSync(new URL("../lib/trace-read.mjs", import.meta.url), "utf8").split("\n").filter((l) => !l.trimStart().startsWith("//")).join("\n");
-  assert.doesNotMatch(code, /fetch\(|process\.env|authorization|bearer|secret|token|ACTIONS_ID_TOKEN|getIDToken/i);
-  assert.equal((code.match(/export (async )?function/g) ?? []).length, 1);
 });
 
 test("GEL_PAUSE stops the job before it reads anything", async () => {
@@ -220,14 +214,53 @@ test("with access, a run prints the file for the fix list and counts open revert
   assert.equal(out.repos["flisk-sh/chat"].length, 1);
 });
 
-test("the workflow runs every 6 hours, takes no OIDC permission yet, and the red-defaults job reads its file", () => {
+test("the workflow runs every 6 hours, and the red-defaults job reads its file", () => {
   const wf = readFileSync(new URL("../.github/workflows/trace-watch.yml", import.meta.url), "utf8");
   assert.match(wf, /cron: "20 \*\/6 \* \* \*"/);
-  assert.doesNotMatch(wf, /id-token/);
   assert.match(wf, /GEL_PAUSE/);
   assert.match(wf, /\[ -s trace-watch\.json \] \|\| exit 0/);
   const rd = readFileSync(new URL("../.github/workflows/red-defaults.yml", import.meta.url), "utf8");
   assert.match(rd, /contents\/trace-watch\.json\?ref=trace-watch/);
   assert.match(rd, /--traces trace-watch\.json/);
   assert.match(readFileSync(new URL("../scripts/red-defaults.mjs", import.meta.url), "utf8"), /traced\[`\$\{org\}\/\$\{r\.name\}`\]/);
+});
+
+const JOB = { ACTIONS_ID_TOKEN_REQUEST_URL: "https://run.example/token?api-version=2.0", ACTIONS_ID_TOKEN_REQUEST_TOKEN: "ask-me" };
+const web = (traces, github = () => Response.json({ value: "job.token.sig" })) => {
+  const calls = [];
+  return { calls, fetcher: async (url, init) => { calls.push([String(url), init.headers.authorization, init.redirect]); return String(url).startsWith("https://traces.flisk.si/") ? traces() : github(); } };
+};
+
+test("the job asks GitHub for a token for Traces only, and sends it to Traces only", async () => {
+  const w = web(() => Response.json({ days: 14, total: 1, groups: [group()] }));
+  const { groups } = await readGroups({ env: JOB, fetcher: w.fetcher });
+  assert.equal(groups[0].id, ID);
+  assert.deepEqual(w.calls, [
+    ["https://run.example/token?api-version=2.0&audience=https%3A%2F%2Ftraces.flisk.si", "Bearer ask-me", "error"],
+    ["https://traces.flisk.si/api/groups?days=14", "Bearer job.token.sig", "error"],
+  ]);
+});
+
+test("a watch that cannot read is a red run, and the message holds no token and no error text", async () => {
+  const secret = "TypeError: what a person typed";
+  const cases = [
+    [web(() => Response.json({}), () => new Response("", { status: 403 })), /no job token \(403\)/],
+    [web(() => Response.json({}), () => Response.json({})), /empty answer/],
+    [web(() => Response.json({ error: "not found" }, { status: 404 })), /refused this job/],
+    [web(() => new Response(secret, { status: 500 })), /answered 500/],
+    [web(() => new Response(secret)), /without a list/],
+    [web(() => { throw new Error(`${secret} job.token.sig`); }), /Traces did not answer/],
+  ];
+  for (const [w, message] of cases) await assert.rejects(readGroups({ env: JOB, fetcher: w.fetcher }), (e) => {
+    assert.match(e.message, message);
+    assert.doesNotMatch(e.message, /job\.token|ask-me|typed/);
+    return true;
+  });
+});
+
+test("the workflow gives the token to its one job, and Traces expects this file name", () => {
+  const yml = readFileSync(new URL("../.github/workflows/trace-watch.yml", import.meta.url), "utf8");
+  assert.equal(yml.match(/^ {6}id-token: write/gm)?.length, 1);
+  assert.doesNotMatch(yml, /^ {2}id-token/m);
+  for (const [, uses] of yml.matchAll(/uses: (\S+)/g)) assert.match(uses, /^(\.\/|actions\/checkout@[0-9a-f]{40}$)/, "a third-party step here could ask for the token");
 });

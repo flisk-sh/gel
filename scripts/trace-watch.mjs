@@ -3,7 +3,7 @@
 //   { at, repos: { "<owner/repo>": ["Trace group <id>: ..."] }, groups: { "<id>": { repo, since, last, status, ... } } }
 // scripts/red-defaults.mjs adds `repos` to its list (as the site watch's file), and a group that began with a deploy gets a revert pull request.
 // Rules in lib/trace-watch.mjs, reasons in docs/adr/0044. Nothing from an error's text is printed or published: only facts() (app, repository,
-// route, kind, count, first and last seen, commit, group id). Without access to Traces (lib/trace-read.mjs) it prints nothing and says so.
+// route, kind, count, first and last seen, commit, group id). Without a job token (lib/trace-read.mjs) it prints nothing and says so.
 //
 //   node scripts/trace-watch.mjs [--previous trace-watch.json] [--dry-run]
 //
@@ -16,7 +16,7 @@ import { NO_ACCESS, readGroups } from "../lib/trace-read.mjs";
 import { plan, previousOf } from "../lib/trace-watch.mjs";
 
 /** The real GitHub calls, as plan() wants them. */
-export function githubIo(gh = (...a) => execFileSync("gh", a, { encoding: "utf8", stdio: ["ignore", "pipe", "pipe"], maxBuffer: 1 << 26 })) {
+export function githubIo(gh = (...a) => execFileSync("gh", a, { encoding: "utf8", stdio: ["ignore", "pipe", "pipe"], maxBuffer: 1 << 26 })) { // NOSONAR S4036: runs the gh the user has on PATH, like any CLI
   const api = (path) => JSON.parse(gh("api", path));
   return {
     commit: async (repo, sha) => { try { const c = api(`repos/${repo}/commits/${sha}`); return { date: c.commit?.committer?.date ?? c.commit?.author?.date }; } catch { return null; } },
