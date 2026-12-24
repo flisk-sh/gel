@@ -111,9 +111,9 @@
  },
  {
   "guard": "tests-with-change",
-  "cases": 11,
-  "good": 8,
-  "bad": 3,
+  "cases": 19,
+  "good": 10,
+  "bad": 9,
   "recall": 1,
   "precision": 1,
   "falseBlocks": 0,

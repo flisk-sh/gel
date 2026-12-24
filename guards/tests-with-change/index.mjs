@@ -36,7 +36,27 @@ export const isLoopBranch = (ref) => /^gel\/(fix-[a-z0-9-]+|bump-pin|batch)$/.te
 const ADDS_BEHAVIOUR = /^fix\(site-chrome\): /;
 const owesTest = (ctx) => ctx.prHead === "gel/batch" && (ctx.subjects ?? []).some((s) => ADDS_BEHAVIOUR.test(s));
 
-export function run({ changes, cfg, ctx = {} }) {
+// A file that is an exact copy of one in another flisk-sh repository has its tests there (ADR 0046). The copy is proven, not
+// assumed: a workflow runs scripts/sync-<name>.mjs with --check, the script names the file and the source, and this pull request
+// changes neither of the two.
+const WORKFLOW = /^\.github\/workflows\/[^/]+\.ya?ml$/;
+const escape = (s) => s.replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
+function isSyncedCopy(file, { files = [], read, changed }) {
+  if (!read) return false;
+  const base = file.slice(file.lastIndexOf("/") + 1);
+  const script = `sync-${base.replace(/\.[^.]+$/, "")}.mjs`;
+  const own = files.filter((f) => {
+    if (changed.has(f) || !(f === `scripts/${script}` || f.endsWith(`/scripts/${script}`))) return false;
+    if (!file.startsWith(f.slice(0, -`scripts/${script}`.length))) return false;
+    const text = read(f) ?? "";
+    return text.includes(base) && text.includes("--check") && /raw\.githubusercontent\.com\/flisk-sh\//.test(text);
+  });
+  if (!own.length) return false;
+  const runs = new RegExp(`^(?!\\s*#).*${escape(script)}\\s+--check\\b`, "m");
+  return files.some((f) => WORKFLOW.test(f) && !changed.has(f) && runs.test(read(f) ?? ""));
+}
+
+export function run({ changes, cfg, ctx = {}, files, read }) {
   if (!changes || (isLoopBranch(ctx.prHead) && !owesTest(ctx))) return { pass: true, findings: [] };
   const c = cfg?.tests_with_change ?? {};
   const tests = c.tests ?? TESTS;
@@ -46,7 +66,8 @@ export function run({ changes, cfg, ctx = {} }) {
   if (touched.some((x) => matchAny(tests, x.file))) return { pass: true, findings: [] };
   // A deleted test is a test change too: removing code and its tests together is fine.
   if (changes.some((x) => x.status === "D" && matchAny(tests, x.from ?? x.file))) return { pass: true, findings: [] };
-  const src = touched.filter((x) => isSource(x.file));
+  const changed = new Set(changes.flatMap((x) => [x.file, x.from].filter(Boolean)));
+  const src = touched.filter((x) => isSource(x.file) && !isSyncedCopy(x.file, { files, read, changed }));
   if (!src.length) return { pass: true, findings: [] };
   return {
     pass: false,
