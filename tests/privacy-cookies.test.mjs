@@ -106,3 +106,16 @@ test("only name characters reach the page: no markup from the code that is read"
   assert.match(page, /`__Host-ok`: kept for 60 seconds/);
   assert.doesNotMatch(page, /evil|<img/);
 });
+
+// flisk-sh/traces, host, grow and founder: the shared sign-in makes the names from a slug, and the page said that there was no cookie
+test("the cookies of the shared Flisk sign-in are named, each with its lifetime", () => {
+  const shared = "//   const auth = fliskSession({ slug: 'fleet' });\nexport function fliskSession({ slug, days = 30, donePath = '/auth/done' }) {\n  return slug;\n}\n";
+  const use = (call, more = {}) => { const f = factsOf({ "src/flisk-session.js": shared, "src/auth.js": call, ...more }); return [f.cookies, f.lifetimes]; };
+  const of = (name, days) => [[`__Host-flisk_${name}`, `__Host-flisk_${name}_state`], { [`__Host-flisk_${name}`]: [`${days} days`], [`__Host-flisk_${name}_state`]: ["600 seconds"] }];
+  assert.deepEqual(use("export const auth = fliskSession({ slug: 'grow', days: 7, donePath: '/auth/done' });"), of("grow", 7));
+  assert.deepEqual(use("const auth = fliskSession({\n  slug: 'account',\n});"), of("account", 30), "the default of the shared code");
+  assert.deepEqual(use("import { DAYS } from './days.js';\nconst auth = fliskSession({ slug: 'traces', days: DAYS });", { "src/days.js": "export const DAYS = 14;" }), of("traces", 14));
+  assert.deepEqual(use("// const auth = fliskSession({ slug: 'x' });"), [[], []], "a comment is not a call");
+  // a length that can't be read is not guessed
+  assert.deepEqual(use("const auth = fliskSession({ slug: 'x', days: Number(env.DAYS) });")[1], { "__Host-flisk_x_state": ["600 seconds"] });
+});

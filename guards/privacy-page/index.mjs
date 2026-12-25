@@ -215,6 +215,16 @@ function cookiesOf(texts) {
       for (const [n, secs] of pairs(file, c, age)) if (typeof n === "string" && /^[A-Za-z_]/.test(n)) { const s = add(n); if (secs > 0 && secs <= CENTURY) s.add(secs); } // 0 deletes the cookie
     }
   }
+  // The shared sign-in (shared/flisk-session) builds its cookie names from a slug, so they stand in no file of the site. The call says them.
+  for (const file of files) for (const m of file.text.matchAll(/^(?!\s*(?:\/\/|\*)).*?(?<!function\s)\bfliskSession\(\s*\{/gm)) {
+    start();
+    const at = m.index + m[0].length, given = Object.fromEntries(split(file.text, at, ",").parts.map((p) => /^(\w+)\s*:\s*([\s\S]+)$/.exec(p)?.slice(1)).filter(Boolean));
+    const [slug] = values(given.slug ?? "", file, at), days = given.days === undefined ? [30] : values(given.days, file, at);
+    if (typeof slug !== "string") continue;
+    for (const d of days) if (d > 0 && d * 86400 <= CENTURY) add(`__Host-flisk_${slug}`).add(d * 86400);
+    add(`__Host-flisk_${slug}`);
+    add(`__Host-flisk_${slug}_state`).add(600);
+  }
   function pairs(file, cookie, age) {
     start();
     const nameExpr = cookie.name.startsWith("$") ? cookie.name.slice(2, -1) : `"${cookie.name}"`;
