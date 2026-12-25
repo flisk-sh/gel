@@ -4,7 +4,7 @@
 // gate"), and reads the others only to find it. Dry run unless --apply.
 // Needs CLOUDFLARE_ACCOUNT_ID, CLOUDFLARE_GATE_TOKEN (flisk-sh/secrets, target gel-firewall-gate) and GH_TOKEN (issues: write).
 import { execFileSync } from "node:child_process";
-import { NAME, NEVER, TITLE, body, decide, describe, expression, gated, jumped, meets } from "../lib/quota-gate.mjs";
+import { NAME, NEVER, TITLE, body, decide, describe, expression, gated, jumped, pageVisits } from "../lib/quota-gate.mjs";
 import { raise, resolve } from "../lib/stuck.mjs";
 
 if (["1", "true", "on", "yes"].includes(String(process.env.GEL_PAUSE ?? "").toLowerCase())) { console.log("GEL_PAUSE is set: nothing to do"); process.exit(0); }
@@ -73,25 +73,18 @@ for (let i = 1; i <= 7; i++) {
 // Which sites a Worker serves, and which part of their traffic the check would meet.
 const jumps = off ? [] : jumped(lastHour, before);
 const suspects = [];
-const script = {}; // host -> Worker
 const domains = await cf(`/accounts/${account}/workers/domains`);
 const routes = (await Promise.all(zones.map((z) => cf(`/zones/${z.id}/workers/routes`)))).flat();
 const hostsOf = (worker) => [...new Set([
   ...domains.filter((d) => d.service === worker).map((d) => d.hostname),
   ...routes.filter((r) => r.script === worker).map((r) => r.pattern.replace(/^https?:\/\//, "").split("/")[0]),
 ])].filter((h) => !h.includes("*") && zoneOf(h));
-for (const d of domains) script[d.hostname] = d.service;
 for (const w of jumps) {
   const seen = [];
   for (const host of hostsOf(w.script)) {
-    script[host] = w.script;
-    const v = await graph(`query($z:String!,$f:Time!,$t:Time!,$h:String!){viewer{zones(filter:{zoneTag:$z}){r:httpRequestsAdaptiveGroups(limit:5000,orderBy:[count_DESC],filter:{datetime_geq:$f,datetime_lt:$t,requestSource:"eyeball",clientRequestHTTPHost:$h,edgeResponseStatus_neq:403}){count dimensions{clientRequestPath userAgent clientRequestHTTPMethodName}}}}}`, { z: zoneOf(host).id, f: hourAgo.toISOString(), t: now.toISOString(), h: host });
-    let all = 0, met = 0;
-    for (const { count, dimensions: d } of v.zones[0].r) {
-      all += count;
-      if (meets({ path: d.clientRequestPath, userAgent: d.userAgent, method: d.clientRequestHTTPMethodName })) met += count;
-    }
-    if (all) seen.push({ host, requests: all, met, share: met / all });
+    const v = await graph(`query($z:String!,$f:Time!,$t:Time!,$h:String!){viewer{zones(filter:{zoneTag:$z}){r:httpRequestsAdaptiveGroups(limit:5000,orderBy:[count_DESC],filter:{datetime_geq:$f,datetime_lt:$t,requestSource:"eyeball",clientRequestHTTPHost:$h,edgeResponseStatus_neq:403}){count dimensions{clientRequestPath userAgent clientRequestHTTPMethodName cacheStatus}}}}}`, { z: zoneOf(host).id, f: hourAgo.toISOString(), t: now.toISOString(), h: host });
+    const { ran, met, share } = pageVisits(v.zones[0].r.map(({ count, dimensions: d }) => ({ count, path: d.clientRequestPath, userAgent: d.userAgent, method: d.clientRequestHTTPMethodName, cache: d.cacheStatus })));
+    if (ran) seen.push({ host, requests: ran, met, share });
   }
   // One Worker can serve several sites: only the busiest one is where the crowd is.
   const [busiest] = seen.sort((a, b) => b.met - a.met);
@@ -108,13 +101,14 @@ try {
 
 const d = decide({ suspects, state, challenged, skip: off ? Object.keys(state) : skip, now });
 
-// The issue and this log are public: a site is named only when a public repository's Wrangler config names its Worker.
+// The issue and this log are public: a site is named only when the repository with its name is public (videos.flisk.si:
+// flisk-sh/videos). The workflow's own token sees no private repository of another name, so that one answers 404 and stays hidden.
 const names = new Map();
 const name = (host) => {
   if (!names.has(host)) {
-    let shown = false;
-    try { shown = JSON.parse(gh(["api", "-X", "GET", "search/code", "-f", `q=org:flisk-sh "${script[host]}" filename:wrangler`])).total_count > 0; } catch { /* stays hidden */ }
-    names.set(host, shown && script[host] ? host : "a private site");
+    let open = false;
+    try { open = gh(["api", `repos/flisk-sh/${host.split(".")[0]}`, "--jq", ".private"]).trim() === "false"; } catch { /* not public, or no answer: hidden */ }
+    names.set(host, open ? host : "a private site");
   }
   return names.get(host);
 };

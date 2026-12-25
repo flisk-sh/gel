@@ -1,6 +1,6 @@
 import { test } from "node:test";
 import assert from "node:assert/strict";
-import { CALM, MAX_HOSTS, NAME, body, decide, describe, expression, gated, jumped, meets } from "../lib/quota-gate.mjs";
+import { CALM, MAX_HOSTS, NAME, body, decide, describe, expression, gated, jumped, meets, pageVisits } from "../lib/quota-gate.mjs";
 
 const at = (t) => new Date(`2026-12-25T${t}:00Z`);
 const videos = { host: "videos.flisk.si", requests: 1523, share: 0.9 };
@@ -50,6 +50,15 @@ test("the check meets page visits, and never Claude, APIs, files or our own tool
   assert.equal(meets({ path: "/", userAgent: "Claude-User" }), false);
   assert.equal(meets({ path: "/", userAgent: "flisk-safe-deploy" }), false);
   assert.equal(meets({ path: "/", userAgent: chrome, method: "POST" }), false);
+});
+test("a scraper with a real browser also loads files, which run no Worker and do not hide it (Dec 25, 18:10 UTC)", () => {
+  const linux = "Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 Chrome/159.0.0.0 Safari/537.36";
+  const rows = [["/watch", 1238, "none"], ["/watched.js", 1233, "hit"], ["/favicon.ico", 1068, "hit"], ["/icon.svg", 1031, "hit"], ["/favicon.ico", 375, "none"], ["/", 308, "none"]]
+    .map(([path, count, cache]) => ({ path, count, cache, userAgent: linux, method: "GET" }));
+  assert.deepEqual(pageVisits(rows), { ran: 1546, met: 1546, share: 1 });
+  const claude = [["/mcp", 2184, "POST"], ["/", 4, "GET"]].map(([path, count, method]) => ({ path, count, method, cache: "none", userAgent: method === "GET" ? linux : "Claude-User" }));
+  assert.ok(pageVisits(claude).share < 0.01);
+  assert.equal(pageVisits([]).share, 0);
 });
 test("the rule names only its sites, exempts /mcp, fits Cloudflare's limit, and matches nothing with no site", () => {
   const text = expression(["videos.flisk.si"]);
