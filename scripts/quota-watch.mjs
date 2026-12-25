@@ -3,7 +3,7 @@
 // issue in --home (default flisk-sh/gel) while something is off. Rules in lib/quota-watch.mjs. Dry run unless --apply.
 // Needs CLOUDFLARE_ACCOUNT_ID, CLOUDFLARE_ANALYTICS_TOKEN (Account Analytics: Read) and GH_TOKEN (issues: write).
 import { execFileSync } from "node:child_process";
-import { judge, body, LISTS, TITLE } from "../lib/quota-watch.mjs";
+import { judge, body, perHourNow, LISTS, TITLE } from "../lib/quota-watch.mjs";
 import { raise, resolve } from "../lib/stuck.mjs";
 
 if (["1", "true", "on", "yes"].includes(String(process.env.GEL_PAUSE ?? "").toLowerCase())) { console.log("GEL_PAUSE is set: nothing to do"); process.exit(0); }
@@ -54,24 +54,34 @@ const hours = Object.keys(perHour).sort((a, b) => a.localeCompare(b)).map((h) =>
 const ok = await Promise.all(LISTS.map(answers));
 const missing = LISTS.filter((_, i) => !ok[i]);
 
+const recentFrom = new Date(Math.max(+midnight, +thisHour - 3 * 3_600_000));
+const recent = {};
+if (thisHour > recentFrom) for (const r of await rows(recentFrom, thisHour, "scriptName")) recent[r.dimensions.scriptName] = (recent[r.dimensions.scriptName] ?? 0) + r.sum.requests;
+const pace = perHourNow(recent, (thisHour - recentFrom) / 3_600_000);
+
 const v = judge({ today, before, hours, missing, now });
 const top = Object.entries(today).sort((a, b) => b[1] - a[1]).slice(0, 8);
 
 // The issue and the log are public. A Worker is named only when a public repository's Wrangler config names it; GitHub's
-// search with the workflow's own token sees public repositories only. A search that fails hides the name.
+// search with the workflow's own token sees public repositories only. GitHub allows few code searches a minute, so one that
+// fails waits and is tried again; a name that still has no answer stays hidden.
 const shown = new Map();
-const name = (script) => {
-  if (!shown.has(script)) {
-    let found = false;
-    try { found = JSON.parse(gh(["api", "-X", "GET", "search/code", "-f", `q=org:flisk-sh "${script}" filename:wrangler`])).total_count > 0; } catch { /* hidden */ }
-    shown.set(script, found ? script : "a private Worker");
+const name = (script) => shown.get(script) ?? "a private Worker";
+const learn = async (script) => {
+  if (shown.has(script)) return;
+  for (let i = 0; i < 3; i++) {
+    try {
+      const found = JSON.parse(gh(["api", "-X", "GET", "search/code", "-f", `q=org:flisk-sh "${script}" filename:wrangler`])).total_count > 0;
+      shown.set(script, found ? script : "a private Worker");
+      return;
+    } catch { if (i < 2) await new Promise((r) => setTimeout(r, 30_000)); }
   }
-  return shown.get(script);
 };
 
 console.log(`${v.used} requests today, heading for ${v.end}; ${v.jumps.length} Worker(s) jumped; ${missing.length} list(s) missing`);
 if (v.alarm) {
-  const text = body(v, top, name, now);
+  for (const script of new Set([...v.jumps.map((w) => w.script), ...top.map(([w]) => w), ...pace.slice(0, 12).map(([w]) => w)])) await learn(script);
+  const text = body(v, top, name, now, pace.slice(0, 12));
   console.log(text);
   if (apply) console.log(raise(gh, home, TITLE, text));
 } else if (apply && resolve(gh, home, TITLE, `Back to normal: ${v.used} requests today, heading for ${v.end}.`)) console.log("alarm closed");
