@@ -40,16 +40,19 @@ export function client({ env = process.env, fetcher = fetch } = {}) {
   };
 }
 
+/** Text from outside cannot start a line of its own in the log, where GitHub reads commands. */
+const oneLine = (s) => String(s ?? "").replace(/[\r\n]+/g, " ").slice(0, 300);
+
 export async function main({ event, github, ledger, token, say = console.log, now = Date.now() }) {
   const events = event.workflow_run ? eventsOf(event.workflow_run) : [];
   const { taken, refused } = await ledger("events", { events });
-  say(`told  ${events.map((e) => `${e.type} ${e.status ?? e.timer}`).join(", ") || "nothing"}: ${taken} new`);
-  for (const r of refused) say(`refused ${r}`);
+  say(`told  ${events.map((e) => `${e.type} ${oneLine(e.status ?? e.timer)}`).join(", ") || "nothing"}: ${Number(taken)} new`);
+  for (const r of refused) say(`refused ${oneLine(r)}`);
   if (token) { await ledger("token", { token, expires: now + 58 * MIN }); say("gave  a token for one hour"); }
   const { commands, compare } = await ledger("commands/take", {});
   for (const c of commands) {
     const { events: saw, state, result } = await carryOut(c, github);
-    say(`${state.padEnd(5)} ${c.action} ${c.args.workflow ?? ""} ${c.args.run ?? ""} ${result ?? ""}`);
+    say(`${state.padEnd(5)} ${c.action} ${oneLine(c.args.workflow)} ${oneLine(c.args.run)} ${oneLine(result)}`);
     if (saw.length) await ledger("events", { events: saw });
     await ledger("commands/report", { key: c.key, state, result });
   }
