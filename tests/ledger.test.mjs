@@ -198,7 +198,7 @@ test("a lost event costs a look, not a wrong action", async () => {
   const run = w.start(BEAT, { takes: 1 });
   w.ledger.sql("DELETE FROM records WHERE id = ?", `run:${run.id}.1`);
   w.send({ id: "cmp 1", type: "runs.compared", runs: [] });
-  w.send({ id: "cmp 2", type: "runs.compared", runs: [runEvent(run, { jobStart: run.job })] });
+  w.send({ id: "cmp 2", type: "runs.compared", runs: [{ ...runEvent(run, { jobStart: run.job }), quiet: false, at: w.now - 11 * MIN }] });
   assert.equal(w.ledger.health(w.now).missed_events, 1);
 });
 

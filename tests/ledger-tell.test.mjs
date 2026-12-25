@@ -13,7 +13,7 @@ const iso = (t) => new Date(t).toISOString();
 const run = (over = {}) => ({ id: 7, run_attempt: 1, name: "Merge green agent PRs", event: "workflow_dispatch", path: ".github/workflows/merge-green.yml", status: "in_progress", conclusion: null, html_url: "https://github.com/flisk-sh/gel/actions/runs/7", created_at: iso(NOW - 5 * MIN), updated_at: iso(NOW), repository: { full_name: "flisk-sh/gel", private: false }, ...over });
 const local = (l) => async (path, body) => {
   if (path === "events") { let taken = 0; for (const e of body.events) if (l.apply(e, NOW)) taken++; l.tick(NOW); return { taken, refused: [] }; }
-  if (path === "commands/take") return { commands: l.take(NOW), compare: l.wantsCompare(NOW) };
+  if (path === "commands/take") return { commands: l.take(NOW) };
   if (path === "commands/report") return l.report(NOW, body);
   return {};
 };
@@ -26,24 +26,57 @@ test("a run of the merge job is a record and a beat, the other jobs are only a b
   assert.deepEqual(eventsOf(run({ path: ".github/workflows/ci.yml" })), []);
 });
 
-test("the first comparison learns what is there, and starts nothing for old cancelled runs", async () => {
-  const l = new Ledger(nodeStore(), { act: ["run", "timer"] }), calls = [];
-  const old = [run({ id: 3, status: "completed", conclusion: "cancelled", created_at: iso(NOW - 90 * MIN), updated_at: iso(NOW - 80 * MIN) }), run({ id: 2, status: "completed", conclusion: "success", updated_at: iso(NOW - 100 * MIN) })];
-  const github = async (method, path) => { calls.push(`${method} ${path}`); return { workflow_runs: old }; };
-  await main({ event: { workflow_run: run() }, github, ledger: local(l), say: () => {}, now: NOW });
-  assert.equal(calls.length, 1);
+/** GitHub's lists of runs, newest first, from what the test says ran. */
+const lists = (runs) => async (method, path) => {
+  assert.equal(method, "GET", path);
+  const file = path.match(/workflows\/([\w.-]+)\//)?.[1];
+  return file ? { workflow_runs: runs.filter((r) => r.path.endsWith(file)).sort((x, y) => y.id - x.id) } : { state: "active" };
+};
+
+test("the first look learns what is there, and starts nothing for old cancelled runs", async () => {
+  const l = new Ledger(nodeStore(), { act: ["run", "timer"] });
+  const runs = [run(), run({ id: 3, status: "completed", conclusion: "cancelled", created_at: iso(NOW - 90 * MIN), updated_at: iso(NOW - 80 * MIN) }), run({ id: 2, status: "completed", conclusion: "success", updated_at: iso(NOW - 100 * MIN) })];
+  await main({ event: {}, github: lists(runs), ledger: local(l), say: () => {}, now: NOW });
   assert.deepEqual(l.where("kind = 'run'").map((r) => r.state).sort(), ["done", "done", "running"]);
   assert.equal(l.health(NOW).missed_events, 0);
-  assert.equal(l.wantsCompare(NOW), false);
 });
 
-test("a late job that GitHub shows as running is not late, and nobody is told", async () => {
+test("a late job that GitHub shows as waiting is not late, and nobody is told", async () => {
   const l = new Ledger(nodeStore(), { act: ["timer"] });
   l.apply({ id: "beat", type: "timer.fired", timer: "Heartbeat", repo: "flisk-sh/gel", workflow: "heartbeat.yml", ...TIMERS["heartbeat.yml"], at: NOW - 36 * MIN, public: true }, NOW - 36 * MIN);
-  l.setMeta("compared", NOW);
-  const github = async (method, path) => { assert.equal(method, "GET"); return path.endsWith("per_page=20") ? { workflow_runs: [run({ status: "waiting", path: ".github/workflows/heartbeat.yml" })] } : { state: "active" }; };
-  await main({ event: {}, github, ledger: local(l), say: () => {}, now: NOW });
+  await main({ event: {}, github: lists([run({ status: "waiting", path: ".github/workflows/heartbeat.yml" })]), ledger: local(l), say: () => {}, now: NOW });
   assert.deepEqual([l.get("timer:Heartbeat").state, l.get("timer:Heartbeat").deadline], ["armed", NOW + 35 * MIN]);
+});
+
+// 2026-12-25, 01:31 to 03:07: every run was started by the heartbeat with its job's own token. GitHub sent no event for any of them, and the
+// ledger called two healthy jobs late.
+test("runs that GitHub tells nobody about are seen by the look of each beat, and a dead heartbeat is still noticed", async () => {
+  const l = new Ledger(nodeStore(), { act: ["timer", "run"] }), runs = [], started = [];
+  let now = NOW, id = 100, alive = true;
+  const ran = (file, name) => runs.push(run({ id: id++, name, path: `.github/workflows/${file}`, status: "completed", conclusion: "success", created_at: iso(now), updated_at: iso(now) }));
+  const github = async (method, path) => {
+    if (method === "GET") return path.endsWith("flisk-sh/gel") ? { default_branch: "main" } : lists(runs)(method, path);
+    const file = path.match(/workflows\/([\w.-]+)\/dispatches/)[1];
+    started.push([file, now]);
+    ran(file, { "merge-green.yml": "Merge green agent PRs", "heartbeat.yml": "Heartbeat" }[file] ?? "Schedule watchdog");
+    return null;
+  };
+  const ledger = async (path, body) => {
+    if (path === "events") { let taken = 0; for (const e of body.events) if (l.apply(e, now)) taken++; l.tick(now); return { taken, refused: [] }; }
+    if (path === "commands/take") return { commands: l.take(now) };
+    return path === "commands/report" ? l.report(now, body) : {};
+  };
+  const job = () => main({ event: {}, github, ledger, say: () => {}, now, wait: async () => {} });
+  for (let m = 0; m < 240; m++, now += MIN) {
+    if (m === 180) alive = false;
+    if (alive && m % 15 === 0) { ran("merge-green.yml", "Merge green agent PRs"); ran("schedule-watchdog.yml", "Schedule watchdog"); ran("heartbeat.yml", "Heartbeat"); await job(); }
+    l.tick(now);
+    if (l.commands("queued").length) await job(); // the ledger asked for a run
+    if (m === 179) assert.deepEqual([started, l.audit().filter((a) => /late/.test(a.what)), l.health(now).missed_events], [[], [], 0]);
+  }
+  assert.deepEqual([...new Set(started.map(([file]) => file))].sort(), ["heartbeat.yml", "merge-green.yml"]);
+  assert.equal(started[0][1], NOW + (165 + 35) * MIN);
+  assert.deepEqual(l.inbox(), []);
 });
 
 test("a cancelled run is no loss when a later one already did the work", () => {

@@ -18,6 +18,8 @@ const SCHEMA = [
 ];
 /** Whoever takes a command reports back within this time, or somebody else may take it. */
 export const COMMAND_LEASE = 5 * 60_000;
+/** A run nobody told the ledger about, and that ended longer ago than this, is not started again. */
+const HISTORY = 2 * 3_600_000;
 /** Ended records, old events and old audit lines are kept this long. */
 export const KEEP = 90 * DAY;
 const ORDER = { waiting: 0, running: 1, completed: 2 };
@@ -147,9 +149,6 @@ export class Ledger {
   }
 
   // ---- commands ----
-  /** Once a day the ledger asks to be compared with GitHub: an event can get lost, and then no deadline is ever set. */
-  wantsCompare(now) { return now - Number(this.meta("compared") ?? 0) > DAY; }
-
   /** Hand out what is queued. Whoever takes it reports within COMMAND_LEASE. */
   take(now, max = 20) {
     return this.tx(() => this.commands("queued").slice(0, max).map((c) => {
@@ -227,18 +226,20 @@ const ON = {
   // A timer fired, or was set up. every: how often it should, grace: how late it may be.
   "timer.fired"(e, now) {
     const id = `timer:${e.timer}`, old = this.get(id);
-    const data = { ...old?.data, name: e.timer, repo: e.repo ?? old?.data.repo, workflow: e.workflow ?? old?.data.workflow, partial: e.partial ?? old?.data.partial, every: e.every ?? old?.data.every, grace: e.grace ?? old?.data.grace ?? 0, url: e.url ?? old?.data.url };
+    if (old && e.at <= (old.data.last ?? 0)) return; // older than what is known
+    const data = { ...old?.data, name: e.timer, repo: e.repo ?? old?.data.repo, workflow: e.workflow ?? old?.data.workflow, partial: e.partial ?? old?.data.partial, every: e.every ?? old?.data.every, grace: e.grace ?? old?.data.grace ?? 0, last: e.at, url: e.url ?? old?.data.url };
     this.put(now, { id, kind: "timer", state: "armed", owner: data.workflow, waits_on: "its next beat", public: e.public ?? old?.public ?? false, data, deadline: e.at + data.every + data.grace });
   },
   "run.seen"(e, now) { seeRun(this, e, now); },
-  // Somebody compared the ledger with GitHub. What it did not know is a fault of the intake, except the first time.
+  // What GitHub shows now. A run that ended long ago, or before the ledger was there, is history: nothing is started again for it.
   "runs.compared"(e, now) {
     const first = this.meta("compared") === null;
-    // a run that is over and was never known is history: nothing is started again for it
-    for (const r of e.runs) if (r.status === "completed" && !this.get(run(r.run))) {
-      this.put(now, { id: run(r.run), kind: "run", state: "done", owner: r.workflow, public: !!r.public, data: { name: r.name, repo: r.repo, workflow: r.workflow, run: r.run, slot: r.workflow, scope: r.scope ?? "full", created: r.created ?? now, good: r.conclusion === "success", url: r.url } });
-      if (!first) { this.count("missed"); this.log(now, run(r.run), "an event was missed"); }
-    } else if (seeRun(this, { ...r, at: Math.min(r.at ?? now, now) }, now) && !first) { this.count("missed"); this.log(now, run(r.run), "an event was missed"); }
+    for (const r of e.runs) {
+      const known = this.get(run(r.run));
+      if (r.status === "completed" && !known && (first || now - r.at > HISTORY)) this.put(now, { id: run(r.run), kind: "run", state: "done", owner: r.workflow, public: !!r.public, data: { name: r.name, repo: r.repo, workflow: r.workflow, run: r.run, slot: r.workflow, scope: r.scope ?? "full", created: r.created ?? now, good: r.conclusion === "success", url: r.url } });
+      // an event was on its way for a few minutes at most, and for a quiet run there is none
+      else if (seeRun(this, { ...r, at: Math.min(r.at ?? now, now) }, now) && !first && !r.quiet && now - r.at > 10 * 60_000) { this.count("missed"); this.log(now, run(r.run), "an event was missed"); }
+    }
     this.setMeta("compared", now);
   },
   "thread.working"(e, now) { thread(this, e, now, { state: "working", waits_on: "the end of its turn", deadline: e.at + TURN_LEASE }); },
