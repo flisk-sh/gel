@@ -70,7 +70,7 @@ export class LedgerObject extends DurableObject {
     await this.plan();
     return { taken, refused };
   }
-  async take() { const now = Date.now(); if (!this.spend(now)) return { error: "too many requests today" }; const commands = this.ledger.take(now), compare = this.ledger.wantsCompare(now); await this.plan(); return { commands, compare }; }
+  async take() { const now = Date.now(); if (!this.spend(now)) return { error: "too many requests today" }; const commands = this.ledger.take(now); await this.plan(); return { commands }; }
   async report(r) { const now = Date.now(); if (!this.spend(now)) return { error: "too many requests today" }; this.ledger.report(now, r); await this.plan(); return { ok: true }; }
   health() { return this.ledger.health(Date.now()); }
   page() { return page(this.ledger, Date.now()); }
