@@ -21,3 +21,4 @@ Nothing here imports the rest of gel, so the folder can move to a repository of 
 - A new cause is one entry in `REPAIRS`, one line in `expire` or in an event, and one replay in the tests.
 - `ACT` in `wrangler.toml` lists the kinds that are repaired. For the others the ledger only writes down what it would do. Timers and runs are on since 25 December 2026.
 - Pull requests are only watched, and only those of public repositories. What the merge job says about them is sorted by `pullState` in `kinds.mjs`.
+- Claude chats are seen through their open pull requests, and only watched (docs/adr/0054). A line `Waits for: the owner` in the description says that a chat is not stalled.

@@ -19,6 +19,12 @@ export const ENDED = new Set(["done", "failed", "moved", "answered", "closed"]);
 
 /** How long a pull request may stay in one state. One that waits for the owner may stay for ever, as long as somebody still sees it. */
 export const PULL_LIMIT = { moving: 4 * 60 * MIN, queued: 2 * DAY, blocked: DAY, draft: 7 * DAY, owner: DAY };
+/** A Claude chat that still has a step to do on its pull request shows a sign of life at least this often: a push, or a comment. */
+export const CHAT_QUIET = 90 * MIN;
+/** This many such chats, all silent and with no sign from any other for ALL_QUIET, have one cause: the account's usage limit (docs/adr/0054). */
+export const TOGETHER = 3, ALL_QUIET = 60 * MIN;
+/** The usage limit comes back within five hours. Claude then wakes its chats itself, spread over some minutes. */
+export const LIMIT_WINDOW = 5 * 60 * MIN + 20 * MIN, WAKE_SPREAD = 30 * MIN;
 // The merge job's own words for what only a person can settle (lib/merge-green.mjs, lib/merge-contributor.mjs; tests/ledger-pulls.test.mjs
 // checks that they still match). Anything else it skips is for the author to fix.
 const OWNER = /push record does not show|only a person merge|a person merges|hands it to a person|^labelled |someone else committed|not an agent branch|^from a fork|did not open it|this fixer may not|Dependabot is not merged here|a runtime major version|no version change found|no test or build check passed|no approval of the head|await approval|changes \.github|requires no check|required checks cannot be read|base branch changed after the approval/;
@@ -43,6 +49,9 @@ export const REPAIRS = {
   "what it waits for did not come": { first: 10 * MIN, steps: ["wake", "wake"] },
   "check left behind": { first: 15 * MIN, steps: ["wake", "wake"] },
   "check did not fire": { first: 15 * MIN, steps: ["wake", "wake"] },
+  // `chat` and `limit` are not in ACT: they are only watched for now
+  "chat stalled": { first: 20 * MIN, steps: ["wake", "wake"] },
+  "still silent after the limit": { first: 20 * MIN, steps: ["wake"] },
   // pull requests are only watched for now: `pull` is not in ACT
   "not merged in time": { first: 10 * MIN, steps: ["wake"] },
   "its turn did not come": { first: 10 * MIN, steps: ["wake"] },
@@ -63,6 +72,9 @@ export function expire(record) {
     case "thread waiting": return { state: "waiting", cause: "what it waits for did not come" };
     case "check armed": return { state: "late", cause: "check did not fire" };
     case "approval asked": return { state: "renewing", cause: "link expires" };
+    case "chat owes": return { state: "owes", cause: "chat stalled" };
+    case "chat waiting": return { state: "waiting", cause: "what it waits for did not come" };
+    case "limit suspected": return { state: "suspected", cause: "still silent after the limit" };
     case "pull moving": return { state: "moving", cause: "not merged in time" };
     case "pull queued": return { state: "queued", cause: "its turn did not come" };
     case "pull blocked": return { state: "blocked", cause: "nobody fixed it" };
@@ -100,6 +112,8 @@ export function wakeText(records) {
     "no sign of life": "The last turn here ended without a result. Go on with the work, or say what it waits for.",
     "stopped with nothing to wait for": "Work is left here and nothing is set to continue it. Go on with it, or say what it waits for.",
     "what it waits for did not come": "What this work waited for did not come in time. Look at it again and go on.",
+    "chat stalled": "This pull request still needs a step from its chat, and nothing has happened here for a while. Go on with it. If it waits for something, write that in the description on a line of its own, such as `Waits for: the owner` or `Waits for: the release, until 2026-12-26T09:00Z`.",
+    "still silent after the limit": "All Claude chats have been silent for hours, longer than a usage limit lasts. If you can read this, go on with the work here.",
     "check left behind": `This conversation moved, and ${n} scheduled check${n === 1 ? "" : "s"} stayed behind. Set ${n === 1 ? "it" : "them"} up again here.`,
     "check did not fire": `${n} scheduled check${n === 1 ? "" : "s"} did not run. Do the check now, and set it up again if it is gone.`,
     "link expires": "The link the owner was asked to open is about to stop working, or already did. Make a new one and ask again.",

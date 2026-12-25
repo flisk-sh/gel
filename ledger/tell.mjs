@@ -2,8 +2,10 @@
 // The job in gel that talks to the ledger (.github/workflows/ledger.yml): tells it what just happened, hands it a token for one hour,
 // takes the commands that wait and carries them out. It proves who it is with the token GitHub signs for the job.
 // A ledger that does not answer turns this job red, and the schedule watchdog raises the alarm (scripts/ledger-health.mjs).
+import { createHash } from "node:crypto";
 import { readFileSync } from "node:fs";
 import { AUDIENCE } from "./identity.mjs";
+import { pullState } from "./kinds.mjs";
 import { carryOut, githubClient, logReader, runEvent } from "./hands.mjs";
 
 const MIN = 60_000, HOME = "flisk-sh/gel";
@@ -69,12 +71,32 @@ export function pullsIn(log) {
   return [...found.values()];
 }
 
+/**
+ * What a pull request tells about the Claude chat behind it. The link to the chat in its text is only kept as a short hash, to see which
+ * pull requests belong together. sign: the last push that no bot made, or the last comment by its author. waits: a line "Waits for: ..., until <time>" in the text.
+ */
+export async function chatOf({ repo, number }, github) {
+  const pr = await github("GET", `repos/${repo}/pulls/${number}`), text = pr.body ?? "";
+  const link = text.match(/\bthread=(cmsg_\w+)/)?.[1] ?? text.match(/\bclaude\.ai\/code\/(session_\w+)/)?.[1];
+  if (!link) return {};
+  // a chat often commits under a name that belongs to no account, so only a push by a bot (GEL, Dependabot) is known not to be its own
+  const bot = (x) => x?.type === "Bot" || /\[bot\]$|^flisk-gel$/.test(x?.login ?? "");
+  const [head, comments] = await Promise.all([github("GET", `repos/${repo}/commits/${pr.head.sha}`), github("GET", `repos/${repo}/issues/${number}/comments?per_page=100&since=${new Date(Date.parse(pr.updated_at) - 86_400_000).toISOString()}`)]);
+  const signs = [pr.created_at, ...(!bot(head.author) ? [head.commit.committer.date] : []), ...comments.filter((c) => c.user?.login === pr.user.login).map((c) => c.created_at)].map((t) => Date.parse(t));
+  const line = text.match(/^Waits for: *([^\r\n]{1,120}?)(?:, until (\d{4}-\d\d-\d\dT\d\d:\d\dZ))?\s*$/m), until = Date.parse(line?.[2]);
+  return { chat: createHash("sha256").update(link).digest("hex").slice(0, 12), sign: Math.max(...signs), ...(line ? { waits: { what: line[1], ...(until ? { until } : {}) } } : {}) };
+}
+
 /** The pull requests of public repositories, as one event. Private ones are left out here, so they never reach the ledger. Null: nothing to tell. */
 export async function pulls(run, { github, readLog }) {
   const { jobs } = await github("GET", `repos/${HOME}/actions/runs/${Number(run.id)}/jobs`);
   const all = pullsIn(await readLog(HOME, jobs[0].id));
   const open = new Map(await Promise.all([...new Set(all.map((p) => p.repo))].map(async (repo) => [repo, await github("GET", `repos/${repo}`).then((r) => r.private === false, (e) => { if (e.status === 404 || e.status === 403) return false; throw e; })])));
-  const shown = all.filter((p) => open.get(p.repo)).map((p) => ({ ...p, public: true }));
+  const shown = await Promise.all(all.filter((p) => open.get(p.repo)).map(async (p) => ({
+    ...p, public: true,
+    // three reads each, so not for the many that wait for the owner or for their turn: no chat has a step to do there
+    ...(["draft", "blocked", "moving"].includes(pullState(p.verdict, p.why)) ? await chatOf(p, github).catch(() => ({ unread: true })) : {}),
+  })));
   return shown.length ? { id: `pulls ${run.id}.${run.run_attempt ?? 1}`, type: "pulls.seen", at: Date.parse(run.updated_at), pulls: shown } : null;
 }
 
