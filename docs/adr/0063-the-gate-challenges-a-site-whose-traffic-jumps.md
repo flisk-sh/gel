@@ -17,6 +17,8 @@ Two days earlier the same scraper had passed another rule by changing its header
 - **Off:** after 6 hours, once there are fewer than 200 checks an hour and the traffic no longer jumps.
 - **Never checked:** `/mcp`, APIs, sign-in, webhooks, badges and files, Claude, GitHub, search engines Cloudflare has verified, and our
   own tools. Four sites are never gated, because other sites or sign-in depend on them (`NEVER` in `lib/quota-gate.mjs`).
+- The videos home page and its hand-picked films (`/watch/vimeo/`) stay open while videos is gated (`OPEN` in `lib/quota-gate.mjs`), by the owner's
+  choice of 25 December. Its old addresses with `?q=` have the lasting check of flisk-sh/secrets ADR 0037.
 - At most 4 sites at once. More than that is not a crawler on one site, and a person has to look.
 - One rule per zone belongs to the gate, "GEL gate [keep]". It writes no other rule. Which sites are gated since when is kept in that
   rule's description, so there is no other state to lose.

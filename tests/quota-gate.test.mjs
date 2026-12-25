@@ -64,9 +64,13 @@ test("the rule names only its sites, exempts /mcp, fits Cloudflare's limit, and 
   const text = expression(["videos.flisk.si"]);
   assert.match(text, /^\(http\.host in \{"videos\.flisk\.si"\}\) and /);
   for (const part of ['not cf.client.bot', '"/mcp"', 'not ip.src.asnum in {399358 36459}', 'not starts_with(http.request.uri.path, "/api/")']) assert.ok(text.includes(part), part);
-  assert.ok(expression(Array.from({ length: MAX_HOSTS }, (_, i) => `a-very-long-name-for-a-site-${i}.flisk.si`)).length < 4096);
+  assert.ok(expression(Array.from({ length: MAX_HOSTS }, (_, i) => i ? `a-very-long-name-for-a-site-${i}.flisk.si` : "videos.flisk.si")).length < 4096);
   assert.match(expression([]), /gel-gate\.invalid/);
   assert.throws(() => expression(['x"} or true or http.host in {"y.z']), /not a host name/);
+});
+test("the videos home page and hand-picked films stay open while videos is gated, and other sites have no such pages", () => {
+  assert.ok(expression(["videos.flisk.si"]).includes('(not (http.host eq "videos.flisk.si" and (http.request.uri.path in {"/"} or starts_with(http.request.uri.path, "/watch/vimeo/"))))'));
+  assert.ok(!expression(["tools.flisk.si"]).includes("vimeo"));
 });
 test("the public issue shows a site only by the name it is given", () => {
   const text = body({ "secret.flisk.si": at("03:00") }, null, () => "a private site");
