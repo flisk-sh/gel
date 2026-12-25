@@ -1,29 +1,16 @@
 {
-  "at": "2026-12-25T15:59:15.930Z",
+  "at": "2026-12-25T18:49:06.146Z",
   "repos": [
     {
       "repo": "flisk-sh/code",
       "branch": "main",
-      "open": 207,
-      "taken": 0,
+      "open": 181,
+      "taken": 23,
       "hunts": [],
       "queue": [
         {
           "number": 285,
           "title": "Factory: after a token or time limit, Resume answers 200 and the run re-pauses on the next tick; limits cannot be raised",
-          "labels": [
-            "bug",
-            "dogfood",
-            "has-repro",
-            "priority: P2"
-          ],
-          "priority": 2,
-          "author": "odykyi",
-          "created": "2026-12-16"
-        },
-        {
-          "number": 286,
-          "title": "Approval card cuts each item to 160 characters, hiding the end of long check commands",
           "labels": [
             "bug",
             "dogfood",
@@ -63,45 +50,6 @@
         {
           "number": 291,
           "title": "Factory puts planner text into the PR body unsanitised: @mentions notify people, Fixes #N closes unrelated issues",
-          "labels": [
-            "bug",
-            "dogfood",
-            "has-repro",
-            "priority: P2"
-          ],
-          "priority": 2,
-          "author": "odykyi",
-          "created": "2026-12-16"
-        },
-        {
-          "number": 293,
-          "title": "Secret-path deny list misses credentials.json, secrets.yml, service-account.json, terraform.tfstate, .envrc and kubeconfig; cat of them runs without a card",
-          "labels": [
-            "bug",
-            "dogfood",
-            "has-repro",
-            "priority: P2"
-          ],
-          "priority": 2,
-          "author": "odykyi",
-          "created": "2026-12-16"
-        },
-        {
-          "number": 294,
-          "title": "redact() leaves Stripe rk_live, Azure AccountKey, SendGrid, GitLab, Hugging Face tokens and Basic auth headers intact",
-          "labels": [
-            "bug",
-            "dogfood",
-            "has-repro",
-            "priority: P2"
-          ],
-          "priority": 2,
-          "author": "odykyi",
-          "created": "2026-12-16"
-        },
-        {
-          "number": 295,
-          "title": "validateCommand denies shells but allows rg --pre, fd -x, tar --checkpoint-action, ssh ProxyCommand, npm exec and 50 more code runners",
           "labels": [
             "bug",
             "dogfood",
@@ -154,45 +102,6 @@
         {
           "number": 304,
           "title": "Git panel shows every untracked file as +0 -0 (totals and commit draft too) while Changes counts 200,005 lines",
-          "labels": [
-            "bug",
-            "dogfood",
-            "has-repro",
-            "priority: P2"
-          ],
-          "priority": 2,
-          "author": "odykyi",
-          "created": "2026-12-16"
-        },
-        {
-          "number": 305,
-          "title": "Commit draft lists .env and other secret-looking files, and breaks on file names with a newline; /api/git and /api/changes disagree",
-          "labels": [
-            "bug",
-            "dogfood",
-            "has-repro",
-            "priority: P2"
-          ],
-          "priority": 2,
-          "author": "odykyi",
-          "created": "2026-12-16"
-        },
-        {
-          "number": 306,
-          "title": "A SKILL.md symlink to a secret file is read into the prompt when the skill is named (no secret or containment check)",
-          "labels": [
-            "bug",
-            "dogfood",
-            "has-repro",
-            "priority: P2"
-          ],
-          "priority": 2,
-          "author": "odykyi",
-          "created": "2026-12-16"
-        },
-        {
-          "number": 307,
-          "title": "Agent writes to .husky, .vscode/tasks.json, GitLab/Jenkins CI, AGENTS.md and .cursor are not protected; isExecSensitive is never called",
           "labels": [
             "bug",
             "dogfood",
@@ -263,6 +172,96 @@
             "bug",
             "documentation",
             "dogfood",
+            "priority: P2"
+          ],
+          "priority": 2,
+          "author": "odykyi",
+          "created": "2026-12-16"
+        },
+        {
+          "number": 319,
+          "title": "Factory never cleans up: every run leaves worktrees, a detached base checkout and claude/factory-* branches in the person's repo and app data",
+          "labels": [
+            "bug",
+            "dogfood",
+            "has-repro",
+            "priority: P2"
+          ],
+          "priority": 2,
+          "author": "odykyi",
+          "created": "2026-12-16"
+        },
+        {
+          "number": 322,
+          "title": "Factory ignores a reviewer's Request changes: reviews and reviewDecision are never read, so an unprotected repo can be merged over it",
+          "labels": [
+            "bug",
+            "dogfood",
+            "priority: P2"
+          ],
+          "priority": 2,
+          "author": "odykyi",
+          "created": "2026-12-16"
+        },
+        {
+          "number": 323,
+          "title": "Factory and required reviews: one refused merge pauses the run, and an approval on GitHub is never picked up",
+          "labels": [
+            "bug",
+            "dogfood",
+            "has-repro",
+            "priority: P2"
+          ],
+          "priority": 2,
+          "author": "odykyi",
+          "created": "2026-12-16"
+        },
+        {
+          "number": 324,
+          "title": "Factory gives up after one transient merge error ('Base branch was modified', HTTP 502) and pauses the run",
+          "labels": [
+            "bug",
+            "dogfood",
+            "has-repro",
+            "priority: P2"
+          ],
+          "priority": 2,
+          "author": "odykyi",
+          "created": "2026-12-16"
+        },
+        {
+          "number": 325,
+          "title": "Factory abandons a CI check that runs longer than 60 minutes and does not notice when it turns green",
+          "labels": [
+            "bug",
+            "dogfood",
+            "has-repro",
+            "priority: P2"
+          ],
+          "priority": 2,
+          "author": "odykyi",
+          "created": "2026-12-16"
+        },
+        {
+          "number": 326,
+          "title": "Factory: a reviewer's commit on the PR branch leaves the item stuck, and Resume loops back to the same state",
+          "labels": [
+            "bug",
+            "dogfood",
+            "has-repro",
+            "priority: P2"
+          ],
+          "priority": 2,
+          "author": "odykyi",
+          "created": "2026-12-16"
+        },
+        {
+          "number": 329,
+          "title": "Factory: an unrelated, already-red check on main makes it push and merge an unrequested fix PR, then pause the run",
+          "labels": [
+            "bug",
+            "dogfood",
+            "has-repro",
             "priority: P2"
           ],
           "priority": 2,
@@ -676,455 +675,12 @@
       ]
     },
     {
-      "repo": "flisk-sh/flisk-cli",
-      "branch": "main",
-      "open": 153,
-      "taken": 0,
-      "hunts": [],
-      "queue": [
-        {
-          "number": 993,
-          "title": "install-deps.sh passes unsupported --concurrent-tasks to bun install: bun 1.3.x installs a stray package \"4\", bun 1.4.x exits 1",
-          "labels": [
-            "bug",
-            "area: cli",
-            "dogfood",
-            "has-repro",
-            "root-cause-known",
-            "priority: P1"
-          ],
-          "priority": 1,
-          "author": "odykyi",
-          "created": "2026-12-16"
-        },
-        {
-          "number": 1010,
-          "title": "Registering a shared library (--type sdk) breaks `flisk up`: the SDK is treated as a Docker service",
-          "labels": [
-            "bug",
-            "area: cli",
-            "dogfood",
-            "has-repro",
-            "priority: P1"
-          ],
-          "priority": 1,
-          "author": "odykyi",
-          "created": "2026-12-16"
-        },
-        {
-          "number": 460,
-          "title": "Duplicate PRs for the same issue waste review time: add PR-to-issue linking and a claim convention",
-          "labels": [
-            "enhancement",
-            "workflows",
-            "policy",
-            "automation",
-            "needs-decision",
-            "community",
-            "dogfood",
-            "triaged",
-            "dx",
-            "journey: contributor-setup",
-            "priority: P2"
-          ],
-          "priority": 2,
-          "author": "odykyi",
-          "created": "2026-12-06"
-        },
-        {
-          "number": 462,
-          "title": "Tests assert user-facing prose verbatim, so copy changes in one file break tests in another",
-          "labels": [
-            "enhancement",
-            "area: cli",
-            "area: tests",
-            "tech: typescript",
-            "tech: vitest",
-            "dogfood",
-            "needs-test",
-            "tdd",
-            "triaged",
-            "misleading-message",
-            "error-messages",
-            "difficulty: medium",
-            "quality: reliability",
-            "priority: P2"
-          ],
-          "priority": 2,
-          "author": "odykyi",
-          "created": "2026-12-06"
-        },
-        {
-          "number": 463,
-          "title": "DX: add a single `verify` command that mirrors CI gates, and fix biome schema drift and lint noise",
-          "labels": [
-            "enhancement",
-            "area: tests",
-            "area: scripts",
-            "tech: typescript",
-            "tech: bun",
-            "dogfood",
-            "triaged",
-            "dx",
-            "difficulty: easy",
-            "journey: contributor-setup",
-            "priority: P2",
-            "quality: dx"
-          ],
-          "priority": 2,
-          "author": "odykyi",
-          "created": "2026-12-06"
-        },
-        {
-          "number": 464,
-          "title": "Define \"ready to merge\" for PRs: drafts were merged with unfinished Test jobs",
-          "labels": [
-            "documentation",
-            "enhancement",
-            "policy",
-            "automation",
-            "needs-decision",
-            "community",
-            "dogfood",
-            "triaged",
-            "dx",
-            "journey: contributor-setup",
-            "priority: P2"
-          ],
-          "priority": 2,
-          "author": "odykyi",
-          "created": "2026-12-06"
-        },
-        {
-          "number": 465,
-          "title": "PR area labels workflow ends in startup_failure with 0 jobs (14 of last 100 runs)",
-          "labels": [
-            "bug",
-            "ci",
-            "workflows",
-            "automation",
-            "area: infrastructure",
-            "github_actions",
-            "dogfood",
-            "has-repro",
-            "triaged",
-            "silent-failure",
-            "quality: reliability",
-            "priority: P2"
-          ],
-          "priority": 2,
-          "author": "odykyi",
-          "created": "2026-12-06"
-        },
-        {
-          "number": 467,
-          "title": "Fork PRs sit with no Test jobs until approved per head, and look mergeable (UNSTABLE, not BLOCKED)",
-          "labels": [
-            "ci",
-            "workflows",
-            "security",
-            "policy",
-            "needs-decision",
-            "area: infrastructure",
-            "community",
-            "dogfood",
-            "triaged",
-            "dx",
-            "journey: contributor-setup",
-            "priority: P2",
-            "quality: safety"
-          ],
-          "priority": 2,
-          "author": "odykyi",
-          "created": "2026-12-06"
-        },
-        {
-          "number": 799,
-          "title": "resource --feature prisma silently overwrites an existing `<name>-migrator` resource and ignores --path for the migrator",
-          "labels": [
-            "bug",
-            "good first issue",
-            "security",
-            "area: cli",
-            "tech: typescript",
-            "dogfood",
-            "has-repro",
-            "root-cause-known",
-            "needs-test",
-            "tdd",
-            "difficulty: easy",
-            "priority: P2",
-            "quality: safety"
-          ],
-          "priority": 2,
-          "author": "odykyi",
-          "created": "2026-12-11"
-        },
-        {
-          "number": 801,
-          "title": "flisk stack applies a multi-resource update non-atomically: a failing write leaves earlier resources changed and reports a raw INTERNAL EACCES",
-          "labels": [
-            "bug",
-            "good first issue",
-            "area: cli",
-            "tech: typescript",
-            "dogfood",
-            "has-repro",
-            "root-cause-known",
-            "needs-test",
-            "tdd",
-            "difficulty: easy",
-            "quality: reliability",
-            "priority: P2"
-          ],
-          "priority": 2,
-          "author": "odykyi",
-          "created": "2026-12-11"
-        },
-        {
-          "number": 813,
-          "title": "Env values that reference a migrator output expand ${VAR} from the shell only, not the project .env, --env-file or service .env",
-          "labels": [
-            "bug",
-            "good first issue",
-            "area: cli",
-            "tech: typescript",
-            "dogfood",
-            "root-cause-known",
-            "needs-test",
-            "tdd",
-            "silent-failure",
-            "difficulty: easy",
-            "priority: P2"
-          ],
-          "priority": 2,
-          "author": "odykyi",
-          "created": "2026-12-11"
-        },
-        {
-          "number": 825,
-          "title": "Generated MCP server (--type mcp) answers any Host and Origin and binds 0.0.0.0, so it is open to DNS rebinding",
-          "labels": [
-            "bug",
-            "good first issue",
-            "security",
-            "area: cli",
-            "tech: typescript",
-            "dogfood",
-            "has-repro",
-            "root-cause-known",
-            "needs-test",
-            "tdd",
-            "starter-templates",
-            "difficulty: easy",
-            "priority: P2",
-            "quality: safety"
-          ],
-          "priority": 2,
-          "author": "odykyi",
-          "created": "2026-12-11"
-        },
-        {
-          "number": 861,
-          "title": "perf: flisk up probes Docker, Compose and Tilt twice: the machine preflight and withTiltCheck share no result",
-          "labels": [
-            "bug",
-            "good first issue",
-            "performance",
-            "area: cli",
-            "tech: typescript",
-            "dogfood",
-            "root-cause-known",
-            "needs-test",
-            "tdd",
-            "difficulty: easy",
-            "quality: reliability",
-            "priority: P2"
-          ],
-          "priority": 2,
-          "author": "odykyi",
-          "created": "2026-12-12"
-        },
-        {
-          "number": 868,
-          "title": "perf: `flisk down` polls the full process table with `ps -axo pid=,command=` every 250 ms for up to 8 s to wait for `tilt up` to exit",
-          "labels": [
-            "bug",
-            "good first issue",
-            "performance",
-            "area: cli",
-            "tech: typescript",
-            "dogfood",
-            "root-cause-known",
-            "needs-test",
-            "tdd",
-            "difficulty: easy",
-            "quality: reliability",
-            "priority: P2"
-          ],
-          "priority": 2,
-          "author": "odykyi",
-          "created": "2026-12-12"
-        },
-        {
-          "number": 869,
-          "title": "perf: Tilt readiness poll runs `docker ps` and `docker inspect` for every unhealthy resource on every 2 s tick",
-          "labels": [
-            "bug",
-            "good first issue",
-            "performance",
-            "area: cli",
-            "tech: typescript",
-            "tech: docker",
-            "dogfood",
-            "root-cause-known",
-            "needs-test",
-            "tdd",
-            "difficulty: medium",
-            "quality: reliability",
-            "priority: P2"
-          ],
-          "priority": 2,
-          "author": "odykyi",
-          "created": "2026-12-12"
-        },
-        {
-          "number": 870,
-          "title": "perf: each Tilt readiness tick spawns a fresh `tilt` process, re-walks PATH, and re-downloads the full logs of every building resource",
-          "labels": [
-            "bug",
-            "good first issue",
-            "performance",
-            "area: cli",
-            "tech: typescript",
-            "tech: tilt",
-            "dogfood",
-            "root-cause-known",
-            "needs-test",
-            "tdd",
-            "difficulty: medium",
-            "quality: reliability",
-            "priority: P2"
-          ],
-          "priority": 2,
-          "author": "odykyi",
-          "created": "2026-12-12"
-        },
-        {
-          "number": 877,
-          "title": "perf: generateMasterConfigs rewrites the 5 unchanged master files with fsync, and flisk up re-copies docker-templates every run",
-          "labels": [
-            "bug",
-            "good first issue",
-            "performance",
-            "area: cli",
-            "tech: typescript",
-            "dogfood",
-            "has-repro",
-            "root-cause-known",
-            "needs-test",
-            "tdd",
-            "difficulty: easy",
-            "quality: reliability",
-            "priority: P2"
-          ],
-          "priority": 2,
-          "author": "odykyi",
-          "created": "2026-12-12"
-        },
-        {
-          "number": 885,
-          "title": "perf: flisk create starts the full flisk CLI once per plan step, and installs local-runtime services one after another",
-          "labels": [
-            "bug",
-            "good first issue",
-            "performance",
-            "area: cli",
-            "tech: typescript",
-            "dogfood",
-            "root-cause-known",
-            "needs-test",
-            "tdd",
-            "difficulty: medium",
-            "quality: reliability",
-            "priority: P2"
-          ],
-          "priority": 2,
-          "author": "odykyi",
-          "created": "2026-12-12"
-        },
-        {
-          "number": 887,
-          "title": "perf: every MCP tool call spawns a full nested `flisk` process (~100 ms floor, 3-5x on Windows) while config_explain runs in-process in 1 ms",
-          "labels": [
-            "bug",
-            "good first issue",
-            "performance",
-            "area: cli",
-            "tech: typescript",
-            "dogfood",
-            "has-repro",
-            "root-cause-known",
-            "needs-test",
-            "tdd",
-            "difficulty: medium",
-            "quality: reliability",
-            "priority: P2"
-          ],
-          "priority": 2,
-          "author": "odykyi",
-          "created": "2026-12-12"
-        },
-        {
-          "number": 889,
-          "title": "perf: MCP tool timeout only sends SIGTERM to the nested flisk, so a stuck call hangs forever and its docker/tilt children are orphaned",
-          "labels": [
-            "bug",
-            "good first issue",
-            "performance",
-            "area: cli",
-            "tech: typescript",
-            "dogfood",
-            "root-cause-known",
-            "needs-test",
-            "tdd",
-            "difficulty: medium",
-            "quality: reliability",
-            "priority: P2"
-          ],
-          "priority": 2,
-          "author": "odykyi",
-          "created": "2026-12-12"
-        }
-      ]
-    },
-    {
       "repo": "flisk-sh/chat",
       "branch": "main",
-      "open": 130,
-      "taken": 0,
+      "open": 108,
+      "taken": 12,
       "hunts": [],
       "queue": [
-        {
-          "number": 642,
-          "title": "feat(chat): a conversation has no URL and no tab title: the address stays '/' and the title stays 'Flisk Chat'; reload returns to the empty home",
-          "labels": [
-            "enhancement",
-            "help wanted",
-            "difficulty: medium",
-            "tech: javascript",
-            "area: frontend",
-            "priority: P2",
-            "journey: first-visit",
-            "quality",
-            "user-experience",
-            "consistency",
-            "reliability"
-          ],
-          "priority": 2,
-          "author": "odykyi",
-          "created": "2026-11-30"
-        },
         {
           "number": 645,
           "title": "fix(reliability): both guest tasks I ran fell off the primary free model ('Flisk Wolf is busy'); one fell back twice",
@@ -1146,68 +702,6 @@
           "priority": 2,
           "author": "odykyi",
           "created": "2026-11-30"
-        },
-        {
-          "number": 685,
-          "title": "fix(i18n): a Japanese guest task on /ja/ shows 25+ English strings: progress, tool rows, model notice and the whole weather card",
-          "labels": [
-            "bug",
-            "good first issue",
-            "help wanted",
-            "area: frontend",
-            "priority: P2",
-            "journey: first-visit",
-            "quality",
-            "user-experience",
-            "consistency",
-            "beginner-friendly",
-            "needs-triage",
-            "i18n",
-            "area: i18n"
-          ],
-          "priority": 2,
-          "author": "odykyi",
-          "created": "2026-11-30"
-        },
-        {
-          "number": 700,
-          "title": "fix(maps): the documented example 'find place pharmacy' returns 5 pharmacies in 5 countries (Tucson, Rwanda, Toronto, Chiang Mai, Roviano), 2 typed University/Station",
-          "labels": [
-            "bug",
-            "help wanted",
-            "area: frontend",
-            "priority: P2",
-            "journey: first-visit",
-            "quality",
-            "user-experience",
-            "area: runtime",
-            "agents",
-            "docs",
-            "needs-triage",
-            "ux-feedback"
-          ],
-          "priority": 2,
-          "author": "odykyi",
-          "created": "2026-12-01"
-        },
-        {
-          "number": 710,
-          "title": "fix(a11y): Tab from the auto-focused composer loops Quick answer → Send → Message input → Quick answer → Send (5 of 6 stops repeat) before leaving it",
-          "labels": [
-            "bug",
-            "help wanted",
-            "difficulty: medium",
-            "area: frontend",
-            "priority: P2",
-            "quality",
-            "user-experience",
-            "accessibility",
-            "a11y",
-            "keyboard"
-          ],
-          "priority": 2,
-          "author": "odykyi",
-          "created": "2026-12-01"
         },
         {
           "number": 730,
@@ -1328,64 +822,6 @@
           "created": "2026-12-02"
         },
         {
-          "number": 800,
-          "title": "fix(pages): invitation RSVP submit throws \"messageEl.removeClass is not a function\" (jQuery call without jQuery): 0 of 3 submits show confirmation",
-          "labels": [
-            "bug",
-            "good first issue",
-            "tech: javascript",
-            "priority: P2",
-            "quality",
-            "user-experience",
-            "difficulty: easy",
-            "consistency",
-            "area: pages",
-            "beginner-friendly"
-          ],
-          "priority": 2,
-          "author": "odykyi",
-          "created": "2026-12-02"
-        },
-        {
-          "number": 801,
-          "title": "fix(pages): invitation RSVP form sends and stores nothing (\"We'll save you a seat\") and empty submits fail silently",
-          "labels": [
-            "bug",
-            "enhancement",
-            "help wanted",
-            "difficulty: medium",
-            "tech: javascript",
-            "priority: P2",
-            "quality",
-            "user-experience",
-            "consistency",
-            "area: pages",
-            "accessibility"
-          ],
-          "priority": 2,
-          "author": "odykyi",
-          "created": "2026-12-02"
-        },
-        {
-          "number": 802,
-          "title": "feat(pages): a published invitation for 20 Dec is kept 7 days, so the link dies about 11 days before the event, and nothing tells the user",
-          "labels": [
-            "documentation",
-            "enhancement",
-            "help wanted",
-            "difficulty: medium",
-            "priority: P2",
-            "quality",
-            "user-experience",
-            "consistency",
-            "area: pages",
-            "area: limits"
-          ],
-          "priority": 2,
-          "author": "odykyi",
-          "created": "2026-12-02"
-        },
-        {
           "number": 819,
           "title": "security: 10 open CodeQL alerts (7 in src/): 5 incomplete sanitization, 1 bad tag filter, 1 ReDoS; none tracked, 3 on src/loop.js:378",
           "labels": [
@@ -1499,222 +935,529 @@
           "priority": 2,
           "author": "odykyi",
           "created": "2026-12-04"
+        },
+        {
+          "number": 178,
+          "title": "chore(repo): flisk-sh/chat has no GitHub topics, so it cannot be found in search",
+          "labels": [
+            "documentation",
+            "enhancement",
+            "good first issue",
+            "help wanted",
+            "difficulty: easy",
+            "priority: P3",
+            "json-output",
+            "cli",
+            "starters",
+            "developer-experience",
+            "tests",
+            "chore",
+            "area: runtime",
+            "hygiene",
+            "automation",
+            "agents",
+            "consistency",
+            "dependencies"
+          ],
+          "priority": 3,
+          "author": "odykyi",
+          "created": "2026-11-15"
+        },
+        {
+          "number": 192,
+          "title": "chore(repo): automatically delete head branches is off, so merged branches pile up",
+          "labels": [
+            "documentation",
+            "enhancement",
+            "good first issue",
+            "help wanted",
+            "difficulty: easy",
+            "priority: P3",
+            "json-output",
+            "cli",
+            "starters",
+            "developer-experience",
+            "tests",
+            "chore",
+            "area: runtime",
+            "hygiene",
+            "automation",
+            "agents",
+            "consistency",
+            "dependencies"
+          ],
+          "priority": 3,
+          "author": "odykyi",
+          "created": "2026-11-15"
+        },
+        {
+          "number": 201,
+          "title": "fix(security): chat.flisk.si sends no Permissions-Policy header, unlike readme and tools",
+          "labels": [
+            "documentation",
+            "enhancement",
+            "good first issue",
+            "help wanted",
+            "difficulty: easy",
+            "priority: P3",
+            "json-output",
+            "cli",
+            "starters",
+            "developer-experience",
+            "tests",
+            "chore",
+            "area: runtime",
+            "hygiene",
+            "automation",
+            "agents",
+            "consistency",
+            "dependencies"
+          ],
+          "priority": 3,
+          "author": "odykyi",
+          "created": "2026-11-15"
+        },
+        {
+          "number": 395,
+          "title": "Video: black frames at scene changes and unreadable answer label",
+          "labels": [
+            "bug",
+            "difficulty: medium",
+            "area: frontend",
+            "quality",
+            "user-experience",
+            "priority: P3"
+          ],
+          "priority": 3,
+          "author": "odykyi",
+          "created": "2026-11-22"
+        },
+        {
+          "number": 421,
+          "title": "The page labels are translated only for Ukrainian; every other locale stays English",
+          "labels": [
+            "enhancement",
+            "difficulty: medium",
+            "tech: javascript",
+            "area: frontend",
+            "journey: first-visit",
+            "quality",
+            "user-experience",
+            "priority: P3",
+            "consistency",
+            "frontend"
+          ],
+          "priority": 3,
+          "author": "odykyi",
+          "created": "2026-11-23"
+        },
+        {
+          "number": 438,
+          "title": "feat(home): show generated output in a resizable artifact side panel with a card in the chat",
+          "labels": [
+            "enhancement",
+            "difficulty: medium",
+            "area: frontend",
+            "user-experience",
+            "priority: P3"
+          ],
+          "priority": 3,
+          "author": "odykyi",
+          "created": "2026-11-24"
+        },
+        {
+          "number": 440,
+          "title": "feat(home): assistant messages with Markdown tables and titled, language-tagged code blocks",
+          "labels": [
+            "enhancement",
+            "difficulty: medium",
+            "tech: javascript",
+            "area: frontend",
+            "user-experience",
+            "priority: P3"
+          ],
+          "priority": 3,
+          "author": "odykyi",
+          "created": "2026-11-24"
         }
       ]
     },
     {
-      "repo": "flisk-sh/founder",
+      "repo": "flisk-sh/flisk-cli",
       "branch": "main",
-      "open": 34,
-      "taken": 0,
+      "open": 70,
+      "taken": 1,
       "hunts": [],
       "queue": [
         {
-          "number": 50,
-          "title": "export: \"Download my data\" omits chat history, draft, published page and A/B data",
+          "number": 993,
+          "title": "install-deps.sh passes unsupported --concurrent-tasks to bun install: bun 1.3.x installs a stray package \"4\", bun 1.4.x exits 1",
           "labels": [
             "bug",
-            "documentation",
-            "good first issue",
-            "help wanted",
-            "difficulty: easy",
-            "difficulty: medium",
-            "area: backend",
+            "area: cli",
+            "dogfood",
+            "has-repro",
+            "root-cause-known",
+            "priority: P1"
+          ],
+          "priority": 1,
+          "author": "odykyi",
+          "created": "2026-12-16"
+        },
+        {
+          "number": 1010,
+          "title": "Registering a shared library (--type sdk) breaks `flisk up`: the SDK is treated as a Docker service",
+          "labels": [
+            "bug",
+            "area: cli",
+            "dogfood",
+            "has-repro",
+            "priority: P1"
+          ],
+          "priority": 1,
+          "author": "odykyi",
+          "created": "2026-12-16"
+        },
+        {
+          "number": 460,
+          "title": "Duplicate PRs for the same issue waste review time: add PR-to-issue linking and a claim convention",
+          "labels": [
+            "enhancement",
+            "workflows",
+            "policy",
+            "automation",
+            "needs-decision",
+            "community",
+            "dogfood",
+            "triaged",
+            "dx",
+            "journey: contributor-setup",
+            "priority: P2"
+          ],
+          "priority": 2,
+          "author": "odykyi",
+          "created": "2026-12-06"
+        },
+        {
+          "number": 462,
+          "title": "Tests assert user-facing prose verbatim, so copy changes in one file break tests in another",
+          "labels": [
+            "enhancement",
+            "area: cli",
             "area: tests",
-            "priority: P2",
-            "priority: P3",
+            "tech: typescript",
+            "tech: vitest",
             "dogfood",
-            "tech: javascript",
-            "area: api",
-            "area: storage",
-            "tech: cloudflare-workers",
-            "tech: d1",
-            "reliability",
-            "data-integrity",
-            "needs-triage"
+            "needs-test",
+            "tdd",
+            "triaged",
+            "misleading-message",
+            "error-messages",
+            "difficulty: medium",
+            "quality: reliability",
+            "priority: P2"
           ],
           "priority": 2,
           "author": "odykyi",
-          "created": "2026-12-04"
+          "created": "2026-12-06"
         },
         {
-          "number": 53,
-          "title": "auth: a failed sign-in silently returns visitors to the landing page (/?signin=failed is never read)",
+          "number": 463,
+          "title": "DX: add a single `verify` command that mirrors CI gates, and fix biome schema drift and lint noise",
           "labels": [
-            "bug",
-            "good first issue",
-            "difficulty: easy",
-            "area: frontend",
-            "area: backend",
-            "priority: P2",
+            "enhancement",
+            "area: tests",
+            "area: scripts",
+            "tech: typescript",
+            "tech: bun",
             "dogfood",
-            "tech: javascript",
-            "area: auth",
-            "area: ux",
-            "tech: react",
-            "reliability",
-            "ux-feedback",
-            "error-handling",
-            "session",
-            "needs-triage"
+            "triaged",
+            "dx",
+            "difficulty: easy",
+            "journey: contributor-setup",
+            "priority: P2",
+            "quality: dx"
           ],
           "priority": 2,
           "author": "odykyi",
-          "created": "2026-12-04"
+          "created": "2026-12-06"
         },
         {
-          "number": 122,
-          "title": "fix: favicon uses literal %23 in fill, so it renders black instead of the blue F tile",
+          "number": 464,
+          "title": "Define \"ready to merge\" for PRs: drafts were merged with unfinished Test jobs",
+          "labels": [
+            "documentation",
+            "enhancement",
+            "policy",
+            "automation",
+            "needs-decision",
+            "community",
+            "dogfood",
+            "triaged",
+            "dx",
+            "journey: contributor-setup",
+            "priority: P2"
+          ],
+          "priority": 2,
+          "author": "odykyi",
+          "created": "2026-12-06"
+        },
+        {
+          "number": 467,
+          "title": "Fork PRs sit with no Test jobs until approved per head, and look mergeable (UNSTABLE, not BLOCKED)",
+          "labels": [
+            "ci",
+            "workflows",
+            "security",
+            "policy",
+            "needs-decision",
+            "area: infrastructure",
+            "community",
+            "dogfood",
+            "triaged",
+            "dx",
+            "journey: contributor-setup",
+            "priority: P2",
+            "quality: safety"
+          ],
+          "priority": 2,
+          "author": "odykyi",
+          "created": "2026-12-06"
+        },
+        {
+          "number": 801,
+          "title": "flisk stack applies a multi-resource update non-atomically: a failing write leaves earlier resources changed and reports a raw INTERNAL EACCES",
           "labels": [
             "bug",
             "good first issue",
-            "difficulty: easy",
-            "area: backend",
-            "priority: P3",
+            "area: cli",
+            "tech: typescript",
             "dogfood",
-            "tech: javascript",
-            "area: ux",
-            "tech: cloudflare-workers"
+            "has-repro",
+            "root-cause-known",
+            "needs-test",
+            "tdd",
+            "difficulty: easy",
+            "quality: reliability",
+            "priority: P2"
           ],
-          "priority": 3,
+          "priority": 2,
           "author": "odykyi",
-          "created": "2026-12-08"
+          "created": "2026-12-11"
         },
         {
-          "number": 1,
-          "title": "FND-01 login: trust an explicit origin list, not *.flisk.si",
-          "labels": [],
-          "priority": 5,
+          "number": 861,
+          "title": "perf: flisk up probes Docker, Compose and Tilt twice: the machine preflight and withTiltCheck share no result",
+          "labels": [
+            "bug",
+            "good first issue",
+            "performance",
+            "area: cli",
+            "tech: typescript",
+            "dogfood",
+            "root-cause-known",
+            "needs-test",
+            "tdd",
+            "difficulty: easy",
+            "quality: reliability",
+            "priority: P2"
+          ],
+          "priority": 2,
           "author": "odykyi",
-          "created": "2026-11-27"
+          "created": "2026-12-12"
         },
         {
-          "number": 2,
-          "title": "FND-02 domains: name registry with reserved names",
-          "labels": [],
-          "priority": 5,
+          "number": 869,
+          "title": "perf: Tilt readiness poll runs `docker ps` and `docker inspect` for every unhealthy resource on every 2 s tick",
+          "labels": [
+            "bug",
+            "good first issue",
+            "performance",
+            "area: cli",
+            "tech: typescript",
+            "tech: docker",
+            "dogfood",
+            "root-cause-known",
+            "needs-test",
+            "tdd",
+            "difficulty: medium",
+            "quality: reliability",
+            "priority: P2"
+          ],
+          "priority": 2,
           "author": "odykyi",
-          "created": "2026-11-27"
+          "created": "2026-12-12"
         },
         {
-          "number": 3,
-          "title": "FND-03 domains: router for *.app.flisk.si and *.flisk.si",
-          "labels": [],
-          "priority": 5,
+          "number": 870,
+          "title": "perf: each Tilt readiness tick spawns a fresh `tilt` process, re-walks PATH, and re-downloads the full logs of every building resource",
+          "labels": [
+            "bug",
+            "good first issue",
+            "performance",
+            "area: cli",
+            "tech: typescript",
+            "tech: tilt",
+            "dogfood",
+            "root-cause-known",
+            "needs-test",
+            "tdd",
+            "difficulty: medium",
+            "quality: reliability",
+            "priority: P2"
+          ],
+          "priority": 2,
           "author": "odykyi",
-          "created": "2026-11-27"
+          "created": "2026-12-12"
         },
         {
-          "number": 4,
-          "title": "FND-04 mail: inbound catch-all into the cabinet inbox",
-          "labels": [],
-          "priority": 5,
+          "number": 887,
+          "title": "perf: every MCP tool call spawns a full nested `flisk` process (~100 ms floor, 3-5x on Windows) while config_explain runs in-process in 1 ms",
+          "labels": [
+            "bug",
+            "good first issue",
+            "performance",
+            "area: cli",
+            "tech: typescript",
+            "dogfood",
+            "has-repro",
+            "root-cause-known",
+            "needs-test",
+            "tdd",
+            "difficulty: medium",
+            "quality: reliability",
+            "priority: P2"
+          ],
+          "priority": 2,
           "author": "odykyi",
-          "created": "2026-11-27"
+          "created": "2026-12-12"
         },
         {
-          "number": 5,
-          "title": "FND-05 mail: approved outbound with unsubscribe",
-          "labels": [],
-          "priority": 5,
+          "number": 889,
+          "title": "perf: MCP tool timeout only sends SIGTERM to the nested flisk, so a stuck call hangs forever and its docker/tilt children are orphaned",
+          "labels": [
+            "bug",
+            "good first issue",
+            "performance",
+            "area: cli",
+            "tech: typescript",
+            "dogfood",
+            "root-cause-known",
+            "needs-test",
+            "tdd",
+            "difficulty: medium",
+            "quality: reliability",
+            "priority: P2"
+          ],
+          "priority": 2,
           "author": "odykyi",
-          "created": "2026-11-27"
+          "created": "2026-12-12"
         },
         {
-          "number": 6,
-          "title": "FND-06 jobs: private queue with leases, retries, dead-letter",
-          "labels": [],
-          "priority": 5,
+          "number": 894,
+          "title": "perf: `flisk logs` on a local-process project reads, splits and regex-parses each service's entire append-only log to return --tail lines",
+          "labels": [
+            "bug",
+            "good first issue",
+            "performance",
+            "area: cli",
+            "tech: typescript",
+            "dogfood",
+            "has-repro",
+            "root-cause-known",
+            "needs-test",
+            "tdd",
+            "difficulty: easy",
+            "quality: reliability",
+            "priority: P2"
+          ],
+          "priority": 2,
           "author": "odykyi",
-          "created": "2026-11-27"
+          "created": "2026-12-12"
         },
         {
-          "number": 7,
-          "title": "FND-07 bot: GitHub App webhook and signed approvals",
-          "labels": [],
-          "priority": 5,
+          "number": 980,
+          "title": "flisk status marks a healthy NATS queue as \"error (postgres failed)\" when the shared Postgres stops (status, --json unhealthy, healthyCount)",
+          "labels": [
+            "bug",
+            "area: cli",
+            "dogfood",
+            "has-repro",
+            "priority: P2"
+          ],
+          "priority": 2,
           "author": "odykyi",
-          "created": "2026-11-27"
+          "created": "2026-12-16"
         },
         {
-          "number": 8,
-          "title": "FND-08 meter: billable event schema and emitters",
-          "labels": [],
-          "priority": 5,
+          "number": 983,
+          "title": "flisk wait ignores --timeout and hangs (even for a ready service) after a resource is added to a running Docker stack; orders stays \"pending\" though healthy",
+          "labels": [
+            "bug",
+            "area: cli",
+            "dogfood",
+            "has-repro",
+            "priority: P2"
+          ],
+          "priority": 2,
           "author": "odykyi",
-          "created": "2026-11-27"
+          "created": "2026-12-16"
         },
         {
-          "number": 9,
-          "title": "FND-09 guardrails: budget caps that pause work",
-          "labels": [],
-          "priority": 5,
+          "number": 984,
+          "title": "flisk down --purge leaves the Postgres data volume behind, drops databases after removing the container, and still exits 0",
+          "labels": [
+            "bug",
+            "area: cli",
+            "dogfood",
+            "has-repro",
+            "priority: P2"
+          ],
+          "priority": 2,
           "author": "odykyi",
-          "created": "2026-11-27"
+          "created": "2026-12-16"
         },
         {
-          "number": 10,
-          "title": "FND-10 cabinet: login-gated tenant UI with STOP",
-          "labels": [],
-          "priority": 5,
+          "number": 991,
+          "title": "Traefik publishes and doctor reports an HTTPS ingress port, but no router listens on it: every https route returns 404 with the default cert",
+          "labels": [
+            "bug",
+            "area: cli",
+            "dogfood",
+            "has-repro",
+            "priority: P2"
+          ],
+          "priority": 2,
           "author": "odykyi",
-          "created": "2026-11-27"
+          "created": "2026-12-16"
         },
         {
-          "number": 11,
-          "title": "FND-11 scorecard: north star and GEL score per cycle",
-          "labels": [],
-          "priority": 5,
+          "number": 992,
+          "title": "erp starter: image build fails silently in install-deps.sh (exit 1, no error output) and every service is reported as \"image-retry failed\"",
+          "labels": [
+            "bug",
+            "area: cli",
+            "dogfood",
+            "has-repro",
+            "priority: P2"
+          ],
+          "priority": 2,
           "author": "odykyi",
-          "created": "2026-11-27"
+          "created": "2026-12-16"
         },
         {
-          "number": 12,
-          "title": "FND-12 payments: Stripe Connect onboarding and checkout",
-          "labels": [],
-          "priority": 5,
+          "number": 994,
+          "title": "up --profile X on an already-running stack leaves the service Disabled, then fails with a misleading \"Traefik has no route\" error",
+          "labels": [
+            "bug",
+            "area: cli",
+            "dogfood",
+            "has-repro",
+            "priority: P2"
+          ],
+          "priority": 2,
           "author": "odykyi",
-          "created": "2026-11-27"
-        },
-        {
-          "number": 13,
-          "title": "FND-13 ads: daily cap and ROAS stop-loss",
-          "labels": [],
-          "priority": 5,
-          "author": "odykyi",
-          "created": "2026-11-27"
-        },
-        {
-          "number": 14,
-          "title": "FND-14 host: sleep idle apps, quotas, daily backups",
-          "labels": [],
-          "priority": 5,
-          "author": "odykyi",
-          "created": "2026-11-27"
-        },
-        {
-          "number": 98,
-          "title": "cabinet: a finished job's text cannot be put on the public page",
-          "labels": [],
-          "priority": 5,
-          "author": "odykyi",
-          "created": "2026-12-06"
-        },
-        {
-          "number": 99,
-          "title": "deploy: the nightly idea job is off because the Cloudflare Free plan allows 5 cron triggers",
-          "labels": [],
-          "priority": 5,
-          "author": "odykyi",
-          "created": "2026-12-06"
-        },
-        {
-          "number": 100,
-          "title": "deploy: CI runs wrangler deploy only and never applies schema.sql",
-          "labels": [],
-          "priority": 5,
-          "author": "odykyi",
-          "created": "2026-12-06"
+          "created": "2026-12-16"
         }
       ]
     },
@@ -1985,258 +1728,218 @@
       ]
     },
     {
-      "repo": "flisk-sh/flisk-inference",
+      "repo": "flisk-sh/founder",
       "branch": "main",
-      "open": 17,
+      "open": 32,
       "taken": 0,
       "hunts": [],
       "queue": [
         {
-          "number": 40,
-          "title": "chore(repo): flisk-sh/flisk-inference has no GitHub topics, so it cannot be found in search",
+          "number": 50,
+          "title": "export: \"Download my data\" omits chat history, draft, published page and A/B data",
           "labels": [
+            "bug",
             "documentation",
-            "enhancement",
             "good first issue",
             "help wanted",
-            "developer-experience",
             "difficulty: easy",
+            "difficulty: medium",
+            "area: backend",
+            "area: tests",
+            "priority: P2",
             "priority: P3",
-            "tests",
-            "chore",
-            "json-output",
-            "cli",
-            "starters",
-            "area: runtime",
-            "hygiene",
-            "automation",
-            "agents",
-            "consistency",
-            "dependencies"
-          ],
-          "priority": 3,
-          "author": "odykyi",
-          "created": "2026-11-15"
-        },
-        {
-          "number": 41,
-          "title": "fix(page): inference.flisk.si answers an unknown page with bare JSON error not found instead of an HTML 404 page",
-          "labels": [
-            "documentation",
-            "enhancement",
-            "good first issue",
-            "help wanted",
-            "developer-experience",
-            "difficulty: easy",
-            "priority: P3",
-            "tests",
-            "chore",
-            "json-output",
-            "cli",
-            "starters",
-            "area: runtime",
-            "hygiene",
-            "automation",
-            "agents",
-            "consistency",
-            "dependencies"
-          ],
-          "priority": 3,
-          "author": "odykyi",
-          "created": "2026-11-15"
-        },
-        {
-          "number": 43,
-          "title": "fix(security): inference.flisk.si sends no X-Frame-Options or frame-ancestors, so the page can be framed (clickjacking)",
-          "labels": [
-            "documentation",
-            "enhancement",
-            "good first issue",
-            "help wanted",
-            "developer-experience",
-            "difficulty: easy",
-            "priority: P3",
-            "tests",
-            "chore",
-            "json-output",
-            "cli",
-            "starters",
-            "area: runtime",
-            "hygiene",
-            "automation",
-            "agents",
-            "consistency",
-            "dependencies"
-          ],
-          "priority": 3,
-          "author": "odykyi",
-          "created": "2026-11-15"
-        },
-        {
-          "number": 45,
-          "title": "ci(deps): no dependabot.yml, so outdated or vulnerable dependencies are never flagged",
-          "labels": [
-            "documentation",
-            "enhancement",
-            "good first issue",
-            "help wanted",
-            "developer-experience",
-            "difficulty: easy",
-            "priority: P3",
-            "tests",
-            "chore",
-            "json-output",
-            "cli",
-            "starters",
-            "area: runtime",
-            "hygiene",
-            "automation",
-            "agents",
-            "consistency",
-            "dependencies"
-          ],
-          "priority": 3,
-          "author": "odykyi",
-          "created": "2026-11-15"
-        },
-        {
-          "number": 46,
-          "title": "chore(repo): automatically delete head branches is off, so merged branches pile up",
-          "labels": [
-            "documentation",
-            "enhancement",
-            "good first issue",
-            "help wanted",
-            "developer-experience",
-            "difficulty: easy",
-            "priority: P3",
-            "tests",
-            "chore",
-            "json-output",
-            "cli",
-            "starters",
-            "area: runtime",
-            "hygiene",
-            "automation",
-            "agents",
-            "consistency",
-            "dependencies"
-          ],
-          "priority": 3,
-          "author": "odykyi",
-          "created": "2026-11-15"
-        },
-        {
-          "number": 33,
-          "title": "perf(api): every /v1 request reads all users, keys and 30 days of usage from D1 (+45 ms median over /health)",
-          "labels": [
-            "enhancement",
-            "good first issue",
-            "help wanted",
-            "performance",
-            "typescript",
-            "javascript",
+            "dogfood",
+            "tech: javascript",
             "area: api",
-            "area: database",
+            "area: storage",
             "tech: cloudflare-workers",
             "tech: d1",
-            "tech: sqlite",
-            "difficulty: medium",
-            "rank: 6 kyu",
-            "latency",
-            "cost",
-            "quality",
-            "benchmark",
-            "developer-experience"
+            "reliability",
+            "data-integrity",
+            "needs-triage"
           ],
-          "priority": 5,
+          "priority": 2,
           "author": "odykyi",
-          "created": "2026-11-14"
+          "created": "2026-12-04"
         },
         {
-          "number": 132,
-          "title": "Add OmniRoute as an upstream provider",
-          "labels": [],
-          "priority": 5,
-          "author": "odykyi",
-          "created": "2026-12-02"
-        },
-        {
-          "number": 149,
-          "title": "deploy: owner adds CLOUDFLARE_API_TOKEN and CLOUDFLARE_ACCOUNT_ID repo secrets",
-          "labels": [
-            "chore",
-            "github_actions"
-          ],
-          "priority": 5,
-          "author": "odykyi",
-          "created": "2026-12-06"
-        },
-        {
-          "number": 150,
-          "title": "deploy: run Deploy on main, apply D1 migrations 0004-0008, smoke check",
-          "labels": [
-            "chore",
-            "github_actions"
-          ],
-          "priority": 5,
-          "author": "odykyi",
-          "created": "2026-12-06"
-        },
-        {
-          "number": 151,
-          "title": "test: verify the five Workers AI features against the live binding",
-          "labels": [
-            "documentation",
-            "enhancement"
-          ],
-          "priority": 5,
-          "author": "odykyi",
-          "created": "2026-12-06"
-        },
-        {
-          "number": 152,
-          "title": "decide: Workers AI caps and budget for the new features",
-          "labels": [
-            "chore"
-          ],
-          "priority": 5,
-          "author": "odykyi",
-          "created": "2026-12-06"
-        },
-        {
-          "number": 153,
-          "title": "fix(gel): GEL fails on main, and five findings from PR 148",
-          "labels": [
-            "bug",
-            "github_actions"
-          ],
-          "priority": 5,
-          "author": "odykyi",
-          "created": "2026-12-06"
-        },
-        {
-          "number": 169,
-          "title": "fix(status): /api/status always says ok because the Workers AI probe is never called",
+          "number": 53,
+          "title": "auth: a failed sign-in silently returns visitors to the landing page (/?signin=failed is never read)",
           "labels": [
             "bug",
             "good first issue",
-            "tech: cloudflare-workers",
             "difficulty: easy",
-            "backend",
-            "area: portal"
+            "area: frontend",
+            "area: backend",
+            "priority: P2",
+            "dogfood",
+            "tech: javascript",
+            "area: auth",
+            "area: ux",
+            "tech: react",
+            "reliability",
+            "ux-feedback",
+            "error-handling",
+            "session",
+            "needs-triage"
           ],
-          "priority": 5,
+          "priority": 2,
+          "author": "odykyi",
+          "created": "2026-12-04"
+        },
+        {
+          "number": 122,
+          "title": "fix: favicon uses literal %23 in fill, so it renders black instead of the blue F tile",
+          "labels": [
+            "bug",
+            "good first issue",
+            "difficulty: easy",
+            "area: backend",
+            "priority: P3",
+            "dogfood",
+            "tech: javascript",
+            "area: ux",
+            "tech: cloudflare-workers"
+          ],
+          "priority": 3,
           "author": "odykyi",
           "created": "2026-12-08"
         },
         {
-          "number": 235,
-          "title": "Guest: a request for flisk-wolf-chat says that flisk-wolf-agent answered",
+          "number": 1,
+          "title": "FND-01 login: trust an explicit origin list, not *.flisk.si",
           "labels": [],
           "priority": 5,
           "author": "odykyi",
-          "created": "2026-12-24"
+          "created": "2026-11-27"
+        },
+        {
+          "number": 2,
+          "title": "FND-02 domains: name registry with reserved names",
+          "labels": [],
+          "priority": 5,
+          "author": "odykyi",
+          "created": "2026-11-27"
+        },
+        {
+          "number": 3,
+          "title": "FND-03 domains: router for *.app.flisk.si and *.flisk.si",
+          "labels": [],
+          "priority": 5,
+          "author": "odykyi",
+          "created": "2026-11-27"
+        },
+        {
+          "number": 4,
+          "title": "FND-04 mail: inbound catch-all into the cabinet inbox",
+          "labels": [],
+          "priority": 5,
+          "author": "odykyi",
+          "created": "2026-11-27"
+        },
+        {
+          "number": 5,
+          "title": "FND-05 mail: approved outbound with unsubscribe",
+          "labels": [],
+          "priority": 5,
+          "author": "odykyi",
+          "created": "2026-11-27"
+        },
+        {
+          "number": 6,
+          "title": "FND-06 jobs: private queue with leases, retries, dead-letter",
+          "labels": [],
+          "priority": 5,
+          "author": "odykyi",
+          "created": "2026-11-27"
+        },
+        {
+          "number": 7,
+          "title": "FND-07 bot: GitHub App webhook and signed approvals",
+          "labels": [],
+          "priority": 5,
+          "author": "odykyi",
+          "created": "2026-11-27"
+        },
+        {
+          "number": 8,
+          "title": "FND-08 meter: billable event schema and emitters",
+          "labels": [],
+          "priority": 5,
+          "author": "odykyi",
+          "created": "2026-11-27"
+        },
+        {
+          "number": 9,
+          "title": "FND-09 guardrails: budget caps that pause work",
+          "labels": [],
+          "priority": 5,
+          "author": "odykyi",
+          "created": "2026-11-27"
+        },
+        {
+          "number": 10,
+          "title": "FND-10 cabinet: login-gated tenant UI with STOP",
+          "labels": [],
+          "priority": 5,
+          "author": "odykyi",
+          "created": "2026-11-27"
+        },
+        {
+          "number": 11,
+          "title": "FND-11 scorecard: north star and GEL score per cycle",
+          "labels": [],
+          "priority": 5,
+          "author": "odykyi",
+          "created": "2026-11-27"
+        },
+        {
+          "number": 12,
+          "title": "FND-12 payments: Stripe Connect onboarding and checkout",
+          "labels": [],
+          "priority": 5,
+          "author": "odykyi",
+          "created": "2026-11-27"
+        },
+        {
+          "number": 13,
+          "title": "FND-13 ads: daily cap and ROAS stop-loss",
+          "labels": [],
+          "priority": 5,
+          "author": "odykyi",
+          "created": "2026-11-27"
+        },
+        {
+          "number": 14,
+          "title": "FND-14 host: sleep idle apps, quotas, daily backups",
+          "labels": [],
+          "priority": 5,
+          "author": "odykyi",
+          "created": "2026-11-27"
+        },
+        {
+          "number": 98,
+          "title": "cabinet: a finished job's text cannot be put on the public page",
+          "labels": [],
+          "priority": 5,
+          "author": "odykyi",
+          "created": "2026-12-06"
+        },
+        {
+          "number": 99,
+          "title": "deploy: the nightly idea job is off because the Cloudflare Free plan allows 5 cron triggers",
+          "labels": [],
+          "priority": 5,
+          "author": "odykyi",
+          "created": "2026-12-06"
+        },
+        {
+          "number": 100,
+          "title": "deploy: CI runs wrangler deploy only and never applies schema.sql",
+          "labels": [],
+          "priority": 5,
+          "author": "odykyi",
+          "created": "2026-12-06"
         }
       ]
     },
@@ -2885,6 +2588,185 @@
       ]
     },
     {
+      "repo": "flisk-sh/flisk-inference",
+      "branch": "main",
+      "open": 13,
+      "taken": 0,
+      "hunts": [],
+      "queue": [
+        {
+          "number": 40,
+          "title": "chore(repo): flisk-sh/flisk-inference has no GitHub topics, so it cannot be found in search",
+          "labels": [
+            "documentation",
+            "enhancement",
+            "good first issue",
+            "help wanted",
+            "developer-experience",
+            "difficulty: easy",
+            "priority: P3",
+            "tests",
+            "chore",
+            "json-output",
+            "cli",
+            "starters",
+            "area: runtime",
+            "hygiene",
+            "automation",
+            "agents",
+            "consistency",
+            "dependencies"
+          ],
+          "priority": 3,
+          "author": "odykyi",
+          "created": "2026-11-15"
+        },
+        {
+          "number": 45,
+          "title": "ci(deps): no dependabot.yml, so outdated or vulnerable dependencies are never flagged",
+          "labels": [
+            "documentation",
+            "enhancement",
+            "good first issue",
+            "help wanted",
+            "developer-experience",
+            "difficulty: easy",
+            "priority: P3",
+            "tests",
+            "chore",
+            "json-output",
+            "cli",
+            "starters",
+            "area: runtime",
+            "hygiene",
+            "automation",
+            "agents",
+            "consistency",
+            "dependencies"
+          ],
+          "priority": 3,
+          "author": "odykyi",
+          "created": "2026-11-15"
+        },
+        {
+          "number": 46,
+          "title": "chore(repo): automatically delete head branches is off, so merged branches pile up",
+          "labels": [
+            "documentation",
+            "enhancement",
+            "good first issue",
+            "help wanted",
+            "developer-experience",
+            "difficulty: easy",
+            "priority: P3",
+            "tests",
+            "chore",
+            "json-output",
+            "cli",
+            "starters",
+            "area: runtime",
+            "hygiene",
+            "automation",
+            "agents",
+            "consistency",
+            "dependencies"
+          ],
+          "priority": 3,
+          "author": "odykyi",
+          "created": "2026-11-15"
+        },
+        {
+          "number": 33,
+          "title": "perf(api): every /v1 request reads all users, keys and 30 days of usage from D1 (+45 ms median over /health)",
+          "labels": [
+            "enhancement",
+            "good first issue",
+            "help wanted",
+            "performance",
+            "typescript",
+            "javascript",
+            "area: api",
+            "area: database",
+            "tech: cloudflare-workers",
+            "tech: d1",
+            "tech: sqlite",
+            "difficulty: medium",
+            "rank: 6 kyu",
+            "latency",
+            "cost",
+            "quality",
+            "benchmark",
+            "developer-experience"
+          ],
+          "priority": 5,
+          "author": "odykyi",
+          "created": "2026-11-14"
+        },
+        {
+          "number": 132,
+          "title": "Add OmniRoute as an upstream provider",
+          "labels": [],
+          "priority": 5,
+          "author": "odykyi",
+          "created": "2026-12-02"
+        },
+        {
+          "number": 149,
+          "title": "deploy: owner adds CLOUDFLARE_API_TOKEN and CLOUDFLARE_ACCOUNT_ID repo secrets",
+          "labels": [
+            "chore",
+            "github_actions"
+          ],
+          "priority": 5,
+          "author": "odykyi",
+          "created": "2026-12-06"
+        },
+        {
+          "number": 150,
+          "title": "deploy: run Deploy on main, apply D1 migrations 0004-0008, smoke check",
+          "labels": [
+            "chore",
+            "github_actions"
+          ],
+          "priority": 5,
+          "author": "odykyi",
+          "created": "2026-12-06"
+        },
+        {
+          "number": 151,
+          "title": "test: verify the five Workers AI features against the live binding",
+          "labels": [
+            "documentation",
+            "enhancement"
+          ],
+          "priority": 5,
+          "author": "odykyi",
+          "created": "2026-12-06"
+        },
+        {
+          "number": 152,
+          "title": "decide: Workers AI caps and budget for the new features",
+          "labels": [
+            "chore"
+          ],
+          "priority": 5,
+          "author": "odykyi",
+          "created": "2026-12-06"
+        },
+        {
+          "number": 153,
+          "title": "fix(gel): GEL fails on main, and five findings from PR 148",
+          "labels": [
+            "bug",
+            "github_actions"
+          ],
+          "priority": 5,
+          "author": "odykyi",
+          "created": "2026-12-06"
+        }
+      ]
+    },
+    {
       "repo": "flisk-sh/gel",
       "branch": "main",
       "open": 12,
@@ -3026,14 +2908,6 @@
           "created": "2026-12-20"
         },
         {
-          "number": 644,
-          "title": "GEL autofix stuck: redundant-npm-install in flisk-sh/flisk-cli",
-          "labels": [],
-          "priority": 5,
-          "author": "github-actions[bot]",
-          "created": "2026-12-24"
-        },
-        {
           "number": 664,
           "title": "Workers requests: the account is heading for the daily limit",
           "labels": [],
@@ -3044,6 +2918,14 @@
         {
           "number": 665,
           "title": "GEL autofix stuck: pin in flisk-sh/flisk-inference",
+          "labels": [],
+          "priority": 5,
+          "author": "github-actions[bot]",
+          "created": "2026-12-25"
+        },
+        {
+          "number": 680,
+          "title": "GEL autofix job failed",
           "labels": [],
           "priority": 5,
           "author": "github-actions[bot]",
@@ -3399,201 +3281,6 @@
           "priority": 5,
           "author": "odykyi",
           "created": "2026-11-14"
-        }
-      ]
-    },
-    {
-      "repo": "flisk-sh/flisk-ecommerce-example",
-      "branch": "main",
-      "open": 11,
-      "taken": 0,
-      "hunts": [],
-      "queue": [
-        {
-          "number": 15,
-          "title": "fix(deps): root package pins @flisk-sh/flisk 1.4.5, far behind the current 1.4.65",
-          "labels": [
-            "bug",
-            "good first issue",
-            "help wanted",
-            "difficulty: easy",
-            "dx",
-            "onboarding",
-            "developer-experience",
-            "quality",
-            "priority: P2",
-            "dependencies",
-            "flisk-cli",
-            "version-drift",
-            "ci",
-            "docs",
-            "maintenance",
-            "chore",
-            "first-run",
-            "area: cli"
-          ],
-          "priority": 2,
-          "author": "odykyi",
-          "created": "2026-11-15"
-        },
-        {
-          "number": 16,
-          "title": "ci: repo has no GitHub Actions workflow, so pushes and pull requests are never built or tested",
-          "labels": [
-            "documentation",
-            "enhancement",
-            "good first issue",
-            "help wanted",
-            "difficulty: easy",
-            "developer-experience",
-            "dependencies",
-            "chore",
-            "json-output",
-            "cli",
-            "starters",
-            "tests",
-            "area: runtime",
-            "priority: P3",
-            "hygiene",
-            "automation",
-            "agents",
-            "consistency"
-          ],
-          "priority": 3,
-          "author": "odykyi",
-          "created": "2026-11-15"
-        },
-        {
-          "number": 17,
-          "title": "chore: pin on @flisk-sh/flisk 1.4.5 is 56 releases behind the current 1.4.61, so a fresh clone runs an outdated CLI",
-          "labels": [
-            "documentation",
-            "enhancement",
-            "good first issue",
-            "help wanted",
-            "difficulty: easy",
-            "developer-experience",
-            "dependencies",
-            "chore",
-            "json-output",
-            "cli",
-            "starters",
-            "tests",
-            "area: runtime",
-            "priority: P3",
-            "hygiene",
-            "automation",
-            "agents",
-            "consistency"
-          ],
-          "priority": 3,
-          "author": "odykyi",
-          "created": "2026-11-15"
-        },
-        {
-          "number": 18,
-          "title": "chore: set GitHub topics for the stack (only one topic today), so the example can be found on topic pages",
-          "labels": [
-            "documentation",
-            "enhancement",
-            "good first issue",
-            "help wanted",
-            "difficulty: easy",
-            "developer-experience",
-            "dependencies",
-            "chore",
-            "json-output",
-            "cli",
-            "starters",
-            "tests",
-            "area: runtime",
-            "priority: P3",
-            "hygiene",
-            "automation",
-            "agents",
-            "consistency"
-          ],
-          "priority": 3,
-          "author": "odykyi",
-          "created": "2026-11-15"
-        },
-        {
-          "number": 3,
-          "title": "ci: run the catalog-api tests on pull requests",
-          "labels": [
-            "good first issue",
-            "help wanted",
-            "difficulty: easy",
-            "hacktoberfest",
-            "area: ci"
-          ],
-          "priority": 5,
-          "author": "kburym",
-          "created": "2026-10-11"
-        },
-        {
-          "number": 8,
-          "title": "docs: add SECURITY.md with a private reporting route",
-          "labels": [
-            "good first issue",
-            "help wanted",
-            "difficulty: easy",
-            "hacktoberfest",
-            "area: community"
-          ],
-          "priority": 5,
-          "author": "kburym",
-          "created": "2026-10-11"
-        },
-        {
-          "number": 9,
-          "title": "docs: add CODE_OF_CONDUCT.md",
-          "labels": [
-            "good first issue",
-            "help wanted",
-            "difficulty: easy",
-            "hacktoberfest",
-            "area: community"
-          ],
-          "priority": 5,
-          "author": "kburym",
-          "created": "2026-10-11"
-        },
-        {
-          "number": 10,
-          "title": "chore: add .editorconfig matching the existing files",
-          "labels": [
-            "good first issue",
-            "help wanted",
-            "difficulty: easy",
-            "hacktoberfest",
-            "area: community"
-          ],
-          "priority": 5,
-          "author": "kburym",
-          "created": "2026-10-11"
-        },
-        {
-          "number": 11,
-          "title": "docs: add a pull request template",
-          "labels": [
-            "good first issue",
-            "help wanted",
-            "difficulty: easy",
-            "hacktoberfest",
-            "area: community"
-          ],
-          "priority": 5,
-          "author": "kburym",
-          "created": "2026-10-11"
-        },
-        {
-          "number": 63,
-          "title": "Fresh clone does not start: storefront-web build fails (vite 5.4 with @vitejs/plugin-vue 6.1.1: this.environment.config undefined)",
-          "labels": [],
-          "priority": 5,
-          "author": "odykyi",
-          "created": "2026-12-16"
         }
       ]
     },
@@ -4150,6 +3837,193 @@
           "priority": 5,
           "author": "odykyi",
           "created": "2026-11-14"
+        }
+      ]
+    },
+    {
+      "repo": "flisk-sh/flisk-ecommerce-example",
+      "branch": "main",
+      "open": 10,
+      "taken": 0,
+      "hunts": [],
+      "queue": [
+        {
+          "number": 15,
+          "title": "fix(deps): root package pins @flisk-sh/flisk 1.4.5, far behind the current 1.4.65",
+          "labels": [
+            "bug",
+            "good first issue",
+            "help wanted",
+            "difficulty: easy",
+            "dx",
+            "onboarding",
+            "developer-experience",
+            "quality",
+            "priority: P2",
+            "dependencies",
+            "flisk-cli",
+            "version-drift",
+            "ci",
+            "docs",
+            "maintenance",
+            "chore",
+            "first-run",
+            "area: cli"
+          ],
+          "priority": 2,
+          "author": "odykyi",
+          "created": "2026-11-15"
+        },
+        {
+          "number": 16,
+          "title": "ci: repo has no GitHub Actions workflow, so pushes and pull requests are never built or tested",
+          "labels": [
+            "documentation",
+            "enhancement",
+            "good first issue",
+            "help wanted",
+            "difficulty: easy",
+            "developer-experience",
+            "dependencies",
+            "chore",
+            "json-output",
+            "cli",
+            "starters",
+            "tests",
+            "area: runtime",
+            "priority: P3",
+            "hygiene",
+            "automation",
+            "agents",
+            "consistency"
+          ],
+          "priority": 3,
+          "author": "odykyi",
+          "created": "2026-11-15"
+        },
+        {
+          "number": 17,
+          "title": "chore: pin on @flisk-sh/flisk 1.4.5 is 56 releases behind the current 1.4.61, so a fresh clone runs an outdated CLI",
+          "labels": [
+            "documentation",
+            "enhancement",
+            "good first issue",
+            "help wanted",
+            "difficulty: easy",
+            "developer-experience",
+            "dependencies",
+            "chore",
+            "json-output",
+            "cli",
+            "starters",
+            "tests",
+            "area: runtime",
+            "priority: P3",
+            "hygiene",
+            "automation",
+            "agents",
+            "consistency"
+          ],
+          "priority": 3,
+          "author": "odykyi",
+          "created": "2026-11-15"
+        },
+        {
+          "number": 18,
+          "title": "chore: set GitHub topics for the stack (only one topic today), so the example can be found on topic pages",
+          "labels": [
+            "documentation",
+            "enhancement",
+            "good first issue",
+            "help wanted",
+            "difficulty: easy",
+            "developer-experience",
+            "dependencies",
+            "chore",
+            "json-output",
+            "cli",
+            "starters",
+            "tests",
+            "area: runtime",
+            "priority: P3",
+            "hygiene",
+            "automation",
+            "agents",
+            "consistency"
+          ],
+          "priority": 3,
+          "author": "odykyi",
+          "created": "2026-11-15"
+        },
+        {
+          "number": 3,
+          "title": "ci: run the catalog-api tests on pull requests",
+          "labels": [
+            "good first issue",
+            "help wanted",
+            "difficulty: easy",
+            "hacktoberfest",
+            "area: ci"
+          ],
+          "priority": 5,
+          "author": "kburym",
+          "created": "2026-10-11"
+        },
+        {
+          "number": 8,
+          "title": "docs: add SECURITY.md with a private reporting route",
+          "labels": [
+            "good first issue",
+            "help wanted",
+            "difficulty: easy",
+            "hacktoberfest",
+            "area: community"
+          ],
+          "priority": 5,
+          "author": "kburym",
+          "created": "2026-10-11"
+        },
+        {
+          "number": 9,
+          "title": "docs: add CODE_OF_CONDUCT.md",
+          "labels": [
+            "good first issue",
+            "help wanted",
+            "difficulty: easy",
+            "hacktoberfest",
+            "area: community"
+          ],
+          "priority": 5,
+          "author": "kburym",
+          "created": "2026-10-11"
+        },
+        {
+          "number": 10,
+          "title": "chore: add .editorconfig matching the existing files",
+          "labels": [
+            "good first issue",
+            "help wanted",
+            "difficulty: easy",
+            "hacktoberfest",
+            "area: community"
+          ],
+          "priority": 5,
+          "author": "kburym",
+          "created": "2026-10-11"
+        },
+        {
+          "number": 11,
+          "title": "docs: add a pull request template",
+          "labels": [
+            "good first issue",
+            "help wanted",
+            "difficulty: easy",
+            "hacktoberfest",
+            "area: community"
+          ],
+          "priority": 5,
+          "author": "kburym",
+          "created": "2026-10-11"
         }
       ]
     },
@@ -6152,97 +6026,6 @@
       ]
     },
     {
-      "repo": "flisk-sh/homebrew-tap",
-      "branch": "main",
-      "open": 4,
-      "taken": 0,
-      "hunts": [],
-      "queue": [
-        {
-          "number": 2,
-          "title": "ci(update): the formula trails a release by hours; the hourly schedule runs every 4-8 hours and nothing tells the tap about a new release",
-          "labels": [
-            "bug",
-            "good first issue",
-            "help wanted",
-            "performance",
-            "dx",
-            "difficulty: medium",
-            "tech: github-actions",
-            "ci",
-            "release",
-            "packaging",
-            "homebrew",
-            "developer-experience",
-            "quality",
-            "priority: P2",
-            "automation",
-            "reliability",
-            "onboarding",
-            "distribution"
-          ],
-          "priority": 2,
-          "author": "odykyi",
-          "created": "2026-11-15"
-        },
-        {
-          "number": 6,
-          "title": "ci(update): the \"Update and test the formula\" publish step is rejected by the main ruleset (GEL guards required), so releases no longer reach brew",
-          "labels": [
-            "bug",
-            "good first issue",
-            "help wanted",
-            "dx",
-            "difficulty: medium",
-            "tech: github-actions",
-            "ci",
-            "release",
-            "packaging",
-            "developer-experience",
-            "quality",
-            "priority: P2",
-            "automation",
-            "reliability",
-            "distribution",
-            "chore",
-            "hygiene",
-            "dependencies",
-            "brew"
-          ],
-          "priority": 2,
-          "author": "odykyi",
-          "created": "2026-11-17"
-        },
-        {
-          "number": 3,
-          "title": "chore(repo): flisk-sh/homebrew-tap has no GitHub topics, so it cannot be found in search",
-          "labels": [
-            "documentation",
-            "enhancement",
-            "good first issue",
-            "help wanted",
-            "developer-experience",
-            "automation",
-            "json-output",
-            "cli",
-            "starters",
-            "tests",
-            "chore",
-            "area: runtime",
-            "difficulty: easy",
-            "priority: P3",
-            "hygiene",
-            "agents",
-            "consistency",
-            "dependencies"
-          ],
-          "priority": 3,
-          "author": "odykyi",
-          "created": "2026-11-15"
-        }
-      ]
-    },
-    {
       "repo": "flisk-sh/connectors",
       "branch": "main",
       "open": 3,
@@ -6704,6 +6487,69 @@
       ]
     },
     {
+      "repo": "flisk-sh/homebrew-tap",
+      "branch": "main",
+      "open": 3,
+      "taken": 0,
+      "hunts": [],
+      "queue": [
+        {
+          "number": 2,
+          "title": "ci(update): the formula trails a release by hours; the hourly schedule runs every 4-8 hours and nothing tells the tap about a new release",
+          "labels": [
+            "bug",
+            "good first issue",
+            "help wanted",
+            "performance",
+            "dx",
+            "difficulty: medium",
+            "tech: github-actions",
+            "ci",
+            "release",
+            "packaging",
+            "homebrew",
+            "developer-experience",
+            "quality",
+            "priority: P2",
+            "automation",
+            "reliability",
+            "onboarding",
+            "distribution"
+          ],
+          "priority": 2,
+          "author": "odykyi",
+          "created": "2026-11-15"
+        },
+        {
+          "number": 3,
+          "title": "chore(repo): flisk-sh/homebrew-tap has no GitHub topics, so it cannot be found in search",
+          "labels": [
+            "documentation",
+            "enhancement",
+            "good first issue",
+            "help wanted",
+            "developer-experience",
+            "automation",
+            "json-output",
+            "cli",
+            "starters",
+            "tests",
+            "chore",
+            "area: runtime",
+            "difficulty: easy",
+            "priority: P3",
+            "hygiene",
+            "agents",
+            "consistency",
+            "dependencies"
+          ],
+          "priority": 3,
+          "author": "odykyi",
+          "created": "2026-11-15"
+        }
+      ]
+    },
+    {
       "repo": "flisk-sh/scoop-bucket",
       "branch": "main",
       "open": 3,
@@ -6764,50 +6610,6 @@
           "priority": 3,
           "author": "odykyi",
           "created": "2026-11-15"
-        }
-      ]
-    },
-    {
-      "repo": "flisk-sh/flisk.si",
-      "branch": "main",
-      "open": 3,
-      "taken": 0,
-      "hunts": [],
-      "queue": [
-        {
-          "number": 33,
-          "title": "chore(repo): flisk-sh/flisk.si has no GitHub topics, so it cannot be found in search",
-          "labels": [
-            "documentation",
-            "enhancement",
-            "good first issue",
-            "help wanted",
-            "json-output",
-            "cli",
-            "starters",
-            "developer-experience",
-            "tests",
-            "chore",
-            "area: runtime",
-            "difficulty: easy",
-            "priority: P3",
-            "hygiene",
-            "automation",
-            "agents",
-            "consistency",
-            "dependencies"
-          ],
-          "priority": 3,
-          "author": "odykyi",
-          "created": "2026-11-15"
-        },
-        {
-          "number": 163,
-          "title": "The shared header or footer fails on live sites",
-          "labels": [],
-          "priority": 5,
-          "author": "github-actions[bot]",
-          "created": "2026-12-20"
         }
       ]
     },
@@ -7284,23 +7086,6 @@
       ]
     },
     {
-      "repo": "flisk-sh/pages",
-      "branch": "main",
-      "open": 2,
-      "taken": 0,
-      "hunts": [],
-      "queue": [
-        {
-          "number": 417,
-          "title": "The public list and llms.txt are mostly anonymous advertising",
-          "labels": [],
-          "priority": 5,
-          "author": "odykyi",
-          "created": "2026-12-24"
-        }
-      ]
-    },
-    {
       "repo": "flisk-sh/live-preview",
       "branch": "main",
       "open": 2,
@@ -7373,36 +7158,38 @@
       ]
     },
     {
-      "repo": "flisk-sh/bot",
+      "repo": "flisk-sh/flisk.si",
       "branch": "main",
       "open": 2,
       "taken": 0,
       "hunts": [],
       "queue": [
         {
-          "number": 95,
-          "title": "The home page has two links to \"$2\"",
-          "labels": [],
-          "priority": 5,
+          "number": 33,
+          "title": "chore(repo): flisk-sh/flisk.si has no GitHub topics, so it cannot be found in search",
+          "labels": [
+            "documentation",
+            "enhancement",
+            "good first issue",
+            "help wanted",
+            "json-output",
+            "cli",
+            "starters",
+            "developer-experience",
+            "tests",
+            "chore",
+            "area: runtime",
+            "difficulty: easy",
+            "priority: P3",
+            "hygiene",
+            "automation",
+            "agents",
+            "consistency",
+            "dependencies"
+          ],
+          "priority": 3,
           "author": "odykyi",
-          "created": "2026-12-24"
-        }
-      ]
-    },
-    {
-      "repo": "flisk-sh/games",
-      "branch": "main",
-      "open": 2,
-      "taken": 0,
-      "hunts": [],
-      "queue": [
-        {
-          "number": 61,
-          "title": "/llms.txt answers with the HTML page",
-          "labels": [],
-          "priority": 5,
-          "author": "odykyi",
-          "created": "2026-12-24"
+          "created": "2026-11-15"
         }
       ]
     },
