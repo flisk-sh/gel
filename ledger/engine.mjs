@@ -3,7 +3,7 @@
 //
 // Storage is anything with sql(query, ...values) => rows and tx(fn): a Durable Object in ledger/worker.mjs, Node's SQLite in the tests.
 // Nothing here reads a clock or calls a network. The caller passes `now`, so an evening can be replayed in a test.
-import { AFTER_LIMIT, ALL_QUIET, CHAT_QUIET, DAY, ENDED, LIMIT_WINDOW, LINE_LIMIT, LOST_GRACE, MAX_CHAIN, PULL_LIMIT, REPAIRS, RUN_LIMIT, SIGNALS_PER_DAY, SIGNAL_QUIET, TOGETHER, TURN_LEASE, WAKE_SPREAD, covers, expire, inboxLine, pullState, renewAt, wakeText } from "./kinds.mjs";
+import { AFTER_LIMIT, ALL_QUIET, CHAT_QUIET, DAY, ENDED, LEFT_ALONE, LIMIT_WINDOW, LINE_LIMIT, LOST_GRACE, MAX_CHAIN, PULL_LIMIT, REPAIRS, RUN_LIMIT, SIGNALS_PER_DAY, SIGNAL_QUIET, TOGETHER, TURN_LEASE, WAKE_SPREAD, covers, expire, inboxLine, pullState, renewAt, waitEnd, wakeText } from "./kinds.mjs";
 
 const SCHEMA = [
   `CREATE TABLE IF NOT EXISTS records (id TEXT PRIMARY KEY, kind TEXT NOT NULL, state TEXT NOT NULL, owner TEXT, waits_on TEXT, deadline INTEGER,
@@ -127,6 +127,8 @@ export class Ledger {
         else if (busy) this.put(now, { ...r, state: "armed", cause: null, attempt: 0, deadline: busy.deadline });
         else if (r.cause) this.repair(now, r);
         else if (r.kind === "chat" && this.holdForLimit(now, r)) continue;
+        // its chat is cut off with all the others, so nobody left it alone
+        else if (r.kind === "pull" && this.get(`chat:${r.data.chat}`)?.data.held) this.put(now, { ...r, deadline: Math.max(this.get(`chat:${r.data.chat}`).deadline, now + WAKE_SPREAD) });
         else { const { state, cause } = expire(r); this.trouble(now, r, state, cause); }
       }
       this.sql("DELETE FROM events WHERE at < ?", now - KEEP);
@@ -176,7 +178,7 @@ export class Ledger {
       const { url, name } = p.record.data;
       Object.assign(base.data, { name: `Claude chat of ${name}`, url, wake: { repo: p.repo, pr: p.number } });
       if (!stuck) {
-        const until = p.waits.until ?? sign + DAY;
+        const until = waitEnd(p.waits, sign);
         if (old?.state !== "waiting" || old.data.until !== until) this.put(now, { ...base, state: "waiting", waits_on: p.waits.what, data: { ...base.data, held: false, until }, deadline: until });
       } else if (old?.state !== "owes" || sign > old.data.sign) {
         // checks can turn red long after the last push, so its time starts when there was something to do
@@ -347,10 +349,13 @@ const ON = {
       open.add(id);
       if (p.verdict === "fail") continue; // the merge job could not read it this time
       const asks = p.waits && /\bowner\b/i.test(p.waits.what) && pullState(p.verdict, why) === "draft";
-      const state = asks ? "owner" : pullState(p.verdict, why), data = { chat: p.chat ?? (p.unread ? old?.data.chat : undefined), entered: old?.state === state ? old.data.entered ?? e.at : e.at, name, repo: p.repo, pr: p.number, why, url: `https://github.com/${p.repo}/pull/${p.number}` };
+      const state = asks ? "owner" : pullState(p.verdict, why), data = { chat: p.chat ?? (p.unread ? old?.data.chat : undefined), entered: old?.state === state ? old.data.entered ?? e.at : e.at, sign: Number.isFinite(p.sign) ? Math.min(p.sign, now) : old?.data.sign ?? e.at, waits: p.unread ? old?.data.waits : p.waits, asks: asks && !/^the owner\.?$/i.test(p.waits.what) ? p.waits.what : undefined, name, repo: p.repo, pr: p.number, why, url: `https://github.com/${p.repo}/pull/${p.number}` };
       // the same state again gives it no more time, except that the owner may take as long as they like
       const same = old?.state === state && state !== "owner";
-      const r = this.put(now, { id, kind: "pull", state, public: true, waits_on: state === "owner" ? `the owner: ${why}` : why, data, attempt: same ? old.attempt : 0, cause: same ? old.cause : null, deadline: same ? old.deadline : e.at + PULL_LIMIT[state] });
+      // a step that a chat has to do is late when the chat did nothing here, whatever it does in its other pull requests
+      const own = data.chat && ["draft", "blocked"].includes(state), late = !own ? e.at + PULL_LIMIT[state] : data.waits ? waitEnd(data.waits, data.sign) : Math.max(data.sign, data.entered) + LEFT_ALONE;
+      const news = same && own && old.cause !== "failed by chance" && (data.sign !== old.data.sign || JSON.stringify(data.waits) !== JSON.stringify(old.data.waits)), keep = same && !news;
+      const r = this.put(now, { id, kind: "pull", state, public: true, waits_on: data.asks ?? (state === "owner" ? `the owner: ${why}` : data.waits?.what ?? why), data, attempt: keep ? old.attempt : 0, cause: keep ? old.cause : null, deadline: keep ? old.deadline : late });
       if (state === "owner") this.toInbox(r.since, r);
       // red by chance: nobody has anything to fix, so it is stalled at once and not after a day
       const luck = state !== "blocked" ? null : p.chance === undefined && same ? old.data.chance ?? null : typeof p.chance === "string" ? p.chance.slice(0, 200) : null;

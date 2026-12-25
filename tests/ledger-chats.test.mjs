@@ -4,7 +4,7 @@ import assert from "node:assert/strict";
 import { Ledger } from "../ledger/engine.mjs";
 import { nodeStore } from "../ledger/node-store.mjs";
 import { nowState, page } from "../ledger/page.mjs";
-import { chatOf } from "../ledger/tell.mjs";
+import { chatOf, waitsFor } from "../ledger/tell.mjs";
 
 const MIN = 60_000, T = (s) => Date.parse(`2026-12-25T${s}Z`);
 const id = (n) => String(n).padStart(12, "0");
@@ -108,10 +108,10 @@ test("a pull request that could not be read does not end its chat, or give it mo
 
 test("the chat is known by a hash of its link, its signs are its author's alone, and its line is read", async () => {
   const text = (line) => `_Requested, [project thread](https://claude.ai/code/project/chan_x?thread=cmsg_abc)_\r\n\r\n${line}\r\n\r\nhttps://claude.ai/code/session_1`;
-  const github = (body, committer = "agent") => async (_, path) => {
+  const github = (body, committer = "agent", { fork, login = "agent" } = {}) => async (_, path) => {
     if (path.includes("/comments")) return [{ user: { login: "agent" }, created_at: "2026-12-25T02:00:00Z" }, { user: { login: "some[bot]" }, created_at: "2026-12-25T09:00:00Z" }];
     if (path.includes("/commits/")) return { author: committer && { login: committer }, commit: { committer: { date: "2026-12-25T03:00:00Z" } } };
-    return { body, user: { login: "agent" }, created_at: "2026-12-25T01:00:00Z", updated_at: "2026-12-25T09:00:00Z", head: { sha: "a" } };
+    return { body, user: { login }, created_at: "2026-12-25T01:00:00Z", updated_at: "2026-12-25T09:00:00Z", head: { sha: "a", repo: { full_name: fork ? "stranger/chat" : "flisk-sh/chat" } }, base: { repo: { full_name: "flisk-sh/chat" } } };
   };
   const pr = { repo: "flisk-sh/chat", number: 1 };
   const a = await chatOf(pr, github(text("Waits for: the release, until 2026-12-26T09:00Z"))), b = await chatOf(pr, github(text("Waits for: the owner"), "flisk-gel[bot]"));
@@ -120,4 +120,61 @@ test("the chat is known by a hash of its link, its signs are its author's alone,
   assert.deepEqual([b.sign, b.waits], [T("02:00"), { what: "the owner" }]);
   assert.equal((await chatOf(pr, github(text(""), null))).sign, T("03:00")); // a name that belongs to no account
   assert.deepEqual(await chatOf(pr, github("no link here")), {});
+  assert.deepEqual(await chatOf(pr, github(text("Waits for: the owner"), "agent", { fork: true })), {}, "a stranger can't put a pull request on the owner's list, or in a chat");
+  assert.deepEqual(await chatOf(pr, github(text("Waits for: the owner"), "agent", { login: "dependabot[bot]" })), {}, "its text is copied from others");
+  assert.deepEqual(await chatOf(pr, github("Waits for: the owner, to pick a name")), { waits: { what: "the owner, to pick a name" } });
+});
+
+test("the line is read as people write it, and not from an example, a hidden comment or a sentence", () => {
+  const what = "the owner, to say if mail is switched on";
+  for (const l of [`Waits for: ${what}`, `**Waits for:** ${what}`, `**Waits for: ${what}**`, `- Waits for: ${what}`, `waits for: ${what}  `]) assert.deepEqual(waitsFor(`Text\r\n\r\n${l}\r\nmore`), { what, until: undefined }, l);
+  for (const l of ["```\nWaits for: the owner\n```", "<!-- \nWaits for: the owner\n-->", "It says `Waits for: the owner`.", "It stays a draft until the owner says yes.", "Waits for: ", "> Waits for: the owner"]) assert.deepEqual(waitsFor(l), {}, l);
+});
+
+// chat#1187 and chat#1193 on 25 December, one chat. The first was finished at 03:52 and stayed a draft on purpose, until the owner decides. The
+// second was opened at 10:25 and merged at 12:19. The signs are the pushes, and the time each was opened.
+const PUSHED = { 1187: ["00:00:45", "00:46:51", "03:23:21", "03:25:07", "03:52:12"], 1193: ["10:25:52", "11:53:56", "12:13:24", "12:15:15"] };
+const showed = (line) => (t) => {
+  const last = (n) => Math.max(...PUSHED[n].map(T).filter((x) => x <= t));
+  const seen = (n, more) => ({ ...pull(1, last(n)), number: n, ...more });
+  return [seen(1187, line && t >= T("03:52:12") ? { waits: { what: line } } : {}), ...(t >= T("10:25:52") && t < T("12:19:53") ? [seen(1193, t >= T("12:16:46") ? { why: "checks running", verdict: "wait" } : {})] : [])];
+};
+const states = (line, times) => {
+  const l = new Ledger(nodeStore(), { act: ["timer", "run"] }), out = [];
+  let from = T("03:00");
+  for (const to of times.map(T)) { play(l, from, to, showed(line)); from = to + MIN; out.push(nowState(l.get("pull:flisk-sh/chat#1187"), l)); }
+  return { l, out };
+};
+
+test("chat#1187 as it was, without the line: stalled, and its chat's work on chat#1193 does not hide that", () => {
+  const { l, out } = states(null, ["05:00", "05:30", "10:45", "12:15", "13:46"]);
+  assert.deepEqual(out, ["moving", "stalled", "stalled", "stalled", "stalled"]);
+  assert.equal(l.get("pull:flisk-sh/chat#1187").cause, "draft left behind");
+  assert.equal(l.audit("pull:flisk-sh/chat#1187").filter((a) => /report only/.test(a.what)).length, 1);
+  // a push there is a sign of life there
+  l.apply({ id: "push", type: "pulls.seen", at: T("13:50"), pulls: [{ ...pull(1, T("13:49")), number: 1187 }] }, T("13:50"));
+  assert.equal(nowState(l.get("pull:flisk-sh/chat#1187"), l), "moving");
+});
+
+test("chat#1187 with the line: it waits for the owner all day, on their list with what they have to say", () => {
+  const { l, out } = states("the owner, to say if mail is switched on", ["05:00", "05:30", "10:45", "12:15", "13:46"]);
+  assert.deepEqual(out, Array(5).fill("waits for the owner"));
+  assert.deepEqual(l.inbox().map((i) => i.title), ["flisk-sh/chat#1187: the owner, to say if mail is switched on"]);
+  assert.match(page(l, T("13:46")), /<td>the owner, to say if mail is switched on<\/td>/);
+});
+
+test("a chat that works on one pull request has three hours before the other counts as left alone, and the usage limit does not count", () => {
+  const l = new Ledger(nodeStore(), { act: ["timer", "run"] }), state = () => nowState(l.get("pull:flisk-sh/chat#1001"), l);
+  const at = (t) => [pull(1, T("12:00"), RED), { ...pull(1, t), number: 1500 }];
+  play(l, T("12:00"), T("14:59"), at); assert.equal(state(), "moving");
+  play(l, T("15:00"), T("15:01"), at); assert.equal(state(), "stalled");
+  const n = new Ledger(nodeStore(), { act: ["timer", "run"] });
+  play(n, T("00:50"), T("05:00"), () => [1, 2, 3].map((c) => pull(c, T("00:45"))));
+  assert.deepEqual(n.where("cause = 'draft left behind'"), []);
+});
+
+test("a far date in the line makes a pull request quiet for a week at most", () => {
+  const l = new Ledger(nodeStore(), { act: ["timer", "run"] });
+  play(l, T("12:00"), T("12:01"), () => [pull(1, T("12:00"), DRAFT, { waits: { what: "the release", until: Date.parse("2099-01-01T00:00Z") } })]);
+  for (const id of ["pull:flisk-sh/chat#1001", `chat:${l.get("pull:flisk-sh/chat#1001").data.chat}`]) assert.equal(l.get(id).deadline, T("12:00") + 7 * 24 * 60 * MIN);
 });

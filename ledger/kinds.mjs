@@ -21,6 +21,10 @@ export const ENDED = new Set(["done", "failed", "moved", "answered", "closed"]);
 export const PULL_LIMIT = { moving: 4 * 60 * MIN, queued: 2 * DAY, blocked: DAY, draft: 7 * DAY, owner: DAY };
 /** A Claude chat that still has a step to do on its pull request shows a sign of life at least this often: a push, or a comment. */
 export const CHAT_QUIET = 90 * MIN;
+/** A chat does its pull requests one after another. So one that it left alone gets longer, but not for as long as the chat is busy elsewhere. */
+export const LEFT_ALONE = 3 * 60 * MIN;
+/** When a chat that waits for something is asked again. A far date in its line does not make it quiet for longer than a draft may be. */
+export const waitEnd = ({ until }, sign) => Math.min(until ?? sign + DAY, sign + PULL_LIMIT.draft);
 /** This many such chats, all silent and with no sign from any other for ALL_QUIET, have one cause: the account's usage limit (docs/adr/0054). */
 export const TOGETHER = 3, ALL_QUIET = 60 * MIN;
 /** The usage limit comes back within five hours. Claude then wakes its chats itself, spread over some minutes. */
@@ -108,7 +112,7 @@ export function inboxLine(record) {
       : { title: d.title, link: d.link, expires: d.expires, nothing: d.nothing };
   }
   // waits: nothing is wrong, so it is no alarm
-  if (record.kind === "pull" && !record.cause) return { title: `${d.name}: ${d.why}`, link: d.url, nothing: "It stays open.", waits: true };
+  if (record.kind === "pull" && !record.cause) return { title: `${d.name}: ${d.asks ?? d.why}`, link: d.url, nothing: "It stays open.", waits: true };
   return { title: `${d.name ?? record.id}: ${record.cause}, and the repair did not help`, link: d.url ?? null, nothing: "The ledger tries again tomorrow." };
 }
 
@@ -121,7 +125,7 @@ export function wakeText(records) {
     "no sign of life": "The last turn here ended without a result. Go on with the work, or say what it waits for.",
     "stopped with nothing to wait for": "Work is left here and nothing is set to continue it. Go on with it, or say what it waits for.",
     "what it waits for did not come": "What this work waited for did not come in time. Look at it again and go on.",
-    "chat stalled": "This pull request still needs a step from its chat, and nothing has happened here for a while. Go on with it. If it waits for something, write that in the description on a line of its own, such as `Waits for: the owner` or `Waits for: the release, until 2026-12-26T09:00Z`.",
+    "chat stalled": "This pull request still needs a step from its chat, and nothing has happened here for a while. Go on with it. If it waits for something, write that in the description on a line of its own, such as `Waits for: the owner, to say if it goes live` or `Waits for: the release, until 2026-12-26T09:00Z`.",
     "still silent after the limit": "All Claude chats have been silent for hours, longer than a usage limit lasts. If you can read this, go on with the work here.",
     "check left behind": `This conversation moved, and ${n} scheduled check${n === 1 ? "" : "s"} stayed behind. Set ${n === 1 ? "it" : "them"} up again here.`,
     "check did not fire": `${n} scheduled check${n === 1 ? "" : "s"} did not run. Do the check now, and set it up again if it is gone.`,
