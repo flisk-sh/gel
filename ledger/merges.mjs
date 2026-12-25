@@ -1,7 +1,7 @@
 // What merged or closed in the public repositories, and whether it waited for its checks (docs/adr/0059). It only looks: it stops no merge.
+import { BACK } from "./kinds.mjs";
+
 const ORG = "flisk-sh";
-/** The search looks back this far each time, so a few looks that failed lose nothing. The ledger knows what it has seen. */
-const BACK = 6 * 3_600_000;
 const RED = new Set(["failure", "timed_out", "cancelled", "startup_failure", "action_required"]);
 
 /** Everything that merged or closed lately, as one event. Null: nothing did. A pull request that is not in it may be open, or the search is behind. */
@@ -43,10 +43,20 @@ export async function waited(list, github, { now, say = () => {} }) {
     if (!rules.has(key)) rules.set(key, github("GET", `repos/${repo}/rules/branches/${encodeURIComponent(branch)}`).then((all) => new Set(all.filter((r) => r.type === "required_status_checks").flatMap((r) => r.parameters.required_status_checks.map((c) => c.context))), (e) => { say(`note  cannot read what ${repo} requires: ${e.message}`); return new Set(); }));
     return rules.get(key);
   };
+  /** Every page of a list, or an error: a list with a part missing could hide the one check that was red. */
+  const every = async (path, key) => {
+    const out = [];
+    for (let page = 1; page <= 10; page++) {
+      const got = await github("GET", `${path}${path.includes("?") ? "&" : "?"}per_page=100&page=${page}`);
+      out.push(...got[key]);
+      if (out.length >= got.total_count) return out;
+    }
+    throw new Error(`more ${key} than can be read`);
+  };
   const one = async ({ repo, number }) => {
     const pr = await github("GET", `repos/${repo}/pulls/${number}`), at = `repos/${repo}/commits/${pr.head.sha}`;
-    const [checks, suites, required] = await Promise.all([github("GET", `${at}/check-runs?filter=all&per_page=100`), github("GET", `${at}/check-suites?per_page=100`), requiredIn(repo, pr.base.ref)]);
-    merges.push({ repo, number, late: lateChecks({ runs: checks.check_runs, suites: suites.check_suites, merged: Date.parse(pr.merged_at), required }) });
+    const [runs, suites, required] = await Promise.all([every(`${at}/check-runs?filter=all`, "check_runs"), every(`${at}/check-suites`, "check_suites"), requiredIn(repo, pr.base.ref)]);
+    merges.push({ repo, number, late: lateChecks({ runs, suites, merged: Date.parse(pr.merged_at), required }) });
   };
   for (let i = 0; i < list.length; i += 5) await Promise.all(list.slice(i, i + 5).map((m) => one(m).catch((e) => say(`fail  cannot read the checks of ${m.repo}#${m.number}: ${e.message}`))));
   return { id: `read ${crypto.randomUUID()}`, type: "merges.read", at: now, merges };

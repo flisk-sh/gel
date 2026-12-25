@@ -71,8 +71,8 @@ test("a look tells what closed, reads the checks of what is new, once, and the p
     if (path.includes("/workflows/")) return { workflow_runs: [] };
     reads.push(path);
     if (path.endsWith("pulls/1")) return { head: { sha: "a" }, base: { ref: "main" }, merged_at: "2026-12-25T12:10:00Z" };
-    if (path.includes("check-runs")) return { check_runs: [check("<b>safari", "12:01:00", null)] };
-    if (path.includes("check-suites")) return { check_suites: [{ id: 1, created_at: "2026-12-25T12:00:00Z" }] };
+    if (path.includes("check-runs")) return { total_count: 1, check_runs: [check("<b>safari", "12:01:00", null)] };
+    if (path.includes("check-suites")) return { total_count: 1, check_suites: [{ id: 1, created_at: "2026-12-25T12:00:00Z" }] };
     return [{ type: "required_status_checks", parameters: { required_status_checks: [{ context: "guards" }] } }];
   };
   const ledger = async (path, { events }) => {
@@ -85,6 +85,28 @@ test("a look tells what closed, reads the checks of what is new, once, and the p
   assert.deepEqual(out.filter((x) => x.startsWith("fail")), []);
   const html = page(l, now);
   assert.match(html, /<td>flisk-sh\/chat<\/td><td>1<\/td><td>10 min<\/td><td>1: <a href="https:\/\/github.com\/flisk-sh\/chat\/pull\/1">#1<\/a> \(&#60;b&#62;safari running\)<\/td>/);
+});
+
+test("a required check on the second page counts, and when a page is missing nothing is said about that pull request", async () => {
+  const runs = Array.from({ length: 101 }, (_, i) => check(i < 100 ? `job ${i}` : "guards", "12:01:00", "12:02:00", i < 100 ? "success" : "failure"));
+  const github = (broken) => async (_, path) => {
+    const page = Number(path.match(/[?&]page=(\d+)/)?.[1]);
+    if (path.includes("/pulls/")) return { head: { sha: "a" }, base: { ref: "main" }, merged_at: "2026-12-25T12:10:00Z" };
+    if (path.includes("/rules/")) return [{ type: "required_status_checks", parameters: { required_status_checks: [{ context: "guards" }] } }];
+    if (path.includes("check-suites")) return { total_count: 1, check_suites: [{ id: 1, created_at: "2026-12-25T12:00:00Z" }] };
+    if (broken && page === 2) throw new Error("GitHub answered 502");
+    return { total_count: 101, check_runs: runs.slice((page - 1) * 100, page * 100) };
+  };
+  const read = async (broken) => (await waited([{ repo: CHAT, number: 1 }], github(broken), { now: 1 })).merges;
+  assert.deepEqual(await read(false), [{ repo: CHAT, number: 1, late: [{ name: "guards", how: "red", required: true }] }]);
+  assert.deepEqual(await read(true), []);
+});
+
+test("the ledger can't make the job read something that GitHub's search did not name", async () => {
+  const paths = [];
+  const github = async (_, path) => { paths.push(path); return path.startsWith("search/") ? { items: [{ repository_url: `https://api.github.com/repos/${CHAT}`, number: 1, created_at: "2026-12-25T12:00:00Z", closed_at: "2026-12-25T12:10:00Z", pull_request: { merged_at: "2026-12-25T12:10:00Z" } }] } : { workflow_runs: [] }; };
+  await main({ event: {}, github, ledger: async (p) => (p === "events" ? { taken: 1, refused: [], unread: [{ repo: "../../user", number: 1 }] } : { commands: [] }), searches: true, say: () => {}, now: T("12:20:00") });
+  assert.ok(paths.length > 1 && !paths.some((p) => p.includes("user")));
 });
 
 test("a pull request whose checks can't be read is left for the next look, and is not called fine", async () => {

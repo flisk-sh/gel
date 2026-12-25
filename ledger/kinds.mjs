@@ -67,6 +67,8 @@ export const REPAIRS = {
   "link expires": { first: 10 * MIN, steps: ["wake", "wake"] },
 };
 
+/** The search for what merged looks back this far each time, so a few looks that failed lose nothing. */
+export const BACK = 6 * 60 * MIN;
 /** Comments that wake chats, in one day. So many stalls have one cause, and more comments do not cure it. */
 export const WAKES_PER_DAY = 10;
 /** A chat that says what it does (ledger/signals.mjs). It sends a sign of life every ten minutes, so three missing ones mean that it hangs. */

@@ -3,7 +3,7 @@
 //
 // Storage is anything with sql(query, ...values) => rows and tx(fn): a Durable Object in ledger/worker.mjs, Node's SQLite in the tests.
 // Nothing here reads a clock or calls a network. The caller passes `now`, so an evening can be replayed in a test.
-import { AFTER_LIMIT, ALL_QUIET, CHAT_QUIET, DAY, ENDED, LEFT_ALONE, LIMIT_WINDOW, LINE_LIMIT, LOST_GRACE, MAX_CHAIN, PULL_LIMIT, REPAIRS, RUN_LIMIT, SIGNALS_PER_DAY, SIGNAL_QUIET, TOGETHER, TURN_LEASE, WAKES_PER_DAY, WAKE_SPREAD, covers, expire, inboxLine, pullState, renewAt, waitEnd, wakeText } from "./kinds.mjs";
+import { AFTER_LIMIT, ALL_QUIET, BACK, CHAT_QUIET, DAY, ENDED, LEFT_ALONE, LIMIT_WINDOW, LINE_LIMIT, LOST_GRACE, MAX_CHAIN, PULL_LIMIT, REPAIRS, RUN_LIMIT, SIGNALS_PER_DAY, SIGNAL_QUIET, TOGETHER, TURN_LEASE, WAKES_PER_DAY, WAKE_SPREAD, covers, expire, inboxLine, pullState, renewAt, waitEnd, wakeText } from "./kinds.mjs";
 
 const SCHEMA = [
   `CREATE TABLE IF NOT EXISTS records (id TEXT PRIMARY KEY, kind TEXT NOT NULL, state TEXT NOT NULL, owner TEXT, waits_on TEXT, deadline INTEGER,
@@ -285,8 +285,8 @@ export class Ledger {
     else this.put(now, { ...r, state: "done", cause: null });
   }
 
-  /** What merged and whose checks nobody read yet. Older ones are let go: if it did not work for a day, it will not. */
-  unread(now, max = 50) { return this.sql("SELECT repo, number FROM merges WHERE late IS NULL AND merged = 1 AND closed > ? ORDER BY closed LIMIT ?", now - DAY, max).map((r) => ({ ...r })); }
+  /** What merged and whose checks nobody read yet. Older ones are let go: the job's search does not look back further (ledger/merges.mjs). */
+  unread(now, max = 50) { return this.sql("SELECT repo, number FROM merges WHERE late IS NULL AND merged = 1 AND closed > ? ORDER BY closed LIMIT ?", now - BACK, max).map((r) => ({ ...r })); }
 
   /** How merges went in the last seven days, for each repository. late: those that did not wait for their checks. */
   mergeTable(now) {

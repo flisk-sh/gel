@@ -114,7 +114,9 @@ export async function main({ event, github, readLog, ledger, token, speak, searc
   if (searches) try {
     const gone = await closed(github, now);
     const unread = gone ? await tell([gone]) : [];
-    if (unread.length) await tell([await waited(unread, github, { now, say: (l) => say(oneLine(l)) })]);
+    // the ledger only says which are new to it. What is read comes from GitHub's own answer, so the ledger can't send this job elsewhere.
+    const fresh = (gone?.pulls ?? []).filter((p) => unread.some((u) => u.repo === p.repo && u.number === p.number));
+    if (fresh.length) await tell([await waited(fresh, github, { now, say: (l) => say(oneLine(l)) })]);
   } catch (e) { say(`fail  cannot read what merged: ${oneLine(e.message)}`); }
   // only when there can be news: the merge job ended, or a beat. The pull requests are extra, so a failure here stops nothing else.
   if (merged && readLog && (!event.workflow_run || (event.workflow_run.path.includes(MERGE) && event.workflow_run.status === "completed"))) try {
