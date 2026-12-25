@@ -26,6 +26,8 @@ export function page(ledger, now) {
   const count = (s) => all.filter((r) => r.now === s).length, stuck = count("stalled"), asks = count("waits for the owner");
   // these chats are numbers here and nothing else: the page is public, and they can be about private work
   const s = ledger.sessions(), said = Object.values(s).some(Boolean) ? `<p>Claude chats, by their own word: ${s.working} working, ${s.asked} ${s.asked === 1 ? "waits" : "wait"} for the owner, ${s.limit} stopped by the usage limit, ${s.back} cut off and expected back, ${s.silent} stalled.</p>\n` : "";
+  const lasted = (ms) => { const m = Math.round(ms / 60_000); return m < 120 ? `${m} min` : m < 2880 ? `${Math.round(m / 60)} h` : `${Math.round(m / 1440)} days`; };
+  const late = (m) => (m.late.length ? `${m.late.length}: ` : "0") + m.late.slice(-10).map((x) => { const c = x.checks[0], t = `<a href="https://github.com/${esc(m.repo)}/pull/${Number(x.number)}">#${Number(x.number)}</a> (${esc(c.name)} ${c.how === "red" ? "red" : "running"})`; return c.required ? `<strong>${t}</strong>` : t; }).join(", ") + (m.unread ? `, ${m.unread} not read` : "");
   return `<!doctype html>
 <html lang="en">
 <head>
@@ -52,6 +54,9 @@ ${secret ? `<p>And ${secret} in private work.</p>` : ""}
 <h2>Open work</h2>
 ${table(["What", "Now", "Kind", "State", "Waits for", "Deadline", "Trouble"], shown.map((r) => [name(r), r.now, r.kind, r.state, esc(r.waits_on), when(r.deadline, now), r.cause ? `${esc(r.cause)}, try ${r.attempt}` : ""]), "None.")}
 ${hidden ? `<p>And ${hidden} in private work.</p>` : ""}
+<h2>How merges went in the last seven days</h2>
+<p>A pull request did not wait when a check was still running or red at the moment it merged. The repository requires the ones in bold.</p>
+${table(["Repository", "Merged", "Middle time from opened to merged", "Did not wait for its checks"], ledger.mergeTable(now).map((m) => [esc(m.repo), m.merged, lasted(m.middle), late(m)]), "Nothing merged yet.")}
 <h2>What happened</h2>
 ${table(["When", "Record", "What"], audit.map((a) => [when(a.at, now), esc(a.record), esc(a.what)]), "Nothing yet.")}
 </main>

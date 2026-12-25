@@ -25,7 +25,7 @@ export class LedgerObject extends DurableObject {
     super(ctx, env);
     this.ledger = new Ledger(
       { sql: (q, ...values) => ctx.storage.sql.exec(q, ...values).toArray(), tx: (fn) => ctx.storage.transactionSync(fn) },
-      { act: String(env.ACT ?? "").split(",").filter(Boolean) },
+      { act: String(env.ACT ?? "").split(",").filter(Boolean), wakeIn: String(env.WAKE_IN ?? "").split(",").filter(Boolean) },
     );
   }
   async plan() {
@@ -70,7 +70,7 @@ export class LedgerObject extends DurableObject {
     for (const e of list) try { if (this.ledger.apply(e, now)) taken++; } catch (err) { refused.push(`${String(e?.id).slice(0, 80)}: ${err.message.slice(0, 200)}`); }
     this.ledger.tick(now);
     await this.plan();
-    return { taken, refused };
+    return { taken, refused, ...(list.some((e) => e?.type === "pulls.closed") ? { unread: this.ledger.unread(now) } : {}) };
   }
   async take() { const now = Date.now(); if (!this.spend(now)) return { error: "too many requests today" }; const commands = this.ledger.take(now); await this.plan(); return { commands }; }
   async report(r) { const now = Date.now(); if (!this.spend(now)) return { error: "too many requests today" }; this.ledger.report(now, r); await this.plan(); return { ok: true }; }

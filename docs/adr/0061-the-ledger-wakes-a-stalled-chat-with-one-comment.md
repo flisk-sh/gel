@@ -1,6 +1,6 @@
 # 0061. The ledger wakes a stalled chat with one comment
 
-Date: 2026-12-25. Status: proposed. **Needs the owner's yes:** it writes in other repositories. Continues ADR 0054.
+Date: 2026-12-25. Status: accepted for gel and chat, one comment for each stall. The owner said yes on 2026-12-25, 16:14 UTC. Continues ADR 0054.
 
 ## Context
 
@@ -13,23 +13,21 @@ Two things were wrong before and are repaired: a draft that waits on purpose was
 
 ## Decision
 
-Switch it on in two steps, each with its own yes.
+Switch it on in gel and chat only. Any other repository needs a new yes. Most agent work is there, and their pull requests are read first.
 
-**Step 1: gel and chat only.** Most agent work is there, and their pull requests are read first.
-
-- One comment on the stalled pull request, a second one 20 minutes later, then the owner's inbox. Never a third.
+- One comment on the stalled pull request. If the chat is still silent 20 minutes later, it goes to the owner's inbox. The same stall never gets a second one.
 - Just before it writes, it reads the pull request again. It writes nothing when that is closed, comes from a fork, says what it waits for, or had a push or a comment
   since the verdict.
 - At most 10 comments a day in all. Past that it stops and says so in the inbox: so many stalls have one cause, and more comments don't cure it.
 - While the usage limit is suspected it writes to nobody, as ADR 0054 says.
 - The comment names the pull request and how to say that it waits. It says who wrote it. It gives no other order, so a wrong one costs one short turn.
 
-**Step 2: all public repositories,** after a week in which no more than one wake-up in ten was wrong. Wrong means: the chat was at work, or waited on purpose.
+**Before it goes further:** a week in which no more than one wake-up in ten was wrong. Wrong means: the chat was at work, or waited on purpose.
 
-**The key it needs.** The GEL app may comment already. The Ledger job gets a token for one hour, for pull requests only, and only for the repositories of the step. It
+**The key it needs.** The GEL app may comment already. The Ledger job gets a token for one hour, for pull requests only, and only for these two repositories. It
 cannot push, merge or change a setting.
 
-**To stop it:** take `chat` and `pull` out of `ACT`, or set `GEL_LEDGER_PAUSE` to `1`.
+**To stop it:** take `chat` out of `ACT`, or set `GEL_LEDGER_PAUSE` to `1`.
 
 ## Alternatives
 
