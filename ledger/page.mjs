@@ -17,13 +17,15 @@ export function nowState(r, ledger) {
 export function page(ledger, now) {
   const RANK = { stalled: 0, "waits for the owner": 1, moving: 2 };
   // a chat is shown through its pull requests, so it is not counted a second time
-  const all = ledger.where("deadline IS NOT NULL ORDER BY cause IS NULL, deadline").filter((r) => r.kind !== "chat").map((r) => ({ ...r, now: nowState(r, ledger) })).sort((a, b) => RANK[a.now] - RANK[b.now]), shown = all.filter((r) => r.public), hidden = all.length - shown.length;
+  const all = ledger.where("deadline IS NOT NULL ORDER BY cause IS NULL, deadline").filter((r) => r.kind !== "chat" && r.kind !== "session").map((r) => ({ ...r, now: nowState(r, ledger) })).sort((a, b) => RANK[a.now] - RANK[b.now]), shown = all.filter((r) => r.public), hidden = all.length - shown.length;
   const inbox = ledger.inbox(), mine = inbox.filter((i) => i.public), secret = inbox.length - mine.length, health = ledger.health(now);
   const seen = new Set(ledger.where("public = 1").map((r) => r.id));
   const audit = ledger.sql("SELECT at, record, what FROM audit ORDER BY n DESC LIMIT 200").filter((a) => seen.has(a.record)).slice(0, 30);
   const table = (heads, rows, none) => (rows.length ? `<div class="scroll"><table><thead><tr>${heads.map((h) => `<th scope="col">${h}</th>`).join("")}</tr></thead><tbody>${rows.map((r) => `<tr>${r.map((c) => `<td>${c}</td>`).join("")}</tr>`).join("")}</tbody></table></div>` : `<p>${none}</p>`);
   const name = (r) => { const t = esc(r.data.name ?? r.data.title ?? r.id), u = web(r.data.url); return u ? `<a href="${esc(u)}">${t}</a>` : t; };
   const count = (s) => all.filter((r) => r.now === s).length, stuck = count("stalled"), asks = count("waits for the owner");
+  // these chats are numbers here and nothing else: the page is public, and they can be about private work
+  const s = ledger.sessions(), said = Object.values(s).some(Boolean) ? `<p>Claude chats, by their own word: ${s.working} working, ${s.asked} ${s.asked === 1 ? "waits" : "wait"} for the owner, ${s.limit} stopped by the usage limit, ${s.back} cut off and expected back, ${s.silent} stalled.</p>\n` : "";
   return `<!doctype html>
 <html lang="en">
 <head>
@@ -43,7 +45,7 @@ a{color:#0645ad}
 <main>
 <h1>${stuck ? `${stuck} of ${all.length} pieces of work ${stuck === 1 ? "is" : "are"} stalled` : `Nothing is stalled. Open pieces of work: ${all.length}`}</h1>
 <p>${count("moving")} are moving, ${asks} ${asks === 1 ? "waits" : "wait"} for the owner, ${stuck} ${stuck === 1 ? "is" : "are"} stalled with nobody on it.</p>
-<p>${health.last_event ? `Last event ${when(health.last_event, now)}.` : "No event yet."} ${health.ok ? "" : "The ledger's own alarm is late. "}${health.missed_events} missed events found so far.</p>
+${said}<p>${health.last_event ? `Last event ${when(health.last_event, now)}.` : "No event yet."} ${health.ok ? "" : "The ledger's own alarm is late. "}${health.missed_events} missed events found so far.</p>
 <h2>Waits for the owner</h2>
 ${table(["What", "If nothing happens", "Link works"], mine.map((i) => [web(i.link) ? `<a href="${esc(i.link)}">${esc(i.title)}</a>` : esc(i.title), esc(i.nothing), i.expires ? `until ${when(i.expires, now)}` : ""]), "Nothing.")}
 ${secret ? `<p>And ${secret} in private work.</p>` : ""}
