@@ -19,7 +19,7 @@ error 1027 until midnight UTC. The plan stays free.
 | Dec 22 | 64,716 | |
 | Dec 23 | about 96,000 | videos 31,900: a scraper. flisk-apex-headers 17,300: mostly our own audit of the live site |
 | Dec 24 | 56,061 | |
-| Dec 25 | 88,612 by 13:50 | videos 58,878: the same kind of scraper, with better headers |
+| Dec 25 | 93,321 by 15:44 | videos 58,878: the same kind of scraper, with better headers |
 
 - A normal day is 35,000 to 57,000. The account goes over when one or two Workers jump, not because everything grows.
 - The causes differ: a deploy that dropped files, connector questions that ran a Worker, crawlers walking endless addresses.

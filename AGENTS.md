@@ -258,7 +258,7 @@ gh workflow run "Trace watch" -R flisk-sh/gel -f dry_run=true   # report only
 
 ## The account's Workers requests are watched every hour
 
-The `Workers quota watch` workflow (`.github/workflows/quota-watch.yml`, `scripts/quota-watch.mjs`, rules in `lib/quota-watch.mjs`) keeps one issue open here while the Cloudflare account is heading for its 100,000 free requests a day, one Worker jumps, or a connector list does not answer 200. It closes itself. The issue lists the fixes in the order to try them; the plan and the target are in [ADR 0019](docs/adr/0019-the-account-stays-under-the-workers-limit.md). Do not start with a firewall rule: read the root cause and "Start here next time" in that ADR first.
+The `Workers quota watch` workflow (`.github/workflows/quota-watch.yml`, `scripts/quota-watch.mjs`, rules in `lib/quota-watch.mjs`) keeps one issue open here while the Cloudflare account is heading for its 100,000 free requests a day, one Worker jumps, or a connector list does not answer 200. It closes itself. It also mentions the owner in a comment, at most twice a day, because editing an issue notifies nobody ([ADR 0062](docs/adr/0062-an-alarm-reaches-a-person.md)). The issue lists the fixes in the order to try them; the plan and the target are in [ADR 0019](docs/adr/0019-the-account-stays-under-the-workers-limit.md). Do not start with a firewall rule: read the root cause and "Start here next time" in that ADR first.
 
 ```bash
 gh workflow run "Workers quota watch" -R flisk-sh/gel -f dry_run=true   # report only
