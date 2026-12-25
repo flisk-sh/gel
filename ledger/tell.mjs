@@ -76,8 +76,15 @@ export function pullsIn(log) {
 
 /** The line "Waits for: ..." of a description, bold or in a list too. Not one in an example or in a hidden comment. */
 export function waitsFor(text) {
-  const shown = text.replace(/<!--[^]*?-->/g, "").replace(/^```[^]*?^```/gm, "");
-  for (const l of shown.split(/\r?\n/)) {
+  let end = null; // what closes the example or the comment that this line is in
+  for (const l of text.split(/\r?\n/)) {
+    const comment = l.lastIndexOf("<!--");
+    if (end || comment >= 0 || l.startsWith("```")) {
+      if (end) end = l.includes(end) ? null : end;
+      else if (comment < 0) end = "```";
+      else if (!l.includes("-->", comment)) end = "-->";
+      continue;
+    }
     const said = l.match(/^(?:- )?[*_]{0,2}Waits for:[*_]{0,2} (.{1,200})$/i)?.[1].replace(/[*_`]/g, "").trim();
     if (!said) continue;
     const [, what, until] = said.match(/^(.*?)(?:, until (\d{4}-\d\d-\d\dT\d\d:\d\dZ))?$/);

@@ -128,7 +128,8 @@ test("the chat is known by a hash of its link, its signs are its author's alone,
 test("the line is read as people write it, and not from an example, a hidden comment or a sentence", () => {
   const what = "the owner, to say if mail is switched on";
   for (const l of [`Waits for: ${what}`, `**Waits for:** ${what}`, `**Waits for: ${what}**`, `- Waits for: ${what}`, `waits for: ${what}  `]) assert.deepEqual(waitsFor(`Text\r\n\r\n${l}\r\nmore`), { what, until: undefined }, l);
-  for (const l of ["```\nWaits for: the owner\n```", "<!-- \nWaits for: the owner\n-->", "It says `Waits for: the owner`.", "It stays a draft until the owner says yes.", "Waits for: ", "> Waits for: the owner"]) assert.deepEqual(waitsFor(l), {}, l);
+  assert.equal(waitsFor(`<!-- a -->\n<!--\nb\n-->\n\`\`\`\nWaits for: c\n\`\`\`\nWaits for: ${what}`).what, what, "after both");
+  for (const l of ["```\nWaits for: the owner\n```", "<!-- \nWaits for: the owner\n-->", "<!-- never closed\nWaits for: the owner", "It says `Waits for: the owner`.", "It stays a draft until the owner says yes.", "Waits for: ", "> Waits for: the owner"]) assert.deepEqual(waitsFor(l), {}, l);
 });
 
 // chat#1187 and chat#1193 on 25 December, one chat. The first was finished at 03:52 and stayed a draft on purpose, until the owner decides. The
