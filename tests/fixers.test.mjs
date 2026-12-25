@@ -1,7 +1,7 @@
 import { test } from "node:test";
 import assert from "node:assert/strict";
 import { readFileSync } from "node:fs";
-import { FIXERS, FIXER_NAMES, PR_FIXERS, outsideOf, mcpNotSelfMerging } from "../lib/fixers.mjs";
+import { FIXERS, FIXER_NAMES, PR_FIXERS, outsideOf, mcpNotSelfMerging, waitsOn } from "../lib/fixers.mjs";
 import { waitsFor } from "../ledger/tell.mjs";
 import { GUARD_NAMES } from "../lib/guards.mjs";
 
@@ -24,6 +24,7 @@ test("fixers that need the network or a model stay out of pull requests", () => 
   // the ledger has to be able to read what such a draft waits for
   for (const [name, f] of Object.entries(FIXERS)) for (const what of Object.values(f.waits ?? {})) assert.equal(waitsFor(`text\n\nWaits for: ${what}`).what, what, name);
   assert.deepEqual([FIXERS["redundant-npm-install"].autoMerge, Object.keys(FIXERS["redundant-npm-install"].waits)], [true, ["flisk-sh/flisk-cli"]], "only flisk-cli decides itself");
+  assert.deepEqual([waitsOn("privacy-page", "flisk-sh/videos"), waitsOn("redundant-npm-install", "flisk-sh/bot")], ["the owner, to approve the new privacy text", undefined]);
   assert.equal(FIXERS["wrangler-observability"].autoMerge, true, "the owner let GEL merge Worker logs (ADR 0050)");
 });
 
