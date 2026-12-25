@@ -197,4 +197,5 @@ So steps 3 to 5 and most of step 6 need one yes. Seeing conversations directly n
 - Until conversations are visible, a thread that stops without a pull request is not noticed. That is the largest gap left.
 - **A sixth jam to cover once conversations are visible:** the account's usage limit. When it is reached, many conversations fall silent at the same
   moment. That is one cause, not many. The ledger must keep one record for the limit, with its reset time as the deadline, let every silent conversation
-  wait on that record, and wake them after the reset. Trying each one again before that only fails, and uses up its attempts.
+  wait on that record, and wake them after the reset. Trying each one again before that only fails, and uses up its attempts. ADR 0054 covers what can be
+  seen of this without new access, and corrects one point: Claude wakes its chats itself after the reset.

@@ -4,21 +4,33 @@ const esc = (s) => String(s ?? "").replace(/[&<>"']/g, (c) => `&#${c.charCodeAt(
 const web = (u) => (/^https:\/\//.test(u ?? "") ? u : null);
 const when = (t, now) => { const m = Math.round((t - now) / 60_000), a = Math.abs(m), n = a < 120 ? `${a} min` : a < 2880 ? `${Math.round(a / 60)} h` : `${Math.round(a / 1440)} days`; return m === 0 ? "now" : m > 0 ? `in ${n}` : `${n} ago`; };
 
+/** What the owner wants to know of each piece of work: is it moving, does it wait for them, or is nobody on it? */
+export function nowState(r, ledger) {
+  if (r.state === "owner" || r.kind === "approval") return "waits for the owner";
+  if (r.cause || r.state === "lost") return "stalled";
+  if (r.kind !== "pull" || !["draft", "blocked"].includes(r.state)) return r.data.held ? "stalled" : "moving";
+  // red or not finished: somebody is on it only while its chat shows life
+  const chat = ledger.get(`chat:${r.data.chat}`);
+  return chat && chat.deadline !== null && !chat.cause && !chat.data.held ? "moving" : "stalled";
+}
+
 export function page(ledger, now) {
-  const all = ledger.where("deadline IS NOT NULL ORDER BY cause IS NULL, deadline"), shown = all.filter((r) => r.public), hidden = all.length - shown.length;
+  const RANK = { stalled: 0, "waits for the owner": 1, moving: 2 };
+  // a chat is shown through its pull requests, so it is not counted a second time
+  const all = ledger.where("deadline IS NOT NULL ORDER BY cause IS NULL, deadline").filter((r) => r.kind !== "chat").map((r) => ({ ...r, now: nowState(r, ledger) })).sort((a, b) => RANK[a.now] - RANK[b.now]), shown = all.filter((r) => r.public), hidden = all.length - shown.length;
   const inbox = ledger.inbox(), mine = inbox.filter((i) => i.public), secret = inbox.length - mine.length, health = ledger.health(now);
   const seen = new Set(ledger.where("public = 1").map((r) => r.id));
   const audit = ledger.sql("SELECT at, record, what FROM audit ORDER BY n DESC LIMIT 200").filter((a) => seen.has(a.record)).slice(0, 30);
   const table = (heads, rows, none) => (rows.length ? `<div class="scroll"><table><thead><tr>${heads.map((h) => `<th scope="col">${h}</th>`).join("")}</tr></thead><tbody>${rows.map((r) => `<tr>${r.map((c) => `<td>${c}</td>`).join("")}</tr>`).join("")}</tbody></table></div>` : `<p>${none}</p>`);
   const name = (r) => { const t = esc(r.data.name ?? r.data.title ?? r.id), u = web(r.data.url); return u ? `<a href="${esc(u)}">${t}</a>` : t; };
-  const stuck = all.filter((r) => r.cause).length;
+  const count = (s) => all.filter((r) => r.now === s).length, stuck = count("stalled"), asks = count("waits for the owner");
   return `<!doctype html>
 <html lang="en">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="robots" content="noindex">
-<title>Ledger: ${stuck ? `${stuck} stuck` : "nothing is stuck"}</title>
+<title>Ledger: ${stuck ? `${stuck} stalled` : "nothing is stalled"}</title>
 <style>
 body{font:16px/1.5 system-ui,sans-serif;max-width:60rem;margin:0 auto;padding:2rem 1rem;color:#1a1a1a;background:#fff}
 h1{font-size:1.6rem;margin:0 0 .25rem}h2{font-size:1.1rem;margin:2rem 0 .5rem}
@@ -29,13 +41,14 @@ a{color:#0645ad}
 </head>
 <body>
 <main>
-<h1>${stuck ? `${stuck} of ${all.length} open pieces of work are stuck` : `Nothing is stuck. Open pieces of work: ${all.length}`}</h1>
+<h1>${stuck ? `${stuck} of ${all.length} pieces of work ${stuck === 1 ? "is" : "are"} stalled` : `Nothing is stalled. Open pieces of work: ${all.length}`}</h1>
+<p>${count("moving")} are moving, ${asks} ${asks === 1 ? "waits" : "wait"} for the owner, ${stuck} ${stuck === 1 ? "is" : "are"} stalled with nobody on it.</p>
 <p>${health.last_event ? `Last event ${when(health.last_event, now)}.` : "No event yet."} ${health.ok ? "" : "The ledger's own alarm is late. "}${health.missed_events} missed events found so far.</p>
 <h2>Waits for the owner</h2>
 ${table(["What", "If nothing happens", "Link works"], mine.map((i) => [web(i.link) ? `<a href="${esc(i.link)}">${esc(i.title)}</a>` : esc(i.title), esc(i.nothing), i.expires ? `until ${when(i.expires, now)}` : ""]), "Nothing.")}
 ${secret ? `<p>And ${secret} in private work.</p>` : ""}
 <h2>Open work</h2>
-${table(["What", "Kind", "State", "Waits for", "Deadline", "Trouble"], shown.map((r) => [name(r), r.kind, r.state, esc(r.waits_on), when(r.deadline, now), r.cause ? `${esc(r.cause)}, try ${r.attempt}` : ""]), "None.")}
+${table(["What", "Now", "Kind", "State", "Waits for", "Deadline", "Trouble"], shown.map((r) => [name(r), r.now, r.kind, r.state, esc(r.waits_on), when(r.deadline, now), r.cause ? `${esc(r.cause)}, try ${r.attempt}` : ""]), "None.")}
 ${hidden ? `<p>And ${hidden} in private work.</p>` : ""}
 <h2>What happened</h2>
 ${table(["When", "Record", "What"], audit.map((a) => [when(a.at, now), esc(a.record), esc(a.what)]), "Nothing yet.")}

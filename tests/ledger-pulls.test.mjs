@@ -41,7 +41,7 @@ test("what waits for the owner is in the inbox, is not stuck, and raises no alar
   const now = NOW + 24 * 20 * H - 6 * H;
   assert.deepEqual([at(l, 1189).state, at(l, 1189).cause, l.inbox().length, l.inbox()[0].at], ["owner", null, 1, NOW]);
   assert.deepEqual(l.health(now).inbox, []);
-  assert.match(page(l, now), /<h1>Nothing is stuck/);
+  assert.match(page(l, now), /<h1>Nothing is stalled/);
   assert.match(page(l, now), /flisk-sh\/chat#1189: GitHub/);
 });
 

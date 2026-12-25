@@ -3,7 +3,7 @@
 //
 // Storage is anything with sql(query, ...values) => rows and tx(fn): a Durable Object in ledger/worker.mjs, Node's SQLite in the tests.
 // Nothing here reads a clock or calls a network. The caller passes `now`, so an evening can be replayed in a test.
-import { DAY, ENDED, LINE_LIMIT, LOST_GRACE, MAX_CHAIN, PULL_LIMIT, REPAIRS, RUN_LIMIT, TURN_LEASE, covers, expire, inboxLine, pullState, renewAt, wakeText } from "./kinds.mjs";
+import { ALL_QUIET, CHAT_QUIET, DAY, ENDED, LIMIT_WINDOW, LINE_LIMIT, LOST_GRACE, MAX_CHAIN, PULL_LIMIT, REPAIRS, RUN_LIMIT, TOGETHER, TURN_LEASE, WAKE_SPREAD, covers, expire, inboxLine, pullState, renewAt, wakeText } from "./kinds.mjs";
 
 const SCHEMA = [
   `CREATE TABLE IF NOT EXISTS records (id TEXT PRIMARY KEY, kind TEXT NOT NULL, state TEXT NOT NULL, owner TEXT, waits_on TEXT, deadline INTEGER,
@@ -125,6 +125,7 @@ export class Ledger {
         const busy = r.kind === "timer" ? this.where("kind = 'run' AND state IN ('waiting', 'running') AND deadline > ?", now).find((x) => x.data.workflow === r.data.workflow && x.data.scope === "full") : null;
         if (busy) this.put(now, { ...r, state: "armed", cause: null, attempt: 0, deadline: busy.deadline });
         else if (r.cause) this.repair(now, r);
+        else if (r.kind === "chat" && this.holdForLimit(now, r)) continue;
         else { const { state, cause } = expire(r); this.trouble(now, r, state, cause); }
       }
       this.sql("DELETE FROM events WHERE at < ?", now - KEEP);
@@ -133,6 +134,56 @@ export class Ledger {
       this.sql("DELETE FROM records WHERE deadline IS NULL AND since < ?", now - KEEP);
     });
     return this.next();
+  }
+
+  /**
+   * A chat fell silent. When all of them did, that is one cause and not many: the usage limit. Waking each one would only fail, so they wait
+   * on one record until the first of them shows life, or until no limit can last that long.
+   */
+  holdForLimit(now, chat) {
+    const last = Number(this.meta("last_sign") ?? 0), owing = this.where("kind = 'chat' AND state = 'owes'");
+    let limit = this.where("kind = 'limit' AND deadline IS NOT NULL")[0];
+    if (!limit) {
+      if (owing.length < TOGETHER || now - last < ALL_QUIET) return false;
+      // the chat that was silent first is the one to try, if it comes to that
+      const first = owing.sort((a, b) => a.data.sign - b.data.sign)[0];
+      limit = this.put(now, { id: `limit:${last}`, kind: "limit", state: "suspected", owner: first.id, waits_on: "a sign of life from any chat", public: true, data: { name: `Usage limit? ${owing.length} chats are silent`, last }, deadline: last + LIMIT_WINDOW });
+    }
+    this.put(now, { ...chat, waits_on: "the usage limit, with all the others", data: { ...chat.data, held: true }, deadline: Math.max(limit.deadline, now) + WAKE_SPREAD });
+    return true;
+  }
+
+  /** A chat works again, so the limit is over. Claude wakes the others itself; who is still silent after that is looked at alone. */
+  limitOver(now) {
+    for (const l of this.where("kind = 'limit' AND deadline IS NOT NULL")) this.put(now, { ...l, state: "done", cause: null });
+    for (const c of this.where("kind = 'chat' AND state = 'owes'")) if (c.data.held) this.put(now, { ...c, waits_on: "its own next step", data: { ...c.data, held: false }, deadline: now + WAKE_SPREAD });
+  }
+
+  /** The chats behind the pull requests just seen. A chat owes a step while one of its pull requests is a draft or blocked. */
+  seeChats(now, pulls, partly) {
+    const chats = new Map();
+    for (const p of pulls) if (/^[0-9a-f]{12}$/.test(p.chat ?? "") && Number.isFinite(p.sign)) chats.set(p.chat, [...(chats.get(p.chat) ?? []), { ...p, sign: Math.min(p.sign, now), record: this.get(`pull:${p.repo}#${p.number}`) }]);
+    const last = Number(this.meta("last_sign") ?? 0), newest = Math.max(0, ...[...chats.values()].flat().map((p) => p.sign));
+    if (newest > last) this.setMeta("last_sign", newest);
+    // the sign must be newer than the silence. A look that comes late can bring an old one.
+    if (this.where("kind = 'limit' AND deadline IS NOT NULL").some((l) => newest > l.data.last)) this.limitOver(now);
+    for (const [chat, list] of chats) {
+      const id = `chat:${chat}`, old = this.get(id), sign = Math.max(...list.map((p) => p.sign), old?.data.sign ?? 0);
+      const owed = list.filter((p) => ["draft", "blocked"].includes(p.record?.state)), stuck = owed.find((p) => !p.waits), p = stuck ?? owed[0];
+      const base = { id, kind: "chat", owner: id, public: true, data: { ...old?.data, sign } };
+      if (!p) { if (old && !ENDED.has(old.state)) this.put(now, { ...base, state: "done" }); continue; }
+      const { url, name } = p.record.data;
+      Object.assign(base.data, { name: `Claude chat of ${name}`, url, wake: { repo: p.repo, pr: p.number } });
+      if (!stuck) {
+        const until = p.waits.until ?? sign + DAY;
+        if (old?.state !== "waiting" || old.data.until !== until) this.put(now, { ...base, state: "waiting", waits_on: p.waits.what, data: { ...base.data, held: false, until }, deadline: until });
+      } else if (old?.state !== "owes" || sign > old.data.sign) {
+        // checks can turn red long after the last push, so its time starts when there was something to do
+        this.put(now, { ...base, state: "owes", waits_on: "its own next step", data: { ...base.data, held: false }, deadline: Math.max(sign, p.record.data.entered) + CHAT_QUIET });
+      }
+    }
+    // a chat with no open pull request left has nothing to do here. Not when some could not be read: it may be behind one of those.
+    if (!partly) for (const r of this.where("kind = 'chat' AND deadline IS NOT NULL")) if (!chats.has(r.id.slice(5))) this.put(now, { ...r, state: "done", cause: null });
   }
 
   /** Take in one event. The same id twice counts once. Returns false when it was known. */
@@ -252,13 +303,15 @@ const ON = {
       const name = `${p.repo}#${p.number}`, id = `pull:${name}`, old = this.get(id), why = String(p.why).slice(0, 200);
       open.add(id);
       if (p.verdict === "fail") continue; // the merge job could not read it this time
-      const state = pullState(p.verdict, why), data = { name, repo: p.repo, pr: p.number, why, url: `https://github.com/${p.repo}/pull/${p.number}` };
+      const asks = p.waits && /\bowner\b/i.test(p.waits.what) && pullState(p.verdict, why) === "draft";
+      const state = asks ? "owner" : pullState(p.verdict, why), data = { chat: p.chat ?? (p.unread ? old?.data.chat : undefined), entered: old?.state === state ? old.data.entered ?? e.at : e.at, name, repo: p.repo, pr: p.number, why, url: `https://github.com/${p.repo}/pull/${p.number}` };
       // the same state again gives it no more time, except that the owner may take as long as they like
       const same = old?.state === state && state !== "owner";
       const r = this.put(now, { id, kind: "pull", state, public: true, waits_on: state === "owner" ? `the owner: ${why}` : why, data, attempt: same ? old.attempt : 0, cause: same ? old.cause : null, deadline: same ? old.deadline : e.at + PULL_LIMIT[state] });
       if (state === "owner") this.toInbox(r.since, r);
     }
     for (const r of this.where("kind = 'pull' AND deadline IS NOT NULL")) if (!open.has(r.id)) this.put(now, { ...r, state: "closed", cause: null });
+    this.seeChats(now, e.pulls.filter((p) => p.verdict !== "fail"), e.pulls.some((p) => p.verdict === "fail" || p.unread));
   },
   "thread.working"(e, now) { thread(this, e, now, { state: "working", waits_on: "the end of its turn", deadline: e.at + TURN_LEASE }); },
   // A turn ended. Either the work is done, or it names what it waits for and until when. Neither: it is stuck now.
