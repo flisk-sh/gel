@@ -12,7 +12,7 @@ Two days earlier the same scraper had passed another rule by changing its header
 
 `quota-gate.yml` runs every 15 minutes and looks at each Worker's last 60 minutes.
 
-- **On:** at least 1,000 requests, at least 8 times the Worker's quiet hour, and at least half of the site's requests are page visits.
+- **On:** at least 1,000 requests, at least 8 times the Worker's quiet hour, and at least half of what runs it are page visits.
   The site then gets Cloudflare's managed challenge.
 - **Off:** after 6 hours, once there are fewer than 200 checks an hour and the traffic no longer jumps.
 - **Never checked:** `/mcp`, APIs, sign-in, webhooks, badges and files, Claude, GitHub, search engines Cloudflare has verified, and our
@@ -25,8 +25,12 @@ Two days earlier the same scraper had passed another rule by changing its header
 
 Replayed over the hourly counts of 18 to 25 December, the first test (1,000 requests and 8 times a quiet hour) holds for six Workers. On 25 December it
 holds only for videos, in the hour from 03:00 UTC, at whose end the scraper had used about 3,000 requests. Two of the six were not crawlers: Claude's own
-questions on citable (Dec 21), and our own font audit on flisk.sh. The page-visit test tells the first one apart: in one hour of the scraper 7,136 of 7,138 requests
-were page visits, in one hour of the citable jump at most 639 of 2,820.
+questions on citable (Dec 21), and our own font audit on flisk.sh. The page-visit test tells the first one apart: in one hour of the scraper 7,137 of the 7,138
+requests that ran the Worker were page visits, in one hour of the citable jump 4 of 2,188.
+
+The first run, on the evening of 25 December, corrected this test. The scraper was back with a real browser that passed the older rule and also
+loaded icons and scripts, so only 45% of all its requests were page visits and the gate left it alone. Files run no Worker, so they are not
+counted now: the same hour gives 99%.
 
 **The key.** `CLOUDFLARE_GATE_TOKEN` can change the firewall of flisk.si and flisk.sh. flisk-sh/secrets makes and replaces it. It lives in the
 GitHub environment `firewall-gate`, which only `main` can use, so a pull request cannot read it.
