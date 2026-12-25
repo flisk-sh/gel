@@ -2,7 +2,7 @@ import { test } from "node:test";
 import assert from "node:assert/strict";
 import { readFileSync } from "node:fs";
 import { FIXERS, FIXER_NAMES, PR_FIXERS, outsideOf, mcpNotSelfMerging, waitsOn } from "../lib/fixers.mjs";
-import { waitsFor } from "../ledger/tell.mjs";
+import { waitsFor } from "../ledger/chats.mjs";
 import { GUARD_NAMES } from "../lib/guards.mjs";
 
 const src = (f) => readFileSync(new URL(`../${f}`, import.meta.url), "utf8");

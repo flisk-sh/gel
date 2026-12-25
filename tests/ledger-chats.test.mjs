@@ -4,7 +4,8 @@ import assert from "node:assert/strict";
 import { Ledger } from "../ledger/engine.mjs";
 import { nodeStore } from "../ledger/node-store.mjs";
 import { nowState, page } from "../ledger/page.mjs";
-import { chatOf, waitsFor } from "../ledger/tell.mjs";
+import { carryOut } from "../ledger/hands.mjs";
+import { chatOf, waitsFor } from "../ledger/chats.mjs";
 
 const MIN = 60_000, T = (s) => Date.parse(`2026-12-25T${s}Z`);
 const id = (n) => String(n).padStart(12, "0");
@@ -23,10 +24,10 @@ function play(l, from, to, at, looks = (m) => m % 15 === 0) {
 const acting = () => new Ledger(nodeStore(), { act: ["chat", "limit"] });
 const limits = (l) => l.where("kind = 'limit'");
 
-test("a single chat that leaves its pull request red is woken on that pull request, twice at most, then it is for the owner", () => {
+test("a single chat that leaves its pull request red is woken on that pull request once, then it is for the owner", () => {
   const l = acting();
   const woke = play(l, T("12:00"), T("16:30"), (t) => [pull(1, T("12:00"), RED), pull(2, t, RED)]);
-  assert.deepEqual(woke, [{ t: T("13:30"), pr: 1001, action: "wake" }, { t: T("13:50"), pr: 1001, action: "wake" }]);
+  assert.deepEqual(woke, [{ t: T("13:30"), pr: 1001, action: "wake" }]);
   assert.match(l.inbox()[0].title, /Claude chat of flisk-sh\/chat#1001: chat stalled/);
   assert.deepEqual(limits(l), []);
   l.apply({ id: "alive", type: "pulls.seen", at: T("16:31"), pulls: [pull(1, T("16:31"), RED)] }, T("16:31"));
@@ -94,7 +95,7 @@ test("the page gives each piece of work one of three states", () => {
   assert.match(page(l, T("13:45")), /<h1>2 of 5 pieces of work are stalled<\/h1>\n<p>2 are moving, 1 waits? for the owner, 2 are stalled with nobody on it\./);
 });
 
-test("as it ships, it only writes down what it would do", () => {
+test("without `chat` in ACT it only writes down what it would do", () => {
   const l = new Ledger(nodeStore(), { act: ["timer", "run"] });
   assert.deepEqual(play(l, T("12:00"), T("16:00"), () => [pull(1, T("12:00"), RED)]), []);
   assert.deepEqual(l.audit(`chat:${id(1)}`).map((a) => a.what).filter((w) => /report/.test(w)), ["report only: chat stalled, would wake"]);
@@ -178,4 +179,48 @@ test("a far date in the line makes a pull request quiet for a week at most", () 
   const l = new Ledger(nodeStore(), { act: ["timer", "run"] });
   play(l, T("12:00"), T("12:01"), () => [pull(1, T("12:00"), DRAFT, { waits: { what: "the release", until: Date.parse("2099-01-01T00:00Z") } })]);
   for (const id of ["pull:flisk-sh/chat#1001", `chat:${l.get("pull:flisk-sh/chat#1001").data.chat}`]) assert.equal(l.get(id).deadline, T("12:00") + 7 * 24 * 60 * MIN);
+});
+
+test("a chat is woken only where the owner allowed it, and never twice for the same stall, also not days later", () => {
+  const l = new Ledger(nodeStore(), { act: ["timer", "run", "chat"], wakeIn: ["flisk-sh/gel", "flisk-sh/chat"] });
+  const at = () => [pull(1, T("12:00"), RED), pull(2, T("12:00"), RED, { repo: "flisk-sh/web" })];
+  assert.deepEqual(play(l, T("12:00"), T("12:00") + 60 * 60 * MIN, at), [{ t: T("13:30"), pr: 1001, action: "wake" }]);
+  assert.ok(l.audit(`chat:${id(2)}`).some((a) => a.what === "report only: chat stalled, would wake"));
+});
+
+test("ten chats are woken in one day at most, and the inbox says why the others were not", () => {
+  const l = acting(), cut = (i) => T("12:00") + i * MIN; // one more chat always works, so this is not the usage limit
+  const woke = play(l, T("12:00"), T("14:30"), (t) => [pull(99, t, RED), ...Array.from({ length: 12 }, (_, i) => pull(i, Math.min(cut(i), t), RED))]);
+  assert.equal(woke.length, 10);
+  assert.equal(l.inbox().filter((i) => /10 chats were woken today already/.test(i.title)).length, 2);
+});
+
+test("just before the comment everything is read again: it is written only when the chat still owes a step", async () => {
+  const wake = async (over = {}, more = {}) => {
+    const said = [], args = { repo: "flisk-sh/chat", pr: 1, text: "Go on.", sign: T("12:00"), thread: "chat:x" };
+    const pr = { state: "open", body: "https://claude.ai/code/session_1", user: { login: "agent" }, created_at: "2026-12-25T11:00:00Z", updated_at: "2026-12-25T12:00:00Z", head: { sha: "a", repo: { full_name: "flisk-sh/chat" } }, base: { repo: { full_name: "flisk-sh/chat" } }, ...over };
+    const github = async (method, path) => { assert.equal(method, "GET"); return path.includes("/comments") ? more.comments ?? [] : path.includes("/commits/") ? { author: { login: "agent" }, commit: { committer: { date: more.pushed ?? "2026-12-25T12:00:00Z" } } } : pr; };
+    const speak = more.mute ? null : async (method, path, body) => { said.push(`${method} ${path} ${body.body.split("\n")[0]}`); };
+    const { state, result } = await carryOut({ action: "wake", args }, github, { speak, now: T("13:30") });
+    return { state, result, said };
+  };
+  assert.deepEqual((await wake()).said, ["POST repos/flisk-sh/chat/issues/1/comments Go on."]);
+  const waits = (line) => ({ body: `https://claude.ai/code/session_1\nWaits for: ${line}` });
+  for (const [over, more] of [[{ state: "closed" }], [waits("the owner, to say yes")], [waits("the release, until 2026-12-25T18:00Z")], [{}, { pushed: "2026-12-25T13:29:00Z" }], [{}, { comments: [{ user: { login: "agent" }, created_at: "2026-12-25T13:20:00Z" }] }]]) {
+    const w = await wake(over, more);
+    assert.deepEqual([w.state, w.said], ["not needed", []], w.result);
+  }
+  assert.equal((await wake(waits("the release, until 2026-12-25T13:00Z"))).said.length, 1, "what it waited for did not come");
+  for (const [over, more] of [[{ head: { sha: "a", repo: { full_name: "stranger/chat" } } }], [{}, { mute: true }]]) assert.deepEqual([(await wake(over, more)).state, (await wake(over, more)).said], ["failed", []]);
+});
+
+test("a wake that turned out not to be needed leaves no trouble behind", () => {
+  const l = acting();
+  l.apply({ id: "a", type: "pulls.seen", at: T("12:00"), pulls: [pull(1, T("12:00"), RED)] }, T("12:00"));
+  l.tick(T("13:30"));
+  const [c] = l.take(T("13:30"));
+  assert.equal(c.args.sign, T("12:00"));
+  l.report(T("13:31"), { key: c.key, state: "not needed", result: "its chat was there since" });
+  l.tick(T("14:30"));
+  assert.deepEqual([l.get(`chat:${id(1)}`).cause, l.inbox()], [null, []]);
 });

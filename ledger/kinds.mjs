@@ -53,8 +53,8 @@ export const REPAIRS = {
   "what it waits for did not come": { first: 10 * MIN, steps: ["wake", "wake"] },
   "check left behind": { first: 15 * MIN, steps: ["wake", "wake"] },
   "check did not fire": { first: 15 * MIN, steps: ["wake", "wake"] },
-  // `chat` and `limit` are not in ACT: they are only watched for now
-  "chat stalled": { first: 20 * MIN, steps: ["wake", "wake"] },
+  // one comment, as the owner allowed (docs/adr/0061), and only in the repositories of WAKE_IN. `limit` is not in ACT: it is only watched
+  "chat stalled": { first: 20 * MIN, steps: ["wake"] },
   "still silent after the limit": { first: 20 * MIN, steps: ["wake"] },
   // pull requests are only watched for now: `pull` is not in ACT
   "not merged in time": { first: 10 * MIN, steps: ["wake"] },
@@ -67,6 +67,10 @@ export const REPAIRS = {
   "link expires": { first: 10 * MIN, steps: ["wake", "wake"] },
 };
 
+/** The search for what merged looks back this far each time, so a few looks that failed lose nothing. */
+export const BACK = 6 * 60 * MIN;
+/** Comments that wake chats, in one day. So many stalls have one cause, and more comments do not cure it. */
+export const WAKES_PER_DAY = 10;
 /** A chat that says what it does (ledger/signals.mjs). It sends a sign of life every ten minutes, so three missing ones mean that it hangs. */
 export const SIGNAL_QUIET = 30 * MIN;
 /** At the limit chats are cut off within a few minutes, and again when something starts them. A sign this long after the last one means it is over. */
@@ -113,6 +117,7 @@ export function inboxLine(record) {
   }
   // waits: nothing is wrong, so it is no alarm
   if (record.kind === "pull" && !record.cause) return { title: `${d.name}: ${d.asks ?? d.why}`, link: d.url, nothing: "It stays open.", waits: true };
+  if (d.full) return { title: `${d.name}: ${record.cause}, and ${WAKES_PER_DAY} chats were woken today already`, link: d.url ?? null, nothing: "The ledger looks again tomorrow." };
   return { title: `${d.name ?? record.id}: ${record.cause}, and the repair did not help`, link: d.url ?? null, nothing: "The ledger tries again tomorrow." };
 }
 

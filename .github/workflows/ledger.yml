@@ -41,8 +41,21 @@ jobs:
           repositories: gel
           permission-contents: write
           skip-token-revoke: true
+      # To write one comment that wakes a stalled Claude chat (docs/adr/0061): pull requests in two repositories, and nothing else. It can't
+      # push or merge. Without it the ledger still does the rest.
+      - name: A token to wake a chat
+        id: wake
+        continue-on-error: true
+        uses: actions/create-github-app-token@acaece7d8da19e4b5d04e168913c70a76932682e # v3.5.0
+        with:
+          app-id: ${{ secrets.GEL_APP_ID }}
+          private-key: ${{ secrets.GEL_APP_PRIVATE_KEY }}
+          owner: flisk-sh
+          repositories: gel,chat
+          permission-pull-requests: write
       - name: Tell the ledger, and do what it asks
         env:
           GH_TOKEN: ${{ github.token }}
           LEDGER_TOKEN: ${{ steps.hour.outputs.token }}
+          WAKE_TOKEN: ${{ steps.wake.outputs.token }}
         run: node ledger/tell.mjs

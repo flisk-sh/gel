@@ -1,6 +1,7 @@
 # 0060. Every repository tells its agents how a draft says that it waits
 
-Date: 2026-12-25. Status: proposed. Continues ADR 0057.
+Date: 2026-12-25. Status: accepted, the owner said yes on 2026-12-25, 16:14 UTC, to go out after midnight UTC, because the deploys of 48
+repositories use the daily limit that all Workers share. Continues ADR 0057.
 
 ## Context
 
