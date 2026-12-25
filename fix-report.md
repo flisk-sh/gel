@@ -1,30 +1,30 @@
 # What GEL's fixers did
 
-Pull requests of the last 30 days. Written 2026-12-24T23:49:32.626Z by `scripts/fix-report.mjs`.
+Pull requests of the last 30 days. Written 2026-12-25T02:37:36.659Z by `scripts/fix-report.mjs`.
 
-**547 of 556 fixes merged (98%), 9 closed without merging, 0 open, 0 reverted.**
+**549 of 558 fixes merged (98%), 9 closed without merging, 0 open, 0 reverted.**
 
 | Fixer | Findings left | In 7 days | Repos | Proposed | Merged | Closed | Open | Reverted | Stuck |
 |---|---|---|---|---|---|---|---|---|---|
-| `directory-policy` | 937 | - | 8 | 10 | 10 | 0 | 0 | 0 | 0 |
-| `docker-hardening` | 520 | - | 17 | 34 | 33 | 1 | 0 | 0 | 0 |
-| `package-metadata` | 417 | - | 53 | 41 | 41 | 0 | 0 | 0 | 0 |
-| `frozen-install` | 158 | - | 25 | 7 | 4 | 3 | 0 | 0 | 0 |
-| `html-sanitization` | 157 | - | 29 | 29 | 28 | 1 | 0 | 0 | 0 |
+| `directory-policy` | 1144 | - | 9 | 10 | 10 | 0 | 0 | 0 | 0 |
+| `docker-hardening` | 526 | - | 18 | 34 | 33 | 1 | 0 | 0 | 0 |
+| `package-metadata` | 421 | - | 55 | 42 | 42 | 0 | 0 | 0 | 0 |
+| `html-sanitization` | 160 | - | 30 | 29 | 28 | 1 | 0 | 0 | 0 |
+| `frozen-install` | 159 | - | 24 | 7 | 4 | 3 | 0 | 0 | 0 |
 | `sonar-patterns` | 110 | - | 20 | 46 | 46 | 0 | 0 | 0 | 0 |
-| `third-party-hosts` | 36 | - | 7 | 0 | 0 | 0 | 0 | 0 | 0 |
-| `curl-https-only` | 35 | - | 13 | 21 | 21 | 0 | 0 | 0 | 0 |
-| `dependabot-config` | 16 | - | 4 | 67 | 67 | 0 | 0 | 0 | 0 |
+| `curl-https-only` | 39 | - | 13 | 21 | 21 | 0 | 0 | 0 | 0 |
+| `third-party-hosts` | 38 | - | 8 | 0 | 0 | 0 | 0 | 0 | 0 |
+| `dependabot-config` | 17 | - | 5 | 68 | 68 | 0 | 0 | 0 | 0 |
+| `shell-install-scripts` | 6 | - | 1 | 21 | 21 | 0 | 0 | 0 | 0 |
 | `install-ignore-scripts` | 1 | - | 1 | 40 | 39 | 1 | 0 | 0 | 0 |
-| `shared-files` | 1 | - | 1 | 0 | 0 | 0 | 0 | 0 | 0 |
+| `redundant-npm-install` | 1 | - | 1 | 1 | 1 | 0 | 0 | 0 | 0 |
 | `wrangler-observability` | 1 | - | 1 | 31 | 30 | 1 | 0 | 0 | 0 |
 | `crawl-loop` | 0 | - | 0 | 0 | 0 | 0 | 0 | 0 | 0 |
 | `crawl-trap` | 0 | - | 0 | 2 | 2 | 0 | 0 | 0 | 0 |
 | `mcp-server` | 0 | - | 0 | 22 | 22 | 0 | 0 | 0 | 0 |
 | `pinned-actions` | 0 | - | 0 | 37 | 37 | 0 | 0 | 0 | 0 |
 | `privacy-page` | 0 | - | 0 | 76 | 74 | 2 | 0 | 0 | 0 |
-| `redundant-npm-install` | 0 | - | 0 | 1 | 1 | 0 | 0 | 0 | 0 |
-| `shell-install-scripts` | 0 | - | 0 | 21 | 21 | 0 | 0 | 0 | 0 |
+| `shared-files` | 0 | - | 0 | 0 | 0 | 0 | 0 | 0 | 0 |
 | `vite-client-types` | 0 | - | 0 | 3 | 3 | 0 | 0 | 0 | 0 |
 | `workflow-checkout-safety` | 0 | - | 0 | 1 | 1 | 0 | 0 | 0 | 0 |
 | `workflow-global-install` | 0 | - | 0 | 16 | 16 | 0 | 0 | 0 | 0 |
