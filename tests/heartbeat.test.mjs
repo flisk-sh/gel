@@ -36,3 +36,8 @@ test("the workflow is held by the environment, can dispatch, and can be dispatch
   for (const line of [/^ {4}environment: heartbeat\b/m, /^ {6}actions: write$/m, /^ {2}workflow_dispatch:$/m, /cancel-in-progress: false/])
     assert.match(yml, line);
 });
+test("a beat starts the quota gate, because GitHub skips most runs of a 15-minute schedule", () => {
+  const beat = readFileSync(new URL("../scripts/heartbeat.mjs", import.meta.url), "utf8");
+  assert.match(beat, /^start\("quota-gate\.yml"\);/m);
+  assert.match(readFileSync(new URL("../.github/workflows/quota-gate.yml", import.meta.url), "utf8"), /^ {2}workflow_dispatch:/m);
+});

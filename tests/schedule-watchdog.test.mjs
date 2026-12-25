@@ -27,6 +27,11 @@ test("a workflow GitHub skipped is overdue; one that ran, or is within grace, is
   assert.equal(overdue(["23 * * * *"], null, at("2026-12-21T00:00:00Z")), true);
 });
 
+test("a job due every 15 minutes is overdue too, once a fire older than the grace has no run", () => {
+  const now = new Date("2026-12-25T21:59:00Z"); // the quota gate: last run 19:50, next one 23:27
+  assert.equal(overdue(["4,19,34,49 * * * *"], "2026-12-25T19:50:25Z", now), true);
+  assert.equal(overdue(["4,19,34,49 * * * *"], "2026-12-25T21:20:00Z", now), false);
+});
 test("only scheduled workflows that can be dispatched are watched", () => {
   assert.deepEqual(scheduled("a.yml", 'on:\n  schedule:\n    - cron: "17 * * * *"\n  workflow_dispatch:\njobs: {}\n'), { file: "a.yml", crons: ["17 * * * *"] });
   assert.equal(scheduled("b.yml", 'on:\n  schedule:\n    - cron: "17 * * * *"\njobs: {}\n'), null);

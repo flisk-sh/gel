@@ -46,7 +46,8 @@ GitHub environment `firewall-gate`, which only `main` can use, so a pull request
 
 ## Consequences
 
-- A jump is met within about 15 to 30 minutes, more when GitHub starts scheduled runs late.
+- A jump is met within about 15 to 30 minutes. The heartbeat (ADR 0031) starts the gate: on its first evening GitHub ran the gate's own
+  schedule once in four hours. That schedule stays, for the day the heartbeat's chain breaks.
 - A real crowd on one site meets the check too, for at least 6 hours. Most browsers pass it without a click.
 - It does not meet a bot on an API or on files. The log says so, and the watch of ADR 0019 still raises its alarm.
 - flisk.si may hold 5 custom rules on the free plan. To make room, the GPTBot block of library.flisk.si moved into the other block rule and
