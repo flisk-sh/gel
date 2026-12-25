@@ -7,7 +7,9 @@ import { newest } from "../lib/merge-green.mjs";
 import { orgGh } from "../lib/org-pr.mjs";
 import { brokenSites } from "../lib/site-watch.mjs";
 import { tracedRepos } from "../lib/trace-watch.mjs";
+import { issueLines, readIssues } from "../lib/visitor-issues.mjs";
 
+const argvHas = (k) => process.argv.includes(`--${k}`);
 const { opt, gh, api, firstLine, org, only } = orgGh(process.argv.slice(2), () => Infinity);
 const repos = JSON.parse(gh("api", "--paginate", `orgs/${org}/repos?per_page=100&type=all`, "--jq", "[.[]|select(.archived==false and .fork==false)|{name,private,branch:.default_branch}]").replace(/\]\s*\[/g, ","));
 // Sites that answer but do not work (scripts/site-watch.mjs, ADR-0026): no check is red for them, so they are added here.
@@ -16,6 +18,10 @@ try { sites = brokenSites(readFileSync(opt("sites") ?? "/dev/null", "utf8")); } 
 // Error groups from Flisk Traces (scripts/trace-watch.mjs, ADR 0044): one line per group, facts only, never an error's text.
 let traced = {};
 try { traced = tracedRepos(readFileSync(opt("traces") ?? "/dev/null", "utf8")); } catch { /* the watch has not run yet, or has no access */ }
+// Buttons that failed or led nowhere for a visitor (Flisk Analytics, ADR 0064).
+const visited = argvHas("visitors") ? issueLines(await readIssues(), { org, names: repos.map((r) => r.name), changed: (name) => {
+  try { return api(`repos/${org}/${name}/commits?per_page=1`)[0].commit.committer.date; } catch { return new Date().toISOString(); } // unknown: leave it out
+} }) : {};
 const red = [];
 const everRed = [];
 const blocked = [];
@@ -32,7 +38,7 @@ for (const r of repos.filter((x) => !only || only.includes(x.name))) {
     const unpaid = sonarBlocked(runs, { isPrivate: r.private });
     if (unpaid.length) sonar.push({ repo: `${org}/${r.name}`, checks: unpaid });
     if (stuck.length || running(runs, statuses)) held.add(`${org}/${r.name}`);
-    const failing = [...redRuns(runs, { isPrivate: r.private, statuses }), ...(sites[`${org}/${r.name}`] ?? []), ...(traced[`${org}/${r.name}`] ?? [])];
+    const failing = [...redRuns(runs, { isPrivate: r.private, statuses }), ...(sites[`${org}/${r.name}`] ?? []), ...(traced[`${org}/${r.name}`] ?? []), ...(visited[`${org}/${r.name}`] ?? [])];
     if (!failing.length) continue;
     const open = api(`repos/${org}/${r.name}/pulls?state=open&per_page=100`).filter(isCiRepair);
     everRed.push({ repo: `${org}/${r.name}`, failing });
