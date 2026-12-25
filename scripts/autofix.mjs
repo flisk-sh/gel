@@ -10,6 +10,7 @@
 import { changesRequested } from "../lib/reviews.mjs";
 import { declaredMcpRepos } from "../lib/nightly-coverage.mjs";
 import { biomeRuns } from "../lib/fix-format.mjs";
+import { blobAt, stageFix } from "../lib/fix-commit.mjs";
 import { execFileSync } from "node:child_process";
 import { appendFileSync, mkdtempSync, readFileSync } from "node:fs";
 import { tmpdir } from "node:os";
@@ -275,13 +276,13 @@ for (const repo of repos) {
       try { sh("npx", ["--yes", "--ignore-scripts", `@biomejs/biome@${run.version}`, "format", "--write", ...run.files], { cwd: run.cwd, env: { PATH: process.env.PATH, HOME: process.env.HOME } }); }
       catch (e) { log(`  biome format failed: ${firstLine(e)}`); }
     }
-    g("add", "--", ...report.files);
+    stageFix(g, dir, report.files);
     g("-c", "user.name=GEL autofix", "-c", "user.email=noreply@flisk.sh", "commit", "-q", "-s", "--trailer", CO_AUTHOR, "-m",
       `${title}\n\nOpened by the GEL autofix (flisk-sh/gel scripts/autofix.mjs). The ${FIXER}\nguard went from ${b} to ${a} findings and no other guard rose.`);
     // the same files as the red PR already has: pushing again would only rerun the same red checks, so say it is stuck
     if (rebuild) {
       g("fetch", "-q", "--depth", "2", "origin", BRANCH);
-      const sameFiles = report.files.every((f) => g("rev-parse", `HEAD:${f}`) === g("rev-parse", `FETCH_HEAD:${f}`));
+      const sameFiles = report.files.every((f) => blobAt(g, "HEAD", f) === blobAt(g, "FETCH_HEAD", f));
       // after a change request only a different change is worth a second review: a moved default branch is not
       const had = views.get(repo)?.files?.map((x) => x.path) ?? [];
       if (redo && sameFiles && had.length === report.files.length) { log(`- ${repo}: ${existing} was rejected and today's rules give the same files`); alarm(repo, [`${existing} has a change request that today's rules do not answer`]); continue; }
