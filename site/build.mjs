@@ -107,6 +107,15 @@ const html = `<!doctype html>
 <meta name="description" content="${NG} CI guards for AI-written pull requests. The five most common are benchmarked: leaked keys, unpinned actions, open workflow tokens, dead links, and PRs that say green while a check is red. Tested on ${S.repos} public repos and ${C.withChecks} real pull requests.">
 <meta property="og:title" content="GEL: your agent said all tests pass">
 <meta property="og:description" content="${C.flagged} of ${C.withChecks} real public PRs said green while a check was red. GEL catches it, plus leaked keys, unpinned actions and dead links.">
+<link rel="canonical" href="https://gel.flisk.si/">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://gel.flisk.si/">
+<meta property="og:site_name" content="GEL">
+<meta property="og:image" content="https://gel.flisk.si/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Your agent said all tests pass. A check was red. A GEL run lists the guards that failed.">
+<meta name="twitter:card" content="summary_large_image">
 <meta name="theme-color" content="#000000">
 <link rel="icon" href="/icon.svg" type="image/svg+xml">
 <link rel="icon" href="/favicon.ico" sizes="48x48">
