@@ -125,7 +125,7 @@ for (const s of d.left) console.log(`left alone: ${name(s.host)}, ${s.requests} 
 
 for (const z of zones) {
   const mine = Object.fromEntries(Object.entries(d.next).filter(([h]) => zoneOf(h) === z));
-  const send = { action: "managed_challenge", expression: expression(Object.keys(mine).sort()), description: describe(mine), enabled: Object.keys(mine).length > 0 };
+  const send = { action: "managed_challenge", expression: expression(Object.keys(mine).sort((a, b) => a.localeCompare(b))), description: describe(mine), enabled: Object.keys(mine).length > 0 };
   if (z.rule && z.rule.expression === send.expression && z.rule.description === send.description && z.rule.enabled === send.enabled) continue;
   if (!apply) { console.log(`would ${z.rule ? "change" : "add"} the gate rule of ${z.name}`); continue; }
   // The rule is there from the first run on, switched off, so a full rule list shows on a quiet day and not during an attack.
