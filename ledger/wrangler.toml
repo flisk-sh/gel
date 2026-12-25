@@ -1,0 +1,22 @@
+name = "gel-ledger"
+main = "worker.mjs"
+compatibility_date = "2026-11-01"
+# a route runs before the site on the same host (developers.cloudflare.com/workers/configuration/routing/custom-domains/)
+routes = [{ pattern = "gel.flisk.si/ledger*", zone_name = "flisk.si" }]
+workers_dev = false
+preview_urls = false
+
+[observability]
+enabled = true
+
+[vars]
+# the kinds whose repairs are carried out, comma separated. Empty: the ledger only writes down what it would do.
+ACT = ""
+
+[[durable_objects.bindings]]
+name = "LEDGER"
+class_name = "LedgerObject"
+
+[[migrations]]
+tag = "v1"
+new_sqlite_classes = ["LedgerObject"]

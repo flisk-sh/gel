@@ -59,3 +59,9 @@ jobs:
           GH_TOKEN: ${{ github.token }} # reads public repositories only, so the public issue can name no private one
           APPLY: ${{ !inputs.dry_run && '--apply' || '' }}
         run: node scripts/merge-health.mjs $APPLY
+      - name: Raise the alarm when the ledger is silent or has something for the owner
+        if: always() && vars.GEL_LEDGER_PAUSE != '1'
+        env:
+          GH_TOKEN: ${{ github.token }}
+          APPLY: ${{ !inputs.dry_run && '--apply' || '' }}
+        run: node scripts/ledger-health.mjs $APPLY

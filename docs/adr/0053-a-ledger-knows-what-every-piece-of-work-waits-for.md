@@ -1,6 +1,6 @@
 # 0053. A ledger knows what every piece of work waits for, and repairs it
 
-Date: 2026-12-25. Status: proposed. The code below is built in steps, each behind its own pull request. Nothing is deployed until the owner says so.
+Date: 2026-12-25. Status: accepted by the owner on 2026-12-25, who also chose to deploy it.
 
 ## Context
 
@@ -61,8 +61,11 @@ Each cause has one list of repairs, tried in order, and each one is safe to repe
 | --- | --- | --- |
 | Timer late | Start it again | Inbox |
 | Run holds the slot too long | Cancel, then force cancel | Inbox |
-| Run lost in line | Start a full run | Inbox |
+| Run waits in line too long | Look at it again: an event was probably lost | Inbox |
+| Run lost in line | Start a full run. Lost three times in a row: stop | Inbox |
 | Thread's turn has no sign of life | Wake it | Inbox |
+| Thread stopped with nothing to wait for, or what it waited for did not come | Wake it | Inbox |
+| Scheduled check did not run | Wake its thread | Inbox |
 | Conversation moved | Wake it at its new place, with the list of checks to make again | Inbox |
 | Approval link about to expire | Ask the thread for a new link | Inbox, marked expired, with where to make a new one |
 
@@ -70,7 +73,8 @@ Each cause has one list of repairs, tried in order, and each one is safe to repe
 - **It looks again before it acts.** A command carries what must still be true ("this run is still in progress"). If it is not, the
   command ends as `not needed`. So a missed event costs one read, not a wrong action.
 - **Done means the event came, not that the call succeeded.** A start that GitHub accepted but never ran expires like anything else.
-- Backoff doubles from 2 minutes. After the last attempt the record goes to the dead-letter list, which is a line in the inbox.
+- Backoff doubles from 2 minutes. After the last attempt the record goes to the dead-letter list, which is a line in the inbox. The repairs
+  start again a day later, so nothing is given up for ever.
 - No repair merges, approves, deletes or bypasses a rule. The merge job keeps every rule it has.
 
 ### Waiting for the owner is a state
@@ -81,7 +85,7 @@ link that works, and what happens if they do nothing. An expired link is never s
 ### Who watches the ledger
 
 It runs on Cloudflare, and what it watches runs on GitHub and Claude. The ledger answers `/health` with the time of its last event and of its
-oldest overdue deadline. The schedule watchdog in gel reads that, and raises an issue when it is silent. The ledger in turn has a timer record for that
+oldest overdue deadline. The schedule watchdog in gel reads that (`scripts/ledger-health.mjs`), and raises an issue when it is silent or its inbox is not empty. The ledger in turn has a timer record for that
 watchdog. Each notices when the other stops. Both stopping together needs GitHub and Cloudflare to fail together.
 
 ### Where it runs, and where the code lives
@@ -147,10 +151,12 @@ then repaired or put in the inbox, with nobody asking. A sixth test replays a no
 ## Steps
 
 1. The watch on the merge job (ADR 0052). It needs nothing new and stays as the ledger's backup.
-2. The ledger with timers, runs, checks and approvals, the five tests, the inbox and a status page. Built and tested, not deployed.
-3. Deployed, with events from gel's own workflows. They prove who they are with the token GitHub signs for each job, as the trace watch does, so
+2. The ledger with timers, runs, checks and approvals, the five tests, the inbox and a status page. In `ledger/` (`tests/ledger.test.mjs`). Pull requests and deploys
+   come with step 4. Tried on Cloudflare's local runtime: a deadline that passed while the Worker was stopped was handled after the restart.
+3. Deployed at gel.flisk.si/ledger in report mode, with events from gel's own workflows (`ledger.yml`). They prove who they are with the token GitHub signs for each job, as the trace watch does, so
    there is no key to keep.
-4. Repairs by the ledger itself, pull requests of every repository, and conversations.
+4. Repairs switched on for timers and runs once report mode showed no false ones (`ACT` in `ledger/wrangler.toml`). Then pull requests of every
+   repository, and conversations.
 
 ## What it needs, and what already covers it
 
@@ -165,6 +171,10 @@ The owner does not click through settings for this. Each need was checked agains
 | Wake a thread | A comment on its pull request, by gel's own job | Nothing |
 | See conversations directly | Nothing we have. The account has no plugin, and only its owner can switch one on | One step, and only for this |
 
+- **To stop it:** set the repository variable `GEL_LEDGER_PAUSE` to `1`, or turn the workflow `Ledger` off. No repair is carried out from that moment, and the
+  ledger goes on watching what it still hears.
+- **GitHub starts `ledger.yml` by itself** each time a run of the merge job, the heartbeat or the schedule watchdog starts or ends, also for a run that is cancelled
+  before it ran. That is why no job has to report about itself.
 - **The token for one hour** is enough because a missed beat is noticed after 25 minutes, while the last token still works. The app's own key never
   leaves GitHub. The price: this token may write to branches in gel, because the app has no narrower right that can start a job. `main` stays protected.
 - **An organisation webhook** would be faster for other repositories. It needs a right the app does not have, so it waits until the slower way proves too slow.
