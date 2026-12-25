@@ -1,20 +1,12 @@
 {
-  "at": "2026-12-25T15:31:13.859Z",
+  "at": "2026-12-25T16:25:49.309Z",
   "red": [
-    {
-      "repo": "flisk-sh/releases",
-      "branch": "main",
-      "private": false,
-      "failing": [
-        "notify"
-      ]
-    },
     {
       "repo": "flisk-sh/code",
       "branch": "main",
       "private": false,
       "failing": [
-        "mac"
+        "SonarCloud Code Analysis"
       ]
     },
     {
@@ -207,7 +199,7 @@
     "flisk-sh/code": {
       "since": "2026-12-25T15:31:13.859Z",
       "failing": [
-        "mac"
+        "SonarCloud Code Analysis"
       ]
     },
     "flisk-sh/fleet": {
@@ -288,7 +280,9 @@
       "since": "2026-12-25T00:17:00.304Z",
       "failing": [
         "notify"
-      ]
+      ],
+      "fixedAt": "2026-12-25T16:25:49.309Z",
+      "pr": "https://github.com/flisk-sh/releases/pull/46"
     },
     "flisk-sh/homebrew-tap": {
       "since": "2026-12-25T08:32:46.390Z",
