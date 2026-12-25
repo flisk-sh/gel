@@ -1,6 +1,14 @@
 {
-  "at": "2026-12-25T19:41:31.752Z",
+  "at": "2026-12-25T20:29:39.154Z",
   "red": [
+    {
+      "repo": "flisk-sh/flisk-export",
+      "branch": "main",
+      "private": false,
+      "failing": [
+        "publish"
+      ]
+    },
     {
       "repo": "flisk-sh/website",
       "branch": "master",
@@ -21,22 +29,20 @@
       ]
     },
     {
+      "repo": "flisk-sh/learn",
+      "branch": "main",
+      "private": false,
+      "failing": [
+        "Trace group c129e58d43ef8de9: learn /api/ask error, 7 events, first 2026-12-24T22:53Z, last 2026-12-25T05:57Z, commit unknown. The error text is in flisk-sh/.github-private, branch trace-notes, trace-notes.json; do not copy it into a public place."
+      ]
+    },
+    {
       "repo": "flisk-sh/bot",
       "branch": "main",
       "private": false,
       "failing": [
         "Trace group a8cac6d7dcb307c8: bot /scheduled error, 455 events, first 2026-12-23T21:44Z, last 2026-12-25T05:57Z, commit unknown. The error text is in flisk-sh/.github-private, branch trace-notes, trace-notes.json; do not copy it into a public place.",
         "Trace group 86194a73237c8b17: bot /bluesky error, 9 events, first 2026-12-13T12:25Z, last 2026-12-25T06:01Z, commit unknown. The error text is in flisk-sh/.github-private, branch trace-notes, trace-notes.json; do not copy it into a public place."
-      ]
-    },
-    {
-      "repo": "flisk-sh/flisk-inference",
-      "branch": "main",
-      "private": false,
-      "failing": [
-        "Trace group d539537f222ef0d5: inference /v<n>/chat/completions error, 77 events, first 2026-12-11T20:22Z, last 2026-12-25T11:46Z, commit unknown. The error text is in flisk-sh/.github-private, branch trace-notes, trace-notes.json; do not copy it into a public place.",
-        "Trace group 7def73f4f9b92642: inference /v<n>/guest/messages error, 23 events, first 2026-12-24T23:47Z, last 2026-12-25T12:40Z, commit unknown. The error text is in flisk-sh/.github-private, branch trace-notes, trace-notes.json; do not copy it into a public place.",
-        "Trace group 461c76bac2cad8b0: inference /v<n>/chat error, 1 events, first 2026-12-25T00:46Z, last 2026-12-25T00:46Z, commit unknown. The error text is in flisk-sh/.github-private, branch trace-notes, trace-notes.json; do not copy it into a public place."
       ]
     },
     {
@@ -48,17 +54,22 @@
         "Trace group 7250d5868de4b803: chat /api/run error, 9 events, first 2026-12-25T11:19Z, last 2026-12-25T11:43Z, commit 2ae2a7d. The error text is in flisk-sh/.github-private, branch trace-notes, trace-notes.json; do not copy it into a public place.",
         "Trace group e969264cbf22b838: chat /api/run unexpected, 3 events, first 2026-12-25T01:06Z, last 2026-12-25T11:40Z, commit 2ae2a7d. The error text is in flisk-sh/.github-private, branch trace-notes, trace-notes.json; do not copy it into a public place."
       ]
-    },
+    }
+  ],
+  "waiting": [
     {
-      "repo": "flisk-sh/learn",
+      "repo": "flisk-sh/flisk-inference",
       "branch": "main",
       "private": false,
       "failing": [
-        "Trace group c129e58d43ef8de9: learn /api/ask error, 7 events, first 2026-12-24T22:53Z, last 2026-12-25T05:57Z, commit unknown. The error text is in flisk-sh/.github-private, branch trace-notes, trace-notes.json; do not copy it into a public place."
+        "CI passed",
+        "Web",
+        "Trace group d539537f222ef0d5: inference /v<n>/chat/completions error, 77 events, first 2026-12-11T20:22Z, last 2026-12-25T11:46Z, commit unknown. The error text is in flisk-sh/.github-private, branch trace-notes, trace-notes.json; do not copy it into a public place.",
+        "Trace group 7def73f4f9b92642: inference /v<n>/guest/messages error, 23 events, first 2026-12-24T23:47Z, last 2026-12-25T12:40Z, commit unknown. The error text is in flisk-sh/.github-private, branch trace-notes, trace-notes.json; do not copy it into a public place.",
+        "Trace group 461c76bac2cad8b0: inference /v<n>/chat error, 1 events, first 2026-12-25T00:46Z, last 2026-12-25T00:46Z, commit unknown. The error text is in flisk-sh/.github-private, branch trace-notes, trace-notes.json; do not copy it into a public place."
       ]
     }
   ],
-  "waiting": [],
   "blocked": [],
   "sonar": [],
   "history": {
@@ -480,6 +491,8 @@
     "flisk-sh/flisk-inference": {
       "since": "2026-12-24T19:24:09.746Z",
       "failing": [
+        "CI passed",
+        "Web",
         "Trace group d539537f222ef0d5: inference /v<n>/chat/completions error, 77 events, first 2026-12-11T20:22Z, last 2026-12-25T11:46Z, commit unknown. The error text is in flisk-sh/.github-private, branch trace-notes, trace-notes.json; do not copy it into a public place.",
         "Trace group 7def73f4f9b92642: inference /v<n>/guest/messages error, 23 events, first 2026-12-24T23:47Z, last 2026-12-25T12:40Z, commit unknown. The error text is in flisk-sh/.github-private, branch trace-notes, trace-notes.json; do not copy it into a public place.",
         "Trace group 461c76bac2cad8b0: inference /v<n>/chat error, 1 events, first 2026-12-25T00:46Z, last 2026-12-25T00:46Z, commit unknown. The error text is in flisk-sh/.github-private, branch trace-notes, trace-notes.json; do not copy it into a public place."
@@ -533,6 +546,12 @@
       ],
       "fixedAt": "2026-12-25T15:31:13.859Z",
       "pr": "https://github.com/flisk-sh/platform/pull/69"
+    },
+    "flisk-sh/flisk-export": {
+      "since": "2026-12-25T20:29:39.154Z",
+      "failing": [
+        "publish"
+      ]
     }
   }
 }
