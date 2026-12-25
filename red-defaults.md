@@ -1,4 +1,4 @@
-# Red default branches (2026-12-25 02:24 UTC)
+# Red default branches (2026-12-25 02:49 UTC)
 
 46 fixed, 12 still red.
 
@@ -67,5 +67,5 @@
 | flisk-sh/bot | Trace group a8cac6d7dcb307c8: bot /scheduled error, 311 events, first 2026-12-23T21:44Z, last 2026-12-24T22:53Z, commit unknown. The error text is in flisk-sh/.github-private, branch trace-notes, trace-notes.json; do not copy it into a public place., Trace group 86194a73237c8b17: bot /bluesky error, 9 events, first 2026-12-11T08:23Z, last 2026-12-24T23:23Z, commit unknown. The error text is in flisk-sh/.github-private, branch trace-notes, trace-notes.json; do not copy it into a public place. | 2026-12-24 23:23 |
 | flisk-sh/releases | notify | 2026-12-25 00:17 |
 | flisk-sh/learn | Trace group c129e58d43ef8de9: learn /api/ask error, 1 events, first 2026-12-24T22:53Z, last 2026-12-24T22:53Z, commit unknown. The error text is in flisk-sh/.github-private, branch trace-notes, trace-notes.json; do not copy it into a public place. | 2026-12-25 01:22 |
-| flisk-sh/ads | deploy / Deploy, Live site https://ads.flisk.si/: does not open: Chrome could not open https://ads.flisk.si/: net::ERR_NAME_NOT_RESOLVED | 2026-12-25 01:22 |
+| flisk-sh/ads | Live site https://ads.flisk.si/: does not open: Chrome could not open https://ads.flisk.si/: net::ERR_NAME_NOT_RESOLVED | 2026-12-25 01:22 |
 | flisk-sh/secrets | rotate | 2026-12-25 02:24 |
