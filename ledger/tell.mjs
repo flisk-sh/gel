@@ -4,7 +4,7 @@
 // A ledger that does not answer turns this job red, and the schedule watchdog raises the alarm (scripts/ledger-health.mjs).
 import { readFileSync } from "node:fs";
 import { AUDIENCE } from "./identity.mjs";
-import { carryOut, githubClient, runEvent } from "./hands.mjs";
+import { carryOut, githubClient, logReader, runEvent } from "./hands.mjs";
 
 const MIN = 60_000, HOME = "flisk-sh/gel";
 const MERGE = "merge-green.yml";
@@ -50,18 +50,48 @@ const oneLine = (s) => String(s ?? "").replace(/[\r\n]+/g, " ").slice(0, 300);
 export async function look(github) {
   const lists = await Promise.all(Object.keys(TIMERS).map(async (file) => (await github("GET", `repos/${HOME}/actions/workflows/${file}/runs?per_page=30`)).workflow_runs));
   const runs = lists.flat().reverse(), events = runs.flatMap(eventsOf); // oldest first
-  return { runs: events.filter((e) => e.type === "run.seen"), beats: events.filter((e) => e.type === "timer.fired") };
+  return { runs: events.filter((e) => e.type === "run.seen"), beats: events.filter((e) => e.type === "timer.fired"), merged: runs.filter((r) => r.path.includes(MERGE) && r.status === "completed" && r.conclusion === "success").sort((a, b) => Date.parse(b.updated_at) - Date.parse(a.updated_at))[0] };
 }
 
-export async function main({ event, github, ledger, token, say = console.log, now = Date.now(), wait = (ms) => new Promise((r) => setTimeout(r, ms)) }) {
+/**
+ * What the merge job said about each open pull request, from the log of one run: [{ repo, number, verdict, why }]. The last pass counts.
+ * Empty when the run was for a few repositories only, because then a pull request it does not name may still be open.
+ */
+export function pullsIn(log) {
+  const lines = log.split("\n").map((l) => l.replace(/^\S+Z /, "").trimEnd()), from = lines.findLastIndex((l) => l.startsWith("##[group]Run node scripts/merge-green.mjs"));
+  if (from < 0) return [];
+  const rest = lines.slice(from), found = new Map();
+  if (rest.some((l) => /^ {2}ONLY: *\S/.test(l))) return [];
+  for (const l of rest) {
+    const m = l.match(/^(merge|update|wait|hold|skip|fail) +https:\/\/github\.com\/([\w.-]+\/[\w.-]+)\/pull\/(\d+) (.*)$/);
+    if (m) found.set(`${m[2]}#${m[3]}`, { repo: m[2], number: Number(m[3]), verdict: m[1], why: m[4].replace(/^contributor: /, "") });
+  }
+  return [...found.values()];
+}
+
+/** The pull requests of public repositories, as one event. Private ones are left out here, so they never reach the ledger. Null: nothing to tell. */
+export async function pulls(run, { github, readLog }) {
+  const { jobs } = await github("GET", `repos/${HOME}/actions/runs/${Number(run.id)}/jobs`);
+  const all = pullsIn(await readLog(HOME, jobs[0].id));
+  const open = new Map(await Promise.all([...new Set(all.map((p) => p.repo))].map(async (repo) => [repo, await github("GET", `repos/${repo}`).then((r) => r.private === false, (e) => { if (e.status === 404 || e.status === 403) return false; throw e; })])));
+  const shown = all.filter((p) => open.get(p.repo)).map((p) => ({ ...p, public: true }));
+  return shown.length ? { id: `pulls ${run.id}.${run.run_attempt ?? 1}`, type: "pulls.seen", at: Date.parse(run.updated_at), pulls: shown } : null;
+}
+
+export async function main({ event, github, readLog, ledger, token, say = console.log, now = Date.now(), wait = (ms) => new Promise((r) => setTimeout(r, ms)) }) {
   const tell = async (events) => {
     const { taken, refused } = await ledger("events", { events });
     say(`told  ${events.length} event(s), ${Number(taken)} new`);
     for (const r of refused) say(`refused ${oneLine(r)}`);
   };
-  const report = async () => { const { runs, beats } = await look(github); await tell([{ id: `look ${crypto.randomUUID()}`, type: "runs.compared", runs }, ...beats]); };
+  const report = async () => { const { runs, beats, merged } = await look(github); await tell([{ id: `look ${crypto.randomUUID()}`, type: "runs.compared", runs }, ...beats]); return merged; };
   if (event.workflow_run) await tell(eventsOf(event.workflow_run));
-  await report();
+  const merged = await report();
+  // only when there can be news: the merge job ended, or a beat. The pull requests are extra, so a failure here stops nothing else.
+  if (merged && readLog && (!event.workflow_run || (event.workflow_run.path.includes(MERGE) && event.workflow_run.status === "completed"))) try {
+    const seen = await pulls(merged, { github, readLog });
+    if (seen) { await tell([seen]); say(`saw   ${seen.pulls.length} open pull request(s) in public repositories`); }
+  } catch (e) { say(`fail  cannot read the pull requests: ${oneLine(e.message)}`); }
   if (token) { await ledger("token", { token, expires: now + 58 * MIN }); say("gave  a token for one hour"); }
   const { commands } = await ledger("commands/take", {});
   let acted = false;
@@ -77,5 +107,5 @@ export async function main({ event, github, ledger, token, say = console.log, no
 }
 
 if (import.meta.url === `file://${process.argv[1]}`) {
-  await main({ event: JSON.parse(readFileSync(process.env.GITHUB_EVENT_PATH, "utf8")), github: githubClient({ token: process.env.GH_TOKEN }), ledger: client(), token: process.env.LEDGER_TOKEN || null });
+  await main({ event: JSON.parse(readFileSync(process.env.GITHUB_EVENT_PATH, "utf8")), github: githubClient({ token: process.env.GH_TOKEN }), readLog: logReader({ token: process.env.GH_TOKEN }), ledger: client(), token: process.env.LEDGER_TOKEN || null });
 }

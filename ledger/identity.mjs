@@ -4,7 +4,7 @@ const ISSUER = "https://token.actions.githubusercontent.com";
 export const AUDIENCE = "https://gel.flisk.si/ledger";
 const REPO = "flisk-sh/gel";
 export const SENDERS = {
-  "ledger.yml": ["run.seen", "runs.compared", "timer.fired", "commands", "token"],
+  "ledger.yml": ["run.seen", "runs.compared", "timer.fired", "pulls.seen", "commands", "token"],
 };
 
 const bytes = (s) => Uint8Array.from(atob(s.replace(/-/g, "+").replace(/_/g, "/")), (c) => c.charCodeAt(0));

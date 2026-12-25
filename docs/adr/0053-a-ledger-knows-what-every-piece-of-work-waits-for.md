@@ -37,7 +37,7 @@ of the engine, not a habit: a transition that names no deadline is refused.
 | --- | --- | --- |
 | timer | armed, late | It fires again |
 | run | waiting, running, done, lost | It gets the slot; it finishes |
-| pull request | draft, checks, ready, merged, closed | Checks finish; it merges |
+| pull request | moving, queued, blocked, draft, owner, closed | It merges, gets its turn, or its author fixes it. `owner`: only a person can settle it, with no limit |
 | deploy | started, live, failed | The site answers with the new version |
 | thread | working, waiting, moved, done | The turn ends; what it waits for arrives |
 | check | armed, orphaned, done | It fires, or its new conversation makes it again |
@@ -153,12 +153,15 @@ then repaired or put in the inbox, with nobody asking. A sixth test replays a no
 
 1. The watch on the merge job (ADR 0052). It needs nothing new and stays as the ledger's backup.
 2. The ledger with timers, runs, checks and approvals, the five tests, the inbox and a status page. In `ledger/` (`tests/ledger.test.mjs`). Pull requests and deploys
-   come with step 5. Tried on Cloudflare's local runtime: a deadline that passed while the Worker was stopped was handled after the restart.
+   come with steps 5 and 6. Tried on Cloudflare's local runtime: a deadline that passed while the Worker was stopped was handled after the restart.
 3. Deployed at gel.flisk.si/ledger in report mode, with events from gel's own workflows (`ledger.yml`). They prove who they are with the token GitHub signs for each job, as the trace watch does, so
    there is no key to keep.
 4. Repairs switched on for timers and runs on 25 December 2026 (`ACT` in `ledger/wrangler.toml`), after report mode had shown three false alarms, each
    was fixed with a test, and an hour of real events went by without one.
-5. Pull requests of every repository, and conversations.
+5. Pull requests of the other repositories, watched only (`tests/ledger-pulls.test.mjs`). `ledger.yml` reads what the merge job wrote in its log about each
+   one, so the merge job is not changed and GitHub is not searched a second time. What only the owner can settle is in the inbox as waiting. It is
+   not stuck and raises no alarm. Private repositories are left out before anything is sent, until the full view is behind the Flisk sign-in.
+6. Repairs for pull requests, private repositories, deploys, and conversations.
 
 ## What it needs, and what already covers it
 
@@ -168,7 +171,7 @@ The owner does not click through settings for this. Each need was checked agains
 | --- | --- | --- |
 | Deploy the Worker | The token gel's site deploys with. The rotator in flisk-sh/secrets makes and renews it, and it may write Workers on flisk.si | A yes |
 | Events from gel | The token GitHub signs for each job, as in the trace watch. No key | Nothing |
-| Pull requests of other repositories | The merge job reads all of them on every run, and reports what it saw. No webhook | Nothing |
+| Pull requests of other repositories | The merge job reads them on every run and writes what it found in its log. No webhook | Nothing |
 | Start and cancel runs in gel | The GEL app. Every beat of the heartbeat hands the ledger a token that works for one hour and for gel only. The ledger uses it to ask gel for a run of the job that carries out commands | Included in the yes |
 | Wake a thread | A comment on its pull request, by gel's own job | Nothing |
 | See conversations directly | Nothing we have. The account has no plugin, and only its owner can switch one on | One step, and only for this |
@@ -183,7 +186,7 @@ The owner does not click through settings for this. Each need was checked agains
   leaves GitHub. The price: this token may write to branches in gel, because the app has no narrower right that can start a job. `main` stays protected.
 - **An organisation webhook** would be faster for other repositories. It needs a right the app does not have, so it waits until the slower way proves too slow.
 
-So steps 3 and 4 and most of step 5 need one yes. Seeing conversations directly needs one more step, which can come later or never.
+So steps 3 to 5 and most of step 6 need one yes. Seeing conversations directly needs one more step, which can come later or never.
 
 ## Consequences
 
