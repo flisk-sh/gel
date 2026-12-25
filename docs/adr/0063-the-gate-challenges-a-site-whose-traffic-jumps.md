@@ -43,5 +43,8 @@ GitHub environment `firewall-gate`, which only `main` can use, so a pull request
 - A jump is met within about 15 to 30 minutes, more when GitHub starts scheduled runs late.
 - A real crowd on one site meets the check too, for at least 6 hours. Most browsers pass it without a click.
 - It does not meet a bot on an API or on files. The log says so, and the watch of ADR 0019 still raises its alarm.
-- flisk.si may hold 5 custom rules on the free plan, and the gate needs one of them. The GPTBot block of library.flisk.si moved into the
-  other block rule to make room.
+- flisk.si may hold 5 custom rules on the free plan. To make room, the GPTBot block of library.flisk.si moved into the other block rule and
+  the tools.flisk.si challenge into the other challenge rule, with every condition kept. The gate takes the fifth slot, so the next new
+  rule has to join an existing one.
+- flisk-sh/secrets ADR 0037 is the lasting check on the old addresses of videos.flisk.si. The gate is for the next site, which nobody
+  has listed yet.
