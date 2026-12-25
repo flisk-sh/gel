@@ -2,6 +2,7 @@
 import { test } from "node:test";
 import assert from "node:assert/strict";
 import { planRepo } from "../lib/batch/plan.mjs";
+import { waitsFor } from "../ledger/chats.mjs";
 import principles, { BLOCK, DOCS, HOME, isCopied, withBlock } from "../lib/batch/principles.mjs";
 
 const plan = (files, over = {}) => principles.plan({ repo: "flisk-sh/maps", fork: false, isPrivate: false, tree: () => ({ tree: [{ path: "AGENTS.md", mode: "100644" }] }), read: (p) => ({ ".github/workflows/gel.yml": "x", ...files })[p] ?? null, ...over });
@@ -26,6 +27,13 @@ test("the text people wrote stays, before and after the block, and an old block 
 test("the block names no file as if it were in the repository that gets it", () => {
   assert.deepEqual([...BLOCK.matchAll(/`([^`]+)`/g)].map((m) => m[1]).filter((s) => /\.\w+$/.test(s)), []);
   for (const [, to] of BLOCK.matchAll(/\]\(([^)]+)\)/g)) assert.match(to, /^https:/);
+});
+
+// the line that the block teaches is the line that the ledger reads (docs/adr/0060)
+test("the ledger reads the line that the block shows", () => {
+  const shown = BLOCK.match(/`(Waits for: [^`]+)`/)[1];
+  assert.equal(waitsFor(shown).what, "the owner, to say if it goes live");
+  assert.deepEqual(waitsFor(BLOCK), {}, "a file that quotes the block does not wait for anything");
 });
 
 test("a marker without the other is an error, so nothing is cut", () => {
