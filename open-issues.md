@@ -1,50 +1,48 @@
-# Open issues (2026-12-25 18:49 UTC)
+# Open issues (2026-12-25 22:01 UTC)
 
-962 open issues in 102 repositories; 371 are in the queues below (at most 20 each).
+777 open issues in 102 repositories; 342 are in the queues below (at most 20 each).
 
 | Repository | Open | In queue | Taken by an open PR | Hunts to close |
 |---|---|---|---|---|
-| flisk-sh/code | 181 | 20 | 23 | 0 |
-| flisk-sh/browser | 173 | 20 | 0 | 0 |
-| flisk-sh/chat | 108 | 20 | 12 | 0 |
-| flisk-sh/flisk-cli | 70 | 20 | 1 | 0 |
+| flisk-sh/code | 175 | 20 | 74 | 0 |
+| flisk-sh/chat | 107 | 20 | 13 | 0 |
+| flisk-sh/flisk-cli | 62 | 20 | 3 | 0 |
 | flisk-sh/run-my-agents | 33 | 20 | 0 | 0 |
 | flisk-sh/founder | 32 | 20 | 0 | 0 |
+| flisk-sh/browser | 32 | 20 | 0 | 0 |
 | flisk-sh/grow | 20 | 12 | 0 | 0 |
 | flisk-sh/learn | 15 | 14 | 0 | 0 |
 | flisk-sh/fliskos | 13 | 8 | 0 | 0 |
 | flisk-sh/flisk-inference | 13 | 10 | 0 | 0 |
-| flisk-sh/gel | 12 | 10 | 0 | 0 |
-| flisk-sh/flisk-user-management | 11 | 10 | 0 | 0 |
+| flisk-sh/gel | 13 | 11 | 0 | 0 |
 | flisk-sh/flisk-sh.github.io | 11 | 10 | 0 | 0 |
 | flisk-sh/host | 11 | 9 | 0 | 0 |
-| flisk-sh/flisk-example | 10 | 9 | 0 | 0 |
-| flisk-sh/flisk-restaurant-example | 10 | 9 | 0 | 0 |
-| flisk-sh/flisk-ecommerce-example | 10 | 9 | 0 | 0 |
-| flisk-sh/flisk-auth-queue-email-example | 10 | 9 | 0 | 0 |
 | flisk-sh/website | 8 | 7 | 0 | 0 |
-| flisk-sh/flisk-erp-system | 8 | 7 | 0 | 0 |
-| flisk-sh/flisk-docker-compose-example | 8 | 7 | 0 | 0 |
 | flisk-sh/flisk-person-crud-example | 8 | 7 | 0 | 0 |
 | flisk-sh/fleet | 8 | 6 | 0 | 0 |
 | flisk-sh/analytics | 8 | 7 | 0 | 0 |
+| flisk-sh/flisk-example | 7 | 6 | 0 | 0 |
+| flisk-sh/flisk-user-management | 7 | 6 | 0 | 0 |
+| flisk-sh/flisk-restaurant-example | 7 | 6 | 0 | 0 |
+| flisk-sh/flisk-ecommerce-example | 7 | 6 | 0 | 0 |
+| flisk-sh/flisk-auth-queue-email-example | 7 | 6 | 0 | 0 |
 | flisk-sh/gardener | 7 | 6 | 0 | 0 |
 | flisk-sh/jobs | 7 | 6 | 0 | 0 |
 | flisk-sh/releases | 6 | 5 | 0 | 0 |
-| flisk-sh/flisk-thor-storefront | 6 | 5 | 0 | 0 |
-| flisk-sh/awesome-flisk-framework | 5 | 5 | 0 | 0 |
+| flisk-sh/flisk-erp-system | 5 | 4 | 0 | 0 |
 | flisk-sh/flisk-skills | 5 | 4 | 0 | 0 |
 | flisk-sh/flisk-import | 5 | 3 | 0 | 0 |
 | flisk-sh/create-microservices | 5 | 2 | 0 | 0 |
 | flisk-sh/readme-score | 5 | 4 | 0 | 0 |
 | flisk-sh/search | 5 | 2 | 0 | 0 |
-| flisk-sh/create-flisk | 4 | 3 | 0 | 0 |
+| flisk-sh/flisk-docker-compose-example | 4 | 3 | 0 | 0 |
 | flisk-sh/flisk-tools | 4 | 3 | 0 | 0 |
+| flisk-sh/flisk-export | 4 | 3 | 0 | 0 |
 | flisk-sh/flisk-saas-starter | 3 | 0 | 0 | 0 |
+| flisk-sh/flisk-thor-storefront | 3 | 2 | 0 | 0 |
 | flisk-sh/vercel-store | 3 | 2 | 0 | 0 |
 | flisk-sh/flisk-agent-stack | 3 | 2 | 0 | 0 |
 | flisk-sh/flisk-template-bati | 3 | 2 | 0 | 0 |
-| flisk-sh/flisk-export | 3 | 2 | 0 | 0 |
 | flisk-sh/readme-diagram | 3 | 2 | 0 | 0 |
 | flisk-sh/homebrew-tap | 3 | 2 | 0 | 0 |
 | flisk-sh/scoop-bucket | 3 | 2 | 0 | 0 |
@@ -53,7 +51,9 @@
 | flisk-sh/maps | 3 | 0 | 0 | 0 |
 | flisk-sh/ship | 3 | 2 | 0 | 0 |
 | flisk-sh/control | 3 | 0 | 0 | 0 |
+| flisk-sh/create-flisk | 2 | 1 | 0 | 0 |
 | flisk-sh/flisk-demo-animation | 2 | 2 | 0 | 0 |
+| flisk-sh/awesome-flisk-framework | 2 | 2 | 0 | 0 |
 | flisk-sh/codeql-starlark | 2 | 1 | 0 | 0 |
 | flisk-sh/flisk-template-vue | 2 | 1 | 0 | 0 |
 | flisk-sh/flisk-template-next-app | 2 | 1 | 0 | 0 |
