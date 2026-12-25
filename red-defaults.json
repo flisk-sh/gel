@@ -1,20 +1,20 @@
 {
-  "at": "2026-12-25T10:36:45.654Z",
+  "at": "2026-12-25T11:22:35.580Z",
   "red": [
+    {
+      "repo": "flisk-sh/releases",
+      "branch": "main",
+      "private": false,
+      "failing": [
+        "notify"
+      ]
+    },
     {
       "repo": "flisk-sh/homebrew-tap",
       "branch": "main",
       "private": false,
       "failing": [
         "test (macos-latest) (cancelled)"
-      ]
-    },
-    {
-      "repo": "flisk-sh/flisk-cli",
-      "branch": "main",
-      "private": false,
-      "failing": [
-        "PR bot (cancelled)"
       ]
     },
     {
@@ -75,16 +75,7 @@
       ]
     }
   ],
-  "waiting": [
-    {
-      "repo": "flisk-sh/releases",
-      "branch": "main",
-      "private": false,
-      "failing": [
-        "notify"
-      ]
-    }
-  ],
+  "waiting": [],
   "blocked": [],
   "sonar": [],
   "history": {
@@ -301,7 +292,9 @@
       "since": "2026-12-25T09:34:49.838Z",
       "failing": [
         "PR bot (cancelled)"
-      ]
+      ],
+      "fixedAt": "2026-12-25T11:22:35.580Z",
+      "pr": "https://github.com/flisk-sh/flisk-cli/pull/1311"
     },
     "flisk-sh/releases": {
       "since": "2026-12-25T00:17:00.304Z",
