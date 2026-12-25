@@ -153,11 +153,12 @@ then repaired or put in the inbox, with nobody asking. A sixth test replays a no
 
 1. The watch on the merge job (ADR 0052). It needs nothing new and stays as the ledger's backup.
 2. The ledger with timers, runs, checks and approvals, the five tests, the inbox and a status page. In `ledger/` (`tests/ledger.test.mjs`). Pull requests and deploys
-   come with step 4. Tried on Cloudflare's local runtime: a deadline that passed while the Worker was stopped was handled after the restart.
+   come with step 5. Tried on Cloudflare's local runtime: a deadline that passed while the Worker was stopped was handled after the restart.
 3. Deployed at gel.flisk.si/ledger in report mode, with events from gel's own workflows (`ledger.yml`). They prove who they are with the token GitHub signs for each job, as the trace watch does, so
    there is no key to keep.
-4. Repairs switched on for timers and runs once report mode showed no false ones (`ACT` in `ledger/wrangler.toml`). Then pull requests of every
-   repository, and conversations.
+4. Repairs switched on for timers and runs on 25 December 2026 (`ACT` in `ledger/wrangler.toml`), after report mode had shown three false alarms, each
+   was fixed with a test, and an hour of real events went by without one.
+5. Pull requests of every repository, and conversations.
 
 ## What it needs, and what already covers it
 
@@ -182,7 +183,7 @@ The owner does not click through settings for this. Each need was checked agains
   leaves GitHub. The price: this token may write to branches in gel, because the app has no narrower right that can start a job. `main` stays protected.
 - **An organisation webhook** would be faster for other repositories. It needs a right the app does not have, so it waits until the slower way proves too slow.
 
-So step 3 and most of step 4 need one yes. Seeing conversations directly needs one more step, which can come later or never.
+So steps 3 and 4 and most of step 5 need one yes. Seeing conversations directly needs one more step, which can come later or never.
 
 ## Consequences
 
@@ -191,3 +192,6 @@ So step 3 and most of step 4 need one yes. Seeing conversations directly needs o
   report mode, where it writes down what it would do.
 - The status page is public only for public repositories. Private work is a count there, without names.
 - Until conversations are visible, a thread that stops without a pull request is not noticed. That is the largest gap left.
+- **A sixth jam to cover once conversations are visible:** the account's usage limit. When it is reached, many conversations fall silent at the same
+  moment. That is one cause, not many. The ledger must keep one record for the limit, with its reset time as the deadline, let every silent conversation
+  wait on that record, and wake them after the reset. Trying each one again before that only fails, and uses up its attempts.

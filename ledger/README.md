@@ -19,4 +19,4 @@ Nothing here imports the rest of gel, so the folder can move to a repository of 
 
 - Test: `node --test tests/ledger*.test.mjs`. It replays the five jams of 24 December 2026.
 - A new cause is one entry in `REPAIRS`, one line in `expire` or in an event, and one replay in the tests.
-- `ACT` in `wrangler.toml` lists the kinds that are repaired. For the others the ledger only writes down what it would do.
+- `ACT` in `wrangler.toml` lists the kinds that are repaired. For the others the ledger only writes down what it would do. Timers and runs are on since 25 December 2026.
