@@ -59,6 +59,13 @@ jobs:
           ONLY: ${{ inputs.only }}
           APPLY: ${{ !inputs.dry_run && '--apply' || '' }}
         run: node scripts/pr-findings.mjs ${ONLY:+--only "$ONLY"} $APPLY
+      # a run after a dogfood run stays for gel's own pull requests alone (docs/adr/0051), unless a full run is due: GitHub keeps
+      # one waiting run, so this one may have pushed out the full run of the heartbeat (docs/adr/0031)
+      - name: Decide how long to stay, and for which repositories
+        id: stay
+        env:
+          GH_TOKEN: ${{ steps.token.outputs.token }}
+        run: node scripts/merge-stay.mjs | tee -a "$GITHUB_OUTPUT"
       - name: Merge what is green, and stay while checks run
         env:
           GH_TOKEN: ${{ steps.token.outputs.token }}
@@ -69,8 +76,6 @@ jobs:
           GEL_CONTRIBUTORS_PAUSE: ${{ vars.GEL_CONTRIBUTORS_PAUSE }}
           ONLY: ${{ inputs.only }}
           APPLY: ${{ !inputs.dry_run && '--apply' || '' }}
-          # the run after a dogfood run stays for gel's own pull requests alone (docs/adr/0051): it starts minutes before the
-          # 10 minutes after a push are over. Schedule and dispatch runs stay for every repository (docs/adr/0015).
-          WAIT: ${{ github.event_name == 'workflow_run' && '15' || '30' }}
-          WAIT_FOR: ${{ github.event_name == 'workflow_run' && 'gel' || '' }}
+          WAIT: ${{ steps.stay.outputs.wait || '30' }}
+          WAIT_FOR: ${{ steps.stay.outputs.wait_for }}
         run: node scripts/merge-green.mjs --wait "$WAIT" ${WAIT_FOR:+--wait-for "$WAIT_FOR"} ${ONLY:+--only "$ONLY"} $APPLY
