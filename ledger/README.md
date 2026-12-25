@@ -24,5 +24,6 @@ Nothing here imports the rest of gel, so the folder can move to a repository of 
 - A new cause is one entry in `REPAIRS`, one line in `expire` or in an event, and one replay in the tests.
 - `ACT` in `wrangler.toml` lists the kinds that are repaired. For the others the ledger only writes down what it would do. Timers and runs are on since 25 December 2026.
 - Pull requests are only watched, and only those of public repositories. What the merge job says about them is sorted by `pullState` in `kinds.mjs`.
-- Claude chats are seen through their open pull requests, and only watched (docs/adr/0054). A line `Waits for: the owner` in the description says that a chat is not stalled.
+- Claude chats are seen through their open pull requests, and only watched (docs/adr/0054). A draft that waits says so in its description, on a line of its own: `Waits for: the owner, to say if it goes live`. It is then in the inbox and not stalled.
+- A draft or red pull request that its chat left alone for three hours is stalled, also when the chat works on another one (docs/adr/0057).
 - A red pull request is stalled at once when every red check failed by chance. The new try is not switched on (docs/adr/0056).
