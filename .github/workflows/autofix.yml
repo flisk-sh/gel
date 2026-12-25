@@ -204,7 +204,7 @@ jobs:
           REPO: ${{ inputs.repo }}
           DRY: ${{ inputs.dry_run && '--dry-run' || '' }}
         run: node scripts/autofix.mjs --fixer directory-policy --max "$MAX" --wip "$WIP" ${REPO:+--repo "$REPO"} $DRY
-  # A public Worker repo with no privacy page (privacy-page guard): write PRIVACY.md from facts found in the repo, one PR per repo, auto-merged.
+  # A public Worker repo with no privacy page (privacy-page guard): write PRIVACY.md from facts found in the repo, one draft PR per repo that waits for the owner (ADR 0058).
   privacy-page:
     if: (github.event_name != 'schedule' || github.event.schedule == '41 4 * * *') && (!inputs.fixer || inputs.fixer == 'privacy-page')
     permissions: { contents: read, issues: write }

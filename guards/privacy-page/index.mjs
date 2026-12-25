@@ -16,7 +16,7 @@ export const isWorker = (files) => files.some((f) => /^wrangler\.(?:toml|jsonc?)
 const hasSite = (files) => SITE_ROOTS.some((r) => files.includes(r === "." ? "index.html" : `${r}/index.html`));
 
 // Small stable hash (FNV-1a, 32 bit): the marker only has to change when the facts do.
-const hash = (s) => { let h = 0x811c9dc5; for (let i = 0; i < s.length; i++) { h ^= s.charCodeAt(i); h = Math.imul(h, 0x01000193) >>> 0; } return h.toString(16).padStart(8, "0"); };
+export const hash = (s) => { let h = 0x811c9dc5; for (let i = 0; i < s.length; i++) { h ^= s.charCodeAt(i); h = Math.imul(h, 0x01000193) >>> 0; } return h.toString(16).padStart(8, "0"); };
 const byName = (a, b) => a.localeCompare(b, "en");
 const uniq = (a) => [...new Set(a)].sort(byName);
 const NOISE_HOSTS = /(^|\.)(w3\.org|schema\.org|sitemaps\.org|example\.(com|org|net)|localhost|modelcontextprotocol\.io|json-schema\.org|cloudflare\.com|ogp\.me)$/i;
