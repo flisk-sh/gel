@@ -1,29 +1,29 @@
 # What GEL's fixers did
 
-Pull requests of the last 30 days. Written 2026-12-25T14:26:12.644Z by `scripts/fix-report.mjs`.
+Pull requests of the last 30 days. Written 2026-12-25T19:38:24.218Z by `scripts/fix-report.mjs`.
 
-**551 of 560 fixes merged (98%), 9 closed without merging, 0 open, 0 reverted.**
+**559 of 570 fixes merged (98%), 10 closed without merging, 1 open, 0 reverted.**
 
 | Fixer | Findings left | In 7 days | Repos | Proposed | Merged | Closed | Open | Reverted | Stuck |
 |---|---|---|---|---|---|---|---|---|---|
 | `directory-policy` | 1144 | - | 9 | 10 | 10 | 0 | 0 | 0 | 0 |
 | `docker-hardening` | 526 | - | 18 | 34 | 33 | 1 | 0 | 0 | 0 |
-| `package-metadata` | 421 | - | 55 | 42 | 42 | 0 | 0 | 0 | 0 |
-| `html-sanitization` | 161 | - | 30 | 29 | 28 | 1 | 0 | 0 | 0 |
+| `package-metadata` | 423 | - | 56 | 42 | 42 | 0 | 0 | 0 | 0 |
+| `html-sanitization` | 163 | - | 30 | 29 | 28 | 1 | 0 | 0 | 0 |
 | `frozen-install` | 151 | - | 20 | 7 | 4 | 3 | 0 | 0 | 0 |
 | `sonar-patterns` | 110 | - | 20 | 46 | 46 | 0 | 0 | 0 | 0 |
 | `curl-https-only` | 39 | - | 13 | 21 | 21 | 0 | 0 | 0 | 0 |
 | `third-party-hosts` | 38 | - | 8 | 0 | 0 | 0 | 0 | 0 | 0 |
-| `dependabot-config` | 16 | - | 4 | 68 | 68 | 0 | 0 | 0 | 0 |
+| `dependabot-config` | 16 | - | 4 | 69 | 69 | 0 | 0 | 0 | 0 |
 | `shell-install-scripts` | 6 | - | 1 | 21 | 21 | 0 | 0 | 0 | 0 |
+| `privacy-page` | 4 | - | 4 | 85 | 82 | 3 | 0 | 0 | 0 |
+| `crawl-trap` | 1 | - | 1 | 2 | 2 | 0 | 0 | 0 | 0 |
 | `install-ignore-scripts` | 1 | - | 1 | 40 | 39 | 1 | 0 | 0 | 0 |
-| `redundant-npm-install` | 1 | - | 1 | 1 | 1 | 0 | 0 | 0 | 0 |
+| `redundant-npm-install` | 1 | - | 1 | 2 | 1 | 0 | 1 | 0 | 0 |
 | `wrangler-observability` | 1 | - | 1 | 31 | 30 | 1 | 0 | 0 | 0 |
 | `crawl-loop` | 0 | - | 0 | 0 | 0 | 0 | 0 | 0 | 0 |
-| `crawl-trap` | 0 | - | 0 | 2 | 2 | 0 | 0 | 0 | 0 |
 | `mcp-server` | 0 | - | 0 | 23 | 23 | 0 | 0 | 0 | 0 |
 | `pinned-actions` | 0 | - | 0 | 37 | 37 | 0 | 0 | 0 | 0 |
-| `privacy-page` | 0 | - | 0 | 77 | 75 | 2 | 0 | 0 | 0 |
 | `shared-files` | 0 | - | 0 | 0 | 0 | 0 | 0 | 0 | 0 |
 | `vite-client-types` | 0 | - | 0 | 3 | 3 | 0 | 0 | 0 | 0 |
 | `workflow-checkout-safety` | 0 | - | 0 | 1 | 1 | 0 | 0 | 0 | 0 |
