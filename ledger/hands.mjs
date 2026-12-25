@@ -15,6 +15,13 @@ export const githubClient = ({ token, base = "https://api.github.com", fetcher =
   return text ? JSON.parse(text) : null;
 };
 
+/** The log of one job, as text. GitHub answers with an address on another host, where fetch does not send the token. */
+export const logReader = ({ token, base = "https://api.github.com", fetcher = fetch }) => async (repo, job) => {
+  const res = await fetcher(`${base}/repos/${repo}/actions/jobs/${Number(job)}/logs`, { signal: AbortSignal.timeout(30_000), headers: { authorization: `Bearer ${token}`, "user-agent": "flisk-sh-gel-ledger" } });
+  if (!res.ok) throw new Error(`GitHub answered ${res.status} for a log`);
+  return res.text();
+};
+
 /** GitHub's many words for a run that has not started. */
 export const status = (r) => (r.status === "completed" ? "completed" : r.status === "in_progress" ? "running" : "waiting");
 /**
