@@ -1,12 +1,12 @@
 {
-  "at": "2026-12-24T23:23:04.562Z",
+  "at": "2026-12-25T00:17:00.304Z",
   "red": [
     {
-      "repo": "flisk-sh/flisk-template-analog",
+      "repo": "flisk-sh/releases",
       "branch": "main",
       "private": false,
       "failing": [
-        "Dependabot"
+        "notify"
       ]
     },
     {
@@ -18,14 +18,6 @@
       ]
     },
     {
-      "repo": "flisk-sh/badges",
-      "branch": "main",
-      "private": false,
-      "failing": [
-        "build"
-      ]
-    },
-    {
       "repo": "flisk-sh/browser",
       "branch": "initial",
       "private": false,
@@ -34,11 +26,11 @@
       ]
     },
     {
-      "repo": "flisk-sh/bot",
+      "repo": "flisk-sh/translate",
       "branch": "main",
       "private": false,
       "failing": [
-        "Trace group a8cac6d7dcb307c8: bot /scheduled error, 288 events, first 2026-12-23T21:44Z, last 2026-12-24T21:44Z, commit unknown. The error text is in flisk-sh/.github-private, branch trace-notes, trace-notes.json; do not copy it into a public place."
+        "Trace group 31aa4aaea2aefede: learn /labs/<n>-salon-build unexpected, 1 events, first 2026-12-24T16:09Z, last 2026-12-24T16:09Z, commit 1fab351. Translate: step translate failed, a learner says. The lab's command is in flisk-sh/learn, content/labs."
       ]
     },
     {
@@ -69,14 +61,15 @@
       ]
     },
     {
-      "repo": "flisk-sh/translate",
+      "repo": "flisk-sh/bot",
       "branch": "main",
       "private": false,
       "failing": [
-        "Trace group 31aa4aaea2aefede: learn /labs/<n>-salon-build unexpected, 1 events, first 2026-12-24T16:09Z, last 2026-12-24T16:09Z, commit 1fab351. Translate: step translate failed, a learner says. The lab's command is in flisk-sh/learn, content/labs."
+        "Trace group a8cac6d7dcb307c8: bot /scheduled error, 288 events, first 2026-12-23T21:44Z, last 2026-12-24T21:44Z, commit unknown. The error text is in flisk-sh/.github-private, branch trace-notes, trace-notes.json; do not copy it into a public place."
       ]
     }
   ],
+  "waiting": [],
   "blocked": [],
   "sonar": [],
   "history": {
@@ -294,12 +287,10 @@
       "pr": "https://github.com/flisk-sh/flisk-cli/pull/1295"
     },
     "flisk-sh/releases": {
-      "since": "2026-12-24T01:35:40.911Z",
+      "since": "2026-12-25T00:17:00.304Z",
       "failing": [
         "notify"
-      ],
-      "fixedAt": "2026-12-24T02:00:47.222Z",
-      "pr": "https://github.com/flisk-sh/releases/pull/22"
+      ]
     },
     "flisk-sh/homebrew-tap": {
       "since": "2026-12-23T18:41:17.348Z",
@@ -515,13 +506,17 @@
       "since": "2026-12-24T23:23:04.562Z",
       "failing": [
         "Dependabot"
-      ]
+      ],
+      "fixedAt": "2026-12-25T00:17:00.304Z",
+      "pr": "https://github.com/flisk-sh/flisk-template-analog/pull/49"
     },
     "flisk-sh/badges": {
       "since": "2026-12-24T23:23:04.562Z",
       "failing": [
         "build"
-      ]
+      ],
+      "fixedAt": "2026-12-25T00:17:00.304Z",
+      "pr": "https://github.com/flisk-sh/badges/pull/49"
     }
   }
 }
