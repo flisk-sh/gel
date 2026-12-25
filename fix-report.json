@@ -1,5 +1,5 @@
 {
-  "at": "2026-12-25T19:38:24.218Z",
+  "at": "2026-12-25T20:27:49.293Z",
   "days": 30,
   "fixers": [
     {
@@ -31,9 +31,9 @@
       "repos": 1,
       "findings": 1,
       "change": null,
-      "proposed": 2,
+      "proposed": 3,
       "merged": 2,
-      "open": 0,
+      "open": 1,
       "turnedDown": 0,
       "reverted": 0,
       "stuck": 0
@@ -76,8 +76,8 @@
     },
     {
       "fixer": "privacy-page",
-      "repos": 4,
-      "findings": 4,
+      "repos": 3,
+      "findings": 3,
       "change": null,
       "proposed": 85,
       "merged": 82,
@@ -197,7 +197,7 @@
     {
       "fixer": "html-sanitization",
       "repos": 30,
-      "findings": 163,
+      "findings": 164,
       "change": null,
       "proposed": 29,
       "merged": 28,
@@ -371,7 +371,7 @@
         "directory-policy": 1144,
         "workflow-checkout-safety": 0,
         "shared-files": 0,
-        "privacy-page": 4,
+        "privacy-page": 3,
         "third-party-hosts": 38,
         "workflow-job-permissions": 0,
         "install-ignore-scripts": 1,
@@ -381,7 +381,7 @@
         "docker-hardening": 526,
         "curl-https-only": 39,
         "shell-install-scripts": 6,
-        "html-sanitization": 163,
+        "html-sanitization": 164,
         "vite-client-types": 0,
         "dependabot-config": 16,
         "package-metadata": 423,
