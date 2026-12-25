@@ -1,6 +1,14 @@
 {
-  "at": "2026-12-25T01:22:38.539Z",
+  "at": "2026-12-25T02:24:14.746Z",
   "red": [
+    {
+      "repo": "flisk-sh/secrets",
+      "branch": "main",
+      "private": false,
+      "failing": [
+        "rotate"
+      ]
+    },
     {
       "repo": "flisk-sh/releases",
       "branch": "main",
@@ -15,14 +23,6 @@
       "private": false,
       "failing": [
         "Check and publish"
-      ]
-    },
-    {
-      "repo": "flisk-sh/ads",
-      "branch": "main",
-      "private": false,
-      "failing": [
-        "Live site https://ads.flisk.si/: does not open: Chrome could not open https://ads.flisk.si/: net::ERR_NAME_NOT_RESOLVED"
       ]
     },
     {
@@ -82,6 +82,15 @@
     }
   ],
   "waiting": [
+    {
+      "repo": "flisk-sh/ads",
+      "branch": "main",
+      "private": false,
+      "failing": [
+        "deploy / Deploy",
+        "Live site https://ads.flisk.si/: does not open: Chrome could not open https://ads.flisk.si/: net::ERR_NAME_NOT_RESOLVED"
+      ]
+    },
     {
       "repo": "flisk-sh/browser",
       "branch": "initial",
@@ -243,12 +252,10 @@
       "pr": "https://github.com/flisk-sh/fleet/pull/253"
     },
     "flisk-sh/secrets": {
-      "since": "2026-12-23T01:35:44.075Z",
+      "since": "2026-12-25T02:24:14.746Z",
       "failing": [
         "rotate"
-      ],
-      "fixedAt": "2026-12-23T12:24:43.133Z",
-      "pr": "https://github.com/flisk-sh/secrets/pull/139"
+      ]
     },
     "flisk-sh/chat": {
       "since": "2026-12-24T19:24:09.746Z",
@@ -544,6 +551,7 @@
     "flisk-sh/ads": {
       "since": "2026-12-25T01:22:38.539Z",
       "failing": [
+        "deploy / Deploy",
         "Live site https://ads.flisk.si/: does not open: Chrome could not open https://ads.flisk.si/: net::ERR_NAME_NOT_RESOLVED"
       ]
     }
