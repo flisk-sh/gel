@@ -1,11 +1,13 @@
-# Red default branches (2026-12-25 18:22 UTC)
+# Red default branches (2026-12-25 19:41 UTC)
 
-51 fixed, 8 still red.
+52 fixed, 7 still red.
 
 ## Fixed
 
 | Repository | Was failing | Red since | Fixed | Pull request |
 |---|---|---|---|---|
+| flisk-sh/code | mac, SonarCloud Code Analysis | 2026-12-25 15:31 | 2026-12-25 19:41 | https://github.com/flisk-sh/code/pull/645 |
+| flisk-sh/flisk-cli | Release binary tag parity | 2026-12-25 16:55 | 2026-12-25 19:41 | https://github.com/flisk-sh/flisk-cli/pull/1359 |
 | flisk-sh/homebrew-tap | test (macos-latest) (cancelled) | 2026-12-25 08:32 | 2026-12-25 16:55 | https://github.com/flisk-sh/homebrew-tap/pull/11 |
 | flisk-sh/releases | notify | 2026-12-25 00:17 | 2026-12-25 16:25 | https://github.com/flisk-sh/releases/pull/46 |
 | flisk-sh/platform | deploy / Deploy | 2026-12-25 14:23 | 2026-12-25 15:31 | https://github.com/flisk-sh/platform/pull/69 |
@@ -34,7 +36,6 @@
 | flisk-sh/flisk-labs | build | 2026-12-23 20:23 | 2026-12-23 22:24 | https://github.com/flisk-sh/flisk-labs/pull/112 |
 | flisk-sh/traces | gel / GEL guards | 2026-12-23 19:30 | 2026-12-23 21:23 | https://github.com/flisk-sh/traces/pull/80 |
 | flisk-sh/flisk-auth-queue-email-example | Dependabot | 2026-12-23 00:32 | 2026-12-23 20:23 | https://github.com/flisk-sh/flisk-auth-queue-email-example/pull/23 |
-| flisk-sh/website | deploy / Deploy | 2026-12-23 14:44 | 2026-12-23 16:03 | https://github.com/flisk-sh/website/pull/376 |
 | flisk-sh/founder | deploy / Deploy, check | 2026-12-23 13:23 | 2026-12-23 14:44 | https://github.com/flisk-sh/founder/pull/202 |
 | flisk-sh/maps | Build places | 2026-12-23 07:58 | 2026-12-23 12:24 | https://github.com/flisk-sh/maps/pull/82 |
 | flisk-sh/login | deploy / Deploy | 2026-12-23 00:32 | 2026-12-23 01:50 | https://github.com/flisk-sh/login/pull/84 |
@@ -68,5 +69,4 @@
 | flisk-sh/translate | Trace group 297ab742c1dd8b2b: translate /api/translate error, 10 events, first 2026-12-24T22:53Z, last 2026-12-25T05:57Z, commit unknown. The error text is in flisk-sh/.github-private, branch trace-notes, trace-notes.json; do not copy it into a public place., Trace group 42421c7730e385e6: translate /api/translate error, 8 events, first 2026-12-24T22:53Z, last 2026-12-25T05:57Z, commit unknown. The error text is in flisk-sh/.github-private, branch trace-notes, trace-notes.json; do not copy it into a public place., Trace group 2dd8eccdfd237a6d: translate / error, 2 events, first 2026-12-25T05:57Z, last 2026-12-25T05:57Z, commit unknown. The error text is in flisk-sh/.github-private, branch trace-notes, trace-notes.json; do not copy it into a public place., Trace group 31aa4aaea2aefede: learn /labs/<n>-salon-build unexpected, 1 events, first 2026-12-24T16:09Z, last 2026-12-24T16:09Z, commit 1fab351. Translate: step translate failed, a learner says. The lab's command is in flisk-sh/learn, content/labs. | 2026-12-24 19:24 |
 | flisk-sh/bot | Trace group a8cac6d7dcb307c8: bot /scheduled error, 455 events, first 2026-12-23T21:44Z, last 2026-12-25T05:57Z, commit unknown. The error text is in flisk-sh/.github-private, branch trace-notes, trace-notes.json; do not copy it into a public place., Trace group 86194a73237c8b17: bot /bluesky error, 9 events, first 2026-12-13T12:25Z, last 2026-12-25T06:01Z, commit unknown. The error text is in flisk-sh/.github-private, branch trace-notes, trace-notes.json; do not copy it into a public place. | 2026-12-24 23:23 |
 | flisk-sh/learn | Trace group c129e58d43ef8de9: learn /api/ask error, 7 events, first 2026-12-24T22:53Z, last 2026-12-25T05:57Z, commit unknown. The error text is in flisk-sh/.github-private, branch trace-notes, trace-notes.json; do not copy it into a public place. | 2026-12-25 01:22 |
-| flisk-sh/code | mac, SonarCloud Code Analysis | 2026-12-25 15:31 |
-| flisk-sh/flisk-cli | Release binary tag parity | 2026-12-25 16:55 |
+| flisk-sh/website | build | 2026-12-25 19:41 |
