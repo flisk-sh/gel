@@ -7,6 +7,7 @@ One durable record for each piece of work: who has it, what it waits for, and un
 | File | What it does |
 | --- | --- |
 | `kinds.mjs` | The rules: states, causes, and the repairs for each cause |
+| `chance.mjs` | Whether a check failed by chance: a download that broke off, and nothing else (docs/adr/0056) |
 | `engine.mjs` | Records, events, the one alarm, commands and the inbox. No clock and no network |
 | `hands.mjs` | Carries out a command on GitHub, after it looked whether it still makes sense |
 | `identity.mjs` | Which gel workflow is calling, from the token GitHub signs for each job |
@@ -24,3 +25,4 @@ Nothing here imports the rest of gel, so the folder can move to a repository of 
 - `ACT` in `wrangler.toml` lists the kinds that are repaired. For the others the ledger only writes down what it would do. Timers and runs are on since 25 December 2026.
 - Pull requests are only watched, and only those of public repositories. What the merge job says about them is sorted by `pullState` in `kinds.mjs`.
 - Claude chats are seen through their open pull requests, and only watched (docs/adr/0054). A line `Waits for: the owner` in the description says that a chat is not stalled.
+- A red pull request is stalled at once when every red check failed by chance. The new try is not switched on (docs/adr/0056).
