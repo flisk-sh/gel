@@ -1,17 +1,28 @@
 #!/usr/bin/env node
 // Squash merges agent pull requests (branch claude/*, opened by --author and pushed to by nobody but --author and GEL) and GEL's org pull requests (ORG_JOBS) across --org once every check passed, so nobody has to
 // click merge. Dry run unless --apply. Stays while a pull request's checks run, up to --wait minutes; with --wait-for <repo,repo>
-// only a pull request of those repositories keeps it.
+// only a pull request of those repositories keeps it. With --run <its own run id> too, it stays for all of them, --full-wait minutes,
+// when it pushed a full run out of the line (pushedOutFull).
 // The rules are lib/merge-green.mjs. Why a job and not `gh pr merge --auto`: docs/adr/0006. Pin bumps: docs/adr/0014.
-import { verdict, requiredOnly, requiredChecks, newest, backlogStep, capped, readStatuses, retryDue, cannotPass, needsFresh, freshStep, isFixPr, needsPushes, pushesPath, AGENT_AUTHOR, RETRY, ORG_PREFIX, SINCE, BACKLOG, DEPENDABOT } from "../lib/merge-green.mjs";
+import { verdict, requiredOnly, requiredChecks, newest, backlogStep, capped, readStatuses, retryDue, cannotPass, needsFresh, freshStep, isFixPr, needsPushes, pushesPath, pushedOutFull, AGENT_AUTHOR, RETRY, ORG_PREFIX, SINCE, BACKLOG, DEPENDABOT } from "../lib/merge-green.mjs";
 import { contributorVerdict, approvals, CONTRIBUTOR_EXCLUDED, CONTRIBUTORS_PER_RUN } from "../lib/merge-contributor.mjs";
 import { orgGh } from "../lib/org-pr.mjs";
 
 const argv = process.argv.slice(2);
 const { opt, gh, api, post, firstLine, apply, signoff, org, only } = orgGh(argv, () => Infinity);
 const author = opt("author") ?? AGENT_AUTHOR;
-const deadline = Date.now() + Number(opt("wait") ?? 0) * 60_000;
-const waitFor = opt("wait-for")?.split(",").filter(Boolean);
+let wait = Number(opt("wait") ?? 0);
+let waitFor = opt("wait-for")?.split(",").filter(Boolean);
+if (waitFor && opt("run")) {
+  try {
+    if (pushedOutFull(api(`repos/${org}/gel/actions/workflows/merge-green.yml/runs?per_page=100`).workflow_runs, opt("run"))) {
+      console.log("note  this run pushed a full one out of the line: it stays for every repository in its place");
+      waitFor = undefined;
+      wait = Number(opt("full-wait") ?? wait);
+    }
+  } catch (e) { console.log(`note  the runs before this one are not readable, so it stays for ${waitFor.join(", ")} only: ${firstLine(e)}`); }
+}
+const deadline = Date.now() + wait * 60_000;
 const FIELDS = "url,createdAt,isDraft,labels,isCrossRepository,headRefName,headRefOid,baseRefName,reviewDecision,reviews,mergeable,commits,state,author,title,body,files";
 // each merge deploys: one Dependabot merge per repo and ten in all per run, so a bad one is easy to find
 const bumped = new Set();

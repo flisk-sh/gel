@@ -17,6 +17,9 @@ Green pull requests in gel waited long for the merge job. Measured on 2026-12-24
 1. The turn ends when that pull request is merged, closed or refused. The next one is then updated in the same run, and a run stays
    for one that waits for its turn.
 2. The run after a dogfood run stays up to 15 minutes, but only for pull requests in gel (`--wait-for gel`).
+3. Only one run can wait in line, and a newer one cancels it. On 2026-12-24 from 19:00 to 23:57, 13 full runs started by hand or by
+   the heartbeat ended as cancelled, and the other repositories waited. A run after a dogfood run that pushed out a full run now takes
+   its place: it stays for every repository, up to 30 minutes (`pushedOutFull` in `lib/merge-green.mjs`).
 
 Every rule about what may merge stays: the 10 minutes, all checks, today's main, one at a time.
 
@@ -24,6 +27,8 @@ Every rule about what may merge stays: the 10 minutes, all checks, today's main,
 
 - **Shorten the 10 minutes.** Rejected: checks register one by one after a push, and it is a safety rule.
 - **Let that run stay for every repository.** Rejected: that is what ADR 0015 stopped, 616 minutes in a week.
+- **A second concurrency group for the runs after a dogfood run.** Rejected: two merge runs at once could test two gel pull requests
+  side by side, and each would count the Dependabot limits for itself.
 - **A merge queue.** Still the next step if this is too slow (ADR 0040).
 
 ## Consequences
