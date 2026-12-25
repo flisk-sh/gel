@@ -93,3 +93,14 @@ test("the workflow listens to the jobs the ledger times, by the names they have"
   const text = readFileSync(".github/workflows/ledger.yml", "utf8");
   for (const file of Object.keys(TIMERS)) assert.ok(text.includes(readFileSync(`.github/workflows/${file}`, "utf8").match(/^name: (.+)$/m)[1]), file);
 });
+
+test("the event of the run that took the place may come a little later: nothing was lost", () => {
+  const l = new Ledger(nodeStore(), { act: ["run"] });
+  l.apply(eventsOf(run({ id: 8, status: "completed", conclusion: "cancelled" }))[0], NOW);
+  l.tick(NOW);
+  assert.equal(l.commands("queued").length, 0);
+  l.apply(eventsOf(run({ id: 9, status: "pending" }))[0], NOW + MIN);
+  l.tick(NOW + 5 * MIN);
+  assert.equal(l.get("run:8.1").state, "done");
+  assert.deepEqual([l.commands("queued"), l.audit().filter((a) => /run lost/.test(a.what))], [[], []]);
+});

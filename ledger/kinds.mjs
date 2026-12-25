@@ -7,6 +7,8 @@ export const DAY = 24 * 60 * MIN;
 export const RUN_LIMIT = 40 * MIN;
 /** A run waits in line for one that hangs, and then for the repair of it. */
 export const LINE_LIMIT = 75 * MIN;
+/** The event of the run that took the place comes a little after the one of the run it pushed out. Each is sent by a job of its own. */
+export const LOST_GRACE = 2 * MIN;
 /** A thread shows a sign of life at least this often while its turn runs. */
 export const TURN_LEASE = 20 * MIN;
 /** A run that was started in place of a lost one, and was lost too, this many times: a person looks. */
@@ -38,6 +40,7 @@ export function expire(record) {
     case "timer armed": return { state: "late", cause: "timer late" };
     case "run running": return { state: "running", cause: "run hung" };
     case "run waiting": return { state: "waiting", cause: "run waits too long" };
+    case "run lost": return { state: "lost", cause: "run lost" };
     case "thread working": return { state: "working", cause: "no sign of life" };
     case "thread waiting": return { state: "waiting", cause: "what it waits for did not come" };
     case "check armed": return { state: "late", cause: "check did not fire" };

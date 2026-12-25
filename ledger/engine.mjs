@@ -3,7 +3,7 @@
 //
 // Storage is anything with sql(query, ...values) => rows and tx(fn): a Durable Object in ledger/worker.mjs, Node's SQLite in the tests.
 // Nothing here reads a clock or calls a network. The caller passes `now`, so an evening can be replayed in a test.
-import { DAY, ENDED, LINE_LIMIT, MAX_CHAIN, REPAIRS, RUN_LIMIT, TURN_LEASE, covers, expire, inboxLine, renewAt, wakeText } from "./kinds.mjs";
+import { DAY, ENDED, LINE_LIMIT, LOST_GRACE, MAX_CHAIN, REPAIRS, RUN_LIMIT, TURN_LEASE, covers, expire, inboxLine, renewAt, wakeText } from "./kinds.mjs";
 
 const SCHEMA = [
   `CREATE TABLE IF NOT EXISTS records (id TEXT PRIMARY KEY, kind TEXT NOT NULL, state TEXT NOT NULL, owner TEXT, waits_on TEXT, deadline INTEGER,
@@ -211,7 +211,7 @@ function seeRun(l, e, now) {
   // It did not do its work. Fine if another run that is open does all of it.
   const heir = heirOf(l, id, data);
   if (heir) { l.put(now, { ...r, state: "done" }); l.log(now, id, `${e.conclusion}, ${heir.id} does its work`); return true; }
-  l.trouble(now, { ...r, waits_on: `another run in ${data.slot}` }, "lost", "run lost");
+  l.put(now, { ...r, state: "lost", waits_on: `another run in ${data.slot}`, deadline: now + LOST_GRACE });
   return true;
 }
 
