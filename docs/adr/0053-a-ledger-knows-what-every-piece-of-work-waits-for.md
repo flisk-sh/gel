@@ -21,7 +21,7 @@ minutes would only guess that again each time. It cannot see work that disappear
 Build a small control plane, **the ledger**. It keeps one durable record for each piece of work and acts on events.
 
 ```
- GitHub ──webhook or signed job token──▶ ┌────────────────────────────┐ ──▶ commands ──▶ GitHub (cancel, start, comment)
+ GitHub ───────signed job token────────▶ ┌────────────────────────────┐ ──▶ commands ──▶ GitHub (cancel, start, comment)
  Claude Code ──────────hooks───────────▶ │ ledger: records, deadlines,│ ──▶ wake       ──▶ the thread's pull request
  the owner ───────────answers──────────▶ │ repairs, audit, inbox      │ ──▶ inbox      ──▶ the owner
                                          └────────────────────────────┘
@@ -102,22 +102,28 @@ product needs it; the folder can be lifted out as it is.
 
 **Can a service wake one given thread? Not directly, in a way a service should use.**
 
-- The documented call for services starts a routine. Each call starts a **new** conversation, takes no key against doing it twice, and is limited to 30
-  an hour. It is also marked experimental.
+- A scheduled task can be started by a call from outside, with a token of its own. The [reference](https://platform.claude.com/docs/en/api/claude-code/routines-fire)
+  says: "Each successful request creates a new session. There is no idempotency key." It allows 30 calls an hour for a task, and is marked experimental.
+- A scheduled task can be tied to an existing thread: the [guide](https://code.claude.com/docs/en/routines) says that in a project "a run can continue a
+  thread rather than start a new session". It says this about runs in general. Nowhere does it say that a call from outside does so, and the
+  reference says the opposite. So we do not build on it. One test settles it, and that test needs a token.
+- That token is made by hand, once: the reference says "There is no public API for token management".
 - `claude -p … --cloud <id>` puts a message into an existing conversation, but needs a person's own sign-in on the machine. We do not store that.
 - **What works today:** a thread that watches a pull request wakes when a comment arrives on it, within seconds. We saw it several times that
-  evening. So the ledger wakes a thread with a comment on its pull request. A thread without one goes to the inbox, with a link to the conversation.
+  evening. So the ledger wakes a thread with a comment on its pull request.
+- **For a thread without a pull request** there is a second way, not tried yet: the call starts one short conversation whose only job is to pass the message
+  on to the thread, with the tool conversations have for that. It costs a little of the plan each time. Until then such a thread goes to the inbox, with a link.
 
 ## Where this differs from the first proposal
 
-- **"Timers never discover work" cannot be fully true.** GitHub does not send a [failed webhook](https://docs.github.com/en/webhooks/using-webhooks/handling-failed-webhook-deliveries) again by itself. If the event that says "this exists" is lost, there
+- **"Timers never discover work" cannot be fully true.** A job that reports can fail, and GitHub does not send a [failed webhook](https://docs.github.com/en/webhooks/using-webhooks/handling-failed-webhook-deliveries) again by itself. If the event that says "this exists" is lost, there
   is no record and no deadline. So there are two reads: one when the ledger starts, and one a day that compares the ledger with GitHub.
   The daily one is a test of the intake. Anything it finds is counted as a fault on the status page.
 - **Not every thread gets heartbeats,** for the reason under Records.
 - **One object, not one per record.** The jams are about records that affect each other: a run and the run that pushed it out. In one object that
   is one transaction. The load is thousands of events a day, not millions.
 - **Not every GitHub event.** Check events for some 130 repositories would eat the request limit the whole account shares (100,000 a day,
-  ADR 0019). The ledger takes `workflow_run`, `pull_request` and `deployment_status`, and refuses more than 10,000 requests a day.
+  ADR 0019). The ledger takes what a job reports: runs, pull requests and deploys. It refuses more than 10,000 requests a day.
 
 ## Alternatives
 
@@ -144,16 +150,26 @@ then repaired or put in the inbox, with nobody asking. A sixth test replays a no
 2. The ledger with timers, runs, checks and approvals, the five tests, the inbox and a status page. Built and tested, not deployed.
 3. Deployed, with events from gel's own workflows. They prove who they are with the token GitHub signs for each job, as the trace watch does, so
    there is no key to keep.
-4. Repairs by the ledger itself, events from every repository, and conversations.
+4. Repairs by the ledger itself, pull requests of every repository, and conversations.
 
-## What only the owner can give
+## What it needs, and what already covers it
 
-| Step | What | Without it |
+The owner does not click through settings for this. Each need was checked against what Flisk already runs.
+
+| Need | Covered by | Left for the owner |
 | --- | --- | --- |
-| 3 | A yes to one new free Worker | It runs in tests only |
-| 4 | A yes to the ledger holding a token for gel's Actions | It decides, and gel's own jobs carry out the commands when they next run |
-| 4 | A webhook for the organisation, or on the GEL app | It sees gel only |
-| 4 | One plugin switched on in the Claude account | It sees conversations only through their pull requests |
+| Deploy the Worker | The token gel's site deploys with. The rotator in flisk-sh/secrets makes and renews it, and it may write Workers on flisk.si | A yes |
+| Events from gel | The token GitHub signs for each job, as in the trace watch. No key | Nothing |
+| Pull requests of other repositories | The merge job reads all of them on every run, and reports what it saw. No webhook | Nothing |
+| Start and cancel runs in gel | The GEL app. Every beat of the heartbeat hands the ledger a token that works for one hour and for gel only. The ledger uses it to ask gel for a run of the job that carries out commands | Included in the yes |
+| Wake a thread | A comment on its pull request, by gel's own job | Nothing |
+| See conversations directly | Nothing we have. The account has no plugin, and only its owner can switch one on | One step, and only for this |
+
+- **The token for one hour** is enough because a missed beat is noticed after 25 minutes, while the last token still works. The app's own key never
+  leaves GitHub. The price: this token may write to branches in gel, because the app has no narrower right that can start a job. `main` stays protected.
+- **An organisation webhook** would be faster for other repositories. It needs a right the app does not have, so it waits until the slower way proves too slow.
+
+So step 3 and most of step 4 need one yes. Seeing conversations directly needs one more step, which can come later or never.
 
 ## Consequences
 
@@ -161,4 +177,4 @@ then repaired or put in the inbox, with nobody asking. A sixth test replays a no
 - It is a new service to keep alive, and the rules can be wrong. A wrong rule restarts something that was fine, or fills the inbox. So each kind starts in
   report mode, where it writes down what it would do.
 - The status page is public only for public repositories. Private work is a count there, without names.
-- Until step 4 is approved, a dead timer is noticed at once but repaired only when some job in gel runs.
+- Until conversations are visible, a thread that stops without a pull request is not noticed. That is the largest gap left.
