@@ -1,6 +1,6 @@
-# Red default branches (2026-12-25 20:29 UTC)
+# Red default branches (2026-12-25 21:30 UTC)
 
-52 fixed, 8 still red.
+51 fixed, 9 still red.
 
 ## Fixed
 
@@ -49,7 +49,6 @@
 | flisk-sh/flisk-tools | SonarCloud Code Analysis | 2026-12-20 22:15 | 2026-12-21 12:28 | https://github.com/flisk-sh/flisk-tools/pull/147 |
 | flisk-sh/host | SonarCloud Code Analysis | 2026-12-20 22:15 | 2026-12-21 12:28 | https://github.com/flisk-sh/host/pull/169 |
 | flisk-sh/cogito | SonarCloud Code Analysis | 2026-12-20 22:15 | 2026-12-21 07:28 | https://github.com/flisk-sh/cogito/pull/21 |
-| flisk-sh/videos | SonarCloud Code Analysis | 2026-12-20 22:15 | 2026-12-21 07:28 | https://github.com/flisk-sh/videos/pull/25 |
 | flisk-sh/md2html | Dependabot | 2026-12-21 01:08 | 2026-12-21 07:28 | https://github.com/flisk-sh/md2html/pull/39 |
 | flisk-sh/failedci2claude | SonarCloud Code Analysis | 2026-12-20 22:15 | 2026-12-21 01:08 | https://github.com/flisk-sh/failedci2claude/pull/30 |
 | flisk-sh/flisk-cli-extensions | release | 2026-12-20 22:15 | 2026-12-21 00:40 | https://github.com/flisk-sh/flisk-cli-extensions/pull/13 |
@@ -71,3 +70,4 @@
 | flisk-sh/learn | Trace group c129e58d43ef8de9: learn /api/ask error, 7 events, first 2026-12-24T22:53Z, last 2026-12-25T05:57Z, commit unknown. The error text is in flisk-sh/.github-private, branch trace-notes, trace-notes.json; do not copy it into a public place. | 2026-12-25 01:22 |
 | flisk-sh/website | build | 2026-12-25 19:41 |
 | flisk-sh/flisk-export | publish | 2026-12-25 20:29 |
+| flisk-sh/videos | deploy / Deploy, Test | 2026-12-25 21:30 |
