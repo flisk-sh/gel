@@ -129,6 +129,7 @@ Correction: the 13% for our own jobs is too high. Part of it was another secrets
 | Block by network for the scanner on rented servers (Dec 22, 12:39 UTC) | No scan seen in the first hour. It comes in waves, so not proven |
 | Files for the rest of the connector questions on search | Not possible, see below |
 | No prompts on search, so Claude asks one question less (Dec 25) | Live, full day not measured yet |
+| A block on every port but 80 and 443, both zones (Dec 25, 16:18 UTC, in the dashboard) | Live, full day not measured yet. Scanners reached Workers that way about 2,100 times that day |
 | Form buttons in place of the search links on videos (Dec 23, 22:32 UTC) | No drop in the first 45 minutes: it works through a list of addresses it had already collected (below) |
 | A challenge for the scraper on videos, on what its requests lack (Dec 23, 23:18 UTC, in the dashboard) | Worked at once: `flisk-videos` fell from about 60 runs a minute to 1 to 3. One night is not a full day |
 | The same rule, two days later (Dec 25) | Failed: the scraper now sends what it lacked. About 125 runs a minute got through |
@@ -241,6 +242,26 @@ Five of them answer from files since 14:12 UTC the same day, like citable and se
 - Our own scheduled jobs are a small part now. Most requests of our headless browsers went to `flisk.si/assets/*`, which skips the Worker.
 - The list files work: the five connectors fell from about 180 an hour each to fewer than 10.
 - The issue now also shows requests per hour for each Worker. The totals of the day kept the stopped scraper on top.
+
+### Scanners came in through side ports (Dec 25)
+
+- Cloudflare answers on more ports than 80 and 443, and a Worker's custom domain runs there too: 2053, 2083, 2087, 8080, 8443 and
+  others. From Dec 23 to 25 the two zones got 7,426 such requests, 4,941 of them past the firewall. On Dec 25 it was 2,124 by
+  16:16 UTC.
+- They asked for shop and admin pages with changing iPhone names, mostly from Hong Kong, on `real-package`, `inference`,
+  `run-my-agents`, `diagram`, `library`, `websites` and `ranker`. None came from Claude, our own tools or the owner, and no
+  repository uses such a port.
+- Fix: both zones block every port but 80 and 443. It needs no browser name and no address, so a scanner cannot dress up to pass it.
+- To see them: in `httpRequestsAdaptiveGroups`, filter `clientRequestHTTPHost_like: "%:%"`.
+- Two smaller gates in the same change: one more SEO crawler on the block list of both zones, and the challenge of the videos pages
+  now also covers the compare pages of ranker.flisk.si. The rules as they were are in the dashboard's localStorage key
+  `flisk-waf-backup-1225b`.
+- Checked after saving: five side ports on one host, 8080 on ranker and 8443 on flisk.sh get 403. The home pages of ranker, chat and
+  flisk.sh, an iPhone Safari request, Claude's tool list on four connectors and real Chrome on the compare page work.
+- What bots are now: from 14:15 to 16:16 UTC the account ran 4,795 times. Most of it was Claude's connector calls and our own
+  jobs, uploads and cloud sessions, so more firewall rules cannot save much more. The 17,000 requests from headless Chrome in that time were our own
+  test runners loading files of flisk.si, which run no Worker.
+- A one-minute burst of 395 runs at 15:54 UTC was `curl` from Anthropic's network: a cloud agent session, not a scan.
 
 ### The bursts on flisk.sh were our own audit (Dec 23)
 
