@@ -10,7 +10,7 @@ try {
   if (event === "workflow_run") runs = JSON.parse(execFileSync("gh", ["api", `repos/${process.env.GITHUB_REPOSITORY}/actions/workflows/merge-green.yml/runs?per_page=100`, "--jq", "[.workflow_runs[] | {event, conclusion, created_at}]"], { encoding: "utf8" })); // NOSONAR S4036: the runner's gh, like every GEL workflow
 } catch (e) {
   // no list, no proof that a full run came: this one is full
-  console.error(`cannot read runs (${e.message.split("\n")[0]})`);
+  console.error(`cannot read the merge runs: gh ended with code ${Number(e.status)}`);
 }
 const { wait, waitFor } = mergeStay(event, runs, new Date());
 console.log(`wait=${wait}\nwait_for=${waitFor}`);

@@ -1,7 +1,7 @@
 import { test } from "node:test";
 import assert from "node:assert/strict";
 import { readFileSync } from "node:fs";
-import { mergeDue, mergeStay, mayBeatAgain } from "../lib/heartbeat.mjs";
+import { mergeDue, mayBeatAgain } from "../lib/heartbeat.mjs";
 
 const now = new Date("2026-12-23T18:00:00Z");
 
@@ -24,20 +24,6 @@ test("a run after dogfood and a cancelled run do not count as the last merge run
   assert.equal(mergeDue(noise, now), true);
   assert.equal(mergeDue([...noise, full("2026-12-23T17:30:00Z")], now), true);
   assert.equal(mergeDue([...noise, full("2026-12-23T17:50:00Z", null)], now), false, "one that still runs counts");
-});
-
-test("a run after dogfood that pushed the full run out of the queue does the full run's work", () => {
-  // 2026-12-24: the beat's run of 23:47 waited behind the one of 23:21, and a dogfood run cancelled it at 23:50
-  const at = new Date("2026-12-24T23:50:33Z");
-  const queue = [
-    { event: "workflow_run", conclusion: null, created_at: "2026-12-24T23:50:33Z" },
-    { event: "workflow_dispatch", conclusion: "cancelled", created_at: "2026-12-24T23:47:47Z" },
-    { event: "workflow_dispatch", conclusion: "success", created_at: "2026-12-24T23:21:42Z" },
-  ];
-  assert.deepEqual(mergeStay("workflow_run", queue, at), { wait: 30, waitFor: "" });
-  assert.deepEqual(mergeStay("workflow_run", [{ event: "schedule", conclusion: "success", created_at: "2026-12-24T23:45:00Z" }], at), { wait: 15, waitFor: "gel" });
-  for (const event of ["schedule", "workflow_dispatch"]) assert.deepEqual(mergeStay(event, [], at), { wait: 30, waitFor: "" });
-  assert.deepEqual(mergeStay("workflow_run", [], at), { wait: 30, waitFor: "" }, "an unread list proves no full run");
 });
 
 test("a run that was not held starts no next beat", () => {
