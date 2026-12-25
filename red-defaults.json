@@ -1,20 +1,20 @@
 {
-  "at": "2026-12-25T08:32:46.390Z",
+  "at": "2026-12-25T09:34:49.838Z",
   "red": [
     {
-      "repo": "flisk-sh/browser",
-      "branch": "initial",
-      "private": false,
-      "failing": [
-        "mac (cancelled)"
-      ]
-    },
-    {
-      "repo": "flisk-sh/secrets",
+      "repo": "flisk-sh/homebrew-tap",
       "branch": "main",
       "private": false,
       "failing": [
-        "rotate"
+        "test (macos-latest) (cancelled)"
+      ]
+    },
+    {
+      "repo": "flisk-sh/flisk-cli",
+      "branch": "main",
+      "private": false,
+      "failing": [
+        "PR bot (cancelled)"
       ]
     },
     {
@@ -82,14 +82,6 @@
       "private": false,
       "failing": [
         "notify"
-      ]
-    },
-    {
-      "repo": "flisk-sh/homebrew-tap",
-      "branch": "main",
-      "private": false,
-      "failing": [
-        "test (macos-latest) (cancelled)"
       ]
     }
   ],
@@ -250,7 +242,9 @@
       "since": "2026-12-25T02:24:14.746Z",
       "failing": [
         "rotate"
-      ]
+      ],
+      "fixedAt": "2026-12-25T09:34:49.838Z",
+      "pr": "https://github.com/flisk-sh/secrets/pull/149"
     },
     "flisk-sh/chat": {
       "since": "2026-12-24T19:24:09.746Z",
@@ -304,12 +298,10 @@
       "pr": "https://github.com/flisk-sh/traces/pull/80"
     },
     "flisk-sh/flisk-cli": {
-      "since": "2026-12-24T19:24:09.746Z",
+      "since": "2026-12-25T09:34:49.838Z",
       "failing": [
         "PR bot (cancelled)"
-      ],
-      "fixedAt": "2026-12-24T22:16:16.593Z",
-      "pr": "https://github.com/flisk-sh/flisk-cli/pull/1295"
+      ]
     },
     "flisk-sh/releases": {
       "since": "2026-12-25T00:17:00.304Z",
@@ -429,7 +421,9 @@
       "since": "2026-12-24T22:16:16.593Z",
       "failing": [
         "mac (cancelled)"
-      ]
+      ],
+      "fixedAt": "2026-12-25T09:34:49.838Z",
+      "pr": "https://github.com/flisk-sh/browser/pull/305"
     },
     "flisk-sh/grow": {
       "since": "2026-12-24T19:24:09.746Z",
