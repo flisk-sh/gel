@@ -128,6 +128,7 @@ Correction: the 13% for our own jobs is too high. Part of it was another secrets
 | Form buttons in place of endless links (tools, translate) | Live Dec 22, full day not measured yet |
 | Block by network for the scanner on rented servers (Dec 22, 12:39 UTC) | No scan seen in the first hour. It comes in waves, so not proven |
 | Files for the rest of the connector questions on search | Not possible, see below |
+| No prompts on search, so Claude asks one question less (Dec 25) | Live, full day not measured yet |
 | Form buttons in place of the search links on videos (Dec 23, 22:32 UTC) | No drop in the first 45 minutes: it works through a list of addresses it had already collected (below) |
 | A challenge for the scraper on videos, on what its requests lack (Dec 23, 23:18 UTC, in the dashboard) | Worked at once: `flisk-videos` fell from about 60 runs a minute to 1 to 3. One night is not a full day |
 | The same rule, two days later (Dec 25) | Failed: the scraper now sends what it lacked. About 125 runs a minute got through |
@@ -218,6 +219,29 @@ Five of them answer from files since 14:12 UTC the same day, like citable and se
 - For agents: do not poll a file that is not live yet. A missing file runs the Worker each time. Wait for the deploy run on GitHub,
   then ask once.
 
+### What was left once the scraper stopped (Dec 25, 15:57 UTC)
+
+94,354 requests by 15:57 UTC. The 14:00 hour ran 2,530, the 15:00 hour about 1,900. To last until midnight it had to be about 700.
+
+| Worker | Requests in the 15:00 hour, until 15:57 |
+| --- | --- |
+| `flisk-search` | 370 |
+| `citable` | 274 |
+| `flisk-ranker` | 169 |
+| `flisk-connectors` | 131 |
+| `flisk-videos` | 116 |
+| `analytics` | 116 |
+| `flisk-app-builder-mcp` | 98 |
+| `flisk-apex-headers` | 86 |
+| `fleet` | 56 |
+| the five connectors that got list files at 14:12 | 20 together, from about 900 an hour before |
+
+- **The connectors alone (about 900 an hour) were above the 700 that were left.** They are real users and are not cut. So once a scraper has
+  taken 59,000, stopping our own jobs cannot save the day. It has to be stopped in its first hours.
+- Our own scheduled jobs are a small part now. Most requests of our headless browsers went to `flisk.si/assets/*`, which skips the Worker.
+- The list files work: the five connectors fell from about 180 an hour each to fewer than 10.
+- The issue now also shows requests per hour for each Worker. The totals of the day kept the stopped scraper on top.
+
 ### The bursts on flisk.sh were our own audit (Dec 23)
 
 - `flisk-apex-headers` ran 7,494 times at 00:00 UTC, 2,633 at 01:00, 3,065 at 11:00 and 1,028 at 12:00. A quiet hour is
@@ -239,7 +263,11 @@ Five of them answer from files since 14:12 UTC the same day, like citable and se
 - That client numbers its questions from a random start in each session, and an answer must repeat the number. A file cannot. Claude
   Code uses fixed numbers, so files already answer most of its questions.
 - It asks three things: discover, tools, prompts. If the connector stops offering its two prompts, the third should stop: about 2,300 a
-  day. This removes a feature, so the owner decides. Not decided yet.
+  day. This removes a feature, so the owner decides.
+- **Decided on Dec 25: removed** (flisk-sh/search#141, live since 15:55 UTC). `server/discover` and `initialize` name only `tools`,
+  and `prompts/list` answers "Method not found". The four tools do not change. The saving is not measured over a full day yet:
+  compare `flisk-search` on Dec 26 with the days before.
+- For a new connector: name a list in `capabilities` only if people use it. Claude asks for each one in every session.
 - Search is growing: 6,108 runs by 13:00 UTC, against 4,804 the day before. This growth is use, not bots.
 ### Why the bots come (Dec 22)
 
