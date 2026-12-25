@@ -216,9 +216,12 @@ function cookiesOf(texts) {
     }
   }
   // The shared sign-in (shared/flisk-session) builds its cookie names from a slug, so they stand in no file of the site. The call says them.
-  for (const file of files) for (const m of file.text.matchAll(/^(?!\s*(?:\/\/|\*)).*?(?<!function\s)\bfliskSession\(\s*\{/gm)) {
+  const CALL = "fliskSession(";
+  for (const file of files) for (let i = file.text.indexOf(CALL); i >= 0; i = file.text.indexOf(CALL, i + 1)) {
+    const line = file.text.slice(file.text.lastIndexOf("\n", i) + 1, i), brace = file.text.indexOf("{", i);
+    if (/^\s*(?:\/\/|\*)/.test(line) || /function $/.test(line) || file.text.slice(i + CALL.length, brace).trim()) continue;
     start();
-    const at = m.index + m[0].length, given = Object.fromEntries(split(file.text, at, ",").parts.map((p) => /^(\w+)\s*:\s*([\s\S]+)$/.exec(p)?.slice(1)).filter(Boolean));
+    const at = brace + 1, given = Object.fromEntries(split(file.text, at, ",").parts.map((p) => { const colon = p.indexOf(":"); return [p.slice(0, colon).trim(), p.slice(colon + 1)]; }));
     const [slug] = values(given.slug ?? "", file, at), days = given.days === undefined ? [30] : values(given.days, file, at);
     if (typeof slug !== "string") continue;
     for (const d of days) if (d > 0 && d * 86400 <= CENTURY) add(`__Host-flisk_${slug}`).add(d * 86400);
