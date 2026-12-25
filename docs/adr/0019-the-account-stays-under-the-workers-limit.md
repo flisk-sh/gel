@@ -18,6 +18,8 @@ error 1027 until midnight UTC. The plan stays free.
 | Dec 21 | 136,201 | citable 60,527: a deploy left out the connector list files |
 | Dec 22 | 64,716 | |
 | Dec 23 | about 96,000 | videos 31,900: a scraper. flisk-apex-headers 17,300: mostly our own audit of the live site |
+| Dec 24 | 56,061 | |
+| Dec 25 | 88,612 by 13:50 | videos 58,878: the same kind of scraper, with better headers |
 
 - A normal day is 35,000 to 57,000. The account goes over when one or two Workers jump, not because everything grows.
 - The causes differ: a deploy that dropped files, connector questions that ran a Worker, crawlers walking endless addresses.
@@ -128,6 +130,8 @@ Correction: the 13% for our own jobs is too high. Part of it was another secrets
 | Files for the rest of the connector questions on search | Not possible, see below |
 | Form buttons in place of the search links on videos (Dec 23, 22:32 UTC) | No drop in the first 45 minutes: it works through a list of addresses it had already collected (below) |
 | A challenge for the scraper on videos, on what its requests lack (Dec 23, 23:18 UTC, in the dashboard) | Worked at once: `flisk-videos` fell from about 60 runs a minute to 1 to 3. One night is not a full day |
+| The same rule, two days later (Dec 25) | Failed: the scraper now sends what it lacked. About 125 runs a minute got through |
+| A challenge for how the scraper opens pages on videos (Dec 25, 13:51 UTC, in the dashboard) | Worked at once: `flisk-videos` fell from about 125 runs a minute to between 0 and 6. A full day is not measured yet |
 | GEL finds such links by itself (`crawl-loop`, ADR 0041) | New on Dec 23; no repository fixed by it yet |
 | The icon of flisk.sh skips its Worker (Dec 23) | Live: one run less per page load, about 5,200 on Dec 23 |
 
@@ -177,6 +181,31 @@ Ship and Analytics can ask Flisk Platform for a person's projects ([connectors A
 - The watch issue cannot name a Worker that no public repository names, and `wrangler`'s login cannot read the numbers. They are in
   the dashboard: `workersInvocationsAdaptive` by `scriptName` and hour, then `httpRequestsAdaptiveGroups` for the host, then
   `wrangler tail <worker> --format json` for the addresses and networks.
+
+### The scraper on videos.flisk.si came back (Dec 25)
+
+- `flisk-videos` had 58,878 of the account's 88,612 requests by 13:50 UTC. It grew from 141 runs at 01:00 to about 7,100 an hour
+  from 09:00. On Dec 24 it had 5,222.
+- A live tail of 60 seconds held 91 page requests from it, all with one browser name (Chrome 145 on Windows), from rented proxy
+  networks (Code200, EGIHosting, Ace Data Centers, LeaseWeb and others). Its headers are now complete, so the rule of Dec 23 no
+  longer matched it. A rule on a missing header lasts about two days.
+- It still asks for the old addresses it collected (`/watch?src=`, `/?q=`). Since the videos pages have their content in the path,
+  each of those is a redirect and then the page: two Worker runs for one page.
+- Fix: one more condition in challenge rule 5 of flisk.si, on how it opens pages and not on what it calls itself. It covers only
+  the watch and search pages of videos.flisk.si. What it matches is kept in the dashboard. The rules as they were are in the
+  dashboard's localStorage key `flisk-waf-backup-1225`.
+- Checked after saving: requests shaped like the scraper get the challenge. The home page, a click inside the site, a visit from
+  another site, an iPhone Safari request, plain `curl` and `/api/search` get 200, and real Chrome opens a search page.
+- In the first minute and a half 35 requests from 33 addresses were challenged and none was solved.
+- **The watch worked and nobody acted.** It opened flisk-sh/gel#664 at 05:32 UTC, when the account had used about 17,000. The rule
+  came more than eight hours later, after Cloudflare's own mail.
+
+What was left after the scraper, about 3,500 to 4,000 runs an hour from 11:00 to 13:50 UTC, was not bots:
+
+- `fleet`, up to 850 an hour: a cloud agent session of our own that made pods. It ended by itself.
+- Six connectors without list files: `mail-score`, `eol-check`, `link-preview`, `real-package`, `pin-check` and `flisk-connectors`.
+  Each had 130 to 270 runs an hour. `/mcp-lists/claude-code-discover.json` answers 404 on all six, and no redirect rule names
+  them, so each opening question from Claude runs a Worker. The fix that worked for citable and search is not done here yet.
 
 ### The bursts on flisk.sh were our own audit (Dec 23)
 
