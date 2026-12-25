@@ -1,5 +1,5 @@
 {
-  "at": "2026-12-25T11:22:35.580Z",
+  "at": "2026-12-25T12:23:50.518Z",
   "red": [
     {
       "repo": "flisk-sh/releases",
@@ -10,11 +10,11 @@
       ]
     },
     {
-      "repo": "flisk-sh/homebrew-tap",
+      "repo": "flisk-sh/fliskos",
       "branch": "main",
       "private": false,
       "failing": [
-        "test (macos-latest) (cancelled)"
+        "Mac app (cancelled)"
       ]
     },
     {
@@ -25,15 +25,6 @@
         "Trace group 31aa4aaea2aefede: learn /labs/<n>-salon-build unexpected, 1 events, first 2026-12-24T16:09Z, last 2026-12-24T16:09Z, commit 1fab351. Translate: step translate failed, a learner says. The lab's command is in flisk-sh/learn, content/labs.",
         "Trace group 297ab742c1dd8b2b: translate /api/translate error, 3 events, first 2026-12-24T22:53Z, last 2026-12-24T22:53Z, commit unknown. The error text is in flisk-sh/.github-private, branch trace-notes, trace-notes.json; do not copy it into a public place.",
         "Trace group 42421c7730e385e6: translate /api/translate error, 3 events, first 2026-12-24T22:53Z, last 2026-12-24T22:53Z, commit unknown. The error text is in flisk-sh/.github-private, branch trace-notes, trace-notes.json; do not copy it into a public place."
-      ]
-    },
-    {
-      "repo": "flisk-sh/bot",
-      "branch": "main",
-      "private": false,
-      "failing": [
-        "Trace group a8cac6d7dcb307c8: bot /scheduled error, 373 events, first 2026-12-23T21:44Z, last 2026-12-25T00:46Z, commit unknown. The error text is in flisk-sh/.github-private, branch trace-notes, trace-notes.json; do not copy it into a public place.",
-        "Trace group 86194a73237c8b17: bot /bluesky error, 10 events, first 2026-12-11T08:23Z, last 2026-12-25T06:01Z, commit unknown. The error text is in flisk-sh/.github-private, branch trace-notes, trace-notes.json; do not copy it into a public place."
       ]
     },
     {
@@ -73,9 +64,27 @@
         "Trace group 9032f5875958e390: grow /api/plan error, 1 events, first 2026-12-24T20:25Z, last 2026-12-24T20:25Z, commit unknown. The error text is in flisk-sh/.github-private, branch trace-notes, trace-notes.json; do not copy it into a public place.",
         "Trace group 7cfb30b467bc78ec: grow /api/plan error, 1 events, first 2026-12-24T19:58Z, last 2026-12-24T19:58Z, commit unknown. The error text is in flisk-sh/.github-private, branch trace-notes, trace-notes.json; do not copy it into a public place."
       ]
+    },
+    {
+      "repo": "flisk-sh/bot",
+      "branch": "main",
+      "private": false,
+      "failing": [
+        "Trace group a8cac6d7dcb307c8: bot /scheduled error, 373 events, first 2026-12-23T21:44Z, last 2026-12-25T00:46Z, commit unknown. The error text is in flisk-sh/.github-private, branch trace-notes, trace-notes.json; do not copy it into a public place.",
+        "Trace group 86194a73237c8b17: bot /bluesky error, 10 events, first 2026-12-11T08:23Z, last 2026-12-25T06:01Z, commit unknown. The error text is in flisk-sh/.github-private, branch trace-notes, trace-notes.json; do not copy it into a public place."
+      ]
     }
   ],
-  "waiting": [],
+  "waiting": [
+    {
+      "repo": "flisk-sh/homebrew-tap",
+      "branch": "main",
+      "private": false,
+      "failing": [
+        "test (macos-latest) (cancelled)"
+      ]
+    }
+  ],
   "blocked": [],
   "sonar": [],
   "history": {
@@ -96,12 +105,10 @@
       "pr": "https://github.com/flisk-sh/flisk-ecommerce-example/pull/68"
     },
     "flisk-sh/fliskos": {
-      "since": "2026-12-23T18:41:17.348Z",
+      "since": "2026-12-25T12:23:50.518Z",
       "failing": [
-        "deploy / Deploy"
-      ],
-      "fixedAt": "2026-12-23T22:24:07.335Z",
-      "pr": "https://github.com/flisk-sh/fliskos/pull/264"
+        "Mac app (cancelled)"
+      ]
     },
     "flisk-sh/flisk-service-definitions": {
       "since": "2026-12-20T22:15:43.582Z",
