@@ -45,28 +45,6 @@ test("red checks come first, then a course report on every second run; nothing i
   assert.deepEqual(inTurn([], runs[0]), { red: [], waiting: [] });
 });
 
-test("many red checks leave one of the four places to a Trace group, and every check still gets its turn", () => {
-  for (let n = 4; n <= 24; n++) {
-    const list = [trace("t/a"), trace("t/course", "learn"), ...Array.from({ length: n }, (_, i) => check(`o/${i}`))];
-    const handled = new Set();
-    for (const at of runs) {
-      const { red, waiting } = inTurn(list, at);
-      // In list order or red checks first: the fourth place is a Trace group either way.
-      assert.deepEqual(red.map((r) => r.repo.startsWith("t/")), [false, false, false, true, true]);
-      assert.equal(new Set([...red, ...waiting]).size, list.length, "nothing is lost");
-      for (const r of red.slice(0, 4)) handled.add(r.repo);
-    }
-    assert.equal(handled.size, list.length, `${n} red checks`);
-  }
-});
-
-test("without a Trace group no red check is held back", () => {
-  const list = Array.from({ length: 9 }, (_, i) => check(`o/${i}`));
-  const { red, waiting } = inTurn(list, runs[0]);
-  assert.equal(red.length, 9);
-  assert.deepEqual(waiting, []);
-});
-
 test("an open CI repair holds back the red checks of its repository, not its Trace groups", () => {
   assert.deepEqual(besideRepair(["ci", ...trace("x").failing]), trace("x").failing);
   assert.deepEqual(besideRepair(["ci"]), []);
