@@ -4,7 +4,7 @@ import { mkdtempSync, mkdirSync, writeFileSync, readFileSync, existsSync } from 
 import { tmpdir } from "node:os";
 import { join } from "node:path";
 import { run, collectFacts, factsHash } from "../guards/privacy-page/index.mjs";
-import { render, fixPrivacyPage } from "../lib/fix-privacy-page.mjs";
+import { render, fixPrivacyPage, keepWords } from "../lib/fix-privacy-page.mjs";
 import { walk } from "../lib/fs.mjs";
 import { run as surface } from "../guards/agent-surface/index.mjs";
 import { FIXERS } from "../lib/fixers.mjs";
@@ -102,4 +102,42 @@ test("the repo's PRIVACY.md is not read as a site page by agent-surface (no new 
   const files = walk(root);
   const read = (f) => readFileSync(join(root, f), "utf8");
   assert.deepEqual(surface({ cfg: {}, files, read }).findings.filter((f) => /PRIVACY/.test(f.file)), []);
+});
+
+test("the words a person added stay when the facts change, at this change and at the next (videos#69, bot#101)", () => {
+  const root = repo(JOBS);
+  const page = () => readFileSync(join(root, "PRIVACY.md"), "utf8");
+  const fix = () => fixPrivacyPage(root, scan(root).findings, { repo: "flisk-sh/jobs", date: "2026-12-20" });
+  fix();
+  const generated = page();
+  assert.match(generated, /<!-- gel:wrote [0-9a-f ]+ -->\n$/);
+  const labs = "## Labs\n\nA lab keeps the person's GitHub login and their answers.\n\nThe record of it stays.";
+  const words = ["The person can ask for a copy.", "- `__Host-jobs_sess`: keeps you signed in, for 14 days", "- `agents`: created, id, key_hash, name, owner (the owner is a GitHub login)", "- traces.flisk.si (only the time a call took)"];
+  let edited = generated.replace("## Cookies", `${labs}\n\n## Cookies`).replace("## Signing in\n", `## Signing in\n\n${words[0]}\n`).replace("- `__Host-jobs_sess`: kept for 14 days", words[1]).replace("- `agents`: created, id, key_hash, name, owner", words[2]).replace("- traces.flisk.si", words[3]);
+  writeFileSync(join(root, "PRIVACY.md"), edited);
+  assert.deepEqual(fix().files, []); // the facts are the same: a person's edit alone changes nothing
+  for (const n of ["one", "two"]) {
+    writeFileSync(join(root, `migrations/${n}.sql`), `CREATE TABLE ${n} (id TEXT);\n`);
+    assert.deepEqual(fix().files, ["PRIVACY.md"]);
+    for (const w of [labs, ...words, `- \`${n}\`: id`]) assert.equal(page().split(w).length, 2, w);
+    assert.ok(page().indexOf("## Labs") > page().indexOf("## What is stored") && page().indexOf("## Labs") < page().indexOf("## Cookies"));
+    assert.doesNotMatch(page(), /kept for 14 days/); // the person's words on a cookie replace GEL's line about it
+    assert.equal(scan(root).pass, true);
+  }
+  // a line that GEL wrote goes when its fact is gone
+  writeFileSync(join(root, "migrations/one.sql"), "-- nothing\n");
+  fix();
+  assert.doesNotMatch(page(), /`one`/);
+  assert.equal(page().match(/gel:wrote/g).length, 1);
+});
+
+test("a page from before the list of GEL's lines keeps a person's words too, and GEL's line does not contradict them", () => {
+  const watch = "Your browser keeps one list for this site, under the name `videos:watched` in `localStorage`: the last 50 videos, for 30 days.";
+  const had = `# Privacy\n\n<!-- gel:privacy facts=00000000 -->\n\n## What is stored\n\nGEL found no database tables or bindings in the code it can read (SQL files, \`CREATE TABLE\` statements). What the app keeps is unread.\n\n${watch}\n\n## Cookies\n\nThe app sets this cookie:\n\n- \`old\`: kept for 7 days\n\nLast generated: 2026-12-01\n`;
+  const facts = { tables: {}, cookies: [], lifetimes: {}, thirdParty: [], scripts: [], signIn: null, publicText: [] };
+  const next = (localStorage) => keepWords(had, render({ ...facts, browserStorage: { localStorage, sessionStorage: [], indexedDB: [] } }, { repo: "flisk-sh/videos", date: "2026-12-20" }));
+  const one = next(["videos:watched"]);
+  assert.ok(one.includes(watch) && !one.includes("until cleared") && !one.includes("`old`") && !one.includes("2026-12-01"));
+  assert.match(next(["videos:volume", "videos:watched"]), /until cleared\): `videos:volume`\./);
+  assert.equal(keepWords(render(facts, { date: "2026-12-19" }), render(facts, { date: "2026-12-20" })), render(facts, { date: "2026-12-20" })); // nothing of a person: GEL's page as it is
 });

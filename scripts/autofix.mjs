@@ -10,6 +10,7 @@
 import { changesRequested } from "../lib/reviews.mjs";
 import { declaredMcpRepos } from "../lib/nightly-coverage.mjs";
 import { biomeRuns } from "../lib/fix-format.mjs";
+import { blobAt, stageFix } from "../lib/fix-commit.mjs";
 import { execFileSync } from "node:child_process";
 import { appendFileSync, mkdtempSync, readFileSync } from "node:fs";
 import { tmpdir } from "node:os";
@@ -26,7 +27,7 @@ import { dockerLeaveOut } from "../lib/fix-codescan.mjs";
 import { keepProvenInstalls } from "../lib/docker-install.mjs";
 import { alertRepos } from "../lib/alert-repos.mjs";
 import { reposWithoutLogs } from "../lib/fix-worker-logs.mjs";
-import { FIXERS, FIXER_NAMES, ALERT_RULES, isFixer, mcpNotSelfMerging } from "../lib/fixers.mjs";
+import { FIXERS, FIXER_NAMES, ALERT_RULES, isFixer, mcpNotSelfMerging, waitsOn } from "../lib/fixers.mjs";
 import { CO_AUTHOR } from "../lib/credit.mjs";
 
 // a file in the cloned repo as JSON, or null when it is missing or not JSON
@@ -275,13 +276,13 @@ for (const repo of repos) {
       try { sh("npx", ["--yes", "--ignore-scripts", `@biomejs/biome@${run.version}`, "format", "--write", ...run.files], { cwd: run.cwd, env: { PATH: process.env.PATH, HOME: process.env.HOME } }); }
       catch (e) { log(`  biome format failed: ${firstLine(e)}`); }
     }
-    g("add", "--", ...report.files);
+    stageFix(g, dir, report.files);
     g("-c", "user.name=GEL autofix", "-c", "user.email=noreply@flisk.sh", "commit", "-q", "-s", "--trailer", CO_AUTHOR, "-m",
       `${title}\n\nOpened by the GEL autofix (flisk-sh/gel scripts/autofix.mjs). The ${FIXER}\nguard went from ${b} to ${a} findings and no other guard rose.`);
     // the same files as the red PR already has: pushing again would only rerun the same red checks, so say it is stuck
     if (rebuild) {
       g("fetch", "-q", "--depth", "2", "origin", BRANCH);
-      const sameFiles = report.files.every((f) => g("rev-parse", `HEAD:${f}`) === g("rev-parse", `FETCH_HEAD:${f}`));
+      const sameFiles = report.files.every((f) => blobAt(g, "HEAD", f) === blobAt(g, "FETCH_HEAD", f));
       // after a change request only a different change is worth a second review: a moved default branch is not
       const had = views.get(repo)?.files?.map((x) => x.path) ?? [];
       if (redo && sameFiles && had.length === report.files.length) { log(`- ${repo}: ${existing} was rejected and today's rules give the same files`); alarm(repo, [`${existing} has a change request that today's rules do not answer`]); continue; }
@@ -309,16 +310,17 @@ for (const repo of repos) {
     const body = CODESCAN[FIXER] ? codescanBody : FIXER === "workflow-job-permissions" ? permBody : FIXER === "workflow-checkout-safety" ? checkoutBody : FIXER === "mcp-server" ? mcpBody : FIXER === "privacy-page" ? privBody : FIXER === "directory-policy" ? dirBody : FIXER === "crawl-trap" ? crawlBody : FIXER === "sonar-patterns" ? `${what}\n\n| guard | before | after |\n|---|---|---|\n${Object.keys(report.before).map((k) => `| ${k} | ${report.before[k]} | ${report.after[k]} |`).join("\n")}\n\nThe guards decided this is better; nothing here was judged by a model. Check the sort calls: a compare function keeps string order, but an array of numbers now sorts as numbers.${unresolved}\n\nOpened by the [GEL autofix](https://github.com/flisk-sh/gel/blob/main/scripts/autofix.mjs).` : `Pins ${report.pinned} GitHub Actions to the commit their tag points at today, with the tag kept as a comment, so a moved tag cannot change what runs.\n\n| guard | before | after |\n|---|---|---|\n${Object.keys(report.before).map((k) => `| ${k} | ${report.before[k]} | ${report.after[k]} |`).join("\n")}\n\nOnly the lines the pinned-actions guard reported were edited. The guards decided this is better; nothing here was judged by a model.${unresolved}\n\nOpened by the [GEL autofix](https://github.com/flisk-sh/gel/blob/main/scripts/autofix.mjs).`;
     const counted = dropped ? `\n\nThe "after" counts were taken before the ${dropped} file(s) that did not build were put back, whole or in part.` : "";
     const ready = FIXER === "mcp-server" || FIXER === "privacy-page" ? "" : `\n\n${readinessLines("mechanical fix by GEL", `GEL ran the guards before and after: \`${FIXER}\` went from ${b} to ${a} findings and no other guard rose.`)}`;
-    const full = `${body}${counted}${ready}${selfMergeBlock ? `\n\n**A person merges this:** ${selfMergeBlock}. Declare the URL in \`docs/gel.json\` and commit \`gel mcp-probe --url <url> --write docs/bench/mcp-probe.json\` to let GEL merge its MCP fixes here.` : ""}`;
+    const waits = waitsOn(FIXER, repo);
+    const full = `${body}${counted}${ready}${selfMergeBlock ? `\n\n**A person merges this:** ${selfMergeBlock}. Declare the URL in \`docs/gel.json\` and commit \`gel mcp-probe --url <url> --write docs/bench/mcp-probe.json\` to let GEL merge its MCP fixes here.` : ""}${waits ? `\n\n${PERSON} it is a draft until the owner says yes.\n\nWaits for: ${waits}` : ""}`;
     // a rebuilt PR gets today's body too: an old "A person merges this" line would hold it for ever
-    const url = rebuild ? existing : sh("gh", ["pr", "create", "-R", repo, "--head", BRANCH, "--title", title, "--body", full]).trim();
+    const url = rebuild ? existing : sh("gh", ["pr", "create", "-R", repo, "--head", BRANCH, "--title", title, "--body", full, ...(waits ? ["--draft"] : [])]).trim();
     if (rebuild) sh("gh", ["api", "-X", "PATCH", `repos/${repo}/pulls/${url.split("/").pop()}`, "-f", `title=${title}`, "-f", `body=${full}`]);
     log(`- ${repo}: ${rebuild ? "rebuilt" : "opened"} ${url} (${b} -> ${a})`);
     if (redo) log(`  ${askAgain((a) => sh("gh", a), repo, url, views.get(repo))}`);
     // Without auto-merge a PR waits for a person and counts against the --wip cap forever: three of them stop the loop.
     // A robots.txt change decides what search and AI crawlers may read: a person merges it, so no auto-merge for crawl-trap.
     // An MCP fix merges itself only where GEL can probe the live server afterwards and revert it (lib/fixers.mjs).
-    const why = !FIXERS[FIXER].autoMerge ? (FIXER === "crawl-trap" ? "it changes crawler policy" : "this fixer does not merge its own pull requests") : selfMergeBlock;
+    const why = !FIXERS[FIXER].autoMerge ? (FIXER === "crawl-trap" ? "it changes crawler policy" : "this fixer does not merge its own pull requests") : waits ? `a draft that waits for ${waits}` : selfMergeBlock;
     // the merge job lands the others, so this run goes on to the next repository (docs/adr/0038)
     const result = why ? null : LANDED_FIXERS.includes(FIXER) ? "the merge job lands it once every check is green" : mergeWhenGreen(url);
     log(`  ${why ? `left for a person (${why})` : `merge: ${result}`}`);
