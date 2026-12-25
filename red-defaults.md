@@ -1,6 +1,6 @@
-# Red default branches (2026-12-25 07:22 UTC)
+# Red default branches (2026-12-25 08:32 UTC)
 
-48 fixed, 10 still red.
+47 fixed, 11 still red.
 
 ## Fixed
 
@@ -29,7 +29,6 @@
 | flisk-sh/account | test, deploy / Deploy | 2026-12-23 19:30 | 2026-12-23 22:24 | https://github.com/flisk-sh/account/pull/36 |
 | flisk-sh/flisk-labs | build | 2026-12-23 20:23 | 2026-12-23 22:24 | https://github.com/flisk-sh/flisk-labs/pull/112 |
 | flisk-sh/traces | gel / GEL guards | 2026-12-23 19:30 | 2026-12-23 21:23 | https://github.com/flisk-sh/traces/pull/80 |
-| flisk-sh/homebrew-tap | test (macos-latest) (cancelled) | 2026-12-23 18:41 | 2026-12-23 20:23 | https://github.com/flisk-sh/homebrew-tap/pull/11 |
 | flisk-sh/flisk-auth-queue-email-example | Dependabot | 2026-12-23 00:32 | 2026-12-23 20:23 | https://github.com/flisk-sh/flisk-auth-queue-email-example/pull/23 |
 | flisk-sh/website | deploy / Deploy | 2026-12-23 14:44 | 2026-12-23 16:03 | https://github.com/flisk-sh/website/pull/376 |
 | flisk-sh/founder | deploy / Deploy, check | 2026-12-23 13:23 | 2026-12-23 14:44 | https://github.com/flisk-sh/founder/pull/202 |
@@ -69,3 +68,4 @@
 | flisk-sh/releases | notify | 2026-12-25 00:17 |
 | flisk-sh/learn | Trace group c129e58d43ef8de9: learn /api/ask error, 5 events, first 2026-12-24T22:53Z, last 2026-12-25T00:46Z, commit unknown. The error text is in flisk-sh/.github-private, branch trace-notes, trace-notes.json; do not copy it into a public place. | 2026-12-25 01:22 |
 | flisk-sh/secrets | rotate | 2026-12-25 02:24 |
+| flisk-sh/homebrew-tap | test (macos-latest) (cancelled) | 2026-12-25 08:32 |
