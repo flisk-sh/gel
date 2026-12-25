@@ -19,6 +19,8 @@ fix them all at once and to stop it happening again.
 4. **A bare page says why**: `gel:no-site-chrome <reason>`. Pages that are someone else's (a visitor's site, a published page), frames,
    redirects and pages that promise no scripts stay bare; the producer writes the reason for the ones known today. It also leaves
    the Content-Security-Policy of a file that carries the reason as it is.
+5. **Flisk Platform is the one site without the bar** (added 2026-12-25). Its own menu does the bar's work, and the bar of every other site
+   leads there (flisk-sh/platform ADR 0017, flisk-sh/flisk.si ADR 0004). Its `index.html` carries the reason, as in point 4.
 
 ## Alternatives
 
