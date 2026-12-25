@@ -1,4 +1,4 @@
-# Open issues (2026-12-25 10:06 UTC)
+# Open issues (2026-12-25 10:45 UTC)
 
 1113 open issues in 102 repositories; 381 are in the queues below (at most 20 each).
 
