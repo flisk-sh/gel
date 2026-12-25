@@ -1,0 +1,19 @@
+name = "gel-ledger"
+main = "worker.mjs"
+compatibility_date = "2026-11-01"
+routes = [{ pattern = "ledger.flisk.si", custom_domain = true }]
+
+[observability]
+enabled = true
+
+[vars]
+# the kinds whose repairs are carried out, comma separated. Empty: the ledger only writes down what it would do.
+ACT = ""
+
+[[durable_objects.bindings]]
+name = "LEDGER"
+class_name = "LedgerObject"
+
+[[migrations]]
+tag = "v1"
+new_sqlite_classes = ["LedgerObject"]

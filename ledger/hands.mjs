@@ -1,0 +1,78 @@
+// Carries out the ledger's commands on GitHub. It looks before it acts, because an event can be late or lost: a command that no longer
+// makes sense ends as "not needed". What it saw goes back as events, so the ledger learns the truth either way (docs/adr/0053).
+// It can cancel a run, start a workflow and write one comment. It cannot merge, approve, delete or change a setting.
+export const FOOTER = "\n\n---\n_Written by the [ledger](https://github.com/flisk-sh/gel/blob/main/docs/adr/0053-a-ledger-knows-what-every-piece-of-work-waits-for.md), because this work had stopped._";
+
+/** github(method, path, body) => parsed JSON or null. Throws an Error with `status` when GitHub refuses. */
+export const githubClient = ({ token, base = "https://api.github.com", fetcher = fetch }) => async (method, path, body) => {
+  const res = await fetcher(`${base}/${path}`, {
+    method, signal: AbortSignal.timeout(30_000), redirect: "error",
+    headers: { authorization: `Bearer ${token}`, accept: "application/vnd.github+json", "x-github-api-version": "2022-11-28", "user-agent": "flisk-sh-gel-ledger", ...(body ? { "content-type": "application/json" } : {}) },
+    body: body && JSON.stringify(body),
+  });
+  if (!res.ok) throw Object.assign(new Error(`GitHub ${method} ${path.split("?")[0]} answered ${res.status}`), { status: res.status });
+  const text = await res.text();
+  return text ? JSON.parse(text) : null;
+};
+
+/** GitHub's many words for a run that has not started. */
+export const status = (r) => (r.status === "completed" ? "completed" : r.status === "in_progress" ? "running" : "waiting");
+/**
+ * A run as the ledger's event. `at` is when it got its slot, or got in line. jobStart: the run's own times do not tell that.
+ * A run after another workflow does less than a full one only where `partial` says so.
+ */
+export function runEvent(r, { jobStart, partial = false, limit } = {}) {
+  const s = status(r);
+  return {
+    id: `run ${r.id} ${r.run_attempt ?? 1} ${s}${r.conclusion ? ` ${r.conclusion}` : ""}`, type: "run.seen",
+    run: `${r.id}.${r.run_attempt ?? 1}`, repo: r.repository.full_name, workflow: r.path.split("/").pop().split("@")[0], name: r.name, status: s, conclusion: r.conclusion ?? undefined,
+    scope: partial ? r.event : "full", limit, url: r.html_url, public: r.repository.private === false,
+    at: Date.parse(s === "running" ? jobStart ?? r.run_started_at ?? r.created_at : s === "waiting" ? r.created_at : r.updated_at),
+  };
+}
+
+const NAME = /^[\w.-]+\/[\w.-]+$/, FILE = /^[\w.-]+\.ya?ml$/;
+
+/** One command. Returns { state, result, events }. */
+export async function carryOut({ action, args }, github) {
+  const seen = [];
+  const done = (state, result) => ({ state, result, events: seen });
+  const look = async () => {
+    const r = await github("GET", `repos/${args.repo}/actions/runs/${Number(String(args.run).split(".")[0])}`);
+    seen.push(runEvent(r));
+    return r;
+  };
+  try {
+    if (action !== "wake" && !NAME.test(args.repo ?? "")) return done("failed", "no repository is named");
+    switch (action) {
+      case "look": { const r = await look(); return done("done", `it is ${r.status}`); }
+      case "cancel":
+      case "force-cancel": {
+        const r = await look();
+        if (r.status !== "in_progress") return done("not needed", `it is ${r.status}`);
+        await github("POST", `repos/${args.repo}/actions/runs/${r.id}/${action}`);
+        return done("done");
+      }
+      case "start": {
+        if (!FILE.test(args.workflow ?? "")) return done("failed", "no workflow is named");
+        const w = await github("GET", `repos/${args.repo}/actions/workflows/${args.workflow}`);
+        if (w.state !== "active") return done("failed", `${args.workflow} is turned off`);
+        const { workflow_runs: runs } = await github("GET", `repos/${args.repo}/actions/workflows/${args.workflow}/runs?per_page=20`);
+        // a run somebody started by hand or a timer started does all the work; one after another workflow may not
+        const other = runs.find((r) => r.status !== "completed" && r.event !== "workflow_run" && String(r.id) !== String(args.run).split(".")[0]);
+        if (other) { seen.push(runEvent(other)); return done("not needed", `run ${other.id} is ${other.status}`); }
+        const { default_branch: ref } = await github("GET", `repos/${args.repo}`);
+        await github("POST", `repos/${args.repo}/actions/workflows/${args.workflow}/dispatches`, { ref, ...(args.inputs ? { inputs: args.inputs } : {}) });
+        return done("done");
+      }
+      case "wake": {
+        if (!NAME.test(args.repo ?? "") || !Number.isSafeInteger(args.pr)) return done("failed", "the thread watches no pull request, so nothing can wake it");
+        const pr = await github("GET", `repos/${args.repo}/pulls/${args.pr}`);
+        if (pr.state !== "open") return done("failed", `its pull request is ${pr.merged_at ? "merged" : "closed"}`);
+        await github("POST", `repos/${args.repo}/issues/${args.pr}/comments`, { body: args.text + FOOTER });
+        return done("done");
+      }
+      default: return done("failed", "an action these hands do not know");
+    }
+  } catch (e) { return done("failed", e.message); }
+}

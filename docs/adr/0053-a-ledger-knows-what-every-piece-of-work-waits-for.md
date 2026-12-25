@@ -61,8 +61,11 @@ Each cause has one list of repairs, tried in order, and each one is safe to repe
 | --- | --- | --- |
 | Timer late | Start it again | Inbox |
 | Run holds the slot too long | Cancel, then force cancel | Inbox |
-| Run lost in line | Start a full run | Inbox |
+| Run waits in line too long | Look at it again: an event was probably lost | Inbox |
+| Run lost in line | Start a full run. Lost three times in a row: stop | Inbox |
 | Thread's turn has no sign of life | Wake it | Inbox |
+| Thread stopped with nothing to wait for, or what it waited for did not come | Wake it | Inbox |
+| Scheduled check did not run | Wake its thread | Inbox |
 | Conversation moved | Wake it at its new place, with the list of checks to make again | Inbox |
 | Approval link about to expire | Ask the thread for a new link | Inbox, marked expired, with where to make a new one |
 
@@ -70,7 +73,8 @@ Each cause has one list of repairs, tried in order, and each one is safe to repe
 - **It looks again before it acts.** A command carries what must still be true ("this run is still in progress"). If it is not, the
   command ends as `not needed`. So a missed event costs one read, not a wrong action.
 - **Done means the event came, not that the call succeeded.** A start that GitHub accepted but never ran expires like anything else.
-- Backoff doubles from 2 minutes. After the last attempt the record goes to the dead-letter list, which is a line in the inbox.
+- Backoff doubles from 2 minutes. After the last attempt the record goes to the dead-letter list, which is a line in the inbox. The repairs
+  start again a day later, so nothing is given up for ever.
 - No repair merges, approves, deletes or bypasses a rule. The merge job keeps every rule it has.
 
 ### Waiting for the owner is a state
@@ -147,8 +151,9 @@ then repaired or put in the inbox, with nobody asking. A sixth test replays a no
 ## Steps
 
 1. The watch on the merge job (ADR 0052). It needs nothing new and stays as the ledger's backup.
-2. The ledger with timers, runs, checks and approvals, the five tests, the inbox and a status page. Built and tested, not deployed.
-3. Deployed, with events from gel's own workflows. They prove who they are with the token GitHub signs for each job, as the trace watch does, so
+2. The ledger with timers, runs, checks and approvals, the five tests, the inbox and a status page. In `ledger/` (`tests/ledger.test.mjs`). Pull requests and deploys
+   come with step 4. Tried on Cloudflare's local runtime: a deadline that passed while the Worker was stopped was handled after the restart.
+3. Deployed in report mode, with events from gel's own workflows. They prove who they are with the token GitHub signs for each job, as the trace watch does, so
    there is no key to keep.
 4. Repairs by the ledger itself, pull requests of every repository, and conversations.
 

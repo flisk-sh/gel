@@ -1,0 +1,258 @@
+// The ledger: one durable record for each piece of work, with what it waits for and until when (docs/adr/0053). Events change records.
+// The only timer is the earliest deadline: next() says when, tick() handles it. The rules for each kind are in ledger/kinds.mjs.
+//
+// Storage is anything with sql(query, ...values) => rows and tx(fn): a Durable Object in ledger/worker.mjs, Node's SQLite in the tests.
+// Nothing here reads a clock or calls a network. The caller passes `now`, so an evening can be replayed in a test.
+import { DAY, ENDED, LINE_LIMIT, MAX_CHAIN, REPAIRS, RUN_LIMIT, TURN_LEASE, covers, expire, inboxLine, renewAt, wakeText } from "./kinds.mjs";
+
+const SCHEMA = [
+  `CREATE TABLE IF NOT EXISTS records (id TEXT PRIMARY KEY, kind TEXT NOT NULL, state TEXT NOT NULL, owner TEXT, waits_on TEXT, deadline INTEGER,
+    cause TEXT, attempt INTEGER NOT NULL DEFAULT 0, public INTEGER NOT NULL DEFAULT 0, data TEXT NOT NULL, version INTEGER NOT NULL, since INTEGER NOT NULL)`,
+  "CREATE INDEX IF NOT EXISTS records_deadline ON records (deadline)",
+  "CREATE TABLE IF NOT EXISTS events (id TEXT PRIMARY KEY, at INTEGER NOT NULL)",
+  "CREATE TABLE IF NOT EXISTS audit (n INTEGER PRIMARY KEY AUTOINCREMENT, at INTEGER NOT NULL, record TEXT, what TEXT NOT NULL)",
+  `CREATE TABLE IF NOT EXISTS commands (key TEXT PRIMARY KEY, record TEXT NOT NULL, action TEXT NOT NULL, args TEXT NOT NULL, state TEXT NOT NULL,
+    at INTEGER NOT NULL, lease INTEGER, result TEXT)`,
+  "CREATE TABLE IF NOT EXISTS inbox (record TEXT PRIMARY KEY, at INTEGER NOT NULL, line TEXT NOT NULL)",
+  "CREATE TABLE IF NOT EXISTS meta (key TEXT PRIMARY KEY, value TEXT NOT NULL)",
+];
+/** Whoever takes a command reports back within this time, or somebody else may take it. */
+export const COMMAND_LEASE = 5 * 60_000;
+/** Ended records, old events and old audit lines are kept this long. */
+export const KEEP = 90 * DAY;
+const ORDER = { waiting: 0, running: 1, completed: 2 };
+
+export class Ledger {
+  /** act: the kinds whose repairs are carried out. For the others the ledger only writes down what it would do. */
+  constructor(store, { act = [] } = {}) {
+    this.sql = store.sql;
+    this.tx = store.tx;
+    this.act = new Set(act);
+    for (const q of SCHEMA) this.sql(q);
+  }
+
+  // ---- reading ----
+  row = (r) => r && { ...r, public: !!r.public, data: JSON.parse(r.data) };
+  get(id) { return this.row(this.sql("SELECT * FROM records WHERE id = ?", id ?? null)[0]); }
+  where(clause, ...values) { return this.sql(`SELECT * FROM records WHERE ${clause}`, ...values).map(this.row); }
+  meta(key) { return this.sql("SELECT value FROM meta WHERE key = ?", key)[0]?.value ?? null; }
+  inbox() { return this.sql("SELECT i.record, i.at, i.line, r.public FROM inbox i JOIN records r ON r.id = i.record ORDER BY i.at").map((x) => ({ record: x.record, at: x.at, public: !!x.public, ...JSON.parse(x.line) })); }
+  audit(record) { return record ? this.sql("SELECT at, record, what FROM audit WHERE record = ? ORDER BY n", record) : this.sql("SELECT at, record, what FROM audit ORDER BY n"); }
+  commands(state) { return this.sql("SELECT * FROM commands WHERE state = ? ORDER BY at, rowid", state).map((c) => ({ ...c, args: JSON.parse(c.args) })); }
+
+  /** When to look next: the earliest deadline, or the end of a lease on a command. Null when nothing is open. */
+  next() {
+    const a = this.sql("SELECT MIN(deadline) AS t FROM records")[0].t, b = this.sql("SELECT MIN(lease) AS t FROM commands WHERE state = 'taken'")[0].t;
+    return a === null ? b : b === null ? a : Math.min(a, b);
+  }
+
+  // ---- writing ----
+  setMeta(key, value) { this.sql("INSERT INTO meta (key, value) VALUES (?, ?) ON CONFLICT (key) DO UPDATE SET value = excluded.value", key, String(value)); }
+  count(key) { this.setMeta(key, Number(this.meta(key) ?? 0) + 1); }
+  log(now, record, what) { this.sql("INSERT INTO audit (at, record, what) VALUES (?, ?, ?)", now, record, what); }
+
+  /** The one way a record changes. A state that is not over needs a deadline, or the change is refused. */
+  put(now, r) {
+    if (!ENDED.has(r.state) && !Number.isFinite(r.deadline)) throw new Error(`${r.id}: a ${r.kind} that is ${r.state} needs a deadline`);
+    const old = this.get(r.id);
+    const deadline = ENDED.has(r.state) ? null : Math.round(r.deadline);
+    const since = old && old.state === r.state && old.cause === (r.cause ?? null) ? old.since : now;
+    this.sql(`INSERT INTO records (id, kind, state, owner, waits_on, deadline, cause, attempt, public, data, version, since) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, 1, ?)
+      ON CONFLICT (id) DO UPDATE SET state = excluded.state, owner = excluded.owner, waits_on = excluded.waits_on, deadline = excluded.deadline, cause = excluded.cause,
+      attempt = excluded.attempt, public = excluded.public, data = excluded.data, since = excluded.since, version = version + 1`,
+    r.id, r.kind, r.state, r.owner ?? null, r.waits_on ?? null, deadline, r.cause ?? null, r.attempt ?? 0, r.public ? 1 : 0, JSON.stringify(r.data ?? {}), since);
+    if (!old || old.state !== r.state) this.log(now, r.id, old ? `${old.state} -> ${r.state}` : `new, ${r.state}`);
+    // healthy again: whatever was wrong is over, and so are the commands nobody carried out yet
+    if (old?.cause && !r.cause) {
+      this.log(now, r.id, `over: ${old.cause}`);
+      this.sql("UPDATE commands SET state = 'not needed', result = 'the record is healthy again' WHERE record = ? AND state = 'queued'", r.id);
+    }
+    if (!r.cause || ENDED.has(r.state)) this.sql("DELETE FROM inbox WHERE record = ?", r.id);
+    return this.get(r.id);
+  }
+
+  toInbox(now, record) {
+    this.sql("INSERT INTO inbox (record, at, line) VALUES (?, ?, ?) ON CONFLICT (record) DO UPDATE SET line = excluded.line", record.id, now, JSON.stringify(inboxLine(record)));
+  }
+
+  /** The next repair of a record that is in trouble, or the inbox when there is none left. */
+  repair(now, record) {
+    const plan = REPAIRS[record.cause];
+    if (!this.act.has(record.kind)) {
+      this.log(now, record.id, `report only: ${record.cause}, would ${plan.steps[0]}`);
+      return this.put(now, { ...record, deadline: now + DAY });
+    }
+    const tired = record.kind === "run" && (record.data.chain ?? 0) >= MAX_CHAIN;
+    const expired = record.kind === "approval" && now >= record.data.expires;
+    const nobody = plan.steps[0] === "wake" && !record.owner;
+    if (record.attempt >= plan.steps.length || tired || expired || nobody) {
+      // the dead-letter list is the inbox. Nothing is given up for ever: the repairs start again a day later.
+      const again = record.kind === "approval" && !expired ? Math.min(record.data.expires, now + DAY) : now + DAY;
+      const r = this.put(now, { ...record, state: expired ? "expired" : record.state, attempt: 0, deadline: again });
+      this.log(now, r.id, `to the inbox: ${r.cause}`);
+      this.toInbox(now, r);
+      return r;
+    }
+    const action = plan.steps[record.attempt];
+    // records with the same trouble and the same owner share one message
+    const shared = action === "wake" ? this.where("cause = ? AND owner = ? AND attempt = ?", record.cause, record.owner, record.attempt) : [record];
+    const key = action === "wake" ? `wake ${record.owner} ${record.cause} ${Math.min(...shared.map((r) => r.since))} ${record.attempt}` : `${action} ${record.id} ${record.cause} ${record.since} ${record.attempt}`;
+    const args = action === "wake" ? { thread: record.owner, ...(this.get(record.owner)?.data.wake ?? {}), text: wakeText(shared) }
+      : { repo: record.data.repo, workflow: record.data.workflow, run: record.data.run, limit: record.data.limit, inputs: record.data.inputs };
+    const known = this.sql("SELECT 1 FROM commands WHERE key = ?", key).length > 0;
+    if (!known) {
+      this.sql("INSERT INTO commands (key, record, action, args, state, at) VALUES (?, ?, ?, ?, 'queued', ?)", key, record.id, action, JSON.stringify(args), now);
+      this.log(now, record.id, `${record.cause}: ${action}`);
+    }
+    let deadline = now + plan.first * 2 ** record.attempt;
+    if (record.kind === "approval") deadline = Math.min(deadline, record.data.expires);
+    return this.put(now, { ...record, attempt: record.attempt + 1, deadline });
+  }
+
+  /** A record is in trouble: note why, and start the first repair now. */
+  trouble(now, record, state, cause) { return this.repair(now, this.put(now, { ...record, state, cause, attempt: 0, deadline: now })); }
+
+  /** The alarm. Handles what is due, earliest first, and nothing else. */
+  tick(now) {
+    this.tx(() => {
+      this.sql("UPDATE commands SET state = 'queued', lease = NULL WHERE state = 'taken' AND lease <= ?", now);
+      for (const { id } of this.sql("SELECT id FROM records WHERE deadline <= ? ORDER BY deadline, id", now)) {
+        const r = this.get(id);
+        if (r.deadline === null || r.deadline > now) continue; // an earlier one in this round changed it
+        if (r.cause) this.repair(now, r);
+        else { const { state, cause } = expire(r); this.trouble(now, r, state, cause); }
+      }
+      this.sql("DELETE FROM events WHERE at < ?", now - KEEP);
+      this.sql("DELETE FROM audit WHERE at < ?", now - KEEP);
+      this.sql("DELETE FROM commands WHERE at < ? AND state NOT IN ('queued', 'taken')", now - KEEP);
+      this.sql("DELETE FROM records WHERE deadline IS NULL AND since < ?", now - KEEP);
+    });
+    return this.next();
+  }
+
+  /** Take in one event. The same id twice counts once. Returns false when it was known. */
+  apply(event, now) {
+    if (typeof event?.id !== "string" || !event.id || !Object.hasOwn(ON, event.type)) throw new Error(`not an event: ${String(event?.type)}`);
+    return this.tx(() => {
+      if (this.sql("SELECT 1 FROM events WHERE id = ?", event.id).length) return false;
+      this.sql("INSERT INTO events (id, at) VALUES (?, ?)", event.id, now);
+      // a clock that runs ahead must not push a deadline into the future
+      ON[event.type].call(this, { ...event, at: Math.min(event.at ?? now, now) }, now);
+      this.setMeta("last_event", now);
+      return true;
+    });
+  }
+
+  // ---- commands ----
+  /** Hand out what is queued. Whoever takes it reports within COMMAND_LEASE. */
+  take(now, max = 20) {
+    return this.tx(() => this.commands("queued").slice(0, max).map((c) => {
+      this.sql("UPDATE commands SET state = 'taken', lease = ? WHERE key = ?", now + COMMAND_LEASE, c.key);
+      return { key: c.key, action: c.action, args: c.args };
+    }));
+  }
+
+  /** state: done, not needed or failed. What the hands saw when they looked comes as events, not here. */
+  report(now, { key, state, result }) {
+    if (!["done", "not needed", "failed"].includes(state)) throw new Error("not a command state");
+    this.tx(() => {
+      const c = this.sql("SELECT record, action FROM commands WHERE key = ? AND state = 'taken'", key)[0];
+      if (!c) return;
+      this.sql("UPDATE commands SET state = ?, result = ?, lease = NULL WHERE key = ?", state, String(result ?? "").slice(0, 300), key);
+      this.log(now, c.record, `${c.action}: ${state}${result ? ` (${String(result).slice(0, 200)})` : ""}`);
+      // no reason to wait for an effect that cannot come
+      const r = this.get(c.record);
+      if (state === "failed" && r?.cause) this.put(now, { ...r, deadline: Math.min(r.deadline, now + 60_000) });
+    });
+  }
+
+  /** For the outside watcher. Overdue means that the alarm did not fire. */
+  health(now) {
+    const due = this.sql("SELECT MIN(deadline) AS t FROM records")[0].t;
+    return { ok: due === null || due > now - 5 * 60_000, last_event: Number(this.meta("last_event")) || null, overdue_since: due !== null && due <= now ? due : null, missed_events: Number(this.meta("missed") ?? 0) };
+  }
+}
+
+const run = (id) => `run:${id}`;
+const open = (l, slot) => l.where("kind = 'run' AND state IN ('waiting', 'running')").filter((r) => r.data.slot === slot);
+
+function seeRun(l, e, now) {
+  const id = run(e.run), old = l.get(id);
+  // Events overtake each other, so a run never goes back. Seeing it in the same state again is no news, and must not extend its time.
+  if (old && (ENDED.has(old.state) || old.state === "lost" || ORDER[e.status] <= ORDER[old.state])) return false;
+  const data = { ...old?.data, name: e.name ?? old?.data.name ?? e.workflow, repo: e.repo, workflow: e.workflow, run: e.run, slot: e.slot ?? e.workflow, scope: e.scope ?? old?.data.scope ?? "full", limit: e.limit ?? old?.data.limit ?? RUN_LIMIT, url: e.url ?? old?.data.url };
+  const r = { id, kind: "run", owner: e.workflow, public: e.public ?? old?.public ?? false, data };
+  if (e.status !== "completed") {
+    // the work of runs that were lost in this slot goes to this one, when it does all of it
+    for (const lost of l.where("kind = 'run' AND state = 'lost'")) {
+      if (lost.data.slot !== data.slot || !covers(data, lost.data)) continue;
+      data.chain = Math.max(data.chain ?? 0, (lost.data.chain ?? 0) + 1);
+      l.put(now, { ...lost, state: "done", cause: null });
+      l.log(now, lost.id, `its work went to ${id}`);
+    }
+    l.put(now, e.status === "running" ? { ...r, state: "running", waits_on: "its own end", deadline: e.at + data.limit } : { ...r, state: "waiting", waits_on: `the slot ${data.slot}`, deadline: e.at + LINE_LIMIT });
+    return true;
+  }
+  if (e.conclusion !== "cancelled" && e.conclusion !== "timed_out") { l.put(now, { ...r, state: e.conclusion === "success" ? "done" : "failed" }); return true; }
+  // It did not do its work. Fine if another run that is open does all of it.
+  const heir = open(l, data.slot).find((o) => o.id !== id && covers(o.data, data));
+  if (heir) { l.put(now, { ...r, state: "done" }); l.log(now, id, `cancelled, ${heir.id} does its work`); return true; }
+  l.trouble(now, { ...r, waits_on: `another run in ${data.slot}` }, "lost", "run lost");
+  return true;
+}
+
+const thread = (l, e, now, change) => {
+  const old = l.get(e.thread);
+  return l.put(now, { id: e.thread, kind: "thread", owner: e.thread, public: e.public ?? old?.public ?? false, data: { ...old?.data, name: e.name ?? old?.data.name, url: e.url ?? old?.data.url, wake: e.wake ?? old?.data.wake }, ...change });
+};
+const check = (owner, name) => `check:${owner}:${name}`;
+const approval = (l, e) => l.get(`approval:${e.approval}`);
+
+/** What each event does. `this` is the ledger. */
+const ON = {
+  // A timer fired, or was set up. every: how often it should, grace: how late it may be.
+  "timer.fired"(e, now) {
+    const id = `timer:${e.timer}`, old = this.get(id);
+    const data = { ...old?.data, name: e.timer, repo: e.repo ?? old?.data.repo, workflow: e.workflow ?? old?.data.workflow, every: e.every ?? old?.data.every, grace: e.grace ?? old?.data.grace ?? 0, url: e.url ?? old?.data.url };
+    this.put(now, { id, kind: "timer", state: "armed", owner: data.workflow, waits_on: "its next beat", public: e.public ?? old?.public ?? false, data, deadline: e.at + data.every + data.grace });
+  },
+  "run.seen"(e, now) { seeRun(this, e, now); },
+  // Somebody compared the ledger with GitHub. What it did not know is a fault of the intake, except the first time.
+  "runs.compared"(e, now) {
+    const first = this.meta("compared") === null;
+    for (const r of e.runs) if (seeRun(this, { ...r, at: Math.min(r.at ?? now, now) }, now) && !first) { this.count("missed"); this.log(now, run(r.run), "an event was missed"); }
+    this.setMeta("compared", now);
+  },
+  "thread.working"(e, now) { thread(this, e, now, { state: "working", waits_on: "the end of its turn", deadline: e.at + TURN_LEASE }); },
+  // A turn ended. Either the work is done, or it names what it waits for and until when. Neither: it is stuck now.
+  "thread.stopped"(e, now) {
+    if (e.done) return void thread(this, e, now, { state: "done" });
+    if (e.waits_on && Number.isFinite(e.until)) return void thread(this, e, now, { state: "waiting", waits_on: e.waits_on, deadline: e.until });
+    this.trouble(now, thread(this, e, now, { state: "waiting", waits_on: "nothing", deadline: now }), "waiting", "stopped with nothing to wait for");
+  },
+  "thread.moved"(e, now) {
+    thread(this, { ...e, wake: undefined }, now, { state: "moved" });
+    thread(this, { thread: e.to, wake: e.wake, url: e.url, name: e.name, public: e.public }, now, { state: "working", waits_on: "the end of its turn", deadline: now + TURN_LEASE });
+    // its checks still belong to the old conversation, which nobody will wake again
+    const left = this.where("kind = 'check' AND owner = ? AND state IN ('armed', 'late', 'orphaned')", e.thread);
+    for (const c of left) this.put(now, { ...c, state: "orphaned", owner: e.to, cause: "check left behind", attempt: 0, deadline: now });
+    for (const c of left) this.repair(now, this.get(c.id));
+  },
+  "check.armed"(e, now) {
+    // the same check, set up again by the conversation that now owns it
+    for (const c of this.where("kind = 'check' AND state = 'orphaned' AND owner = ?", e.thread)) if (c.data.name === e.name) this.put(now, { ...c, state: "done", cause: null });
+    this.put(now, { id: check(e.thread, e.name), kind: "check", state: "armed", owner: e.thread, waits_on: "its time", public: !!e.public, data: { name: e.name }, deadline: e.due + (e.grace ?? 10 * 60_000) });
+  },
+  "check.fired"(e, now) { const c = this.get(check(e.thread, e.name)); if (c) this.put(now, { ...c, state: "done", cause: null }); },
+  // The owner is asked for something. nothing: what happens if they do nothing. where: a page that always works.
+  "approval.asked"(e, now) {
+    const old = approval(this, e);
+    if (old?.state === "answered") return;
+    if (!(e.expires > now)) throw new Error("an approval needs a link that still works");
+    const data = { ...old?.data, title: e.title ?? old?.data.title, link: e.link, expires: e.expires, where: e.where ?? old?.data.where, nothing: e.nothing ?? old?.data.nothing };
+    const r = this.put(now, { id: `approval:${e.approval}`, kind: "approval", state: "asked", owner: e.thread ?? old?.owner, waits_on: "the owner", public: e.public ?? old?.public ?? false, data, deadline: renewAt(now, e.expires) });
+    this.toInbox(now, r);
+  },
+  "approval.answered"(e, now) { const a = approval(this, e); if (a) this.put(now, { ...a, state: "answered", cause: null }); },
+};
+export const EVENTS = Object.keys(ON);
