@@ -1,5 +1,5 @@
 {
-  "at": "2026-12-25T06:02:43.083Z",
+  "at": "2026-12-25T06:59:07.824Z",
   "repos": {
     "flisk-sh/bot": [
       "Trace group a8cac6d7dcb307c8: bot /scheduled error, 373 events, first 2026-12-23T21:44Z, last 2026-12-25T00:46Z, commit unknown. The error text is in flisk-sh/.github-private, branch trace-notes, trace-notes.json; do not copy it into a public place.",
@@ -15,7 +15,7 @@
       "Trace group 0383bf28f50604c5: demo /v<n>/demo error, 1 events, first 2026-12-24T21:44Z, last 2026-12-24T21:44Z, commit unknown. The error text is in flisk-sh/.github-private, branch trace-notes, trace-notes.json; do not copy it into a public place."
     ],
     "flisk-sh/flisk-inference": [
-      "Trace group d539537f222ef0d5: inference /v<n>/chat/completions error, 72 events, first 2026-12-11T20:22Z, last 2026-12-25T03:27Z, commit unknown. The error text is in flisk-sh/.github-private, branch trace-notes, trace-notes.json; do not copy it into a public place.",
+      "Trace group d539537f222ef0d5: inference /v<n>/chat/completions error, 74 events, first 2026-12-11T20:22Z, last 2026-12-25T06:25Z, commit unknown. The error text is in flisk-sh/.github-private, branch trace-notes, trace-notes.json; do not copy it into a public place.",
       "Trace group 7def73f4f9b92642: inference /v<n>/guest/messages error, 22 events, first 2026-12-24T23:47Z, last 2026-12-24T23:59Z, commit unknown. The error text is in flisk-sh/.github-private, branch trace-notes, trace-notes.json; do not copy it into a public place.",
       "Trace group 461c76bac2cad8b0: inference /v<n>/chat error, 1 events, first 2026-12-25T00:46Z, last 2026-12-25T00:46Z, commit unknown. The error text is in flisk-sh/.github-private, branch trace-notes, trace-notes.json; do not copy it into a public place."
     ],
@@ -44,7 +44,7 @@
       "repo": "flisk-sh/flisk-inference",
       "since": "2026-12-24T18:52:10.459Z",
       "listedAt": "2026-12-24T18:52:10.459Z",
-      "last": "2026-12-25T03:27:10.054Z",
+      "last": "2026-12-25T06:25:52.811Z",
       "status": "open"
     },
     "38123adbc5c11176": {
