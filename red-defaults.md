@@ -1,11 +1,12 @@
-# Red default branches (2026-12-25 15:31 UTC)
+# Red default branches (2026-12-25 16:25 UTC)
 
-50 fixed, 9 still red.
+51 fixed, 8 still red.
 
 ## Fixed
 
 | Repository | Was failing | Red since | Fixed | Pull request |
 |---|---|---|---|---|
+| flisk-sh/releases | notify | 2026-12-25 00:17 | 2026-12-25 16:25 | https://github.com/flisk-sh/releases/pull/46 |
 | flisk-sh/platform | deploy / Deploy | 2026-12-25 14:23 | 2026-12-25 15:31 | https://github.com/flisk-sh/platform/pull/69 |
 | flisk-sh/fliskos | Mac app (cancelled) | 2026-12-25 12:23 | 2026-12-25 14:23 | https://github.com/flisk-sh/fliskos/pull/264 |
 | flisk-sh/grow | Trace group 9032f5875958e390: grow /api/plan error, 1 events, first 2026-12-24T20:25Z, last 2026-12-24T20:25Z, commit unknown. The error text is in flisk-sh/.github-private, branch trace-notes, trace-notes.json; do not copy it into a public place., Trace group 7cfb30b467bc78ec: grow /api/plan error, 1 events, first 2026-12-24T19:58Z, last 2026-12-24T19:58Z, commit unknown. The error text is in flisk-sh/.github-private, branch trace-notes, trace-notes.json; do not copy it into a public place. | 2026-12-24 19:24 | 2026-12-25 13:26 | https://github.com/flisk-sh/grow/pull/286 |
@@ -66,7 +67,6 @@
 | flisk-sh/flisk-inference | Trace group d539537f222ef0d5: inference /v<n>/chat/completions error, 77 events, first 2026-12-11T20:22Z, last 2026-12-25T11:46Z, commit unknown. The error text is in flisk-sh/.github-private, branch trace-notes, trace-notes.json; do not copy it into a public place., Trace group 7def73f4f9b92642: inference /v<n>/guest/messages error, 23 events, first 2026-12-24T23:47Z, last 2026-12-25T12:40Z, commit unknown. The error text is in flisk-sh/.github-private, branch trace-notes, trace-notes.json; do not copy it into a public place., Trace group 461c76bac2cad8b0: inference /v<n>/chat error, 1 events, first 2026-12-25T00:46Z, last 2026-12-25T00:46Z, commit unknown. The error text is in flisk-sh/.github-private, branch trace-notes, trace-notes.json; do not copy it into a public place. | 2026-12-24 19:24 |
 | flisk-sh/translate | Trace group 297ab742c1dd8b2b: translate /api/translate error, 10 events, first 2026-12-24T22:53Z, last 2026-12-25T05:57Z, commit unknown. The error text is in flisk-sh/.github-private, branch trace-notes, trace-notes.json; do not copy it into a public place., Trace group 42421c7730e385e6: translate /api/translate error, 8 events, first 2026-12-24T22:53Z, last 2026-12-25T05:57Z, commit unknown. The error text is in flisk-sh/.github-private, branch trace-notes, trace-notes.json; do not copy it into a public place., Trace group 2dd8eccdfd237a6d: translate / error, 2 events, first 2026-12-25T05:57Z, last 2026-12-25T05:57Z, commit unknown. The error text is in flisk-sh/.github-private, branch trace-notes, trace-notes.json; do not copy it into a public place., Trace group 31aa4aaea2aefede: learn /labs/<n>-salon-build unexpected, 1 events, first 2026-12-24T16:09Z, last 2026-12-24T16:09Z, commit 1fab351. Translate: step translate failed, a learner says. The lab's command is in flisk-sh/learn, content/labs. | 2026-12-24 19:24 |
 | flisk-sh/bot | Trace group a8cac6d7dcb307c8: bot /scheduled error, 455 events, first 2026-12-23T21:44Z, last 2026-12-25T05:57Z, commit unknown. The error text is in flisk-sh/.github-private, branch trace-notes, trace-notes.json; do not copy it into a public place., Trace group 86194a73237c8b17: bot /bluesky error, 9 events, first 2026-12-13T12:25Z, last 2026-12-25T06:01Z, commit unknown. The error text is in flisk-sh/.github-private, branch trace-notes, trace-notes.json; do not copy it into a public place. | 2026-12-24 23:23 |
-| flisk-sh/releases | notify | 2026-12-25 00:17 |
 | flisk-sh/learn | Trace group c129e58d43ef8de9: learn /api/ask error, 7 events, first 2026-12-24T22:53Z, last 2026-12-25T05:57Z, commit unknown. The error text is in flisk-sh/.github-private, branch trace-notes, trace-notes.json; do not copy it into a public place. | 2026-12-25 01:22 |
 | flisk-sh/homebrew-tap | test (macos-latest) (cancelled) | 2026-12-25 08:32 |
-| flisk-sh/code | mac | 2026-12-25 15:31 |
+| flisk-sh/code | SonarCloud Code Analysis | 2026-12-25 15:31 |
