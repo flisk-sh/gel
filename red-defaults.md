@@ -1,11 +1,12 @@
-# Red default branches (2026-12-25 10:36 UTC)
+# Red default branches (2026-12-25 11:22 UTC)
 
-48 fixed, 10 still red.
+49 fixed, 9 still red.
 
 ## Fixed
 
 | Repository | Was failing | Red since | Fixed | Pull request |
 |---|---|---|---|---|
+| flisk-sh/flisk-cli | PR bot (cancelled) | 2026-12-25 09:34 | 2026-12-25 11:22 | https://github.com/flisk-sh/flisk-cli/pull/1311 |
 | flisk-sh/secrets | rotate | 2026-12-25 02:24 | 2026-12-25 09:34 | https://github.com/flisk-sh/secrets/pull/149 |
 | flisk-sh/browser | mac (cancelled) | 2026-12-24 22:16 | 2026-12-25 09:34 | https://github.com/flisk-sh/browser/pull/305 |
 | flisk-sh/ads | Live site https://ads.flisk.si/: does not open: Chrome could not open https://ads.flisk.si/: net::ERR_NAME_NOT_RESOLVED | 2026-12-25 01:22 | 2026-12-25 07:22 | https://github.com/flisk-sh/ads/pull/35 |
@@ -68,4 +69,3 @@
 | flisk-sh/releases | notify | 2026-12-25 00:17 |
 | flisk-sh/learn | Trace group c129e58d43ef8de9: learn /api/ask error, 5 events, first 2026-12-24T22:53Z, last 2026-12-25T00:46Z, commit unknown. The error text is in flisk-sh/.github-private, branch trace-notes, trace-notes.json; do not copy it into a public place. | 2026-12-25 01:22 |
 | flisk-sh/homebrew-tap | test (macos-latest) (cancelled) | 2026-12-25 08:32 |
-| flisk-sh/flisk-cli | PR bot (cancelled) | 2026-12-25 09:34 |
