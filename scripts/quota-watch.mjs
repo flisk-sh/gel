@@ -54,19 +54,22 @@ const hours = Object.keys(perHour).sort((a, b) => a.localeCompare(b)).map((h) =>
 const ok = await Promise.all(LISTS.map(answers));
 const missing = LISTS.filter((_, i) => !ok[i]);
 
-const recentFrom = new Date(Math.max(+midnight, +thisHour - 3 * 3_600_000));
+const RECENT = 3; // hours, also across midnight
+const recentFrom = new Date(thisHour - RECENT * 3_600_000);
 const recent = {};
-if (thisHour > recentFrom) for (const r of await rows(recentFrom, thisHour, "scriptName")) recent[r.dimensions.scriptName] = (recent[r.dimensions.scriptName] ?? 0) + r.sum.requests;
-const pace = perHourNow(recent, (thisHour - recentFrom) / 3_600_000);
+for (const r of await rows(recentFrom, thisHour, "scriptName")) recent[r.dimensions.scriptName] = (recent[r.dimensions.scriptName] ?? 0) + r.sum.requests;
+const pace = perHourNow(recent, RECENT);
 
 const v = judge({ today, before, hours, missing, now });
 const top = Object.entries(today).sort((a, b) => b[1] - a[1]).slice(0, 8);
 
 // The issue and the log are public. A Worker is named only when a public repository's Wrangler config names it; GitHub's
 // search with the workflow's own token sees public repositories only. GitHub allows few code searches a minute, so one that
-// fails waits and is tried again; a name that still has no answer stays hidden.
+// fails waits and is tried again, for at most three minutes over all names, because the alarm has to go out before the job's ten
+// minutes end. A name that still has no answer stays hidden.
 const shown = new Map();
 const name = (script) => shown.get(script) ?? "a private Worker";
+const giveUp = Date.now() + 180_000;
 const learn = async (script) => {
   if (shown.has(script)) return;
   for (let i = 0; i < 3; i++) {
@@ -74,7 +77,10 @@ const learn = async (script) => {
       const found = JSON.parse(gh(["api", "-X", "GET", "search/code", "-f", `q=org:flisk-sh "${script}" filename:wrangler`])).total_count > 0;
       shown.set(script, found ? script : "a private Worker");
       return;
-    } catch { if (i < 2) await new Promise((r) => setTimeout(r, 30_000)); }
+    } catch {
+      if (i === 2 || Date.now() + 30_000 > giveUp) return;
+      await new Promise((r) => setTimeout(r, 30_000));
+    }
   }
 };
 
