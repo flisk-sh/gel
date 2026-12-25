@@ -47,4 +47,4 @@ try { before = JSON.parse(readFileSync(opt("previous") ?? "/dev/null", "utf8")).
 const mergedFix = (repo) => { try { return api(`search/issues?q=${encodeURIComponent(`repo:${repo} is:pr is:merged head:claude/ fix(ci)`)}&sort=updated&per_page=1`).items?.[0]?.html_url; } catch { return undefined; } };
 const history = updateHistory(before, everRed, at, mergedFix, held);
 if (opt("report")) (await import("node:fs")).writeFileSync(opt("report"), reportMarkdown(history, at, blocked, sonar));
-console.log(JSON.stringify({ at, red: inTurn(red, at), blocked, sonar, history }, null, 2));
+console.log(JSON.stringify({ at, ...inTurn(red, at), blocked, sonar, history }, null, 2));
