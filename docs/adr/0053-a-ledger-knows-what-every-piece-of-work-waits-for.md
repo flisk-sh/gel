@@ -121,8 +121,9 @@ product needs it; the folder can be lifted out as it is.
 ## Where this differs from the first proposal
 
 - **"Timers never discover work" cannot be fully true.** A job that reports can fail, and GitHub does not send a [failed webhook](https://docs.github.com/en/webhooks/using-webhooks/handling-failed-webhook-deliveries) again by itself. If the event that says "this exists" is lost, there
-  is no record and no deadline. So there are two reads: one when the ledger starts, and one a day that compares the ledger with GitHub.
-  The daily one is a test of the intake. Anything it finds is counted as a fault on the status page.
+  is no record and no deadline. So every job that talks
+  to the ledger also reports what GitHub shows now for the watched jobs. A run that should have been announced and was not is counted as a fault on
+  the status page.
 - **Not every thread gets heartbeats,** for the reason under Records.
 - **One object, not one per record.** The jams are about records that affect each other: a run and the run that pushed it out. In one object that
   is one transaction. The load is thousands of events a day, not millions.
@@ -173,8 +174,10 @@ The owner does not click through settings for this. Each need was checked agains
 
 - **To stop it:** set the repository variable `GEL_LEDGER_PAUSE` to `1`, or turn the workflow `Ledger` off. No repair is carried out from that moment, and the
   ledger goes on watching what it still hears.
-- **GitHub starts `ledger.yml` by itself** each time a run of the merge job, the heartbeat or the schedule watchdog starts or ends, also for a run that is cancelled
-  before it ran. That is why no job has to report about itself.
+- **GitHub starts `ledger.yml` by itself** when a run of the merge job, the heartbeat or the schedule watchdog starts or ends, also for a run that is cancelled
+  before it ran. The exception is a run that a job started with its own token, and that is how the heartbeat starts everything. The first two hours in
+  report mode showed it: the ledger called two healthy jobs late. So each beat starts `ledger.yml` as well, and that job always reports what GitHub shows
+  now, before it takes commands. A deadline that passes without news therefore leads to a look first, and to a repair only if the look confirms it.
 - **The token for one hour** is enough because a missed beat is noticed after 25 minutes, while the last token still works. The app's own key never
   leaves GitHub. The price: this token may write to branches in gel, because the app has no narrower right that can start a job. `main` stays protected.
 - **An organisation webhook** would be faster for other repositories. It needs a right the app does not have, so it waits until the slower way proves too slow.

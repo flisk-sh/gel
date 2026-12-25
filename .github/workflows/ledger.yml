@@ -1,6 +1,7 @@
 # Tells the ledger (https://gel.flisk.si/ledger, docs/adr/0053) when a run of the merge job, the heartbeat or the schedule watchdog starts
-# or ends, and carries out its commands: cancel a run that hangs, start a job that is late. GitHub starts this for each such run, and the
-# ledger asks for one (repository_dispatch) when a deadline passed and nothing else runs.
+# or ends, and carries out its commands: cancel a run that hangs, start a job that is late. GitHub starts this for each such run, except for
+# one that a job started with its own token. So each beat of the heartbeat starts this too, and it always reports what it sees now. The
+# ledger asks for a run (repository_dispatch) when a deadline passed and nothing else runs.
 # To stop it at once: turn this workflow off, or set the repository variable GEL_LEDGER_PAUSE (or GEL_PAUSE) to 1. The ledger then only watches.
 name: Ledger
 on:
@@ -30,7 +31,7 @@ jobs:
       # revoked at the end of the job, because the ledger uses it after that. GitHub has no narrower right for repository_dispatch.
       - name: A token for one hour
         id: hour
-        if: github.event_name == 'workflow_run' && github.event.workflow_run.name == 'Heartbeat'
+        if: github.event_name == 'workflow_dispatch'
         continue-on-error: true
         uses: actions/create-github-app-token@acaece7d8da19e4b5d04e168913c70a76932682e # v3.5.0
         with:
