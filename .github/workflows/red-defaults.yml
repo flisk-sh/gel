@@ -39,13 +39,21 @@ jobs:
           gh api "repos/${{ github.repository }}/contents/trace-watch.json?ref=trace-watch" --jq .content 2>/dev/null | base64 -d > trace-watch.json || true
           node scripts/red-defaults.mjs --previous previous.json --sites site-watch.json --traces trace-watch.json --report red-defaults.md > red-defaults.json
           cat red-defaults.md >> "$GITHUB_STEP_SUMMARY"
+      # What visitors ran into (docs/adr/0064), for the same fixer and for the Issues card of analytics. It must not stop the list above.
+      - name: List what visitors ran into
+        continue-on-error: true
+        env:
+          GH_TOKEN: ${{ steps.token.outputs.token }}
+          GEL_PAUSE: ${{ vars.GEL_PAUSE }}
+        run: node scripts/visitor-issues.mjs > visitor-issues.json
       - name: Publish on the red-defaults branch
         env:
           GH_TOKEN: ${{ steps.token.outputs.token }}
           REPO: ${{ github.repository }}
         run: |
           set -euo pipefail
-          for f in red-defaults.json red-defaults.md; do
+          for f in red-defaults.json red-defaults.md visitor-issues.json; do
+            [ -s "$f" ] || continue
             cur=$(gh api "repos/$REPO/contents/$f?ref=red-defaults" --jq .sha 2>/dev/null || true)
             [ "$cur" = "$(git hash-object "$f")" ] && continue
             gh api -X PUT "repos/$REPO/contents/$f" -f message="chore: red default branches" -f content="$(base64 -w0 "$f")" -f branch=red-defaults ${cur:+-f sha="$cur"} >/dev/null

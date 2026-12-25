@@ -243,6 +243,14 @@ The `Site watch` workflow (`.github/workflows/site-watch.yml`, `scripts/site-wat
 gh workflow run "Site watch" -R flisk-sh/gel -f dry_run=true   # report only
 ```
 
+## Do not fix visitor issues by hand, and teach the fixer here
+
+Flisk Analytics finds what goes wrong for visitors of our sites. The hourly `Red default branches` run (`scripts/visitor-issues.mjs`, `lib/visitor-issues.mjs`, [ADR 0064](docs/adr/0064-gel-fixes-what-visitors-run-into.md)) writes them with the state of each fix to `visitor-issues.json` on the `red-defaults` branch, and the cloud task "Flisk: fix red default branches" fixes the ones that wait, on `claude/<repo>-fix-visitor-<id>`.
+
+- **How it fixes each kind is in [docs/visitor-issues.md](docs/visitor-issues.md).** The task reads that file in every run. To teach it something, change the file; do not change the task.
+- A new kind of issue in analytics needs a row in `ENOUGH` and a section in that file. A test fails without them.
+- When there was nothing to change, the task writes `<id>.json` to the `visitor-looks` branch, and the issue rests until a visitor meets it again.
+
 ## Do not read Traces errors by hand
 
 The `Trace watch` workflow (`.github/workflows/trace-watch.yml`, `scripts/trace-watch.mjs`, rules in `lib/trace-watch.mjs`, [ADR 0044](docs/adr/0044-trace-watch-turns-error-groups-into-reverts-and-fix-list-entries.md)) runs every 6 hours. It reads the error groups of flisk-sh/traces and turns them into a revert pull request, for a code error that began with a deploy, or one line per group in `trace-watch.json` on the `trace-watch` branch, which `Red default branches` adds to its list. No model runs in it.
