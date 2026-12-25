@@ -1,5 +1,5 @@
 {
-  "at": "2026-12-25T03:56:58.717Z",
+  "at": "2026-12-25T07:01:46.310Z",
   "repos": [
     {
       "repo": "flisk-sh/flisk-cli",
@@ -26,7 +26,7 @@
           ],
           "created": "2026-12-19",
           "ageDays": 5,
-          "ageHours": 139,
+          "ageHours": 142,
           "state": "blocked",
           "failing": [
             "📋 Summary",
@@ -59,7 +59,7 @@
           ],
           "created": "2026-12-19",
           "ageDays": 5,
-          "ageHours": 139,
+          "ageHours": 142,
           "state": "blocked",
           "failing": [
             "📋 Summary",
@@ -90,7 +90,7 @@
           ],
           "created": "2026-12-24",
           "ageDays": 0,
-          "ageHours": 10,
+          "ageHours": 13,
           "state": "blocked",
           "failing": [],
           "files": 6,
@@ -99,31 +99,31 @@
           "maintainerCanModify": true,
           "major": false,
           "asked": null
-        },
+        }
+      ]
+    },
+    {
+      "repo": "flisk-sh/flisk-import",
+      "branch": "main",
+      "prs": [
         {
-          "number": 1302,
-          "title": "build(deps-dev): bump sigstore from 5.0.2 to 5.0.3",
-          "kind": "dependabot",
-          "author": "dependabot[bot]",
-          "branch": "dependabot/bun/sigstore-5.0.3",
+          "number": 190,
+          "title": "fix(import): route mail catcher web ports",
+          "kind": "contributor",
+          "author": "draarivpatel-ui",
+          "branch": "fix/mail-catcher-web-port",
           "base": "main",
           "draft": false,
-          "labels": [
-            "dependencies",
-            "javascript"
-          ],
+          "labels": [],
           "created": "2026-12-24",
           "ageDays": 0,
-          "ageHours": 4,
-          "state": "blocked",
-          "failing": [
-            "📋 Summary",
-            "🧰 Repo script checks"
-          ],
-          "files": 2,
-          "additions": 4,
-          "deletions": 8,
-          "maintainerCanModify": false,
+          "ageHours": 21,
+          "state": "clean",
+          "failing": [],
+          "files": 4,
+          "additions": 91,
+          "deletions": 9,
+          "maintainerCanModify": true,
           "major": false,
           "asked": null
         }
@@ -144,7 +144,7 @@
           "labels": [],
           "created": "2026-12-24",
           "ageDays": 0,
-          "ageHours": 18,
+          "ageHours": 21,
           "state": "dirty",
           "failing": [],
           "files": 2,
@@ -152,94 +152,6 @@
           "deletions": 4,
           "maintainerCanModify": true,
           "major": false,
-          "asked": null
-        },
-        {
-          "number": 49,
-          "title": "chore(deps-dev): bump typescript from 5.9.3 to 7.1.2",
-          "kind": "dependabot",
-          "author": "dependabot[bot]",
-          "branch": "dependabot/npm_and_yarn/typescript-7.1.2",
-          "base": "main",
-          "draft": false,
-          "labels": [
-            "javascript",
-            "dependencies"
-          ],
-          "created": "2026-12-24",
-          "ageDays": 0,
-          "ageHours": 4,
-          "state": "blocked",
-          "failing": [
-            "gel / GEL guards",
-            "verify"
-          ],
-          "files": 2,
-          "additions": 1068,
-          "deletions": 666,
-          "maintainerCanModify": false,
-          "major": true,
-          "asked": null
-        }
-      ]
-    },
-    {
-      "repo": "flisk-sh/flisk-import",
-      "branch": "main",
-      "prs": [
-        {
-          "number": 190,
-          "title": "fix(import): route mail catcher web ports",
-          "kind": "contributor",
-          "author": "draarivpatel-ui",
-          "branch": "fix/mail-catcher-web-port",
-          "base": "main",
-          "draft": false,
-          "labels": [],
-          "created": "2026-12-24",
-          "ageDays": 0,
-          "ageHours": 18,
-          "state": "clean",
-          "failing": [],
-          "files": 4,
-          "additions": 91,
-          "deletions": 9,
-          "maintainerCanModify": true,
-          "major": false,
-          "asked": null
-        }
-      ]
-    },
-    {
-      "repo": "flisk-sh/flisk-template-adonisjs",
-      "branch": "main",
-      "prs": [
-        {
-          "number": 45,
-          "title": "chore(deps-dev): bump typescript from 6.0.3 to 7.1.2",
-          "kind": "dependabot",
-          "author": "dependabot[bot]",
-          "branch": "dependabot/npm_and_yarn/typescript-7.1.2",
-          "base": "main",
-          "draft": false,
-          "labels": [
-            "javascript",
-            "dependencies"
-          ],
-          "created": "2026-12-24",
-          "ageDays": 0,
-          "ageHours": 4,
-          "state": "blocked",
-          "failing": [
-            "gel / GEL guards",
-            "verify",
-            "e2e / e2e (flisk up)"
-          ],
-          "files": 2,
-          "additions": 719,
-          "deletions": 239,
-          "maintainerCanModify": false,
-          "major": true,
           "asked": null
         }
       ]
@@ -259,7 +171,7 @@
           "labels": [],
           "created": "2026-12-24",
           "ageDays": 0,
-          "ageHours": 19,
+          "ageHours": 22,
           "state": "clean",
           "failing": [],
           "files": 2,
