@@ -169,7 +169,7 @@ Run the tests with real Node and check `node --version` first: in some environme
 
 ## Do not edit the required checks on GitHub
 
-`Ruleset watch` (`scripts/ruleset-watch.mjs`, `lib/ruleset-watch.mjs`) runs hourly and after every GEL dogfood run. It puts back the required checks of gel, secrets and .github when a ruleset lost them. To change what a branch requires, change `WATCH` in `lib/ruleset-watch.mjs` in a pull request. It writes with the flisk-gel App (Administration: write).
+`Ruleset watch` (`scripts/ruleset-watch.mjs`, `lib/ruleset-watch.mjs`) runs hourly and after every GEL dogfood run. It puts back the required checks of the repositories in `WATCH` when a ruleset lost them and, where an entry has `bypass`, takes everyone else off the bypass list. To change what a branch requires or who may skip it, change `WATCH` in `lib/ruleset-watch.mjs` in a pull request. It writes with the flisk-gel App (Administration: write).
 
 ## Do not add rollback to a deploy by hand
 

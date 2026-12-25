@@ -1,5 +1,5 @@
 #!/usr/bin/env node
-// Checks that the default branches of flisk-sh/gel, secrets, .github and flisk-tools still require their checks (lib/ruleset-watch.mjs).
+// Checks that the default branches of flisk-sh/gel, secrets, .github, flisk-tools and chat still require their checks (lib/ruleset-watch.mjs).
 // Missing ones are put back when ADMIN_TOKEN can, and an issue in flisk-sh/gel says what happened. Dry run unless --apply.
 // Reads with GH_TOKEN, writes rulesets with ADMIN_TOKEN, writes the issue with ISSUES_TOKEN (the workflow's own token).
 import { execFileSync } from "node:child_process";
@@ -18,12 +18,12 @@ const run = (token, args, input) => execFileSync(GH, args, { encoding: "utf8", i
 const api = (token, ...a) => JSON.parse(run(token, ["api", ...a]) || "null");
 const issues = (args) => run(process.env.ISSUES_TOKEN || process.env.GH_TOKEN, args);
 
-for (const { repo, checks, pins } of WATCH) {
+for (const { repo, checks, pins, bypass } of WATCH) {
   const full = `${org}/${repo}`;
   try {
     const admin = process.env.ADMIN_TOKEN;
     const result = watchOne({
-      repo, checks, pins, apply,
+      repo, checks, pins, bypass, apply,
       read: () => api(process.env.GH_TOKEN, `repos/${full}/rules/branches/${api(process.env.GH_TOKEN, `repos/${full}`).default_branch}`),
       rulesets: admin ? () => api(admin, `repos/${full}/rulesets`).map((r) => api(admin, `repos/${full}/rulesets/${r.id}`)) : null,
       who: admin ? () => { const t = pickRuleset(api(admin, `repos/${full}/rulesets`).map((r) => api(admin, `repos/${full}/rulesets/${r.id}`))); return t ? culprit(api(admin, `repos/${full}/rulesets/${t.id}/history?per_page=30`), checks, (v) => api(admin, `repos/${full}/rulesets/${t.id}/history/${v}`)) : ""; } : null,

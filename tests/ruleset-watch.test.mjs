@@ -1,6 +1,6 @@
 import { test } from "node:test";
 import assert from "node:assert/strict";
-import { missingChecks, pickRuleset, withChecks, watchOne, title, culprit } from "../lib/ruleset-watch.mjs";
+import { missingChecks, pickRuleset, withChecks, watchOne, title, culprit, extraBypass, WATCH } from "../lib/ruleset-watch.mjs";
 
 const rule = (...ctx) => ({ type: "required_status_checks", parameters: { do_not_enforce_on_create: true, strict_required_status_checks_policy: false, required_status_checks: ctx.map((context) => ({ context })) } });
 const GEL = ["gel / GEL guards", "selftest"];
@@ -127,4 +127,54 @@ test("watchOne passes the pins to the saved ruleset", () => {
   const h = harness({ rules: [] });
   assert.equal(watchOne({ ...h.deps, repo: "secrets", checks: ["rotator"], pins: { rotator: 15368 } }), "restored");
   assert.deepEqual(h.log.puts[0][1].rules[0].parameters.required_status_checks, [{ context: "rotator", integration_id: 15368 }]);
+});
+
+const chat = WATCH.find((w) => w.repo === "chat");
+const key = { actor_type: "DeployKey", actor_id: null, bypass_mode: "always" };
+const admins = [{ actor_type: "OrganizationAdmin", actor_id: null, bypass_mode: "always" }, { actor_type: "RepositoryRole", actor_id: 5, bypass_mode: "always" }];
+
+// chat's ruleset as GitHub keeps it: put() saves, read() and rulesets() see what was saved
+function chatHarness({ checks = ["gel / GEL guards"], actors = [admins[0], key, admins[1]], saves = true, ...more } = {}) {
+  const log = { puts: [], raised: [], closed: [] };
+  let now = { ...ruleset([rule(...checks)]), bypass_actors: actors };
+  const deps = {
+    ...chat, read: () => now.rules, rulesets: () => [now],
+    put: (id, body) => { log.puts.push(body); if (saves) now = { id, ...body }; },
+    raise: (t, b) => log.raised.push([t, b]), close: (t, why) => log.closed.push([t, why]), ...more,
+  };
+  return { log, deps, now: () => now };
+}
+
+test("chat requires test, from GitHub Actions, and only deploy keys may skip it: one save brings it there, the next run changes nothing", () => {
+  const h = chatHarness();
+  assert.equal(watchOne(h.deps), "restored");
+  assert.deepEqual(h.now().rules[0].parameters.required_status_checks, [{ context: "gel / GEL guards" }, { context: "test", integration_id: 15368 }]);
+  assert.deepEqual(h.now().bypass_actors, [key]);
+  assert.match(h.log.raised[0][1], /Taken off its bypass list: OrganizationAdmin, Repository admin\. Nothing else/);
+  assert.equal(watchOne(h.deps), "ok");
+  assert.equal(h.log.puts.length, 1);
+});
+
+test("an admin put back on the bypass list is taken off, and nothing else changes", () => {
+  const h = chatHarness({ checks: chat.checks });
+  const before = h.now();
+  assert.equal(watchOne(h.deps), "restored");
+  assert.deepEqual(h.log.puts, [{ name: before.name, target: "branch", enforcement: "active", conditions: before.conditions, rules: before.rules, bypass_actors: [key] }]);
+  assert.match(h.log.raised[0][1], /OrganizationAdmin, Repository admin/);
+  assert.equal(h.log.closed.length, 2);
+});
+
+test("a bypass list that cannot be saved, read or changed (dry run) is an alarm; without an admin token it is not looked at", () => {
+  for (const more of [{ saves: false }, { put: () => { throw new Error("HTTP 403"); } }, { rulesets: () => { throw new Error("HTTP 404"); } }, { rulesets: () => [ruleset([rule(...chat.checks)])].map(({ bypass_actors, ...r }) => r) }, { apply: false }]) {
+    const h = chatHarness({ checks: chat.checks, ...more });
+    assert.equal(watchOne(h.deps), "alarm");
+    assert.equal(h.log.raised.length, 1);
+    if (more.apply === false) assert.equal(h.log.puts.length, 0);
+  }
+  assert.equal(watchOne(chatHarness({ checks: chat.checks, rulesets: null }).deps), "ok");
+});
+
+test("a repository without `bypass` keeps its bypass list as it is", () => {
+  assert.deepEqual(extraBypass({ bypass_actors: admins }, undefined), []);
+  assert.deepEqual(withChecks({ ...ruleset([]), bypass_actors: admins }, GEL).bypass_actors, admins);
 });
