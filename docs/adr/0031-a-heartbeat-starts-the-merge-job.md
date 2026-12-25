@@ -28,3 +28,12 @@ was not held starts no next beat, so a missing environment cannot make a loop.
 - About 96 short runs a day, and as many merge runs when nothing else started one. `gel` is public, so they are not billed (ADR 0015).
 - The environment records a deployment for each beat.
 - `GEL_PAUSE=1` stops the chain; the hourly schedule starts it again after.
+
+## Changed on 2026-12-24: a run that takes the place of a full run does its work
+
+GitHub keeps one waiting run per concurrency group, and a newer one cancels it. The beat of 23:47 UTC started a full merge run; it waited behind a
+long one, and a dogfood run cancelled it at 23:50. That run stayed for gel alone, so again nothing stayed for the other repositories.
+
+Now a run after a dogfood run asks first whether a full run is due (`mergeStay` in `lib/heartbeat.mjs`). If so, it stays 30 minutes for every
+repository, otherwise 15 minutes for gel (ADR 0051). Two groups were rejected: two merge jobs at once could bring two of gel's pull requests up
+to main together (ADR 0040). The cost is more minutes in gel, a public repository, and only while a pull request somewhere is waiting.

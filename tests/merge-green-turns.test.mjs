@@ -7,6 +7,7 @@ import { tmpdir } from "node:os";
 import { join } from "node:path";
 import { test } from "node:test";
 import { fileURLToPath } from "node:url";
+import { mergeStay } from "../lib/heartbeat.mjs";
 
 const script = fileURLToPath(new URL("../scripts/merge-green.mjs", import.meta.url));
 
@@ -78,6 +79,10 @@ test("--wait-for stays for the named repository and for no other", () => {
 
 test("the run after a dogfood run outlasts the 10 minutes after a push", () => {
   const w = readFileSync(new URL("../.github/workflows/merge-green.yml", import.meta.url), "utf8");
-  assert.ok(Number(w.match(/WAIT: .*'workflow_run' && '(\d+)'/)[1]) > 10);
-  assert.match(w, /WAIT_FOR: .*'workflow_run' && 'gel' \|\| ''/);
+  const now = new Date();
+  assert.ok(mergeStay("workflow_run", [{ event: "schedule", conclusion: "success", created_at: now.toISOString() }], now).wait > 10);
+  // without an answer of the step before it, a run is a full one
+  assert.match(w, /run: node scripts\/merge-stay\.mjs/);
+  assert.match(w, /WAIT: \$\{\{ steps\.stay\.outputs\.wait \|\| '30' \}\}/);
+  assert.match(w, /WAIT_FOR: \$\{\{ steps\.stay\.outputs\.wait_for \}\}/);
 });
