@@ -16,8 +16,8 @@ npm 12 for the same reason: flisk-export, flisk-import, create-flisk and create-
 - The guard `redundant-npm-install` reports such a step only where the job does the same without it: its Node is 24.5.0 or newer, the
   step says it is for trusted publishing, and every npm command written in the job works the same in npm 11 and 12.
 - The fixer takes the step out. A folder under `.github/` that holds only the npm pin goes too, with its Dependabot entry, unless another
-  file reads it. Read as YAML, nothing else changes. Its pull requests are drafts and wait for the owner (changed on
-  25 December: no check of a pull request publishes a package, so green says nothing about the release).
+  file reads it. Read as YAML, nothing else changes. Its pull requests merge themselves on green checks,
+  except in flisk-cli: there it is a draft that waits for the owner, because flisk-cli decides itself what goes into its release (25 December).
 - It leaves alone: Node 22 (create-flisk: no Node 22 has npm 11.5.1), `--json` (create-microservices: npm 12 changed its shape) and
   dist-tags (flisk-import).
 
