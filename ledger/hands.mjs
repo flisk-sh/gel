@@ -15,6 +15,13 @@ export const githubClient = ({ token, base = "https://api.github.com", fetcher =
   return text ? JSON.parse(text) : null;
 };
 
+/** The log of one job, as text. GitHub answers with an address on another host, where fetch does not send the token. */
+export const logReader = ({ token, base = "https://api.github.com", fetcher = fetch }) => async (repo, job) => {
+  const res = await fetcher(`${base}/repos/${repo}/actions/jobs/${Number(job)}/logs`, { signal: AbortSignal.timeout(30_000), headers: { authorization: `Bearer ${token}`, "user-agent": "flisk-sh-gel-ledger" } });
+  if (!res.ok) throw new Error(`GitHub answered ${res.status} for a log`);
+  return res.text();
+};
+
 /** GitHub's many words for a run that has not started. */
 export const status = (r) => (r.status === "completed" ? "completed" : r.status === "in_progress" ? "running" : "waiting");
 /**
@@ -27,6 +34,8 @@ export function runEvent(r, { jobStart, partial, limit } = {}) {
     id: `run ${r.id} ${r.run_attempt ?? 1} ${s}${r.conclusion ? ` ${r.conclusion}` : ""}`, type: "run.seen",
     run: `${r.id}.${r.run_attempt ?? 1}`, repo: r.repository.full_name, workflow: r.path.split("/").pop().split("@")[0], name: r.name, status: s, conclusion: r.conclusion ?? undefined,
     scope: partial && r.event === partial ? r.event : "full", partial, limit, created, url: r.html_url, public: r.repository.private === false,
+    // GitHub tells nobody about a run that a job started with its own token, and those are all of this kind
+    quiet: r.event === "workflow_dispatch",
     at: Date.parse(s === "running" ? jobStart ?? r.updated_at : s === "waiting" ? r.run_started_at ?? r.created_at : r.updated_at),
   };
 }

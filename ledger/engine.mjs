@@ -3,7 +3,7 @@
 //
 // Storage is anything with sql(query, ...values) => rows and tx(fn): a Durable Object in ledger/worker.mjs, Node's SQLite in the tests.
 // Nothing here reads a clock or calls a network. The caller passes `now`, so an evening can be replayed in a test.
-import { DAY, ENDED, LINE_LIMIT, LOST_GRACE, MAX_CHAIN, REPAIRS, RUN_LIMIT, TURN_LEASE, covers, expire, inboxLine, renewAt, wakeText } from "./kinds.mjs";
+import { DAY, ENDED, LINE_LIMIT, LOST_GRACE, MAX_CHAIN, PULL_LIMIT, REPAIRS, RUN_LIMIT, TURN_LEASE, covers, expire, inboxLine, pullState, renewAt, wakeText } from "./kinds.mjs";
 
 const SCHEMA = [
   `CREATE TABLE IF NOT EXISTS records (id TEXT PRIMARY KEY, kind TEXT NOT NULL, state TEXT NOT NULL, owner TEXT, waits_on TEXT, deadline INTEGER,
@@ -18,6 +18,8 @@ const SCHEMA = [
 ];
 /** Whoever takes a command reports back within this time, or somebody else may take it. */
 export const COMMAND_LEASE = 5 * 60_000;
+/** A run nobody told the ledger about, and that ended longer ago than this, is not started again. */
+const HISTORY = 2 * 3_600_000;
 /** Ended records, old events and old audit lines are kept this long. */
 export const KEEP = 90 * DAY;
 const ORDER = { waiting: 0, running: 1, completed: 2 };
@@ -147,9 +149,6 @@ export class Ledger {
   }
 
   // ---- commands ----
-  /** Once a day the ledger asks to be compared with GitHub: an event can get lost, and then no deadline is ever set. */
-  wantsCompare(now) { return now - Number(this.meta("compared") ?? 0) > DAY; }
-
   /** Hand out what is queued. Whoever takes it reports within COMMAND_LEASE. */
   take(now, max = 20) {
     return this.tx(() => this.commands("queued").slice(0, max).map((c) => {
@@ -182,7 +181,7 @@ export class Ledger {
   /** For the outside watcher. Overdue means that the alarm did not fire. */
   health(now) {
     const due = this.sql("SELECT MIN(deadline) AS t FROM records")[0].t;
-    return { ok: due === null || due > now - 5 * 60_000, last_event: Number(this.meta("last_event")) || null, overdue_since: due !== null && due <= now ? due : null, missed_events: Number(this.meta("missed") ?? 0), inbox: this.inbox().filter((i) => i.public).map(({ title, link }) => ({ title, link })) };
+    return { ok: due === null || due > now - 5 * 60_000, last_event: Number(this.meta("last_event")) || null, overdue_since: due !== null && due <= now ? due : null, missed_events: Number(this.meta("missed") ?? 0), inbox: this.inbox().filter((i) => i.public && !i.waits).map(({ title, link }) => ({ title, link })) };
   }
 }
 
@@ -227,19 +226,39 @@ const ON = {
   // A timer fired, or was set up. every: how often it should, grace: how late it may be.
   "timer.fired"(e, now) {
     const id = `timer:${e.timer}`, old = this.get(id);
-    const data = { ...old?.data, name: e.timer, repo: e.repo ?? old?.data.repo, workflow: e.workflow ?? old?.data.workflow, partial: e.partial ?? old?.data.partial, every: e.every ?? old?.data.every, grace: e.grace ?? old?.data.grace ?? 0, url: e.url ?? old?.data.url };
+    if (old && e.at <= (old.data.last ?? 0)) return; // older than what is known
+    const data = { ...old?.data, name: e.timer, repo: e.repo ?? old?.data.repo, workflow: e.workflow ?? old?.data.workflow, partial: e.partial ?? old?.data.partial, every: e.every ?? old?.data.every, grace: e.grace ?? old?.data.grace ?? 0, last: e.at, url: e.url ?? old?.data.url };
     this.put(now, { id, kind: "timer", state: "armed", owner: data.workflow, waits_on: "its next beat", public: e.public ?? old?.public ?? false, data, deadline: e.at + data.every + data.grace });
   },
   "run.seen"(e, now) { seeRun(this, e, now); },
-  // Somebody compared the ledger with GitHub. What it did not know is a fault of the intake, except the first time.
+  // What GitHub shows now. A run that ended long ago, or before the ledger was there, is history: nothing is started again for it.
   "runs.compared"(e, now) {
     const first = this.meta("compared") === null;
-    // a run that is over and was never known is history: nothing is started again for it
-    for (const r of e.runs) if (r.status === "completed" && !this.get(run(r.run))) {
-      this.put(now, { id: run(r.run), kind: "run", state: "done", owner: r.workflow, public: !!r.public, data: { name: r.name, repo: r.repo, workflow: r.workflow, run: r.run, slot: r.workflow, scope: r.scope ?? "full", created: r.created ?? now, good: r.conclusion === "success", url: r.url } });
-      if (!first) { this.count("missed"); this.log(now, run(r.run), "an event was missed"); }
-    } else if (seeRun(this, { ...r, at: Math.min(r.at ?? now, now) }, now) && !first) { this.count("missed"); this.log(now, run(r.run), "an event was missed"); }
+    for (const r of e.runs) {
+      const known = this.get(run(r.run));
+      if (r.status === "completed" && !known && (first || now - r.at > HISTORY)) this.put(now, { id: run(r.run), kind: "run", state: "done", owner: r.workflow, public: !!r.public, data: { name: r.name, repo: r.repo, workflow: r.workflow, run: r.run, slot: r.workflow, scope: r.scope ?? "full", created: r.created ?? now, good: r.conclusion === "success", url: r.url } });
+      // an event was on its way for a few minutes at most, and for a quiet run there is none
+      else if (seeRun(this, { ...r, at: Math.min(r.at ?? now, now) }, now) && !first && !r.quiet && now - r.at > 10 * 60_000) { this.count("missed"); this.log(now, run(r.run), "an event was missed"); }
+    }
     this.setMeta("compared", now);
+  },
+  // Every open pull request the merge job looked at in one run, and what it said. One it no longer names is merged or closed.
+  "pulls.seen"(e, now) {
+    if (!Array.isArray(e.pulls) || !e.pulls.length || e.at <= Number(this.meta("pulls") ?? 0)) return; // nothing read, or older than what is known
+    this.setMeta("pulls", e.at);
+    const open = new Set();
+    for (const p of e.pulls) {
+      if (p.public !== true || !/^[\w.-]+\/[\w.-]+$/.test(p.repo) || !Number.isSafeInteger(p.number)) throw new Error("not a public pull request");
+      const name = `${p.repo}#${p.number}`, id = `pull:${name}`, old = this.get(id), why = String(p.why).slice(0, 200);
+      open.add(id);
+      if (p.verdict === "fail") continue; // the merge job could not read it this time
+      const state = pullState(p.verdict, why), data = { name, repo: p.repo, pr: p.number, why, url: `https://github.com/${p.repo}/pull/${p.number}` };
+      // the same state again gives it no more time, except that the owner may take as long as they like
+      const same = old?.state === state && state !== "owner";
+      const r = this.put(now, { id, kind: "pull", state, public: true, waits_on: state === "owner" ? `the owner: ${why}` : why, data, attempt: same ? old.attempt : 0, cause: same ? old.cause : null, deadline: same ? old.deadline : e.at + PULL_LIMIT[state] });
+      if (state === "owner") this.toInbox(r.since, r);
+    }
+    for (const r of this.where("kind = 'pull' AND deadline IS NOT NULL")) if (!open.has(r.id)) this.put(now, { ...r, state: "closed", cause: null });
   },
   "thread.working"(e, now) { thread(this, e, now, { state: "working", waits_on: "the end of its turn", deadline: e.at + TURN_LEASE }); },
   // A turn ended. Either the work is done, or it names what it waits for and until when. Neither: it is stuck now.

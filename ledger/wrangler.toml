@@ -11,7 +11,7 @@ enabled = true
 
 [vars]
 # the kinds whose repairs are carried out, comma separated. Empty: the ledger only writes down what it would do.
-ACT = ""
+ACT = "timer,run"
 
 [[durable_objects.bindings]]
 name = "LEDGER"

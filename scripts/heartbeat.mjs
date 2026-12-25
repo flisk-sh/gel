@@ -1,5 +1,5 @@
 #!/usr/bin/env node
-// Starts the merge job and the schedule watchdog, then the next beat (ADR 0031). Needs GH_TOKEN with actions: write,
+// Starts the merge job, the schedule watchdog and the ledger's job, then the next beat (ADR 0031). Needs GH_TOKEN with actions: write,
 // GITHUB_REPOSITORY and GITHUB_RUN_ID. --dry-run starts nothing. Kill switch: the repository variable GEL_PAUSE=1.
 import { execFileSync } from "node:child_process";
 import { mergeDue, mayBeatAgain } from "../lib/heartbeat.mjs";
@@ -20,6 +20,7 @@ try {
   if (mergeDue(api("workflows/merge-green.yml/runs?per_page=100", "[.workflow_runs[] | {event, conclusion, created_at}]"), new Date())) start("merge-green.yml");
 } catch (e) { failed++; console.log(`- merge-green.yml: cannot read runs (${e.message.split("\n")[0]})`); }
 start("schedule-watchdog.yml");
+start("ledger.yml"); // GitHub does not tell it about the runs started here (docs/adr/0053)
 if (mayBeatAgain(api(`runs/${process.env.GITHUB_RUN_ID}`).created_at, new Date())) start("heartbeat.yml");
 else console.log("::warning::this run was not held: check the wait timer of the heartbeat environment. No next beat started.");
 process.exitCode = failed ? 1 : 0;

@@ -15,7 +15,19 @@ export const TURN_LEASE = 20 * MIN;
 export const MAX_CHAIN = 3;
 
 /** States that are over. Every other state must have a deadline. */
-export const ENDED = new Set(["done", "failed", "moved", "answered"]);
+export const ENDED = new Set(["done", "failed", "moved", "answered", "closed"]);
+
+/** How long a pull request may stay in one state. One that waits for the owner may stay for ever, as long as somebody still sees it. */
+export const PULL_LIMIT = { moving: 4 * 60 * MIN, queued: 2 * DAY, blocked: DAY, draft: 7 * DAY, owner: DAY };
+// The merge job's own words for what only a person can settle (lib/merge-green.mjs, lib/merge-contributor.mjs; tests/ledger-pulls.test.mjs
+// checks that they still match). Anything else it skips is for the author to fix.
+const OWNER = /push record does not show|only a person merge|a person merges|hands it to a person|^labelled |someone else committed|not an agent branch|^from a fork|did not open it|this fixer may not|Dependabot is not merged here|a runtime major version|no version change found|no test or build check passed|no approval of the head|await approval|changes \.github|requires no check|required checks cannot be read|base branch changed after the approval/;
+/** What the merge job said about a pull request, as a state. */
+export function pullState(verdict, why) {
+  if (verdict === "hold") return "queued";
+  if (verdict !== "skip") return "moving";
+  return why === "draft" ? "draft" : OWNER.test(why) ? "owner" : "blocked";
+}
 
 /**
  * One list of repairs for each cause, tried in order. `action` is carried out by ledger/hands.mjs, which looks again before it acts.
@@ -31,6 +43,12 @@ export const REPAIRS = {
   "what it waits for did not come": { first: 10 * MIN, steps: ["wake", "wake"] },
   "check left behind": { first: 15 * MIN, steps: ["wake", "wake"] },
   "check did not fire": { first: 15 * MIN, steps: ["wake", "wake"] },
+  // pull requests are only watched for now: `pull` is not in ACT
+  "not merged in time": { first: 10 * MIN, steps: ["wake"] },
+  "its turn did not come": { first: 10 * MIN, steps: ["wake"] },
+  "nobody fixed it": { first: 10 * MIN, steps: ["wake"] },
+  "draft left behind": { first: 10 * MIN, steps: ["wake"] },
+  "nobody looked at it for a day": { first: 10 * MIN, steps: ["wake"] },
   "link expires": { first: 10 * MIN, steps: ["wake", "wake"] },
 };
 
@@ -45,6 +63,11 @@ export function expire(record) {
     case "thread waiting": return { state: "waiting", cause: "what it waits for did not come" };
     case "check armed": return { state: "late", cause: "check did not fire" };
     case "approval asked": return { state: "renewing", cause: "link expires" };
+    case "pull moving": return { state: "moving", cause: "not merged in time" };
+    case "pull queued": return { state: "queued", cause: "its turn did not come" };
+    case "pull blocked": return { state: "blocked", cause: "nobody fixed it" };
+    case "pull draft": return { state: "draft", cause: "draft left behind" };
+    case "pull owner": return { state: "owner", cause: "nobody looked at it for a day" };
     default: throw new Error(`no rule for a ${record.kind} that is ${record.state}`);
   }
 }
@@ -63,6 +86,8 @@ export function inboxLine(record) {
       ? { title: `${d.title} (the link expired)`, link: d.where ?? null, nothing: d.nothing }
       : { title: d.title, link: d.link, expires: d.expires, nothing: d.nothing };
   }
+  // waits: nothing is wrong, so it is no alarm
+  if (record.kind === "pull" && !record.cause) return { title: `${d.name}: ${d.why}`, link: d.url, nothing: "It stays open.", waits: true };
   return { title: `${d.name ?? record.id}: ${record.cause}, and the repair did not help`, link: d.url ?? null, nothing: "The ledger tries again tomorrow." };
 }
 
