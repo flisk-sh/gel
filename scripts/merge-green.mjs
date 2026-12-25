@@ -3,7 +3,7 @@
 // click merge. Dry run unless --apply. Stays while a pull request's checks run, up to --wait minutes; with --wait-for <repo,repo>
 // only a pull request of those repositories keeps it.
 // The rules are lib/merge-green.mjs. Why a job and not `gh pr merge --auto`: docs/adr/0006. Pin bumps: docs/adr/0014.
-import { verdict, requiredOnly, requiredChecks, newest, backlogStep, capped, readStatuses, retryDue, cannotPass, needsFresh, freshStep, isFixPr, needsPushes, pushesPath, AGENT_AUTHOR, RETRY, ORG_PREFIX, SINCE, BACKLOG, DEPENDABOT } from "../lib/merge-green.mjs";
+import { verdict, requiredOnly, requiredChecks, newest, backlogStep, capped, readStatuses, retryDue, cannotPass, needsFresh, freshStep, isFixPr, needsPushes, pushesPath, readReplaced, AGENT_AUTHOR, RETRY, ORG_PREFIX, SINCE, BACKLOG, DEPENDABOT } from "../lib/merge-green.mjs";
 import { contributorVerdict, approvals, CONTRIBUTOR_EXCLUDED, CONTRIBUTORS_PER_RUN } from "../lib/merge-contributor.mjs";
 import { orgGh } from "../lib/org-pr.mjs";
 
@@ -67,6 +67,7 @@ async function pass() {
       if (pr.state !== "OPEN") continue;
       // who pushed, by GitHub's record: a commit's author is only what the pusher wrote (pushedOnlyBy, lib/merge-green.mjs)
       if (needsPushes(pr)) pr.pushes = api(pushesPath(repo, pr.headRefName));
+      pr.replaced = readReplaced({ api, repo, base: baseOf(repo), pr });
       const checks = api(`repos/${repo}/commits/${pr.headRefOid}/check-runs?per_page=100`);
       if (checks.total_count > checks.check_runs.length) { console.log(`skip  ${url} more than 100 check runs`); continue; }
       const readStatus = () => api(`repos/${repo}/commits/${pr.headRefOid}/status?per_page=100`);

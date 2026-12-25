@@ -53,6 +53,27 @@ branch ask the same before they do: `gel/safe-deploy` (`land` in `lib/safe-deplo
 `scripts/autofix.mjs`) and the code-scanning fixes (`holdMerge` in `lib/fix-alerts.mjs`). With the personal fallback token the
 pushes are that person's, so those pull requests wait until the App works again.
 
+## Amended 2026-12-25
+
+One push by a person held a `gel/batch` pull request for as long as its branch lived, also after GEL had rebuilt the branch from the
+default branch and nothing of that push was left. Eight pull requests waited like that (flisk-sh/gel#657, flisk-sh/chat#1189). GEL now
+merges such a pull request again when `replacedByGel` in `lib/merge-green.mjs` holds:
+
+- the push record is complete, GEL made the branch, and after the last push by anyone else GEL force-pushed it and pushed the head;
+- the commits are one line without merges, from the default branch to the head;
+- none of them is in what anyone else pushed (GitHub's compare of each such push with the head);
+- GitHub signed each one as made by the GEL App;
+- none comes from a producer that reads the open branch (`CARRIES_OVER`).
+
+No single one of these is enough. Git takes any name, so a name proves nothing. GitHub's signature does not either: a squash merge
+names the pull request's author, so a person who squash merges a pull request of GEL's into a branch of their own can get a signed commit
+in GEL's name with their code in it. They have to push it, and the push record shows that. The record alone misses what GEL copies: `mcp-probe`
+and `bench-refresh` keep the measurement the open branch holds, so what somebody wrote there would come back in a commit GEL signs.
+
+Every read names a commit and the merge asks for that same head (`--match-head-commit`), so GitHub refuses it when a push lands in between.
+Only `gel/batch` gets this, because only its job was checked for what it carries over, and not in `secrets`. Such a pull request
+waits for every check, a pin too. Whoever holds the App's key is GEL to all of these rules, as before.
+
 ## Alternatives
 
 - **Merge with no check at all** (bypass the ruleset). The flisk-gel App is not a bypass actor, and adding it would let every org-job
