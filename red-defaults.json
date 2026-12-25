@@ -1,5 +1,5 @@
 {
-  "at": "2026-12-25T02:24:14.746Z",
+  "at": "2026-12-25T02:49:49.739Z",
   "red": [
     {
       "repo": "flisk-sh/secrets",
@@ -87,7 +87,6 @@
       "branch": "main",
       "private": false,
       "failing": [
-        "deploy / Deploy",
         "Live site https://ads.flisk.si/: does not open: Chrome could not open https://ads.flisk.si/: net::ERR_NAME_NOT_RESOLVED"
       ]
     },
@@ -551,7 +550,6 @@
     "flisk-sh/ads": {
       "since": "2026-12-25T01:22:38.539Z",
       "failing": [
-        "deploy / Deploy",
         "Live site https://ads.flisk.si/: does not open: Chrome could not open https://ads.flisk.si/: net::ERR_NAME_NOT_RESOLVED"
       ]
     }
