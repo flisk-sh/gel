@@ -98,7 +98,7 @@ export class Ledger {
     const shared = action === "wake" ? this.where("cause = ? AND owner = ? AND attempt = ?", record.cause, record.owner, record.attempt) : [record];
     const key = action === "wake" ? `wake ${record.owner} ${record.cause} ${Math.min(...shared.map((r) => r.since))} ${record.attempt}` : `${action} ${record.id} ${record.cause} ${record.since} ${record.attempt}`;
     const args = action === "wake" ? { thread: record.owner, ...(this.get(record.owner)?.data.wake ?? {}), text: wakeText(shared) }
-      : { repo: record.data.repo, workflow: record.data.workflow, run: record.data.run, limit: record.data.limit, inputs: record.data.inputs };
+      : { repo: record.data.repo, workflow: record.data.workflow, run: record.data.run, limit: record.data.limit, inputs: record.data.inputs, partial: record.data.partial };
     const known = this.sql("SELECT 1 FROM commands WHERE key = ?", key).length > 0;
     if (!known) {
       this.sql("INSERT INTO commands (key, record, action, args, state, at) VALUES (?, ?, ?, ?, 'queued', ?)", key, record.id, action, JSON.stringify(args), now);
@@ -119,7 +119,10 @@ export class Ledger {
       for (const { id } of this.sql("SELECT id FROM records WHERE deadline <= ? ORDER BY deadline, id", now)) {
         const r = this.get(id);
         if (r.deadline === null || r.deadline > now) continue; // an earlier one in this round changed it
-        if (r.cause) this.repair(now, r);
+        // the work this timer starts is under way: nothing is late
+        const busy = r.kind === "timer" ? this.where("kind = 'run' AND state IN ('waiting', 'running') AND deadline > ?", now).find((x) => x.data.workflow === r.data.workflow && x.data.scope === "full") : null;
+        if (busy) this.put(now, { ...r, state: "armed", cause: null, attempt: 0, deadline: busy.deadline });
+        else if (r.cause) this.repair(now, r);
         else { const { state, cause } = expire(r); this.trouble(now, r, state, cause); }
       }
       this.sql("DELETE FROM events WHERE at < ?", now - KEEP);
@@ -144,6 +147,9 @@ export class Ledger {
   }
 
   // ---- commands ----
+  /** Once a day the ledger asks to be compared with GitHub: an event can get lost, and then no deadline is ever set. */
+  wantsCompare(now) { return now - Number(this.meta("compared") ?? 0) > DAY; }
+
   /** Hand out what is queued. Whoever takes it reports within COMMAND_LEASE. */
   take(now, max = 20) {
     return this.tx(() => this.commands("queued").slice(0, max).map((c) => {
@@ -160,27 +166,35 @@ export class Ledger {
       if (!c) return;
       this.sql("UPDATE commands SET state = ?, result = ?, lease = NULL WHERE key = ?", state, String(result ?? "").slice(0, 300), key);
       this.log(now, c.record, `${c.action}: ${state}${result ? ` (${String(result).slice(0, 200)})` : ""}`);
-      // no reason to wait for an effect that cannot come
       const r = this.get(c.record);
+      if (state === "not needed" && c.action === "start" && r?.cause) this.settle(now, r);
+      // no reason to wait for an effect that cannot come
       if (state === "failed" && r?.cause) this.put(now, { ...r, deadline: Math.min(r.deadline, now + 60_000) });
     });
+  }
+
+  /** Somebody else does the work already, which GitHub showed. */
+  settle(now, r) {
+    if (r.kind === "timer") this.put(now, { ...r, state: "armed", cause: null, attempt: 0, deadline: now + r.data.every + r.data.grace });
+    else this.put(now, { ...r, state: "done", cause: null });
   }
 
   /** For the outside watcher. Overdue means that the alarm did not fire. */
   health(now) {
     const due = this.sql("SELECT MIN(deadline) AS t FROM records")[0].t;
-    return { ok: due === null || due > now - 5 * 60_000, last_event: Number(this.meta("last_event")) || null, overdue_since: due !== null && due <= now ? due : null, missed_events: Number(this.meta("missed") ?? 0) };
+    return { ok: due === null || due > now - 5 * 60_000, last_event: Number(this.meta("last_event")) || null, overdue_since: due !== null && due <= now ? due : null, missed_events: Number(this.meta("missed") ?? 0), inbox: this.inbox().filter((i) => i.public).map(({ title, link }) => ({ title, link })) };
   }
 }
 
 const run = (id) => `run:${id}`;
-const open = (l, slot) => l.where("kind = 'run' AND state IN ('waiting', 'running')").filter((r) => r.data.slot === slot);
+/** A later run that does, or did, all of this one's work. */
+const heirOf = (l, id, data) => l.where("kind = 'run' AND state IN ('waiting', 'running', 'done')").find((o) => o.id !== id && o.data.slot === data.slot && covers(o.data, data) && (o.state !== "done" || (o.data.good && o.data.created >= data.created)));
 
 function seeRun(l, e, now) {
   const id = run(e.run), old = l.get(id);
   // Events overtake each other, so a run never goes back. Seeing it in the same state again is no news, and must not extend its time.
   if (old && (ENDED.has(old.state) || old.state === "lost" || ORDER[e.status] <= ORDER[old.state])) return false;
-  const data = { ...old?.data, name: e.name ?? old?.data.name ?? e.workflow, repo: e.repo, workflow: e.workflow, run: e.run, slot: e.slot ?? e.workflow, scope: e.scope ?? old?.data.scope ?? "full", limit: e.limit ?? old?.data.limit ?? RUN_LIMIT, url: e.url ?? old?.data.url };
+  const data = { ...old?.data, name: e.name ?? old?.data.name ?? e.workflow, repo: e.repo, partial: e.partial ?? old?.data.partial, workflow: e.workflow, run: e.run, slot: e.slot ?? e.workflow, scope: e.scope ?? old?.data.scope ?? "full", created: old?.data.created ?? e.created ?? e.at, good: e.conclusion === "success", limit: e.limit ?? old?.data.limit ?? RUN_LIMIT, url: e.url ?? old?.data.url };
   const r = { id, kind: "run", owner: e.workflow, public: e.public ?? old?.public ?? false, data };
   if (e.status !== "completed") {
     // the work of runs that were lost in this slot goes to this one, when it does all of it
@@ -195,8 +209,8 @@ function seeRun(l, e, now) {
   }
   if (e.conclusion !== "cancelled" && e.conclusion !== "timed_out") { l.put(now, { ...r, state: e.conclusion === "success" ? "done" : "failed" }); return true; }
   // It did not do its work. Fine if another run that is open does all of it.
-  const heir = open(l, data.slot).find((o) => o.id !== id && covers(o.data, data));
-  if (heir) { l.put(now, { ...r, state: "done" }); l.log(now, id, `cancelled, ${heir.id} does its work`); return true; }
+  const heir = heirOf(l, id, data);
+  if (heir) { l.put(now, { ...r, state: "done" }); l.log(now, id, `${e.conclusion}, ${heir.id} does its work`); return true; }
   l.trouble(now, { ...r, waits_on: `another run in ${data.slot}` }, "lost", "run lost");
   return true;
 }
@@ -213,14 +227,18 @@ const ON = {
   // A timer fired, or was set up. every: how often it should, grace: how late it may be.
   "timer.fired"(e, now) {
     const id = `timer:${e.timer}`, old = this.get(id);
-    const data = { ...old?.data, name: e.timer, repo: e.repo ?? old?.data.repo, workflow: e.workflow ?? old?.data.workflow, every: e.every ?? old?.data.every, grace: e.grace ?? old?.data.grace ?? 0, url: e.url ?? old?.data.url };
+    const data = { ...old?.data, name: e.timer, repo: e.repo ?? old?.data.repo, workflow: e.workflow ?? old?.data.workflow, partial: e.partial ?? old?.data.partial, every: e.every ?? old?.data.every, grace: e.grace ?? old?.data.grace ?? 0, url: e.url ?? old?.data.url };
     this.put(now, { id, kind: "timer", state: "armed", owner: data.workflow, waits_on: "its next beat", public: e.public ?? old?.public ?? false, data, deadline: e.at + data.every + data.grace });
   },
   "run.seen"(e, now) { seeRun(this, e, now); },
   // Somebody compared the ledger with GitHub. What it did not know is a fault of the intake, except the first time.
   "runs.compared"(e, now) {
     const first = this.meta("compared") === null;
-    for (const r of e.runs) if (seeRun(this, { ...r, at: Math.min(r.at ?? now, now) }, now) && !first) { this.count("missed"); this.log(now, run(r.run), "an event was missed"); }
+    // a run that is over and was never known is history: nothing is started again for it
+    for (const r of e.runs) if (r.status === "completed" && !this.get(run(r.run))) {
+      this.put(now, { id: run(r.run), kind: "run", state: "done", owner: r.workflow, public: !!r.public, data: { name: r.name, repo: r.repo, workflow: r.workflow, run: r.run, slot: r.workflow, scope: r.scope ?? "full", created: r.created ?? now, good: r.conclusion === "success", url: r.url } });
+      if (!first) { this.count("missed"); this.log(now, run(r.run), "an event was missed"); }
+    } else if (seeRun(this, { ...r, at: Math.min(r.at ?? now, now) }, now) && !first) { this.count("missed"); this.log(now, run(r.run), "an event was missed"); }
     this.setMeta("compared", now);
   },
   "thread.working"(e, now) { thread(this, e, now, { state: "working", waits_on: "the end of its turn", deadline: e.at + TURN_LEASE }); },

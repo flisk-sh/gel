@@ -1,6 +1,7 @@
-// The ledger as a Cloudflare Worker with one Durable Object (docs/adr/0053). Not deployed yet: that is step 3 of the ADR.
-//   GET  /                     status page           GET  /health              for the watcher in gel
-//   POST /v1/events            { events: [...] }     POST /v1/commands/take    POST /v1/commands/report
+// The ledger as a Cloudflare Worker with one Durable Object (docs/adr/0053), at https://gel.flisk.si/ledger.
+//   GET  /ledger               status page           GET  /ledger/health              for the watcher in gel
+//   POST /ledger/v1/events     { events: [...] }     POST /ledger/v1/commands/take    POST /ledger/v1/commands/report
+//   POST /ledger/v1/token      { token, expires }    a GitHub token for one hour and for gel only, to ask gel for a run of ledger.yml
 // The two halves: this Worker checks who is calling, the object keeps the records. One object, so what one record does to another is one
 // transaction, and one alarm, set to the earliest deadline.
 import { DurableObject } from "cloudflare:workers";
@@ -13,6 +14,9 @@ const answer = (body, status = 200) => Response.json(body, { status, headers: HE
 /** The account shares 100,000 requests a day with every other Worker (docs/adr/0019). */
 const PER_DAY = 10_000;
 const MAX_BODY = 256 * 1024;
+const BASE = "/ledger";
+/** A command that nobody took is asked for again after this long. */
+const NUDGE_MS = 3 * 60_000;
 
 export class LedgerObject extends DurableObject {
   constructor(ctx, env) {
@@ -23,11 +27,32 @@ export class LedgerObject extends DurableObject {
     );
   }
   async plan() {
-    const next = this.ledger.next();
+    const due = this.ledger.next(), waiting = this.ledger.commands("queued").length ? Date.now() + NUDGE_MS : null;
+    const next = due === null || waiting === null ? due ?? waiting : Math.min(due, waiting);
     if (next === null) await this.ctx.storage.deleteAlarm();
     else await this.ctx.storage.setAlarm(Math.max(next, Date.now() + 1000));
   }
-  async alarm() { this.ledger.tick(Date.now()); await this.plan(); }
+  async alarm() { this.ledger.tick(Date.now()); await this.nudge(); await this.plan(); }
+  /** Commands are carried out by a job in gel. When none is about to run, ask for one. */
+  async nudge() {
+    const now = Date.now(), { token, expires } = (await this.ctx.storage.get("token")) ?? {};
+    if (!this.ledger.commands("queued").length || now - Number(this.ledger.meta("nudged") ?? 0) < NUDGE_MS - 5000) return;
+    this.ledger.setMeta("nudged", now);
+    if (!token || expires <= now) return this.ledger.log(now, null, "no token to ask gel for a run: the command waits for the next event");
+    try {
+      const res = await fetch("https://api.github.com/repos/flisk-sh/gel/dispatches", {
+        method: "POST", redirect: "manual", signal: AbortSignal.timeout(10_000), body: JSON.stringify({ event_type: "ledger" }),
+        headers: { authorization: `Bearer ${token}`, accept: "application/vnd.github+json", "content-type": "application/json", "user-agent": "flisk-sh-gel-ledger", "x-github-api-version": "2022-11-28" },
+      });
+      if (!res.ok) this.ledger.log(now, null, `gel refused a run: ${res.status}`);
+    } catch (e) { this.ledger.log(now, null, `gel could not be asked for a run: ${e.name}`); }
+  }
+  async token({ token, expires }) {
+    const now = Date.now();
+    if (!/^ghs_[\w.-]{20,1000}$/.test(token ?? "") || !(expires > now && expires <= now + 3_700_000)) return { error: "not a token for one hour" };
+    await this.ctx.storage.put("token", { token, expires });
+    return { ok: true };
+  }
   spend(now) {
     const day = new Date(now).toISOString().slice(0, 10), [d, n] = (this.ledger.meta("requests") ?? "").split(" ");
     const used = d === day ? Number(n) + 1 : 1;
@@ -45,7 +70,7 @@ export class LedgerObject extends DurableObject {
     await this.plan();
     return { taken, refused };
   }
-  async take() { const now = Date.now(); if (!this.spend(now)) return { error: "too many requests today" }; const commands = this.ledger.take(now); await this.plan(); return { commands }; }
+  async take() { const now = Date.now(); if (!this.spend(now)) return { error: "too many requests today" }; const commands = this.ledger.take(now), compare = this.ledger.wantsCompare(now); await this.plan(); return { commands, compare }; }
   async report(r) { const now = Date.now(); if (!this.spend(now)) return { error: "too many requests today" }; this.ledger.report(now, r); await this.plan(); return { ok: true }; }
   health() { return this.ledger.health(Date.now()); }
   page() { return page(this.ledger, Date.now()); }
@@ -55,7 +80,9 @@ const keys = githubKeys();
 
 export default {
   async fetch(request, env) {
-    const { pathname } = new URL(request.url);
+    const full = new URL(request.url).pathname;
+    if (full !== BASE && !full.startsWith(`${BASE}/`)) return answer({ error: "not found" }, 404);
+    const pathname = full.slice(BASE.length) || "/";
     const object = env.LEDGER.get(env.LEDGER.idFromName("one"));
     if (request.method === "GET" && pathname === "/") return new Response(await object.page(), { headers: { ...HEADERS, "content-type": "text/html; charset=utf-8" } });
     if (request.method === "GET" && pathname === "/health") { const h = await object.health(); return answer(h, h.ok ? 200 : 503); }
@@ -71,6 +98,10 @@ export default {
       if (!Array.isArray(body?.events) || body.events.length > 200) return answer({ error: "events: a list of at most 200" }, 400);
       if (body.events.some((e) => !may.includes(e?.type))) return answer({ error: "this workflow does not send that event" }, 403);
       out = await object.events(body.events);
+    } else if (pathname === "/v1/token") {
+      if (!may.includes("token")) return answer({ error: "not found" }, 404);
+      out = await object.token(body);
+      return answer(out, out.error ? 400 : 200);
     } else if (!may.includes("commands")) return answer({ error: "not found" }, 404);
     else if (pathname === "/v1/commands/take") out = await object.take();
     else if (pathname === "/v1/commands/report") out = await object.report(body);

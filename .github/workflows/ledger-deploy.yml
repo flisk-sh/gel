@@ -1,0 +1,33 @@
+# Deploys the ledger (docs/adr/0053) to https://gel.flisk.si/ledger, on the free plan, with the token that deploys gel.flisk.si.
+name: Deploy ledger
+
+on:
+  push:
+    branches: [main]
+    paths: ["ledger/**", ".github/workflows/ledger-deploy.yml"]
+  workflow_dispatch:
+  # The rotator starts this after it stores a new token, and goes red if it fails (flisk-sh/secrets ADR-0028).
+  repository_dispatch:
+    types: [deploy-token-rotated]
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ledger-deploy
+  cancel-in-progress: false
+
+jobs:
+  deploy:
+    uses: flisk-sh/.github/.github/workflows/deploy-worker.yml@7c43eb5b9ca5fd7d0ae791f6a6f63bd01faaffd4
+    with:
+      url: https://gel.flisk.si/ledger
+      checks: |
+        /ledger 200 pieces of work
+        /ledger/health 200 last_event
+      directory: ledger
+      test: node --test tests/ledger.test.mjs
+      database: false
+    secrets:
+      CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+      CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}

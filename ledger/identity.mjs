@@ -1,12 +1,10 @@
 // Who may tell the ledger something. A GitHub job proves which workflow it is with the token GitHub signs for it, so there is no key to
 // keep (as in lib/trace-read.mjs). Only the workflows in SENDERS, on main, and each only for what it knows.
 const ISSUER = "https://token.actions.githubusercontent.com";
-export const AUDIENCE = "https://ledger.flisk.si";
+export const AUDIENCE = "https://gel.flisk.si/ledger";
 const REPO = "flisk-sh/gel";
 export const SENDERS = {
-  "merge-green.yml": ["run.seen", "timer.fired"],
-  "heartbeat.yml": ["run.seen", "timer.fired"],
-  "schedule-watchdog.yml": ["run.seen", "runs.compared", "timer.fired", "commands"],
+  "ledger.yml": ["run.seen", "runs.compared", "timer.fired", "commands", "token"],
 };
 
 const bytes = (s) => Uint8Array.from(atob(s.replace(/-/g, "+").replace(/_/g, "/")), (c) => c.charCodeAt(0));

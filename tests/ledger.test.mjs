@@ -21,9 +21,9 @@ class World {
     this.github = githubClient({ token: "t", fetcher: async (url, o) => this.answer(o.method, new URL(url).pathname.slice(1), o.body && JSON.parse(o.body)) });
   }
   tell(run) {
-    const e = runEvent(run, { partial: run.event === "workflow_run", jobStart: run.job });
+    const e = runEvent(run, { partial: "workflow_run", jobStart: run.job });
     if (!this.loses(e, run)) this.ledger.apply(e, this.now);
-    if (run.path.endsWith(MERGE) && run.status === "in_progress" && run.event !== "workflow_run") this.send({ id: `full ${run.id}`, type: "timer.fired", timer: "full merge run", repo: HOME, workflow: MERGE, every: 15 * MIN, grace: 20 * MIN });
+    if (run.path.endsWith(MERGE) && run.status === "in_progress" && run.event !== "workflow_run") this.send({ id: `full ${run.id}`, type: "timer.fired", timer: "full merge run", repo: HOME, workflow: MERGE, partial: "workflow_run", every: 15 * MIN, grace: 20 * MIN });
   }
   send(e) { return this.ledger.apply({ public: true, ...e }, this.now); }
   end(run, conclusion) { Object.assign(run, { status: "completed", conclusion, updated_at: new Date(this.now).toISOString() }); this.tell(run); this.fill(run.path); }

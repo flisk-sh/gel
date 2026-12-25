@@ -1,7 +1,10 @@
 name = "gel-ledger"
 main = "worker.mjs"
 compatibility_date = "2026-11-01"
-routes = [{ pattern = "ledger.flisk.si", custom_domain = true }]
+# a route runs before the site on the same host (developers.cloudflare.com/workers/configuration/routing/custom-domains/)
+routes = [{ pattern = "gel.flisk.si/ledger*", zone_name = "flisk.si" }]
+workers_dev = false
+preview_urls = false
 
 [observability]
 enabled = true

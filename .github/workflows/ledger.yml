@@ -1,0 +1,47 @@
+# Tells the ledger (https://gel.flisk.si/ledger, docs/adr/0053) when a run of the merge job, the heartbeat or the schedule watchdog starts
+# or ends, and carries out its commands: cancel a run that hangs, start a job that is late. GitHub starts this for each such run, and the
+# ledger asks for one (repository_dispatch) when a deadline passed and nothing else runs.
+# To stop it at once: turn this workflow off, or set the repository variable GEL_LEDGER_PAUSE (or GEL_PAUSE) to 1. The ledger then only watches.
+name: Ledger
+on:
+  workflow_run:
+    workflows: [Merge green agent PRs, Heartbeat, Schedule watchdog]
+    types: [requested, in_progress, completed]
+  repository_dispatch:
+    types: [ledger]
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  tell:
+    # only the merge job has a slot to lose, so the others count when they are done
+    if: vars.GEL_PAUSE != '1' && vars.GEL_LEDGER_PAUSE != '1' && (github.event_name != 'workflow_run' || github.event.workflow_run.name == 'Merge green agent PRs' || github.event.action == 'completed')
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    permissions:
+      contents: read
+      actions: write # cancel a hung run, start a late job
+      id-token: write # proves to the ledger which workflow this is
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      # Each beat gives the ledger a token that works for one hour, in gel only, so it can start this workflow when gel is silent. It is not
+      # revoked at the end of the job, because the ledger uses it after that. GitHub has no narrower right for repository_dispatch.
+      - name: A token for one hour
+        id: hour
+        if: github.event_name == 'workflow_run' && github.event.workflow_run.name == 'Heartbeat'
+        continue-on-error: true
+        uses: actions/create-github-app-token@acaece7d8da19e4b5d04e168913c70a76932682e # v3.5.0
+        with:
+          app-id: ${{ secrets.GEL_APP_ID }}
+          private-key: ${{ secrets.GEL_APP_PRIVATE_KEY }}
+          owner: flisk-sh
+          repositories: gel
+          permission-contents: write
+          skip-token-revoke: true
+      - name: Tell the ledger, and do what it asks
+        env:
+          GH_TOKEN: ${{ github.token }}
+          LEDGER_TOKEN: ${{ steps.hour.outputs.token }}
+        run: node ledger/tell.mjs

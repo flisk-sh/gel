@@ -1,4 +1,5 @@
 // The status page: what is open, what is in trouble, and what waits for the owner. Work that is not public is a number, never a name.
+// gel:no-site-chrome a tool page for the owner, with a policy that lets in no scripts
 const esc = (s) => String(s ?? "").replace(/[&<>"']/g, (c) => `&#${c.charCodeAt(0)};`);
 const web = (u) => (/^https:\/\//.test(u ?? "") ? u : null);
 const when = (t, now) => { const m = Math.round((t - now) / 60_000), a = Math.abs(m), n = a < 120 ? `${a} min` : a < 2880 ? `${Math.round(a / 60)} h` : `${Math.round(a / 1440)} days`; return m >= 0 ? `in ${n}` : `${n} ago`; };

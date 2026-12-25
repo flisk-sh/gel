@@ -1,6 +1,8 @@
 # The ledger
 
-One durable record for each piece of work: who has it, what it waits for, and until when. When a deadline passes it repairs the work, or puts it in the owner's inbox. Why and how: [ADR 0053](../docs/adr/0053-a-ledger-knows-what-every-piece-of-work-waits-for.md). Status: built and tested, **not deployed**, and nothing in gel sends it events yet.
+One durable record for each piece of work: who has it, what it waits for, and until when. When a deadline passes it repairs the work, or puts it in the owner's inbox. Why and how: [ADR 0053](../docs/adr/0053-a-ledger-knows-what-every-piece-of-work-waits-for.md). Live at https://gel.flisk.si/ledger, deployed by `.github/workflows/ledger-deploy.yml`.
+
+**To stop it:** `gh variable set GEL_LEDGER_PAUSE -R flisk-sh/gel --body 1`, or turn the workflow `Ledger` off. It then carries out nothing.
 
 | File | What it does |
 | --- | --- |
@@ -8,12 +10,13 @@ One durable record for each piece of work: who has it, what it waits for, and un
 | `engine.mjs` | Records, events, the one alarm, commands and the inbox. No clock and no network |
 | `hands.mjs` | Carries out a command on GitHub, after it looked whether it still makes sense |
 | `identity.mjs` | Which gel workflow is calling, from the token GitHub signs for each job |
+| `tell.mjs` | The job in gel (`.github/workflows/ledger.yml`) that sends events and runs the commands |
 | `page.mjs` | The status page. Private work is a number there |
 | `worker.mjs`, `wrangler.toml` | The Cloudflare Worker and its Durable Object |
 | `node-store.mjs` | The same storage on Node's SQLite, for tests |
 
 Nothing here imports the rest of gel, so the folder can move to a repository of its own.
 
-- Test: `node --test tests/ledger.test.mjs`. It replays the five jams of 24 December 2026.
+- Test: `node --test tests/ledger*.test.mjs`. It replays the five jams of 24 December 2026.
 - A new cause is one entry in `REPAIRS`, one line in `expire` or in an event, and one replay in the tests.
 - `ACT` in `wrangler.toml` lists the kinds that are repaired. For the others the ledger only writes down what it would do.

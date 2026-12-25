@@ -18,16 +18,16 @@ export const githubClient = ({ token, base = "https://api.github.com", fetcher =
 /** GitHub's many words for a run that has not started. */
 export const status = (r) => (r.status === "completed" ? "completed" : r.status === "in_progress" ? "running" : "waiting");
 /**
- * A run as the ledger's event. `at` is when it got its slot, or got in line. jobStart: the run's own times do not tell that.
- * A run after another workflow does less than a full one only where `partial` says so.
+ * A run as the ledger's event. `at` is when it got its slot, or got in line. The run's own times do not tell when it got the slot, so
+ * without jobStart it is the time of the last change, which can only give it more time. partial: runs of this event do less than a full one.
  */
-export function runEvent(r, { jobStart, partial = false, limit } = {}) {
-  const s = status(r);
+export function runEvent(r, { jobStart, partial, limit } = {}) {
+  const s = status(r), created = Date.parse(r.created_at);
   return {
     id: `run ${r.id} ${r.run_attempt ?? 1} ${s}${r.conclusion ? ` ${r.conclusion}` : ""}`, type: "run.seen",
     run: `${r.id}.${r.run_attempt ?? 1}`, repo: r.repository.full_name, workflow: r.path.split("/").pop().split("@")[0], name: r.name, status: s, conclusion: r.conclusion ?? undefined,
-    scope: partial ? r.event : "full", limit, url: r.html_url, public: r.repository.private === false,
-    at: Date.parse(s === "running" ? jobStart ?? r.run_started_at ?? r.created_at : s === "waiting" ? r.created_at : r.updated_at),
+    scope: partial && r.event === partial ? r.event : "full", partial, limit, created, url: r.html_url, public: r.repository.private === false,
+    at: Date.parse(s === "running" ? jobStart ?? r.updated_at : s === "waiting" ? r.run_started_at ?? r.created_at : r.updated_at),
   };
 }
 
@@ -58,8 +58,8 @@ export async function carryOut({ action, args }, github) {
         const w = await github("GET", `repos/${args.repo}/actions/workflows/${args.workflow}`);
         if (w.state !== "active") return done("failed", `${args.workflow} is turned off`);
         const { workflow_runs: runs } = await github("GET", `repos/${args.repo}/actions/workflows/${args.workflow}/runs?per_page=20`);
-        // a run somebody started by hand or a timer started does all the work; one after another workflow may not
-        const other = runs.find((r) => r.status !== "completed" && r.event !== "workflow_run" && String(r.id) !== String(args.run).split(".")[0]);
+        // args.partial: the kind of run that does not do all the work, so it is no reason to start none
+        const other = runs.find((r) => r.status !== "completed" && r.event !== args.partial && String(r.id) !== String(args.run).split(".")[0]);
         if (other) { seen.push(runEvent(other)); return done("not needed", `run ${other.id} is ${other.status}`); }
         const { default_branch: ref } = await github("GET", `repos/${args.repo}`);
         await github("POST", `repos/${args.repo}/actions/workflows/${args.workflow}/dispatches`, { ref, ...(args.inputs ? { inputs: args.inputs } : {}) });
