@@ -1,5 +1,5 @@
 {
-  "at": "2026-12-25T06:29:29.376Z",
+  "at": "2026-12-25T07:22:11.103Z",
   "red": [
     {
       "repo": "flisk-sh/browser",
@@ -41,7 +41,7 @@
       "branch": "main",
       "private": false,
       "failing": [
-        "Trace group d539537f222ef0d5: inference /v<n>/chat/completions error, 72 events, first 2026-12-11T20:22Z, last 2026-12-25T03:27Z, commit unknown. The error text is in flisk-sh/.github-private, branch trace-notes, trace-notes.json; do not copy it into a public place.",
+        "Trace group d539537f222ef0d5: inference /v<n>/chat/completions error, 74 events, first 2026-12-11T20:22Z, last 2026-12-25T06:25Z, commit unknown. The error text is in flisk-sh/.github-private, branch trace-notes, trace-notes.json; do not copy it into a public place.",
         "Trace group 7def73f4f9b92642: inference /v<n>/guest/messages error, 22 events, first 2026-12-24T23:47Z, last 2026-12-24T23:59Z, commit unknown. The error text is in flisk-sh/.github-private, branch trace-notes, trace-notes.json; do not copy it into a public place.",
         "Trace group 461c76bac2cad8b0: inference /v<n>/chat error, 1 events, first 2026-12-25T00:46Z, last 2026-12-25T00:46Z, commit unknown. The error text is in flisk-sh/.github-private, branch trace-notes, trace-notes.json; do not copy it into a public place."
       ]
@@ -82,14 +82,6 @@
       "private": false,
       "failing": [
         "notify"
-      ]
-    },
-    {
-      "repo": "flisk-sh/ads",
-      "branch": "main",
-      "private": false,
-      "failing": [
-        "Live site https://ads.flisk.si/: does not open: Chrome could not open https://ads.flisk.si/: net::ERR_NAME_NOT_RESOLVED"
       ]
     }
   ],
@@ -508,7 +500,7 @@
     "flisk-sh/flisk-inference": {
       "since": "2026-12-24T19:24:09.746Z",
       "failing": [
-        "Trace group d539537f222ef0d5: inference /v<n>/chat/completions error, 72 events, first 2026-12-11T20:22Z, last 2026-12-25T03:27Z, commit unknown. The error text is in flisk-sh/.github-private, branch trace-notes, trace-notes.json; do not copy it into a public place.",
+        "Trace group d539537f222ef0d5: inference /v<n>/chat/completions error, 74 events, first 2026-12-11T20:22Z, last 2026-12-25T06:25Z, commit unknown. The error text is in flisk-sh/.github-private, branch trace-notes, trace-notes.json; do not copy it into a public place.",
         "Trace group 7def73f4f9b92642: inference /v<n>/guest/messages error, 22 events, first 2026-12-24T23:47Z, last 2026-12-24T23:59Z, commit unknown. The error text is in flisk-sh/.github-private, branch trace-notes, trace-notes.json; do not copy it into a public place.",
         "Trace group 461c76bac2cad8b0: inference /v<n>/chat error, 1 events, first 2026-12-25T00:46Z, last 2026-12-25T00:46Z, commit unknown. The error text is in flisk-sh/.github-private, branch trace-notes, trace-notes.json; do not copy it into a public place."
       ]
@@ -549,7 +541,9 @@
       "since": "2026-12-25T01:22:38.539Z",
       "failing": [
         "Live site https://ads.flisk.si/: does not open: Chrome could not open https://ads.flisk.si/: net::ERR_NAME_NOT_RESOLVED"
-      ]
+      ],
+      "fixedAt": "2026-12-25T07:22:11.103Z",
+      "pr": "https://github.com/flisk-sh/ads/pull/35"
     }
   }
 }
