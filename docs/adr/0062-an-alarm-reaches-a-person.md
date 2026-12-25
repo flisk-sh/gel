@@ -23,7 +23,8 @@ At 15:44 UTC 93,321 were used.
 
 - **An hourly comment.** Rejected: seven mentions before noon teach a person to ignore them.
 - **GEL sets the firewall rule itself.** It would need a token that can change the firewall of the live sites, and the rule that worked
-  needed a look at live traffic. The owner can still choose this; it is a new right, so it needs their yes.
+  needed a look at live traffic. The owner can still choose this; it is a new right, so it needs their yes. (The owner said yes the same day:
+  [ADR 0063](0063-the-gate-challenges-a-site-whose-traffic-jumps.md).)
 - **The task that fixes red branches takes the alarm.** It runs every six hours and has no access to the dashboard.
 - **The paid Workers plan.** It ends the limit for 5 dollars a month at least. The owner decided to stay on the free plan (ADR 0019).
 
