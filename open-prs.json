@@ -1,10 +1,150 @@
 {
-  "at": "2026-12-25T07:01:46.310Z",
+  "at": "2026-12-25T10:08:03.484Z",
   "repos": [
     {
       "repo": "flisk-sh/flisk-cli",
       "branch": "main",
       "prs": [
+        {
+          "number": 1323,
+          "title": "fix(logs): allow reading saved local-process logs when services are stopped",
+          "kind": "contributor",
+          "author": "CodedStars-hub",
+          "branch": "fix/1313-logs-stopped-native-run",
+          "base": "main",
+          "draft": false,
+          "labels": [
+            "release-input",
+            "area: cli",
+            "area: tests",
+            "tech: typescript",
+            "tech: bun",
+            "tech: vitest"
+          ],
+          "created": "2026-12-25",
+          "ageDays": 0,
+          "ageHours": 1,
+          "state": "clean",
+          "failing": [],
+          "files": 2,
+          "additions": 56,
+          "deletions": 11,
+          "maintainerCanModify": true,
+          "major": false,
+          "asked": null
+        },
+        {
+          "number": 1324,
+          "title": "fix(logs): filter --grep matches before applying --tail limit",
+          "kind": "contributor",
+          "author": "CodedStars-hub",
+          "branch": "fix/1315-logs-grep-before-tail",
+          "base": "main",
+          "draft": false,
+          "labels": [
+            "release-input",
+            "area: cli",
+            "area: tests",
+            "tech: typescript",
+            "tech: bun",
+            "tech: vitest"
+          ],
+          "created": "2026-12-25",
+          "ageDays": 0,
+          "ageHours": 1,
+          "state": "clean",
+          "failing": [],
+          "files": 3,
+          "additions": 42,
+          "deletions": 18,
+          "maintainerCanModify": true,
+          "major": false,
+          "asked": null
+        },
+        {
+          "number": 1325,
+          "title": "fix(logs): page forward with --after and --tail without skipping lines",
+          "kind": "contributor",
+          "author": "CodedStars-hub",
+          "branch": "fix/1316-logs-after-cursor-paging",
+          "base": "main",
+          "draft": false,
+          "labels": [
+            "release-input",
+            "area: cli",
+            "area: tests",
+            "tech: typescript",
+            "tech: bun",
+            "tech: vitest"
+          ],
+          "created": "2026-12-25",
+          "ageDays": 0,
+          "ageHours": 1,
+          "state": "clean",
+          "failing": [],
+          "files": 3,
+          "additions": 61,
+          "deletions": 9,
+          "maintainerCanModify": true,
+          "major": false,
+          "asked": null
+        },
+        {
+          "number": 1326,
+          "title": "fix(logs): report truncated: true when --tail drops older lines",
+          "kind": "contributor",
+          "author": "CodedStars-hub",
+          "branch": "fix/1317-logs-tail-truncated",
+          "base": "main",
+          "draft": false,
+          "labels": [
+            "release-input",
+            "area: cli",
+            "area: tests",
+            "tech: typescript",
+            "tech: bun",
+            "tech: vitest"
+          ],
+          "created": "2026-12-25",
+          "ageDays": 0,
+          "ageHours": 1,
+          "state": "clean",
+          "failing": [],
+          "files": 2,
+          "additions": 38,
+          "deletions": 16,
+          "maintainerCanModify": true,
+          "major": false,
+          "asked": null
+        },
+        {
+          "number": 1327,
+          "title": "fix(logs): set source: runtime on local-process log lines",
+          "kind": "contributor",
+          "author": "CodedStars-hub",
+          "branch": "fix/1318-logs-native-source-runtime",
+          "base": "main",
+          "draft": false,
+          "labels": [
+            "release-input",
+            "area: cli",
+            "area: tests",
+            "tech: typescript",
+            "tech: bun",
+            "tech: vitest"
+          ],
+          "created": "2026-12-25",
+          "ageDays": 0,
+          "ageHours": 1,
+          "state": "clean",
+          "failing": [],
+          "files": 2,
+          "additions": 3,
+          "deletions": 2,
+          "maintainerCanModify": true,
+          "major": false,
+          "asked": null
+        },
         {
           "number": 1069,
           "title": "fix(resource): state where the prisma migrator went with --path (#799)",
@@ -25,8 +165,8 @@
             "tech: hono"
           ],
           "created": "2026-12-19",
-          "ageDays": 5,
-          "ageHours": 142,
+          "ageDays": 6,
+          "ageHours": 145,
           "state": "blocked",
           "failing": [
             "📋 Summary",
@@ -58,8 +198,8 @@
             "tech: vitest"
           ],
           "created": "2026-12-19",
-          "ageDays": 5,
-          "ageHours": 142,
+          "ageDays": 6,
+          "ageHours": 145,
           "state": "blocked",
           "failing": [
             "📋 Summary",
@@ -90,13 +230,99 @@
           ],
           "created": "2026-12-24",
           "ageDays": 0,
-          "ageHours": 13,
+          "ageHours": 16,
           "state": "blocked",
           "failing": [],
           "files": 6,
           "additions": 207,
           "deletions": 15,
           "maintainerCanModify": true,
+          "major": false,
+          "asked": null
+        },
+        {
+          "number": 1328,
+          "title": "fix(restart): reject --rebuild and --port on local-process projects",
+          "kind": "contributor",
+          "author": "CodedStars-hub",
+          "branch": "fix/1319-restart-native-incompatible-flags",
+          "base": "main",
+          "draft": false,
+          "labels": [
+            "release-input",
+            "area: cli",
+            "area: tests",
+            "tech: typescript",
+            "tech: bun",
+            "tech: vitest"
+          ],
+          "created": "2026-12-25",
+          "ageDays": 0,
+          "ageHours": 0,
+          "state": "blocked",
+          "failing": [],
+          "files": 2,
+          "additions": 35,
+          "deletions": 0,
+          "maintainerCanModify": true,
+          "major": false,
+          "asked": null
+        },
+        {
+          "number": 1329,
+          "title": "fix(restart): reload service.json manifests on local-process restart",
+          "kind": "contributor",
+          "author": "CodedStars-hub",
+          "branch": "fix/1320-restart-reload-service-json",
+          "base": "main",
+          "draft": false,
+          "labels": [
+            "release-input",
+            "area: cli",
+            "area: tests",
+            "tech: typescript",
+            "tech: bun",
+            "tech: vitest"
+          ],
+          "created": "2026-12-25",
+          "ageDays": 0,
+          "ageHours": 0,
+          "state": "blocked",
+          "failing": [],
+          "files": 2,
+          "additions": 71,
+          "deletions": 4,
+          "maintainerCanModify": true,
+          "major": false,
+          "asked": null
+        }
+      ]
+    },
+    {
+      "repo": "flisk-sh/flisk-saas-starter",
+      "branch": "main",
+      "prs": [
+        {
+          "number": 139,
+          "title": "chore(gel): batched changes (pin v1.36.1 (+f278b1b))",
+          "kind": "gel",
+          "author": "flisk-gel[bot]",
+          "branch": "gel/batch",
+          "base": "main",
+          "draft": false,
+          "labels": [],
+          "created": "2026-12-25",
+          "ageDays": 0,
+          "ageHours": 2,
+          "state": "blocked",
+          "failing": [
+            "gel / GEL guards",
+            "🚀 Flisk end-to-end smoke test (latest)"
+          ],
+          "files": 1,
+          "additions": 2,
+          "deletions": 2,
+          "maintainerCanModify": false,
           "major": false,
           "asked": null
         }
@@ -116,8 +342,8 @@
           "draft": false,
           "labels": [],
           "created": "2026-12-24",
-          "ageDays": 0,
-          "ageHours": 21,
+          "ageDays": 1,
+          "ageHours": 24,
           "state": "clean",
           "failing": [],
           "files": 4,
@@ -125,6 +351,66 @@
           "deletions": 9,
           "maintainerCanModify": true,
           "major": false,
+          "asked": null
+        }
+      ]
+    },
+    {
+      "repo": "flisk-sh/flisk-thor-storefront",
+      "branch": "main",
+      "prs": [
+        {
+          "number": 76,
+          "title": "chore(deps): bump hono from 4.13.13 to 5.0.4",
+          "kind": "dependabot",
+          "author": "dependabot[bot]",
+          "branch": "dependabot/bun/hono-5.0.4",
+          "base": "main",
+          "draft": false,
+          "labels": [
+            "dependencies",
+            "javascript"
+          ],
+          "created": "2026-12-24",
+          "ageDays": 1,
+          "ageHours": 26,
+          "state": "clean",
+          "failing": [],
+          "files": 2,
+          "additions": 19,
+          "deletions": 9,
+          "maintainerCanModify": false,
+          "major": true,
+          "asked": null
+        }
+      ]
+    },
+    {
+      "repo": "flisk-sh/flisk-person-crud-example",
+      "branch": "main",
+      "prs": [
+        {
+          "number": 90,
+          "title": "chore(deps): bump hono from 4.13.23 to 5.0.4",
+          "kind": "dependabot",
+          "author": "dependabot[bot]",
+          "branch": "dependabot/bun/hono-5.0.4",
+          "base": "main",
+          "draft": false,
+          "labels": [
+            "dependencies",
+            "javascript"
+          ],
+          "created": "2026-12-24",
+          "ageDays": 1,
+          "ageHours": 25,
+          "state": "clean",
+          "failing": [],
+          "files": 2,
+          "additions": 3,
+          "deletions": 3,
+          "maintainerCanModify": false,
+          "major": true,
           "asked": null
         }
       ]
@@ -143,8 +429,8 @@
           "draft": false,
           "labels": [],
           "created": "2026-12-24",
-          "ageDays": 0,
-          "ageHours": 21,
+          "ageDays": 1,
+          "ageHours": 24,
           "state": "dirty",
           "failing": [],
           "files": 2,
@@ -170,14 +456,41 @@
           "draft": false,
           "labels": [],
           "created": "2026-12-24",
-          "ageDays": 0,
-          "ageHours": 22,
+          "ageDays": 1,
+          "ageHours": 25,
           "state": "clean",
           "failing": [],
           "files": 2,
           "additions": 7,
           "deletions": 1,
           "maintainerCanModify": true,
+          "major": false,
+          "asked": null
+        }
+      ]
+    },
+    {
+      "repo": "flisk-sh/games",
+      "branch": "main",
+      "prs": [
+        {
+          "number": 65,
+          "title": "Add Sundial Strait, a daily ferry puzzle",
+          "kind": "contributor",
+          "author": "Lz020316",
+          "branch": "catalog/sundial-strait",
+          "base": "main",
+          "draft": false,
+          "labels": [],
+          "created": "2026-12-25",
+          "ageDays": 0,
+          "ageHours": 1,
+          "state": "blocked",
+          "failing": [],
+          "files": 1,
+          "additions": 11,
+          "deletions": 0,
+          "maintainerCanModify": false,
           "major": false,
           "asked": null
         }
