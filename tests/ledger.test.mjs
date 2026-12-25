@@ -112,12 +112,12 @@ test("jam 3, the run pushed out of the line: its work is started again, once", a
   const w = new World(T("23:22"));
   w.start(MERGE, { event: "workflow_run", takes: 30 });
   let lost;
-  await w.until(T("00:26", 25), ({ now }) => {
+  await w.until(T("00:28", 25), ({ now }) => {
     if (now === T("23:47")) lost = w.start(MERGE);
     if (now === T("23:50")) w.start(MERGE, { event: "workflow_run", takes: 3 });
   });
   assert.equal(lost.conclusion, "cancelled");
-  assert.equal(w.log("run lost: start")[0].at, T("23:50"), "noticed in the same minute");
+  assert.equal(w.log("run lost: start")[0].at, T("23:52"), "noticed as soon as it is clear that no other run does the work");
   assert.equal(w.calls.filter((c) => c.endsWith("/dispatches")).length, 1);
   assert.equal(good(w, T("23:50")).length, 1);
   assert.equal(w.ledger.get(`run:${lost.id}.1`).state, "done");
