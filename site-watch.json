@@ -1,9 +1,5 @@
 {
-  "at": "2026-12-25T01:06:49.026Z",
-  "checked": 126,
-  "repos": {
-    "flisk-sh/ads": [
-      "Live site https://ads.flisk.si/: does not open: Chrome could not open https://ads.flisk.si/: net::ERR_NAME_NOT_RESOLVED"
-    ]
-  }
+  "at": "2026-12-25T06:53:43.418Z",
+  "checked": 127,
+  "repos": {}
 }
