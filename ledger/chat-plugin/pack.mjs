@@ -1,6 +1,6 @@
 // node ledger/chat-plugin/pack.mjs <file.zip> [--trial]
 // Makes a new key, packs the plugin with it, and prints the line for ledger/wrangler.toml. The key is in the zip and nowhere else.
-// --trial: a chat sends only after somebody made the file /tmp/chat-signals-on in it, so a trial covers one chat.
+// --trial: a chat sends only after somebody made the file .chat-signals-on in its home folder, so a trial covers one chat.
 import { execFileSync } from "node:child_process";
 import { createHash, randomBytes } from "node:crypto";
 import { cpSync, mkdtempSync, rmSync, writeFileSync } from "node:fs";
@@ -13,9 +13,9 @@ if (!file?.endsWith(".zip") || !relativeOutside(resolve(file))) throw new Error(
 const dir = mkdtempSync(join(tmpdir(), "chat-signals-")), key = randomBytes(32).toString("hex");
 try {
   for (const part of [".claude-plugin", "hooks"]) cpSync(join(here, part), join(dir, part), { recursive: true });
-  writeFileSync(join(dir, "config.json"), JSON.stringify({ url: "https://gel.flisk.si/ledger/v1/signals", key, only: flag === "--trial" ? "/tmp/chat-signals-on" : null }));
+  writeFileSync(join(dir, "config.json"), JSON.stringify({ url: "https://gel.flisk.si/ledger/v1/signals", key, only: flag === "--trial" ? ".chat-signals-on" : null }));
   rmSync(resolve(file), { force: true });
-  execFileSync("zip", ["-qr", resolve(file), "."], { cwd: dir });
+  execFileSync("/usr/bin/zip", ["-qr", resolve(file), "."], { cwd: dir });
 } finally { rmSync(dir, { recursive: true, force: true }); }
 console.log(`CHAT_KEY_SHA256 = "${createHash("sha256").update(key).digest("hex")}"`);
 

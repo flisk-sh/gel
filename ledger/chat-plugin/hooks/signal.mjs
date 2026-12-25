@@ -2,6 +2,7 @@
 // in `signal` go out. It never prints, never fails and gives up after two seconds, so it can't change or hold up a chat.
 import { createHmac } from "node:crypto";
 import { existsSync, mkdirSync, readFileSync, statSync, writeFileSync } from "node:fs";
+import { homedir } from "node:os";
 import { dirname, join } from "node:path";
 import { fileURLToPath, pathToFileURL } from "node:url";
 
@@ -38,12 +39,12 @@ function due(dir, now) {
   return true;
 }
 
-/** config.json is written when the plugin is packed: { url, key, only }. only: a file that has to exist, so a trial covers one chat. */
+/** config.json is written when the plugin is packed: { url, key, only }. only: a file in the home folder that has to exist, so a trial covers one chat. */
 async function main(env) {
   const { url, key, only } = JSON.parse(readFileSync(join(dirname(fileURLToPath(import.meta.url)), "../config.json"), "utf8"));
-  if (env.CLAUDE_CODE_REMOTE !== "true" || !url || !key || (only && !existsSync(only))) return;
+  if (env.CLAUDE_CODE_REMOTE !== "true" || !url || !key || (only && !existsSync(join(homedir(), only)))) return;
   const out = signal(JSON.parse(readFileSync(0, "utf8")), { session: env.CLAUDE_CODE_REMOTE_SESSION_ID, key, now: Date.now() });
-  if (!out || (out.state === "beat" && !due(env.CLAUDE_PLUGIN_DATA ?? "/tmp", Date.now()))) return;
+  if (!out || (out.state === "beat" && !due(env.CLAUDE_PLUGIN_DATA ?? homedir(), Date.now()))) return;
   await fetch(url, { method: "POST", redirect: "error", signal: AbortSignal.timeout(2000), body: JSON.stringify(out), headers: { authorization: `Bearer ${key}`, "content-type": "application/json" } });
 }
 

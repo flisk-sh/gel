@@ -138,7 +138,7 @@ test("the plugin: what goes out is what the ledger takes, and nothing else; with
 
   // no key packed, a chat on the owner's own computer, a trial that is for another chat, an event that says nothing
   const before = got.length, stop = { hook_event_name: "Stop" };
-  await Promise.all([hook(stop, null), hook(stop, { url, key: "" }), hook(stop, config, { CLAUDE_CODE_REMOTE: "" }), hook(stop, { ...config, only: "/no/such/file" }), hook({ hook_event_name: "SessionEnd" }, config)]);
+  await Promise.all([hook(stop, null), hook(stop, { url, key: "" }), hook(stop, config, { CLAUDE_CODE_REMOTE: "" }), hook(stop, { ...config, only: ".no-such-file" }), hook({ hook_event_name: "SessionEnd" }, config)]);
   assert.equal(got.length, before);
 
   const off = await hook(stop, { ...config, url: "http://127.0.0.1:9/" });
@@ -158,7 +158,7 @@ test("packing makes a key that the printed line lets in, and never writes it int
   assert.throws(() => pack(fileURLToPath(new URL("../plugin.zip", import.meta.url))), /outside the repository/);
   const dir = mkdtempSync(join(tmpdir(), "pack-")), hash = pack(join(dir, "p.zip"), "--trial").match(/^CHAT_KEY_SHA256 = "([0-9a-f]{64})"\n$/)[1];
   const config = JSON.parse(execFileSync("unzip", ["-p", join(dir, "p.zip"), "config.json"], { encoding: "utf8" }));
-  assert.equal(config.only, "/tmp/chat-signals-on");
+  assert.equal(config.only, ".chat-signals-on");
   assert.equal((await send(ledger(), good(), { key: config.key, hash })).status, 200);
   const list = execFileSync("unzip", ["-l", join(dir, "p.zip")], { encoding: "utf8" });
   for (const f of [".claude-plugin/plugin.json", "hooks/hooks.json", "hooks/signal.mjs"]) assert.ok(list.includes(f), f);

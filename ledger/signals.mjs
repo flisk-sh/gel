@@ -3,7 +3,7 @@
 // here to lose. No hash there: the way in is closed.
 const STATES = new Set(["working", "beat", "asked", "rests", "stopped"]);
 const CAUSES = new Set(["rate_limit", "server_error", "authentication_failed", "billing_error", "other"]);
-const FIELDS = "at,cause,chat,state,v";
+const FIELDS = ["v", "chat", "state", "cause", "at"];
 const MAX_BODY = 512;
 /** A signal is sent at once. One that is older was kept by somebody and sent again. */
 const FRESH = 10 * 60_000;
@@ -21,9 +21,9 @@ export async function holdsKey(header, hash) {
 export function readSignal(text, now) {
   let s;
   try { s = JSON.parse(text); } catch { return null; }
-  if (!s || typeof s !== "object" || Array.isArray(s) || Object.keys(s).sort().join() !== FIELDS || s.v !== 1) return null;
+  if (!s || typeof s !== "object" || Array.isArray(s) || Object.keys(s).length !== FIELDS.length || !FIELDS.every((f) => Object.hasOwn(s, f)) || s.v !== 1) return null;
   if (!/^[0-9a-f]{16}$/.test(s.chat) || !STATES.has(s.state) || (s.state === "stopped" ? !CAUSES.has(s.cause) : s.cause !== null)) return null;
-  const at = /^\d{4}-\d\d-\d\dT\d\d:\d\d:\d\d\.\d{3}Z$/.test(s.at) ? Date.parse(s.at) : NaN;
+  const at = /^\d{4}-\d\d-\d\dT\d\d:\d\d:\d\d\.\d{3}Z$/.test(s.at) ? Date.parse(s.at) : Number.NaN;
   if (!(Math.abs(now - at) <= FRESH)) return null;
   return { chat: s.chat, state: s.state, cause: s.cause, at: Math.min(at, now) };
 }

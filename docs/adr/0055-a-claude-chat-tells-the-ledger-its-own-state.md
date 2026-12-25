@@ -52,6 +52,8 @@ turn gave `working`, `beat`, `rests`, and one refused with the limit's error gav
 
 ## Consequences
 
+- Gel's own guard `directory-policy` stops this plugin, because it sends data and a person must approve that. That is right, so the check stays red
+  until the owner says yes. Then `ledger/chat-plugin/` goes into the guard's `skip` list, because the plugin is private and not for the directory.
 - Not proven until one live try: that the hooks run in a project's cloud threads and main chat, and that the real limit ends a turn as the imitation did.
 - The ledger can show such a chat, not wake it. It reaches a chat only through a pull request.
 - Every chat can read the key in the plugin. With it one can send false states, but not read or start anything.
