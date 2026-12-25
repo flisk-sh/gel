@@ -1,11 +1,13 @@
-# Red default branches (2026-12-24 23:23 UTC)
+# Red default branches (2026-12-25 00:17 UTC)
 
-47 fixed, 10 still red.
+48 fixed, 9 still red.
 
 ## Fixed
 
 | Repository | Was failing | Red since | Fixed | Pull request |
 |---|---|---|---|---|
+| flisk-sh/flisk-template-analog | Dependabot | 2026-12-24 23:23 | 2026-12-25 00:17 | https://github.com/flisk-sh/flisk-template-analog/pull/49 |
+| flisk-sh/badges | build | 2026-12-24 23:23 | 2026-12-25 00:17 | https://github.com/flisk-sh/badges/pull/49 |
 | flisk-sh/ship | deploy / Deploy | 2026-12-24 22:16 | 2026-12-24 23:23 | https://github.com/flisk-sh/ship/pull/119 |
 | flisk-sh/flisk-cli | PR bot (cancelled) | 2026-12-24 19:24 | 2026-12-24 22:16 | https://github.com/flisk-sh/flisk-cli/pull/1295 |
 | flisk-sh/code | mac (cancelled) | 2026-12-24 18:22 | 2026-12-24 21:51 | https://github.com/flisk-sh/code/pull/614 |
@@ -13,7 +15,6 @@
 | flisk-sh/flisk.si | live | 2026-12-24 07:28 | 2026-12-24 14:22 | https://github.com/flisk-sh/flisk.si/pull/212 |
 | flisk-sh/skill-news | Live site https://skills.flisk.si/: the front page has no Flisk header: add the script https://flisk.si/assets/bar.js to it, or write gel:no-site-chrome and the reason in the page | 2026-12-24 00:22 | 2026-12-24 07:28 | https://github.com/flisk-sh/skill-news/pull/38 |
 | flisk-sh/learn | SonarCloud Code Analysis | 2026-12-22 11:23 | 2026-12-24 04:23 | https://github.com/flisk-sh/learn/pull/183 |
-| flisk-sh/releases | notify | 2026-12-24 01:35 | 2026-12-24 02:00 | https://github.com/flisk-sh/releases/pull/22 |
 | flisk-sh/flisk-docker-compose-example | 🐳 Docker Compose project setup E2E | 2026-12-24 00:22 | 2026-12-24 01:35 | https://github.com/flisk-sh/flisk-docker-compose-example/pull/67 |
 | flisk-sh/create-microservices | Test | 2026-12-24 00:22 | 2026-12-24 01:35 | https://github.com/flisk-sh/create-microservices/pull/49 |
 | flisk-sh/connectors | SonarCloud Code Analysis | 2026-12-23 00:32 | 2026-12-23 23:29 | https://github.com/flisk-sh/connectors/pull/408 |
@@ -66,5 +67,4 @@
 | flisk-sh/translate | Trace group 31aa4aaea2aefede: learn /labs/<n>-salon-build unexpected, 1 events, first 2026-12-24T16:09Z, last 2026-12-24T16:09Z, commit 1fab351. Translate: step translate failed, a learner says. The lab's command is in flisk-sh/learn, content/labs. | 2026-12-24 19:24 |
 | flisk-sh/browser | mac (cancelled) | 2026-12-24 22:16 |
 | flisk-sh/bot | Trace group a8cac6d7dcb307c8: bot /scheduled error, 288 events, first 2026-12-23T21:44Z, last 2026-12-24T21:44Z, commit unknown. The error text is in flisk-sh/.github-private, branch trace-notes, trace-notes.json; do not copy it into a public place. | 2026-12-24 23:23 |
-| flisk-sh/flisk-template-analog | Dependabot | 2026-12-24 23:23 |
-| flisk-sh/badges | build | 2026-12-24 23:23 |
+| flisk-sh/releases | notify | 2026-12-25 00:17 |
