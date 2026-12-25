@@ -5,11 +5,14 @@
 import { createHash } from "node:crypto";
 import { readFileSync } from "node:fs";
 import { AUDIENCE } from "./identity.mjs";
+import { chance } from "./chance.mjs";
 import { pullState } from "./kinds.mjs";
 import { carryOut, githubClient, logReader, runEvent } from "./hands.mjs";
 
 const MIN = 60_000, HOME = "flisk-sh/gel";
 const MERGE = "merge-green.yml";
+/** The merge job's words for a red check. */
+const RED = /checks failed: /;
 /** The jobs that start others, how often each should have run, and how late it may be. A run's end counts as well as its start. */
 export const TIMERS = {
   "merge-green.yml": { every: 15 * MIN, grace: 20 * MIN },
@@ -87,8 +90,18 @@ export async function chatOf({ repo, number }, github) {
   return { chat: createHash("sha256").update(link).digest("hex").slice(0, 12), sign: Math.max(...signs), ...(line ? { waits: { what: line[1], ...(until ? { until } : {}) } } : {}) };
 }
 
+/** Why this pull request is red, when that is chance alone, or null (ledger/chance.mjs). */
+export async function chanceOf({ repo, number }, github, readLog) {
+  const { sha } = (await github("GET", `repos/${repo}/pulls/${number}`)).head;
+  const [checks, status] = await Promise.all([github("GET", `repos/${repo}/commits/${sha}/check-runs?per_page=100`), github("GET", `repos/${repo}/commits/${sha}/status?per_page=100`)]);
+  if (checks.total_count > checks.check_runs.length || status.total_count > status.statuses.length) return null; // one that is not on the page may be red
+  const newest = new Map();
+  for (const r of checks.check_runs) { const key = `${r.app?.slug}/${r.name}`; if ((r.started_at ?? "") >= (newest.get(key)?.started_at ?? "")) newest.set(key, r); }
+  return chance({ runs: [...newest.values()], statuses: status.statuses }, async (id) => ({ job: await github("GET", `repos/${repo}/actions/jobs/${id}`), log: await readLog(repo, id) }));
+}
+
 /** The pull requests of public repositories, as one event. Private ones are left out here, so they never reach the ledger. Null: nothing to tell. */
-export async function pulls(run, { github, readLog }) {
+export async function pulls(run, { github, readLog, say = () => {} }) {
   const { jobs } = await github("GET", `repos/${HOME}/actions/runs/${Number(run.id)}/jobs`);
   const all = pullsIn(await readLog(HOME, jobs[0].id));
   const open = new Map(await Promise.all([...new Set(all.map((p) => p.repo))].map(async (repo) => [repo, await github("GET", `repos/${repo}`).then((r) => r.private === false, (e) => { if (e.status === 404 || e.status === 403) return false; throw e; })])));
@@ -96,6 +109,8 @@ export async function pulls(run, { github, readLog }) {
     ...p, public: true,
     // three reads each, so not for the many that wait for the owner or for their turn: no chat has a step to do there
     ...(["draft", "blocked", "moving"].includes(pullState(p.verdict, p.why)) ? await chatOf(p, github).catch(() => ({ unread: true })) : {}),
+    // no answer is not the answer "no": the ledger then keeps what it knew
+    ...(RED.test(p.why) ? await chanceOf(p, github, readLog).then((c) => ({ chance: c }), (e) => { say(`fail  cannot read why ${p.repo}#${p.number} is red: ${oneLine(e.message)}`); return {}; }) : {}),
   })));
   return shown.length ? { id: `pulls ${run.id}.${run.run_attempt ?? 1}`, type: "pulls.seen", at: Date.parse(run.updated_at), pulls: shown } : null;
 }
@@ -111,7 +126,7 @@ export async function main({ event, github, readLog, ledger, token, say = consol
   const merged = await report();
   // only when there can be news: the merge job ended, or a beat. The pull requests are extra, so a failure here stops nothing else.
   if (merged && readLog && (!event.workflow_run || (event.workflow_run.path.includes(MERGE) && event.workflow_run.status === "completed"))) try {
-    const seen = await pulls(merged, { github, readLog });
+    const seen = await pulls(merged, { github, readLog, say });
     if (seen) { await tell([seen]); say(`saw   ${seen.pulls.length} open pull request(s) in public repositories`); }
   } catch (e) { say(`fail  cannot read the pull requests: ${oneLine(e.message)}`); }
   if (token) { await ledger("token", { token, expires: now + 58 * MIN }); say("gave  a token for one hour"); }

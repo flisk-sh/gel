@@ -352,6 +352,12 @@ const ON = {
       const same = old?.state === state && state !== "owner";
       const r = this.put(now, { id, kind: "pull", state, public: true, waits_on: state === "owner" ? `the owner: ${why}` : why, data, attempt: same ? old.attempt : 0, cause: same ? old.cause : null, deadline: same ? old.deadline : e.at + PULL_LIMIT[state] });
       if (state === "owner") this.toInbox(r.since, r);
+      // red by chance: nobody has anything to fix, so it is stalled at once and not after a day
+      const luck = state !== "blocked" ? null : p.chance === undefined && same ? old.data.chance ?? null : typeof p.chance === "string" ? p.chance.slice(0, 200) : null;
+      if (luck) {
+        const known = this.put(now, { ...r, waits_on: `a new try of ${luck}`, data: { ...r.data, chance: luck } });
+        if (r.cause !== "failed by chance") this.trouble(now, known, state, "failed by chance");
+      } else if (r.cause === "failed by chance") this.put(now, { ...r, cause: null, attempt: 0, deadline: now + PULL_LIMIT[state] });
     }
     for (const r of this.where("kind = 'pull' AND deadline IS NOT NULL")) if (!open.has(r.id)) this.put(now, { ...r, state: "closed", cause: null });
     this.seeChats(now, e.pulls.filter((p) => p.verdict !== "fail"), e.pulls.some((p) => p.verdict === "fail" || p.unread));
