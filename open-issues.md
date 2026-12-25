@@ -1,26 +1,26 @@
-# Open issues (2026-12-25 15:59 UTC)
+# Open issues (2026-12-25 18:49 UTC)
 
-1105 open issues in 102 repositories; 381 are in the queues below (at most 20 each).
+962 open issues in 102 repositories; 371 are in the queues below (at most 20 each).
 
 | Repository | Open | In queue | Taken by an open PR | Hunts to close |
 |---|---|---|---|---|
-| flisk-sh/code | 207 | 20 | 0 | 0 |
+| flisk-sh/code | 181 | 20 | 23 | 0 |
 | flisk-sh/browser | 173 | 20 | 0 | 0 |
-| flisk-sh/flisk-cli | 153 | 20 | 0 | 0 |
-| flisk-sh/chat | 130 | 20 | 0 | 0 |
-| flisk-sh/founder | 34 | 20 | 0 | 0 |
+| flisk-sh/chat | 108 | 20 | 12 | 0 |
+| flisk-sh/flisk-cli | 70 | 20 | 1 | 0 |
 | flisk-sh/run-my-agents | 33 | 20 | 0 | 0 |
+| flisk-sh/founder | 32 | 20 | 0 | 0 |
 | flisk-sh/grow | 20 | 12 | 0 | 0 |
-| flisk-sh/flisk-inference | 17 | 14 | 0 | 0 |
 | flisk-sh/learn | 15 | 14 | 0 | 0 |
 | flisk-sh/fliskos | 13 | 8 | 0 | 0 |
+| flisk-sh/flisk-inference | 13 | 10 | 0 | 0 |
 | flisk-sh/gel | 12 | 10 | 0 | 0 |
 | flisk-sh/flisk-user-management | 11 | 10 | 0 | 0 |
 | flisk-sh/flisk-sh.github.io | 11 | 10 | 0 | 0 |
-| flisk-sh/flisk-ecommerce-example | 11 | 10 | 0 | 0 |
 | flisk-sh/host | 11 | 9 | 0 | 0 |
 | flisk-sh/flisk-example | 10 | 9 | 0 | 0 |
 | flisk-sh/flisk-restaurant-example | 10 | 9 | 0 | 0 |
+| flisk-sh/flisk-ecommerce-example | 10 | 9 | 0 | 0 |
 | flisk-sh/flisk-auth-queue-email-example | 10 | 9 | 0 | 0 |
 | flisk-sh/website | 8 | 7 | 0 | 0 |
 | flisk-sh/flisk-erp-system | 8 | 7 | 0 | 0 |
@@ -40,15 +40,14 @@
 | flisk-sh/search | 5 | 2 | 0 | 0 |
 | flisk-sh/create-flisk | 4 | 3 | 0 | 0 |
 | flisk-sh/flisk-tools | 4 | 3 | 0 | 0 |
-| flisk-sh/homebrew-tap | 4 | 3 | 0 | 0 |
 | flisk-sh/flisk-saas-starter | 3 | 0 | 0 | 0 |
 | flisk-sh/vercel-store | 3 | 2 | 0 | 0 |
 | flisk-sh/flisk-agent-stack | 3 | 2 | 0 | 0 |
 | flisk-sh/flisk-template-bati | 3 | 2 | 0 | 0 |
 | flisk-sh/flisk-export | 3 | 2 | 0 | 0 |
 | flisk-sh/readme-diagram | 3 | 2 | 0 | 0 |
+| flisk-sh/homebrew-tap | 3 | 2 | 0 | 0 |
 | flisk-sh/scoop-bucket | 3 | 2 | 0 | 0 |
-| flisk-sh/flisk.si | 3 | 2 | 0 | 0 |
 | flisk-sh/ranker | 3 | 2 | 0 | 0 |
 | flisk-sh/connectors | 3 | 3 | 0 | 0 |
 | flisk-sh/maps | 3 | 0 | 0 | 0 |
@@ -64,12 +63,10 @@
 | flisk-sh/helpdock | 2 | 1 | 0 | 0 |
 | flisk-sh/command-comparer | 2 | 1 | 0 | 0 |
 | flisk-sh/flisk-template-launch | 2 | 1 | 0 | 0 |
-| flisk-sh/pages | 2 | 1 | 0 | 0 |
 | flisk-sh/live-preview | 2 | 1 | 0 | 0 |
 | flisk-sh/flisk-template-portal | 2 | 1 | 0 | 0 |
+| flisk-sh/flisk.si | 2 | 1 | 0 | 0 |
 | flisk-sh/login | 2 | 2 | 0 | 0 |
-| flisk-sh/bot | 2 | 1 | 0 | 0 |
-| flisk-sh/games | 2 | 1 | 0 | 0 |
 | flisk-sh/translate | 2 | 1 | 0 | 0 |
 | flisk-sh/flisk-labs | 1 | 0 | 0 | 0 |
 | flisk-sh/flisk-service-definitions | 1 | 0 | 0 | 0 |
@@ -80,11 +77,13 @@
 | flisk-sh/md2html | 1 | 0 | 0 | 0 |
 | flisk-sh/roadmap | 1 | 0 | 0 | 0 |
 | flisk-sh/citable | 1 | 0 | 0 | 0 |
+| flisk-sh/pages | 1 | 0 | 0 | 0 |
 | flisk-sh/flisk-marketplaces | 1 | 1 | 0 | 0 |
 | flisk-sh/flisk-model | 1 | 1 | 0 | 0 |
 | flisk-sh/awesome-model-training | 1 | 1 | 0 | 0 |
 | flisk-sh/flisk-themes | 1 | 1 | 0 | 0 |
 | flisk-sh/cilytics | 1 | 0 | 0 | 0 |
+| flisk-sh/bot | 1 | 0 | 0 | 0 |
 | flisk-sh/cfworker2browser | 1 | 0 | 0 | 0 |
 | flisk-sh/linux2wasm | 1 | 0 | 0 | 0 |
 | flisk-sh/brain | 1 | 0 | 0 | 0 |
@@ -95,6 +94,7 @@
 | flisk-sh/studio | 1 | 0 | 0 | 0 |
 | flisk-sh/sdd | 1 | 0 | 0 | 0 |
 | flisk-sh/ads | 1 | 0 | 0 | 0 |
+| flisk-sh/games | 1 | 0 | 0 | 0 |
 | flisk-sh/searx | 1 | 0 | 0 | 0 |
 | flisk-sh/library | 1 | 0 | 0 | 0 |
 | flisk-sh/videos | 1 | 0 | 0 | 0 |
