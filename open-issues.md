@@ -1,6 +1,6 @@
-# Open issues (2026-12-24 21:55 UTC)
+# Open issues (2026-12-25 00:53 UTC)
 
-1123 open issues in 102 repositories; 390 are in the queues below (at most 20 each).
+1101 open issues in 102 repositories; 379 are in the queues below (at most 20 each).
 
 | Repository | Open | In queue | Taken by an open PR | Hunts to close |
 |---|---|---|---|---|
@@ -10,7 +10,6 @@
 | flisk-sh/chat | 130 | 20 | 0 | 0 |
 | flisk-sh/founder | 34 | 20 | 0 | 0 |
 | flisk-sh/run-my-agents | 33 | 20 | 0 | 0 |
-| flisk-sh/gel | 33 | 20 | 0 | 0 |
 | flisk-sh/grow | 20 | 12 | 0 | 0 |
 | flisk-sh/flisk-inference | 17 | 14 | 0 | 0 |
 | flisk-sh/learn | 15 | 14 | 0 | 0 |
@@ -22,13 +21,14 @@
 | flisk-sh/flisk-example | 10 | 9 | 0 | 0 |
 | flisk-sh/flisk-restaurant-example | 10 | 9 | 0 | 0 |
 | flisk-sh/flisk-auth-queue-email-example | 10 | 9 | 0 | 0 |
+| flisk-sh/gel | 10 | 8 | 0 | 0 |
 | flisk-sh/website | 8 | 7 | 0 | 0 |
 | flisk-sh/flisk-erp-system | 8 | 7 | 0 | 0 |
 | flisk-sh/flisk-docker-compose-example | 8 | 7 | 0 | 0 |
 | flisk-sh/flisk-person-crud-example | 8 | 7 | 0 | 0 |
+| flisk-sh/fleet | 8 | 6 | 0 | 0 |
 | flisk-sh/analytics | 8 | 7 | 0 | 0 |
 | flisk-sh/gardener | 7 | 6 | 0 | 0 |
-| flisk-sh/fleet | 7 | 5 | 0 | 0 |
 | flisk-sh/jobs | 7 | 6 | 0 | 0 |
 | flisk-sh/releases | 6 | 5 | 0 | 0 |
 | flisk-sh/flisk-thor-storefront | 6 | 5 | 0 | 0 |
