@@ -1,5 +1,5 @@
 {
-  "at": "2026-12-25T20:27:49.293Z",
+  "at": "2026-12-25T23:36:22.337Z",
   "days": 30,
   "fixers": [
     {
@@ -16,8 +16,8 @@
     },
     {
       "fixer": "sonar-patterns",
-      "repos": 20,
-      "findings": 110,
+      "repos": 19,
+      "findings": 101,
       "change": null,
       "proposed": 46,
       "merged": 46,
@@ -28,12 +28,12 @@
     },
     {
       "fixer": "crawl-trap",
-      "repos": 1,
-      "findings": 1,
+      "repos": 0,
+      "findings": 0,
       "change": null,
       "proposed": 3,
-      "merged": 2,
-      "open": 1,
+      "merged": 3,
+      "open": 0,
       "turnedDown": 0,
       "reverted": 0,
       "stuck": 0
@@ -185,7 +185,7 @@
     {
       "fixer": "shell-install-scripts",
       "repos": 1,
-      "findings": 6,
+      "findings": 7,
       "change": null,
       "proposed": 21,
       "merged": 21,
@@ -196,8 +196,8 @@
     },
     {
       "fixer": "html-sanitization",
-      "repos": 30,
-      "findings": 164,
+      "repos": 29,
+      "findings": 143,
       "change": null,
       "proposed": 29,
       "merged": 28,
@@ -366,8 +366,8 @@
       "day": "2026-12-25",
       "findings": {
         "pinned-actions": 0,
-        "sonar-patterns": 110,
-        "crawl-trap": 1,
+        "sonar-patterns": 101,
+        "crawl-trap": 0,
         "directory-policy": 1144,
         "workflow-checkout-safety": 0,
         "shared-files": 0,
@@ -380,8 +380,8 @@
         "workflow-global-install": 0,
         "docker-hardening": 526,
         "curl-https-only": 39,
-        "shell-install-scripts": 6,
-        "html-sanitization": 164,
+        "shell-install-scripts": 7,
+        "html-sanitization": 143,
         "vite-client-types": 0,
         "dependabot-config": 16,
         "package-metadata": 423,
