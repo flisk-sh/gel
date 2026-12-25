@@ -1,5 +1,5 @@
 {
-  "at": "2026-12-25T12:55:59.466Z",
+  "at": "2026-12-25T15:59:15.930Z",
   "repos": [
     {
       "repo": "flisk-sh/code",
@@ -678,15 +678,9 @@
     {
       "repo": "flisk-sh/flisk-cli",
       "branch": "main",
-      "open": 161,
+      "open": 153,
       "taken": 0,
-      "hunts": [
-        {
-          "number": 1051,
-          "title": "Find 10 bugs: hot reload and logs",
-          "bugs": 10
-        }
-      ],
+      "hunts": [],
       "queue": [
         {
           "number": 993,
