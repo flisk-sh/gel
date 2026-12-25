@@ -1,6 +1,6 @@
 import { test } from "node:test";
 import assert from "node:assert/strict";
-import { body, judge, projected, quiet } from "../lib/quota-watch.mjs";
+import { LISTS, body, judge, projected, quiet } from "../lib/quota-watch.mjs";
 
 const at = (h) => new Date(`2026-12-21T${h}:00Z`);
 
@@ -34,4 +34,11 @@ test("the public text hides a private Worker", () => {
   const text = body(v, [["hidden", 9000]], () => "a private Worker", at("10:00"));
   assert.doesNotMatch(text, /hidden/);
   assert.match(text, /\*\*a private Worker\*\* has 9,000 requests today/);
+});
+
+// The hosts named in the zone's redirect rules. One that is missing here can lose its files without anybody being told.
+test("every connector that Claude is redirected on has both list files watched", () => {
+  const hosts = ["citable", "search", "readme", "build", "mail-score", "eol-check", "link-preview", "real-package", "pin-check"];
+  assert.deepEqual([...LISTS].sort(), hosts.flatMap((h) =>
+    [`https://${h}.flisk.si/mcp-lists/claude-code-discover.json`, `https://${h}.flisk.si/mcp-lists/claude-code-tools.json`]).sort());
 });
