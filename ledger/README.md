@@ -9,6 +9,8 @@ One durable record for each piece of work: who has it, what it waits for, and un
 | `kinds.mjs` | The rules: states, causes, and the repairs for each cause |
 | `chance.mjs` | Whether a check failed by chance: a download that broke off, and nothing else (docs/adr/0056) |
 | `engine.mjs` | Records, events, the one alarm, commands and the inbox. No clock and no network |
+| `chats.mjs` | What a pull request tells about the Claude chat behind it |
+| `merges.mjs` | What merged or closed, and which checks it did not wait for (docs/adr/0059) |
 | `hands.mjs` | Carries out a command on GitHub, after it looked whether it still makes sense |
 | `identity.mjs` | Which gel workflow is calling, from the token GitHub signs for each job |
 | `tell.mjs` | The job in gel (`.github/workflows/ledger.yml`) that sends events and runs the commands |
@@ -22,8 +24,8 @@ Nothing here imports the rest of gel, so the folder can move to a repository of 
 
 - Test: `node --test tests/ledger*.test.mjs`. It replays the five jams of 24 December 2026.
 - A new cause is one entry in `REPAIRS`, one line in `expire` or in an event, and one replay in the tests.
-- `ACT` in `wrangler.toml` lists the kinds that are repaired. For the others the ledger only writes down what it would do. Timers and runs are on since 25 December 2026.
+- `ACT` in `wrangler.toml` lists the kinds that are repaired. For the others the ledger only writes down what it would do. Timers, runs and chats are on since 25 December 2026.
 - Pull requests are only watched, and only those of public repositories. What the merge job says about them is sorted by `pullState` in `kinds.mjs`.
-- Claude chats are seen through their open pull requests, and only watched (docs/adr/0054). A draft that waits says so in its description, on a line of its own: `Waits for: the owner, to say if it goes live`. It is then in the inbox and not stalled.
+- Claude chats are seen through their open pull requests (docs/adr/0054). A stalled one gets one comment, only in the repositories of `WAKE_IN` and at most ten a day in all (docs/adr/0061). Elsewhere it is only watched. A draft that waits says so in its description, on a line of its own: `Waits for: the owner, to say if it goes live`. It is then in the inbox and not stalled.
 - A draft or red pull request that its chat left alone for three hours is stalled, also when the chat works on another one (docs/adr/0057).
 - A red pull request is stalled at once when every red check failed by chance. The new try is not switched on (docs/adr/0056).

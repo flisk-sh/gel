@@ -2,12 +2,13 @@
 // The job in gel that talks to the ledger (.github/workflows/ledger.yml): tells it what just happened, hands it a token for one hour,
 // takes the commands that wait and carries them out. It proves who it is with the token GitHub signs for the job.
 // A ledger that does not answer turns this job red, and the schedule watchdog raises the alarm (scripts/ledger-health.mjs).
-import { createHash } from "node:crypto";
 import { readFileSync } from "node:fs";
 import { AUDIENCE } from "./identity.mjs";
 import { chance } from "./chance.mjs";
+import { chatOf } from "./chats.mjs";
 import { pullState } from "./kinds.mjs";
 import { carryOut, githubClient, logReader, runEvent } from "./hands.mjs";
+import { closed, waited } from "./merges.mjs";
 
 const MIN = 60_000, HOME = "flisk-sh/gel";
 const MERGE = "merge-green.yml";
@@ -74,44 +75,6 @@ export function pullsIn(log) {
   return [...found.values()];
 }
 
-/** The line "Waits for: ..." of a description, bold or in a list too. Not one in an example or in a hidden comment. */
-export function waitsFor(text) {
-  let end = null; // what closes the example or the comment that this line is in
-  for (const l of text.split(/\r?\n/)) {
-    const comment = l.lastIndexOf("<!--");
-    if (end || comment >= 0 || l.startsWith("```")) {
-      if (end) end = l.includes(end) ? null : end;
-      else if (comment < 0) end = "```";
-      else if (!l.includes("-->", comment)) end = "-->";
-      continue;
-    }
-    const said = l.match(/^(?:- )?[*_]{0,2}Waits for:[*_]{0,2} (.{1,200})$/i)?.[1].replace(/[*_`]/g, "").trim();
-    if (!said) continue;
-    const [, what, until] = said.match(/^(.*?)(?:, until (\d{4}-\d\d-\d\dT\d\d:\d\dZ))?$/);
-    if (what) return { what: what.slice(0, 120), until: Date.parse(until) || undefined };
-  }
-  return {};
-}
-
-/**
- * What a pull request tells about the Claude chat behind it. The link to the chat in its text is only kept as a short hash, to see which
- * pull requests belong together. sign: the last push that no bot made, or the last comment by its author. waits: a line "Waits for: ..., until <time>" in the text.
- */
-export async function chatOf({ repo, number }, github) {
-  const pr = await github("GET", `repos/${repo}/pulls/${number}`), text = pr.body ?? "";
-  const link = text.match(/\bthread=(cmsg_\w+)/)?.[1] ?? text.match(/\bclaude\.ai\/code\/(session_\w+)/)?.[1];
-  const bot = (x) => x?.type === "Bot" || /\[bot\]$|^flisk-gel$/.test(x?.login ?? "");
-  // Whoever can push a branch here is trusted with what the text says. A stranger's pull request comes from a fork, and a bot such as
-  // Dependabot copies the text of others.
-  if (pr.head.repo?.full_name !== pr.base.repo.full_name || (bot(pr.user) && !/^flisk-gel(\[bot\])?$/.test(pr.user.login))) return {};
-  const { what, until } = waitsFor(text), waits = what ? { waits: { what, ...(until ? { until } : {}) } } : {};
-  if (!link) return waits;
-  // a chat often commits under a name that belongs to no account, so only a push by a bot (GEL, Dependabot) is known not to be its own
-  const [head, comments] = await Promise.all([github("GET", `repos/${repo}/commits/${pr.head.sha}`), github("GET", `repos/${repo}/issues/${number}/comments?per_page=100&since=${new Date(Date.parse(pr.updated_at) - 86_400_000).toISOString()}`)]);
-  const signs = [pr.created_at, ...(!bot(head.author) ? [head.commit.committer.date] : []), ...comments.filter((c) => c.user?.login === pr.user.login).map((c) => c.created_at)].map((t) => Date.parse(t));
-  return { chat: createHash("sha256").update(link).digest("hex").slice(0, 12), sign: Math.max(...signs), ...waits };
-}
-
 /** Why this pull request is red, when that is chance alone, or null (ledger/chance.mjs). */
 export async function chanceOf({ repo, number }, github, readLog) {
   const { sha } = (await github("GET", `repos/${repo}/pulls/${number}`)).head;
@@ -137,15 +100,24 @@ export async function pulls(run, { github, readLog, say = () => {} }) {
   return shown.length ? { id: `pulls ${run.id}.${run.run_attempt ?? 1}`, type: "pulls.seen", at: Date.parse(run.updated_at), pulls: shown } : null;
 }
 
-export async function main({ event, github, readLog, ledger, token, say = console.log, now = Date.now(), wait = (ms) => new Promise((r) => setTimeout(r, ms)) }) {
+export async function main({ event, github, readLog, ledger, token, speak, searches = false, say = console.log, now = Date.now(), wait = (ms) => new Promise((r) => setTimeout(r, ms)) }) {
   const tell = async (events) => {
-    const { taken, refused } = await ledger("events", { events });
+    const { taken, refused, unread = [] } = await ledger("events", { events });
     say(`told  ${events.length} event(s), ${Number(taken)} new`);
     for (const r of refused) say(`refused ${oneLine(r)}`);
+    return unread;
   };
   const report = async () => { const { runs, beats, merged } = await look(github); await tell([{ id: `look ${crypto.randomUUID()}`, type: "runs.compared", runs }, ...beats]); return merged; };
   if (event.workflow_run) await tell(eventsOf(event.workflow_run));
   const merged = await report();
+  // what merged or closed since the last look (docs/adr/0059). Also extra: a failure here stops nothing else.
+  if (searches) try {
+    const gone = await closed(github, now);
+    const unread = gone ? await tell([gone]) : [];
+    // the ledger only says which are new to it. What is read comes from GitHub's own answer, so the ledger can't send this job elsewhere.
+    const fresh = (gone?.pulls ?? []).filter((p) => unread.some((u) => u.repo === p.repo && u.number === p.number));
+    if (fresh.length) await tell([await waited(fresh, github, { now, say: (l) => say(oneLine(l)) })]);
+  } catch (e) { say(`fail  cannot read what merged: ${oneLine(e.message)}`); }
   // only when there can be news: the merge job ended, or a beat. The pull requests are extra, so a failure here stops nothing else.
   if (merged && readLog && (!event.workflow_run || (event.workflow_run.path.includes(MERGE) && event.workflow_run.status === "completed"))) try {
     const seen = await pulls(merged, { github, readLog, say });
@@ -155,7 +127,7 @@ export async function main({ event, github, readLog, ledger, token, say = consol
   const { commands } = await ledger("commands/take", {});
   let acted = false;
   for (const c of commands) {
-    const { events: saw, state, result } = await carryOut(c, github);
+    const { events: saw, state, result } = await carryOut(c, github, { speak });
     say(`${state.padEnd(5)} ${c.action} ${oneLine(c.args.workflow)} ${oneLine(c.args.run)} ${oneLine(result)}`);
     if (saw.length) await tell(saw);
     await ledger("commands/report", { key: c.key, state, result });
@@ -166,5 +138,5 @@ export async function main({ event, github, readLog, ledger, token, say = consol
 }
 
 if (import.meta.url === `file://${process.argv[1]}`) {
-  await main({ event: JSON.parse(readFileSync(process.env.GITHUB_EVENT_PATH, "utf8")), github: githubClient({ token: process.env.GH_TOKEN }), readLog: logReader({ token: process.env.GH_TOKEN }), ledger: client(), token: process.env.LEDGER_TOKEN || null });
+  await main({ event: JSON.parse(readFileSync(process.env.GITHUB_EVENT_PATH, "utf8")), github: githubClient({ token: process.env.GH_TOKEN }), readLog: logReader({ token: process.env.GH_TOKEN }), ledger: client(), token: process.env.LEDGER_TOKEN || null, speak: process.env.WAKE_TOKEN ? githubClient({ token: process.env.WAKE_TOKEN }) : null, searches: true });
 }

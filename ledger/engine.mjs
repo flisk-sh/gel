@@ -3,7 +3,7 @@
 //
 // Storage is anything with sql(query, ...values) => rows and tx(fn): a Durable Object in ledger/worker.mjs, Node's SQLite in the tests.
 // Nothing here reads a clock or calls a network. The caller passes `now`, so an evening can be replayed in a test.
-import { AFTER_LIMIT, ALL_QUIET, CHAT_QUIET, DAY, ENDED, LEFT_ALONE, LIMIT_WINDOW, LINE_LIMIT, LOST_GRACE, MAX_CHAIN, PULL_LIMIT, REPAIRS, RUN_LIMIT, SIGNALS_PER_DAY, SIGNAL_QUIET, TOGETHER, TURN_LEASE, WAKE_SPREAD, covers, expire, inboxLine, pullState, renewAt, waitEnd, wakeText } from "./kinds.mjs";
+import { AFTER_LIMIT, ALL_QUIET, BACK, CHAT_QUIET, DAY, ENDED, LEFT_ALONE, LIMIT_WINDOW, LINE_LIMIT, LOST_GRACE, MAX_CHAIN, PULL_LIMIT, REPAIRS, RUN_LIMIT, SIGNALS_PER_DAY, SIGNAL_QUIET, TOGETHER, TURN_LEASE, WAKES_PER_DAY, WAKE_SPREAD, covers, expire, inboxLine, pullState, renewAt, waitEnd, wakeText } from "./kinds.mjs";
 
 const SCHEMA = [
   `CREATE TABLE IF NOT EXISTS records (id TEXT PRIMARY KEY, kind TEXT NOT NULL, state TEXT NOT NULL, owner TEXT, waits_on TEXT, deadline INTEGER,
@@ -14,6 +14,9 @@ const SCHEMA = [
   `CREATE TABLE IF NOT EXISTS commands (key TEXT PRIMARY KEY, record TEXT NOT NULL, action TEXT NOT NULL, args TEXT NOT NULL, state TEXT NOT NULL,
     at INTEGER NOT NULL, lease INTEGER, result TEXT)`,
   "CREATE TABLE IF NOT EXISTS inbox (record TEXT PRIMARY KEY, at INTEGER NOT NULL, line TEXT NOT NULL)",
+  // late: null until its checks were read, then the names of those that had not ended well when it merged, those the repository requires first
+  `CREATE TABLE IF NOT EXISTS merges (id TEXT PRIMARY KEY, repo TEXT NOT NULL, number INTEGER NOT NULL, opened INTEGER NOT NULL, closed INTEGER NOT NULL,
+    merged INTEGER NOT NULL, late TEXT)`,
   "CREATE TABLE IF NOT EXISTS meta (key TEXT PRIMARY KEY, value TEXT NOT NULL)",
 ];
 /** Whoever takes a command reports back within this time, or somebody else may take it. */
@@ -25,11 +28,12 @@ export const KEEP = 90 * DAY;
 const ORDER = { waiting: 0, running: 1, completed: 2 };
 
 export class Ledger {
-  /** act: the kinds whose repairs are carried out. For the others the ledger only writes down what it would do. */
-  constructor(store, { act = [] } = {}) {
+  /** act: the kinds whose repairs are carried out. For the others the ledger only writes down what it would do. wakeIn: where it may comment to wake a chat, null for everywhere. */
+  constructor(store, { act = [], wakeIn = null } = {}) {
     this.sql = store.sql;
     this.tx = store.tx;
     this.act = new Set(act);
+    this.wakeIn = wakeIn && new Set(wakeIn);
     for (const q of SCHEMA) this.sql(q);
   }
 
@@ -80,17 +84,20 @@ export class Ledger {
   /** The next repair of a record that is in trouble, or the inbox when there is none left. */
   repair(now, record) {
     const plan = REPAIRS[record.cause];
-    if (!this.act.has(record.kind)) {
+    const chat = record.kind === "chat", steps = chat ? plan.steps.slice(0, 1) : plan.steps; // a chat gets one comment, whatever the cause
+    if (!this.act.has(record.kind) || (chat && this.wakeIn && !this.wakeIn.has(record.data.wake?.repo))) {
       this.log(now, record.id, `report only: ${record.cause}, would ${plan.steps[0]}`);
       return this.put(now, { ...record, deadline: now + DAY });
     }
     const tired = record.kind === "run" && (record.data.chain ?? 0) >= MAX_CHAIN;
     const expired = record.kind === "approval" && now >= record.data.expires;
     const nobody = plan.steps[0] === "wake" && !record.owner;
-    if (record.attempt >= plan.steps.length || tired || expired || nobody) {
+    const [day, woken] = (this.meta("wakes") ?? "").split(" "), today = new Date(now).toISOString().slice(0, 10), wakes = day === today ? Number(woken) : 0;
+    const full = chat && record.attempt === 0 && wakes >= WAKES_PER_DAY && !this.sql("SELECT 1 FROM commands WHERE record = ? AND at >= ?", record.id, record.since).length;
+    if (record.attempt >= steps.length || tired || expired || nobody || full) {
       // the dead-letter list is the inbox. Nothing is given up for ever: the repairs start again a day later.
       const again = record.kind === "approval" && !expired ? Math.min(record.data.expires, now + DAY) : now + DAY;
-      const r = this.put(now, { ...record, state: expired ? "expired" : record.state, attempt: 0, deadline: again });
+      const r = this.put(now, { ...record, state: expired ? "expired" : record.state, attempt: 0, deadline: again, data: chat ? { ...record.data, full } : record.data });
       this.log(now, r.id, `to the inbox: ${r.cause}`);
       this.toInbox(now, r);
       return r;
@@ -99,12 +106,13 @@ export class Ledger {
     // records with the same trouble and the same owner share one message
     const shared = action === "wake" ? this.where("cause = ? AND owner = ? AND attempt = ?", record.cause, record.owner, record.attempt) : [record];
     const key = action === "wake" ? `wake ${record.owner} ${record.cause} ${Math.min(...shared.map((r) => r.since))} ${record.attempt}` : `${action} ${record.id} ${record.cause} ${record.since} ${record.attempt}`;
-    const args = action === "wake" ? { thread: record.owner, ...(this.get(record.owner)?.data.wake ?? {}), text: wakeText(shared) }
+    const args = action === "wake" ? { thread: record.owner, ...(this.get(record.owner)?.data.wake ?? {}), text: wakeText(shared), ...(chat ? { sign: record.data.sign } : {}) }
       : { repo: record.data.repo, workflow: record.data.workflow, run: record.data.run, limit: record.data.limit, inputs: record.data.inputs, partial: record.data.partial };
     const known = this.sql("SELECT 1 FROM commands WHERE key = ?", key).length > 0;
     if (!known) {
       this.sql("INSERT INTO commands (key, record, action, args, state, at) VALUES (?, ?, ?, ?, 'queued', ?)", key, record.id, action, JSON.stringify(args), now);
       this.log(now, record.id, `${record.cause}: ${action}`);
+      if (chat) this.setMeta("wakes", `${today} ${wakes + 1}`);
     }
     let deadline = now + plan.first * 2 ** record.attempt;
     if (record.kind === "approval") deadline = Math.min(deadline, record.data.expires);
@@ -132,6 +140,7 @@ export class Ledger {
         else { const { state, cause } = expire(r); this.trouble(now, r, state, cause); }
       }
       this.sql("DELETE FROM events WHERE at < ?", now - KEEP);
+      this.sql("DELETE FROM merges WHERE closed < ?", now - KEEP);
       this.sql("DELETE FROM audit WHERE at < ?", now - KEEP);
       this.sql("DELETE FROM commands WHERE at < ? AND state NOT IN ('queued', 'taken')", now - KEEP);
       this.sql("DELETE FROM records WHERE deadline IS NULL AND since < ?", now - KEEP);
@@ -262,7 +271,7 @@ export class Ledger {
       this.sql("UPDATE commands SET state = ?, result = ?, lease = NULL WHERE key = ?", state, String(result ?? "").slice(0, 300), key);
       this.log(now, c.record, `${c.action}: ${state}${result ? ` (${String(result).slice(0, 200)})` : ""}`);
       const r = this.get(c.record);
-      if (state === "not needed" && c.action === "start" && r?.cause) this.settle(now, r);
+      if (state === "not needed" && r?.cause && (c.action === "start" || r.kind === "chat")) this.settle(now, r);
       // no reason to wait for an effect that cannot come
       if (state === "failed" && r?.cause) this.put(now, { ...r, deadline: Math.min(r.deadline, now + 60_000) });
     });
@@ -271,7 +280,22 @@ export class Ledger {
   /** Somebody else does the work already, which GitHub showed. */
   settle(now, r) {
     if (r.kind === "timer") this.put(now, { ...r, state: "armed", cause: null, attempt: 0, deadline: now + r.data.every + r.data.grace });
+    // its chat is there, or its pull request is closed: the next look at what is open says which
+    else if (r.kind === "chat") this.put(now, { ...r, state: "owes", waits_on: "its own next step", cause: null, attempt: 0, deadline: now + CHAT_QUIET });
     else this.put(now, { ...r, state: "done", cause: null });
+  }
+
+  /** What merged and whose checks nobody read yet. Older ones are let go: the job's search does not look back further (ledger/merges.mjs). */
+  unread(now, max = 50) { return this.sql("SELECT repo, number FROM merges WHERE late IS NULL AND merged = 1 AND closed > ? ORDER BY closed LIMIT ?", now - BACK, max).map((r) => ({ ...r })); }
+
+  /** How merges went in the last seven days, for each repository. late: those that did not wait for their checks. */
+  mergeTable(now) {
+    const by = new Map();
+    for (const m of this.sql("SELECT * FROM merges WHERE merged = 1 AND closed > ? ORDER BY closed", now - 7 * DAY)) by.set(m.repo, [...(by.get(m.repo) ?? []), m]);
+    return [...by].map(([repo, list]) => {
+      const took = list.map((m) => m.closed - m.opened).sort((a, b) => a - b), n = took.length;
+      return { repo, merged: n, middle: (took[(n - 1) >> 1] + took[n >> 1]) / 2, late: list.map((m) => ({ number: m.number, checks: JSON.parse(m.late ?? "[]") })).filter((m) => m.checks.length), unread: list.filter((m) => m.late === null).length };
+    }).sort((a, b) => b.late.length - a.late.length || b.merged - a.merged);
   }
 
   /** For the outside watcher. Overdue means that the alarm did not fire. */
@@ -281,6 +305,7 @@ export class Ledger {
   }
 }
 
+const NAMED = /^[\w.-]+\/[\w.-]+$/;
 const run = (id) => `run:${id}`;
 /** A later run that does, or did, all of this one's work. */
 const heirOf = (l, id, data) => l.where("kind = 'run' AND state IN ('waiting', 'running', 'done')").find((o) => o.id !== id && o.data.slot === data.slot && covers(o.data, data) && (o.state !== "done" || (o.data.good && o.data.created >= data.created)));
@@ -344,8 +369,10 @@ const ON = {
     this.setMeta("pulls", e.at);
     const open = new Set();
     for (const p of e.pulls) {
-      if (p.public !== true || !/^[\w.-]+\/[\w.-]+$/.test(p.repo) || !Number.isSafeInteger(p.number)) throw new Error("not a public pull request");
+      if (p.public !== true || !NAMED.test(p.repo) || !Number.isSafeInteger(p.number)) throw new Error("not a public pull request");
       const name = `${p.repo}#${p.number}`, id = `pull:${name}`, old = this.get(id), why = String(p.why).slice(0, 200);
+      // the merge job looked at it, and then it merged or closed. A run ends up to an hour after it looked.
+      if (Number(this.sql("SELECT closed FROM merges WHERE id = ?", name)[0]?.closed) > e.at - 60 * 60_000) continue;
       open.add(id);
       if (p.verdict === "fail") continue; // the merge job could not read it this time
       const asks = p.waits && /\bowner\b/i.test(p.waits.what) && pullState(p.verdict, why) === "draft";
@@ -366,6 +393,25 @@ const ON = {
     }
     for (const r of this.where("kind = 'pull' AND deadline IS NOT NULL")) if (!open.has(r.id)) this.put(now, { ...r, state: "closed", cause: null });
     this.seeChats(now, e.pulls.filter((p) => p.verdict !== "fail"), e.pulls.some((p) => p.verdict === "fail" || p.unread));
+  },
+  // Pull requests of public repositories that merged or closed, from a search. Only what is in it is closed: what is missing says nothing.
+  "pulls.closed"(e, now) {
+    for (const p of e.pulls) {
+      if (p.public !== true || !NAMED.test(p.repo) || ![p.number, p.opened, p.closed].every(Number.isSafeInteger)) throw new Error("not a public pull request");
+      const name = `${p.repo}#${p.number}`, closed = Math.min(p.closed, now), known = this.sql("SELECT closed FROM merges WHERE id = ?", name)[0];
+      if (known && known.closed >= closed) continue;
+      this.sql("INSERT INTO merges (id, repo, number, opened, closed, merged) VALUES (?, ?, ?, ?, ?, ?) ON CONFLICT (id) DO UPDATE SET closed = excluded.closed, merged = excluded.merged", name, p.repo, p.number, p.opened, closed, p.merged ? 1 : 0);
+      const r = this.get(`pull:${name}`);
+      if (!r || r.deadline === null) continue;
+      this.put(now, { ...r, state: "closed", cause: null });
+      // nobody wakes a chat for it. If the chat has more to do, the next look at what is open says so.
+      const chat = this.get(`chat:${r.data.chat}`);
+      if (chat?.deadline && chat.data.wake?.repo === p.repo && chat.data.wake.pr === p.number) this.put(now, { ...chat, state: "done", cause: null });
+    }
+  },
+  // Which checks of a merged pull request had not ended well when it merged. None: it waited for all of them.
+  "merges.read"(e) {
+    for (const m of e.merges) if (Array.isArray(m.late)) this.sql("UPDATE merges SET late = ? WHERE id = ?", JSON.stringify(m.late.slice(0, 5).map((c) => ({ name: String(c.name).slice(0, 80), how: c.how === "red" ? "red" : "running", required: c.required === true }))), `${m.repo}#${m.number}`);
   },
   "thread.working"(e, now) { thread(this, e, now, { state: "working", waits_on: "the end of its turn", deadline: e.at + TURN_LEASE }); },
   // A turn ended. Either the work is done, or it names what it waits for and until when. Neither: it is stuck now.
