@@ -1,5 +1,5 @@
 {
-  "at": "2026-12-25T00:53:51.710Z",
+  "at": "2026-12-25T01:29:09.683Z",
   "repos": [
     {
       "repo": "flisk-sh/flisk-cli",
@@ -99,6 +99,87 @@
           "maintainerCanModify": true,
           "major": false,
           "asked": null
+        },
+        {
+          "number": 1302,
+          "title": "build(deps-dev): bump sigstore from 5.0.2 to 5.0.3",
+          "kind": "dependabot",
+          "author": "dependabot[bot]",
+          "branch": "dependabot/bun/sigstore-5.0.3",
+          "base": "main",
+          "draft": false,
+          "labels": [
+            "dependencies",
+            "javascript"
+          ],
+          "created": "2026-12-24",
+          "ageDays": 0,
+          "ageHours": 2,
+          "state": "blocked",
+          "failing": [
+            "📋 Summary",
+            "🧰 Repo script checks"
+          ],
+          "files": 2,
+          "additions": 4,
+          "deletions": 8,
+          "maintainerCanModify": false,
+          "major": false,
+          "asked": null
+        }
+      ]
+    },
+    {
+      "repo": "flisk-sh/flisk-template-next-app",
+      "branch": "main",
+      "prs": [
+        {
+          "number": 45,
+          "title": "fix(docker): honor FLISK_HEALTH_PATH in the health check",
+          "kind": "contributor",
+          "author": "draarivpatel-ui",
+          "branch": "fix/next-health-path",
+          "base": "main",
+          "draft": false,
+          "labels": [],
+          "created": "2026-12-24",
+          "ageDays": 0,
+          "ageHours": 16,
+          "state": "dirty",
+          "failing": [],
+          "files": 2,
+          "additions": 16,
+          "deletions": 4,
+          "maintainerCanModify": true,
+          "major": false,
+          "asked": null
+        },
+        {
+          "number": 49,
+          "title": "chore(deps-dev): bump typescript from 5.9.3 to 7.1.2",
+          "kind": "dependabot",
+          "author": "dependabot[bot]",
+          "branch": "dependabot/npm_and_yarn/typescript-7.1.2",
+          "base": "main",
+          "draft": false,
+          "labels": [
+            "javascript",
+            "dependencies"
+          ],
+          "created": "2026-12-24",
+          "ageDays": 0,
+          "ageHours": 2,
+          "state": "blocked",
+          "failing": [
+            "gel / GEL guards",
+            "verify"
+          ],
+          "files": 2,
+          "additions": 1068,
+          "deletions": 666,
+          "maintainerCanModify": false,
+          "major": true,
+          "asked": null
         }
       ]
     },
@@ -130,28 +211,35 @@
       ]
     },
     {
-      "repo": "flisk-sh/flisk-template-next-app",
+      "repo": "flisk-sh/flisk-template-adonisjs",
       "branch": "main",
       "prs": [
         {
           "number": 45,
-          "title": "fix(docker): honor FLISK_HEALTH_PATH in the health check",
-          "kind": "contributor",
-          "author": "draarivpatel-ui",
-          "branch": "fix/next-health-path",
+          "title": "chore(deps-dev): bump typescript from 6.0.3 to 7.1.2",
+          "kind": "dependabot",
+          "author": "dependabot[bot]",
+          "branch": "dependabot/npm_and_yarn/typescript-7.1.2",
           "base": "main",
           "draft": false,
-          "labels": [],
+          "labels": [
+            "javascript",
+            "dependencies"
+          ],
           "created": "2026-12-24",
           "ageDays": 0,
-          "ageHours": 15,
-          "state": "dirty",
-          "failing": [],
+          "ageHours": 2,
+          "state": "blocked",
+          "failing": [
+            "gel / GEL guards",
+            "verify",
+            "e2e / e2e (flisk up)"
+          ],
           "files": 2,
-          "additions": 16,
-          "deletions": 4,
-          "maintainerCanModify": true,
-          "major": false,
+          "additions": 719,
+          "deletions": 239,
+          "maintainerCanModify": false,
+          "major": true,
           "asked": null
         }
       ]
@@ -171,7 +259,7 @@
           "labels": [],
           "created": "2026-12-24",
           "ageDays": 0,
-          "ageHours": 16,
+          "ageHours": 17,
           "state": "clean",
           "failing": [],
           "files": 2,
