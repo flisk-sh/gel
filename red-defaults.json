@@ -1,5 +1,5 @@
 {
-  "at": "2026-12-25T14:23:07.950Z",
+  "at": "2026-12-25T15:31:13.859Z",
   "red": [
     {
       "repo": "flisk-sh/releases",
@@ -10,11 +10,11 @@
       ]
     },
     {
-      "repo": "flisk-sh/homebrew-tap",
+      "repo": "flisk-sh/code",
       "branch": "main",
       "private": false,
       "failing": [
-        "test (macos-latest) (cancelled)"
+        "mac"
       ]
     },
     {
@@ -66,16 +66,7 @@
       ]
     }
   ],
-  "waiting": [
-    {
-      "repo": "flisk-sh/platform",
-      "branch": "main",
-      "private": false,
-      "failing": [
-        "deploy / Deploy"
-      ]
-    }
-  ],
+  "waiting": [],
   "blocked": [],
   "sonar": [],
   "history": {
@@ -214,12 +205,10 @@
       "pr": "https://github.com/flisk-sh/videos/pull/25"
     },
     "flisk-sh/code": {
-      "since": "2026-12-24T18:22:48.065Z",
+      "since": "2026-12-25T15:31:13.859Z",
       "failing": [
-        "mac (cancelled)"
-      ],
-      "fixedAt": "2026-12-24T21:51:40.156Z",
-      "pr": "https://github.com/flisk-sh/code/pull/614"
+        "mac"
+      ]
     },
     "flisk-sh/fleet": {
       "since": "2026-12-22T14:39:32.467Z",
@@ -544,7 +533,9 @@
       "since": "2026-12-25T14:23:07.950Z",
       "failing": [
         "deploy / Deploy"
-      ]
+      ],
+      "fixedAt": "2026-12-25T15:31:13.859Z",
+      "pr": "https://github.com/flisk-sh/platform/pull/69"
     }
   }
 }
