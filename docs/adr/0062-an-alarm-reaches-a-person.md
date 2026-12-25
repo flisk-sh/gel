@@ -1,4 +1,4 @@
-# 0058. An alarm that needs a person reaches that person
+# 0062. An alarm that needs a person reaches that person
 
 Date: 2026-12-25. Status: accepted. Adds to ADR 0019.
 
