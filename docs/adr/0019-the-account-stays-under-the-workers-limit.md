@@ -218,6 +218,29 @@ Five of them answer from files since 14:12 UTC the same day, like citable and se
 - For agents: do not poll a file that is not live yet. A missing file runs the Worker each time. Wait for the deploy run on GitHub,
   then ask once.
 
+### What was left once the scraper stopped (Dec 25, 15:57 UTC)
+
+94,354 requests by 15:57 UTC. The 14:00 hour ran 2,530, the 15:00 hour about 1,900. To last until midnight it had to be about 700.
+
+| Worker | Requests in the 15:00 hour, until 15:57 |
+| --- | --- |
+| `flisk-search` | 370 |
+| `citable` | 274 |
+| `flisk-ranker` | 169 |
+| `flisk-connectors` | 131 |
+| `flisk-videos` | 116 |
+| `analytics` | 116 |
+| `flisk-app-builder-mcp` | 98 |
+| `flisk-apex-headers` | 86 |
+| `fleet` | 56 |
+| the five connectors that got list files at 14:12 | 20 together, from about 900 an hour before |
+
+- **The connectors alone (about 900 an hour) were above the 700 that were left.** They are real users and are not cut. So once a scraper has
+  taken 59,000, stopping our own jobs cannot save the day. It has to be stopped in its first hours.
+- Our own scheduled jobs are a small part now. Most requests of our headless browsers went to `flisk.si/assets/*`, which skips the Worker.
+- The list files work: the five connectors fell from about 180 an hour each to fewer than 10.
+- The issue now also shows requests per hour for each Worker. The totals of the day kept the stopped scraper on top.
+
 ### The bursts on flisk.sh were our own audit (Dec 23)
 
 - `flisk-apex-headers` ran 7,494 times at 00:00 UTC, 2,633 at 01:00, 3,065 at 11:00 and 1,028 at 12:00. A quiet hour is
