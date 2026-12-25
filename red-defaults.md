@@ -1,4 +1,4 @@
-# Red default branches (2026-12-25 14:23 UTC)
+# Red default branches (2026-12-25 15:31 UTC)
 
 50 fixed, 9 still red.
 
@@ -6,6 +6,7 @@
 
 | Repository | Was failing | Red since | Fixed | Pull request |
 |---|---|---|---|---|
+| flisk-sh/platform | deploy / Deploy | 2026-12-25 14:23 | 2026-12-25 15:31 | https://github.com/flisk-sh/platform/pull/69 |
 | flisk-sh/fliskos | Mac app (cancelled) | 2026-12-25 12:23 | 2026-12-25 14:23 | https://github.com/flisk-sh/fliskos/pull/264 |
 | flisk-sh/grow | Trace group 9032f5875958e390: grow /api/plan error, 1 events, first 2026-12-24T20:25Z, last 2026-12-24T20:25Z, commit unknown. The error text is in flisk-sh/.github-private, branch trace-notes, trace-notes.json; do not copy it into a public place., Trace group 7cfb30b467bc78ec: grow /api/plan error, 1 events, first 2026-12-24T19:58Z, last 2026-12-24T19:58Z, commit unknown. The error text is in flisk-sh/.github-private, branch trace-notes, trace-notes.json; do not copy it into a public place. | 2026-12-24 19:24 | 2026-12-25 13:26 | https://github.com/flisk-sh/grow/pull/286 |
 | flisk-sh/flisk-cli | PR bot (cancelled) | 2026-12-25 09:34 | 2026-12-25 11:22 | https://github.com/flisk-sh/flisk-cli/pull/1311 |
@@ -16,7 +17,6 @@
 | flisk-sh/flisk-template-analog | Dependabot | 2026-12-24 23:23 | 2026-12-25 00:17 | https://github.com/flisk-sh/flisk-template-analog/pull/49 |
 | flisk-sh/badges | build | 2026-12-24 23:23 | 2026-12-25 00:17 | https://github.com/flisk-sh/badges/pull/49 |
 | flisk-sh/ship | deploy / Deploy | 2026-12-24 22:16 | 2026-12-24 23:23 | https://github.com/flisk-sh/ship/pull/119 |
-| flisk-sh/code | mac (cancelled) | 2026-12-24 18:22 | 2026-12-24 21:51 | https://github.com/flisk-sh/code/pull/614 |
 | flisk-sh/analytics | deploy / Deploy | 2026-12-24 15:24 | 2026-12-24 16:55 | https://github.com/flisk-sh/analytics/pull/255 |
 | flisk-sh/flisk.si | live | 2026-12-24 07:28 | 2026-12-24 14:22 | https://github.com/flisk-sh/flisk.si/pull/212 |
 | flisk-sh/skill-news | Live site https://skills.flisk.si/: the front page has no Flisk header: add the script https://flisk.si/assets/bar.js to it, or write gel:no-site-chrome and the reason in the page | 2026-12-24 00:22 | 2026-12-24 07:28 | https://github.com/flisk-sh/skill-news/pull/38 |
@@ -69,4 +69,4 @@
 | flisk-sh/releases | notify | 2026-12-25 00:17 |
 | flisk-sh/learn | Trace group c129e58d43ef8de9: learn /api/ask error, 7 events, first 2026-12-24T22:53Z, last 2026-12-25T05:57Z, commit unknown. The error text is in flisk-sh/.github-private, branch trace-notes, trace-notes.json; do not copy it into a public place. | 2026-12-25 01:22 |
 | flisk-sh/homebrew-tap | test (macos-latest) (cancelled) | 2026-12-25 08:32 |
-| flisk-sh/platform | deploy / Deploy | 2026-12-25 14:23 |
+| flisk-sh/code | mac | 2026-12-25 15:31 |
