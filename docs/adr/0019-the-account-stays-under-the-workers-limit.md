@@ -263,6 +263,17 @@ Five of them answer from files since 14:12 UTC the same day, like citable and se
   test runners loading files of flisk.si, which run no Worker.
 - A one-minute burst of 395 runs at 15:54 UTC was `curl` from Anthropic's network: a cloud agent session, not a scan.
 
+### The owner's block for Dulles (Dec 25)
+
+- The owner saw most requests come through Dulles (IAD) and asked to ban it. Measured first: about 76,000 of the 121,000 requests there
+  that day were Claude's connector calls. The scraper on videos sent about 5% of its requests that way.
+- A firewall rule cannot name Cloudflare's data centre, only the visitor's city. Since 16:24 UTC both zones block Dulles, Ashburn,
+  Sterling, Herndon, Reston, Chantilly, Leesburg and Manassas, except Anthropic, GitHub and Microsoft networks (GitHub's runners),
+  `/mcp`, APIs, webhooks and our own tools. AI search crawlers from those towns are blocked too.
+- The first two hours showed two mistakes, repaired at 18:13 UTC: our job that reads `cilytics.flisk.si/data.json`, and an uptime
+  monitor. After a rule like this, read what it blocked the same day.
+- Past the limit: the account passed 100,000 requests at about 18:00 UTC on Dec 25.
+
 ### The bursts on flisk.sh were our own audit (Dec 23)
 
 - `flisk-apex-headers` ran 7,494 times at 00:00 UTC, 2,633 at 01:00, 3,065 at 11:00 and 1,028 at 12:00. A quiet hour is
@@ -313,6 +324,7 @@ One day is still needed to say it held. Our own CI, deploys and webhooks were th
 
 ## Consequences
 
-- The watch reports, it does not change a firewall rule or roll back a deploy. An agent or a person acts on the issue.
+- The watch reports, it does not change a firewall rule or roll back a deploy. An agent or a person acts on the issue. Since Dec 25 the
+  gate of [ADR 0063](0063-the-gate-challenges-a-site-whose-traffic-jumps.md) turns on the bot check by itself.
 - A jump under 5,000 requests stays unseen until the whole day is at risk.
 - The issue is public, so a Worker that no public repository names is shown as "a private Worker".
