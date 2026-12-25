@@ -1,7 +1,7 @@
 // The install-deps producer: the exact old copy is replaced by the reviewed one, and nothing else is touched.
 import { test } from "node:test";
 import assert from "node:assert/strict";
-import producer, { OLD, PATH, SOURCE, blobId } from "../lib/batch/install-deps.mjs";
+import producer, { OLD, PATH, SOURCE, blobId, safe } from "../lib/batch/install-deps.mjs";
 
 const plan = (files, over = {}) => producer.plan({ fork: false, isPrivate: false, state: { script: "new\n", old: blobId("old\n") }, read: (p) => ({ ".github/workflows/gel.yml": "x", ...files })[p] ?? null, ...over });
 
@@ -24,4 +24,10 @@ test("only the script that was reviewed is taken", () => {
   const api = (path) => { assert.equal(path, `repos/${SOURCE.repo}/contents/${SOURCE.path}?ref=${SOURCE.ref}`); return { content: Buffer.from("echo changed\n").toString("base64") }; };
   assert.throws(() => producer.setup({ api }), /not the script that was reviewed/);
   assert.notEqual(OLD, SOURCE.blob);
+});
+
+test("packages run no install scripts, and a script with other lines is not taken", () => {
+  const flisk = "  timeout 9 \\\n    bun install $args \\\n    --x >log 2>&1 # NOSONAR S6505: the image build needs lifecycle scripts (native modules); --concurrent-scripts bounds them\n";
+  assert.equal(safe(flisk), "  timeout 9 \\\n    bun install --ignore-scripts $args \\\n    --x >log 2>&1\n");
+  assert.throws(() => safe("bun install $args\n"), /does not have the lines/);
 });
