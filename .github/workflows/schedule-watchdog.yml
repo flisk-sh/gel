@@ -1,7 +1,9 @@
 # GitHub skips scheduled runs when it is busy (2026-12-20: the merge, autofix, red-defaults and pin-bump schedules all missed
 # 22:35-00:19 UTC). This starts each scheduled workflow whose last run is older than its last cron fire plus 30 minutes
 # (scripts/schedule-watchdog.mjs). It runs on its own schedule and after every CI run, because a push or pull request
-# event fires even when schedules do not. Kill switch: set the repository variable GEL_PAUSE to 1.
+# event fires even when schedules do not. The heartbeat starts it too, every 15 minutes (docs/adr/0031).
+# Its second job watches the merge job: a run that hangs, a heartbeat that stopped, a green pull request nobody takes
+# (scripts/merge-health.mjs, docs/adr/0052). Kill switch: set the repository variable GEL_PAUSE to 1.
 name: Schedule watchdog
 on:
   schedule:
@@ -10,6 +12,11 @@ on:
     workflows: [CI]
     types: [completed]
   workflow_dispatch:
+    inputs:
+      dry_run:
+        description: Report only, start and end nothing
+        type: boolean
+        default: false
 permissions:
   contents: read
 concurrency:
@@ -31,4 +38,24 @@ jobs:
       - name: Dispatch overdue scheduled workflows
         env:
           GH_TOKEN: ${{ github.token }}
-        run: node scripts/schedule-watchdog.mjs
+          DRY: ${{ inputs.dry_run && '--dry-run' || '' }}
+        run: node scripts/schedule-watchdog.mjs $DRY
+  merge-job:
+    if: vars.GEL_PAUSE != '1'
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    permissions:
+      contents: read
+      actions: write # end a hung merge run, start the next one
+      issues: write # one alarm, in this repository only
+      pull-requests: read
+      checks: read
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - name: Restart a merge job that hangs or stopped, or raise the alarm
+        env:
+          GH_TOKEN: ${{ github.token }} # reads public repositories only, so the public issue can name no private one
+          APPLY: ${{ !inputs.dry_run && '--apply' || '' }}
+        run: node scripts/merge-health.mjs $APPLY

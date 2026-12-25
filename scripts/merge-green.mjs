@@ -44,7 +44,7 @@ async function withoutImpossible(repo, runs) {
   if (!runs.some((r) => r.app?.slug === "sonarqubecloud" && r.conclusion === "cancelled")) return runs;
   baseOf(repo);
   const isPublic = bases.get(repo).private === false;
-  if (isPublic && !sonar.has(repo)) sonar.set(repo, (await fetch(`https://sonarcloud.io/api/components/show?component=${encodeURIComponent(repo.replace("/", "_"))}`)).status);
+  if (isPublic && !sonar.has(repo)) sonar.set(repo, (await fetch(`https://sonarcloud.io/api/components/show?component=${encodeURIComponent(repo.replace("/", "_"))}`, { signal: AbortSignal.timeout(30_000) })).status);
   return runs.filter((r) => !cannotPass(r, { isPublic, projectStatus: sonar.get(repo) }));
 }
 
