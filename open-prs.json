@@ -1,68 +1,10 @@
 {
-  "at": "2026-12-24T21:56:16.423Z",
+  "at": "2026-12-25T00:53:51.710Z",
   "repos": [
-    {
-      "repo": "flisk-sh/flisk-export",
-      "branch": "main",
-      "prs": [
-        {
-          "number": 103,
-          "title": "fix(render): include required secret names",
-          "kind": "own",
-          "author": "Zabeeh-Ullah-Dev",
-          "branch": "fix/1259-render-required-secrets",
-          "base": "main",
-          "draft": false,
-          "labels": [],
-          "created": "2026-12-24",
-          "ageDays": 0,
-          "ageHours": 2,
-          "state": "unstable",
-          "failing": [
-            "SonarCloud Code Analysis"
-          ],
-          "files": 2,
-          "additions": 49,
-          "deletions": 7,
-          "maintainerCanModify": false,
-          "major": false,
-          "asked": null
-        }
-      ]
-    },
     {
       "repo": "flisk-sh/flisk-cli",
       "branch": "main",
       "prs": [
-        {
-          "number": 1251,
-          "title": "fix(connect): ignore unreadable global codex config in project scope",
-          "kind": "contributor",
-          "author": "CodedStars-hub",
-          "branch": "fix/1213-connect-codex-unreadable-global-config",
-          "base": "main",
-          "draft": false,
-          "labels": [
-            "release-input",
-            "area: cli",
-            "area: tests",
-            "tech: typescript",
-            "tech: bun",
-            "tech: javascript",
-            "tech: vitest"
-          ],
-          "created": "2026-12-24",
-          "ageDays": 0,
-          "ageHours": 8,
-          "state": "clean",
-          "failing": [],
-          "files": 3,
-          "additions": 40,
-          "deletions": 16,
-          "maintainerCanModify": true,
-          "major": false,
-          "asked": null
-        },
         {
           "number": 1069,
           "title": "fix(resource): state where the prisma migrator went with --path (#799)",
@@ -84,7 +26,7 @@
           ],
           "created": "2026-12-19",
           "ageDays": 5,
-          "ageHours": 133,
+          "ageHours": 136,
           "state": "blocked",
           "failing": [
             "📋 Summary",
@@ -117,7 +59,7 @@
           ],
           "created": "2026-12-19",
           "ageDays": 5,
-          "ageHours": 133,
+          "ageHours": 136,
           "state": "blocked",
           "failing": [
             "📋 Summary",
@@ -127,34 +69,6 @@
           "additions": 222,
           "deletions": 46,
           "maintainerCanModify": true,
-          "major": false,
-          "asked": null
-        },
-        {
-          "number": 1239,
-          "title": "build(deps-dev): bump @biomejs/biome from 2.6.10 to 2.6.11",
-          "kind": "dependabot",
-          "author": "dependabot[bot]",
-          "branch": "dependabot/bun/biomejs/biome-2.6.11",
-          "base": "main",
-          "draft": false,
-          "labels": [
-            "dependencies",
-            "javascript"
-          ],
-          "created": "2026-12-24",
-          "ageDays": 0,
-          "ageHours": 16,
-          "state": "blocked",
-          "failing": [
-            "📋 Summary",
-            "🧰 Repo script checks",
-            "gel / GEL guards"
-          ],
-          "files": 12,
-          "additions": 23,
-          "deletions": 55,
-          "maintainerCanModify": false,
           "major": false,
           "asked": null
         },
@@ -176,7 +90,7 @@
           ],
           "created": "2026-12-24",
           "ageDays": 0,
-          "ageHours": 4,
+          "ageHours": 7,
           "state": "blocked",
           "failing": [],
           "files": 6,
@@ -203,12 +117,12 @@
           "labels": [],
           "created": "2026-12-24",
           "ageDays": 0,
-          "ageHours": 12,
+          "ageHours": 15,
           "state": "clean",
           "failing": [],
           "files": 4,
-          "additions": 56,
-          "deletions": 6,
+          "additions": 91,
+          "deletions": 9,
           "maintainerCanModify": true,
           "major": false,
           "asked": null
@@ -230,8 +144,8 @@
           "labels": [],
           "created": "2026-12-24",
           "ageDays": 0,
-          "ageHours": 12,
-          "state": "clean",
+          "ageHours": 15,
+          "state": "dirty",
           "failing": [],
           "files": 2,
           "additions": 16,
@@ -257,7 +171,7 @@
           "labels": [],
           "created": "2026-12-24",
           "ageDays": 0,
-          "ageHours": 13,
+          "ageHours": 16,
           "state": "clean",
           "failing": [],
           "files": 2,
