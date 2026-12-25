@@ -2,6 +2,7 @@
   "mode": "block",
   "adr_required": { "paths": ["lib/fixers.mjs", "lib/config.mjs", "guards/tests-with-change/index.mjs"] },
   "risk_history": { "exempt": ["lib/fix-mcp.mjs"] },
+  "directory_policy": { "skip": ["ledger/chat-plugin/"] },
   "status": "production",
   "owner": "@odykyi",
   "guards": {

@@ -1,6 +1,6 @@
 # 0055. A Claude chat tells the ledger its own state
 
-- Status: proposed. The way in is closed, because no key is set
+- Status: accepted for a trial with one chat. The owner said yes on 2026-12-25, 12:13 UTC
 - Date: 2026-12-25
 
 ## Context
@@ -35,7 +35,7 @@ No text, title, file, branch, repository or email. Claude Code's ready-made "htt
 **The way in** is `POST /ledger/v1/signals` (`ledger/signals.mjs`).
 
 - **The key** is 32 random bytes and lies only in the packed plugin. The ledger has its SHA-256, in `wrangler.toml`. A hash of a random key is safe
-  in public, so no new secret is stored anywhere. To revoke the key, empty that line and deploy. An empty line, as now, closes the way in.
+  in public, so no new secret is stored anywhere. To revoke the key, empty that line and deploy. An empty line closes the way in.
 - A signal with any other field, or older than ten minutes, is refused. For each chat only a newer signal counts, so sending one again does nothing.
 - Signals have their own budget, 5,000 a day. A flood ends there, and the jobs in gel are still heard.
 - The script gives up after two seconds and never fails, so a ledger that is down doesn't disturb a chat.
@@ -52,8 +52,9 @@ turn gave `working`, `beat`, `rests`, and one refused with the limit's error gav
 
 ## Consequences
 
-- Gel's own guard `directory-policy` stops this plugin, because it sends data and a person must approve that. That is right, so the check stays red
-  until the owner says yes. Then `ledger/chat-plugin/` goes into the guard's `skip` list, because the plugin is private and not for the directory.
+- Gel's own guard `directory-policy` stops a plugin that sends data until a person approves it. The owner did, for this plugin alone, so
+  `ledger/chat-plugin/` is in the guard's `skip` list. The plugin is private and not for the directory.
+- In the trial a chat sends only when the file `.chat-signals-on` is in its home folder. All other chats stay silent.
 - Not proven until one live try: that the hooks run in a project's cloud threads and main chat, and that the real limit ends a turn as the imitation did.
 - The ledger can show such a chat, not wake it. It reaches a chat only through a pull request.
 - Every chat can read the key in the plugin. With it one can send false states, but not read or start anything.

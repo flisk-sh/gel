@@ -148,8 +148,8 @@ test("the plugin: what goes out is what the ledger takes, and nothing else; with
   assert.ok(silent.ms < 4500, `gave up after ${silent.ms} ms, before Claude Code's limit of five seconds`);
 });
 
-test("the repository holds no key, and the way in is closed until the owner opens it", () => {
-  assert.match(readFileSync(new URL("../ledger/wrangler.toml", import.meta.url), "utf8"), /^CHAT_KEY_SHA256 = ""$/m);
+test("the repository holds the hash of a key at most, never a key", () => {
+  assert.match(readFileSync(new URL("../ledger/wrangler.toml", import.meta.url), "utf8"), /^CHAT_KEY_SHA256 = "([0-9a-f]{64})?"$/m);
   assert.throws(() => readFileSync(new URL("../ledger/chat-plugin/config.json", import.meta.url)));
 });
 
