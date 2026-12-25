@@ -125,14 +125,19 @@ async function fixSonarPatterns(root) {
 // gel fix mcp-server: probe again when the probe is missing or stale, drop advertised lists nothing answers, and have a model
 // git by a fixed path, not by PATH (S4036)
 const GIT_BIN = ["/usr/bin/git", "/opt/homebrew/bin/git", "/usr/local/bin/git"].find((p) => existsSync(p)) ?? "/usr/bin/git";
+// The guards read tracked files, so a file a fixer just wrote has to be visible to the after-score. A file it deleted is left out:
+// `git add -N` would stage the deletion, and the autofix's own `git add` then stops at a path that is in neither place.
+function showNew(root, files) {
+  const written = files.filter((f) => existsSync(join(root, f)));
+  if (written.length) try { execFileSync(GIT_BIN, ["-C", root, "add", "-N", "--", ...written], { stdio: "ignore" }); } catch { /* not a git checkout: the folder is walked */ }
+}
 // write missing tool titles, short descriptions and annotations (lib/fix-mcp.mjs). The guards score the result.
 async function fixMcpServer(root) {
   const cfg = loadConfig(root);
   const files = walk(root).filter((f) => !matchAny(cfg.ignore, f));
   const before = await scanTree(root);
   const res = await fixMcp(root, { cfg, files });
-  // the guards read tracked files: a probe file the fix just wrote has to be visible to the after-score
-  if (res.files.length) try { execFileSync(GIT_BIN, ["-C", root, "add", "-N", "--", ...res.files], { stdio: "ignore" }); } catch {}
+  showNew(root, res.files);
   const after = await scanTree(root);
   const counts = (s) => Object.fromEntries(Object.entries(s).map(([k, v]) => [k, v.count]));
   const worse = Object.keys(after).filter((k) => after[k].count > (before[k]?.count ?? 0));
@@ -175,8 +180,7 @@ async function fix() {
   if (what === "docker-hardening" && res.fixed) res.files = [...res.files, ...repairLocks(root, walk(root))];
   if (installFix) res.files = [...res.files, ...keepSynced(root, synced, res.fixed)];
   if (what === "crawl-trap" || what === "directory-policy" || what === "workflow-checkout-safety" || what === "privacy-page" || what === "third-party-hosts" || what === "shared-files" || what === "workflow-job-permissions" || CODESCAN.includes(what)) res.pinned = res.fixed;
-  // the guards read tracked files: a file the fixer just wrote has to be visible to the after-score
-  if (res.files.length) try { execFileSync(GIT_BIN, ["-C", root, "add", "-N", "--", ...res.files], { stdio: "ignore" }); } catch { /* not a git checkout: the folder is walked */ }
+  showNew(root, res.files);
   const after = await scanTree(root);
   const counts = (s) => Object.fromEntries(Object.entries(s).map(([k, v]) => [k, v.count]));
   const worse = Object.keys(after).filter((k) => after[k].count > (before[k]?.count ?? 0));
