@@ -10,7 +10,7 @@ const runs = Array.from({ length: 48 }, (_, i) => new Date(Date.parse("2026-12-2
 test("over its runs the fixer reaches every red check, whatever the length of the list", () => {
   for (let n = 1; n <= 24; n++) {
     const list = Array.from({ length: n }, (_, i) => check(`o/${i}`));
-    const handled = new Set(runs.flatMap((at) => inTurn(list, at).slice(0, 4).map((r) => r.repo)));
+    const handled = new Set(runs.flatMap((at) => inTurn(list, at).red.slice(0, 4).map((r) => r.repo)));
     assert.equal(handled.size, n, `${n} repositories`);
   }
 });
@@ -18,7 +18,7 @@ test("over its runs the fixer reaches every red check, whatever the length of th
 test("Trace groups get their turn behind three red checks", () => {
   for (let n = 1; n <= 12; n++) {
     const list = [...Array.from({ length: n }, (_, i) => trace(`t/${i}`)), check("o/a"), check("o/b"), check("o/c")];
-    const handled = new Set(runs.flatMap((at) => inTurn(list, at).slice(0, 4).map((r) => r.repo)));
+    const handled = new Set(runs.flatMap((at) => inTurn(list, at).red.slice(0, 4).map((r) => r.repo)));
     assert.equal([...handled].filter((r) => r.startsWith("t/")).length, n, `${n} groups`);
   }
 });
@@ -26,7 +26,7 @@ test("Trace groups get their turn behind three red checks", () => {
 test("neither course reports nor other Trace groups keep the other kind waiting for ever", () => {
   for (let c = 1; c <= 6; c++) for (let n = 1; n <= 6; n++) {
     const list = [check("o/a"), check("o/b"), check("o/c"), ...Array.from({ length: c }, (_, i) => trace(`t/course${i}`, "learn")), ...Array.from({ length: n }, (_, i) => trace(`t/${i}`))];
-    const handled = new Set(runs.slice(0, 12).flatMap((at) => inTurn(list, at).slice(0, 4).map((r) => r.repo))); // three days
+    const handled = new Set(runs.slice(0, 12).flatMap((at) => inTurn(list, at).red.slice(0, 4).map((r) => r.repo))); // three days
     assert.equal(handled.size, list.length, `${c} course reports, ${n} other groups`);
   }
 });
@@ -36,13 +36,13 @@ test("red checks come first, then a course report on every second run; nothing i
   const list = [trace("t/a"), trace("t/b"), trace("t/course", "learn"), check("o/a"), both];
   let front = 0;
   for (const at of runs) {
-    const order = inTurn(list, at).map((r) => r.repo);
+    const order = inTurn(list, at).red.map((r) => r.repo);
     assert.deepEqual(new Set(order.slice(0, 2)), new Set(["o/a", "o/both"]));
     if (order[2] === "t/course") front++;
     assert.equal(new Set(order).size, 5);
   }
   assert.equal(front, runs.length / 2);
-  assert.deepEqual(inTurn([], runs[0]), []);
+  assert.deepEqual(inTurn([], runs[0]), { red: [], waiting: [] });
 });
 
 test("an open CI repair holds back the red checks of its repository, not its Trace groups", () => {
