@@ -204,8 +204,19 @@ What was left after the scraper, about 3,500 to 4,000 runs an hour from 11:00 to
 
 - `fleet`, up to 850 an hour: a cloud agent session of our own that made pods. It ended by itself.
 - Six connectors without list files: `mail-score`, `eol-check`, `link-preview`, `real-package`, `pin-check` and `flisk-connectors`.
-  Each had 130 to 270 runs an hour. `/mcp-lists/claude-code-discover.json` answers 404 on all six, and no redirect rule names
-  them, so each opening question from Claude runs a Worker. The fix that worked for citable and search is not done here yet.
+  Each had 130 to 270 runs an hour, because each opening question from Claude ran a Worker.
+
+Five of them answer from files since 14:12 UTC the same day, like citable and search:
+
+- Each repository holds `public/mcp-lists/`, and a test fails when a file differs from what `/mcp` answers.
+- The two redirect rules of search, readme and build now name these five hosts too, and the watch checks their files. The rules as
+  they were are in the dashboard's localStorage key `flisk-redirect-backup-1225`.
+- Checked: Claude Code's two questions come from the file on all five, a question with another id still gets a live answer, and
+  one real tool call on each connector works.
+- `flisk-connectors` stays as it is. It answers 401 to a caller who is not signed in, and that 401 is what starts the sign-in. A
+  public file would hide it. A change there needs its own ADR in flisk-sh/connectors.
+- For agents: do not poll a file that is not live yet. A missing file runs the Worker each time. Wait for the deploy run on GitHub,
+  then ask once.
 
 ### The bursts on flisk.sh were our own audit (Dec 23)
 
