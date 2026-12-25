@@ -1,6 +1,6 @@
-# Red default branches (2026-12-25 01:22 UTC)
+# Red default branches (2026-12-25 02:24 UTC)
 
-47 fixed, 11 still red.
+46 fixed, 12 still red.
 
 ## Fixed
 
@@ -31,7 +31,6 @@
 | flisk-sh/flisk-auth-queue-email-example | Dependabot | 2026-12-23 00:32 | 2026-12-23 20:23 | https://github.com/flisk-sh/flisk-auth-queue-email-example/pull/23 |
 | flisk-sh/website | deploy / Deploy | 2026-12-23 14:44 | 2026-12-23 16:03 | https://github.com/flisk-sh/website/pull/376 |
 | flisk-sh/founder | deploy / Deploy, check | 2026-12-23 13:23 | 2026-12-23 14:44 | https://github.com/flisk-sh/founder/pull/202 |
-| flisk-sh/secrets | rotate | 2026-12-23 01:35 | 2026-12-23 12:24 | https://github.com/flisk-sh/secrets/pull/139 |
 | flisk-sh/maps | Build places | 2026-12-23 07:58 | 2026-12-23 12:24 | https://github.com/flisk-sh/maps/pull/82 |
 | flisk-sh/login | deploy / Deploy | 2026-12-23 00:32 | 2026-12-23 01:50 | https://github.com/flisk-sh/login/pull/84 |
 | flisk-sh/business | deploy / Deploy | 2026-12-22 16:16 | 2026-12-22 20:41 | https://github.com/flisk-sh/business/pull/1 |
@@ -68,4 +67,5 @@
 | flisk-sh/bot | Trace group a8cac6d7dcb307c8: bot /scheduled error, 311 events, first 2026-12-23T21:44Z, last 2026-12-24T22:53Z, commit unknown. The error text is in flisk-sh/.github-private, branch trace-notes, trace-notes.json; do not copy it into a public place., Trace group 86194a73237c8b17: bot /bluesky error, 9 events, first 2026-12-11T08:23Z, last 2026-12-24T23:23Z, commit unknown. The error text is in flisk-sh/.github-private, branch trace-notes, trace-notes.json; do not copy it into a public place. | 2026-12-24 23:23 |
 | flisk-sh/releases | notify | 2026-12-25 00:17 |
 | flisk-sh/learn | Trace group c129e58d43ef8de9: learn /api/ask error, 1 events, first 2026-12-24T22:53Z, last 2026-12-24T22:53Z, commit unknown. The error text is in flisk-sh/.github-private, branch trace-notes, trace-notes.json; do not copy it into a public place. | 2026-12-25 01:22 |
-| flisk-sh/ads | Live site https://ads.flisk.si/: does not open: Chrome could not open https://ads.flisk.si/: net::ERR_NAME_NOT_RESOLVED | 2026-12-25 01:22 |
+| flisk-sh/ads | deploy / Deploy, Live site https://ads.flisk.si/: does not open: Chrome could not open https://ads.flisk.si/: net::ERR_NAME_NOT_RESOLVED | 2026-12-25 01:22 |
+| flisk-sh/secrets | rotate | 2026-12-25 02:24 |
