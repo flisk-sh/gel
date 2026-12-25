@@ -3,7 +3,7 @@
 //
 // Storage is anything with sql(query, ...values) => rows and tx(fn): a Durable Object in ledger/worker.mjs, Node's SQLite in the tests.
 // Nothing here reads a clock or calls a network. The caller passes `now`, so an evening can be replayed in a test.
-import { ALL_QUIET, CHAT_QUIET, DAY, ENDED, LIMIT_WINDOW, LINE_LIMIT, LOST_GRACE, MAX_CHAIN, PULL_LIMIT, REPAIRS, RUN_LIMIT, TOGETHER, TURN_LEASE, WAKE_SPREAD, covers, expire, inboxLine, pullState, renewAt, wakeText } from "./kinds.mjs";
+import { AFTER_LIMIT, ALL_QUIET, CHAT_QUIET, DAY, ENDED, LIMIT_WINDOW, LINE_LIMIT, LOST_GRACE, MAX_CHAIN, PULL_LIMIT, REPAIRS, RUN_LIMIT, SIGNALS_PER_DAY, SIGNAL_QUIET, TOGETHER, TURN_LEASE, WAKE_SPREAD, covers, expire, inboxLine, pullState, renewAt, wakeText } from "./kinds.mjs";
 
 const SCHEMA = [
   `CREATE TABLE IF NOT EXISTS records (id TEXT PRIMARY KEY, kind TEXT NOT NULL, state TEXT NOT NULL, owner TEXT, waits_on TEXT, deadline INTEGER,
@@ -123,7 +123,8 @@ export class Ledger {
         if (r.deadline === null || r.deadline > now) continue; // an earlier one in this round changed it
         // the work this timer starts is under way: nothing is late
         const busy = r.kind === "timer" ? this.where("kind = 'run' AND state IN ('waiting', 'running') AND deadline > ?", now).find((x) => x.data.workflow === r.data.workflow && x.data.scope === "full") : null;
-        if (busy) this.put(now, { ...r, state: "armed", cause: null, attempt: 0, deadline: busy.deadline });
+        if (r.kind === "session") this.sessionLate(now, r);
+        else if (busy) this.put(now, { ...r, state: "armed", cause: null, attempt: 0, deadline: busy.deadline });
         else if (r.cause) this.repair(now, r);
         else if (r.kind === "chat" && this.holdForLimit(now, r)) continue;
         else { const { state, cause } = expire(r); this.trouble(now, r, state, cause); }
@@ -184,6 +185,48 @@ export class Ledger {
     }
     // a chat with no open pull request left has nothing to do here. Not when some could not be read: it may be behind one of those.
     if (!partly) for (const r of this.where("kind = 'chat' AND deadline IS NOT NULL")) if (!chats.has(r.id.slice(5))) this.put(now, { ...r, state: "done", cause: null });
+  }
+
+  /**
+   * A chat says what it does. Its record is not public and nothing repairs it: the ledger has no way to reach such a chat. Signals overtake
+   * each other and can come twice, so only one that is newer than the last counts. Returns what happened.
+   */
+  signal(now, { chat, state, cause, at }) {
+    return this.tx(() => {
+      const day = new Date(now).toISOString().slice(0, 10), [d, n] = (this.meta("signals") ?? "").split(" "), used = d === day ? Number(n) : 0;
+      if (used >= SIGNALS_PER_DAY) return { error: "too many signals today" };
+      this.setMeta("signals", `${day} ${used + 1}`);
+      const id = `session:${chat}`, old = this.get(id);
+      // the question and the end of its turn leave the chat almost together, so the end may arrive first
+      const late = state === "asked" && old?.state === "done" && old.data.sign - at < 60_000;
+      if (old && at <= old.data.sign && !late) return { taken: 0 };
+      const put = (change) => this.put(now, { id, kind: "session", owner: null, public: false, data: { sign: Math.max(at, old?.data.sign ?? 0) }, ...change });
+      if (state === "stopped") {
+        put({ state, cause, waits_on: cause === "rate_limit" ? "the usage limit" : "its next turn", deadline: cause === "rate_limit" ? at + LIMIT_WINDOW : at + SIGNAL_QUIET });
+        if (cause === "rate_limit") this.setMeta("limit_hit", Math.max(at, Number(this.meta("limit_hit") ?? 0)));
+        return { taken: 1 };
+      }
+      if (state === "working" || (state === "beat" && old?.state !== "asked")) put({ state: "working", waits_on: "its own next step", deadline: at + SIGNAL_QUIET });
+      else if (state === "asked") put({ state, waits_on: "the owner", deadline: at + 7 * DAY });
+      // a question stays open after the turn that asked it ends
+      else if (old?.state === "asked") put({ state: "asked", waits_on: "the owner", deadline: old.deadline });
+      else put({ state: "done" });
+      // that a turn began proves nothing, because it can be cut off at once. The rest shows that Claude answered.
+      if (state !== "working" && at > Number(this.meta("limit_hit") ?? 0) + AFTER_LIMIT) for (const s of this.where("kind = 'session' AND state = 'stopped' AND cause = 'rate_limit'")) this.put(now, { ...s, cause: "the limit is over", deadline: now + WAKE_SPREAD });
+      return { taken: 1 };
+    });
+  }
+
+  /** Such a chat is late. Silent is all that can be said. After a day more it is no news: the owner closed it, or it is given up. */
+  sessionLate(now, r) {
+    if (r.state === "asked" || r.state === "silent") this.put(now, { ...r, state: "done", cause: null });
+    else this.put(now, { ...r, state: "silent", cause: "no sign of life", deadline: now + DAY });
+  }
+
+  /** How many chats do what, by their own word. */
+  sessions() {
+    const open = this.where("kind = 'session' AND deadline IS NOT NULL"), n = (f) => open.filter(f).length;
+    return { working: n((r) => r.state === "working"), asked: n((r) => r.state === "asked"), limit: n((r) => r.state === "stopped" && r.cause === "rate_limit"), back: n((r) => r.state === "stopped" && r.cause !== "rate_limit"), silent: n((r) => r.state === "silent") };
   }
 
   /** Take in one event. The same id twice counts once. Returns false when it was known. */

@@ -1,0 +1,5 @@
+{
+  "name": "chat-signals",
+  "version": "0.1.0",
+  "description": "Tells the ledger that a cloud chat works, rests, waits for the owner or was stopped. State and time only, never content."
+}

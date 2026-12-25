@@ -2,12 +2,14 @@
 //   GET  /ledger               status page           GET  /ledger/health              for the watcher in gel
 //   POST /ledger/v1/events     { events: [...] }     POST /ledger/v1/commands/take    POST /ledger/v1/commands/report
 //   POST /ledger/v1/token      { token, expires }    a GitHub token for one hour and for gel only, to ask gel for a run of ledger.yml
+//   POST /ledger/v1/signals    what one Claude chat says about itself, closed while CHAT_KEY_SHA256 is empty (ledger/signals.mjs)
 // The two halves: this Worker checks who is calling, the object keeps the records. One object, so what one record does to another is one
 // transaction, and one alarm, set to the earliest deadline.
 import { DurableObject } from "cloudflare:workers";
 import { Ledger } from "./engine.mjs";
 import { githubKeys, sender } from "./identity.mjs";
 import { page } from "./page.mjs";
+import { receive } from "./signals.mjs";
 
 const HEADERS = { "content-security-policy": "default-src 'none'; style-src 'unsafe-inline'; base-uri 'none'; form-action 'none'; frame-ancestors 'none'", "x-content-type-options": "nosniff", "referrer-policy": "no-referrer", "cache-control": "no-store", "strict-transport-security": "max-age=31536000" };
 const answer = (body, status = 200) => Response.json(body, { status, headers: HEADERS });
@@ -72,6 +74,7 @@ export class LedgerObject extends DurableObject {
   }
   async take() { const now = Date.now(); if (!this.spend(now)) return { error: "too many requests today" }; const commands = this.ledger.take(now); await this.plan(); return { commands }; }
   async report(r) { const now = Date.now(); if (!this.spend(now)) return { error: "too many requests today" }; this.ledger.report(now, r); await this.plan(); return { ok: true }; }
+  async signal(s) { const out = this.ledger.signal(Date.now(), s); await this.plan(); return out; }
   health() { return this.ledger.health(Date.now()); }
   page() { return page(this.ledger, Date.now()); }
 }
@@ -87,6 +90,7 @@ export default {
     if (request.method === "GET" && pathname === "/") return new Response(await object.page(), { headers: { ...HEADERS, "content-type": "text/html; charset=utf-8" } });
     if (request.method === "GET" && pathname === "/health") { const h = await object.health(); return answer(h, h.ok ? 200 : 503); }
     if (request.method !== "POST" || !pathname.startsWith("/v1/")) return answer({ error: "not found" }, 404);
+    if (pathname === "/v1/signals") { const { status, body } = await receive(request, { hash: env.CHAT_KEY_SHA256, now: Date.now(), take: (s) => object.signal(s) }); return answer(body, status); }
     const may = await sender(request.headers.get("authorization"), { keys, now: Date.now() });
     if (!may) return answer({ error: "not found" }, 404);
     const text = await request.text();

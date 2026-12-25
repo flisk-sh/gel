@@ -61,6 +61,13 @@ export const REPAIRS = {
   "link expires": { first: 10 * MIN, steps: ["wake", "wake"] },
 };
 
+/** A chat that says what it does (ledger/signals.mjs). It sends a sign of life every ten minutes, so three missing ones mean that it hangs. */
+export const SIGNAL_QUIET = 30 * MIN;
+/** At the limit chats are cut off within a few minutes, and again when something starts them. A sign this long after the last one means it is over. */
+export const AFTER_LIMIT = 5 * MIN;
+/** The budget of signals for a day. It is not the budget of the jobs in gel, so a flood of signals can't silence those. */
+export const SIGNALS_PER_DAY = 5000;
+
 /** The state and the cause a record gets when its deadline passes in a healthy state. */
 export function expire(record) {
   switch (`${record.kind} ${record.state}`) {

@@ -12,6 +12,8 @@ One durable record for each piece of work: who has it, what it waits for, and un
 | `identity.mjs` | Which gel workflow is calling, from the token GitHub signs for each job |
 | `tell.mjs` | The job in gel (`.github/workflows/ledger.yml`) that sends events and runs the commands |
 | `page.mjs` | The status page. Private work is a number there |
+| `signals.mjs` | The way in for what a Claude chat says about itself (docs/adr/0055). Closed while `CHAT_KEY_SHA256` is empty |
+| `chat-plugin/` | The Claude plugin that says it. `node ledger/chat-plugin/pack.mjs <file.zip>` makes a new key and packs it in |
 | `worker.mjs`, `wrangler.toml` | The Cloudflare Worker and its Durable Object |
 | `node-store.mjs` | The same storage on Node's SQLite, for tests |
 

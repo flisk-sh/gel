@@ -12,6 +12,8 @@ enabled = true
 [vars]
 # the kinds whose repairs are carried out, comma separated. Empty: the ledger only writes down what it would do.
 ACT = "timer,run"
+# SHA-256 of the key the chat plugin holds (docs/adr/0055). Empty: no chat can send anything. To revoke a key, empty this line.
+CHAT_KEY_SHA256 = ""
 
 [[durable_objects.bindings]]
 name = "LEDGER"
