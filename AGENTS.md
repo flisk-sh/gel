@@ -104,6 +104,14 @@ It also merges the org job's pull requests (`ORG_JOBS` in `lib/merge-green.mjs`)
 - To merge at once instead of waiting for the schedule: `gh workflow run "Merge green agent PRs" -R flisk-sh/gel`.
 - `GEL_PAUSE` set to `1` stops it, as for the other org jobs.
 
+## Do not restart the merge job by hand
+
+The second job of `Schedule watchdog` (`scripts/merge-health.mjs`, rules in `lib/merge-health.mjs`, [ADR 0052](docs/adr/0052-the-merge-job-is-watched-from-outside.md)) ends a merge run that hangs, starts the job when nothing else did, and restarts the heartbeat. While that does not help it keeps one issue open, "GEL merge job is stuck", which closes itself. To see what it would do now:
+
+```bash
+gh workflow run "Schedule watchdog" -R flisk-sh/gel -f dry_run=true
+```
+
 ## Do not fix scanner comments on agent pull requests by hand
 
 Before each merge pass, `Merge green agent PRs` runs `scripts/pr-findings.mjs` (rules in `lib/pr-findings.mjs`, [ADR 0029](docs/adr/0029-findings-on-a-pull-request-are-fixed-where-the-scanner-points.md)): where SonarCloud or CodeQL commented on a line an open `claude/*` pull request adds and a line rewriter can prove the fix, it pushes one `[gel-findings]` commit to the branch. Where `GEL guards` failed and the repository has no `gel-fix.yml`, it runs that workflow's fixers (those that may merge unread) and pushes one `[gel-fix]` commit. Where the `SonarCloud` check failed although its quality gate passed and no SonarCloud alert is open, it adds one empty commit so the check is computed again. Pull before you push. To see what it would do on one pull request:

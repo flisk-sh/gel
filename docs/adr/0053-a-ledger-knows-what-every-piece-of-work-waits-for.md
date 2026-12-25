@@ -1,0 +1,164 @@
+# 0053. A ledger knows what every piece of work waits for, and repairs it
+
+Date: 2026-12-25. Status: proposed. The code below is built in steps, each behind its own pull request. Nothing is deployed until the owner says so.
+
+## Context
+
+On 2026-12-24 (UTC) work stopped five times in one evening, and each time a person found out by looking:
+
+1. **A dead timer.** The heartbeat that starts the merge job no longer started it (#648).
+2. **A hung run** kept the only slot of the merge job, and everything behind it waited.
+3. **A waiting run was pushed out** by a newer one that did less work. Its work was lost without an error (#652).
+4. **A conversation moved** to another project, and its scheduled check stayed behind.
+5. **An approval link expired** before the owner saw it.
+
+They look different and have one cause: nobody holds the fact "this is waiting for that, until then". GitHub knows runs, Claude knows
+conversations, the owner knows approvals, and none of them knows what should have happened and did not. A job that looks at everything every few
+minutes would only guess that again each time. It cannot see work that disappeared, because nothing is left to look at.
+
+## Decision
+
+Build a small control plane, **the ledger**. It keeps one durable record for each piece of work and acts on events.
+
+```
+ GitHub ──webhook or signed job token──▶ ┌────────────────────────────┐ ──▶ commands ──▶ GitHub (cancel, start, comment)
+ Claude Code ──────────hooks───────────▶ │ ledger: records, deadlines,│ ──▶ wake       ──▶ the thread's pull request
+ the owner ───────────answers──────────▶ │ repairs, audit, inbox      │ ──▶ inbox      ──▶ the owner
+                                         └────────────────────────────┘
+                                             ▲ one alarm: the earliest deadline
+```
+
+### Records
+
+A record has a kind, a state, an owner, what it waits for, a deadline, and a version. Every state that is not an end has a deadline. This is a rule
+of the engine, not a habit: a transition that names no deadline is refused.
+
+| Kind | States | What must happen before the deadline |
+| --- | --- | --- |
+| timer | armed, late | It fires again |
+| run | waiting, running, done, lost | It gets the slot; it finishes |
+| pull request | draft, checks, ready, merged, closed | Checks finish; it merges |
+| deploy | started, live, failed | The site answers with the new version |
+| thread | working, waiting, moved, done | The turn ends; what it waits for arrives |
+| check | armed, orphaned, done | It fires, or its new conversation makes it again |
+| approval | asked, renewing, expired, answered | The owner answers while the link still works |
+
+- **A lease is for a running turn only.** A cloud conversation has no process between turns, so silence there is normal. Between turns a thread
+  must wait for something named in the ledger. A thread that stops with nothing named is stuck at once, with no need to wait for a timeout.
+- **Runs in one slot know each other.** A run that is cancelled before it ever ran did not do its work. If the run that took its place does
+  less, the record is `lost`, not `done`.
+
+### Events in, one timer
+
+Every change comes from an event, and an event that arrives twice counts once (its delivery id is the key). There is one alarm, set to the earliest
+deadline of any record. When it fires, it handles that record and sets the next one. It never searches for work.
+
+### Repairs
+
+Each cause has one list of repairs, tried in order, and each one is safe to repeat.
+
+| Cause | Repair | When it does not help |
+| --- | --- | --- |
+| Timer late | Start it again | Inbox |
+| Run holds the slot too long | Cancel, then force cancel | Inbox |
+| Run lost in line | Start a full run | Inbox |
+| Thread's turn has no sign of life | Wake it | Inbox |
+| Conversation moved | Wake it at its new place, with the list of checks to make again | Inbox |
+| Approval link about to expire | Ask the thread for a new link | Inbox, marked expired, with where to make a new one |
+
+- **A command has a key** (record, version, cause, attempt). The same key is carried out once.
+- **It looks again before it acts.** A command carries what must still be true ("this run is still in progress"). If it is not, the
+  command ends as `not needed`. So a missed event costs one read, not a wrong action.
+- **Done means the event came, not that the call succeeded.** A start that GitHub accepted but never ran expires like anything else.
+- Backoff doubles from 2 minutes. After the last attempt the record goes to the dead-letter list, which is a line in the inbox.
+- No repair merges, approves, deletes or bypasses a rule. The merge job keeps every rule it has.
+
+### Waiting for the owner is a state
+
+An approval is a record like any other, with a link and the time the link stops working. The inbox shows only what the owner can do now: one line, one
+link that works, and what happens if they do nothing. An expired link is never shown as if it worked.
+
+### Who watches the ledger
+
+It runs on Cloudflare, and what it watches runs on GitHub and Claude. The ledger answers `/health` with the time of its last event and of its
+oldest overdue deadline. The schedule watchdog in gel reads that, and raises an issue when it is silent. The ledger in turn has a timer record for that
+watchdog. Each notices when the other stops. Both stopping together needs GitHub and Cloudflare to fail together.
+
+### Where it runs, and where the code lives
+
+One Cloudflare Worker and one SQLite-backed Durable Object, on the free plan. The engine is plain JavaScript over a small storage interface, so
+the same code runs in tests on Node's SQLite. The code lives in **gel**, in `ledger/`, and imports nothing from the rest of gel. Gel already has the
+tests, the rules for repairs and the owner's list, and the first repairs are about gel's own jobs. It moves to a repository of its own when a second
+product needs it; the folder can be lifted out as it is.
+
+## What was tested first
+
+**Can Claude Code hooks in cloud conversations send events to us? Yes, through a plugin, with one part unproven.**
+
+- A project's cloud threads do not run hooks from a repository's `.claude/settings.json` (Claude Code documentation).
+- Plugins switched on for the account are loaded there, and a plugin can carry hooks. In such a container a test plugin's hooks for session start,
+  prompt, failure and end ran, a hook sent its JSON over HTTP, and a call from inside a hook to one of our sites was answered.
+- Not proven: a plugin switched on in the account, in a real project thread. That needs the owner to switch one on.
+
+**Can a service wake one given thread? Not directly, in a way a service should use.**
+
+- The documented call for services starts a routine. Each call starts a **new** conversation, takes no key against doing it twice, and is limited to 30
+  an hour. It is also marked experimental.
+- `claude -p … --cloud <id>` puts a message into an existing conversation, but needs a person's own sign-in on the machine. We do not store that.
+- **What works today:** a thread that watches a pull request wakes when a comment arrives on it, within seconds. We saw it several times that
+  evening. So the ledger wakes a thread with a comment on its pull request. A thread without one goes to the inbox, with a link to the conversation.
+
+## Where this differs from the first proposal
+
+- **"Timers never discover work" cannot be fully true.** GitHub does not send a [failed webhook](https://docs.github.com/en/webhooks/using-webhooks/handling-failed-webhook-deliveries) again by itself. If the event that says "this exists" is lost, there
+  is no record and no deadline. So there are two reads: one when the ledger starts, and one a day that compares the ledger with GitHub.
+  The daily one is a test of the intake. Anything it finds is counted as a fault on the status page.
+- **Not every thread gets heartbeats,** for the reason under Records.
+- **One object, not one per record.** The jams are about records that affect each other: a run and the run that pushed it out. In one object that
+  is one transaction. The load is thousands of events a day, not millions.
+- **Not every GitHub event.** Check events for some 130 repositories would eat the request limit the whole account shares (100,000 a day,
+  ADR 0019). The ledger takes `workflow_run`, `pull_request` and `deployment_status`, and refuses more than 10,000 requests a day.
+
+## Alternatives
+
+| | For | Against |
+| --- | --- | --- |
+| **Durable Object with our own engine** (chosen) | Free; storage, transaction and alarm in one place; no server | We write the state machines and keep them right |
+| **Cloudflare Workflows** | Free; durable steps, retries, waits for events | One instance is one script with a fixed order. Our records affect each other and get events in any order, so the shared state would need a Durable Object as well. 100 instances at once on the free plan; finished ones are kept 3 days, too short for an audit log |
+| **Temporal** | The strongest engine for this: history, timers, signals | Needs our own workers running all the time. Self-hosted also needs a database and servers. The cloud version bills per action. The owner does not pay for services (ADR 0015) |
+| **A scheduled job that looks at everything** | Little code | Cannot see work that disappeared, is late by design, and GitHub skips schedules. This is what failed |
+| **GitHub issues or a branch as the store** | No new service | No transaction, no timer, and it stops together with what it watches |
+| **A repository of its own now** | Cleaner line between the two | Needs the owner, and a second set of checks and releases, before the idea is proven |
+
+This changes one line of ADR 0031, which rejected a second system with a token that can start workflows. There the second system was a timer
+that did the same as the first. The ledger knows things GitHub does not, and its token is limited to one repository's Actions.
+
+## How we know it works
+
+The five jams above are the acceptance tests. Each is replayed as the events that really came, with the clock moved by hand. Each must be noticed and
+then repaired or put in the inbox, with nobody asking. A sixth test replays a normal evening and must end with no repair and an empty inbox.
+
+## Steps
+
+1. The watch on the merge job (ADR 0052). It needs nothing new and stays as the ledger's backup.
+2. The ledger with timers, runs, checks and approvals, the five tests, the inbox and a status page. Built and tested, not deployed.
+3. Deployed, with events from gel's own workflows. They prove who they are with the token GitHub signs for each job, as the trace watch does, so
+   there is no key to keep.
+4. Repairs by the ledger itself, events from every repository, and conversations.
+
+## What only the owner can give
+
+| Step | What | Without it |
+| --- | --- | --- |
+| 3 | A yes to one new free Worker | It runs in tests only |
+| 4 | A yes to the ledger holding a token for gel's Actions | It decides, and gel's own jobs carry out the commands when they next run |
+| 4 | A webhook for the organisation, or on the GEL app | It sees gel only |
+| 4 | One plugin switched on in the Claude account | It sees conversations only through their pull requests |
+
+## Consequences
+
+- There is one place that answers "what is stuck, since when, and who has it".
+- It is a new service to keep alive, and the rules can be wrong. A wrong rule restarts something that was fine, or fills the inbox. So each kind starts in
+  report mode, where it writes down what it would do.
+- The status page is public only for public repositories. Private work is a count there, without names.
+- Until step 4 is approved, a dead timer is noticed at once but repaired only when some job in gel runs.
