@@ -1,12 +1,12 @@
-# Open issues (2026-12-25 07:00 UTC)
+# Open issues (2026-12-25 10:06 UTC)
 
-1102 open issues in 102 repositories; 380 are in the queues below (at most 20 each).
+1113 open issues in 102 repositories; 381 are in the queues below (at most 20 each).
 
 | Repository | Open | In queue | Taken by an open PR | Hunts to close |
 |---|---|---|---|---|
 | flisk-sh/code | 207 | 20 | 0 | 0 |
 | flisk-sh/browser | 173 | 20 | 0 | 0 |
-| flisk-sh/flisk-cli | 151 | 20 | 0 | 0 |
+| flisk-sh/flisk-cli | 161 | 20 | 0 | 1 |
 | flisk-sh/chat | 130 | 20 | 0 | 0 |
 | flisk-sh/founder | 34 | 20 | 0 | 0 |
 | flisk-sh/run-my-agents | 33 | 20 | 0 | 0 |
@@ -14,11 +14,11 @@
 | flisk-sh/flisk-inference | 17 | 14 | 0 | 0 |
 | flisk-sh/learn | 15 | 14 | 0 | 0 |
 | flisk-sh/fliskos | 13 | 8 | 0 | 0 |
+| flisk-sh/gel | 12 | 10 | 0 | 0 |
 | flisk-sh/flisk-user-management | 11 | 10 | 0 | 0 |
 | flisk-sh/flisk-sh.github.io | 11 | 10 | 0 | 0 |
 | flisk-sh/flisk-ecommerce-example | 11 | 10 | 0 | 0 |
 | flisk-sh/host | 11 | 9 | 0 | 0 |
-| flisk-sh/gel | 11 | 9 | 0 | 0 |
 | flisk-sh/flisk-example | 10 | 9 | 0 | 0 |
 | flisk-sh/flisk-restaurant-example | 10 | 9 | 0 | 0 |
 | flisk-sh/flisk-auth-queue-email-example | 10 | 9 | 0 | 0 |
