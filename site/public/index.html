@@ -7,6 +7,15 @@
 <meta name="description" content="88 CI guards for AI-written pull requests. The five most common are benchmarked: leaked keys, unpinned actions, open workflow tokens, dead links, and PRs that say green while a check is red. Tested on 30 public repos and 231 real pull requests.">
 <meta property="og:title" content="GEL: your agent said all tests pass">
 <meta property="og:description" content="35 of 231 real public PRs said green while a check was red. GEL catches it, plus leaked keys, unpinned actions and dead links.">
+<link rel="canonical" href="https://gel.flisk.si/">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://gel.flisk.si/">
+<meta property="og:site_name" content="GEL">
+<meta property="og:image" content="https://gel.flisk.si/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Your agent said all tests pass. A check was red. A GEL run lists the guards that failed.">
+<meta name="twitter:card" content="summary_large_image">
 <meta name="theme-color" content="#000000">
 <link rel="icon" href="/icon.svg" type="image/svg+xml">
 <link rel="icon" href="/favicon.ico" sizes="48x48">
@@ -174,7 +183,7 @@ footer .wrap{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
 <section id="guards"><div class="wrap">
  <div class="kicker">The guards</div>
  <h2>88 guards.<span class="l2">10 kinds of trouble.</span></h2>
- <p class="sub">Each guard is a small Node file with labelled good and bad cases (1,127 in all). 8 block with no config; the rest start in report mode until you promote them.</p>
+ <p class="sub">Each guard is a small Node file with labelled good and bad cases (1,134 in all). 8 block with no config; the rest start in report mode until you promote them.</p>
  <div class="grps">
   <div class="grp"><div class="grp-h"><svg class="ic big" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-key"/></svg><div><h3>Secrets and supply chain</h3><p>What leaks out and what you pull in.</p></div><span class="cnt">11</span></div>
    <ul><li><span class="gi"><svg class="ic " viewBox="0 0 24 24" aria-hidden="true"><use href="#i-key"/></svg></span><div><b class="nm"><code>secret-scan</code><em class="blk">blocks</em></b><span>AWS, GitHub, Anthropic, OpenAI, Stripe, Slack keys and private key blocks</span></div></li><li><span class="gi"><svg class="ic " viewBox="0 0 24 24" aria-hidden="true"><use href="#i-eye"/></svg></span><div><b class="nm"><code>public-env-secrets</code><em class="blk">blocks</em></b><span>A secret-named variable the bundler ships to the browser</span></div></li><li><span class="gi"><svg class="ic " viewBox="0 0 24 24" aria-hidden="true"><use href="#i-pin"/></svg></span><div><b class="nm"><code>pinned-actions</code><em class="blk">blocks</em></b><span>Another org's action used by tag instead of a commit SHA</span></div></li><li><span class="gi"><svg class="ic " viewBox="0 0 24 24" aria-hidden="true"><use href="#i-pkg"/></svg></span><div><b class="nm"><code>install-ignore-scripts</code></b><span>Package installs in CI that still run lifecycle scripts</span></div></li><li><span class="gi"><svg class="ic " viewBox="0 0 24 24" aria-hidden="true"><use href="#i-pkg"/></svg></span><div><b class="nm"><code>shell-install-scripts</code></b><span>Shell scripts that install packages with lifecycle scripts on</span></div></li><li><span class="gi"><svg class="ic " viewBox="0 0 24 24" aria-hidden="true"><use href="#i-pkg"/></svg></span><div><b class="nm"><code>frozen-install</code></b><span>Installs that can drift from the lockfile</span></div></li><li><span class="gi"><svg class="ic " viewBox="0 0 24 24" aria-hidden="true"><use href="#i-term"/></svg></span><div><b class="nm"><code>curl-https-only</code></b><span>curl calls that do not force HTTPS</span></div></li><li><span class="gi"><svg class="ic " viewBox="0 0 24 24" aria-hidden="true"><use href="#i-pkg"/></svg></span><div><b class="nm"><code>docker-hardening</code></b><span>Dockerfiles that run install scripts, copy everything or run as root</span></div></li><li><span class="gi"><svg class="ic " viewBox="0 0 24 24" aria-hidden="true"><use href="#i-pkg"/></svg></span><div><b class="nm"><code>workflow-global-install</code></b><span>Global installs in CI with scripts on or no fixed version</span></div></li><li><span class="gi"><svg class="ic " viewBox="0 0 24 24" aria-hidden="true"><use href="#i-pkg"/></svg></span><div><b class="nm"><code>redundant-npm-install</code></b><span>A release job that installs an npm its Node already ships</span></div></li><li><span class="gi"><svg class="ic " viewBox="0 0 24 24" aria-hidden="true"><use href="#i-eye"/></svg></span><div><b class="nm"><code>bidi-chars</code></b><span>Hidden direction characters that make code read differently</span></div></li></ul>
