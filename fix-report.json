@@ -1,5 +1,5 @@
 {
-  "at": "2026-12-25T02:37:36.659Z",
+  "at": "2026-12-25T08:12:52.292Z",
   "days": 30,
   "fixers": [
     {
@@ -220,8 +220,8 @@
     },
     {
       "fixer": "dependabot-config",
-      "repos": 5,
-      "findings": 17,
+      "repos": 4,
+      "findings": 16,
       "change": null,
       "proposed": 68,
       "merged": 68,
@@ -383,7 +383,7 @@
         "shell-install-scripts": 6,
         "html-sanitization": 160,
         "vite-client-types": 0,
-        "dependabot-config": 17,
+        "dependabot-config": 16,
         "package-metadata": 421,
         "redundant-npm-install": 1,
         "workflow-timeouts": 0,
