@@ -3,7 +3,7 @@
 // issue in --home (default flisk-sh/gel) while something is off. Rules in lib/quota-watch.mjs. Dry run unless --apply.
 // Needs CLOUDFLARE_ACCOUNT_ID, CLOUDFLARE_ANALYTICS_TOKEN (Account Analytics: Read) and GH_TOKEN (issues: write).
 import { execFileSync } from "node:child_process";
-import { judge, body, perHourNow, LISTS, TITLE } from "../lib/quota-watch.mjs";
+import { judge, body, notice, perHourNow, LISTS, TITLE } from "../lib/quota-watch.mjs";
 import { raise, resolve } from "../lib/stuck.mjs";
 
 if (["1", "true", "on", "yes"].includes(String(process.env.GEL_PAUSE ?? "").toLowerCase())) { console.log("GEL_PAUSE is set: nothing to do"); process.exit(0); }
@@ -89,5 +89,10 @@ if (v.alarm) {
   for (const script of new Set([...v.jumps.map((w) => w.script), ...top.map(([w]) => w), ...pace.slice(0, 12).map(([w]) => w)])) await learn(script);
   const text = body(v, top, name, now, pace.slice(0, 12));
   console.log(text);
-  if (apply) console.log(raise(gh, home, TITLE, text));
+  const issue = apply ? raise(gh, home, TITLE, text) : null;
+  if (issue) console.log(issue);
+  // What was said today is read from all comments since midnight: the alarm can close and open again as a new issue on the same day.
+  const said = gh(["api", "--paginate", `repos/${home}/issues/comments?since=${midnight.toISOString()}&per_page=100`, "--jq", ".[].body | @json"]).split("\n").filter(Boolean).map((l) => JSON.parse(l));
+  const tell = notice(v, hours, now, said);
+  if (tell) console.log(issue ? gh(["issue", "comment", issue, "--body", tell]).trim() : `would comment:\n${tell}`);
 } else if (apply && resolve(gh, home, TITLE, `Back to normal: ${v.used} requests today, heading for ${v.end}.`)) console.log("alarm closed");
