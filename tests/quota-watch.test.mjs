@@ -1,6 +1,6 @@
 import { test } from "node:test";
 import assert from "node:assert/strict";
-import { LISTS, body, judge, projected, quiet } from "../lib/quota-watch.mjs";
+import { LISTS, body, judge, perHourNow, projected, quiet } from "../lib/quota-watch.mjs";
 
 const at = (h) => new Date(`2026-12-21T${h}:00Z`);
 
@@ -41,4 +41,13 @@ test("every connector that Claude is redirected on has both list files watched",
   const hosts = ["citable", "search", "readme", "build", "mail-score", "eol-check", "link-preview", "real-package", "pin-check"];
   assert.deepEqual([...LISTS].sort(), hosts.flatMap((h) =>
     [`https://${h}.flisk.si/mcp-lists/claude-code-discover.json`, `https://${h}.flisk.si/mcp-lists/claude-code-tools.json`]).sort());
+});
+
+test("the issue shows what runs now, so a scraper that stopped does not hide what spends the rest of the day", () => {
+  const pace = perHourNow({ videos: 30, search: 1200, idle: 0 }, 3);
+  assert.deepEqual(pace, [["search", 400], ["videos", 10]]);
+  assert.deepEqual(perHourNow({ search: 5 }, 0), []);
+  const v = judge({ today: { videos: 59_000, search: 5000 }, now: at("15:00") });
+  assert.match(body(v, [["videos", 59_000]], (s) => s, at("15:00"), pace), /per hour[\s\S]*\| search \| 400 \|\n\| videos \| 10 \|\n\nWhat to do/);
+  assert.doesNotMatch(body(v, [["videos", 59_000]], (s) => s, at("15:00")), /per hour/);
 });
