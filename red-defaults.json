@@ -1,5 +1,5 @@
 {
-  "at": "2026-12-25T13:26:10.758Z",
+  "at": "2026-12-25T14:23:07.950Z",
   "red": [
     {
       "repo": "flisk-sh/releases",
@@ -10,11 +10,11 @@
       ]
     },
     {
-      "repo": "flisk-sh/fliskos",
+      "repo": "flisk-sh/homebrew-tap",
       "branch": "main",
       "private": false,
       "failing": [
-        "Mac app (cancelled)"
+        "test (macos-latest) (cancelled)"
       ]
     },
     {
@@ -68,11 +68,11 @@
   ],
   "waiting": [
     {
-      "repo": "flisk-sh/homebrew-tap",
+      "repo": "flisk-sh/platform",
       "branch": "main",
       "private": false,
       "failing": [
-        "test (macos-latest) (cancelled)"
+        "deploy / Deploy"
       ]
     }
   ],
@@ -99,7 +99,9 @@
       "since": "2026-12-25T12:23:50.518Z",
       "failing": [
         "Mac app (cancelled)"
-      ]
+      ],
+      "fixedAt": "2026-12-25T14:23:07.950Z",
+      "pr": "https://github.com/flisk-sh/fliskos/pull/264"
     },
     "flisk-sh/flisk-service-definitions": {
       "since": "2026-12-20T22:15:43.582Z",
@@ -238,7 +240,6 @@
     "flisk-sh/chat": {
       "since": "2026-12-24T19:24:09.746Z",
       "failing": [
-        "test",
         "Trace group 44fa9fb7885dc697: chat /api/run error, 33 events, first 2026-12-22T00:04Z, last 2026-12-25T11:43Z, commit 2ae2a7d. The error text is in flisk-sh/.github-private, branch trace-notes, trace-notes.json; do not copy it into a public place.",
         "Trace group 7250d5868de4b803: chat /api/run error, 9 events, first 2026-12-25T11:19Z, last 2026-12-25T11:43Z, commit 2ae2a7d. The error text is in flisk-sh/.github-private, branch trace-notes, trace-notes.json; do not copy it into a public place.",
         "Trace group e969264cbf22b838: chat /api/run unexpected, 3 events, first 2026-12-25T01:06Z, last 2026-12-25T11:40Z, commit 2ae2a7d. The error text is in flisk-sh/.github-private, branch trace-notes, trace-notes.json; do not copy it into a public place."
@@ -538,6 +539,12 @@
       ],
       "fixedAt": "2026-12-25T07:22:11.103Z",
       "pr": "https://github.com/flisk-sh/ads/pull/35"
+    },
+    "flisk-sh/platform": {
+      "since": "2026-12-25T14:23:07.950Z",
+      "failing": [
+        "deploy / Deploy"
+      ]
     }
   }
 }
