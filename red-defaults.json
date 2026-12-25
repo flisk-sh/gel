@@ -1,11 +1,20 @@
 {
-  "at": "2026-12-25T16:25:49.309Z",
+  "at": "2026-12-25T16:55:15.365Z",
   "red": [
+    {
+      "repo": "flisk-sh/flisk-cli",
+      "branch": "main",
+      "private": false,
+      "failing": [
+        "Release binary tag parity"
+      ]
+    },
     {
       "repo": "flisk-sh/code",
       "branch": "main",
       "private": false,
       "failing": [
+        "mac",
         "SonarCloud Code Analysis"
       ]
     },
@@ -199,6 +208,7 @@
     "flisk-sh/code": {
       "since": "2026-12-25T15:31:13.859Z",
       "failing": [
+        "mac",
         "SonarCloud Code Analysis"
       ]
     },
@@ -269,12 +279,10 @@
       "pr": "https://github.com/flisk-sh/traces/pull/80"
     },
     "flisk-sh/flisk-cli": {
-      "since": "2026-12-25T09:34:49.838Z",
+      "since": "2026-12-25T16:55:15.365Z",
       "failing": [
-        "PR bot (cancelled)"
-      ],
-      "fixedAt": "2026-12-25T11:22:35.580Z",
-      "pr": "https://github.com/flisk-sh/flisk-cli/pull/1311"
+        "Release binary tag parity"
+      ]
     },
     "flisk-sh/releases": {
       "since": "2026-12-25T00:17:00.304Z",
@@ -288,7 +296,9 @@
       "since": "2026-12-25T08:32:46.390Z",
       "failing": [
         "test (macos-latest) (cancelled)"
-      ]
+      ],
+      "fixedAt": "2026-12-25T16:55:15.365Z",
+      "pr": "https://github.com/flisk-sh/homebrew-tap/pull/11"
     },
     "flisk-sh/scoop-bucket": {
       "since": "2026-12-21T20:42:07.846Z",
