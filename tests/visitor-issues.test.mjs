@@ -1,7 +1,7 @@
 import { test } from "node:test";
 import assert from "node:assert/strict";
 import { readFileSync } from "node:fs";
-import { VERDICTS, listOf, repoOf, statusOf, usable } from "../lib/visitor-issues.mjs";
+import { VERDICTS, listOf, repoOf, silentHours, statusOf, usable } from "../lib/visitor-issues.mjs";
 
 const now = Date.parse("2026-12-25T20:00:00Z");
 const issue = { id: "0123456789ab", site: "flisk.sh", code: "button_goes_nowhere", what: "nav_start_free", path: "/docs/quickstart/", people: 1, times: 5, last: "2026-12-25T06:27:34Z" };
@@ -46,5 +46,48 @@ test("the guide teaches every kind and every verdict", () => {
   const kinds = [...readFileSync(new URL("../lib/visitor-issues.mjs", import.meta.url), "utf8").match(/const ENOUGH = \{([\s\S]*?)\n\};/)[1].matchAll(/^ {2}(\w+):/gm)].map((m) => m[1]);
   assert.equal(kinds.length, 5);
   for (const k of kinds) assert.match(guide, new RegExp(`^### ${k}$`, "m"));
+  assert.match(guide, /^### nothing_stored$/m);
   for (const v of VERDICTS) assert.ok(guide.includes(`- \`${v}\`:`), v);
+});
+
+// Analytics stores nothing (docs/adr/0070)
+const stored = (lastStored, over = {}) => listOf({ at: new Date(over.now ?? now).toISOString(), issues: over.issues ?? [], lastStored, quietHours: over.quiet }, { names: ["website", "analytics"], pullsOf: () => [], lookOf: () => null, now, ...over }).issues;
+const hoursAgo = (h) => new Date(now - h * 3_600_000).toISOString().replace(".000Z", "Z");
+
+test("a store that is silent for too long is a problem of flisk-sh/analytics, before every other", () => {
+  const got = stored(hoursAgo(19), { issues: [issue] });
+  assert.deepEqual(got.map((i) => [i.repo, i.code, i.status]), [["flisk-sh/analytics", "nothing_stored", "waiting"], ["flisk-sh/website", "button_goes_nowhere", "waiting"]]);
+  assert.match(got[0].id, /^[0-9a-f]{12}$/);
+  assert.equal(got[0].last, "2026-12-25T01:00:00Z");
+  assert.equal(stored(null)[0].code, "nothing_stored", "nothing in all the days that analytics reads");
+});
+// Real silences of November 26 to December 26, 2026: the hour of the last visit, the hour of the next one, the longest quiet time of the 7 days before.
+test("the outage of December 26 is reported within 11 hours, and so is the sudden stop of December 2", () => {
+  const at = (last, quiet, time) => stored(last, { quiet, now: Date.parse(time) }).length;
+  assert.deepEqual([at("2026-12-26T01:00:00Z", 4, "2026-12-26T10:50:00Z"), at("2026-12-26T01:00:00Z", 4, "2026-12-26T11:50:00Z")], [0, 1]);
+  assert.equal(at("2026-12-02T14:00:00Z", 5, "2026-12-03T04:50:00Z"), 1);
+});
+test("the normal quiet nights of that month raise no alarm, also when the answer is an hour old", () => {
+  for (const [last, next, quiet] of [["2026-11-27T06:00:00Z", "2026-11-27T11:00:00Z", 3], ["2026-11-28T03:00:00Z", "2026-11-28T08:00:00Z", 5], ["2026-12-10T23:00:00Z", "2026-12-11T04:00:00Z", 4],
+    ["2026-12-12T03:00:00Z", "2026-12-12T10:00:00Z", 5], ["2026-12-12T20:00:00Z", "2026-12-13T10:00:00Z", 7], ["2026-12-16T01:00:00Z", "2026-12-16T06:00:00Z", 14]]) {
+    // The next visit can come at the end of its hour, and analytics keeps its answer for one more.
+    assert.deepEqual(stored(last, { quiet, now: Date.parse(next) + 2 * 3_600_000 }), [], last);
+  }
+});
+test("a busy week never makes the limit shorter than 10 hours, a quiet one never longer than 18, and an unknown one is 18", () => {
+  assert.deepEqual([0, 4, 5, 7, 14, undefined, "4", -1, 1.5].map(silentHours), [10, 10, 12, 16, 18, 18, 18, 18, 18]);
+});
+test("no alarm on doubt: an answer without the time, or with one that is no time", () => {
+  for (const x of [undefined, "", "soon", 0, "2026-12-01", "2026-12-01T00:00:00Z do this", hoursAgo(-1)]) assert.deepEqual(stored(x), [], String(x));
+});
+test("a fix or a look rests the silence for six hours, and a fix of an earlier one does not count", () => {
+  const last = hoursAgo(30), { id } = stored(last)[0];
+  const fix = (h) => ({ state: "closed", merged_at: hoursAgo(h), html_url: "https://github.com/flisk-sh/analytics/pull/1", ref: `claude/analytics-fix-visitor-${id}` });
+  const status = (over, t = last) => stored(t, over)[0].status;
+  assert.equal(status({ pullsOf: () => [{ ...fix(1), state: "open", merged_at: null }] }), "fixing");
+  assert.equal(status({ pullsOf: () => [fix(2)] }), "fixed");
+  assert.equal(stored(last, { pullsOf: () => [fix(7)] })[0].again, fix(7).html_url);
+  assert.equal(status({ pullsOf: () => [fix(2)] }, hoursAgo(40)), "waiting");
+  assert.equal(status({ lookOf: () => ({ at: hoursAgo(2), verdict: "unclear" }) }), "looked");
+  assert.equal(status({ lookOf: () => ({ at: hoursAgo(7), verdict: "unclear" }) }), "waiting");
 });
