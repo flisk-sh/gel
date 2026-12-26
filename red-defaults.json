@@ -1,153 +1,6 @@
 {
-  "at": "2026-12-26T12:31:24.848Z",
+  "at": "2026-12-26T13:29:32.474Z",
   "red": [
-    {
-      "repo": "flisk-sh/flisk.si",
-      "branch": "main",
-      "private": false,
-      "failing": [
-        "Live site https://trends.flisk.si/: the shared header shows no name on trends.flisk.si: add this site to _data/catalog.yml (an item, or bar.sites) with its name, icon and one sentence, see docs/adr/0003"
-      ]
-    },
-    {
-      "repo": "flisk-sh/gardener",
-      "branch": "main",
-      "private": false,
-      "failing": [
-        "Check"
-      ]
-    },
-    {
-      "repo": "flisk-sh/translate",
-      "branch": "main",
-      "private": false,
-      "failing": [
-        "Trace group 31aa4aaea2aefede: learn /labs/<n>-salon-build unexpected, 1 events, first 2026-12-24T16:09Z, last 2026-12-24T16:09Z, commit 1fab351. Translate: step translate failed, a learner says. The lab's command is in flisk-sh/learn, content/labs."
-      ]
-    },
-    {
-      "repo": "flisk-sh/search",
-      "branch": "main",
-      "private": false,
-      "failing": [
-        "Trace group a418140b699e6846: search /api/overview error, 1 events, first 2026-12-25T12:49Z, last 2026-12-25T12:49Z, commit unknown. The error text is in flisk-sh/.github-private, branch trace-notes, trace-notes.json; do not copy it into a public place."
-      ]
-    },
-    {
-      "repo": "flisk-sh/platform",
-      "branch": "main",
-      "private": false,
-      "failing": [
-        "Trace group 86791edba15dc5fc: platform /api/check unexpected, 1 events, first 2026-12-26T02:42Z, last 2026-12-26T02:42Z, commit 3a7f2d3. The error text is in flisk-sh/.github-private, branch trace-notes, trace-notes.json; do not copy it into a public place.",
-        "Trace group 1d26c75f0d6b6964: platform /api/check unexpected, 1 events, first 2026-12-26T02:42Z, last 2026-12-26T02:42Z, commit 3a7f2d3. The error text is in flisk-sh/.github-private, branch trace-notes, trace-notes.json; do not copy it into a public place."
-      ]
-    },
-    {
-      "repo": "flisk-sh/readme-score",
-      "branch": "main",
-      "private": false,
-      "failing": [
-        "Trace group ae25ecfdce5543df: readme-score /api/score error, 4 events, first 2026-12-25T22:52Z, last 2026-12-25T22:52Z, commit unknown. The error text is in flisk-sh/.github-private, branch trace-notes, trace-notes.json; do not copy it into a public place."
-      ]
-    },
-    {
-      "repo": "flisk-sh/flisk-inference",
-      "branch": "main",
-      "private": false,
-      "failing": [
-        "Trace group d539537f222ef0d5: inference /v<n>/chat/completions error, 110 events, first 2026-12-22T21:37Z, last 2026-12-26T06:12Z, commit unknown. The error text is in flisk-sh/.github-private, branch trace-notes, trace-notes.json; do not copy it into a public place.",
-        "Trace group 461c76bac2cad8b0: inference /v<n>/chat error, 11 events, first 2026-12-25T00:46Z, last 2026-12-26T00:48Z, commit unknown. The error text is in flisk-sh/.github-private, branch trace-notes, trace-notes.json; do not copy it into a public place."
-      ]
-    },
-    {
-      "repo": "flisk-sh/chat",
-      "branch": "main",
-      "private": false,
-      "failing": [
-        "Trace group 44fa9fb7885dc697: chat /api/run error, 34 events, first 2026-12-22T00:04Z, last 2026-12-25T23:28Z, commit e084faf. The error text is in flisk-sh/.github-private, branch trace-notes, trace-notes.json; do not copy it into a public place.",
-        "Trace group 391f64ef6d98588f: chat /api/run error, 14 events, first 2026-12-25T23:28Z, last 2026-12-25T23:31Z, commit e084faf. The error text is in flisk-sh/.github-private, branch trace-notes, trace-notes.json; do not copy it into a public place.",
-        "Trace group c252cf7d0ee109a7: chat /api/run error, 4 events, first 2026-12-25T23:26Z, last 2026-12-25T23:27Z, commit e084faf. The error text is in flisk-sh/.github-private, branch trace-notes, trace-notes.json; do not copy it into a public place.",
-        "Trace group 7dc2e298945017c3: chat /api/run error, 2 events, first 2026-12-25T18:13Z, last 2026-12-25T18:14Z, commit 2808926. The error text is in flisk-sh/.github-private, branch trace-notes, trace-notes.json; do not copy it into a public place.",
-        "Trace group e969264cbf22b838: chat /api/run unexpected, 4 events, first 2026-12-25T01:06Z, last 2026-12-25T23:22Z, commit e084faf. The error text is in flisk-sh/.github-private, branch trace-notes, trace-notes.json; do not copy it into a public place."
-      ]
-    },
-    {
-      "repo": "flisk-sh/analytics",
-      "branch": "main",
-      "private": false,
-      "failing": [
-        "Trace group d0f97ec07f46178f: analytics /page error, 30 events, first 2026-12-26T00:48Z, last 2026-12-26T00:48Z, commit unknown. The error text is in flisk-sh/.github-private, branch trace-notes, trace-notes.json; do not copy it into a public place."
-      ]
-    },
-    {
-      "repo": "flisk-sh/grow",
-      "branch": "main",
-      "private": false,
-      "failing": [
-        "Trace group 4931206835756e21: grow /api error, 10 events, first 2026-12-17T22:32Z, last 2026-12-26T01:51Z, commit unknown. The error text is in flisk-sh/.github-private, branch trace-notes, trace-notes.json; do not copy it into a public place."
-      ]
-    },
-    {
-      "repo": "flisk-sh/bot",
-      "branch": "main",
-      "private": false,
-      "failing": [
-        "Trace group 86194a73237c8b17: bot /bluesky error, 10 events, first 2026-12-13T12:25Z, last 2026-12-25T23:36Z, commit unknown. The error text is in flisk-sh/.github-private, branch trace-notes, trace-notes.json; do not copy it into a public place."
-      ]
-    }
-  ],
-  "waiting": [
-    {
-      "repo": "flisk-sh/cilytics",
-      "branch": "main",
-      "private": false,
-      "failing": [
-        "Live site https://cilytics.flisk.si/: needs a new sitemap.xml, and GEL cannot place it by rule (no wrangler file at the root): serve /sitemap.xml with the pages that answer 200 and may be indexed, and name it in robots.txt"
-      ]
-    },
-    {
-      "repo": "flisk-sh/skill-news",
-      "branch": "main",
-      "private": false,
-      "failing": [
-        "Live site https://skills.flisk.si/: needs a new sitemap.xml, and GEL cannot place it by rule (no wrangler file at the root): serve /sitemap.xml with the pages that answer 200 and may be indexed, and name it in robots.txt"
-      ]
-    },
-    {
-      "repo": "flisk-sh/flisk-cli",
-      "branch": "main",
-      "private": false,
-      "failing": [
-        "Live site https://build.flisk.si/: needs a new sitemap.xml, and GEL cannot place it by rule (no wrangler file at the root): serve /sitemap.xml with the pages that answer 200 and may be indexed, and name it in robots.txt",
-        "Live site https://mcp.flisk.sh/: needs a new sitemap.xml, and GEL cannot place it by rule (no wrangler file at the root): serve /sitemap.xml with the pages that answer 200 and may be indexed, and name it in robots.txt"
-      ]
-    },
-    {
-      "repo": "flisk-sh/founder",
-      "branch": "main",
-      "private": false,
-      "failing": [
-        "Dependabot",
-        "Live site https://founder.flisk.si/: needs a new sitemap.xml, and GEL cannot place it by rule (the wrangler file at the root serves founder.flisk.si, app.flisk.si): serve /sitemap.xml with the pages that answer 200 and may be indexed, and name it in robots.txt"
-      ]
-    },
-    {
-      "repo": "flisk-sh/connectors",
-      "branch": "main",
-      "private": false,
-      "failing": [
-        "Live site https://connectors.flisk.si/: needs a new sitemap.xml, and GEL cannot place it by rule (no wrangler file at the root): serve /sitemap.xml with the pages that answer 200 and may be indexed, and name it in robots.txt"
-      ]
-    },
-    {
-      "repo": "flisk-sh/voto",
-      "branch": "main",
-      "private": false,
-      "failing": [
-        "Live site https://voto.flisk.si/: needs a new sitemap.xml, and GEL cannot place it by rule (the repository does not run GEL): serve /sitemap.xml with the pages that answer 200 and may be indexed, and name it in robots.txt",
-        "Trace group d48b771cf921be31: voto /mcp error, 1 events, first 2026-12-25T12:49Z, last 2026-12-25T12:49Z, commit unknown. The error text is in flisk-sh/.github-private, branch trace-notes, trace-notes.json; do not copy it into a public place."
-      ]
-    },
     {
       "repo": "flisk-sh/ship",
       "branch": "main",
@@ -165,11 +18,143 @@
       ]
     },
     {
-      "repo": "flisk-sh/pages",
+      "repo": "flisk-sh/translate",
       "branch": "main",
       "private": false,
       "failing": [
-        "Build and deploy (cancelled)"
+        "Trace group 31aa4aaea2aefede: learn /labs/<n>-salon-build unexpected, 1 events, first 2026-12-24T16:09Z, last 2026-12-24T16:09Z, commit 1fab351. Translate: step translate failed, a learner says. The lab's command is in flisk-sh/learn, content/labs."
+      ]
+    },
+    {
+      "repo": "flisk-sh/learn",
+      "branch": "main",
+      "private": false,
+      "failing": [
+        "Trace group c129e58d43ef8de9: learn /api/ask error, 10 events, first 2026-12-24T22:53Z, last 2026-12-26T05:50Z, commit unknown. The error text is in flisk-sh/.github-private, branch trace-notes, trace-notes.json; do not copy it into a public place."
+      ]
+    },
+    {
+      "repo": "flisk-sh/grow",
+      "branch": "main",
+      "private": false,
+      "failing": [
+        "Trace group 4931206835756e21: grow /api error, 10 events, first 2026-12-17T22:32Z, last 2026-12-26T01:51Z, commit unknown. The error text is in flisk-sh/.github-private, branch trace-notes, trace-notes.json; do not copy it into a public place."
+      ]
+    },
+    {
+      "repo": "flisk-sh/bot",
+      "branch": "main",
+      "private": false,
+      "failing": [
+        "Trace group 29cd810483352b2d: bot /agent-mail error, 1 events, first 2026-12-26T12:31Z, last 2026-12-26T12:31Z, commit unknown. The error text is in flisk-sh/.github-private, branch trace-notes, trace-notes.json; do not copy it into a public place.",
+        "Trace group fbf7bb6a4e2ca5cf: bot /agent-mail error, 1 events, first 2026-12-26T12:31Z, last 2026-12-26T12:31Z, commit unknown. The error text is in flisk-sh/.github-private, branch trace-notes, trace-notes.json; do not copy it into a public place."
+      ]
+    },
+    {
+      "repo": "flisk-sh/platform",
+      "branch": "main",
+      "private": false,
+      "failing": [
+        "Trace group 86791edba15dc5fc: platform /api/check unexpected, 1 events, first 2026-12-26T02:42Z, last 2026-12-26T02:42Z, commit 3a7f2d3. The error text is in flisk-sh/.github-private, branch trace-notes, trace-notes.json; do not copy it into a public place.",
+        "Trace group 1d26c75f0d6b6964: platform /api/check unexpected, 1 events, first 2026-12-26T02:42Z, last 2026-12-26T02:42Z, commit 3a7f2d3. The error text is in flisk-sh/.github-private, branch trace-notes, trace-notes.json; do not copy it into a public place."
+      ]
+    },
+    {
+      "repo": "flisk-sh/flisk-inference",
+      "branch": "main",
+      "private": false,
+      "failing": [
+        "Trace group d539537f222ef0d5: inference /v<n>/chat/completions error, 116 events, first 2026-12-22T21:37Z, last 2026-12-26T12:47Z, commit unknown. The error text is in flisk-sh/.github-private, branch trace-notes, trace-notes.json; do not copy it into a public place."
+      ]
+    },
+    {
+      "repo": "flisk-sh/chat",
+      "branch": "main",
+      "private": false,
+      "failing": [
+        "Trace group 21ae3db78d2a56e0: chat /api/run error, 3 events, first 2026-12-26T12:19Z, last 2026-12-26T12:20Z, commit 7d61afd. The error text is in flisk-sh/.github-private, branch trace-notes, trace-notes.json; do not copy it into a public place.",
+        "Trace group 12fd331f02d115e3: chat /api/run error, 2 events, first 2026-12-26T12:52Z, last 2026-12-26T12:52Z, commit 6888429. The error text is in flisk-sh/.github-private, branch trace-notes, trace-notes.json; do not copy it into a public place.",
+        "Trace group d24f1d829fcfb211: chat /api/run error, 1 events, first 2026-12-26T12:20Z, last 2026-12-26T12:20Z, commit 7d61afd. The error text is in flisk-sh/.github-private, branch trace-notes, trace-notes.json; do not copy it into a public place.",
+        "Trace group aac88ced0346e8f6: chat /api/run error, 1 events, first 2026-12-26T12:18Z, last 2026-12-26T12:18Z, commit 7d61afd. The error text is in flisk-sh/.github-private, branch trace-notes, trace-notes.json; do not copy it into a public place.",
+        "Trace group 0958257f59d494d0: chat /page error, 1 events, first 2026-12-26T05:50Z, last 2026-12-26T05:50Z, commit unknown. The error text is in flisk-sh/.github-private, branch trace-notes, trace-notes.json; do not copy it into a public place.",
+        "Trace group e969264cbf22b838: chat /api/run unexpected, 8 events, first 2026-12-25T01:06Z, last 2026-12-26T12:29Z, commit 7d61afd. The error text is in flisk-sh/.github-private, branch trace-notes, trace-notes.json; do not copy it into a public place.",
+        "Trace group 8d63c870c1c59e9e: chat /api/run unexpected, 2 events, first 2026-12-26T12:02Z, last 2026-12-26T12:29Z, commit 7d61afd. The error text is in flisk-sh/.github-private, branch trace-notes, trace-notes.json; do not copy it into a public place."
+      ]
+    },
+    {
+      "repo": "flisk-sh/analytics",
+      "branch": "main",
+      "private": false,
+      "failing": [
+        "Trace group d0f97ec07f46178f: analytics /page error, 80 events, first 2026-12-26T00:48Z, last 2026-12-26T05:50Z, commit unknown. The error text is in flisk-sh/.github-private, branch trace-notes, trace-notes.json; do not copy it into a public place.",
+        "Trace group c5df8ca5f020ed48: analytics /api/trends error, 40 events, first 2026-12-26T05:50Z, last 2026-12-26T05:50Z, commit unknown. The error text is in flisk-sh/.github-private, branch trace-notes, trace-notes.json; do not copy it into a public place."
+      ]
+    }
+  ],
+  "waiting": [
+    {
+      "repo": "flisk-sh/flisk-user-management",
+      "branch": "master",
+      "private": false,
+      "failing": [
+        "🩺 Flisk doctor"
+      ]
+    },
+    {
+      "repo": "flisk-sh/cilytics",
+      "branch": "main",
+      "private": false,
+      "failing": [
+        "Live site https://cilytics.flisk.si/: needs a new sitemap.xml, and GEL cannot place it by rule (no wrangler file at the root): serve /sitemap.xml with the pages that answer 200 and may be indexed, and name it in robots.txt"
+      ]
+    },
+    {
+      "repo": "flisk-sh/skill-news",
+      "branch": "main",
+      "private": false,
+      "failing": [
+        "Live site https://skills.flisk.si/: needs a new sitemap.xml, and GEL cannot place it by rule (no wrangler file at the root): serve /sitemap.xml with the pages that answer 200 and may be indexed, and name it in robots.txt"
+      ]
+    },
+    {
+      "repo": "flisk-sh/sdd",
+      "branch": "main",
+      "private": false,
+      "failing": [
+        "smoke-install (macos-latest) (cancelled)"
+      ]
+    },
+    {
+      "repo": "flisk-sh/flisk-cli",
+      "branch": "main",
+      "private": false,
+      "failing": [
+        "Live site https://build.flisk.si/: needs a new sitemap.xml, and GEL cannot place it by rule (no wrangler file at the root): serve /sitemap.xml with the pages that answer 200 and may be indexed, and name it in robots.txt",
+        "Live site https://mcp.flisk.sh/: needs a new sitemap.xml, and GEL cannot place it by rule (no wrangler file at the root): serve /sitemap.xml with the pages that answer 200 and may be indexed, and name it in robots.txt"
+      ]
+    },
+    {
+      "repo": "flisk-sh/founder",
+      "branch": "main",
+      "private": false,
+      "failing": [
+        "Live site https://founder.flisk.si/: needs a new sitemap.xml, and GEL cannot place it by rule (the wrangler file at the root serves founder.flisk.si, app.flisk.si): serve /sitemap.xml with the pages that answer 200 and may be indexed, and name it in robots.txt"
+      ]
+    },
+    {
+      "repo": "flisk-sh/connectors",
+      "branch": "main",
+      "private": false,
+      "failing": [
+        "Live site https://connectors.flisk.si/: needs a new sitemap.xml, and GEL cannot place it by rule (no wrangler file at the root): serve /sitemap.xml with the pages that answer 200 and may be indexed, and name it in robots.txt"
+      ]
+    },
+    {
+      "repo": "flisk-sh/voto",
+      "branch": "main",
+      "private": false,
+      "failing": [
+        "Live site https://voto.flisk.si/: needs a new sitemap.xml, and GEL cannot place it by rule (the repository does not run GEL): serve /sitemap.xml with the pages that answer 200 and may be indexed, and name it in robots.txt"
       ]
     }
   ],
@@ -220,7 +205,9 @@
       "since": "2026-12-26T11:30:50.145Z",
       "failing": [
         "Build and deploy (cancelled)"
-      ]
+      ],
+      "fixedAt": "2026-12-26T13:29:32.474Z",
+      "pr": "https://github.com/flisk-sh/pages/pull/419"
     },
     "flisk-sh/flisk-marketplaces": {
       "since": "2026-12-20T22:15:43.582Z",
@@ -272,7 +259,8 @@
     "flisk-sh/bot": {
       "since": "2026-12-24T23:23:04.562Z",
       "failing": [
-        "Trace group 86194a73237c8b17: bot /bluesky error, 10 events, first 2026-12-13T12:25Z, last 2026-12-25T23:36Z, commit unknown. The error text is in flisk-sh/.github-private, branch trace-notes, trace-notes.json; do not copy it into a public place."
+        "Trace group 29cd810483352b2d: bot /agent-mail error, 1 events, first 2026-12-26T12:31Z, last 2026-12-26T12:31Z, commit unknown. The error text is in flisk-sh/.github-private, branch trace-notes, trace-notes.json; do not copy it into a public place.",
+        "Trace group fbf7bb6a4e2ca5cf: bot /agent-mail error, 1 events, first 2026-12-26T12:31Z, last 2026-12-26T12:31Z, commit unknown. The error text is in flisk-sh/.github-private, branch trace-notes, trace-notes.json; do not copy it into a public place."
       ]
     },
     "flisk-sh/failedci2claude": {
@@ -334,11 +322,13 @@
     "flisk-sh/chat": {
       "since": "2026-12-24T19:24:09.746Z",
       "failing": [
-        "Trace group 44fa9fb7885dc697: chat /api/run error, 34 events, first 2026-12-22T00:04Z, last 2026-12-25T23:28Z, commit e084faf. The error text is in flisk-sh/.github-private, branch trace-notes, trace-notes.json; do not copy it into a public place.",
-        "Trace group 391f64ef6d98588f: chat /api/run error, 14 events, first 2026-12-25T23:28Z, last 2026-12-25T23:31Z, commit e084faf. The error text is in flisk-sh/.github-private, branch trace-notes, trace-notes.json; do not copy it into a public place.",
-        "Trace group c252cf7d0ee109a7: chat /api/run error, 4 events, first 2026-12-25T23:26Z, last 2026-12-25T23:27Z, commit e084faf. The error text is in flisk-sh/.github-private, branch trace-notes, trace-notes.json; do not copy it into a public place.",
-        "Trace group 7dc2e298945017c3: chat /api/run error, 2 events, first 2026-12-25T18:13Z, last 2026-12-25T18:14Z, commit 2808926. The error text is in flisk-sh/.github-private, branch trace-notes, trace-notes.json; do not copy it into a public place.",
-        "Trace group e969264cbf22b838: chat /api/run unexpected, 4 events, first 2026-12-25T01:06Z, last 2026-12-25T23:22Z, commit e084faf. The error text is in flisk-sh/.github-private, branch trace-notes, trace-notes.json; do not copy it into a public place."
+        "Trace group 21ae3db78d2a56e0: chat /api/run error, 3 events, first 2026-12-26T12:19Z, last 2026-12-26T12:20Z, commit 7d61afd. The error text is in flisk-sh/.github-private, branch trace-notes, trace-notes.json; do not copy it into a public place.",
+        "Trace group 12fd331f02d115e3: chat /api/run error, 2 events, first 2026-12-26T12:52Z, last 2026-12-26T12:52Z, commit 6888429. The error text is in flisk-sh/.github-private, branch trace-notes, trace-notes.json; do not copy it into a public place.",
+        "Trace group d24f1d829fcfb211: chat /api/run error, 1 events, first 2026-12-26T12:20Z, last 2026-12-26T12:20Z, commit 7d61afd. The error text is in flisk-sh/.github-private, branch trace-notes, trace-notes.json; do not copy it into a public place.",
+        "Trace group aac88ced0346e8f6: chat /api/run error, 1 events, first 2026-12-26T12:18Z, last 2026-12-26T12:18Z, commit 7d61afd. The error text is in flisk-sh/.github-private, branch trace-notes, trace-notes.json; do not copy it into a public place.",
+        "Trace group 0958257f59d494d0: chat /page error, 1 events, first 2026-12-26T05:50Z, last 2026-12-26T05:50Z, commit unknown. The error text is in flisk-sh/.github-private, branch trace-notes, trace-notes.json; do not copy it into a public place.",
+        "Trace group e969264cbf22b838: chat /api/run unexpected, 8 events, first 2026-12-25T01:06Z, last 2026-12-26T12:29Z, commit 7d61afd. The error text is in flisk-sh/.github-private, branch trace-notes, trace-notes.json; do not copy it into a public place.",
+        "Trace group 8d63c870c1c59e9e: chat /api/run unexpected, 2 events, first 2026-12-26T12:02Z, last 2026-12-26T12:29Z, commit 7d61afd. The error text is in flisk-sh/.github-private, branch trace-notes, trace-notes.json; do not copy it into a public place."
       ]
     },
     "flisk-sh/md2html": {
@@ -352,7 +342,6 @@
     "flisk-sh/founder": {
       "since": "2026-12-26T01:28:40.291Z",
       "failing": [
-        "Dependabot",
         "Live site https://founder.flisk.si/: needs a new sitemap.xml, and GEL cannot place it by rule (the wrangler file at the root serves founder.flisk.si, app.flisk.si): serve /sitemap.xml with the pages that answer 200 and may be indexed, and name it in robots.txt"
       ]
     },
@@ -369,7 +358,9 @@
       "since": "2026-12-26T01:28:40.291Z",
       "failing": [
         "Trace group ae25ecfdce5543df: readme-score /api/score error, 4 events, first 2026-12-25T22:52Z, last 2026-12-25T22:52Z, commit unknown. The error text is in flisk-sh/.github-private, branch trace-notes, trace-notes.json; do not copy it into a public place."
-      ]
+      ],
+      "fixedAt": "2026-12-26T13:29:32.474Z",
+      "pr": "https://github.com/flisk-sh/readme-score/pull/184"
     },
     "flisk-sh/traces": {
       "since": "2026-12-23T19:30:43.301Z",
@@ -451,12 +442,10 @@
       "fixedAt": "2026-12-22T11:23:55.191Z"
     },
     "flisk-sh/learn": {
-      "since": "2026-12-25T01:22:38.539Z",
+      "since": "2026-12-26T13:29:32.474Z",
       "failing": [
-        "Trace group c129e58d43ef8de9: learn /api/ask error, 9 events, first 2026-12-24T22:53Z, last 2026-12-25T12:49Z, commit unknown. The error text is in flisk-sh/.github-private, branch trace-notes, trace-notes.json; do not copy it into a public place."
-      ],
-      "fixedAt": "2026-12-26T01:28:40.291Z",
-      "pr": "https://github.com/flisk-sh/learn/pull/222"
+        "Trace group c129e58d43ef8de9: learn /api/ask error, 10 events, first 2026-12-24T22:53Z, last 2026-12-26T05:50Z, commit unknown. The error text is in flisk-sh/.github-private, branch trace-notes, trace-notes.json; do not copy it into a public place."
+      ]
     },
     "flisk-sh/flisk-demo-animation": {
       "since": "2026-12-23T19:30:43.301Z",
@@ -523,7 +512,8 @@
     "flisk-sh/analytics": {
       "since": "2026-12-26T06:36:57.490Z",
       "failing": [
-        "Trace group d0f97ec07f46178f: analytics /page error, 30 events, first 2026-12-26T00:48Z, last 2026-12-26T00:48Z, commit unknown. The error text is in flisk-sh/.github-private, branch trace-notes, trace-notes.json; do not copy it into a public place."
+        "Trace group d0f97ec07f46178f: analytics /page error, 80 events, first 2026-12-26T00:48Z, last 2026-12-26T05:50Z, commit unknown. The error text is in flisk-sh/.github-private, branch trace-notes, trace-notes.json; do not copy it into a public place.",
+        "Trace group c5df8ca5f020ed48: analytics /api/trends error, 40 events, first 2026-12-26T05:50Z, last 2026-12-26T05:50Z, commit unknown. The error text is in flisk-sh/.github-private, branch trace-notes, trace-notes.json; do not copy it into a public place."
       ]
     },
     "flisk-sh/account": {
@@ -544,12 +534,10 @@
       "pr": "https://github.com/flisk-sh/flisk-labs/pull/112"
     },
     "flisk-sh/sdd": {
-      "since": "2026-12-23T20:23:23.077Z",
+      "since": "2026-12-26T13:29:32.474Z",
       "failing": [
         "smoke-install (macos-latest) (cancelled)"
-      ],
-      "fixedAt": "2026-12-23T23:29:31.972Z",
-      "pr": "https://github.com/flisk-sh/sdd/pull/14"
+      ]
     },
     "flisk-sh/flisk-docker-compose-example": {
       "since": "2026-12-24T00:22:43.930Z",
@@ -577,13 +565,14 @@
       "since": "2026-12-26T01:28:40.291Z",
       "failing": [
         "Live site https://trends.flisk.si/: the shared header shows no name on trends.flisk.si: add this site to _data/catalog.yml (an item, or bar.sites) with its name, icon and one sentence, see docs/adr/0003"
-      ]
+      ],
+      "fixedAt": "2026-12-26T13:29:32.474Z",
+      "pr": "https://github.com/flisk-sh/flisk.si/pull/234"
     },
     "flisk-sh/flisk-inference": {
       "since": "2026-12-24T19:24:09.746Z",
       "failing": [
-        "Trace group d539537f222ef0d5: inference /v<n>/chat/completions error, 110 events, first 2026-12-22T21:37Z, last 2026-12-26T06:12Z, commit unknown. The error text is in flisk-sh/.github-private, branch trace-notes, trace-notes.json; do not copy it into a public place.",
-        "Trace group 461c76bac2cad8b0: inference /v<n>/chat error, 11 events, first 2026-12-25T00:46Z, last 2026-12-26T00:48Z, commit unknown. The error text is in flisk-sh/.github-private, branch trace-notes, trace-notes.json; do not copy it into a public place."
+        "Trace group d539537f222ef0d5: inference /v<n>/chat/completions error, 116 events, first 2026-12-22T21:37Z, last 2026-12-26T12:47Z, commit unknown. The error text is in flisk-sh/.github-private, branch trace-notes, trace-notes.json; do not copy it into a public place."
       ]
     },
     "flisk-sh/translate": {
@@ -641,19 +630,22 @@
       "since": "2026-12-25T23:34:09.512Z",
       "failing": [
         "Check"
-      ]
+      ],
+      "fixedAt": "2026-12-26T13:29:32.474Z",
+      "pr": "https://github.com/flisk-sh/gardener/pull/89"
     },
     "flisk-sh/search": {
       "since": "2026-12-25T23:34:09.512Z",
       "failing": [
         "Trace group a418140b699e6846: search /api/overview error, 1 events, first 2026-12-25T12:49Z, last 2026-12-25T12:49Z, commit unknown. The error text is in flisk-sh/.github-private, branch trace-notes, trace-notes.json; do not copy it into a public place."
-      ]
+      ],
+      "fixedAt": "2026-12-26T13:29:32.474Z",
+      "pr": "https://github.com/flisk-sh/search/pull/148"
     },
     "flisk-sh/voto": {
       "since": "2026-12-25T23:34:09.512Z",
       "failing": [
-        "Live site https://voto.flisk.si/: needs a new sitemap.xml, and GEL cannot place it by rule (the repository does not run GEL): serve /sitemap.xml with the pages that answer 200 and may be indexed, and name it in robots.txt",
-        "Trace group d48b771cf921be31: voto /mcp error, 1 events, first 2026-12-25T12:49Z, last 2026-12-25T12:49Z, commit unknown. The error text is in flisk-sh/.github-private, branch trace-notes, trace-notes.json; do not copy it into a public place."
+        "Live site https://voto.flisk.si/: needs a new sitemap.xml, and GEL cannot place it by rule (the repository does not run GEL): serve /sitemap.xml with the pages that answer 200 and may be indexed, and name it in robots.txt"
       ]
     },
     "flisk-sh/flisk-skills": {
@@ -674,6 +666,12 @@
       "since": "2026-12-26T01:28:40.291Z",
       "failing": [
         "gel / GEL guards"
+      ]
+    },
+    "flisk-sh/flisk-user-management": {
+      "since": "2026-12-26T13:29:32.474Z",
+      "failing": [
+        "🩺 Flisk doctor"
       ]
     }
   }
