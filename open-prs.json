@@ -1,5 +1,5 @@
 {
-  "at": "2026-12-26T09:59:09.031Z",
+  "at": "2026-12-26T10:14:28.603Z",
   "repos": [
     {
       "repo": "flisk-sh/flisk-cli",
@@ -35,6 +35,60 @@
           "additions": 351,
           "deletions": 24,
           "maintainerCanModify": true,
+          "major": false,
+          "asked": null
+        },
+        {
+          "number": 1398,
+          "title": "fix(paths): read files from any folder in 5 files (GEL)",
+          "kind": "gel",
+          "author": "flisk-gel[bot]",
+          "branch": "gel/fix-file-url-path",
+          "base": "main",
+          "draft": false,
+          "labels": [],
+          "created": "2026-12-26",
+          "ageDays": 0,
+          "ageHours": 2,
+          "state": "blocked",
+          "failing": [
+            "📋 Summary",
+            "📦 Package Smoke Test",
+            "📦 Pack CLI and published package smoke test",
+            "🛡️ Lint, typecheck, fuzz and schema"
+          ],
+          "files": 5,
+          "additions": 9,
+          "deletions": 5,
+          "maintainerCanModify": false,
+          "major": false,
+          "asked": null
+        },
+        {
+          "number": 1399,
+          "title": "fix(paths): accept names that begin with two dots in 7 files (GEL)",
+          "kind": "gel",
+          "author": "flisk-gel[bot]",
+          "branch": "gel/fix-path-outside",
+          "base": "main",
+          "draft": false,
+          "labels": [],
+          "created": "2026-12-26",
+          "ageDays": 0,
+          "ageHours": 2,
+          "state": "blocked",
+          "failing": [
+            "📋 Summary",
+            "📦 Package Smoke Test",
+            "🧰 Repo script checks",
+            "🛡️ Lint, typecheck, fuzz and schema",
+            "⚡ Quick checks",
+            "📦 Pack CLI and published package smoke test"
+          ],
+          "files": 7,
+          "additions": 13,
+          "deletions": 12,
+          "maintainerCanModify": false,
           "major": false,
           "asked": null
         },
@@ -100,6 +154,93 @@
       ]
     },
     {
+      "repo": "flisk-sh/run-my-agents",
+      "branch": "main",
+      "prs": [
+        {
+          "number": 549,
+          "title": "fix(paths): read files from any folder in 2 files (GEL)",
+          "kind": "gel",
+          "author": "flisk-gel[bot]",
+          "branch": "gel/fix-file-url-path",
+          "base": "main",
+          "draft": false,
+          "labels": [],
+          "created": "2026-12-26",
+          "ageDays": 0,
+          "ageHours": 2,
+          "state": "blocked",
+          "failing": [
+            "CI passed",
+            "Web",
+            "Check"
+          ],
+          "files": 2,
+          "additions": 4,
+          "deletions": 2,
+          "maintainerCanModify": false,
+          "major": false,
+          "asked": null
+        }
+      ]
+    },
+    {
+      "repo": "flisk-sh/games",
+      "branch": "main",
+      "prs": [
+        {
+          "number": 77,
+          "title": "Add Mergesaw, a daily tile-swapping jigsaw",
+          "kind": "contributor",
+          "author": "princehuang",
+          "branch": "add/mergesaw-daily",
+          "base": "main",
+          "draft": false,
+          "labels": [],
+          "created": "2026-12-26",
+          "ageDays": -1,
+          "ageHours": -1,
+          "state": "blocked",
+          "failing": [],
+          "files": 1,
+          "additions": 15,
+          "deletions": 0,
+          "maintainerCanModify": true,
+          "major": false,
+          "asked": null
+        }
+      ]
+    },
+    {
+      "repo": "flisk-sh/library",
+      "branch": "main",
+      "prs": [
+        {
+          "number": 54,
+          "title": "fix(page): make 2 search links form buttons, so a crawler cannot walk them forever (GEL)",
+          "kind": "gel",
+          "author": "flisk-gel[bot]",
+          "branch": "gel/fix-crawl-loop",
+          "base": "main",
+          "draft": false,
+          "labels": [],
+          "created": "2026-12-26",
+          "ageDays": 0,
+          "ageHours": 2,
+          "state": "unstable",
+          "failing": [
+            "Test"
+          ],
+          "files": 2,
+          "additions": 22,
+          "deletions": 2,
+          "maintainerCanModify": false,
+          "major": false,
+          "asked": null
+        }
+      ]
+    },
+    {
       "repo": "flisk-sh/business",
       "branch": "main",
       "prs": [
@@ -114,7 +255,7 @@
           "labels": [],
           "created": "2026-12-26",
           "ageDays": 0,
-          "ageHours": 8,
+          "ageHours": 9,
           "state": "unstable",
           "failing": [
             "build-test / Build and test"
