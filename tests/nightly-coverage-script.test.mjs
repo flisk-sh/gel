@@ -7,8 +7,9 @@ import { chmodSync, mkdtempSync, readFileSync, writeFileSync } from "node:fs";
 import { tmpdir } from "node:os";
 import { join } from "node:path";
 import { expectedSince, marker } from "../lib/nightly-coverage.mjs";
+import { fileURLToPath } from "node:url";
 
-const SCRIPT = new URL("../scripts/nightly-coverage.mjs", import.meta.url).pathname;
+const SCRIPT = fileURLToPath(new URL("../scripts/nightly-coverage.mjs", import.meta.url));
 const GH = `#!/bin/sh
 echo "$*" >> "$FAKE_CALLS"
 case "$*" in

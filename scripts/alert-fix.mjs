@@ -5,6 +5,7 @@
 // GH_TOKEN needs code scanning alerts, contents and pull requests: write. Without a token it is a dry run. GEL_PAUSE=1 stops it.
 import { execFileSync } from "node:child_process";
 import { appendFileSync } from "node:fs";
+import { readWorkflowRuns } from "../lib/check-runs.mjs";
 import { budget, isPaused } from "../lib/brakes.mjs";
 import { CO_AUTHOR } from "../lib/credit.mjs";
 import { editsFlagged, fixable, groups, holdMerge, isAlertBranch, looksOurs, overview, refusal, refuse, rejectedFix, scannedClean, sharedSource, turnedDown } from "../lib/fix-alerts.mjs";
@@ -142,7 +143,7 @@ while (!dry && waiting.size) {
     try {
       const pr = json("pr", "view", url, "--json", FIELDS);
       pr.pushes = json("api", pushesPath(g.repo, pr.headRefName));
-      const running = json("api", `repos/${g.repo}/actions/runs?head_sha=${pr.headRefOid}&per_page=100`).workflow_runs.some((r) => r.status !== "completed");
+      const running = readWorkflowRuns((path) => json("api", path), g.repo, pr.headRefOid).some((r) => r.status !== "completed");
       const hold = holdMerge(pr, { running, fixed: !running && confirmed(g, pr) });
       waiting.set(g, hold);
       if (hold) continue;

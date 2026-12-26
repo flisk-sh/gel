@@ -6,6 +6,7 @@ import { tmpdir } from "node:os";
 import { join } from "node:path";
 import { test } from "node:test";
 import { collectHistory } from "../lib/history.mjs";
+import { fileURLToPath } from "node:url";
 
 const m = await import("../guards/risk-history/index.mjs");
 const now = "2026-11-23T12:00:00Z";
@@ -80,7 +81,7 @@ test("gel run lets a blocking risk-history through as a warning when the pull re
     git("add", "-A");
     git("commit", "-q", "-m", "fix: a");
   }
-  const bin = new URL("../bin/gel.mjs", import.meta.url).pathname;
+  const bin = fileURLToPath(new URL("../bin/gel.mjs", import.meta.url));
   const scan = () => {
     git("add", "-A");
     git("commit", "-q", "-m", "change");

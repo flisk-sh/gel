@@ -6,6 +6,7 @@ import { execFileSync } from "node:child_process";
 import { readFileSync, writeFileSync } from "node:fs";
 import { dirname, join } from "node:path";
 import { fileURLToPath } from "node:url";
+import { readCheckRuns } from "../../lib/check-runs.mjs";
 import { loadGuard } from "../../lib/guards.mjs";
 
 const here = dirname(fileURLToPath(import.meta.url));
@@ -28,7 +29,7 @@ for (const q of QUERIES) {
     const repo = it.repository_url.split("/repos/")[1];
     try {
       const pr = gh(`repos/${repo}/pulls/${it.number}`);
-      const runs = gh(`repos/${repo}/commits/${pr.head.sha}/check-runs?per_page=100`).check_runs;
+      const runs = readCheckRuns(gh, repo, pr.head.sha);
       const ctx = { claim: `${pr.title}\n${pr.body ?? ""}`, checkRuns: runs.map((r) => ({ name: r.name, conclusion: r.conclusion })) };
       const res = await guard.run({ root: ".", files: [], ctx, cfg: {} });
       const red = runs.filter((r) => ["failure", "timed_out", "cancelled", "action_required"].includes(r.conclusion)).map((r) => r.name);
