@@ -9,7 +9,7 @@
 // GH_TOKEN must be able to push branches and open PRs in the target repos. Without it the run is a dry run.
 import { changesRequested } from "../lib/reviews.mjs";
 import { declaredMcpRepos } from "../lib/nightly-coverage.mjs";
-import { biomeRuns } from "../lib/fix-format.mjs";
+import { BIOME_ARGS, biomeRuns } from "../lib/fix-format.mjs";
 import { blobAt, stageFix } from "../lib/fix-commit.mjs";
 import { execFileSync } from "node:child_process";
 import { appendFileSync, mkdtempSync, readFileSync } from "node:fs";
@@ -276,7 +276,7 @@ for (const repo of repos) {
     g("checkout", "-q", "-b", BRANCH);
     const title = CODESCAN[FIXER] ? CODESCAN[FIXER].title(report) : FIXER === "mcp-server" ? `fix(mcp): ${report.fixed} MCP listing fixes from GEL (${b} -> ${a} findings)` : FIXER === "privacy-page" ? `docs(privacy): write PRIVACY.md from what the code does (GEL)` : FIXER === "directory-policy" ? `fix(plugin): reword ${report.fixed} lines the Claude plugin directory would refuse (GEL)` : FIXER === "crawl-trap" ? `fix(robots): stop crawlers walking pages proxied from ${report.files.join(", ")}` : FIXER === "sonar-patterns" ? `fix(sonar): ${report.fixed} mechanical fixes in ${report.files.length} files (GEL)` : FIXER === "workflow-job-permissions" ? `ci: grant write permissions on jobs, not the whole workflow (GEL)` : FIXER === "workflow-checkout-safety" ? `ci: keep the token and pull request code out of ${report.pinned} privileged checkouts (GEL)` : `ci: pin ${report.pinned} actions to commit SHAs`;
     for (const run of biomeRuns(dir, report.files)) {
-      try { sh("npx", ["--yes", "--ignore-scripts", `@biomejs/biome@${run.version}`, "format", "--write", ...run.files], { cwd: run.cwd, env: { PATH: process.env.PATH, HOME: process.env.HOME } }); }
+      try { sh("npx", ["--yes", "--ignore-scripts", `@biomejs/biome@${run.version}`, ...BIOME_ARGS, ...run.files], { cwd: run.cwd, env: { PATH: process.env.PATH, HOME: process.env.HOME } }); }
       catch (e) { log(`  biome format failed: ${firstLine(e)}`); }
     }
     stageFix(g, dir, report.files);
