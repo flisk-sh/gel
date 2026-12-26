@@ -1,5 +1,5 @@
 {
-  "at": "2026-12-26T02:30:54.375Z",
+  "at": "2026-12-26T02:42:07.656Z",
   "issues": [
     {
       "id": "88f4874fd214",
@@ -9,7 +9,7 @@
       "what": "nav_start_free",
       "path": "/docs/quickstart/",
       "people": 1,
-      "times": 4,
+      "times": 3,
       "last": "2026-12-19T06:26:17Z",
       "status": "waiting"
     }
