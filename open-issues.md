@@ -1,33 +1,33 @@
-# Open issues (2026-12-26 10:13 UTC)
+# Open issues (2026-12-26 12:53 UTC)
 
-485 open issues in 97 repositories; 219 are in the queues below (at most 20 each).
+445 open issues in 97 repositories; 199 are in the queues below (at most 20 each).
 
 | Repository | Open | In queue | Taken by an open PR | Hunts to close |
 |---|---|---|---|---|
-| flisk-sh/chat | 97 | 20 | 0 | 0 |
-| flisk-sh/flisk-cli | 50 | 20 | 0 | 0 |
-| flisk-sh/code | 40 | 9 | 0 | 0 |
-| flisk-sh/run-my-agents | 33 | 20 | 0 | 0 |
-| flisk-sh/founder | 26 | 20 | 0 | 0 |
-| flisk-sh/learn | 15 | 14 | 0 | 0 |
-| flisk-sh/gel | 15 | 13 | 0 | 0 |
+| flisk-sh/chat | 91 | 20 | 0 | 0 |
+| flisk-sh/flisk-cli | 40 | 20 | 0 | 0 |
+| flisk-sh/code | 39 | 8 | 0 | 0 |
+| flisk-sh/run-my-agents | 30 | 20 | 0 | 0 |
+| flisk-sh/founder | 25 | 20 | 0 | 0 |
+| flisk-sh/gel | 13 | 11 | 0 | 0 |
 | flisk-sh/fliskos | 12 | 8 | 0 | 0 |
 | flisk-sh/flisk-sh.github.io | 11 | 10 | 0 | 0 |
 | flisk-sh/host | 10 | 8 | 0 | 0 |
 | flisk-sh/grow | 10 | 5 | 0 | 0 |
-| flisk-sh/flisk-inference | 9 | 6 | 0 | 0 |
 | flisk-sh/website | 8 | 7 | 0 | 0 |
+| flisk-sh/flisk-inference | 7 | 4 | 0 | 0 |
 | flisk-sh/releases | 6 | 5 | 0 | 0 |
 | flisk-sh/fleet | 6 | 5 | 0 | 0 |
 | flisk-sh/flisk-erp-system | 5 | 4 | 0 | 0 |
 | flisk-sh/flisk-skills | 5 | 4 | 0 | 0 |
 | flisk-sh/flisk-person-crud-example | 5 | 4 | 0 | 0 |
 | flisk-sh/create-microservices | 5 | 2 | 0 | 0 |
-| flisk-sh/analytics | 4 | 3 | 0 | 0 |
 | flisk-sh/search | 4 | 1 | 0 | 0 |
 | flisk-sh/flisk-saas-starter | 3 | 0 | 0 | 0 |
 | flisk-sh/flisk-ecommerce-example | 3 | 2 | 0 | 0 |
 | flisk-sh/flisk-export | 3 | 2 | 0 | 0 |
+| flisk-sh/analytics | 3 | 2 | 0 | 0 |
+| flisk-sh/learn | 3 | 2 | 0 | 0 |
 | flisk-sh/connectors | 3 | 3 | 0 | 0 |
 | flisk-sh/maps | 3 | 0 | 0 | 0 |
 | flisk-sh/ship | 3 | 2 | 0 | 0 |
@@ -41,9 +41,7 @@
 | flisk-sh/awesome-flisk-framework | 2 | 2 | 0 | 0 |
 | flisk-sh/flisk-import | 2 | 0 | 0 | 0 |
 | flisk-sh/flisk-thor-storefront | 2 | 1 | 0 | 0 |
-| flisk-sh/flisk-agent-stack | 2 | 1 | 0 | 0 |
 | flisk-sh/codeql-starlark | 2 | 1 | 0 | 0 |
-| flisk-sh/flisk-template-bati | 2 | 1 | 0 | 0 |
 | flisk-sh/command-comparer | 2 | 1 | 0 | 0 |
 | flisk-sh/readme-score | 2 | 1 | 0 | 0 |
 | flisk-sh/readme-diagram | 2 | 1 | 0 | 0 |
@@ -55,6 +53,7 @@
 | flisk-sh/flisk-labs | 1 | 0 | 0 | 0 |
 | flisk-sh/flisk-service-definitions | 1 | 0 | 0 | 0 |
 | flisk-sh/vercel-store | 1 | 0 | 0 | 0 |
+| flisk-sh/flisk-agent-stack | 1 | 0 | 0 | 0 |
 | flisk-sh/flisk-cli-starter | 1 | 0 | 0 | 0 |
 | flisk-sh/codeql-goose | 1 | 0 | 0 | 0 |
 | flisk-sh/codeql-lobster | 1 | 0 | 0 | 0 |
@@ -62,6 +61,7 @@
 | flisk-sh/flisk-template-next-app | 1 | 0 | 0 | 0 |
 | flisk-sh/flisk-template-adonisjs | 1 | 0 | 0 | 0 |
 | flisk-sh/flisk-template-analog | 1 | 0 | 0 | 0 |
+| flisk-sh/flisk-template-bati | 1 | 0 | 0 | 0 |
 | flisk-sh/flisk-stack | 1 | 0 | 0 | 0 |
 | flisk-sh/helpdock | 1 | 0 | 0 | 0 |
 | flisk-sh/comparer | 1 | 0 | 0 | 0 |
