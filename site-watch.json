@@ -1,5 +1,115 @@
 {
-  "at": "2026-12-26T00:10:25.175Z",
-  "checked": 127,
-  "repos": {}
+  "at": "2026-12-26T00:48:30.517Z",
+  "checked": 129,
+  "repos": {
+    "flisk-sh/flisk-cli": [
+      "Live site https://build.flisk.si/: needs a new sitemap.xml, and GEL cannot place it by rule (no wrangler file at the root): serve /sitemap.xml with the pages that answer 200 and may be indexed, and name it in robots.txt",
+      "Live site https://mcp.flisk.sh/: needs a new sitemap.xml, and GEL cannot place it by rule (no wrangler file at the root): serve /sitemap.xml with the pages that answer 200 and may be indexed, and name it in robots.txt"
+    ],
+    "flisk-sh/ship": [
+      "Live site https://ship.flisk.si/: needs a new sitemap.xml, and GEL cannot place it by rule (assets run_worker_first takes every path: the Worker would have to serve the file): serve /sitemap.xml with the pages that answer 200 and may be indexed, and name it in robots.txt"
+    ],
+    "flisk-sh/trends": [
+      "Live site https://portal-template.flisk.si/: does not open: Chrome could not open https://portal-template.flisk.si/: net::ERR_NAME_NOT_RESOLVED"
+    ],
+    "flisk-sh/connectors": [
+      "Live site https://connectors.flisk.si/: needs a new sitemap.xml, and GEL cannot place it by rule (no wrangler file at the root): serve /sitemap.xml with the pages that answer 200 and may be indexed, and name it in robots.txt"
+    ],
+    "flisk-sh/founder": [
+      "Live site https://founder.flisk.si/: needs a new sitemap.xml, and GEL cannot place it by rule (the wrangler file at the root serves founder.flisk.si, app.flisk.si): serve /sitemap.xml with the pages that answer 200 and may be indexed, and name it in robots.txt"
+    ],
+    "flisk-sh/voto": [
+      "Live site https://voto.flisk.si/: needs a new sitemap.xml, and GEL cannot place it by rule (the repository does not run GEL): serve /sitemap.xml with the pages that answer 200 and may be indexed, and name it in robots.txt"
+    ],
+    "flisk-sh/skill-news": [
+      "Live site https://skills.flisk.si/: needs a new sitemap.xml, and GEL cannot place it by rule (no wrangler file at the root): serve /sitemap.xml with the pages that answer 200 and may be indexed, and name it in robots.txt"
+    ],
+    "flisk-sh/badges": [
+      "Live site https://badges.flisk.si/: /sitemap.txt is not a sitemap: it has no urlset"
+    ],
+    "flisk-sh/cilytics": [
+      "Live site https://cilytics.flisk.si/: needs a new sitemap.xml, and GEL cannot place it by rule (no wrangler file at the root): serve /sitemap.xml with the pages that answer 200 and may be indexed, and name it in robots.txt"
+    ]
+  },
+  "sitemaps": {
+    "flisk-sh/real-package": {
+      "host": "real-package.flisk.si",
+      "pages": [
+        "https://real-package.flisk.si/"
+      ]
+    },
+    "flisk-sh/business": {
+      "host": "business.flisk.si",
+      "pages": [
+        "https://business.flisk.si/"
+      ]
+    },
+    "flisk-sh/ads": {
+      "host": "ads.flisk.si",
+      "pages": [
+        "https://ads.flisk.si/",
+        "https://ads.flisk.si/rules"
+      ]
+    },
+    "flisk-sh/search": {
+      "host": "search.flisk.si",
+      "pages": [
+        "https://search.flisk.si/"
+      ]
+    },
+    "flisk-sh/traces": {
+      "host": "traces.flisk.si",
+      "pages": [
+        "https://traces.flisk.si/"
+      ]
+    },
+    "flisk-sh/pin-check": {
+      "host": "pin-check.flisk.si",
+      "pages": [
+        "https://pin-check.flisk.si/"
+      ]
+    },
+    "flisk-sh/games": {
+      "host": "games.flisk.si",
+      "pages": [
+        "https://games.flisk.si/"
+      ]
+    },
+    "flisk-sh/link-preview": {
+      "host": "link-preview.flisk.si",
+      "pages": [
+        "https://link-preview.flisk.si/"
+      ]
+    },
+    "flisk-sh/eol-check": {
+      "host": "eol-check.flisk.si",
+      "pages": [
+        "https://eol-check.flisk.si/"
+      ]
+    },
+    "flisk-sh/mail-score": {
+      "host": "mail-score.flisk.si",
+      "pages": [
+        "https://mail-score.flisk.si/"
+      ]
+    },
+    "flisk-sh/translate": {
+      "host": "translate.flisk.si",
+      "pages": [
+        "https://translate.flisk.si/"
+      ]
+    },
+    "flisk-sh/brain": {
+      "host": "brain.flisk.si",
+      "pages": [
+        "https://brain.flisk.si/"
+      ]
+    },
+    "flisk-sh/library": {
+      "host": "library.flisk.si",
+      "pages": [
+        "https://library.flisk.si/"
+      ]
+    }
+  }
 }
