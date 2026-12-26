@@ -10,6 +10,7 @@ import { execFileSync } from "node:child_process";
 import { existsSync, lstatSync, mkdtempSync, readdirSync, readFileSync, rmSync, writeFileSync } from "node:fs";
 import { tmpdir } from "node:os";
 import { join, relative } from "node:path";
+import { readCheckRuns } from "../lib/check-runs.mjs";
 import { parseMax } from "../lib/bump-pin.mjs";
 import { orgGh, makeSettle, heldByHand } from "../lib/org-pr.mjs";
 import { planMove, rewriteText, scannable, failedChecks, MAX_TEXT_BYTES } from "../lib/bench-move.mjs";
@@ -59,7 +60,7 @@ for (const r of repos) {
     const [pr] = JSON.parse(gh("pr", "list", "-R", repo, "--head", BRANCH, "--state", "open", "--json", "url,headRefOid"));
     if (!bench) { tally.none++; continue; }
     if (pr) {
-      const failing = failedChecks(api(`repos/${repo}/commits/${pr.headRefOid}/check-runs?per_page=100`).check_runs);
+      const failing = failedChecks(readCheckRuns(api, repo, pr.headRefOid));
       if (failing.length) red.push({ repo: r.name, pr: pr.url, failing });
     }
     // hand commits first: the fixer's fix on a red move PR must not be rebuilt over

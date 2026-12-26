@@ -2,6 +2,7 @@
 // Writes the repositories of --org whose default branch has a failed check, with the failing names, as JSON on stdout.
 // The cloud task "fix red default branches" reads it. The red checks of a repository with an open CI repair pull request are left out (isCiRepair).
 import { readFileSync } from "node:fs";
+import { readCheckRuns } from "../lib/check-runs.mjs";
 import { redRuns, isCiRepair, billingBlocked, sonarBlocked, running, inTurn, besideRepair, updateHistory, reportMarkdown } from "../lib/red-defaults.mjs";
 import { newest } from "../lib/merge-green.mjs";
 import { orgGh } from "../lib/org-pr.mjs";
@@ -23,7 +24,7 @@ const sonar = [];
 const held = new Set(); // still running, blocked or unreadable: not known to be green
 for (const r of repos.filter((x) => !only || only.includes(x.name))) {
   try {
-    const runs = api(`repos/${org}/${r.name}/commits/${r.branch}/check-runs?per_page=100`).check_runs;
+    const runs = readCheckRuns(api, `${org}/${r.name}`, r.branch);
     const { statuses } = api(`repos/${org}/${r.name}/commits/${r.branch}/status`);
     // a failed run's annotations say whether the job never started because of billing
     for (const run of runs.filter((x) => x.conclusion === "failure" && x.output?.annotations_count)) run.annotations = api(`repos/${org}/${r.name}/check-runs/${run.id}/annotations`);

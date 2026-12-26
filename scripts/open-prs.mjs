@@ -2,6 +2,7 @@
 // Writes the open pull requests of the public repositories of --org that need an agent, as JSON on stdout, each with why:
 // failing checks, merge state, size, whether it comes from a fork. The cloud tasks that review and unstick pull requests
 // read it. flisk-sh/secrets (a person merges there) and private repositories are skipped.
+import { readCheckRuns } from "../lib/check-runs.mjs";
 import { describe, needsAgent, rank, urgent, reportMarkdown } from "../lib/open-prs.mjs";
 import { retry } from "../lib/open-issues.mjs";
 import { orgGh } from "../lib/org-pr.mjs";
@@ -20,7 +21,7 @@ for (const r of repos.filter((x) => !SKIP.has(x.name) && (!only || only.includes
     const prs = [];
     for (const p of list) {
       const pr = api(`repos/${org}/${r.name}/pulls/${p.number}`);
-      const runs = api(`repos/${org}/${r.name}/commits/${pr.head.sha}/check-runs?per_page=100`).check_runs;
+      const runs = readCheckRuns(api, `${org}/${r.name}`, pr.head.sha);
       const comments = api(`repos/${org}/${r.name}/issues/${p.number}/comments?per_page=100`);
       const d = describe(pr, runs, comments, now);
       if (needsAgent(d)) prs.push(d);

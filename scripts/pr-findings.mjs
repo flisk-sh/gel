@@ -10,6 +10,7 @@ import { appendFileSync, existsSync, mkdtempSync, rmSync } from "node:fs";
 import { tmpdir } from "node:os";
 import { dirname, join } from "node:path";
 import { fileURLToPath } from "node:url";
+import { readCheckRuns } from "../lib/check-runs.mjs";
 import { CO_AUTHOR } from "../lib/credit.mjs";
 import { RETRY } from "../lib/merge-green.mjs";
 import { orgGh } from "../lib/org-pr.mjs";
@@ -77,7 +78,7 @@ export function guardFix({ api, git, remote, pr, repo, push, fixPr = FIX_PR }) {
 
 /** Adds one empty commit where the SonarCloud check is behind the alerts. True when it did (or would). */
 export function rescan({ api, post, repo, pr, push, signoff = "", now = Date.now() }) {
-  const runs = api(`repos/${repo}/commits/${pr.head.sha}/check-runs?per_page=100`).check_runs.map((r) => ({ name: r.name, conclusion: r.conclusion, app: r.app?.slug, completed_at: r.completed_at }));
+  const runs = readCheckRuns(api, repo, pr.head.sha).map((r) => ({ name: r.name, conclusion: r.conclusion, app: r.app?.slug, completed_at: r.completed_at }));
   const open = () => api(`repos/${repo}/code-scanning/alerts?ref=refs/pull/${pr.number}/merge&tool_name=SonarCloud&state=open&per_page=1`).length;
   if (!runs.some((r) => r.name === "SonarCloud" && r.conclusion === "failure") || !behind(runs, open(), now)) return false;
   if (api(`repos/${repo}/pulls/${pr.number}/commits?per_page=100`).some((c) => c.commit.message.includes(RESCAN))) return false;
