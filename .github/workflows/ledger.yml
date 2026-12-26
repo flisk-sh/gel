@@ -13,6 +13,13 @@ on:
   workflow_dispatch:
 permissions:
   contents: read
+# One run at work and one in line for each kind of event; a newer one takes the place of the one in line. Nothing is lost: each run reports what
+# GitHub shows now. Without this, 34 runs stood in line for the org's few machines on 2026-12-26, in front of deploys and required checks.
+# A beat has a line of its own, because only a beat brings the token for one hour. A run with nothing to tell (its job is skipped, see `if`
+# below) gets a group of its own, so it never pushes out one that has.
+concurrency:
+  group: ledger-${{ github.event_name == 'workflow_run' && github.event.workflow_run.name != 'Merge green agent PRs' && github.event.action != 'completed' && github.run_id || github.event_name }}
+  cancel-in-progress: false
 jobs:
   tell:
     # only the merge job has a slot to lose, so the others count when they are done
