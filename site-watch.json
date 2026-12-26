@@ -1,22 +1,19 @@
 {
-  "at": "2026-12-26T07:08:06.486Z",
-  "checked": 130,
+  "at": "2026-12-26T13:11:02.087Z",
+  "checked": 133,
   "repos": {
     "flisk-sh/flisk-cli": [
       "Live site https://build.flisk.si/: needs a new sitemap.xml, and GEL cannot place it by rule (no wrangler file at the root): serve /sitemap.xml with the pages that answer 200 and may be indexed, and name it in robots.txt",
       "Live site https://mcp.flisk.sh/: needs a new sitemap.xml, and GEL cannot place it by rule (no wrangler file at the root): serve /sitemap.xml with the pages that answer 200 and may be indexed, and name it in robots.txt"
-    ],
-    "flisk-sh/voto": [
-      "Live site https://voto.flisk.si/: needs a new sitemap.xml, and GEL cannot place it by rule (the repository does not run GEL): serve /sitemap.xml with the pages that answer 200 and may be indexed, and name it in robots.txt"
-    ],
-    "flisk-sh/flisk.si": [
-      "Live site https://trends.flisk.si/: the shared header shows no name on trends.flisk.si: add this site to _data/catalog.yml (an item, or bar.sites) with its name, icon and one sentence, see docs/adr/0003"
     ],
     "flisk-sh/ship": [
       "Live site https://ship.flisk.si/: needs a new sitemap.xml, and GEL cannot place it by rule (assets run_worker_first takes every path: the Worker would have to serve the file): serve /sitemap.xml with the pages that answer 200 and may be indexed, and name it in robots.txt"
     ],
     "flisk-sh/connectors": [
       "Live site https://connectors.flisk.si/: needs a new sitemap.xml, and GEL cannot place it by rule (no wrangler file at the root): serve /sitemap.xml with the pages that answer 200 and may be indexed, and name it in robots.txt"
+    ],
+    "flisk-sh/voto": [
+      "Live site https://voto.flisk.si/: needs a new sitemap.xml, and GEL cannot place it by rule (the repository does not run GEL): serve /sitemap.xml with the pages that answer 200 and may be indexed, and name it in robots.txt"
     ],
     "flisk-sh/founder": [
       "Live site https://founder.flisk.si/: needs a new sitemap.xml, and GEL cannot place it by rule (the wrangler file at the root serves founder.flisk.si, app.flisk.si): serve /sitemap.xml with the pages that answer 200 and may be indexed, and name it in robots.txt"
@@ -29,10 +26,10 @@
     ]
   },
   "sitemaps": {
-    "flisk-sh/business": {
-      "host": "business.flisk.si",
+    "flisk-sh/trends": {
+      "host": "trends.flisk.si",
       "pages": [
-        "https://business.flisk.si/"
+        "https://trends.flisk.si/"
       ]
     }
   }
