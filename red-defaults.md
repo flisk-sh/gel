@@ -1,6 +1,6 @@
-# Red default branches (2026-12-26 10:29 UTC)
+# Red default branches (2026-12-26 11:30 UTC)
 
-46 fixed, 20 still red.
+45 fixed, 21 still red.
 
 ## Fixed
 
@@ -19,7 +19,6 @@
 | flisk-sh/secrets | rotate | 2026-12-25 02:24 | 2026-12-25 09:34 | https://github.com/flisk-sh/secrets/pull/149 |
 | flisk-sh/browser | mac (cancelled) | 2026-12-24 22:16 | 2026-12-25 09:34 | https://github.com/flisk-sh/browser/pull/305 |
 | flisk-sh/ads | Live site https://ads.flisk.si/: does not open: Chrome could not open https://ads.flisk.si/: net::ERR_NAME_NOT_RESOLVED | 2026-12-25 01:22 | 2026-12-25 07:22 | https://github.com/flisk-sh/ads/pull/35 |
-| flisk-sh/pages | Check and publish | 2026-12-24 16:55 | 2026-12-25 04:17 | https://github.com/flisk-sh/pages/pull/419 |
 | flisk-sh/flisk-template-analog | Dependabot | 2026-12-24 23:23 | 2026-12-25 00:17 | https://github.com/flisk-sh/flisk-template-analog/pull/49 |
 | flisk-sh/flisk-docker-compose-example | 🐳 Docker Compose project setup E2E | 2026-12-24 00:22 | 2026-12-24 01:35 | https://github.com/flisk-sh/flisk-docker-compose-example/pull/67 |
 | flisk-sh/create-microservices | Test | 2026-12-24 00:22 | 2026-12-24 01:35 | https://github.com/flisk-sh/create-microservices/pull/49 |
@@ -77,3 +76,4 @@
 | flisk-sh/grow | Trace group 4931206835756e21: grow /api error, 10 events, first 2026-12-17T22:32Z, last 2026-12-26T01:51Z, commit unknown. The error text is in flisk-sh/.github-private, branch trace-notes, trace-notes.json; do not copy it into a public place. | 2026-12-26 06:36 |
 | flisk-sh/analytics | Trace group d0f97ec07f46178f: analytics /page error, 30 events, first 2026-12-26T00:48Z, last 2026-12-26T00:48Z, commit unknown. The error text is in flisk-sh/.github-private, branch trace-notes, trace-notes.json; do not copy it into a public place. | 2026-12-26 06:36 |
 | flisk-sh/platform | Trace group 86791edba15dc5fc: platform /api/check unexpected, 1 events, first 2026-12-26T02:42Z, last 2026-12-26T02:42Z, commit 3a7f2d3. The error text is in flisk-sh/.github-private, branch trace-notes, trace-notes.json; do not copy it into a public place., Trace group 1d26c75f0d6b6964: platform /api/check unexpected, 1 events, first 2026-12-26T02:42Z, last 2026-12-26T02:42Z, commit 3a7f2d3. The error text is in flisk-sh/.github-private, branch trace-notes, trace-notes.json; do not copy it into a public place. | 2026-12-26 06:36 |
+| flisk-sh/pages | Build and deploy (cancelled) | 2026-12-26 11:30 |
