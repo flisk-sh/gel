@@ -1,64 +1,57 @@
 {
-  "at": "2026-12-26T16:03:38.824Z",
+  "at": "2026-12-26T17:45:23.438Z",
   "repos": [
     {
-      "repo": "flisk-sh/flisk-cli",
+      "repo": "flisk-sh/flisk-template-launch",
       "branch": "main",
       "prs": [
         {
-          "number": 1402,
-          "title": "fix(mcp): forward AbortSignal in wait, status, config_verify, and stack_assign",
-          "kind": "contributor",
-          "author": "lazyboy1234",
-          "branch": "fix/1370-mcp-cancel-signal",
+          "number": 88,
+          "title": "fix(paths): read files from any folder in 1 files (GEL)",
+          "kind": "gel",
+          "author": "flisk-gel[bot]",
+          "branch": "gel/fix-file-url-path",
           "base": "main",
           "draft": false,
-          "labels": [
-            "documentation",
-            "release-input",
-            "area: cli",
-            "area: tests",
-            "tech: typescript",
-            "tech: bun",
-            "tech: javascript",
-            "tech: vitest"
-          ],
+          "labels": [],
           "created": "2026-12-26",
           "ageDays": 0,
-          "ageHours": 6,
-          "state": "blocked",
-          "failing": [],
-          "files": 16,
-          "additions": 112,
-          "deletions": 20,
-          "maintainerCanModify": true,
+          "ageHours": 2,
+          "state": "unstable",
+          "failing": [
+            "Web"
+          ],
+          "files": 1,
+          "additions": 2,
+          "deletions": 1,
+          "maintainerCanModify": false,
           "major": false,
           "asked": null
         }
       ]
     },
     {
-      "repo": "flisk-sh/ship",
+      "repo": "flisk-sh/flisk-tools",
       "branch": "main",
       "prs": [
         {
-          "number": 132,
-          "title": "chore(gel): batched changes (principles, sync-retry)",
+          "number": 183,
+          "title": "fix(paths): read files from any folder in 2 files (GEL)",
           "kind": "gel",
           "author": "flisk-gel[bot]",
-          "branch": "gel/batch",
+          "branch": "gel/fix-file-url-path",
           "base": "main",
           "draft": false,
           "labels": [],
           "created": "2026-12-26",
           "ageDays": 0,
-          "ageHours": 3,
+          "ageHours": 2,
           "state": "blocked",
           "failing": [
-            "test"
+            "Web"
           ],
           "files": 2,
-          "additions": 9,
+          "additions": 4,
           "deletions": 2,
           "maintainerCanModify": false,
           "major": false,
