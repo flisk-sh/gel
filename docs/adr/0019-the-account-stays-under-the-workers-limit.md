@@ -290,6 +290,10 @@ Cloudflare warned at 90% of 5,000,000 rows read. This is not the request limit, 
 The cause was questions that walk through a whole table that grows every day, repaired in ADR 0053. To see it per object: `durableObjectsPeriodicGroups`
 with `sum { rowsRead rowsWritten }` by `namespaceId`, in the same GraphQL API.
 
+The repair went live at 18:23 UTC. In the first two minutes 21 requests read 7,161 rows, about 340 each, against about 4,800 before. At 1,500 requests a
+day that is about 500,000 rows, a tenth of the limit; that day figure is an estimate until a full day has passed. Cloudflare's mail said that objects
+would answer errors until midnight, but 16 addresses checked at 18:22 all answered 200.
+
 ### The owner's block for Dulles (Dec 25)
 
 - The owner saw most requests come through Dulles (IAD) and asked to ban it. Measured first: about 76,000 of the 121,000 requests there
