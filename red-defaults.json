@@ -1,20 +1,21 @@
 {
-  "at": "2026-12-26T15:32:00.310Z",
+  "at": "2026-12-26T15:59:09.255Z",
   "red": [
     {
-      "repo": "flisk-sh/ship",
+      "repo": "flisk-sh/fleet",
       "branch": "main",
       "private": false,
       "failing": [
-        "Live site https://ship.flisk.si/: needs a new sitemap.xml, and GEL cannot place it by rule (assets run_worker_first takes every path: the Worker would have to serve the file): serve /sitemap.xml with the pages that answer 200 and may be indexed, and name it in robots.txt"
+        "CI passed",
+        "Worker bundle"
       ]
     },
     {
-      "repo": "flisk-sh/trends",
+      "repo": "flisk-sh/cilytics",
       "branch": "main",
       "private": false,
       "failing": [
-        "gel / GEL guards"
+        "Live site https://cilytics.flisk.si/: needs a new sitemap.xml, and GEL cannot place it by rule (no wrangler file at the root): serve /sitemap.xml with the pages that answer 200 and may be indexed, and name it in robots.txt"
       ]
     },
     {
@@ -93,23 +94,6 @@
   ],
   "waiting": [
     {
-      "repo": "flisk-sh/flisk-saas-starter",
-      "branch": "main",
-      "private": false,
-      "failing": [
-        "🚀 Flisk end-to-end smoke test (pinned)"
-      ]
-    },
-    {
-      "repo": "flisk-sh/fleet",
-      "branch": "main",
-      "private": false,
-      "failing": [
-        "CI passed",
-        "Worker bundle"
-      ]
-    },
-    {
       "repo": "flisk-sh/skill-news",
       "branch": "main",
       "private": false,
@@ -130,6 +114,7 @@
       "branch": "main",
       "private": false,
       "failing": [
+        "Release binary tag parity",
         "Live site https://build.flisk.si/: needs a new sitemap.xml, and GEL cannot place it by rule (no wrangler file at the root): serve /sitemap.xml with the pages that answer 200 and may be indexed, and name it in robots.txt",
         "Live site https://mcp.flisk.sh/: needs a new sitemap.xml, and GEL cannot place it by rule (no wrangler file at the root): serve /sitemap.xml with the pages that answer 200 and may be indexed, and name it in robots.txt"
       ]
@@ -156,6 +141,30 @@
       "private": false,
       "failing": [
         "Live site https://voto.flisk.si/: needs a new sitemap.xml, and GEL cannot place it by rule (the repository does not run GEL): serve /sitemap.xml with the pages that answer 200 and may be indexed, and name it in robots.txt"
+      ]
+    },
+    {
+      "repo": "flisk-sh/ship",
+      "branch": "main",
+      "private": false,
+      "failing": [
+        "Live site https://ship.flisk.si/: needs a new sitemap.xml, and GEL cannot place it by rule (assets run_worker_first takes every path: the Worker would have to serve the file): serve /sitemap.xml with the pages that answer 200 and may be indexed, and name it in robots.txt"
+      ]
+    },
+    {
+      "repo": "flisk-sh/trends",
+      "branch": "main",
+      "private": false,
+      "failing": [
+        "gel / GEL guards"
+      ]
+    },
+    {
+      "repo": "flisk-sh/flisk-saas-starter",
+      "branch": "main",
+      "private": false,
+      "failing": [
+        "🚀 Flisk end-to-end smoke test (pinned)"
       ]
     }
   ],
@@ -373,6 +382,7 @@
     "flisk-sh/flisk-cli": {
       "since": "2026-12-26T01:28:40.291Z",
       "failing": [
+        "Release binary tag parity",
         "Live site https://build.flisk.si/: needs a new sitemap.xml, and GEL cannot place it by rule (no wrangler file at the root): serve /sitemap.xml with the pages that answer 200 and may be indexed, and name it in robots.txt",
         "Live site https://mcp.flisk.sh/: needs a new sitemap.xml, and GEL cannot place it by rule (no wrangler file at the root): serve /sitemap.xml with the pages that answer 200 and may be indexed, and name it in robots.txt"
       ]
