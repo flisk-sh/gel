@@ -4,6 +4,7 @@
 // Needs GH_TOKEN with actions: write and issues: write, and GITHUB_REPOSITORY. Kill switch: the repository variable GEL_PAUSE=1.
 import { execFileSync } from "node:child_process";
 import { fileURLToPath } from "node:url";
+import { readCheckRuns } from "../lib/check-runs.mjs";
 import { SETTLE_MS, SINCE } from "../lib/merge-green.mjs";
 import { ghBin } from "../lib/org-pr.mjs";
 import { BEAT, MERGE, TITLE, body, judge, readySince, readyUrls } from "../lib/merge-health.mjs";
@@ -34,7 +35,7 @@ function readyNow() {
     return [{ url, since: readySince({
       createdAt: pr.created_at, settleMs: SETTLE_MS,
       pushedAt: api(`repos/${repo}/commits/${pr.head.sha}`).commit.committer.date,
-      checks: api(`repos/${repo}/commits/${pr.head.sha}/check-runs?per_page=100`).check_runs,
+      checks: readCheckRuns(api, repo, pr.head.sha),
       timeline: JSON.parse(gh(["api", "--paginate", "--slurp", `repos/${repo}/issues/${n}/timeline?per_page=100`])).flat(),
     }) }];
   });

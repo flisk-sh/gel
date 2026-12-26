@@ -3,6 +3,7 @@
 // click merge. Dry run unless --apply. Stays while a pull request's checks run, up to --wait minutes; with --wait-for <repo,repo>
 // only a pull request of those repositories keeps it.
 // The rules are lib/merge-green.mjs. Why a job and not `gh pr merge --auto`: docs/adr/0006. Pin bumps: docs/adr/0014.
+import { readCheckRuns } from "../lib/check-runs.mjs";
 import { verdict, requiredOnly, requiredChecks, newest, backlogStep, capped, readStatuses, retryDue, cannotPass, needsFresh, freshStep, isFixPr, needsPushes, pushesPath, readReplaced, AGENT_AUTHOR, RETRY, ORG_PREFIX, SINCE, BACKLOG, DEPENDABOT } from "../lib/merge-green.mjs";
 import { contributorVerdict, approvals, CONTRIBUTOR_EXCLUDED, CONTRIBUTORS_PER_RUN } from "../lib/merge-contributor.mjs";
 import { orgGh } from "../lib/org-pr.mjs";
@@ -24,7 +25,7 @@ const landed = new Set();
 // backlog pull requests this run merged or updated: url -> repository
 const backlog = new Map();
 const mergedOld = () => JSON.parse(gh("search", "prs", "--owner", org, "--author", author, "--created", `<${SINCE}`, "--merged", "--merged-at", `>=${new Date(Date.now() - 3600_000).toISOString().slice(0, 19)}Z`, "--limit", "50", "--json", "url")).map((p) => p.url);
-const redBase = (repo) => newest(api(`repos/${repo}/commits/${baseOf(repo)}/check-runs?per_page=100`).check_runs).filter((r) => r.conclusion === "failure").map((r) => r.name);
+const redBase = (repo) => newest(readCheckRuns(api, repo, baseOf(repo))).filter((r) => r.conclusion === "failure").map((r) => r.name);
 
 // gh reads GH_TOKEN from the environment, and every call here is synchronous.
 const withToken = (token, run) => {
