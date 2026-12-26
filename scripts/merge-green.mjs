@@ -3,7 +3,7 @@
 // click merge. Dry run unless --apply. Stays while a pull request's checks run, up to --wait minutes; with --wait-for <repo,repo>
 // only a pull request of those repositories keeps it.
 // The rules are lib/merge-green.mjs. Why a job and not `gh pr merge --auto`: docs/adr/0006. Pin bumps: docs/adr/0014.
-import { readCheckRuns } from "../lib/check-runs.mjs";
+import { readCheckRuns, readWorkflowRuns } from "../lib/check-runs.mjs";
 import { verdict, requiredOnly, requiredChecks, newest, backlogStep, capped, readStatuses, retryDue, cannotPass, needsFresh, freshStep, isFixPr, needsPushes, pushesPath, readReplaced, AGENT_AUTHOR, RETRY, ORG_PREFIX, SINCE, BACKLOG, DEPENDABOT } from "../lib/merge-green.mjs";
 import { contributorVerdict, approvals, CONTRIBUTOR_EXCLUDED, CONTRIBUTORS_PER_RUN } from "../lib/merge-contributor.mjs";
 import { orgGh } from "../lib/org-pr.mjs";
@@ -95,7 +95,7 @@ async function pass() {
       if (fix) {
         v = capped(v, { bot: fix, repo, bumped: landed, max: MAX_BUMPS, what: "autofix merge" });
         // a job that waits on another has no check yet: the pull request looks green while its workflow still runs (gel#303)
-        if (v.verdict === "merge" && api(`repos/${repo}/actions/runs?head_sha=${pr.headRefOid}&per_page=100`).workflow_runs.some((r) => r.status !== "completed")) v = { verdict: "wait", why: "a workflow is still running" };
+        if (v.verdict === "merge" && readWorkflowRuns(api, repo, pr.headRefOid).some((r) => r.status !== "completed")) v = { verdict: "wait", why: "a workflow is still running" };
       }
       console.log(`${v.verdict.padEnd(5)} ${url} ${v.why}`);
       if (old && v.verdict !== "hold") backlog.set(url, repo);
@@ -159,7 +159,7 @@ async function judgeFork(name, number) {
       pr, repo: name, base, reviews, permissions, statuses,
       files: all(`repos/${repo}/pulls/${number}/files?per_page=100`),
       timeline: all(`repos/${repo}/issues/${number}/timeline?per_page=100`),
-      workflows: api(`repos/${repo}/actions/runs?head_sha=${head}&per_page=100`),
+      workflows: api(`repos/${repo}/actions/runs?head_sha=${head}&per_page=100`), // NOSONAR contributorVerdict skips when total_count is higher
       runs: await withoutImpossible(repo, checks.check_runs),
       required: requiredChecks(() => api(`repos/${repo}/rules/branches/${base}`)),
     }),

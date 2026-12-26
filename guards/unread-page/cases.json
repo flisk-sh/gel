@@ -1,0 +1,46 @@
+[
+ {
+  "name": "checks and suites of a merge (flisk-sh/gel#679)",
+  "label": "bad",
+  "files": {
+   "ledger/merges.mjs": "export async function one(github, at) {\n  const [checks, suites] = await Promise.all([github(\"GET\", `${at}/check-runs?filter=all&per_page=100`), github(\"GET\", `${at}/check-suites?per_page=100`)]);\n  return checks.check_runs.filter((r) => r.conclusion === \"failure\");\n}\n"
+  }
+ },
+ {
+  "name": "is anything still running",
+  "label": "bad",
+  "files": {
+   "scripts/a.ts": "const busy = api(`repos/${repo}/actions/runs?head_sha=${sha}&per_page=100`).workflow_runs.some((r) => r.status !== 'completed');\n"
+  }
+ },
+ {
+  "name": "every page in a loop",
+  "label": "good",
+  "files": {
+   "lib/a.mjs": "for (let page = 1; ; page++) {\n  const got = api(`repos/${repo}/commits/${ref}/check-runs?per_page=100&page=${page}`);\n  runs.push(...got.check_runs);\n  if (!got.check_runs.length) break;\n}\n"
+  }
+ },
+ {
+  "name": "the count is compared, or gh reads all pages",
+  "label": "good",
+  "files": {
+   "lib/b.mjs": "const checks = api(`repos/${repo}/commits/${head}/check-runs?per_page=100`);\nif (checks.total_count > checks.check_runs.length) throw new Error(\"more than 100\");\n",
+   "lib/c.mjs": "const out = gh([\"api\", \"--paginate\", \"--slurp\", `repos/${repo}/commits/${head}/check-runs?per_page=100`]);\n"
+  }
+ },
+ {
+  "name": "one check by name, the newest few, and the history of a repository",
+  "label": "good",
+  "files": {
+   "lib/d.mjs": "const one = api(`repos/${repo}/commits/${sha}/check-runs?check_name=ci&per_page=100`);\nconst last = api(`repos/${repo}/commits/${sha}/check-runs?per_page=5`);\nconst history = api(`repos/${repo}/actions/runs?status=failure&per_page=100`);\n"
+  }
+ },
+ {
+  "name": "a comment, a test and a marked line",
+  "label": "good",
+  "files": {
+   "lib/e.mjs": "// GET /repos/o/r/commits/c/check-runs?per_page=100 answers with total\nexport const x = 1;\n\n\n\n\n\n\n\n\n\n\nconst seen = api(`repos/${repo}/commits/${sha}/check-runs?per_page=100`); // NOSONAR the caller checks the count\n",
+   "tests/a.test.mjs": "const fake = { \"repos/o/n/commits/c1/check-runs?per_page=100\": { check_runs: [] } };\n"
+  }
+ }
+]

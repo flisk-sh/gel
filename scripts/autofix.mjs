@@ -28,7 +28,7 @@ import { keepProvenInstalls } from "../lib/docker-install.mjs";
 import { alertRepos } from "../lib/alert-repos.mjs";
 import { reposWithoutLogs } from "../lib/fix-worker-logs.mjs";
 import { FIXERS, FIXER_NAMES, ALERT_RULES, isFixer, mcpNotSelfMerging, waitsOn } from "../lib/fixers.mjs";
-import { readCheckRuns } from "../lib/check-runs.mjs";
+import { readCheckRuns, readWorkflowRuns } from "../lib/check-runs.mjs";
 import { CO_AUTHOR } from "../lib/credit.mjs";
 
 // a file in the cloned repo as JSON, or null when it is missing or not JSON
@@ -177,7 +177,7 @@ const mergeGreen = (url) => {
 };
 const repoOf = (url) => new URL(url).pathname.split("/").slice(1, 3).join("/");
 const runsGoing = (url, sha) => {
-  return (JSON.parse(sh("gh", ["api", `repos/${repoOf(url)}/actions/runs?head_sha=${sha}&per_page=100`])).workflow_runs ?? []).some((r) => r.status !== "completed");
+  return readWorkflowRuns((path) => JSON.parse(sh("gh", ["api", path])), repoOf(url), sha).some((r) => r.status !== "completed");
 };
 const mergeWhenGreen = (url) => {
   try {

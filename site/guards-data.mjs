@@ -60,6 +60,7 @@ export const GROUPS = [
     ["vite-client-types", "bug", "Vite TypeScript apps with no vite/client types"],
     ["file-url-path", "bug", "File paths that break in a folder with a space"],
     ["path-outside", "bug", "Path checks that refuse names like ..assets"],
+    ["unread-page", "eye", "Check lists read only one page long"],
     ["sonar-patterns", "bug", "Bash tests and regexes that SonarCloud flags"],
     ["workflow-job-permissions", "lock", "Write scopes granted to the whole workflow"],
     ["os-command-path", "term", "Commands that PATH picks, by bare name"],
