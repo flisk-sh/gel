@@ -25,6 +25,7 @@
     "workflow-pipe-to-shell": "report",
     "vite-client-types": "report",
     "file-url-path": "report",
+    "path-outside": "report",
     "curl-https-only": "report",
     "log-injection": "report",
     "os-command-path": "report",

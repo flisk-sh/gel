@@ -59,6 +59,7 @@ export const GROUPS = [
     ["workflow-pipe-to-shell", "lock", "curl piped into a shell in a workflow"],
     ["vite-client-types", "bug", "Vite TypeScript apps with no vite/client types"],
     ["file-url-path", "bug", "File paths that break in a folder with a space"],
+    ["path-outside", "bug", "Path checks that refuse names like ..assets"],
     ["sonar-patterns", "bug", "Bash tests and regexes that SonarCloud flags"],
     ["workflow-job-permissions", "lock", "Write scopes granted to the whole workflow"],
     ["os-command-path", "term", "Commands that PATH picks, by bare name"],
