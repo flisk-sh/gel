@@ -1,5 +1,5 @@
 {
-  "at": "2026-12-26T14:29:15.092Z",
+  "at": "2026-12-26T14:36:39.541Z",
   "days": 7,
   "batch": {
     "prs": 864,
@@ -796,9 +796,9 @@
       "file": "ci-trim.yml",
       "kind": "change",
       "does": "fallback of the batch: CI cuts",
-      "last": "2026-12-26T08:24:08Z",
-      "lastGood": "2026-12-26T08:24:08Z",
-      "url": "https://github.com/flisk-sh/gel/actions/runs/51921394570",
+      "last": "2026-12-26T14:26:49Z",
+      "lastGood": "2026-12-26T14:26:49Z",
+      "url": "https://github.com/flisk-sh/gel/actions/runs/51961058627",
       "state": "works"
     },
     {
@@ -931,9 +931,9 @@
       "file": "fix-report.yml",
       "kind": "watch",
       "does": "writes this page and the fixers' numbers",
-      "last": "2026-12-26T08:24:16Z",
-      "lastGood": "2026-12-26T08:24:16Z",
-      "url": "https://github.com/flisk-sh/gel/actions/runs/51921408992",
+      "last": "2026-12-26T14:28:47Z",
+      "lastGood": "2026-12-26T14:28:47Z",
+      "url": "https://github.com/flisk-sh/gel/actions/runs/51961272553",
       "state": "works"
     },
     {
@@ -949,9 +949,9 @@
       "file": "ledger.yml",
       "kind": "watch",
       "does": "tells the ledger what runs, and carries out its repairs",
-      "last": "2026-12-26T14:28:26Z",
-      "lastGood": "2026-12-26T14:28:26Z",
-      "url": "https://github.com/flisk-sh/gel/actions/runs/51961236585",
+      "last": "2026-12-26T14:30:04Z",
+      "lastGood": "2026-12-26T14:30:04Z",
+      "url": "https://github.com/flisk-sh/gel/actions/runs/51961412019",
       "state": "works"
     },
     {
@@ -1030,9 +1030,9 @@
       "file": "red-defaults.yml",
       "kind": "watch",
       "does": "lists repositories whose main is red",
-      "last": "2026-12-26T13:27:28Z",
-      "lastGood": "2026-12-26T13:27:28Z",
-      "url": "https://github.com/flisk-sh/gel/actions/runs/51954329830",
+      "last": "2026-12-26T14:28:58Z",
+      "lastGood": "2026-12-26T14:28:58Z",
+      "url": "https://github.com/flisk-sh/gel/actions/runs/51961293325",
       "state": "works"
     },
     {
