@@ -35,6 +35,7 @@ test("a name is added to the import that is there, else in the style of the last
   assert.equal(add('import { join } from "path";\nx();\n'), 'import { join, sep } from "path";\nx();\n');
   assert.equal(add('import p, {\n  join,\n  dirname,\n} from "node:path";\n'), 'import p, {\n  join,\n  dirname,\n  sep,\n} from "node:path";\n');
   assert.equal(add("import fs from 'node:fs'\nx()\n"), "import fs from 'node:fs'\nimport { sep } from 'node:path'\nx()\n");
+  assert.equal(add('import a from "./a.json" with { type: "json" };\n'), 'import a from "./a.json" with { type: "json" };\nimport { sep } from "node:path";\n');
   assert.equal(add('import { sep } from "node:path";\n'), 'import { sep } from "node:path";\n');
   assert.equal(add('import fs from "fs";\nconst sep = ",";\n'), null);
   assert.equal(add("const a = 1;\n"), null);

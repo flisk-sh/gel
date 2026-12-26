@@ -39,6 +39,8 @@ test("an import below the code it serves, and a name already imported, are fine"
 test("what it cannot prove is left as written", () => {
   for (const [t, why] of [
     ['import fs from "fs";\nconst a = new URL("x", import.meta.url).pathname.slice(1);\n', /goes on to change/],
+    ['import fs from "fs";\nconst a = (name) => new URL(name, import.meta.url).pathname;\n', /from a variable/],
+    ['import fs from "fs";\nconst a = `file://${new URL("x", import.meta.url).pathname}`;\n', /other URLs/],
     ['import fs from "fs";\nconst fileURLToPath = (u) => u;\nconst a = new URL("x", import.meta.url).pathname;\n', /something else/],
     ['import fs from "fs";\nconst a = new URL(new URL("x", import.meta.url).pathname, import.meta.url).pathname;\n', /inside another/],
   ]) {

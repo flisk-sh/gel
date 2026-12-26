@@ -11,7 +11,7 @@ export const name = "file-url-path";
 
 const NODE = /^node:|^(?:assert|child_process|crypto|fs|fs\/promises|http|https|module|net|os|path|process|readline|stream|url|util|worker_threads)$/;
 
-/** Pure: each `new URL(..., import.meta.url).pathname` in Node code, as [{ at, end, close, line, chained }]. */
+/** Pure: each `new URL(..., import.meta.url).pathname` in Node code, as [{ at, end, close, line, chained, relative, beside }]. */
 export function pathnames(text) {
   if (!/import\.meta\.url/.test(text) || !/\.\s*pathname\b/.test(text)) return [];
   const code = codeOnly(text), out = [];
@@ -27,9 +27,18 @@ export function pathnames(text) {
     // decoded by hand: the space comes out right
     if (/(?<![\w$.])decodeURI(?:Component)?\s*\(\s*$/.test(code.slice(0, m.index))) continue;
     if (/^\s*=(?!=)/.test(code.slice(end))) continue;
-    out.push({ at: m.index, end, close, line: lineAt(text, m.index), chained: /^\s*(?:\?\.|[.[])/.test(code.slice(end)) });
+    // a request's address is not a file
+    if (/^\s*(?:req|request)\s*\.\s*url\b/.test(first)) continue;
+    out.push({ at: m.index, end, close, line: lineAt(text, m.index), chained: /^\s*(?:\?\.|[.[])/.test(code.slice(end)), relative: /^\s*(?:import\.meta\.url|["'`][^$%"'`][^%]*)\s*(?:,|$)/.test(first) });
   }
-  return out;
+  // the rest of its line works with URLs as well: there the escaped form can be the right one
+  for (const h of out) {
+    const from = text.lastIndexOf("\n", h.at) + 1, to = (text.indexOf("\n", h.end) + 1 || text.length + 1) - 1;
+    const rest = out.reduceRight((t, x) => (x.at >= from && x.end <= to ? t.slice(0, x.at - from) + t.slice(x.end - from) : t), text.slice(from, to));
+    h.beside = /\.\s*pathname\b|file:|pathToFileURL/.test(rest);
+    h.compared = h.beside && /[!=]==?/.test(rest);
+  }
+  return out.filter((h) => !h.compared);
 }
 
 export function hitsFor(file, text) {

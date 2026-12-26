@@ -18,7 +18,8 @@ Eight of the eleven places are tests, and so was the reviewed line.
   A fixture in a string is never a finding, and this fixer may therefore edit tests.
 - The fixer writes `fileURLToPath(new URL(...))` and the import. Where the old code worked, both give the same string, so its pull
   requests merge themselves on green checks (ADR 0002).
-- It leaves a `.pathname` with more code after it: that code repairs the URL path by hand and may do something else with a real one.
+- It leaves a `.pathname` with more code after it (that code repairs the URL path by hand and may do something else with a real one),
+  an address that comes from a variable, and a line that works with other URLs, where the escaped form can be the right one.
 
 ## Alternatives
 
