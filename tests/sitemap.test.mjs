@@ -212,3 +212,9 @@ test("the every-site producer writes both lists: a new site at once, a few pages
   const api = (path) => (path.includes("/blobs/abc") ? { content: Buffer.from(text).toString("base64") } : { content: "", sha: "abc" });
   assert.deepEqual(everySite.setup({ api, org: "o" }), [[G]]);
 });
+
+test("a text file with one address a line is a sitemap too, as badges.flisk.si has", () => {
+  assert.deepEqual(locsOf(`${S}\n${S}a\n`), [S, `${S}a`]);
+  assert.deepEqual(judgeText("a.flisk.si", `${S}\n${S}a\n`), []);
+  assert.match(judgeText("a.flisk.si", `${S}\nhello`)[0], /not a sitemap/);
+});
