@@ -990,6 +990,17 @@
   "ok": true
  },
  {
+  "guard": "security-txt-expiry",
+  "cases": 5,
+  "good": 3,
+  "bad": 2,
+  "recall": 1,
+  "precision": 1,
+  "falseBlocks": 0,
+  "wrong": [],
+  "ok": true
+ },
+ {
   "guard": "shared-files",
   "cases": 5,
   "good": 2,
