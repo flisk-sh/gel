@@ -65,7 +65,7 @@ Three people or more went from `path` to the help page `what`.
 
 ### nothing_stored
 
-Analytics answers, but no visit, click or event was stored on any of our sites for more than 18 hours ([ADR 0070](adr/0070-gel-notices-when-analytics-stores-nothing.md)). `last` is the hour of
+Analytics answers, but no visit, click or event was stored on any of our sites for much longer than the quiet times of the week before, 10 to 18 hours ([ADR 0070](adr/0070-gel-notices-when-analytics-stores-nothing.md)). `last` is the hour of
 the last one, or `null` when there was none for 7 days. Every visit is lost until this is fixed, so do it before the other issues. There is no button to find: skip the first section.
 
 1. Ask `https://analytics.flisk.si/api/issues` once. If `lastStored` is newer than `last` in the entry, it works again: change nothing, verdict `works`.

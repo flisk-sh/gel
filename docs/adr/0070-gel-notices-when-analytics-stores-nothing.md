@@ -11,20 +11,26 @@ A status code says that a service answers, not that it does its work. The sign h
 
 ## Decision
 
-1. **Analytics says when it last stored something.** `GET /api/issues` has `lastStored`: the hour of the newest visit, click or event over all of Flisk's own sites together, with no site, page or person
-   ([analytics ADR 0012](https://github.com/flisk-sh/analytics/blob/main/docs/adr/0012-issues-are-shown-first-and-go-to-gel.md)). It comes from the query that was made anyway.
+1. **Analytics says when it last stored something.** `GET /api/issues` has `lastStored`: the hour of the newest visit, click or event over all of Flisk's own sites together, with no site, page or person, and `quietHours`,
+   the longest time between two of them in the last 7 days
+   ([analytics ADR 0012](https://github.com/flisk-sh/analytics/blob/main/docs/adr/0012-issues-are-shown-first-and-go-to-gel.md)). Both come from the query that was made anyway.
 2. **The hourly `Red default branches` run reads it** in the answer it already asks for. No new job and no new request.
-3. **More than 18 hours is an alarm.** We counted page views by the hour on all 46 sites that had any, from November 26 to December 26, 2026 (UTC):
+3. **It is an alarm after twice the longest quiet time of the 7 days before, plus 2 hours, but at least 10 and at most 18 hours.** The 2 hours are how far `lastStored` can be behind: it is kept for one
+   hour and gives only the hour. We counted page views by the hour on all 46 sites that had any, from November 26 to December 26, 2026 (UTC). These are all the times when 5 hours or more
+   lay between two hours with a view:
 
-   | Hours in a row with no page view | When |
-   | --- | --- |
-   | 14 | December 2, 15:00 to December 3, 05:00 |
-   | 13 | December 12, 21:00 to December 13, 10:00, a Saturday night |
-   | 6 | December 12, 04:00 to 10:00 |
-   | 4 or fewer | all others |
+   | Last view | Hours to the next | Longest in the 7 days before | Alarm after | Result |
+   | --- | --- | --- | --- | --- |
+   | November 27, 06:00 | 5 | 3 | 10 | none |
+   | November 28, 03:00 | 5 | 5 | 12 | none |
+   | December 2, 14:00 | 15 | 5 | 12 | alarm |
+   | December 10, 23:00 | 5 | 4 | 10 | none |
+   | December 12, 03:00 | 7 | 5 | 12 | none |
+   | December 12, 20:00, a Saturday night in a week with few visitors | 14 | 7 | 16 | none |
+   | December 16, 01:00 | 5 | 14 | 18 | none |
+   | December 26, 00:00, the fault above | not over when we counted | 4 | 10 | alarm |
 
-   The first may have been a fault: it began suddenly on a busy afternoon, and we found no cause. We cannot tell, so it counts as quiet. 14 empty hours can be almost 16 between two visits, and
-   `lastStored` can be two hours behind (it is kept for one hour and gives only the hour). In the worst case of the month it would have been 17 hours old.
+   December 2 may have been a fault too: it began suddenly on a busy afternoon. We found no cause. If it was none, it is the one false alarm of the month, and it costs one look.
 4. **It is an entry of `visitor-issues.json`,** the first one: kind `nothing_stored`, repository flisk-sh/analytics. The cloud task that fixes visitor issues follows
    [docs/visitor-issues.md](../visitor-issues.md), so a section there teaches it what to do, and its instructions do not change.
 5. **A fix or a look rests it for 6 hours,** not until "a visitor meets it again": in a silence nobody does. Each silence has an id of its own.
@@ -33,8 +39,8 @@ A status code says that a service answers, not that it does its work. The sign h
 ## Alternatives
 
 - **A line in `red-defaults.json`, as the site watch adds.** Rejected: the cloud task skips a repository when none of its checks is red, and here all are green.
-- **12 hours.** Rejected: it would have raised a false alarm twice in the month.
-- **Compare with the usual number of visits at this hour.** It would see a silence in the daytime within a few hours. Rejected for now: the month had hours with 20 page views and whole days with 10, so there is no
+- **One fixed number.** Rejected: to keep still on December 12 it has to be 16 hours or more, and the fault of December 26 was found by chance after 11.
+- **Compare with the usual number of visits at this hour.** It would see a silence in the daytime within a few hours. Rejected for now: the month had hours with 20 page views and whole days with 12, so there is no
   usual number yet, and the public answer would have to say how busy we are.
 - **Send a test visit every hour and look for it.** The fastest and surest. Rejected for now: it costs a request and a read each time, and needs a site of its own so that it counts nowhere. It is the next
   step if a silence is found too late again.
@@ -42,7 +48,7 @@ A status code says that a service answers, not that it does its work. The sign h
 
 ## Consequences
 
-- **It is slow.** The fault of December 26 would have been on the list at 19:50 UTC, later than the person who found it. It sets a limit for a silence that nobody notices.
-- Since December 13 no quiet time was longer than 4 hours. If that holds for a month, lower `SILENT_HOURS`; the test with the quiet nights says what must stay silent.
+- The fault of December 26 would have been on the list at 11:50 UTC, about when it was found by chance. It sets a limit for a silence that nobody notices, and it is not fast.
+- After an outage the limit is up to 18 hours for 7 days, because the outage itself was the longest quiet time.
 - From the list to a fix it takes up to 6 hours more, and longer when the cloud task cannot run.
 - It sees a stop of everything. One site that stops while others go on is not seen.
