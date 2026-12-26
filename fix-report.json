@@ -1,5 +1,5 @@
 {
-  "at": "2026-12-26T07:51:55.542Z",
+  "at": "2026-12-26T08:24:28.657Z",
   "days": 30,
   "fixers": [
     {
@@ -259,9 +259,9 @@
       "repos": 2,
       "findings": 8,
       "change": null,
-      "proposed": 0,
+      "proposed": 2,
       "merged": 0,
-      "open": 0,
+      "open": 2,
       "turnedDown": 0,
       "reverted": 0,
       "stuck": 0
@@ -271,9 +271,9 @@
       "repos": 2,
       "findings": 9,
       "change": null,
-      "proposed": 0,
+      "proposed": 2,
       "merged": 0,
-      "open": 0,
+      "open": 2,
       "turnedDown": 0,
       "reverted": 0,
       "stuck": 0
@@ -307,9 +307,9 @@
       "repos": 1,
       "findings": 2,
       "change": null,
-      "proposed": 0,
+      "proposed": 1,
       "merged": 0,
-      "open": 0,
+      "open": 1,
       "turnedDown": 0,
       "reverted": 0,
       "stuck": 0
