@@ -34,6 +34,8 @@ The same page opened again within three seconds of the press.
   goes to the part where the person can start (`#install`).
 - A link to `/` or to `#something` that is not on this page. Point it to the page or part it promises.
 - A form or button without its script: the script failed to load, or runs after the press. Make it work without the script, or wait for it.
+- A button that works only after something else has loaded, for example a demo in a frame. The press is lost, and the person opens the page again. Keep the press and do it
+  when the other part is ready.
 - A page that sends the person back, because they are not signed in or something is missing. Say what is missing instead.
 
 ### pressed_again
@@ -47,9 +49,10 @@ Three presses or more within two minutes on one page.
 
 ### page_again
 
-Two people or more opened one page four times or more within 15 minutes.
+Three people or more opened one page four times or more within 15 minutes.
 
 - Read the page as somebody who has to do what it is about. What do they need next, and is it there, near the top, as a link or a command to copy?
+- One address for many things, such as `/watch?src=...`: analytics does not see the part after `?`, so five films look like one page. Put it in the path.
 - A list or a search result that people come back to is no fault: verdict `works`.
 - Change something only when you can name what is missing. Add the missing link or command. Otherwise the verdict is `unclear`.
 
