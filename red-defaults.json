@@ -1,6 +1,14 @@
 {
-  "at": "2026-12-26T19:24:49.041Z",
+  "at": "2026-12-26T20:27:40.446Z",
   "red": [
+    {
+      "repo": "flisk-sh/flisk-saas-starter",
+      "branch": "main",
+      "private": false,
+      "failing": [
+        "🚀 Flisk end-to-end smoke test (pinned)"
+      ]
+    },
     {
       "repo": "flisk-sh/gel",
       "branch": "main",
@@ -8,14 +16,6 @@
       "failing": [
         "tell",
         "deploy / Deploy"
-      ]
-    },
-    {
-      "repo": "flisk-sh/sdd",
-      "branch": "main",
-      "private": false,
-      "failing": [
-        "smoke-install (macos-latest) (cancelled)"
       ]
     },
     {
@@ -135,24 +135,7 @@
       ]
     }
   ],
-  "waiting": [
-    {
-      "repo": "flisk-sh/flisk-saas-starter",
-      "branch": "main",
-      "private": false,
-      "failing": [
-        "🚀 Flisk end-to-end smoke test (pinned)"
-      ]
-    },
-    {
-      "repo": "flisk-sh/run-my-agents",
-      "branch": "main",
-      "private": false,
-      "failing": [
-        "Mac app (cancelled)"
-      ]
-    }
-  ],
+  "waiting": [],
   "blocked": [],
   "sonar": [],
   "history": {
@@ -232,7 +215,9 @@
       "since": "2026-12-26T18:23:22.978Z",
       "failing": [
         "Mac app (cancelled)"
-      ]
+      ],
+      "fixedAt": "2026-12-26T20:27:40.446Z",
+      "pr": "https://github.com/flisk-sh/run-my-agents/pull/553"
     },
     "flisk-sh/host": {
       "since": "2026-12-20T22:15:43.582Z",
@@ -540,7 +525,9 @@
       "since": "2026-12-26T13:29:32.474Z",
       "failing": [
         "smoke-install (macos-latest) (cancelled)"
-      ]
+      ],
+      "fixedAt": "2026-12-26T20:27:40.446Z",
+      "pr": "https://github.com/flisk-sh/sdd/pull/14"
     },
     "flisk-sh/flisk-docker-compose-example": {
       "since": "2026-12-24T00:22:43.930Z",
@@ -562,7 +549,9 @@
       "since": "2026-12-26T01:28:40.291Z",
       "failing": [
         "Live site https://skills.flisk.si/: needs a new sitemap.xml, and GEL cannot place it by rule (no wrangler file at the root): serve /sitemap.xml with the pages that answer 200 and may be indexed, and name it in robots.txt"
-      ]
+      ],
+      "fixedAt": "2026-12-26T20:27:40.446Z",
+      "pr": "https://github.com/flisk-sh/skill-news/pull/43"
     },
     "flisk-sh/flisk.si": {
       "since": "2026-12-26T01:28:40.291Z",
@@ -668,7 +657,9 @@
       "since": "2026-12-26T01:28:40.291Z",
       "failing": [
         "Live site https://cilytics.flisk.si/: needs a new sitemap.xml, and GEL cannot place it by rule (no wrangler file at the root): serve /sitemap.xml with the pages that answer 200 and may be indexed, and name it in robots.txt"
-      ]
+      ],
+      "fixedAt": "2026-12-26T20:27:40.446Z",
+      "pr": "https://github.com/flisk-sh/cilytics/pull/105"
     },
     "flisk-sh/trends": {
       "since": "2026-12-26T01:28:40.291Z",
