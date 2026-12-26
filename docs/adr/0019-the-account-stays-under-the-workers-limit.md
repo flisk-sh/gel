@@ -263,6 +263,14 @@ Five of them answer from files since 14:12 UTC the same day, like citable and se
   test runners loading files of flisk.si, which run no Worker.
 - A one-minute burst of 395 runs at 15:54 UTC was `curl` from Anthropic's network: a cloud agent session, not a scan.
 
+### An AI crawler that runs the page script (Dec 26)
+
+- ExaSearchBot made about 5,000 of the Worker requests between 12:00 and 17:34 UTC, nearly all in the hour from 14:00, when it read
+  trends.flisk.si. The account was at 35,709 at 17:34 UTC.
+- It runs the page like a browser, so one page of a static site still cost two requests: `/api/me` on Trends and `/e` on Analytics.
+- It names itself, so both zones block it by name, except `/robots.txt`. The price: Exa's search no longer finds our pages.
+  The rules before it are in the dashboard's localStorage key `flisk-waf-backup-1226b`.
+
 ### The first day with every gate (Dec 26, until 12:06 UTC)
 
 - 20,009 requests in the first twelve hours. Dec 25 closed at 115,549.
