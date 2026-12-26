@@ -182,6 +182,10 @@ The owner does not click through settings for this. Each need was checked agains
   before it ran. The exception is a run that a job started with its own token, and that is how the heartbeat starts everything. The first two hours in
   report mode showed it: the ledger called two healthy jobs late. So each beat starts `ledger.yml` as well, and that job always reports what GitHub shows
   now, before it takes commands. A deadline that passes without news therefore leads to a look first, and to a repair only if the look confirms it.
+- **At most one `ledger.yml` run waits for each kind of event** (since 26 December 2026). Each run used to wait for a machine of its own, and when
+  machines were short 34 of them stood in line in front of deploys and required checks. A newer run now takes the place of the one in line, which is safe
+  because each run reports what GitHub shows now. The price: when the run for a finished merge job is replaced, its pull requests are read at the next beat,
+  and the count of missed events on the status page can rise when machines are short.
 - **The token for one hour** is enough because a missed beat is noticed after 25 minutes, while the last token still works. The app's own key never
   leaves GitHub. The price: this token may write to branches in gel, because the app has no narrower right that can start a job. `main` stays protected.
 - **An organisation webhook** would be faster for other repositories. It needs a right the app does not have, so it waits until the slower way proves too slow.

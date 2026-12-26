@@ -25,10 +25,10 @@ test("a look rests the issue until it is seen again, and only a known verdict co
   assert.deepEqual(statusOf({ ...issue, last: "2026-12-25T11:00:00Z" }, [], look), { status: "waiting" });
   assert.deepEqual(statusOf(issue, [], { ...look, verdict: "<b>hi</b>" }), { status: "waiting" });
 });
-test("a slip is not an issue, and a weak kind needs more people", () => {
+test("a button counts from the first press on, and a weak kind needs three people", () => {
   const n = (over) => list([{ ...issue, ...over }]).issues.length;
-  assert.deepEqual([n({ times: 1 }), n({ times: 2, people: 2 }), n({ code: "failed", times: 1 })], [0, 1, 1]);
-  assert.deepEqual([n({ code: "page_again", what: "" }), n({ code: "page_again", what: "", people: 2 })], [0, 1]);
+  assert.deepEqual([n({ times: 1 }), n({ code: "pressed_again", times: 1 }), n({ code: "failed", times: 1 })], [1, 1, 1]);
+  assert.deepEqual([n({ code: "page_again", what: "", people: 2 }), n({ code: "page_again", what: "", people: 3 })], [0, 1]);
   assert.deepEqual([n({ code: "looked_for_help", what: "/docs/faq/", people: 2 }), n({ code: "looked_for_help", what: "/docs/faq/", people: 3 })], [0, 1]);
 });
 test("nothing but the fixed shapes gets through, so a visitor cannot write to an agent", () => {
