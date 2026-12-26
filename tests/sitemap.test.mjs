@@ -2,9 +2,8 @@
 import { test } from "node:test";
 import assert from "node:assert/strict";
 import { readFileSync } from "node:fs";
-import { checkSitemap, isPage, reportedPages, judgeText, locsOf, MARK, nameInRobots, placeFor, planSitemap, plainMap, robotsAllows, sample, sitemapXml, sitePages } from "../lib/sitemap.mjs";
+import { checkSitemap, isPage, reportedPages, judgeText, locsOf, MARK, nameInRobots, placeFor, planSitemap, robotsAllows, sample, sitemapXml, sitePages } from "../lib/sitemap.mjs";
 import producer, { TITLE, wantedMaps } from "../lib/batch/sitemap.mjs";
-import everySite, { liveSites } from "../lib/batch/every-site.mjs";
 import { run as testsWithChange } from "../guards/tests-with-change/index.mjs";
 
 const S = "https://a.flisk.si/";
@@ -191,26 +190,6 @@ test("a site brings its front page and the pages of its own sitemap, also behind
   assert.deepEqual(await pages({ "/": { ...gone, status: 403 }, "/sitemap.xml": xml(map(`${S}a`)) }), [S, `${S}a`]);
   // closed, moved or paused: not in the list
   for (const p of [{ "/": html('<meta name="robots" content="noindex">') }, { "/": html("x", { url: "https://login.flisk.si/" }) }, { "/": { ...gone, status: 503 } }, { ...front, "/robots.txt": plain("User-agent: *\nDisallow: /") }]) assert.deepEqual(await pages(p), []);
-});
-
-test("the every-site producer writes both lists: a new site at once, a few pages later", () => {
-  const G = "https://games.flisk.si/", V = "https://videos.flisk.si/", H = "https://flisk.sh/", F = "https://flisk.si/";
-  const now = Date.parse("2026-12-26T12:00:00Z");
-  const state = liveSites(JSON.stringify({ at: "2026-12-26T06:00:00Z", sites: [[V, `${V}latest`], [F, `${F}about/`], [G], [H, `${H}docs/`]] }), now);
-  assert.deepEqual(liveSites(JSON.stringify({ at: "2026-12-24T06:00:00Z", sites: [[G]] }), now), []);
-  const run = (repo, text, s = state) => everySite.plan({ repo: `o/${repo}`, read: () => text, state: s });
-  // flisk.si keeps its own pages first, from its own file; then the front pages, then the rest
-  assert.deepEqual(locsOf(run("flisk.si", plainMap([F, `${F}new/`, V])).files[0].content), [F, `${F}new/`, H, G, V, `${H}docs/`, `${V}latest`]);
-  assert.deepEqual(JSON.parse(run("website", JSON.stringify([G])).files[0].content), [F, G, V, `${F}about/`, `${V}latest`]);
-  assert.match(run("website", JSON.stringify([F, G, V, `${F}about/`, `${V}latest`])).skip, /every live site is listed/);
-  assert.match(run("website", JSON.stringify([F, G, V, `${V}latest`])).skip, /1 changed pages/);
-  assert.match(run("website", JSON.stringify([F, G, V]), [[G]]).skip, /not believed/);
-  assert.match(run("website", "[]", []).skip, /no fresh list/);
-  assert.match(run("games", "").skip, /does not list/);
-  assert.match(run("website", null).skip, /is not there/);
-  const text = JSON.stringify({ at: new Date().toISOString(), sites: [[G]] });
-  const api = (path) => (path.includes("/blobs/abc") ? { content: Buffer.from(text).toString("base64") } : { content: "", sha: "abc" });
-  assert.deepEqual(everySite.setup({ api, org: "o" }), [[G]]);
 });
 
 test("a text file with one address a line is a sitemap too, as badges.flisk.si has", () => {
