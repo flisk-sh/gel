@@ -1,7 +1,11 @@
 // On 2026-12-23 fourteen cloud tasks were gone and nobody knew since when (docs/adr/0040).
 import { test } from "node:test";
 import assert from "node:assert/strict";
-import { readFileSync } from "node:fs";
+import { execFileSync } from "node:child_process";
+import { chmodSync, mkdtempSync, readFileSync, rmSync, writeFileSync } from "node:fs";
+import { tmpdir } from "node:os";
+import { join } from "node:path";
+import { fileURLToPath } from "node:url";
 import { TASKS, issueTitle, lastRunOf, stopped, watchTasks } from "../lib/cloud-tasks.mjs";
 import { sections } from "../lib/needs-you.mjs";
 
@@ -49,4 +53,22 @@ test("no file is never reported, and an error of GitHub is not a stop", () => {
 test("the schedule watchdog looks at the tasks also when a step before it failed", () => {
   const yml = readFileSync(new URL("../.github/workflows/schedule-watchdog.yml", import.meta.url), "utf8");
   assert.match(yml.split("  merge-job:")[1], /issues: write[\s\S]*cloud task missed its runs\n {8}if: always\(\)[\s\S]*node scripts\/cloud-tasks\.mjs \$APPLY/);
+});
+
+test("it writes with the workflow's own token, which may not ask who is signed in (main, Dec 26)", () => {
+  const dir = mkdtempSync(join(tmpdir(), "cloud-tasks-"));
+  try {
+    const bin = join(dir, "gh");
+    writeFileSync(bin, `#!${process.execPath}
+const a = process.argv.slice(2);
+if (a[0] === "api" && a[1] === "user") { console.error("gh: Resource not accessible by integration (HTTP 403)"); process.exit(1); }
+if (a[0] === "api" && a[1].includes("sha=cloud-tasks")) console.log(JSON.stringify([{ commit: { committer: { date: new Date().toISOString() } } }]));
+else console.log("[]");
+`);
+    chmodSync(bin, 0o755);
+    const script = fileURLToPath(new URL("../scripts/cloud-tasks.mjs", import.meta.url));
+    const out = execFileSync(process.execPath, [script, "--apply"], { encoding: "utf8", stdio: ["ignore", "pipe", "pipe"], env: { GH_BIN: bin, PATH: process.env.PATH } });
+    assert.equal(out.trim().split("\n").length, TASKS.length);
+    assert.match(out, /cloud task fix-red-main: runs/);
+  } finally { rmSync(dir, { recursive: true, force: true }); }
 });
