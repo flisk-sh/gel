@@ -33,7 +33,7 @@ export function isSourceFile(f, c = {}) {
 // its test (ADR 0037). Reviewers asked for it on flisk-sh/chat#1143 and flisk-cli#1225 after this guard was told to pass them.
 export const isLoopBranch = (ref) => /^gel\/(fix-[a-z0-9-]+|bump-pin|batch)$/.test(ref ?? "");
 
-const ADDS_BEHAVIOUR = /^fix\(site-chrome\): /;
+const ADDS_BEHAVIOUR = /^fix\((?:site-chrome|sitemap)\): /;
 const owesTest = (ctx) => ctx.prHead === "gel/batch" && (ctx.subjects ?? []).some((s) => ADDS_BEHAVIOUR.test(s));
 
 // A file that is an exact copy of one in another flisk-sh repository has its tests there (ADR 0046). The copy is proven, not
