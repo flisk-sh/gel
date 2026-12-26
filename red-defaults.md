@@ -1,6 +1,6 @@
-# Red default branches (2026-12-26 22:30 UTC)
+# Red default branches (2026-12-26 23:32 UTC)
 
-49 fixed, 23 still red.
+49 fixed, 24 still red.
 
 ## Fixed
 
@@ -83,3 +83,4 @@
 | flisk-sh/badges | build | 2026-12-26 22:30 |
 | flisk-sh/jobs | Trace group 684069a7766c3ace: jobs /api error, 1 events, first 2026-12-26T19:29Z, last 2026-12-26T19:29Z, commit unknown. The error text is in flisk-sh/.github-private, branch trace-notes, trace-notes.json; do not copy it into a public place., Trace group a2e1107e8221ad92: jobs /api/count error, 1 events, first 2026-12-26T18:47Z, last 2026-12-26T18:47Z, commit unknown. The error text is in flisk-sh/.github-private, branch trace-notes, trace-notes.json; do not copy it into a public place. | 2026-12-26 22:30 |
 | flisk-sh/link-preview | Trace group d4dd2b75a992e027: link-preview /api/count error, 1 events, first 2026-12-26T18:47Z, last 2026-12-26T18:47Z, commit unknown. The error text is in flisk-sh/.github-private, branch trace-notes, trace-notes.json; do not copy it into a public place. | 2026-12-26 22:30 |
+| flisk-sh/vercel-store | codeql / Analyze (javascript-typescript) (cancelled) | 2026-12-26 23:32 |
