@@ -1,6 +1,6 @@
-# Red default branches (2026-12-26 03:31 UTC)
+# Red default branches (2026-12-26 04:33 UTC)
 
-48 fixed, 18 still red.
+47 fixed, 19 still red.
 
 ## Fixed
 
@@ -22,7 +22,6 @@
 | flisk-sh/ads | Live site https://ads.flisk.si/: does not open: Chrome could not open https://ads.flisk.si/: net::ERR_NAME_NOT_RESOLVED | 2026-12-25 01:22 | 2026-12-25 07:22 | https://github.com/flisk-sh/ads/pull/35 |
 | flisk-sh/pages | Check and publish | 2026-12-24 16:55 | 2026-12-25 04:17 | https://github.com/flisk-sh/pages/pull/419 |
 | flisk-sh/flisk-template-analog | Dependabot | 2026-12-24 23:23 | 2026-12-25 00:17 | https://github.com/flisk-sh/flisk-template-analog/pull/49 |
-| flisk-sh/analytics | deploy / Deploy | 2026-12-24 15:24 | 2026-12-24 16:55 | https://github.com/flisk-sh/analytics/pull/255 |
 | flisk-sh/flisk-docker-compose-example | 🐳 Docker Compose project setup E2E | 2026-12-24 00:22 | 2026-12-24 01:35 | https://github.com/flisk-sh/flisk-docker-compose-example/pull/67 |
 | flisk-sh/create-microservices | Test | 2026-12-24 00:22 | 2026-12-24 01:35 | https://github.com/flisk-sh/create-microservices/pull/49 |
 | flisk-sh/scoop-bucket | publish | 2026-12-21 20:42 | 2026-12-23 23:29 | https://github.com/flisk-sh/scoop-bucket/pull/35 |
@@ -73,7 +72,8 @@
 | flisk-sh/flisk-cli | PR bot (cancelled), Live site https://build.flisk.si/: needs a new sitemap.xml, and GEL cannot place it by rule (no wrangler file at the root): serve /sitemap.xml with the pages that answer 200 and may be indexed, and name it in robots.txt, Live site https://mcp.flisk.sh/: needs a new sitemap.xml, and GEL cannot place it by rule (no wrangler file at the root): serve /sitemap.xml with the pages that answer 200 and may be indexed, and name it in robots.txt | 2026-12-26 01:28 |
 | flisk-sh/skill-news | Live site https://skills.flisk.si/: needs a new sitemap.xml, and GEL cannot place it by rule (no wrangler file at the root): serve /sitemap.xml with the pages that answer 200 and may be indexed, and name it in robots.txt | 2026-12-26 01:28 |
 | flisk-sh/flisk.si | SonarCloud Code Analysis (cancelled) | 2026-12-26 01:28 |
-| flisk-sh/ship | Live site https://ship.flisk.si/: needs a new sitemap.xml, and GEL cannot place it by rule (assets run_worker_first takes every path: the Worker would have to serve the file): serve /sitemap.xml with the pages that answer 200 and may be indexed, and name it in robots.txt | 2026-12-26 01:28 |
+| flisk-sh/ship | Dependabot, Live site https://ship.flisk.si/: needs a new sitemap.xml, and GEL cannot place it by rule (assets run_worker_first takes every path: the Worker would have to serve the file): serve /sitemap.xml with the pages that answer 200 and may be indexed, and name it in robots.txt | 2026-12-26 01:28 |
 | flisk-sh/badges | Live site https://badges.flisk.si/: /sitemap.txt is not a sitemap: it has no urlset | 2026-12-26 01:28 |
 | flisk-sh/cilytics | Live site https://cilytics.flisk.si/: needs a new sitemap.xml, and GEL cannot place it by rule (no wrangler file at the root): serve /sitemap.xml with the pages that answer 200 and may be indexed, and name it in robots.txt | 2026-12-26 01:28 |
 | flisk-sh/trends | deploy / Deploy, gel / GEL guards, Live site https://portal-template.flisk.si/: does not open: Chrome could not open https://portal-template.flisk.si/: net::ERR_NAME_NOT_RESOLVED | 2026-12-26 01:28 |
+| flisk-sh/analytics | Dependabot | 2026-12-26 04:33 |
