@@ -325,6 +325,7 @@ One day is still needed to say it held. Our own CI, deploys and webhooks were th
 ## Consequences
 
 - The watch reports, it does not change a firewall rule or roll back a deploy. An agent or a person acts on the issue. Since Dec 25 the
-  gate of [ADR 0063](0063-the-gate-challenges-a-site-whose-traffic-jumps.md) turns on the bot check by itself.
+  gate of [ADR 0063](0063-the-gate-challenges-a-site-whose-traffic-jumps.md) turns on the bot check by itself. Its check on every site, for
+  a crowd spread over many sites, is proposed there.
 - A jump under 5,000 requests stays unseen until the whole day is at risk.
 - The issue is public, so a Worker that no public repository names is shown as "a private Worker".
