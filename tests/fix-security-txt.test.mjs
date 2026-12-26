@@ -36,6 +36,7 @@ test("only the date changes, in a file and in code", () => {
 test("a date is due from 180 days on, and an unreadable one always", () => {
   assert.deepEqual([DAYS - 1, DAYS, DAYS + 1].map((d) => isDue(new Date(NOW + d * 86_400_000).toISOString(), NOW)), [true, false, false]);
   assert.match(hitsFor(FILE, "Expires: 2027-13-41T00:00:00Z\n", NOW)[0].message, /is not a date/);
+  assert.equal(hitsFor(FILE, "expires:  2027-01-01T00:00:00Z\n", NOW).length, 1, "field names have no case");
   assert.match(hitsFor(FILE, "\nExpires: 2027-06-01T00:00:00Z\n", NOW)[0].message, /is 156 days away/);
 });
 
