@@ -1,4 +1,4 @@
-# 0066. A fix to a path check waits for a person
+# 0067. A fix to a path check waits for a person
 
 Date: 2026-12-26. Status: accepted. The owner picked this rule from the list of review comments.
 
