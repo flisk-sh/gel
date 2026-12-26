@@ -1,8 +1,8 @@
 # What GEL's fixers did
 
-Pull requests of the last 30 days. Written 2026-12-26T14:36:27.566Z by `scripts/fix-report.mjs`.
+Pull requests of the last 30 days. Written 2026-12-26T20:25:37.953Z by `scripts/fix-report.mjs`.
 
-**563 of 577 fixes merged (98%), 12 closed without merging, 2 open, 0 reverted.**
+**567 of 580 fixes merged (98%), 13 closed without merging, 0 open, 0 reverted.**
 
 | Fixer | Findings left | In 7 days | Repos | Proposed | Merged | Closed | Open | Reverted | Stuck |
 |---|---|---|---|---|---|---|---|---|---|
@@ -16,23 +16,25 @@ Pull requests of the last 30 days. Written 2026-12-26T14:36:27.566Z by `scripts/
 | `third-party-hosts` | 38 | - | 8 | 0 | 0 | 0 | 0 | 0 | 0 |
 | `dependabot-config` | 10 | - | 3 | 69 | 69 | 0 | 0 | 0 | 0 |
 | `shell-install-scripts` | 7 | - | 1 | 21 | 21 | 0 | 0 | 0 | 0 |
-| `file-url-path` | 4 | - | 3 | 2 | 1 | 1 | 0 | 0 | 0 |
-| `privacy-page` | 2 | - | 2 | 86 | 82 | 3 | 1 | 0 | 0 |
 | `install-ignore-scripts` | 1 | - | 1 | 40 | 39 | 1 | 0 | 0 | 0 |
-| `path-outside` | 1 | - | 1 | 2 | 1 | 0 | 1 | 0 | 0 |
+| `privacy-page` | 1 | - | 1 | 86 | 82 | 4 | 0 | 0 | 0 |
+| `wrangler-observability` | 1 | - | 1 | 31 | 30 | 1 | 0 | 0 | 0 |
 | `crawl-loop` | 0 | - | 0 | 1 | 0 | 1 | 0 | 0 | 0 |
 | `crawl-trap` | 0 | - | 0 | 3 | 3 | 0 | 0 | 0 | 0 |
+| `file-url-path` | 0 | - | 0 | 5 | 4 | 1 | 0 | 0 | 0 |
 | `mcp-server` | 0 | - | 0 | 23 | 23 | 0 | 0 | 0 | 0 |
+| `path-outside` | 0 | - | 0 | 2 | 2 | 0 | 0 | 0 | 0 |
 | `pinned-actions` | 0 | - | 0 | 37 | 37 | 0 | 0 | 0 | 0 |
 | `redundant-npm-install` | 0 | - | 0 | 2 | 2 | 0 | 0 | 0 | 0 |
+| `security-txt-expiry` | 0 | - | 0 | 0 | 0 | 0 | 0 | 0 | 0 |
 | `shared-files` | 0 | - | 0 | 0 | 0 | 0 | 0 | 0 | 0 |
+| `stale-lockfile` | 0 | - | 0 | 0 | 0 | 0 | 0 | 0 | 0 |
 | `vite-client-types` | 0 | - | 0 | 3 | 3 | 0 | 0 | 0 | 0 |
 | `workflow-checkout-safety` | 0 | - | 0 | 1 | 1 | 0 | 0 | 0 | 0 |
 | `workflow-global-install` | 0 | - | 0 | 16 | 16 | 0 | 0 | 0 | 0 |
 | `workflow-job-permissions` | 0 | - | 0 | 17 | 17 | 0 | 0 | 0 | 0 |
 | `workflow-pipe-to-shell` | 0 | - | 0 | 7 | 7 | 0 | 0 | 0 | 0 |
 | `workflow-timeouts` | 0 | - | 0 | 27 | 27 | 0 | 0 | 0 | 0 |
-| `wrangler-observability` | 0 | - | 0 | 31 | 30 | 1 | 0 | 0 | 0 |
 
 Nothing was reverted. The 7-day change needs a week of history first.
 
