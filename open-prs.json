@@ -1,5 +1,5 @@
 {
-  "at": "2026-12-26T06:55:25.101Z",
+  "at": "2026-12-26T09:59:09.031Z",
   "repos": [
     {
       "repo": "flisk-sh/flisk-cli",
@@ -15,32 +15,35 @@
           "draft": false,
           "labels": [
             "documentation",
+            "ci",
             "release-input",
             "area: cli",
             "area: tests",
             "tech: typescript",
             "tech: bun",
             "tech: javascript",
-            "tech: vitest"
+            "tech: vitest",
+            "tech: github-actions",
+            "agents"
           ],
           "created": "2026-12-26",
           "ageDays": 0,
-          "ageHours": 5,
-          "state": "clean",
+          "ageHours": 8,
+          "state": "blocked",
           "failing": [],
-          "files": 7,
-          "additions": 164,
-          "deletions": 13,
+          "files": 14,
+          "additions": 351,
+          "deletions": 24,
           "maintainerCanModify": true,
           "major": false,
           "asked": null
         },
         {
-          "number": 1395,
-          "title": "fix(mcp): return NOT_IN_PROJECT from project_info outside a project",
+          "number": 1402,
+          "title": "fix(mcp): forward AbortSignal in wait, status, config_verify, and stack_assign",
           "kind": "contributor",
-          "author": "helmipradita",
-          "branch": "fix/1373-project-info-not-in-project",
+          "author": "lazyboy1234",
+          "branch": "fix/1370-mcp-cancel-signal",
           "base": "main",
           "draft": false,
           "labels": [
@@ -55,13 +58,42 @@
           ],
           "created": "2026-12-26",
           "ageDays": 0,
-          "ageHours": 2,
-          "state": "clean",
+          "ageHours": 0,
+          "state": "blocked",
           "failing": [],
-          "files": 9,
-          "additions": 87,
-          "deletions": 12,
+          "files": 16,
+          "additions": 112,
+          "deletions": 20,
           "maintainerCanModify": true,
+          "major": false,
+          "asked": null
+        }
+      ]
+    },
+    {
+      "repo": "flisk-sh/flisk-saas-starter",
+      "branch": "main",
+      "prs": [
+        {
+          "number": 140,
+          "title": "chore(gel): ask @flisk-sh/reviewers to review every PR",
+          "kind": "gel",
+          "author": "flisk-gel[bot]",
+          "branch": "gel/codeowners",
+          "base": "main",
+          "draft": false,
+          "labels": [],
+          "created": "2026-12-26",
+          "ageDays": 0,
+          "ageHours": 2,
+          "state": "unstable",
+          "failing": [
+            "🚀 Flisk end-to-end smoke test (pinned)"
+          ],
+          "files": 1,
+          "additions": 2,
+          "deletions": 0,
+          "maintainerCanModify": false,
           "major": false,
           "asked": null
         }
@@ -82,7 +114,7 @@
           "labels": [],
           "created": "2026-12-26",
           "ageDays": 0,
-          "ageHours": 5,
+          "ageHours": 8,
           "state": "unstable",
           "failing": [
             "build-test / Build and test"
