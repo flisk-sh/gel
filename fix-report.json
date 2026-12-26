@@ -1,5 +1,5 @@
 {
-  "at": "2026-12-26T02:28:19.144Z",
+  "at": "2026-12-26T07:51:55.542Z",
   "days": 30,
   "fixers": [
     {
@@ -76,8 +76,8 @@
     },
     {
       "fixer": "privacy-page",
-      "repos": 3,
-      "findings": 3,
+      "repos": 2,
+      "findings": 2,
       "change": null,
       "proposed": 85,
       "merged": 82,
@@ -124,8 +124,8 @@
     },
     {
       "fixer": "frozen-install",
-      "repos": 19,
-      "findings": 145,
+      "repos": 18,
+      "findings": 142,
       "change": null,
       "proposed": 7,
       "merged": 4,
@@ -256,8 +256,8 @@
     },
     {
       "fixer": "file-url-path",
-      "repos": 0,
-      "findings": 0,
+      "repos": 2,
+      "findings": 8,
       "change": null,
       "proposed": 0,
       "merged": 0,
@@ -268,8 +268,8 @@
     },
     {
       "fixer": "path-outside",
-      "repos": 0,
-      "findings": 0,
+      "repos": 2,
+      "findings": 9,
       "change": null,
       "proposed": 0,
       "merged": 0,
@@ -304,8 +304,8 @@
     },
     {
       "fixer": "crawl-loop",
-      "repos": 0,
-      "findings": 0,
+      "repos": 1,
+      "findings": 2,
       "change": null,
       "proposed": 0,
       "merged": 0,
@@ -425,11 +425,11 @@
         "directory-policy": 1144,
         "workflow-checkout-safety": 0,
         "shared-files": 0,
-        "privacy-page": 3,
+        "privacy-page": 2,
         "third-party-hosts": 38,
         "workflow-job-permissions": 0,
         "install-ignore-scripts": 1,
-        "frozen-install": 145,
+        "frozen-install": 142,
         "workflow-pipe-to-shell": 0,
         "workflow-global-install": 0,
         "docker-hardening": 526,
@@ -440,11 +440,11 @@
         "dependabot-config": 10,
         "package-metadata": 424,
         "redundant-npm-install": 0,
-        "file-url-path": 0,
-        "path-outside": 0,
+        "file-url-path": 8,
+        "path-outside": 9,
         "workflow-timeouts": 0,
         "wrangler-observability": 1,
-        "crawl-loop": 0,
+        "crawl-loop": 2,
         "mcp-server": 0
       }
     }
