@@ -1,4 +1,5 @@
-# Opens every live flisk-sh site in Chrome and publishes the broken ones as site-watch.json on the `site-watch` branch.
+# Opens every live flisk-sh site in Chrome and publishes the broken ones as site-watch.json, and every site with its pages as
+# flisk-sites.json, on the `site-watch` branch.
 # The hourly "Red default branches" job adds them to its list, so the cloud fixers open the fix in the right repository.
 # Reasons in docs/adr/0026. Kill switch: set the repository variable GEL_PAUSE to 1.
 name: Site watch
@@ -32,7 +33,7 @@ jobs:
           GEL_PAUSE: ${{ vars.GEL_PAUSE }}
         run: |
           gh api "repos/${{ github.repository }}/contents/site-watch.json?ref=site-watch" -H "Accept: application/vnd.github.raw" > previous.json 2>/dev/null || true
-          node scripts/site-watch.mjs --previous previous.json > site-watch.json
+          node scripts/site-watch.mjs --previous previous.json --sites flisk-sites.json > site-watch.json
           { echo '```json'; cat site-watch.json; echo '```'; } >> "$GITHUB_STEP_SUMMARY"
       - name: Publish on the site-watch branch
         if: ${{ !inputs.dry_run }}
@@ -45,5 +46,9 @@ jobs:
           if ! gh api "repos/$REPO/git/ref/heads/site-watch" >/dev/null 2>&1; then
             gh api "repos/$REPO/git/refs" -f ref=refs/heads/site-watch -f sha="$GITHUB_SHA" >/dev/null
           fi
-          cur=$(gh api "repos/$REPO/contents/site-watch.json?ref=site-watch" --jq .sha 2>/dev/null || true)
-          gh api -X PUT "repos/$REPO/contents/site-watch.json" -f message="chore: live sites" -f content="$(base64 -w0 site-watch.json)" -f branch=site-watch ${cur:+-f sha="$cur"} >/dev/null
+          put() { # over standard input: a list is too long for a command line
+            cur=$(gh api "repos/$REPO/contents?ref=site-watch" --jq ".[] | select(.name == \"$1\") | .sha")
+            base64 -w0 "$1" | jq -R --arg sha "$cur" '{message: "chore: live sites", content: ., branch: "site-watch"} + (if $sha == "" then {} else {sha: $sha} end)' | gh api -X PUT "repos/$REPO/contents/$1" --input - >/dev/null
+          }
+          put site-watch.json
+          if [ -s flisk-sites.json ]; then put flisk-sites.json; fi

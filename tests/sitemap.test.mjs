@@ -2,7 +2,7 @@
 import { test } from "node:test";
 import assert from "node:assert/strict";
 import { readFileSync } from "node:fs";
-import { checkSitemap, isPage, reportedPages, judgeText, locsOf, MARK, nameInRobots, placeFor, planSitemap, robotsAllows, sample, sitemapXml } from "../lib/sitemap.mjs";
+import { checkSitemap, isPage, reportedPages, judgeText, locsOf, MARK, nameInRobots, placeFor, planSitemap, robotsAllows, sample, sitemapXml, sitePages } from "../lib/sitemap.mjs";
 import producer, { TITLE, wantedMaps } from "../lib/batch/sitemap.mjs";
 import { run as testsWithChange } from "../guards/tests-with-change/index.mjs";
 
@@ -169,4 +169,31 @@ test("gel.flisk.si has a sitemap of its own and names it", () => {
   const read = (f) => readFileSync(new URL(`../site/public/${f}`, import.meta.url), "utf8");
   assert.deepEqual(judgeText("gel.flisk.si", read("sitemap.xml")), []);
   assert.match(read("robots.txt"), /^Sitemap: https:\/\/gel\.flisk\.si\/sitemap\.xml$/m);
+});
+
+test("flisk.si and flisk.sh may list every Flisk site, and nothing else", () => {
+  assert.deepEqual(judgeText("flisk.si", map("https://flisk.si/", "https://games.flisk.si/", "https://flisk.sh/docs/")), []);
+  assert.match(judgeText("flisk.sh", map("https://flisk.sh/", "https://notflisk.si/", "http://games.flisk.si/"))[0], /not Flisk sites: 2/);
+});
+
+test("a site brings its front page and the pages of its own sitemap, also behind an index", async () => {
+  const pages = (p, over = {}) => sitePages({ site: S, get: site(p).get, ...over });
+  const front = { "/": html("front") };
+  assert.deepEqual(await pages(front), [S]);
+  assert.deepEqual(await pages({ ...front, "/robots.txt": plain("User-agent: *\nDisallow: /no"), "/sitemap.xml": xml(map(`${S}b`, S, `${S}b`, `${S}no`, `${S}x.md`, `${S}api/x`, "https://b.flisk.si/")) }), [S, `${S}b`]);
+  const index = xml(`<sitemapindex><sitemap><loc>${S}1.xml</loc></sitemap><sitemap><loc>${S}2.xml</loc></sitemap></sitemapindex>`);
+  assert.deepEqual(await pages({ ...front, "/sitemap.xml": index, "/1.xml": xml(map(`${S}a`)), "/2.xml": xml(map(`${S}b`)) }), [S, `${S}a`, `${S}b`]);
+  // in doubt, what is listed stays; a bot check on the front page says nothing about the site
+  const kept = [S, `${S}old`];
+  assert.deepEqual(await pages({ ...front, "/sitemap.xml": index, "/1.xml": xml(map(`${S}a`)) }, { kept }), kept);
+  assert.deepEqual(await pages({ "/": { ...gone, status: 502 } }, { kept }), kept);
+  assert.deepEqual(await pages({ "/": { ...gone, status: 403 }, "/sitemap.xml": xml(map(`${S}a`)) }), [S, `${S}a`]);
+  // closed, moved or paused: not in the list
+  for (const p of [{ "/": html('<meta name="robots" content="noindex">') }, { "/": html("x", { url: "https://login.flisk.si/" }) }, { "/": { ...gone, status: 503 } }, { ...front, "/robots.txt": plain("User-agent: *\nDisallow: /") }]) assert.deepEqual(await pages(p), []);
+});
+
+test("a text file with one address a line is a sitemap too, as badges.flisk.si has", () => {
+  assert.deepEqual(locsOf(`${S}\n${S}a\n`), [S, `${S}a`]);
+  assert.deepEqual(judgeText("a.flisk.si", `${S}\n${S}a\n`), []);
+  assert.match(judgeText("a.flisk.si", `${S}\nhello`)[0], /not a sitemap/);
 });
