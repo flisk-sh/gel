@@ -1,6 +1,6 @@
 # 0054. A Claude chat that stops is noticed through its pull request
 
-Date: 2026-12-25. Status: proposed. Continues ADR 0053: its sixth jam, and its largest gap.
+Date: 2026-12-25. Status: accepted. Continues ADR 0053: its sixth jam, and its largest gap.
 
 ## Context
 

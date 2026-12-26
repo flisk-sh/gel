@@ -1,6 +1,6 @@
 # 0057. A draft that waits for the owner is told from a forgotten one
 
-Date: 2026-12-25. Status: proposed. Continues ADR 0054.
+Date: 2026-12-25. Status: accepted. Continues ADR 0054.
 
 ## Context
 

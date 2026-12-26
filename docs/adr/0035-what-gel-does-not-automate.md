@@ -1,6 +1,6 @@
 # What GEL does not automate, and why
 
-Date: 2026-12-23. Status: proposed. The owner can reopen any line; the reason says what would have to change.
+Date: 2026-12-23. Status: accepted. The owner can reopen any line; the reason says what would have to change.
 
 ## Context
 

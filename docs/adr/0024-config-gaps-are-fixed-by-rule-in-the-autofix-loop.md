@@ -1,6 +1,6 @@
 # Config gaps are fixed by rule, in the existing autofix loop
 
-Date: 2026-12-23. Status: proposed; the fixers run under it. The numbers (monthly, 60 minutes, 20 folders) are the author's
+Date: 2026-12-23. Status: accepted; the fixers run under it. The numbers (monthly, 60 minutes, 20 folders) are the author's
 proposal from what was measured, not a decision of the owner. Was 0023 for a few hours, a number another ADR also took.
 
 ## Context
