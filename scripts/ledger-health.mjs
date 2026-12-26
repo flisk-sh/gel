@@ -12,6 +12,7 @@ const URL = "https://gel.flisk.si/ledger";
 /** Pure: what is wrong, one line each. health is null when it did not answer. */
 export function wrong(health, now) {
   if (!health) return ["The ledger does not answer. Its newest deploy: https://github.com/flisk-sh/gel/actions/workflows/ledger-deploy.yml"];
+  if (health.resting) return ["It read its share of storage rows for today and shows nothing until midnight UTC. Find the question that reads too much: docs/adr/0053."];
   const out = [];
   if (!health.ok) out.push("A deadline passed and the ledger did not handle it.");
   if (!health.last_event || now - health.last_event > SILENT_MS) out.push("No event reached it for two hours. The job that sends them: https://github.com/flisk-sh/gel/actions/workflows/ledger.yml");

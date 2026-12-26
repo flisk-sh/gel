@@ -193,6 +193,9 @@ The owner does not click through settings for this. Each need was checked agains
   25 December and 4,800 a day later, and that day the ledger alone used up the 5 million. Now each question has an index and the clean-up runs once a day.
   `tests/ledger-reads.test.mjs` reads SQLite's own plan for each question and fails on one that walks. The price: a change writes a few more rows,
   against about 20,000 a day of the 100,000 allowed.
+- **A share of its own** (`ledger/budget.mjs`). An index can be missing again, so the ledger counts the rows each question reads and stops at 1.5 million a day,
+  under a third of what the account may read; a normal day is about 500,000. It then takes no event and repairs nothing until midnight UTC. The page and `/health`, which anyone may open, stop
+  at 1 million. The job that sends events turns red and the watchdog raises its issue, so nobody has to notice the silence.
 - **An organisation webhook** would be faster for other repositories. It needs a right the app does not have, so it waits until the slower way proves too slow.
 
 So steps 3 to 5 and most of step 6 need one yes. Seeing conversations directly needs one more step, which can come later or never.

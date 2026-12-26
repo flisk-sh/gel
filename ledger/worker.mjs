@@ -6,6 +6,7 @@
 // The two halves: this Worker checks who is calling, the object keeps the records. One object, so what one record does to another is one
 // transaction, and one alarm, set to the earliest deadline.
 import { DurableObject } from "cloudflare:workers";
+import { ROWS_FOR_PAGE, RowBudget } from "./budget.mjs";
 import { Ledger } from "./engine.mjs";
 import { githubKeys, sender } from "./identity.mjs";
 import { page } from "./page.mjs";
@@ -23,18 +24,27 @@ const NUDGE_MS = 3 * 60_000;
 export class LedgerObject extends DurableObject {
   constructor(ctx, env) {
     super(ctx, env);
+    this.rows = new RowBudget((q, ...values) => ctx.storage.sql.exec(q, ...values));
     this.ledger = new Ledger(
-      { sql: (q, ...values) => ctx.storage.sql.exec(q, ...values).toArray(), tx: (fn) => ctx.storage.transactionSync(fn) },
+      { sql: this.rows.sql, tx: (fn) => ctx.storage.transactionSync(fn) },
       { act: String(env.ACT ?? "").split(",").filter(Boolean), wakeIn: String(env.WAKE_IN ?? "").split(",").filter(Boolean) },
     );
+    this.rows.load(Date.now());
   }
+  /** The last step of whatever used the storage: keeps the count of rows, and sets the alarm. */
   async plan() {
-    const due = this.ledger.next(), waiting = this.ledger.commands("queued").length ? Date.now() + NUDGE_MS : null;
+    const now = Date.now();
+    this.rows.save(now);
+    if (this.rows.spent(now)) return this.ctx.storage.setAlarm(this.rows.back(now));
+    const due = this.ledger.next(), waiting = this.ledger.commands("queued").length ? now + NUDGE_MS : null;
     const next = due === null || waiting === null ? due ?? waiting : Math.min(due, waiting);
     if (next === null) await this.ctx.storage.deleteAlarm();
-    else await this.ctx.storage.setAlarm(Math.max(next, Date.now() + 1000));
+    else await this.ctx.storage.setAlarm(Math.max(next, now + 1000));
   }
-  async alarm() { this.ledger.tick(Date.now()); await this.nudge(); await this.plan(); }
+  async alarm() {
+    if (this.rows.spent(Date.now())) return this.plan();
+    this.ledger.tick(Date.now()); await this.nudge(); await this.plan();
+  }
   /** Commands are carried out by a job in gel. When none is about to run, ask for one. */
   async nudge() {
     const now = Date.now(), { token, expires } = (await this.ctx.storage.get("token")) ?? {};
@@ -55,28 +65,41 @@ export class LedgerObject extends DurableObject {
     await this.ctx.storage.put("token", { token, expires });
     return { ok: true };
   }
-  spend(now) {
+  /** Counts one request. Says why not when the day's share of requests or rows is used up. */
+  refused(now) {
+    if (this.rows.spent(now)) return { error: "too many rows read today" };
     const day = new Date(now).toISOString().slice(0, 10), [d, n] = (this.ledger.meta("requests") ?? "").split(" ");
     const used = d === day ? Number(n) + 1 : 1;
-    if (used > PER_DAY) return false;
+    if (used > PER_DAY) return { error: "too many requests today" };
     this.ledger.setMeta("requests", `${day} ${used}`);
-    return true;
+    return null;
   }
   async events(list) {
-    const now = Date.now();
-    if (!this.spend(now)) return { error: "too many requests today" };
+    const now = Date.now(), no = this.refused(now);
+    if (no) return no;
     let taken = 0;
     const refused = [];
-    for (const e of list) try { if (this.ledger.apply(e, now)) taken++; } catch (err) { refused.push(`${String(e?.id).slice(0, 80)}: ${err.message.slice(0, 200)}`); }
+    for (const e of list) try {
+      if (this.rows.spent(now)) throw new Error("too many rows read today");
+      if (this.ledger.apply(e, now)) taken++;
+    } catch (err) { refused.push(`${String(e?.id).slice(0, 80)}: ${err.message.slice(0, 200)}`); }
     this.ledger.tick(now);
     await this.plan();
     return { taken, refused, ...(list.some((e) => e?.type === "pulls.closed") ? { unread: this.ledger.unread(now) } : {}) };
   }
-  async take() { const now = Date.now(); if (!this.spend(now)) return { error: "too many requests today" }; const commands = this.ledger.take(now); await this.plan(); return { commands }; }
-  async report(r) { const now = Date.now(); if (!this.spend(now)) return { error: "too many requests today" }; this.ledger.report(now, r); await this.plan(); return { ok: true }; }
-  async signal(s) { const out = this.ledger.signal(Date.now(), s); await this.plan(); return out; }
-  health() { return this.ledger.health(Date.now()); }
-  page() { return page(this.ledger, Date.now()); }
+  async take() { const now = Date.now(), no = this.refused(now); if (no) return no; const commands = this.ledger.take(now); await this.plan(); return { commands }; }
+  async report(r) { const now = Date.now(), no = this.refused(now); if (no) return no; this.ledger.report(now, r); await this.plan(); return { ok: true }; }
+  async signal(s) { const now = Date.now(); if (this.rows.spent(now)) return { error: "too many rows read today" }; const out = this.ledger.signal(now, s); await this.plan(); return out; }
+  /** What anyone may ask for. Null while it rests. */
+  open(show) {
+    const now = Date.now();
+    if (this.rows.spent(now, ROWS_FOR_PAGE)) return null;
+    const out = show(this.ledger, now);
+    this.rows.save(now, 1000);
+    return out;
+  }
+  health() { return this.open((ledger, now) => ledger.health(now)) ?? { ok: false, resting: true }; }
+  page() { return this.open(page); }
 }
 
 const keys = githubKeys();
@@ -87,7 +110,10 @@ export default {
     if (full !== BASE && !full.startsWith(`${BASE}/`)) return answer({ error: "not found" }, 404);
     const pathname = full.slice(BASE.length) || "/";
     const object = env.LEDGER.get(env.LEDGER.idFromName("one"));
-    if (request.method === "GET" && pathname === "/") return new Response(await object.page(), { headers: { ...HEADERS, "content-type": "text/html; charset=utf-8" } });
+    if (request.method === "GET" && pathname === "/") {
+      const html = await object.page();
+      return html === null ? new Response("The ledger has read its share of storage rows for today. This page is back after midnight UTC.\n", { status: 503, headers: { ...HEADERS, "content-type": "text/plain; charset=utf-8" } }) : new Response(html, { headers: { ...HEADERS, "content-type": "text/html; charset=utf-8" } });
+    }
     if (request.method === "GET" && pathname === "/health") { const h = await object.health(); return answer(h, h.ok ? 200 : 503); }
     if (request.method !== "POST" || !pathname.startsWith("/v1/")) return answer({ error: "not found" }, 404);
     if (pathname === "/v1/signals") { const { status, body } = await receive(request, { hash: env.CHAT_KEY_SHA256, now: Date.now(), take: (s) => object.signal(s) }); return answer(body, status); }

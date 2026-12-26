@@ -18,6 +18,7 @@ One durable record for each piece of work: who has it, what it waits for, and un
 | `signals.mjs` | The way in for what a Claude chat says about itself (docs/adr/0055). Closed while `CHAT_KEY_SHA256` is empty |
 | `chat-plugin/` | The Claude plugin that says it. `node ledger/chat-plugin/pack.mjs <file.zip>` makes a new key and packs it in |
 | `worker.mjs`, `wrangler.toml` | The Cloudflare Worker and its Durable Object |
+| `budget.mjs` | How many storage rows it may read in a day. Over that it rests until midnight UTC, because all sites share the limit |
 | `node-store.mjs` | The same storage on Node's SQLite, for tests |
 
 Nothing here imports the rest of gel, so the folder can move to a repository of its own.
