@@ -1,10 +1,10 @@
 {
-  "at": "2026-12-26T00:30:31.771Z",
+  "at": "2026-12-26T01:18:48.231Z",
   "repos": [
     {
       "repo": "flisk-sh/chat",
       "branch": "main",
-      "open": 99,
+      "open": 97,
       "taken": 0,
       "hunts": [],
       "queue": [
@@ -423,8 +423,8 @@
     {
       "repo": "flisk-sh/flisk-cli",
       "branch": "main",
-      "open": 57,
-      "taken": 5,
+      "open": 50,
+      "taken": 0,
       "hunts": [],
       "queue": [
         {
@@ -751,20 +751,6 @@
           "created": "2026-12-25"
         },
         {
-          "number": 1374,
-          "title": "flisk mcp check reads only the first page of tools/list and passes a server whose other tools it never saw",
-          "labels": [
-            "bug",
-            "dogfood",
-            "has-repro",
-            "difficulty: medium",
-            "priority: P2"
-          ],
-          "priority": 2,
-          "author": "odykyi",
-          "created": "2026-12-25"
-        },
-        {
           "number": 458,
           "title": "cli/README.md notes block is a merge-conflict hotspot that serializes the PR queue",
           "labels": [
@@ -780,6 +766,26 @@
             "journey: contributor-setup",
             "priority: P3",
             "quality: dx"
+          ],
+          "priority": 3,
+          "author": "odykyi",
+          "created": "2026-12-06"
+        },
+        {
+          "number": 461,
+          "title": "Branch hygiene: ~69 stale upstream branches, no auto-delete on merge, fork-PR push trap",
+          "labels": [
+            "enhancement",
+            "policy",
+            "needs-decision",
+            "area: infrastructure",
+            "dogfood",
+            "triaged",
+            "dx",
+            "small-fix",
+            "difficulty: easy",
+            "journey: contributor-setup",
+            "priority: P3"
           ],
           "priority": 3,
           "author": "odykyi",
@@ -1056,63 +1062,10 @@
     {
       "repo": "flisk-sh/founder",
       "branch": "main",
-      "open": 32,
+      "open": 26,
       "taken": 0,
       "hunts": [],
       "queue": [
-        {
-          "number": 50,
-          "title": "export: \"Download my data\" omits chat history, draft, published page and A/B data",
-          "labels": [
-            "bug",
-            "documentation",
-            "good first issue",
-            "help wanted",
-            "difficulty: easy",
-            "difficulty: medium",
-            "area: backend",
-            "area: tests",
-            "priority: P2",
-            "priority: P3",
-            "dogfood",
-            "tech: javascript",
-            "area: api",
-            "area: storage",
-            "tech: cloudflare-workers",
-            "tech: d1",
-            "reliability",
-            "data-integrity",
-            "needs-triage"
-          ],
-          "priority": 2,
-          "author": "odykyi",
-          "created": "2026-12-04"
-        },
-        {
-          "number": 53,
-          "title": "auth: a failed sign-in silently returns visitors to the landing page (/?signin=failed is never read)",
-          "labels": [
-            "bug",
-            "good first issue",
-            "difficulty: easy",
-            "area: frontend",
-            "area: backend",
-            "priority: P2",
-            "dogfood",
-            "tech: javascript",
-            "area: auth",
-            "area: ux",
-            "tech: react",
-            "reliability",
-            "ux-feedback",
-            "error-handling",
-            "session",
-            "needs-triage"
-          ],
-          "priority": 2,
-          "author": "odykyi",
-          "created": "2026-12-04"
-        },
         {
           "number": 122,
           "title": "fix: favicon uses literal %23 in fill, so it renders black instead of the blue F tile",
@@ -1262,6 +1215,22 @@
         {
           "number": 100,
           "title": "deploy: CI runs wrangler deploy only and never applies schema.sql",
+          "labels": [],
+          "priority": 5,
+          "author": "odykyi",
+          "created": "2026-12-06"
+        },
+        {
+          "number": 101,
+          "title": "deploy: INFERENCE_KEY is overwritten from org secret FLISK_INFERENCE_KEY on every deploy",
+          "labels": [],
+          "priority": 5,
+          "author": "odykyi",
+          "created": "2026-12-06"
+        },
+        {
+          "number": 103,
+          "title": "ops: harden the production deploy environment and rotate the Cloudflare token",
           "labels": [],
           "priority": 5,
           "author": "odykyi",
@@ -1659,7 +1628,7 @@
     {
       "repo": "flisk-sh/gel",
       "branch": "main",
-      "open": 13,
+      "open": 12,
       "taken": 0,
       "hunts": [],
       "queue": [
@@ -1796,14 +1765,6 @@
           "priority": 5,
           "author": "github-actions[bot]",
           "created": "2026-12-20"
-        },
-        {
-          "number": 664,
-          "title": "Workers requests: the account is heading for the daily limit",
-          "labels": [],
-          "priority": 5,
-          "author": "github-actions[bot]",
-          "created": "2026-12-25"
         },
         {
           "number": 665,
@@ -2122,161 +2083,9 @@
       ]
     },
     {
-      "repo": "flisk-sh/flisk-inference",
-      "branch": "main",
-      "open": 12,
-      "taken": 0,
-      "hunts": [],
-      "queue": [
-        {
-          "number": 45,
-          "title": "ci(deps): no dependabot.yml, so outdated or vulnerable dependencies are never flagged",
-          "labels": [
-            "documentation",
-            "enhancement",
-            "good first issue",
-            "help wanted",
-            "developer-experience",
-            "difficulty: easy",
-            "priority: P3",
-            "tests",
-            "chore",
-            "json-output",
-            "cli",
-            "starters",
-            "area: runtime",
-            "hygiene",
-            "automation",
-            "agents",
-            "consistency",
-            "dependencies"
-          ],
-          "priority": 3,
-          "author": "odykyi",
-          "created": "2026-11-15"
-        },
-        {
-          "number": 46,
-          "title": "chore(repo): automatically delete head branches is off, so merged branches pile up",
-          "labels": [
-            "documentation",
-            "enhancement",
-            "good first issue",
-            "help wanted",
-            "developer-experience",
-            "difficulty: easy",
-            "priority: P3",
-            "tests",
-            "chore",
-            "json-output",
-            "cli",
-            "starters",
-            "area: runtime",
-            "hygiene",
-            "automation",
-            "agents",
-            "consistency",
-            "dependencies"
-          ],
-          "priority": 3,
-          "author": "odykyi",
-          "created": "2026-11-15"
-        },
-        {
-          "number": 33,
-          "title": "perf(api): every /v1 request reads all users, keys and 30 days of usage from D1 (+45 ms median over /health)",
-          "labels": [
-            "enhancement",
-            "good first issue",
-            "help wanted",
-            "performance",
-            "typescript",
-            "javascript",
-            "area: api",
-            "area: database",
-            "tech: cloudflare-workers",
-            "tech: d1",
-            "tech: sqlite",
-            "difficulty: medium",
-            "rank: 6 kyu",
-            "latency",
-            "cost",
-            "quality",
-            "benchmark",
-            "developer-experience"
-          ],
-          "priority": 5,
-          "author": "odykyi",
-          "created": "2026-11-14"
-        },
-        {
-          "number": 132,
-          "title": "Add OmniRoute as an upstream provider",
-          "labels": [],
-          "priority": 5,
-          "author": "odykyi",
-          "created": "2026-12-02"
-        },
-        {
-          "number": 149,
-          "title": "deploy: owner adds CLOUDFLARE_API_TOKEN and CLOUDFLARE_ACCOUNT_ID repo secrets",
-          "labels": [
-            "chore",
-            "github_actions"
-          ],
-          "priority": 5,
-          "author": "odykyi",
-          "created": "2026-12-06"
-        },
-        {
-          "number": 150,
-          "title": "deploy: run Deploy on main, apply D1 migrations 0004-0008, smoke check",
-          "labels": [
-            "chore",
-            "github_actions"
-          ],
-          "priority": 5,
-          "author": "odykyi",
-          "created": "2026-12-06"
-        },
-        {
-          "number": 151,
-          "title": "test: verify the five Workers AI features against the live binding",
-          "labels": [
-            "documentation",
-            "enhancement"
-          ],
-          "priority": 5,
-          "author": "odykyi",
-          "created": "2026-12-06"
-        },
-        {
-          "number": 152,
-          "title": "decide: Workers AI caps and budget for the new features",
-          "labels": [
-            "chore"
-          ],
-          "priority": 5,
-          "author": "odykyi",
-          "created": "2026-12-06"
-        },
-        {
-          "number": 153,
-          "title": "fix(gel): GEL fails on main, and five findings from PR 148",
-          "labels": [
-            "bug",
-            "github_actions"
-          ],
-          "priority": 5,
-          "author": "odykyi",
-          "created": "2026-12-06"
-        }
-      ]
-    },
-    {
       "repo": "flisk-sh/fliskos",
       "branch": "main",
-      "open": 13,
+      "open": 12,
       "taken": 0,
       "hunts": [],
       "queue": [
@@ -2727,29 +2536,29 @@
       ]
     },
     {
-      "repo": "flisk-sh/grow",
+      "repo": "flisk-sh/flisk-inference",
       "branch": "main",
-      "open": 11,
+      "open": 9,
       "taken": 0,
       "hunts": [],
       "queue": [
         {
-          "number": 13,
-          "title": "fix(security): http://grow.flisk.si/ serves 200 instead of redirecting to https",
+          "number": 46,
+          "title": "chore(repo): automatically delete head branches is off, so merged branches pile up",
           "labels": [
             "documentation",
             "enhancement",
             "good first issue",
             "help wanted",
+            "developer-experience",
+            "difficulty: easy",
+            "priority: P3",
+            "tests",
+            "chore",
             "json-output",
             "cli",
             "starters",
-            "developer-experience",
-            "tests",
-            "chore",
             "area: runtime",
-            "difficulty: easy",
-            "priority: P3",
             "hygiene",
             "automation",
             "agents",
@@ -2760,6 +2569,82 @@
           "author": "odykyi",
           "created": "2026-11-15"
         },
+        {
+          "number": 33,
+          "title": "perf(api): every /v1 request reads all users, keys and 30 days of usage from D1 (+45 ms median over /health)",
+          "labels": [
+            "enhancement",
+            "good first issue",
+            "help wanted",
+            "performance",
+            "typescript",
+            "javascript",
+            "area: api",
+            "area: database",
+            "tech: cloudflare-workers",
+            "tech: d1",
+            "tech: sqlite",
+            "difficulty: medium",
+            "rank: 6 kyu",
+            "latency",
+            "cost",
+            "quality",
+            "benchmark",
+            "developer-experience"
+          ],
+          "priority": 5,
+          "author": "odykyi",
+          "created": "2026-11-14"
+        },
+        {
+          "number": 132,
+          "title": "Add OmniRoute as an upstream provider",
+          "labels": [],
+          "priority": 5,
+          "author": "odykyi",
+          "created": "2026-12-02"
+        },
+        {
+          "number": 151,
+          "title": "test: verify the five Workers AI features against the live binding",
+          "labels": [
+            "documentation",
+            "enhancement"
+          ],
+          "priority": 5,
+          "author": "odykyi",
+          "created": "2026-12-06"
+        },
+        {
+          "number": 152,
+          "title": "decide: Workers AI caps and budget for the new features",
+          "labels": [
+            "chore"
+          ],
+          "priority": 5,
+          "author": "odykyi",
+          "created": "2026-12-06"
+        },
+        {
+          "number": 153,
+          "title": "fix(gel): GEL fails on main, and five findings from PR 148",
+          "labels": [
+            "bug",
+            "github_actions"
+          ],
+          "priority": 5,
+          "author": "odykyi",
+          "created": "2026-12-06"
+        }
+      ]
+    },
+    {
+      "repo": "flisk-sh/grow",
+      "branch": "main",
+      "open": 10,
+      "taken": 0,
+      "hunts": [],
+      "queue": [
         {
           "number": 24,
           "title": "chore(repo): automatically delete head branches is off, so merged branches pile up",
@@ -2818,262 +2703,6 @@
           "priority": 5,
           "author": "odykyi",
           "created": "2026-12-06"
-        }
-      ]
-    },
-    {
-      "repo": "flisk-sh/fleet",
-      "branch": "main",
-      "open": 7,
-      "taken": 0,
-      "hunts": [],
-      "queue": [
-        {
-          "number": 66,
-          "title": "perf(podlytics): every /podlytics view reads up to 20,000 call rows from D1 with no shared cache and no index on the filter",
-          "labels": [
-            "enhancement",
-            "good first issue",
-            "help wanted",
-            "performance",
-            "javascript",
-            "tech: cloudflare-workers",
-            "quality",
-            "difficulty: medium",
-            "tech: javascript",
-            "tech: d1",
-            "backend",
-            "databases",
-            "caching",
-            "resource-usage",
-            "scalability",
-            "infrastructure",
-            "priority: P2",
-            "area: podlytics",
-            "journey: compare-providers"
-          ],
-          "priority": 2,
-          "author": "odykyi",
-          "created": "2026-11-14"
-        },
-        {
-          "number": 1,
-          "title": "Help wanted: test and finish the boat provider",
-          "labels": [
-            "good first issue",
-            "help wanted"
-          ],
-          "priority": 5,
-          "author": "odykyi",
-          "created": "2026-11-12"
-        },
-        {
-          "number": 2,
-          "title": "Help wanted: test and finish the Isorun provider",
-          "labels": [
-            "help wanted"
-          ],
-          "priority": 5,
-          "author": "odykyi",
-          "created": "2026-11-12"
-        },
-        {
-          "number": 3,
-          "title": "Help wanted: test and finish the E2B provider",
-          "labels": [
-            "help wanted"
-          ],
-          "priority": 5,
-          "author": "odykyi",
-          "created": "2026-11-12"
-        },
-        {
-          "number": 4,
-          "title": "Help wanted: test the seven new providers (Hopx, Blaxel, Runloop, Vercel, Fly Sprites, Morph, Upstash Box)",
-          "labels": [
-            "enhancement",
-            "good first issue",
-            "help wanted"
-          ],
-          "priority": 5,
-          "author": "odykyi",
-          "created": "2026-11-12"
-        },
-        {
-          "number": 288,
-          "title": "Try agent access on a real E2B pod",
-          "labels": [],
-          "priority": 5,
-          "author": "odykyi",
-          "created": "2026-12-24"
-        }
-      ]
-    },
-    {
-      "repo": "flisk-sh/flisk-example",
-      "branch": "master",
-      "open": 6,
-      "taken": 0,
-      "hunts": [],
-      "queue": [
-        {
-          "number": 9,
-          "title": "chore: add .editorconfig matching the existing files",
-          "labels": [
-            "good first issue",
-            "help wanted",
-            "difficulty: easy",
-            "hacktoberfest",
-            "area: community"
-          ],
-          "priority": 5,
-          "author": "kburym",
-          "created": "2026-10-11"
-        },
-        {
-          "number": 11,
-          "title": "docs: add a README to each service folder",
-          "labels": [
-            "good first issue",
-            "help wanted",
-            "difficulty: easy",
-            "hacktoberfest",
-            "area: docs"
-          ],
-          "priority": 5,
-          "author": "kburym",
-          "created": "2026-10-11"
-        },
-        {
-          "number": 12,
-          "title": "test: health route check for the two API services",
-          "labels": [
-            "help wanted",
-            "difficulty: medium",
-            "hacktoberfest",
-            "area: tests"
-          ],
-          "priority": 5,
-          "author": "kburym",
-          "created": "2026-10-11"
-        },
-        {
-          "number": 13,
-          "title": "docs: explain the .autogenerated placeholders in the README",
-          "labels": [
-            "good first issue",
-            "help wanted",
-            "difficulty: easy",
-            "hacktoberfest",
-            "area: docs"
-          ],
-          "priority": 5,
-          "author": "kburym",
-          "created": "2026-10-11"
-        },
-        {
-          "number": 14,
-          "title": "chore: pin base image tags in the API Dockerfiles",
-          "labels": [
-            "good first issue",
-            "help wanted",
-            "difficulty: easy",
-            "hacktoberfest",
-            "area: ci"
-          ],
-          "priority": 5,
-          "author": "kburym",
-          "created": "2026-10-11"
-        }
-      ]
-    },
-    {
-      "repo": "flisk-sh/flisk-user-management",
-      "branch": "master",
-      "open": 6,
-      "taken": 0,
-      "hunts": [],
-      "queue": [
-        {
-          "number": 4,
-          "title": "test: README shows bun test, but the repo has no test files",
-          "labels": [
-            "help wanted",
-            "difficulty: medium",
-            "hacktoberfest",
-            "area: tests"
-          ],
-          "priority": 5,
-          "author": "kburym",
-          "created": "2026-10-11"
-        },
-        {
-          "number": 5,
-          "title": "ci: confirm the CI workflow runs the service tests and typecheck",
-          "labels": [
-            "help wanted",
-            "difficulty: medium",
-            "hacktoberfest",
-            "area: ci"
-          ],
-          "priority": 5,
-          "author": "kburym",
-          "created": "2026-10-11"
-        },
-        {
-          "number": 6,
-          "title": "docs: decide whether SALES_PITCH.md belongs in this repo",
-          "labels": [
-            "help wanted",
-            "difficulty: medium",
-            "hacktoberfest",
-            "area: docs"
-          ],
-          "priority": 5,
-          "author": "kburym",
-          "created": "2026-10-11"
-        },
-        {
-          "number": 10,
-          "title": "chore: add .editorconfig matching the existing files",
-          "labels": [
-            "good first issue",
-            "help wanted",
-            "difficulty: easy",
-            "hacktoberfest",
-            "area: community"
-          ],
-          "priority": 5,
-          "author": "kburym",
-          "created": "2026-10-11"
-        },
-        {
-          "number": 16,
-          "title": "perf(ci): 'Free port 5432' step purges Postgres with apt and takes 5-31 s per job (<1 s with the fixed template)",
-          "labels": [
-            "enhancement",
-            "good first issue",
-            "help wanted",
-            "difficulty: easy",
-            "hacktoberfest",
-            "area: ci",
-            "performance",
-            "yaml",
-            "tech: github-actions",
-            "tech: postgres",
-            "area: infrastructure",
-            "rank: 8 kyu",
-            "latency",
-            "quality",
-            "benchmark",
-            "developer-experience",
-            "configuration",
-            "ci-cd",
-            "dx"
-          ],
-          "priority": 5,
-          "author": "odykyi",
-          "created": "2026-11-14"
         }
       ]
     },
@@ -3155,80 +2784,62 @@
       ]
     },
     {
-      "repo": "flisk-sh/flisk-restaurant-example",
+      "repo": "flisk-sh/fleet",
       "branch": "main",
-      "open": 5,
+      "open": 6,
       "taken": 0,
       "hunts": [],
       "queue": [
         {
-          "number": 9,
-          "title": "test: add a health smoke test for each service",
-          "labels": [
-            "help wanted",
-            "difficulty: medium",
-            "hacktoberfest",
-            "area: tests"
-          ],
-          "priority": 5,
-          "author": "kburym",
-          "created": "2026-10-11"
-        },
-        {
-          "number": 10,
-          "title": "chore: enable Dependabot",
+          "number": 1,
+          "title": "Help wanted: test and finish the boat provider",
           "labels": [
             "good first issue",
-            "help wanted",
-            "difficulty: easy",
-            "hacktoberfest",
-            "area: ci"
-          ],
-          "priority": 5,
-          "author": "kburym",
-          "created": "2026-10-11"
-        },
-        {
-          "number": 14,
-          "title": "chore: add .editorconfig matching the existing files",
-          "labels": [
-            "good first issue",
-            "help wanted",
-            "difficulty: easy",
-            "hacktoberfest",
-            "area: community"
-          ],
-          "priority": 5,
-          "author": "kburym",
-          "created": "2026-10-11"
-        },
-        {
-          "number": 60,
-          "title": "perf(ci): 'Free port 5432' step purges Postgres with apt and takes 5-31 s per job (<1 s with the fixed template)",
-          "labels": [
-            "enhancement",
-            "good first issue",
-            "help wanted",
-            "difficulty: easy",
-            "hacktoberfest",
-            "area: ci",
-            "performance",
-            "yaml",
-            "tech: github-actions",
-            "tech: postgres",
-            "area: infrastructure",
-            "rank: 8 kyu",
-            "latency",
-            "quality",
-            "benchmark",
-            "developer-experience",
-            "configuration",
-            "ci-cd",
-            "dx"
+            "help wanted"
           ],
           "priority": 5,
           "author": "odykyi",
-          "created": "2026-11-14"
+          "created": "2026-11-12"
+        },
+        {
+          "number": 2,
+          "title": "Help wanted: test and finish the Isorun provider",
+          "labels": [
+            "help wanted"
+          ],
+          "priority": 5,
+          "author": "odykyi",
+          "created": "2026-11-12"
+        },
+        {
+          "number": 3,
+          "title": "Help wanted: test and finish the E2B provider",
+          "labels": [
+            "help wanted"
+          ],
+          "priority": 5,
+          "author": "odykyi",
+          "created": "2026-11-12"
+        },
+        {
+          "number": 4,
+          "title": "Help wanted: test the seven new providers (Hopx, Blaxel, Runloop, Vercel, Fly Sprites, Morph, Upstash Box)",
+          "labels": [
+            "enhancement",
+            "good first issue",
+            "help wanted"
+          ],
+          "priority": 5,
+          "author": "odykyi",
+          "created": "2026-11-12"
+        },
+        {
+          "number": 288,
+          "title": "Try agent access on a real E2B pod",
+          "labels": [],
+          "priority": 5,
+          "author": "odykyi",
+          "created": "2026-12-24"
         }
       ]
     },
@@ -3456,40 +3067,13 @@
     {
       "repo": "flisk-sh/analytics",
       "branch": "main",
-      "open": 5,
+      "open": 4,
       "taken": 0,
       "hunts": [],
       "queue": [
         {
           "number": 8,
           "title": "chore(repo): flisk-sh/analytics has no Website URL in the About box, although the README links to analytics.flisk.si",
-          "labels": [
-            "documentation",
-            "enhancement",
-            "good first issue",
-            "help wanted",
-            "json-output",
-            "cli",
-            "starters",
-            "developer-experience",
-            "tests",
-            "chore",
-            "area: runtime",
-            "difficulty: easy",
-            "priority: P3",
-            "hygiene",
-            "automation",
-            "agents",
-            "consistency",
-            "dependencies"
-          ],
-          "priority": 3,
-          "author": "odykyi",
-          "created": "2026-11-15"
-        },
-        {
-          "number": 11,
-          "title": "fix(security): http://analytics.flisk.si/ serves 200 instead of redirecting to https",
           "labels": [
             "documentation",
             "enhancement",
@@ -3548,152 +3132,6 @@
           "priority": 5,
           "author": "odykyi",
           "created": "2026-12-06"
-        }
-      ]
-    },
-    {
-      "repo": "flisk-sh/flisk-import",
-      "branch": "main",
-      "open": 5,
-      "taken": 0,
-      "hunts": [],
-      "queue": [
-        {
-          "number": 14,
-          "title": "feat: import Dockerfile ENTRYPOINT, not only CMD",
-          "labels": [
-            "help wanted",
-            "difficulty: medium",
-            "hacktoberfest",
-            "area: tests"
-          ],
-          "priority": 5,
-          "author": "kburym",
-          "created": "2026-10-11"
-        },
-        {
-          "number": 84,
-          "title": "bug: build.target is dropped without a note",
-          "labels": [
-            "bug",
-            "good first issue",
-            "difficulty: easy"
-          ],
-          "priority": 5,
-          "author": "kburym",
-          "created": "2026-11-04"
-        },
-        {
-          "number": 86,
-          "title": "bug: Compose entrypoint override and debug port 9229 are dropped",
-          "labels": [
-            "bug",
-            "help wanted",
-            "difficulty: medium"
-          ],
-          "priority": 5,
-          "author": "kburym",
-          "created": "2026-11-04"
-        }
-      ]
-    },
-    {
-      "repo": "flisk-sh/flisk-docker-compose-example",
-      "branch": "master",
-      "open": 4,
-      "taken": 0,
-      "hunts": [],
-      "queue": [
-        {
-          "number": 4,
-          "title": "chore: pin the Dockerfile base image to a digest",
-          "labels": [
-            "help wanted",
-            "difficulty: medium",
-            "hacktoberfest",
-            "area: ci"
-          ],
-          "priority": 5,
-          "author": "kburym",
-          "created": "2026-10-11"
-        },
-        {
-          "number": 5,
-          "title": "chore: pin the TDK installer instead of the latest release",
-          "labels": [
-            "help wanted",
-            "difficulty: medium",
-            "hacktoberfest",
-            "area: ci"
-          ],
-          "priority": 5,
-          "author": "kburym",
-          "created": "2026-10-11"
-        },
-        {
-          "number": 11,
-          "title": "chore: add .editorconfig matching the existing files",
-          "labels": [
-            "good first issue",
-            "help wanted",
-            "difficulty: easy",
-            "hacktoberfest",
-            "area: community"
-          ],
-          "priority": 5,
-          "author": "kburym",
-          "created": "2026-10-11"
-        }
-      ]
-    },
-    {
-      "repo": "flisk-sh/flisk-auth-queue-email-example",
-      "branch": "main",
-      "open": 4,
-      "taken": 0,
-      "hunts": [],
-      "queue": [
-        {
-          "number": 2,
-          "title": "ci: run the auth-emulator tests on pull requests",
-          "labels": [
-            "good first issue",
-            "help wanted",
-            "difficulty: easy",
-            "hacktoberfest",
-            "area: ci"
-          ],
-          "priority": 5,
-          "author": "kburym",
-          "created": "2026-10-11"
-        },
-        {
-          "number": 3,
-          "title": "docs: say which parts are local stand-ins in README",
-          "labels": [
-            "good first issue",
-            "help wanted",
-            "difficulty: easy",
-            "hacktoberfest",
-            "area: docs"
-          ],
-          "priority": 5,
-          "author": "kburym",
-          "created": "2026-10-11"
-        },
-        {
-          "number": 9,
-          "title": "chore: add .editorconfig matching the existing files",
-          "labels": [
-            "good first issue",
-            "help wanted",
-            "difficulty: easy",
-            "hacktoberfest",
-            "area: community"
-          ],
-          "priority": 5,
-          "author": "kburym",
-          "created": "2026-10-11"
         }
       ]
     },
@@ -3866,50 +3304,6 @@
           "priority": 5,
           "author": "kburym",
           "created": "2026-10-11"
-        }
-      ]
-    },
-    {
-      "repo": "flisk-sh/readme-score",
-      "branch": "main",
-      "open": 3,
-      "taken": 0,
-      "hunts": [],
-      "queue": [
-        {
-          "number": 48,
-          "title": "chore(repo): automatically delete head branches is off, so merged branches pile up",
-          "labels": [
-            "documentation",
-            "enhancement",
-            "good first issue",
-            "help wanted",
-            "dependencies",
-            "difficulty: easy",
-            "priority: P3",
-            "json-output",
-            "cli",
-            "starters",
-            "developer-experience",
-            "tests",
-            "chore",
-            "area: runtime",
-            "hygiene",
-            "automation",
-            "agents",
-            "consistency"
-          ],
-          "priority": 3,
-          "author": "odykyi",
-          "created": "2026-11-15"
-        },
-        {
-          "number": 30,
-          "title": "Large POST bodies to /api/score return 502/503 and seem to take the service down",
-          "labels": [],
-          "priority": 5,
-          "author": "odykyi",
-          "created": "2026-11-11"
         }
       ]
     },
@@ -4103,6 +3497,66 @@
       ]
     },
     {
+      "repo": "flisk-sh/flisk-example",
+      "branch": "master",
+      "open": 2,
+      "taken": 0,
+      "hunts": [],
+      "queue": [
+        {
+          "number": 11,
+          "title": "docs: add a README to each service folder",
+          "labels": [
+            "good first issue",
+            "help wanted",
+            "difficulty: easy",
+            "hacktoberfest",
+            "area: docs"
+          ],
+          "priority": 5,
+          "author": "kburym",
+          "created": "2026-10-11"
+        }
+      ]
+    },
+    {
+      "repo": "flisk-sh/flisk-restaurant-example",
+      "branch": "main",
+      "open": 2,
+      "taken": 0,
+      "hunts": [],
+      "queue": [
+        {
+          "number": 60,
+          "title": "perf(ci): 'Free port 5432' step purges Postgres with apt and takes 5-31 s per job (<1 s with the fixed template)",
+          "labels": [
+            "enhancement",
+            "good first issue",
+            "help wanted",
+            "difficulty: easy",
+            "hacktoberfest",
+            "area: ci",
+            "performance",
+            "yaml",
+            "tech: github-actions",
+            "tech: postgres",
+            "area: infrastructure",
+            "rank: 8 kyu",
+            "latency",
+            "quality",
+            "benchmark",
+            "developer-experience",
+            "configuration",
+            "ci-cd",
+            "dx"
+          ],
+          "priority": 5,
+          "author": "odykyi",
+          "created": "2026-11-14"
+        }
+      ]
+    },
+    {
       "repo": "flisk-sh/create-flisk",
       "branch": "main",
       "open": 2,
@@ -4117,6 +3571,51 @@
             "difficulty: medium",
             "hacktoberfest",
             "area: ci"
+          ],
+          "priority": 5,
+          "author": "kburym",
+          "created": "2026-10-11"
+        }
+      ]
+    },
+    {
+      "repo": "flisk-sh/flisk-docker-compose-example",
+      "branch": "master",
+      "open": 2,
+      "taken": 0,
+      "hunts": [],
+      "queue": [
+        {
+          "number": 5,
+          "title": "chore: pin the TDK installer instead of the latest release",
+          "labels": [
+            "help wanted",
+            "difficulty: medium",
+            "hacktoberfest",
+            "area: ci"
+          ],
+          "priority": 5,
+          "author": "kburym",
+          "created": "2026-10-11"
+        }
+      ]
+    },
+    {
+      "repo": "flisk-sh/flisk-auth-queue-email-example",
+      "branch": "main",
+      "open": 2,
+      "taken": 0,
+      "hunts": [],
+      "queue": [
+        {
+          "number": 9,
+          "title": "chore: add .editorconfig matching the existing files",
+          "labels": [
+            "good first issue",
+            "help wanted",
+            "difficulty: easy",
+            "hacktoberfest",
+            "area: community"
           ],
           "priority": 5,
           "author": "kburym",
@@ -4275,6 +3774,42 @@
       ]
     },
     {
+      "repo": "flisk-sh/readme-score",
+      "branch": "main",
+      "open": 2,
+      "taken": 0,
+      "hunts": [],
+      "queue": [
+        {
+          "number": 48,
+          "title": "chore(repo): automatically delete head branches is off, so merged branches pile up",
+          "labels": [
+            "documentation",
+            "enhancement",
+            "good first issue",
+            "help wanted",
+            "dependencies",
+            "difficulty: easy",
+            "priority: P3",
+            "json-output",
+            "cli",
+            "starters",
+            "developer-experience",
+            "tests",
+            "chore",
+            "area: runtime",
+            "hygiene",
+            "automation",
+            "agents",
+            "consistency"
+          ],
+          "priority": 3,
+          "author": "odykyi",
+          "created": "2026-11-15"
+        }
+      ]
+    },
+    {
       "repo": "flisk-sh/readme-diagram",
       "branch": "main",
       "open": 2,
@@ -4369,78 +3904,6 @@
             "chore",
             "area: runtime",
             "difficulty: easy",
-            "priority: P3",
-            "hygiene",
-            "automation",
-            "agents",
-            "consistency",
-            "dependencies"
-          ],
-          "priority": 3,
-          "author": "odykyi",
-          "created": "2026-11-15"
-        }
-      ]
-    },
-    {
-      "repo": "flisk-sh/gardener",
-      "branch": "main",
-      "open": 2,
-      "taken": 0,
-      "hunts": [],
-      "queue": [
-        {
-          "number": 8,
-          "title": "fix(security): http://gardener.flisk.si/ serves 200 instead of redirecting to https",
-          "labels": [
-            "documentation",
-            "enhancement",
-            "good first issue",
-            "help wanted",
-            "developer-experience",
-            "difficulty: easy",
-            "json-output",
-            "cli",
-            "starters",
-            "tests",
-            "chore",
-            "area: runtime",
-            "priority: P3",
-            "hygiene",
-            "automation",
-            "agents",
-            "consistency",
-            "dependencies"
-          ],
-          "priority": 3,
-          "author": "odykyi",
-          "created": "2026-11-15"
-        }
-      ]
-    },
-    {
-      "repo": "flisk-sh/jobs",
-      "branch": "main",
-      "open": 2,
-      "taken": 0,
-      "hunts": [],
-      "queue": [
-        {
-          "number": 16,
-          "title": "fix(security): http://jobs.flisk.si/ serves 200 instead of redirecting to https",
-          "labels": [
-            "documentation",
-            "enhancement",
-            "good first issue",
-            "help wanted",
-            "difficulty: easy",
-            "developer-experience",
-            "json-output",
-            "cli",
-            "starters",
-            "tests",
-            "chore",
-            "area: runtime",
             "priority: P3",
             "hygiene",
             "automation",
