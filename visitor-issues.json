@@ -1,17 +1,4 @@
 {
-  "at": "2026-12-26T02:42:07.656Z",
-  "issues": [
-    {
-      "id": "88f4874fd214",
-      "repo": "flisk-sh/website",
-      "site": "flisk.sh",
-      "code": "button_goes_nowhere",
-      "what": "nav_start_free",
-      "path": "/docs/quickstart/",
-      "people": 1,
-      "times": 3,
-      "last": "2026-12-19T06:26:17Z",
-      "status": "waiting"
-    }
-  ]
+  "at": "2026-12-26T03:31:53.506Z",
+  "issues": []
 }
