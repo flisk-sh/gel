@@ -1,11 +1,12 @@
-# Red default branches (2026-12-26 13:29 UTC)
+# Red default branches (2026-12-26 14:30 UTC)
 
-48 fixed, 19 still red.
+48 fixed, 20 still red.
 
 ## Fixed
 
 | Repository | Was failing | Red since | Fixed | Pull request |
 |---|---|---|---|---|
+| flisk-sh/flisk-user-management | 🩺 Flisk doctor | 2026-12-26 13:29 | 2026-12-26 14:30 | https://github.com/flisk-sh/flisk-user-management/pull/60 |
 | flisk-sh/pages | Build and deploy (cancelled) | 2026-12-26 11:30 | 2026-12-26 13:29 | https://github.com/flisk-sh/pages/pull/419 |
 | flisk-sh/readme-score | Trace group ae25ecfdce5543df: readme-score /api/score error, 4 events, first 2026-12-25T22:52Z, last 2026-12-25T22:52Z, commit unknown. The error text is in flisk-sh/.github-private, branch trace-notes, trace-notes.json; do not copy it into a public place. | 2026-12-26 01:28 | 2026-12-26 13:29 | https://github.com/flisk-sh/readme-score/pull/184 |
 | flisk-sh/flisk.si | Live site https://trends.flisk.si/: the shared header shows no name on trends.flisk.si: add this site to _data/catalog.yml (an item, or bar.sites) with its name, icon and one sentence, see docs/adr/0003 | 2026-12-26 01:28 | 2026-12-26 13:29 | https://github.com/flisk-sh/flisk.si/pull/234 |
@@ -38,7 +39,6 @@
 | flisk-sh/maps | Build places | 2026-12-23 07:58 | 2026-12-23 12:24 | https://github.com/flisk-sh/maps/pull/82 |
 | flisk-sh/login | deploy / Deploy | 2026-12-23 00:32 | 2026-12-23 01:50 | https://github.com/flisk-sh/login/pull/84 |
 | flisk-sh/business | deploy / Deploy | 2026-12-22 16:16 | 2026-12-22 20:41 | https://github.com/flisk-sh/business/pull/1 |
-| flisk-sh/fleet | Test | 2026-12-22 14:39 | 2026-12-22 16:16 | https://github.com/flisk-sh/fleet/pull/253 |
 | flisk-sh/portal-template | gel / GEL guards | 2026-12-22 13:41 | 2026-12-22 16:16 | https://github.com/flisk-sh/portal-template/pull/5 |
 | flisk-sh/console | deploy / Deploy | 2026-12-22 08:03 | 2026-12-22 11:23 | - |
 | flisk-sh/demos | live (cancelled), SonarCloud Code Analysis (cancelled) | 2026-12-21 21:22 | 2026-12-21 23:51 | https://github.com/flisk-sh/demos/pull/49 |
@@ -67,7 +67,7 @@
 | flisk-sh/voto | Live site https://voto.flisk.si/: needs a new sitemap.xml, and GEL cannot place it by rule (the repository does not run GEL): serve /sitemap.xml with the pages that answer 200 and may be indexed, and name it in robots.txt | 2026-12-25 23:34 |
 | flisk-sh/connectors | Live site https://connectors.flisk.si/: needs a new sitemap.xml, and GEL cannot place it by rule (no wrangler file at the root): serve /sitemap.xml with the pages that answer 200 and may be indexed, and name it in robots.txt | 2026-12-26 01:28 |
 | flisk-sh/founder | Live site https://founder.flisk.si/: needs a new sitemap.xml, and GEL cannot place it by rule (the wrangler file at the root serves founder.flisk.si, app.flisk.si): serve /sitemap.xml with the pages that answer 200 and may be indexed, and name it in robots.txt | 2026-12-26 01:28 |
-| flisk-sh/flisk-cli | Live site https://build.flisk.si/: needs a new sitemap.xml, and GEL cannot place it by rule (no wrangler file at the root): serve /sitemap.xml with the pages that answer 200 and may be indexed, and name it in robots.txt, Live site https://mcp.flisk.sh/: needs a new sitemap.xml, and GEL cannot place it by rule (no wrangler file at the root): serve /sitemap.xml with the pages that answer 200 and may be indexed, and name it in robots.txt | 2026-12-26 01:28 |
+| flisk-sh/flisk-cli | PR bot (cancelled), Live site https://build.flisk.si/: needs a new sitemap.xml, and GEL cannot place it by rule (no wrangler file at the root): serve /sitemap.xml with the pages that answer 200 and may be indexed, and name it in robots.txt, Live site https://mcp.flisk.sh/: needs a new sitemap.xml, and GEL cannot place it by rule (no wrangler file at the root): serve /sitemap.xml with the pages that answer 200 and may be indexed, and name it in robots.txt | 2026-12-26 01:28 |
 | flisk-sh/skill-news | Live site https://skills.flisk.si/: needs a new sitemap.xml, and GEL cannot place it by rule (no wrangler file at the root): serve /sitemap.xml with the pages that answer 200 and may be indexed, and name it in robots.txt | 2026-12-26 01:28 |
 | flisk-sh/ship | Live site https://ship.flisk.si/: needs a new sitemap.xml, and GEL cannot place it by rule (assets run_worker_first takes every path: the Worker would have to serve the file): serve /sitemap.xml with the pages that answer 200 and may be indexed, and name it in robots.txt | 2026-12-26 01:28 |
 | flisk-sh/cilytics | Live site https://cilytics.flisk.si/: needs a new sitemap.xml, and GEL cannot place it by rule (no wrangler file at the root): serve /sitemap.xml with the pages that answer 200 and may be indexed, and name it in robots.txt | 2026-12-26 01:28 |
@@ -77,4 +77,5 @@
 | flisk-sh/platform | Trace group 86791edba15dc5fc: platform /api/check unexpected, 1 events, first 2026-12-26T02:42Z, last 2026-12-26T02:42Z, commit 3a7f2d3. The error text is in flisk-sh/.github-private, branch trace-notes, trace-notes.json; do not copy it into a public place., Trace group 1d26c75f0d6b6964: platform /api/check unexpected, 1 events, first 2026-12-26T02:42Z, last 2026-12-26T02:42Z, commit 3a7f2d3. The error text is in flisk-sh/.github-private, branch trace-notes, trace-notes.json; do not copy it into a public place. | 2026-12-26 06:36 |
 | flisk-sh/learn | Trace group c129e58d43ef8de9: learn /api/ask error, 10 events, first 2026-12-24T22:53Z, last 2026-12-26T05:50Z, commit unknown. The error text is in flisk-sh/.github-private, branch trace-notes, trace-notes.json; do not copy it into a public place. | 2026-12-26 13:29 |
 | flisk-sh/sdd | smoke-install (macos-latest) (cancelled) | 2026-12-26 13:29 |
-| flisk-sh/flisk-user-management | 🩺 Flisk doctor | 2026-12-26 13:29 |
+| flisk-sh/fleet | CI passed, Worker bundle | 2026-12-26 14:30 |
+| flisk-sh/flisk-saas-starter | 🚀 Flisk end-to-end smoke test (pinned) | 2026-12-26 14:30 |
