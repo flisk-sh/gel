@@ -2,9 +2,10 @@
 // One branch, gel/batch, and one PR per repo of --org (default flisk-sh) carrying every pending org change, one commit per
 // producer, in one push: one CI wave instead of one per job (docs/batch-branch.md, ADR 0015 point 3).
 // The producers are lib/batch/index.mjs; their interface is in lib/batch/plan.mjs. Each run rebuilds the branch from the
-// default branch and force-pushes it only when the planned files differ from what it holds. A branch with a commit no
-// producer made is left alone. The merge job merges the PR (lib/merge-green.mjs): on the required checks alone when every
-// producer in it is gelOnly, else once every check passed.
+// default branch and force-pushes it only when the planned files differ from what it holds, or when it is red only because
+// the default branch was and that one is green again. A branch with a commit no producer made is left alone. The merge job
+// merges the PR (lib/merge-green.mjs): on the required checks alone when every producer in it is gelOnly, else once every
+// check passed.
 // Dry run unless --apply. --only a,b limits the repos, --only-producer a,b the producers (and runs them even when not due;
 // what an open PR already carries is still planned with them, so a limited run never drops it),
 // --max N (default 25, "all" for no cap) the PRs one run opens or moves. --sha and --wait are the pin producer's.
@@ -17,6 +18,7 @@ import { PRODUCERS } from "../lib/batch/index.mjs";
 import { titlesRe, madeBy, pickProducers, urgentFirst, inTurn, planRepo, finalFiles, sameFiles, prTitle, prBody, readMarks, redChecks, suspects, noteRed, OUT_AFTER } from "../lib/batch/plan.mjs";
 import { BUMP_BRANCH, newest } from "../lib/merge-green.mjs";
 import { askAgain } from "../lib/stale-pr.mjs";
+import { redBecauseOfBase, baseRepaired } from "../lib/inherited-red.mjs";
 import { heldAlarms } from "../lib/held.mjs";
 
 const argv = process.argv.slice(2);
@@ -67,6 +69,9 @@ const requiredFor = (repo, base) => {
 };
 const once = (f) => { let v, done = false; return () => (done ? v : ((done = true), (v = f()))); };
 
+// the newest check runs of a commit on the default branch; [] when they cannot be read, so an unknown never reads as "inherited"
+const runsOf = (repo, sha) => { try { return newest(readCheckRuns(api, repo, sha)); } catch { return []; } };
+
 const tally = { out: 0, pr: 0, moved: 0, have: 0, none: 0, closed: 0, left: 0, capped: 0, fail: 0, waiting: 0 };
 const per = Object.fromEntries(enabled.map((p) => [p.name, 0]));
 const settle = makeSettle({ gh, tally });
@@ -102,9 +107,19 @@ for (const r of repos) {
     let marks = readMarks(pr ? JSON.parse(gh("pr", "view", pr.url, "--json", "body")).body : "");
     const marksBefore = JSON.stringify(marks);
     const head = commits.at(-1)?.sha;
+    // a red the PR took over from the default branch is no producer's fault, and it goes away only when the branch is built
+    // on a repaired default branch: the same files would otherwise stay red for ever (flisk.si#235)
+    let repaired = false;
     if (pr && head) {
       const failedNow = redChecks(newest(readCheckRuns(api, repo, head)));
-      if (failedNow.length) {
+      const builtOn = commits[0].parents?.[0]?.sha;
+      const inherited = failedNow.length && builtOn ? redBecauseOfBase(failedNow, redChecks(runsOf(repo, builtOn))) : null;
+      if (inherited) {
+        delete marks.red[head];
+        const today = api(`repos/${repo}/git/ref/heads/${base}`).object.sha;
+        repaired = today !== builtOn && baseRepaired(inherited, runsOf(repo, today));
+        log(`base  ${repo} ${pr.url} is red only because ${base} was (${inherited.join(", ")})${repaired ? `, and ${base} is green again: rebuilt` : ""}`);
+      } else if (failedNow.length) {
         const noted = noteRed(marks, head, suspects(enabled.filter((p) => headlines.some((h) => madeBy(p, h)))));
         marks = noted.marks;
         for (const name of noted.left) {
@@ -140,7 +155,7 @@ for (const r of repos) {
     let branchPaths = null;
     try { branchPaths = api(`repos/${repo}/compare/${base}...${BRANCH}`).files.map((f) => f.filename); } catch (e) { if (!notFound(e)) throw e; }
     const same = sameFiles(final, branchPaths, (path) => read(repo, path, BRANCH));
-    if (same && pr) {
+    if (same && pr && !repaired) {
       log(`have  ${repo} ${pr.url} ${what}`); tally.have++;
       if (apply && JSON.stringify(marks) !== marksBefore) gh("pr", "edit", pr.url, "--body", prBody(planned, marks));
       settle(repo, base, pr.url); continue;
@@ -151,7 +166,7 @@ for (const r of repos) {
 
     // one commit per producer on top of the default branch, then the branch is moved once: one push, one CI wave.
     // A branch that already holds these files (its PR was closed by hand or never opened) only needs the PR.
-    if (!same) push(repo, base, planned);
+    if (!same || repaired) push(repo, base, planned);
     let url;
     if (pr) { gh("pr", "edit", pr.url, "--title", prTitle(planned), "--body", prBody(planned, marks)); url = pr.url; tally.moved++; log(`moved ${repo} ${url} ${what}`);
       // the change a reviewer asked for comes from a producer, so whoever asked is told to look again (ADR 0037)
