@@ -1,11 +1,12 @@
-# Red default branches (2026-12-26 04:33 UTC)
+# Red default branches (2026-12-26 05:36 UTC)
 
-47 fixed, 19 still red.
+48 fixed, 18 still red.
 
 ## Fixed
 
 | Repository | Was failing | Red since | Fixed | Pull request |
 |---|---|---|---|---|
+| flisk-sh/analytics | Dependabot | 2026-12-26 04:33 | 2026-12-26 05:36 | https://github.com/flisk-sh/analytics/pull/271 |
 | flisk-sh/website | build | 2026-12-25 19:41 | 2026-12-26 01:28 | https://github.com/flisk-sh/website/pull/399 |
 | flisk-sh/learn | Trace group c129e58d43ef8de9: learn /api/ask error, 9 events, first 2026-12-24T22:53Z, last 2026-12-25T12:49Z, commit unknown. The error text is in flisk-sh/.github-private, branch trace-notes, trace-notes.json; do not copy it into a public place. | 2026-12-25 01:22 | 2026-12-26 01:28 | https://github.com/flisk-sh/learn/pull/222 |
 | flisk-sh/flisk-skills | validate | 2026-12-26 00:24 | 2026-12-26 01:28 | https://github.com/flisk-sh/flisk-skills/pull/88 |
@@ -76,4 +77,3 @@
 | flisk-sh/badges | Live site https://badges.flisk.si/: /sitemap.txt is not a sitemap: it has no urlset | 2026-12-26 01:28 |
 | flisk-sh/cilytics | Live site https://cilytics.flisk.si/: needs a new sitemap.xml, and GEL cannot place it by rule (no wrangler file at the root): serve /sitemap.xml with the pages that answer 200 and may be indexed, and name it in robots.txt | 2026-12-26 01:28 |
 | flisk-sh/trends | deploy / Deploy, gel / GEL guards, Live site https://portal-template.flisk.si/: does not open: Chrome could not open https://portal-template.flisk.si/: net::ERR_NAME_NOT_RESOLVED | 2026-12-26 01:28 |
-| flisk-sh/analytics | Dependabot | 2026-12-26 04:33 |
