@@ -1,49 +1,10 @@
 {
-  "at": "2026-12-26T12:54:21.048Z",
+  "at": "2026-12-26T16:03:38.824Z",
   "repos": [
     {
       "repo": "flisk-sh/flisk-cli",
       "branch": "main",
       "prs": [
-        {
-          "number": 1394,
-          "title": "MCP tools: show service names that equal a .env value",
-          "kind": "contributor",
-          "author": "jay23606",
-          "branch": "pr-go/1372-mcp-tools-replace-service-names-with-red",
-          "base": "main",
-          "draft": false,
-          "labels": [
-            "documentation",
-            "ci",
-            "release-input",
-            "area: cli",
-            "area: infrastructure",
-            "area: engine",
-            "area: tests",
-            "area: scripts",
-            "tech: typescript",
-            "tech: bun",
-            "tech: javascript",
-            "tech: vitest",
-            "tech: tilt",
-            "tech: starlark",
-            "tech: github-actions",
-            "tech: hono",
-            "agents"
-          ],
-          "created": "2026-12-26",
-          "ageDays": 0,
-          "ageHours": 11,
-          "state": "unknown",
-          "failing": [],
-          "files": 87,
-          "additions": 1649,
-          "deletions": 326,
-          "maintainerCanModify": true,
-          "major": false,
-          "asked": null
-        },
         {
           "number": 1402,
           "title": "fix(mcp): forward AbortSignal in wait, status, config_verify, and stack_assign",
@@ -64,8 +25,8 @@
           ],
           "created": "2026-12-26",
           "ageDays": 0,
-          "ageHours": 3,
-          "state": "unknown",
+          "ageHours": 6,
+          "state": "blocked",
           "failing": [],
           "files": 16,
           "additions": 112,
@@ -77,114 +38,27 @@
       ]
     },
     {
-      "repo": "flisk-sh/run-my-agents",
+      "repo": "flisk-sh/ship",
       "branch": "main",
       "prs": [
         {
-          "number": 549,
-          "title": "fix(paths): read files from any folder in 2 files (GEL)",
+          "number": 132,
+          "title": "chore(gel): batched changes (principles, sync-retry)",
           "kind": "gel",
           "author": "flisk-gel[bot]",
-          "branch": "gel/fix-file-url-path",
+          "branch": "gel/batch",
           "base": "main",
           "draft": false,
           "labels": [],
           "created": "2026-12-26",
           "ageDays": 0,
-          "ageHours": 4,
+          "ageHours": 3,
           "state": "blocked",
           "failing": [
-            "CI passed",
-            "Web",
-            "Check"
+            "test"
           ],
           "files": 2,
-          "additions": 4,
-          "deletions": 2,
-          "maintainerCanModify": false,
-          "major": false,
-          "asked": null
-        }
-      ]
-    },
-    {
-      "repo": "flisk-sh/gel",
-      "branch": "main",
-      "prs": [
-        {
-          "number": 702,
-          "title": "fix(security): change the code behind code-scanning alert #78",
-          "kind": "gel",
-          "author": "flisk-gel[bot]",
-          "branch": "gel/alert-js-bad-code-sanitization",
-          "base": "main",
-          "draft": false,
-          "labels": [],
-          "created": "2026-12-26",
-          "ageDays": 0,
-          "ageHours": 6,
-          "state": "dirty",
-          "failing": [
-            "gel / GEL guards"
-          ],
-          "files": 1,
-          "additions": 4,
-          "deletions": 2,
-          "maintainerCanModify": false,
-          "major": false,
-          "asked": null
-        }
-      ]
-    },
-    {
-      "repo": "flisk-sh/games",
-      "branch": "main",
-      "prs": [
-        {
-          "number": 77,
-          "title": "Add Mergesaw, a daily tile-swapping jigsaw",
-          "kind": "contributor",
-          "author": "princehuang",
-          "branch": "add/mergesaw-daily",
-          "base": "main",
-          "draft": false,
-          "labels": [],
-          "created": "2026-12-26",
-          "ageDays": 0,
-          "ageHours": 2,
-          "state": "unknown",
-          "failing": [],
-          "files": 1,
-          "additions": 15,
-          "deletions": 0,
-          "maintainerCanModify": true,
-          "major": false,
-          "asked": null
-        }
-      ]
-    },
-    {
-      "repo": "flisk-sh/library",
-      "branch": "main",
-      "prs": [
-        {
-          "number": 54,
-          "title": "fix(page): make 2 search links form buttons, so a crawler cannot walk them forever (GEL)",
-          "kind": "gel",
-          "author": "flisk-gel[bot]",
-          "branch": "gel/fix-crawl-loop",
-          "base": "main",
-          "draft": false,
-          "labels": [],
-          "created": "2026-12-26",
-          "ageDays": 0,
-          "ageHours": 4,
-          "state": "unstable",
-          "failing": [
-            "Test"
-          ],
-          "files": 2,
-          "additions": 22,
+          "additions": 9,
           "deletions": 2,
           "maintainerCanModify": false,
           "major": false,
