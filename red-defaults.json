@@ -1,5 +1,5 @@
 {
-  "at": "2026-12-26T22:30:58.285Z",
+  "at": "2026-12-26T23:32:28.028Z",
   "red": [
     {
       "repo": "flisk-sh/gel",
@@ -214,6 +214,14 @@
       "private": false,
       "failing": [
         "🚀 Flisk end-to-end smoke test (pinned)"
+      ]
+    },
+    {
+      "repo": "flisk-sh/vercel-store",
+      "branch": "main",
+      "private": false,
+      "failing": [
+        "codeql / Analyze (javascript-typescript) (cancelled)"
       ]
     }
   ],
@@ -782,6 +790,12 @@
       "since": "2026-12-26T22:30:58.285Z",
       "failing": [
         "Trace group d4dd2b75a992e027: link-preview /api/count error, 1 events, first 2026-12-26T18:47Z, last 2026-12-26T18:47Z, commit unknown. The error text is in flisk-sh/.github-private, branch trace-notes, trace-notes.json; do not copy it into a public place."
+      ]
+    },
+    "flisk-sh/vercel-store": {
+      "since": "2026-12-26T23:32:28.028Z",
+      "failing": [
+        "codeql / Analyze (javascript-typescript) (cancelled)"
       ]
     }
   }
