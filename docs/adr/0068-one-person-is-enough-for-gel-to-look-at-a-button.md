@@ -1,6 +1,6 @@
 # 0068. One person is enough for GEL to look at a button
 
-Date: 2026-12-26. Status: proposed. It waits for the owner. Changes the thresholds of [ADR 0064](0064-gel-fixes-what-visitors-run-into.md).
+Date: 2026-12-26. Status: accepted by the owner. Changes the thresholds of [ADR 0064](0064-gel-fixes-what-visitors-run-into.md).
 
 ## Context
 
