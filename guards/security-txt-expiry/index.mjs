@@ -7,7 +7,7 @@ import { isWrittenCode, lineAt } from "../../lib/js-code.mjs";
 export const name = "security-txt-expiry";
 export const DAYS = 180;
 const DAY = 86_400_000;
-const TEST = /(?:^|\/)(?:tests?|__tests__|fixtures?)\/|\.(?:test|spec)\.[cm]?[jt]sx?$/;
+const TEST = /(?:(?:^|\/)(?:tests?|__tests__|fixtures?)\/)|(?:\.(?:test|spec)\.[cm]?[jt]sx?$)/;
 // only security.txt writes this field as an ISO date: the HTTP header of the same name has "Thu, 01 Dec 2027"
 const EXPIRES = /\bExpires:[ \t]*(\d{4}-\d\d-\d\d[Tt][\d:.]{5,16}(?:[Zz]|[+-]\d\d:\d\d))/gi;
 
