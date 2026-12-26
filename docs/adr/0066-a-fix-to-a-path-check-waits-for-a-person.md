@@ -12,7 +12,7 @@ Most of these lines guard against a path that leaves the project.
 - The guard `path-outside` reports the check only where the value provably comes from `relative()` of a path module.
 - The fixer writes `rel === ".." || rel.startsWith(`..${sep}`)`. Every path that leaves the folder is still refused: `relative()`
   returns a normalized path, so one that leaves starts with the segment `..`, or is absolute (another Windows drive).
-- `autoMerge` is false. ADR 0002 lets a fixer merge itself where the program does what it did before. Here the check accepts more than
+- `autoMerge` and `inPr` are false: an open pull request merges on green checks, so a fix pushed into one would land unread too. ADR 0002 lets a fixer merge itself where the program does what it did before. Here the check accepts more than
   before, and it is often a security check.
 
 ## Alternatives

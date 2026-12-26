@@ -33,6 +33,22 @@ function sameScope(code, from, to) {
   return true;
 }
 
+/** Pure: is `id`, declared before `from`, something else by the time `to` runs: declared again, or a parameter on the way there? */
+function shadowed(code, id, from, to) {
+  for (const m of code.slice(from, to).matchAll(new RegExp(`(?<![\\w$.])${id.replaceAll("$", "\\$&")}(?![\\w$])`, "g"))) {
+    const at = from + m.index;
+    if (/\b(?:const|let|var)$/.test(code.slice(from, at).trimEnd()) && sameScope(code, at, to)) return true;
+    if (/^\s*=>/.test(code.slice(at + id.length, to))) return true;
+    // in a parameter list: `(a, rel) =>`, `function (rel) {`, `name(rel) {`
+    let open = at - 1, depth = 0;
+    while (open >= from && (depth || code[open] !== "(") && code[open] !== ";") { if (code[open] === ")") depth++; else if (code[open] === "(") depth--; open--; }
+    if (code[open] !== "(" || open < from) continue;
+    const after = code.slice(closing(code, open) + 1, to).trimStart();
+    if (/^(?:=>|:[^=;{}]{0,80}=>)/.test(after) || (/^[{:]/.test(after) && !/\b(?:if|while|for|switch|with)$/.test(code.slice(0, open).trimEnd().slice(-8)) && /^(?::[^=;{}?]{0,80})?\{/.test(after))) return true;
+  }
+  return false;
+}
+
 // `.split(path.sep).join("/")` and the like: from here on the separator is a slash
 const SLASHES = /^\.split\((?:[\w$]+\.)?sep\)\.join\((["'])\/\1\)$|^\.replaceAll\((["'])\\\\\2,(["'])\/\3\)$|^\.replace\(\/\\\\\/g,(["'])\/\4\)$/;
 
@@ -58,7 +74,7 @@ export function dotDots(text) {
     const close = closing(code, m.index + m[0].length - 1);
     if (close < 0 || !/^(["'`])\.\.\1$/.test(text.slice(m.index + m[0].length, close).trim())) continue;
     const from = known.filter((k) => k.id === m[1] && k.end < m.index && sameScope(code, k.at, m.index)).at(-1);
-    if (from) out.push({ at: m.index, end: close + 1, line: lineAt(text, m.index), name: m[1], sep: from.sep, mod: from.mod, quote: text.slice(m.index + m[0].length).trim()[0] });
+    if (from && !shadowed(code, m[1], from.end, m.index)) out.push({ at: m.index, end: close + 1, line: lineAt(text, m.index), name: m[1], sep: from.sep, mod: from.mod, quote: text.slice(m.index + m[0].length).trim()[0] });
   }
   return out;
 }

@@ -109,7 +109,7 @@ The config fixers (`lib/fix-config.mjs`, [ADR 0024](adr/0024-config-gaps-are-fix
 
 `file-url-path` (branch `gel/fix-file-url-path`, same matrix, auto-merged, also run on failing pull requests) turns `new URL(X, import.meta.url).pathname` into `fileURLToPath(new URL(X, import.meta.url))` and adds the import. It edits tests too, because it reads code only and never the inside of a string ([ADR 0065](adr/0065-gel-fixes-code-that-a-review-comment-named.md)).
 
-`path-outside` (branch `gel/fix-path-outside`, same matrix, **not** auto-merged, also run on failing pull requests) turns `rel.startsWith("..")` on a result of `relative()` into a check for `..` or `..` and a separator, and imports `sep`. A person merges it, because the check then lets names such as `..assets` through ([ADR 0066](adr/0066-a-fix-to-a-path-check-waits-for-a-person.md)).
+`path-outside` (branch `gel/fix-path-outside`, same matrix, **not** auto-merged, not run on pull requests) turns `rel.startsWith("..")` on a result of `relative()` into a check for `..` or `..` and a separator, and imports `sep`. A person merges it, because the check then lets names such as `..assets` through ([ADR 0066](adr/0066-a-fix-to-a-path-check-waits-for-a-person.md)).
 
 **Every job on one page.** [status.md](https://github.com/flisk-sh/gel/blob/fix-report/status.md) says for each GEL job whether its changes go in the batch, whether it works, and which pull requests to look at. `lib/jobs.mjs` is the list it is made from; a test fails when a workflow, a batch producer or a fixer is not in it ([ADR 0039](adr/0039-what-goes-in-the-batch-and-one-page-that-shows-every-job.md)).
 

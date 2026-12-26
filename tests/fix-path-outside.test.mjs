@@ -25,7 +25,8 @@ test("each form is written so that it means the same in its place", () => {
   assert.equal(body('  if (!rel.startsWith("..") && !path.isAbsolute(rel)) return rel;'), '  if (rel !== ".." && !rel.startsWith(`..${path.sep}`) && !path.isAbsolute(rel)) return rel;');
   assert.equal(body("  return rel.startsWith('..') && file;"), "  return (rel === '..' || rel.startsWith(`..${path.sep}`)) && file;");
   assert.equal(body('  return rel.startsWith("..") === true;'), '  return (rel === ".." || rel.startsWith(`..${path.sep}`)) === true;');
-  assert.equal(body('  return !rel.startsWith("..") && rel !== "..";'), '  return !rel.startsWith(`..${path.sep}`) && rel !== "..";');
+  assert.equal(body('  return !rel.startsWith("..") && rel !== "..";'), '  return rel !== ".." && !rel.startsWith(`..${path.sep}`) && rel !== "..";');
+  assert.equal(body('  return (rel === ".." && up) || rel.startsWith("..");'), '  return (rel === ".." && up) || rel === ".." || rel.startsWith(`..${path.sep}`);');
   assert.equal(body('  return a && rel.startsWith("..") || b;'), '  return a && (rel === ".." || rel.startsWith(`..${path.sep}`)) || b;');
 });
 
@@ -44,6 +45,6 @@ test("what it cannot prove is left as written, and a person merges the rest", ()
     assert.deepEqual([res.text, res.done], [t, 0]);
     assert.match(res.left[0].why, why);
   }
-  assert.equal(FIXERS["path-outside"].autoMerge, false);
+  assert.deepEqual([FIXERS["path-outside"].autoMerge, FIXERS["path-outside"].inPr], [false, false]);
   assert.deepEqual(outsideOf("path-outside", ["src/a.ts", "package.json"]), ["package.json"]);
 });
