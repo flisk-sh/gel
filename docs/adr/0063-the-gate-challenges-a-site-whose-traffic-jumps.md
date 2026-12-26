@@ -55,3 +55,35 @@ GitHub environment `firewall-gate`, which only `main` can use, so a pull request
   rule has to join an existing one.
 - flisk-sh/secrets ADR 0037 is the lasting check on the old addresses of videos.flisk.si. The gate is for the next site, which nobody
   has listed yet.
+
+## Proposed on 2026-12-26: the check on every site
+
+Status: proposed. It is live only once the owner merges the pull request that adds this section.
+
+**Why.** The gate looks at one Worker at a time. A scan spread over many sites stays under 1,000 requests an hour on each, so it opens nothing: 7,680 an hour
+over 40 sites trips no site, while the same crowd on one site does. This has happened: on Dec 16 about 54,500 bot requests came in over all sites, and on Dec 22 one
+scanner on all sites was 20% of the day (ADR 0019).
+
+**On**, when all three hold:
+
+- the last 60 minutes and the average of the last three full hours both lead to 100,000 or more requests by midnight UTC. Page visits of sites that are gated by
+  themselves are left out, because they are about to stop;
+- at least a third of what is left of the last hour is page visits. The check does not meet connector calls, so it stays off when they are the cause (Dec 21);
+- `GEL_GATE_ALL` is not `off`.
+
+**Off:** after 6 hours, once the day is heading for fewer than 90,000. The count starts again at midnight UTC, so a new day soon ends it.
+
+It uses the gate's own rule in both zones, so it needs no new slot, right or key. The exemptions are the same: connectors, APIs, sign-in, files, verified search
+engines and the videos pages that stay open. The four sites that are never gated and those in `GEL_GATE_SKIP` are left out. It opens the same issue and
+mentions the owner once.
+
+**What it costs.** On such a day a real visitor of any site may see a short check, also one who comes from Hacker News. A program that reads a page address without being a
+verified bot, such as an uptime monitor, is refused; ADR 0019 tells of one that a rule for whole towns stopped. So read what the rule met on the first day it is on.
+The alternative on such a day is error 1027 on every Worker until midnight UTC.
+
+**What is not proven.** The hourly counts of Dec 16 and 22 are not in this repository, so the tests use an invented day: 2,000 requests an hour, plus 3,000, 5,000 or
+7,680 from 03:00. The day stays under the limit in all three. The script ran against a stand-in for Cloudflare, not the account. After the merge, start the
+workflow once with `dry_run`.
+
+Rejected: a lower threshold for each site (a scan over 40 sites is about 190 an hour on each, which a busy hour also reaches), and naming every host in the rule (about a
+hundred names come close to Cloudflare's 4,096 characters).

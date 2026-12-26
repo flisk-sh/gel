@@ -1,6 +1,6 @@
 import { test } from "node:test";
 import assert from "node:assert/strict";
-import { CALM, MAX_HOSTS, NAME, body, decide, describe, expression, gated, jumped, meets, pageVisits } from "../lib/quota-gate.mjs";
+import { ALL, CALM, MAX_HOSTS, NAME, NEVER, body, decide, decideAll, describe, expression, gated, heading, jumped, meets, pageVisits } from "../lib/quota-gate.mjs";
 
 const at = (t) => new Date(`2026-12-25T${t}:00Z`);
 const videos = { host: "videos.flisk.si", requests: 1523, share: 0.9 };
@@ -75,4 +75,60 @@ test("the videos home page and hand-picked films stay open while videos is gated
 test("the public issue shows a site only by the name it is given", () => {
   const text = body({ "secret.flisk.si": at("03:00") }, null, () => "a private site");
   assert.ok(!text.includes("secret.flisk.si") && text.includes("a private site") && text.includes("not read"));
+});
+
+// Counts of an invented day: 2,000 requests an hour is a normal day, and from 03:00 a scan of many sites adds `extra` an hour.
+const day = (extra, share = 1) => {
+  let used = 0, since = null, opened = false;
+  const hours = [];
+  for (let h = 0; h < 24; h++) {
+    const now = new Date(Date.UTC(2026, 11, 25, h));
+    if (h) {
+      const lastHour = hours.at(-1);
+      since = decideAll({ end: heading({ used, hours, lastHour, now }), lastHour, visits: 600 + (lastHour - 2000) * share, since, now });
+      opened ||= since !== null;
+    }
+    const scan = h >= 3 && !since ? extra : 0;
+    hours.push(2000 + scan);
+    used += 2000 + scan;
+  }
+  return { used, opened };
+};
+test("a scan spread over many sites trips no single site, and the check on every site keeps the day under the limit", () => {
+  const sites = Object.fromEntries(Array.from({ length: 40 }, (_, i) => [`w${i}`, 192]));
+  assert.deepEqual(jumped(sites, Object.fromEntries(Object.keys(sites).map((s) => [s, Array(7).fill(400)]))), []);
+  for (const extra of [3000, 5000, 7680]) {
+    const d = day(extra);
+    assert.ok(d.opened && d.used < 100_000, `${extra} an hour: ${d.used}`);
+  }
+});
+test("a normal day, and a jump of connector calls, do not turn the check on for every site", () => {
+  assert.deepEqual(day(0), { used: 48_000, opened: false });
+  assert.equal(day(5000, 0).opened, false, "the check would not meet connector calls");
+});
+test("one busy hour, the first hour of a day, and a site that is gated already do not turn it on for every site", () => {
+  const h = (o) => heading({ used: 10_000, hours: [2000, 2000, 2000], lastHour: 9000, now: at("04:00"), ...o });
+  assert.equal(h(), 50_000);
+  assert.equal(h({ hours: [], now: at("00:30") }), 10_000);
+  assert.equal(h({ hours: [9000, 9000, 9000] }), 190_000);
+  assert.equal(h({ hours: [9000, 9000, 9000], gatedVisits: 7000 }), 50_000);
+});
+test("the check on every site stays six hours, goes once the day is safe, and the owner can stop it", () => {
+  const since = at("06:00");
+  const still = (o) => decideAll({ end: 50_000, since, now: at("12:00"), ...o });
+  assert.equal(still({ now: at("11:59") }), since);
+  assert.equal(still(), null);
+  assert.equal(still({ end: 90_000 }), since);
+  assert.equal(still({ now: at("07:00"), off: true }), null);
+});
+test("the rule for every site covers all but sign-in and skipped sites, keeps the same exemptions, and survives in the description", () => {
+  const text = expression([ALL], ["tools.flisk.si", 'x"} or true']);
+  assert.ok(text.startsWith(`(not http.host in {${[...NEVER, "tools.flisk.si"].map((h) => `"${h}"`).join(" ")}}) and `));
+  for (const part of ['"/mcp"', 'not starts_with(http.request.uri.path, "/api/")', '"/watch/vimeo/"']) assert.ok(text.includes(part), part);
+  assert.ok(!text.includes("or true") && text.length < 4096);
+  const state = { ...Object.fromEntries(Array.from({ length: MAX_HOSTS }, (_, i) => [`a-very-long-name-for-a-site-${i}.flisk.si`, at("03:15")])), [ALL]: at("06:00") };
+  assert.ok(describe(state).length < 500);
+  assert.deepEqual(gated(describe(state)), state);
+  const issue = body({ [ALL]: at("06:00") }, { "a.flisk.si": 3, "b.flisk.si": 4 }, () => assert.fail("not a site to look up"));
+  assert.match(issue, /\| every site \| 2026-12-25 06:00 UTC \| 7 \|/);
 });
