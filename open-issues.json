@@ -1,10 +1,10 @@
 {
-  "at": "2026-12-26T10:13:43.357Z",
+  "at": "2026-12-26T12:53:32.277Z",
   "repos": [
     {
       "repo": "flisk-sh/chat",
       "branch": "main",
-      "open": 97,
+      "open": 91,
       "taken": 0,
       "hunts": [],
       "queue": [
@@ -131,25 +131,6 @@
           "created": "2026-12-02"
         },
         {
-          "number": 769,
-          "title": "fix(chat): final answer claims 3 files created but the transcript has 1 write (1,450 chars) and no published page",
-          "labels": [
-            "bug",
-            "enhancement",
-            "help wanted",
-            "difficulty: medium",
-            "priority: P2",
-            "quality",
-            "user-experience",
-            "area: api",
-            "consistency",
-            "area: pages"
-          ],
-          "priority": 2,
-          "author": "odykyi",
-          "created": "2026-12-02"
-        },
-        {
           "number": 793,
           "title": "fix(chat): portfolio task ends on \"Let me use the built-in portfolio layout instead\" with no page and no next step (9 tool calls, 7 fail-over rows)",
           "labels": [
@@ -249,24 +230,6 @@
           "created": "2026-12-02"
         },
         {
-          "number": 824,
-          "title": "fix(chat): pricing page answer claims a monthly/yearly toggle that the published page does not have (2 of 3 requested features)",
-          "labels": [
-            "bug",
-            "priority: P2",
-            "quality",
-            "user-experience",
-            "tests",
-            "consistency",
-            "area: pages",
-            "onboarding",
-            "area: sites"
-          ],
-          "priority": 2,
-          "author": "odykyi",
-          "created": "2026-12-03"
-        },
-        {
           "number": 825,
           "title": "perf(pages): generated hero photo inlined as base64 is 89% of a 706 KB page; 523 KB re-downloaded every 60 s",
           "labels": [
@@ -284,43 +247,6 @@
           "priority": 2,
           "author": "odykyi",
           "created": "2026-12-03"
-        },
-        {
-          "number": 840,
-          "title": "fix(sites): wedding invitation publishes a programme with times the user never gave (6:00 pm, 7:30 pm) and the answer claims a dress-code note that is not on the page",
-          "labels": [
-            "bug",
-            "priority: P2",
-            "quality",
-            "user-experience",
-            "tests",
-            "consistency",
-            "area: pages",
-            "i18n",
-            "area: sites"
-          ],
-          "priority": 2,
-          "author": "odykyi",
-          "created": "2026-12-04"
-        },
-        {
-          "number": 841,
-          "title": "fix(sites): bakery menu shows cake prices the owner never gave (£14, £16; the stated £12 is missing) with no placeholder or warning",
-          "labels": [
-            "bug",
-            "documentation",
-            "priority: P2",
-            "quality",
-            "user-experience",
-            "tests",
-            "consistency",
-            "area: pages",
-            "i18n",
-            "area: sites"
-          ],
-          "priority": 2,
-          "author": "odykyi",
-          "created": "2026-12-04"
         },
         {
           "number": 178,
@@ -417,13 +343,75 @@
           "priority": 3,
           "author": "odykyi",
           "created": "2026-11-22"
+        },
+        {
+          "number": 421,
+          "title": "The page labels are translated only for Ukrainian; every other locale stays English",
+          "labels": [
+            "enhancement",
+            "difficulty: medium",
+            "tech: javascript",
+            "area: frontend",
+            "journey: first-visit",
+            "quality",
+            "user-experience",
+            "priority: P3",
+            "consistency",
+            "frontend"
+          ],
+          "priority": 3,
+          "author": "odykyi",
+          "created": "2026-11-23"
+        },
+        {
+          "number": 438,
+          "title": "feat(home): show generated output in a resizable artifact side panel with a card in the chat",
+          "labels": [
+            "enhancement",
+            "difficulty: medium",
+            "area: frontend",
+            "user-experience",
+            "priority: P3"
+          ],
+          "priority": 3,
+          "author": "odykyi",
+          "created": "2026-11-24"
+        },
+        {
+          "number": 440,
+          "title": "feat(home): assistant messages with Markdown tables and titled, language-tagged code blocks",
+          "labels": [
+            "enhancement",
+            "difficulty: medium",
+            "tech: javascript",
+            "area: frontend",
+            "user-experience",
+            "priority: P3"
+          ],
+          "priority": 3,
+          "author": "odykyi",
+          "created": "2026-11-24"
+        },
+        {
+          "number": 442,
+          "title": "feat(home): attachment and mention chips on user messages, date dividers, timestamps, toasts",
+          "labels": [
+            "enhancement",
+            "difficulty: medium",
+            "area: frontend",
+            "user-experience",
+            "priority: P3"
+          ],
+          "priority": 3,
+          "author": "odykyi",
+          "created": "2026-11-24"
         }
       ]
     },
     {
       "repo": "flisk-sh/flisk-cli",
       "branch": "main",
-      "open": 50,
+      "open": 40,
       "taken": 0,
       "hunts": [],
       "queue": [
@@ -436,20 +424,6 @@
             "dogfood",
             "has-repro",
             "root-cause-known",
-            "priority: P1"
-          ],
-          "priority": 1,
-          "author": "odykyi",
-          "created": "2026-12-16"
-        },
-        {
-          "number": 1010,
-          "title": "Registering a shared library (--type sdk) breaks `flisk up`: the SDK is treated as a Docker service",
-          "labels": [
-            "bug",
-            "area: cli",
-            "dogfood",
-            "has-repro",
             "priority: P1"
           ],
           "priority": 1,
@@ -607,27 +581,6 @@
           "created": "2026-12-12"
         },
         {
-          "number": 889,
-          "title": "perf: MCP tool timeout only sends SIGTERM to the nested flisk, so a stuck call hangs forever and its docker/tilt children are orphaned",
-          "labels": [
-            "bug",
-            "good first issue",
-            "performance",
-            "area: cli",
-            "tech: typescript",
-            "dogfood",
-            "root-cause-known",
-            "needs-test",
-            "tdd",
-            "difficulty: medium",
-            "quality: reliability",
-            "priority: P2"
-          ],
-          "priority": 2,
-          "author": "odykyi",
-          "created": "2026-12-12"
-        },
-        {
           "number": 894,
           "title": "perf: `flisk logs` on a local-process project reads, splits and regex-parses each service's entire append-only log to return --tail lines",
           "labels": [
@@ -678,35 +631,6 @@
           "created": "2026-12-16"
         },
         {
-          "number": 1362,
-          "title": "MCP resource_run silently drops non-string command parts and runs a different command",
-          "labels": [
-            "bug",
-            "good first issue",
-            "dogfood",
-            "has-repro",
-            "difficulty: easy",
-            "priority: P2"
-          ],
-          "priority": 2,
-          "author": "odykyi",
-          "created": "2026-12-25"
-        },
-        {
-          "number": 1363,
-          "title": "flisk mcp does not answer ping or any other request while a tool call is running",
-          "labels": [
-            "bug",
-            "dogfood",
-            "has-repro",
-            "difficulty: medium",
-            "priority: P2"
-          ],
-          "priority": 2,
-          "author": "odykyi",
-          "created": "2026-12-25"
-        },
-        {
           "number": 1370,
           "title": "Cancelling an MCP wait, status, config_verify or stack_assign call does not stop it",
           "labels": [
@@ -729,21 +653,6 @@
             "dogfood",
             "has-repro",
             "difficulty: medium",
-            "priority: P2"
-          ],
-          "priority": 2,
-          "author": "odykyi",
-          "created": "2026-12-25"
-        },
-        {
-          "number": 1373,
-          "title": "MCP project_info on a folder that is not a Flisk project returns a success with no hint that it is not one",
-          "labels": [
-            "bug",
-            "good first issue",
-            "dogfood",
-            "has-repro",
-            "difficulty: easy",
             "priority: P2"
           ],
           "priority": 2,
@@ -790,13 +699,121 @@
           "priority": 3,
           "author": "odykyi",
           "created": "2026-12-06"
+        },
+        {
+          "number": 466,
+          "title": "Committed cli/dist build output causes merge conflicts, noisy diffs and wider test runs",
+          "labels": [
+            "enhancement",
+            "performance",
+            "needs-decision",
+            "area: cli",
+            "area: infrastructure",
+            "tech: typescript",
+            "tech: bun",
+            "dogfood",
+            "triaged",
+            "dx",
+            "difficulty: medium",
+            "journey: contributor-setup",
+            "priority: P3",
+            "quality: dx"
+          ],
+          "priority": 3,
+          "author": "odykyi",
+          "created": "2026-12-06"
+        },
+        {
+          "number": 704,
+          "title": "project and projects are different commands with near-identical names (and info --check duplicates project --check)",
+          "labels": [
+            "bug",
+            "needs-decision",
+            "area: cli",
+            "dogfood",
+            "has-repro",
+            "first-run",
+            "discoverability",
+            "difficulty: easy",
+            "priority: P3",
+            "journey: first-run",
+            "quality: dx"
+          ],
+          "priority": 3,
+          "author": "odykyi",
+          "created": "2026-12-09"
+        },
+        {
+          "number": 866,
+          "title": "perf: getContainerRuntimeStatus runs docker ps, colima status and podman ps in sequence through the shell, each with a 10 s sync timeout",
+          "labels": [
+            "bug",
+            "good first issue",
+            "performance",
+            "area: cli",
+            "tech: typescript",
+            "tech: docker",
+            "dogfood",
+            "root-cause-known",
+            "needs-test",
+            "tdd",
+            "difficulty: easy",
+            "quality: reliability",
+            "priority: P3"
+          ],
+          "priority": 3,
+          "author": "odykyi",
+          "created": "2026-12-12"
+        },
+        {
+          "number": 875,
+          "title": "perf: flisk up hashes all 307 vendored engine and template files (2.0 MB) on every run just to decide whether to regenerate",
+          "labels": [
+            "bug",
+            "good first issue",
+            "performance",
+            "area: cli",
+            "tech: typescript",
+            "dogfood",
+            "has-repro",
+            "root-cause-known",
+            "needs-test",
+            "tdd",
+            "difficulty: medium",
+            "quality: reliability",
+            "priority: P3"
+          ],
+          "priority": 3,
+          "author": "odykyi",
+          "created": "2026-12-12"
+        },
+        {
+          "number": 104,
+          "title": "flisk: '-v' means --version at top level, --verbose in 'resources', and an error in 'logs' (3 meanings in 3 commands)",
+          "labels": [
+            "bug",
+            "help wanted",
+            "needs-decision",
+            "priority:low",
+            "area: cli",
+            "tech: typescript",
+            "dogfood",
+            "has-repro",
+            "triaged",
+            "dx",
+            "discoverability",
+            "docs-mismatch"
+          ],
+          "priority": 5,
+          "author": "odykyi",
+          "created": "2026-11-30"
         }
       ]
     },
     {
       "repo": "flisk-sh/run-my-agents",
       "branch": "main",
-      "open": 33,
+      "open": 30,
       "taken": 0,
       "hunts": [],
       "queue": [
@@ -809,22 +826,6 @@
             "area: hook",
             "rfc",
             "difficulty: hard",
-            "tech: node",
-            "dx",
-            "claude-code"
-          ],
-          "priority": 5,
-          "author": "odykyi",
-          "created": "2026-11-02"
-        },
-        {
-          "number": 10,
-          "title": "feat(hook): warn when two sessions are running in the same worktree or on the same branch",
-          "labels": [
-            "enhancement",
-            "help wanted",
-            "area: hook",
-            "difficulty: medium",
             "tech: node",
             "dx",
             "claude-code"
@@ -1056,34 +1057,24 @@
           "priority": 5,
           "author": "odykyi",
           "created": "2026-11-02"
+        },
+        {
+          "number": 44,
+          "title": "feat(board): pause and resume a session from the board",
+          "labels": [],
+          "priority": 5,
+          "author": "odykyi",
+          "created": "2026-11-02"
         }
       ]
     },
     {
       "repo": "flisk-sh/founder",
       "branch": "main",
-      "open": 26,
+      "open": 25,
       "taken": 0,
       "hunts": [],
       "queue": [
-        {
-          "number": 122,
-          "title": "fix: favicon uses literal %23 in fill, so it renders black instead of the blue F tile",
-          "labels": [
-            "bug",
-            "good first issue",
-            "difficulty: easy",
-            "area: backend",
-            "priority: P3",
-            "dogfood",
-            "tech: javascript",
-            "area: ux",
-            "tech: cloudflare-workers"
-          ],
-          "priority": 3,
-          "author": "odykyi",
-          "created": "2026-12-08"
-        },
         {
           "number": 1,
           "title": "FND-01 login: trust an explicit origin list, not *.flisk.si",
@@ -1235,400 +1226,21 @@
           "priority": 5,
           "author": "odykyi",
           "created": "2026-12-06"
-        }
-      ]
-    },
-    {
-      "repo": "flisk-sh/learn",
-      "branch": "main",
-      "open": 15,
-      "taken": 0,
-      "hunts": [],
-      "queue": [
-        {
-          "number": 1,
-          "title": "feat(seo): learn.flisk.si has no sitemap.xml and robots.txt has no Sitemap line",
-          "labels": [
-            "documentation",
-            "enhancement",
-            "good first issue",
-            "help wanted",
-            "json-output",
-            "cli",
-            "starters",
-            "developer-experience",
-            "tests",
-            "chore",
-            "area: runtime",
-            "difficulty: easy",
-            "priority: P3",
-            "hygiene",
-            "automation",
-            "agents",
-            "consistency",
-            "dependencies"
-          ],
-          "priority": 3,
-          "author": "odykyi",
-          "created": "2026-11-15"
         },
         {
-          "number": 2,
-          "title": "fix(security): learn.flisk.si sends no Strict-Transport-Security header",
-          "labels": [
-            "documentation",
-            "enhancement",
-            "good first issue",
-            "help wanted",
-            "json-output",
-            "cli",
-            "starters",
-            "developer-experience",
-            "tests",
-            "chore",
-            "area: runtime",
-            "difficulty: easy",
-            "priority: P3",
-            "hygiene",
-            "automation",
-            "agents",
-            "consistency",
-            "dependencies"
-          ],
-          "priority": 3,
+          "number": 107,
+          "title": "Triage open contributor PRs (#57-#63, #68, #72, #73)",
+          "labels": [],
+          "priority": 5,
           "author": "odykyi",
-          "created": "2026-11-15"
-        },
-        {
-          "number": 5,
-          "title": "ci: flisk-sh/learn has no GitHub Actions workflow, so pull requests are not tested",
-          "labels": [
-            "documentation",
-            "enhancement",
-            "good first issue",
-            "help wanted",
-            "json-output",
-            "cli",
-            "starters",
-            "developer-experience",
-            "tests",
-            "chore",
-            "area: runtime",
-            "difficulty: easy",
-            "priority: P3",
-            "hygiene",
-            "automation",
-            "agents",
-            "consistency",
-            "dependencies"
-          ],
-          "priority": 3,
-          "author": "odykyi",
-          "created": "2026-11-15"
-        },
-        {
-          "number": 6,
-          "title": "chore(repo): learn has no topics and no homepage URL, so it cannot be found by topic search",
-          "labels": [
-            "documentation",
-            "enhancement",
-            "good first issue",
-            "help wanted",
-            "json-output",
-            "cli",
-            "starters",
-            "developer-experience",
-            "tests",
-            "chore",
-            "area: runtime",
-            "difficulty: easy",
-            "priority: P3",
-            "hygiene",
-            "automation",
-            "agents",
-            "consistency",
-            "dependencies"
-          ],
-          "priority": 3,
-          "author": "odykyi",
-          "created": "2026-11-15"
-        },
-        {
-          "number": 7,
-          "title": "feat(seo): learn.flisk.si has no Open Graph or Twitter card tags, so shared links show a bare URL",
-          "labels": [
-            "documentation",
-            "enhancement",
-            "good first issue",
-            "help wanted",
-            "json-output",
-            "cli",
-            "starters",
-            "developer-experience",
-            "tests",
-            "chore",
-            "area: runtime",
-            "difficulty: easy",
-            "priority: P3",
-            "hygiene",
-            "automation",
-            "agents",
-            "consistency",
-            "dependencies"
-          ],
-          "priority": 3,
-          "author": "odykyi",
-          "created": "2026-11-15"
-        },
-        {
-          "number": 11,
-          "title": "fix(security): learn.flisk.si sends no X-Frame-Options or frame-ancestors, so the page can be framed (clickjacking)",
-          "labels": [
-            "documentation",
-            "enhancement",
-            "good first issue",
-            "help wanted",
-            "json-output",
-            "cli",
-            "starters",
-            "developer-experience",
-            "tests",
-            "chore",
-            "area: runtime",
-            "difficulty: easy",
-            "priority: P3",
-            "hygiene",
-            "automation",
-            "agents",
-            "consistency",
-            "dependencies"
-          ],
-          "priority": 3,
-          "author": "odykyi",
-          "created": "2026-11-15"
-        },
-        {
-          "number": 12,
-          "title": "fix(security): http://learn.flisk.si/ serves 200 instead of redirecting to https",
-          "labels": [
-            "documentation",
-            "enhancement",
-            "good first issue",
-            "help wanted",
-            "json-output",
-            "cli",
-            "starters",
-            "developer-experience",
-            "tests",
-            "chore",
-            "area: runtime",
-            "difficulty: easy",
-            "priority: P3",
-            "hygiene",
-            "automation",
-            "agents",
-            "consistency",
-            "dependencies"
-          ],
-          "priority": 3,
-          "author": "odykyi",
-          "created": "2026-11-15"
-        },
-        {
-          "number": 15,
-          "title": "fix(a11y): learn.flisk.si has no skip-to-content link for keyboard users",
-          "labels": [
-            "documentation",
-            "enhancement",
-            "good first issue",
-            "help wanted",
-            "json-output",
-            "cli",
-            "starters",
-            "developer-experience",
-            "tests",
-            "chore",
-            "area: runtime",
-            "difficulty: easy",
-            "priority: P3",
-            "hygiene",
-            "automation",
-            "agents",
-            "consistency",
-            "dependencies"
-          ],
-          "priority": 3,
-          "author": "odykyi",
-          "created": "2026-11-15"
-        },
-        {
-          "number": 17,
-          "title": "chore(deps): no lockfile is committed, so installs resolve different dependency versions each time",
-          "labels": [
-            "documentation",
-            "enhancement",
-            "good first issue",
-            "help wanted",
-            "json-output",
-            "cli",
-            "starters",
-            "developer-experience",
-            "tests",
-            "chore",
-            "area: runtime",
-            "difficulty: easy",
-            "priority: P3",
-            "hygiene",
-            "automation",
-            "agents",
-            "consistency",
-            "dependencies"
-          ],
-          "priority": 3,
-          "author": "odykyi",
-          "created": "2026-11-15"
-        },
-        {
-          "number": 18,
-          "title": "chore(worker): wrangler.toml has no [observability] block, so production Worker logs are not kept",
-          "labels": [
-            "documentation",
-            "enhancement",
-            "good first issue",
-            "help wanted",
-            "json-output",
-            "cli",
-            "starters",
-            "developer-experience",
-            "tests",
-            "chore",
-            "area: runtime",
-            "difficulty: easy",
-            "priority: P3",
-            "hygiene",
-            "automation",
-            "agents",
-            "consistency",
-            "dependencies"
-          ],
-          "priority": 3,
-          "author": "odykyi",
-          "created": "2026-11-15"
-        },
-        {
-          "number": 22,
-          "title": "chore(repo): automatically delete head branches is off, so merged branches pile up",
-          "labels": [
-            "documentation",
-            "enhancement",
-            "good first issue",
-            "help wanted",
-            "json-output",
-            "cli",
-            "starters",
-            "developer-experience",
-            "tests",
-            "chore",
-            "area: runtime",
-            "difficulty: easy",
-            "priority: P3",
-            "hygiene",
-            "automation",
-            "agents",
-            "consistency",
-            "dependencies"
-          ],
-          "priority": 3,
-          "author": "odykyi",
-          "created": "2026-11-15"
-        },
-        {
-          "number": 23,
-          "title": "docs: flisk-sh/learn has no issue templates or pull request template",
-          "labels": [
-            "documentation",
-            "enhancement",
-            "good first issue",
-            "help wanted",
-            "json-output",
-            "cli",
-            "starters",
-            "developer-experience",
-            "tests",
-            "chore",
-            "area: runtime",
-            "difficulty: easy",
-            "priority: P3",
-            "hygiene",
-            "automation",
-            "agents",
-            "consistency",
-            "dependencies"
-          ],
-          "priority": 3,
-          "author": "odykyi",
-          "created": "2026-11-15"
-        },
-        {
-          "number": 27,
-          "title": "feat(security): send Content-Security-Policy and Permissions-Policy headers on learn.flisk.si",
-          "labels": [
-            "documentation",
-            "enhancement",
-            "good first issue",
-            "help wanted",
-            "json-output",
-            "cli",
-            "starters",
-            "developer-experience",
-            "tests",
-            "chore",
-            "area: runtime",
-            "difficulty: easy",
-            "priority: P3",
-            "hygiene",
-            "automation",
-            "agents",
-            "consistency",
-            "dependencies"
-          ],
-          "priority": 3,
-          "author": "odykyi",
-          "created": "2026-11-15"
-        },
-        {
-          "number": 31,
-          "title": "feat(theme): learn.flisk.si has no dark mode, unlike the other flisk.si sites",
-          "labels": [
-            "documentation",
-            "enhancement",
-            "good first issue",
-            "help wanted",
-            "json-output",
-            "cli",
-            "starters",
-            "developer-experience",
-            "tests",
-            "chore",
-            "area: runtime",
-            "difficulty: easy",
-            "priority: P3",
-            "hygiene",
-            "automation",
-            "agents",
-            "consistency",
-            "dependencies"
-          ],
-          "priority": 3,
-          "author": "odykyi",
-          "created": "2026-11-15"
+          "created": "2026-12-06"
         }
       ]
     },
     {
       "repo": "flisk-sh/gel",
       "branch": "main",
-      "open": 15,
+      "open": 13,
       "taken": 0,
       "hunts": [],
       "queue": [
@@ -1765,22 +1377,6 @@
           "priority": 5,
           "author": "github-actions[bot]",
           "created": "2026-12-20"
-        },
-        {
-          "number": 665,
-          "title": "GEL autofix stuck: pin in flisk-sh/flisk-inference",
-          "labels": [],
-          "priority": 5,
-          "author": "github-actions[bot]",
-          "created": "2026-12-25"
-        },
-        {
-          "number": 680,
-          "title": "GEL autofix job failed",
-          "labels": [],
-          "priority": 5,
-          "author": "github-actions[bot]",
-          "created": "2026-12-25"
         },
         {
           "number": 703,
@@ -2003,7 +1599,7 @@
     {
       "repo": "flisk-sh/code",
       "branch": "main",
-      "open": 40,
+      "open": 39,
       "taken": 0,
       "hunts": [],
       "queue": [
@@ -2095,14 +1691,6 @@
           "priority": 5,
           "author": "odykyi",
           "created": "2026-12-13"
-        },
-        {
-          "number": 659,
-          "title": "The Browser switch in the Mac app leads to an empty download page",
-          "labels": [],
-          "priority": 5,
-          "author": "odykyi",
-          "created": "2026-12-25"
         }
       ]
     },
@@ -2560,109 +2148,6 @@
       ]
     },
     {
-      "repo": "flisk-sh/flisk-inference",
-      "branch": "main",
-      "open": 9,
-      "taken": 0,
-      "hunts": [],
-      "queue": [
-        {
-          "number": 46,
-          "title": "chore(repo): automatically delete head branches is off, so merged branches pile up",
-          "labels": [
-            "documentation",
-            "enhancement",
-            "good first issue",
-            "help wanted",
-            "developer-experience",
-            "difficulty: easy",
-            "priority: P3",
-            "tests",
-            "chore",
-            "json-output",
-            "cli",
-            "starters",
-            "area: runtime",
-            "hygiene",
-            "automation",
-            "agents",
-            "consistency",
-            "dependencies"
-          ],
-          "priority": 3,
-          "author": "odykyi",
-          "created": "2026-11-15"
-        },
-        {
-          "number": 33,
-          "title": "perf(api): every /v1 request reads all users, keys and 30 days of usage from D1 (+45 ms median over /health)",
-          "labels": [
-            "enhancement",
-            "good first issue",
-            "help wanted",
-            "performance",
-            "typescript",
-            "javascript",
-            "area: api",
-            "area: database",
-            "tech: cloudflare-workers",
-            "tech: d1",
-            "tech: sqlite",
-            "difficulty: medium",
-            "rank: 6 kyu",
-            "latency",
-            "cost",
-            "quality",
-            "benchmark",
-            "developer-experience"
-          ],
-          "priority": 5,
-          "author": "odykyi",
-          "created": "2026-11-14"
-        },
-        {
-          "number": 132,
-          "title": "Add OmniRoute as an upstream provider",
-          "labels": [],
-          "priority": 5,
-          "author": "odykyi",
-          "created": "2026-12-02"
-        },
-        {
-          "number": 151,
-          "title": "test: verify the five Workers AI features against the live binding",
-          "labels": [
-            "documentation",
-            "enhancement"
-          ],
-          "priority": 5,
-          "author": "odykyi",
-          "created": "2026-12-06"
-        },
-        {
-          "number": 152,
-          "title": "decide: Workers AI caps and budget for the new features",
-          "labels": [
-            "chore"
-          ],
-          "priority": 5,
-          "author": "odykyi",
-          "created": "2026-12-06"
-        },
-        {
-          "number": 153,
-          "title": "fix(gel): GEL fails on main, and five findings from PR 148",
-          "labels": [
-            "bug",
-            "github_actions"
-          ],
-          "priority": 5,
-          "author": "odykyi",
-          "created": "2026-12-06"
-        }
-      ]
-    },
-    {
       "repo": "flisk-sh/grow",
       "branch": "main",
       "open": 10,
@@ -2864,6 +2349,71 @@
           "priority": 5,
           "author": "odykyi",
           "created": "2026-12-24"
+        }
+      ]
+    },
+    {
+      "repo": "flisk-sh/flisk-inference",
+      "branch": "main",
+      "open": 7,
+      "taken": 0,
+      "hunts": [],
+      "queue": [
+        {
+          "number": 46,
+          "title": "chore(repo): automatically delete head branches is off, so merged branches pile up",
+          "labels": [
+            "documentation",
+            "enhancement",
+            "good first issue",
+            "help wanted",
+            "developer-experience",
+            "difficulty: easy",
+            "priority: P3",
+            "tests",
+            "chore",
+            "json-output",
+            "cli",
+            "starters",
+            "area: runtime",
+            "hygiene",
+            "automation",
+            "agents",
+            "consistency",
+            "dependencies"
+          ],
+          "priority": 3,
+          "author": "odykyi",
+          "created": "2026-11-15"
+        },
+        {
+          "number": 132,
+          "title": "Add OmniRoute as an upstream provider",
+          "labels": [],
+          "priority": 5,
+          "author": "odykyi",
+          "created": "2026-12-02"
+        },
+        {
+          "number": 151,
+          "title": "test: verify the five Workers AI features against the live binding",
+          "labels": [
+            "documentation",
+            "enhancement"
+          ],
+          "priority": 5,
+          "author": "odykyi",
+          "created": "2026-12-06"
+        },
+        {
+          "number": 152,
+          "title": "decide: Workers AI caps and budget for the new features",
+          "labels": [
+            "chore"
+          ],
+          "priority": 5,
+          "author": "odykyi",
+          "created": "2026-12-06"
         }
       ]
     },
@@ -3089,77 +2639,6 @@
       ]
     },
     {
-      "repo": "flisk-sh/analytics",
-      "branch": "main",
-      "open": 4,
-      "taken": 0,
-      "hunts": [],
-      "queue": [
-        {
-          "number": 8,
-          "title": "chore(repo): flisk-sh/analytics has no Website URL in the About box, although the README links to analytics.flisk.si",
-          "labels": [
-            "documentation",
-            "enhancement",
-            "good first issue",
-            "help wanted",
-            "json-output",
-            "cli",
-            "starters",
-            "developer-experience",
-            "tests",
-            "chore",
-            "area: runtime",
-            "difficulty: easy",
-            "priority: P3",
-            "hygiene",
-            "automation",
-            "agents",
-            "consistency",
-            "dependencies"
-          ],
-          "priority": 3,
-          "author": "odykyi",
-          "created": "2026-11-15"
-        },
-        {
-          "number": 20,
-          "title": "chore(repo): automatically delete head branches is off, so merged branches pile up",
-          "labels": [
-            "documentation",
-            "enhancement",
-            "good first issue",
-            "help wanted",
-            "json-output",
-            "cli",
-            "starters",
-            "developer-experience",
-            "tests",
-            "chore",
-            "area: runtime",
-            "difficulty: easy",
-            "priority: P3",
-            "hygiene",
-            "automation",
-            "agents",
-            "consistency",
-            "dependencies"
-          ],
-          "priority": 3,
-          "author": "odykyi",
-          "created": "2026-11-15"
-        },
-        {
-          "number": 125,
-          "title": "Governance: make risk-history enforceable, add CODEOWNERS, track north-star",
-          "labels": [],
-          "priority": 5,
-          "author": "odykyi",
-          "created": "2026-12-06"
-        }
-      ]
-    },
-    {
       "repo": "flisk-sh/connectors",
       "branch": "main",
       "open": 3,
@@ -3355,6 +2834,113 @@
           "priority": 5,
           "author": "odykyi",
           "created": "2026-12-25"
+        }
+      ]
+    },
+    {
+      "repo": "flisk-sh/analytics",
+      "branch": "main",
+      "open": 3,
+      "taken": 0,
+      "hunts": [],
+      "queue": [
+        {
+          "number": 20,
+          "title": "chore(repo): automatically delete head branches is off, so merged branches pile up",
+          "labels": [
+            "documentation",
+            "enhancement",
+            "good first issue",
+            "help wanted",
+            "json-output",
+            "cli",
+            "starters",
+            "developer-experience",
+            "tests",
+            "chore",
+            "area: runtime",
+            "difficulty: easy",
+            "priority: P3",
+            "hygiene",
+            "automation",
+            "agents",
+            "consistency",
+            "dependencies"
+          ],
+          "priority": 3,
+          "author": "odykyi",
+          "created": "2026-11-15"
+        },
+        {
+          "number": 125,
+          "title": "Governance: make risk-history enforceable, add CODEOWNERS, track north-star",
+          "labels": [],
+          "priority": 5,
+          "author": "odykyi",
+          "created": "2026-12-06"
+        }
+      ]
+    },
+    {
+      "repo": "flisk-sh/learn",
+      "branch": "main",
+      "open": 3,
+      "taken": 0,
+      "hunts": [],
+      "queue": [
+        {
+          "number": 22,
+          "title": "chore(repo): automatically delete head branches is off, so merged branches pile up",
+          "labels": [
+            "documentation",
+            "enhancement",
+            "good first issue",
+            "help wanted",
+            "json-output",
+            "cli",
+            "starters",
+            "developer-experience",
+            "tests",
+            "chore",
+            "area: runtime",
+            "difficulty: easy",
+            "priority: P3",
+            "hygiene",
+            "automation",
+            "agents",
+            "consistency",
+            "dependencies"
+          ],
+          "priority": 3,
+          "author": "odykyi",
+          "created": "2026-11-15"
+        },
+        {
+          "number": 31,
+          "title": "feat(theme): learn.flisk.si has no dark mode, unlike the other flisk.si sites",
+          "labels": [
+            "documentation",
+            "enhancement",
+            "good first issue",
+            "help wanted",
+            "json-output",
+            "cli",
+            "starters",
+            "developer-experience",
+            "tests",
+            "chore",
+            "area: runtime",
+            "difficulty: easy",
+            "priority: P3",
+            "hygiene",
+            "automation",
+            "agents",
+            "consistency",
+            "dependencies"
+          ],
+          "priority": 3,
+          "author": "odykyi",
+          "created": "2026-11-15"
         }
       ]
     },
@@ -3671,43 +3257,6 @@
       ]
     },
     {
-      "repo": "flisk-sh/flisk-agent-stack",
-      "branch": "main",
-      "open": 2,
-      "taken": 0,
-      "hunts": [],
-      "queue": [
-        {
-          "number": 9,
-          "title": "fix(deps): flisk is pinned to 1.4.5 (latest is 1.4.64); four sibling starters are stale too",
-          "labels": [
-            "bug",
-            "good first issue",
-            "help wanted",
-            "agents",
-            "ai-agents",
-            "developer-experience",
-            "dependencies",
-            "javascript",
-            "priority: p2",
-            "area: starter",
-            "area: ci",
-            "journey: first-run",
-            "journey: install",
-            "tech: javascript",
-            "tech: bun",
-            "tech: mcp",
-            "supply-chain",
-            "reproducible-builds",
-            "tooling"
-          ],
-          "priority": 2,
-          "author": "odykyi",
-          "created": "2026-11-14"
-        }
-      ]
-    },
-    {
       "repo": "flisk-sh/codeql-starlark",
       "branch": "main",
       "open": 2,
@@ -3721,43 +3270,6 @@
           "priority": 5,
           "author": "kburym",
           "created": "2026-10-23"
-        }
-      ]
-    },
-    {
-      "repo": "flisk-sh/flisk-template-bati",
-      "branch": "main",
-      "open": 2,
-      "taken": 0,
-      "hunts": [],
-      "queue": [
-        {
-          "number": 4,
-          "title": "perf(docker): chown -R after npm install adds a 186 MB layer (fix: USER node before install)",
-          "labels": [
-            "bug",
-            "good first issue",
-            "help wanted",
-            "performance",
-            "docker",
-            "dockerfile",
-            "javascript",
-            "nodejs",
-            "vite",
-            "priority: p2",
-            "area: docker",
-            "area: templates",
-            "journey: first-run",
-            "tech: docker",
-            "tech: javascript",
-            "tech: nodejs",
-            "image-size",
-            "hono",
-            "tech: hono"
-          ],
-          "priority": 2,
-          "author": "odykyi",
-          "created": "2026-11-14"
         }
       ]
     },
