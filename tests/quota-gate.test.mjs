@@ -17,6 +17,19 @@ test("a jump of page visits is gated; Claude's connector calls, a skipped site a
     assert.deepEqual([d.next, d.left.length], [{}, 1]);
   }
 });
+test("a Worker's jump does not gate a site that hardly anyone visited (flisk.sh, Dec 26, 14:44 UTC)", () => {
+  const d = decide({ suspects: [{ host: "flisk.sh", requests: 15, share: 0.53 }], now: at("14:44") });
+  assert.deepEqual(d.next, {});
+  assert.match(d.left[0].why, /somewhere else/);
+});
+
+test("a terminal can install Flisk while the site is gated", () => {
+  const text = expression(["flisk.sh"]);
+  for (const path of ["/install.sh", "/install.ps1", "/install", "/install/jekyll"]) assert.ok(!meets({ path, userAgent: "curl/8.5.0" }), path);
+  for (const part of ['"/install"', '"/install/jekyll"', '".sh"', '".ps1"']) assert.ok(text.includes(part), part);
+  assert.ok(meets({ path: "/docs/", userAgent: "curl/8.5.0" }));
+});
+
 test("a site stays gated for six hours, and longer while the crowd is still there", () => {
   const state = { "videos.flisk.si": at("03:00") };
   const open = (o) => Object.keys(decide({ state, ...o }).next).length === 1;
