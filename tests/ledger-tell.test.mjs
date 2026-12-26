@@ -127,6 +127,23 @@ test("the workflow listens to the jobs the ledger times, by the names they have"
   for (const file of Object.keys(TIMERS)) assert.ok(text.includes(readFileSync(`.github/workflows/${file}`, "utf8").match(/^name: (.+)$/m)[1]), file);
 });
 
+test("one run waits for each kind of event, a beat has its own line, and a run with nothing to tell pushes nobody out", () => {
+  const text = readFileSync(".github/workflows/ledger.yml", "utf8");
+  // these two expressions mean the same in JavaScript
+  const evaluate = (expr, github) => new Function("github", "vars", `return ${expr}`)(github, {});
+  const job = text.match(/^    if: (.+)$/m)[1], group = text.match(/^  group: ledger-\$\{\{ (.+) \}\}$/m)[1];
+  assert.match(text, /^  cancel-in-progress: false$/m);
+  const lines = new Set();
+  let id = 0;
+  for (const name of ["Merge green agent PRs", "Heartbeat", "Schedule watchdog"]) for (const action of ["requested", "in_progress", "completed"]) {
+    const github = { event_name: "workflow_run", run_id: ++id, event: { action, workflow_run: { name } } };
+    if (evaluate(job, github)) lines.add(evaluate(group, github));
+    else assert.equal(evaluate(group, github), id, `${name} ${action}`);
+  }
+  assert.deepEqual([...lines], ["workflow_run"]);
+  for (const event_name of ["workflow_dispatch", "repository_dispatch"]) assert.equal(evaluate(group, { event_name, run_id: ++id, event: {} }), event_name);
+});
+
 test("the event of the run that took the place may come a little later: nothing was lost", () => {
   const l = new Ledger(nodeStore(), { act: ["run"] });
   l.apply(eventsOf(run({ id: 8, status: "completed", conclusion: "cancelled" }))[0], NOW);
