@@ -263,6 +263,15 @@ Five of them answer from files since 14:12 UTC the same day, like citable and se
   test runners loading files of flisk.si, which run no Worker.
 - A one-minute burst of 395 runs at 15:54 UTC was `curl` from Anthropic's network: a cloud agent session, not a scan.
 
+### The first day with every gate (Dec 26, until 12:06 UTC)
+
+- 20,009 requests in the first twelve hours. Dec 25 closed at 115,549.
+- The gate of ADR 0063 took the check off videos.flisk.si by itself (issue closed 01:57 UTC) and has not had to turn on again.
+- One server sent about 1,570 requests for password files, mostly to chat.flisk.si. 938 were stopped. The rule knew the plain names only, so
+  names with a different case, an extra sign or double encoding ran the Worker. Both zones now match those too; the exact text is in the
+  dashboard, the rules before it in its localStorage key `flisk-waf-backup-1226`. No such request had found a file.
+- A 200 for a made-up file on business.flisk.si or platform.flisk.si is their home page, which they give for every unknown address.
+
 ### The owner's block for Dulles (Dec 25)
 
 - The owner saw most requests come through Dulles (IAD) and asked to ban it. Measured first: about 76,000 of the 121,000 requests there
