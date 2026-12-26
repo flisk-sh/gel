@@ -1,6 +1,6 @@
 # What GEL's fixers did
 
-Pull requests of the last 30 days. Written 2026-12-26T02:28:19.144Z by `scripts/fix-report.mjs`.
+Pull requests of the last 30 days. Written 2026-12-26T07:51:55.542Z by `scripts/fix-report.mjs`.
 
 **561 of 571 fixes merged (98%), 10 closed without merging, 0 open, 0 reverted.**
 
@@ -10,20 +10,20 @@ Pull requests of the last 30 days. Written 2026-12-26T02:28:19.144Z by `scripts/
 | `docker-hardening` | 526 | - | 18 | 34 | 33 | 1 | 0 | 0 | 0 |
 | `package-metadata` | 424 | - | 56 | 42 | 42 | 0 | 0 | 0 | 0 |
 | `html-sanitization` | 165 | - | 30 | 29 | 28 | 1 | 0 | 0 | 0 |
-| `frozen-install` | 145 | - | 19 | 7 | 4 | 3 | 0 | 0 | 0 |
+| `frozen-install` | 142 | - | 18 | 7 | 4 | 3 | 0 | 0 | 0 |
 | `sonar-patterns` | 110 | - | 20 | 46 | 46 | 0 | 0 | 0 | 0 |
 | `curl-https-only` | 39 | - | 13 | 21 | 21 | 0 | 0 | 0 | 0 |
 | `third-party-hosts` | 38 | - | 8 | 0 | 0 | 0 | 0 | 0 | 0 |
 | `dependabot-config` | 10 | - | 3 | 69 | 69 | 0 | 0 | 0 | 0 |
+| `path-outside` | 9 | - | 2 | 0 | 0 | 0 | 0 | 0 | 0 |
+| `file-url-path` | 8 | - | 2 | 0 | 0 | 0 | 0 | 0 | 0 |
 | `shell-install-scripts` | 7 | - | 1 | 21 | 21 | 0 | 0 | 0 | 0 |
-| `privacy-page` | 3 | - | 3 | 85 | 82 | 3 | 0 | 0 | 0 |
+| `crawl-loop` | 2 | - | 1 | 0 | 0 | 0 | 0 | 0 | 0 |
+| `privacy-page` | 2 | - | 2 | 85 | 82 | 3 | 0 | 0 | 0 |
 | `install-ignore-scripts` | 1 | - | 1 | 40 | 39 | 1 | 0 | 0 | 0 |
 | `wrangler-observability` | 1 | - | 1 | 31 | 30 | 1 | 0 | 0 | 0 |
-| `crawl-loop` | 0 | - | 0 | 0 | 0 | 0 | 0 | 0 | 0 |
 | `crawl-trap` | 0 | - | 0 | 3 | 3 | 0 | 0 | 0 | 0 |
-| `file-url-path` | 0 | - | 0 | 0 | 0 | 0 | 0 | 0 | 0 |
 | `mcp-server` | 0 | - | 0 | 23 | 23 | 0 | 0 | 0 | 0 |
-| `path-outside` | 0 | - | 0 | 0 | 0 | 0 | 0 | 0 | 0 |
 | `pinned-actions` | 0 | - | 0 | 37 | 37 | 0 | 0 | 0 | 0 |
 | `redundant-npm-install` | 0 | - | 0 | 2 | 2 | 0 | 0 | 0 | 0 |
 | `shared-files` | 0 | - | 0 | 0 | 0 | 0 | 0 | 0 | 0 |
