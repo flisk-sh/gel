@@ -5,8 +5,9 @@ Date: 2026-12-26. Status: accepted. The owner picked this rule from the list of 
 ## Context
 
 Dependabot raised a version in `services/billing/billing-api/package.json` and left the `bun.lock` beside it alone
-(flisk-sh/flisk-saas-starter#54 and #61). That folder is a workspace member with a lockfile of its own, so the root's lockfile was fine
-and the frozen install at the root stayed green. Two lockfiles in that repository are behind today, by 6 and 7 packages.
+(flisk-sh/flisk-saas-starter#54 and #61). That folder is a workspace member with a lockfile of its own. From inside the workspace Bun reads
+only the root's lockfile, so nobody saw that the other one no longer installs. Two lockfiles in that repository are behind today, by 6 and
+7 packages, and `bun install --frozen-lockfile` stops on a copy of either folder.
 ADR-0010 syncs a lockfile only as part of an install fix, and only one that `bun install --frozen-lockfile` refuses from inside the workspace.
 
 ## Decision
