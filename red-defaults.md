@@ -1,15 +1,17 @@
-# Red default branches (2026-12-26 00:24 UTC)
+# Red default branches (2026-12-26 01:28 UTC)
 
-53 fixed, 11 still red.
+48 fixed, 18 still red.
 
 ## Fixed
 
 | Repository | Was failing | Red since | Fixed | Pull request |
 |---|---|---|---|---|
+| flisk-sh/website | build | 2026-12-25 19:41 | 2026-12-26 01:28 | https://github.com/flisk-sh/website/pull/399 |
+| flisk-sh/learn | Trace group c129e58d43ef8de9: learn /api/ask error, 9 events, first 2026-12-24T22:53Z, last 2026-12-25T12:49Z, commit unknown. The error text is in flisk-sh/.github-private, branch trace-notes, trace-notes.json; do not copy it into a public place. | 2026-12-25 01:22 | 2026-12-26 01:28 | https://github.com/flisk-sh/learn/pull/222 |
+| flisk-sh/flisk-skills | validate | 2026-12-26 00:24 | 2026-12-26 01:28 | https://github.com/flisk-sh/flisk-skills/pull/88 |
 | flisk-sh/videos | deploy / Deploy, Test | 2026-12-25 21:30 | 2026-12-26 00:24 | https://github.com/flisk-sh/videos/pull/79 |
 | flisk-sh/flisk-export | publish | 2026-12-25 20:29 | 2026-12-26 00:24 | https://github.com/flisk-sh/flisk-export/pull/109 |
 | flisk-sh/code | mac, SonarCloud Code Analysis | 2026-12-25 15:31 | 2026-12-25 19:41 | https://github.com/flisk-sh/code/pull/645 |
-| flisk-sh/flisk-cli | Release binary tag parity | 2026-12-25 16:55 | 2026-12-25 19:41 | https://github.com/flisk-sh/flisk-cli/pull/1359 |
 | flisk-sh/homebrew-tap | test (macos-latest) (cancelled) | 2026-12-25 08:32 | 2026-12-25 16:55 | https://github.com/flisk-sh/homebrew-tap/pull/11 |
 | flisk-sh/releases | notify | 2026-12-25 00:17 | 2026-12-25 16:25 | https://github.com/flisk-sh/releases/pull/46 |
 | flisk-sh/platform | deploy / Deploy | 2026-12-25 14:23 | 2026-12-25 15:31 | https://github.com/flisk-sh/platform/pull/69 |
@@ -20,14 +22,9 @@
 | flisk-sh/ads | Live site https://ads.flisk.si/: does not open: Chrome could not open https://ads.flisk.si/: net::ERR_NAME_NOT_RESOLVED | 2026-12-25 01:22 | 2026-12-25 07:22 | https://github.com/flisk-sh/ads/pull/35 |
 | flisk-sh/pages | Check and publish | 2026-12-24 16:55 | 2026-12-25 04:17 | https://github.com/flisk-sh/pages/pull/419 |
 | flisk-sh/flisk-template-analog | Dependabot | 2026-12-24 23:23 | 2026-12-25 00:17 | https://github.com/flisk-sh/flisk-template-analog/pull/49 |
-| flisk-sh/badges | build | 2026-12-24 23:23 | 2026-12-25 00:17 | https://github.com/flisk-sh/badges/pull/49 |
-| flisk-sh/ship | deploy / Deploy | 2026-12-24 22:16 | 2026-12-24 23:23 | https://github.com/flisk-sh/ship/pull/119 |
 | flisk-sh/analytics | deploy / Deploy | 2026-12-24 15:24 | 2026-12-24 16:55 | https://github.com/flisk-sh/analytics/pull/255 |
-| flisk-sh/flisk.si | live | 2026-12-24 07:28 | 2026-12-24 14:22 | https://github.com/flisk-sh/flisk.si/pull/212 |
-| flisk-sh/skill-news | Live site https://skills.flisk.si/: the front page has no Flisk header: add the script https://flisk.si/assets/bar.js to it, or write gel:no-site-chrome and the reason in the page | 2026-12-24 00:22 | 2026-12-24 07:28 | https://github.com/flisk-sh/skill-news/pull/38 |
 | flisk-sh/flisk-docker-compose-example | 🐳 Docker Compose project setup E2E | 2026-12-24 00:22 | 2026-12-24 01:35 | https://github.com/flisk-sh/flisk-docker-compose-example/pull/67 |
 | flisk-sh/create-microservices | Test | 2026-12-24 00:22 | 2026-12-24 01:35 | https://github.com/flisk-sh/create-microservices/pull/49 |
-| flisk-sh/connectors | SonarCloud Code Analysis | 2026-12-23 00:32 | 2026-12-23 23:29 | https://github.com/flisk-sh/connectors/pull/408 |
 | flisk-sh/scoop-bucket | publish | 2026-12-21 20:42 | 2026-12-23 23:29 | https://github.com/flisk-sh/scoop-bucket/pull/35 |
 | flisk-sh/live-preview | first-run | 2026-12-23 13:23 | 2026-12-23 23:29 | https://github.com/flisk-sh/live-preview/pull/52 |
 | flisk-sh/flisk-demo-animation | deploy | 2026-12-23 19:30 | 2026-12-23 23:29 | https://github.com/flisk-sh/flisk-demo-animation/pull/47 |
@@ -38,7 +35,6 @@
 | flisk-sh/flisk-labs | build | 2026-12-23 20:23 | 2026-12-23 22:24 | https://github.com/flisk-sh/flisk-labs/pull/112 |
 | flisk-sh/traces | gel / GEL guards | 2026-12-23 19:30 | 2026-12-23 21:23 | https://github.com/flisk-sh/traces/pull/80 |
 | flisk-sh/flisk-auth-queue-email-example | Dependabot | 2026-12-23 00:32 | 2026-12-23 20:23 | https://github.com/flisk-sh/flisk-auth-queue-email-example/pull/23 |
-| flisk-sh/founder | deploy / Deploy, check | 2026-12-23 13:23 | 2026-12-23 14:44 | https://github.com/flisk-sh/founder/pull/202 |
 | flisk-sh/maps | Build places | 2026-12-23 07:58 | 2026-12-23 12:24 | https://github.com/flisk-sh/maps/pull/82 |
 | flisk-sh/login | deploy / Deploy | 2026-12-23 00:32 | 2026-12-23 01:50 | https://github.com/flisk-sh/login/pull/84 |
 | flisk-sh/business | deploy / Deploy | 2026-12-22 16:16 | 2026-12-22 20:41 | https://github.com/flisk-sh/business/pull/1 |
@@ -47,7 +43,6 @@
 | flisk-sh/console | deploy / Deploy | 2026-12-22 08:03 | 2026-12-22 11:23 | - |
 | flisk-sh/demos | live (cancelled), SonarCloud Code Analysis (cancelled) | 2026-12-21 21:22 | 2026-12-21 23:51 | https://github.com/flisk-sh/demos/pull/49 |
 | flisk-sh/studio | deploy / Deploy, test | 2026-12-21 16:24 | 2026-12-21 17:31 | https://github.com/flisk-sh/studio/pull/83 |
-| flisk-sh/readme-score | gel / GEL guards (cancelled) | 2026-12-21 13:21 | 2026-12-21 14:32 | https://github.com/flisk-sh/readme-score/pull/137 |
 | flisk-sh/flisk-tools | SonarCloud Code Analysis | 2026-12-20 22:15 | 2026-12-21 12:28 | https://github.com/flisk-sh/flisk-tools/pull/147 |
 | flisk-sh/host | SonarCloud Code Analysis | 2026-12-20 22:15 | 2026-12-21 12:28 | https://github.com/flisk-sh/host/pull/169 |
 | flisk-sh/cogito | SonarCloud Code Analysis | 2026-12-20 22:15 | 2026-12-21 07:28 | https://github.com/flisk-sh/cogito/pull/21 |
@@ -65,13 +60,20 @@
 | Repository | Failing | Red since |
 |---|---|---|
 | flisk-sh/gel | Resolve conflicts | 2026-12-22 13:41 |
-| flisk-sh/chat | Trace group 44fa9fb7885dc697: chat /api/run error, 33 events, first 2026-12-22T00:04Z, last 2026-12-25T11:43Z, commit 2ae2a7d. The error text is in flisk-sh/.github-private, branch trace-notes, trace-notes.json; do not copy it into a public place., Trace group 7250d5868de4b803: chat /api/run error, 9 events, first 2026-12-25T11:19Z, last 2026-12-25T11:43Z, commit 2ae2a7d. The error text is in flisk-sh/.github-private, branch trace-notes, trace-notes.json; do not copy it into a public place., Trace group 7dc2e298945017c3: chat /api/run error, 2 events, first 2026-12-25T18:13Z, last 2026-12-25T18:14Z, commit 2808926. The error text is in flisk-sh/.github-private, branch trace-notes, trace-notes.json; do not copy it into a public place., Trace group e969264cbf22b838: chat /api/run unexpected, 3 events, first 2026-12-25T01:06Z, last 2026-12-25T11:40Z, commit 2ae2a7d. The error text is in flisk-sh/.github-private, branch trace-notes, trace-notes.json; do not copy it into a public place. | 2026-12-24 19:24 |
-| flisk-sh/flisk-inference | CI passed, Web, Trace group d539537f222ef0d5: inference /v<n>/chat/completions error, 84 events, first 2026-12-22T21:37Z, last 2026-12-25T20:08Z, commit unknown. The error text is in flisk-sh/.github-private, branch trace-notes, trace-notes.json; do not copy it into a public place., Trace group 7def73f4f9b92642: inference /v<n>/guest/messages error, 23 events, first 2026-12-24T23:47Z, last 2026-12-25T12:40Z, commit unknown. The error text is in flisk-sh/.github-private, branch trace-notes, trace-notes.json; do not copy it into a public place. | 2026-12-24 19:24 |
-| flisk-sh/translate | Trace group 297ab742c1dd8b2b: translate /api/translate error, 14 events, first 2026-12-24T22:53Z, last 2026-12-25T12:49Z, commit unknown. The error text is in flisk-sh/.github-private, branch trace-notes, trace-notes.json; do not copy it into a public place., Trace group 2dd8eccdfd237a6d: translate / error, 3 events, first 2026-12-25T05:57Z, last 2026-12-25T18:25Z, commit unknown. The error text is in flisk-sh/.github-private, branch trace-notes, trace-notes.json; do not copy it into a public place., Trace group 31aa4aaea2aefede: learn /labs/<n>-salon-build unexpected, 1 events, first 2026-12-24T16:09Z, last 2026-12-24T16:09Z, commit 1fab351. Translate: step translate failed, a learner says. The lab's command is in flisk-sh/learn, content/labs. | 2026-12-24 19:24 |
-| flisk-sh/bot | Trace group a8cac6d7dcb307c8: bot /scheduled error, 523 events, first 2026-12-23T21:44Z, last 2026-12-25T18:25Z, commit unknown. The error text is in flisk-sh/.github-private, branch trace-notes, trace-notes.json; do not copy it into a public place. | 2026-12-24 23:23 |
-| flisk-sh/learn | Trace group c129e58d43ef8de9: learn /api/ask error, 9 events, first 2026-12-24T22:53Z, last 2026-12-25T12:49Z, commit unknown. The error text is in flisk-sh/.github-private, branch trace-notes, trace-notes.json; do not copy it into a public place. | 2026-12-25 01:22 |
-| flisk-sh/website | build | 2026-12-25 19:41 |
+| flisk-sh/chat | Trace group 44fa9fb7885dc697: chat /api/run error, 34 events, first 2026-12-22T00:04Z, last 2026-12-25T23:28Z, commit e084faf. The error text is in flisk-sh/.github-private, branch trace-notes, trace-notes.json; do not copy it into a public place., Trace group 391f64ef6d98588f: chat /api/run error, 14 events, first 2026-12-25T23:28Z, last 2026-12-25T23:31Z, commit e084faf. The error text is in flisk-sh/.github-private, branch trace-notes, trace-notes.json; do not copy it into a public place., Trace group 7250d5868de4b803: chat /api/run error, 9 events, first 2026-12-25T11:19Z, last 2026-12-25T11:43Z, commit 2ae2a7d. The error text is in flisk-sh/.github-private, branch trace-notes, trace-notes.json; do not copy it into a public place., Trace group c252cf7d0ee109a7: chat /api/run error, 4 events, first 2026-12-25T23:26Z, last 2026-12-25T23:27Z, commit e084faf. The error text is in flisk-sh/.github-private, branch trace-notes, trace-notes.json; do not copy it into a public place., Trace group 7dc2e298945017c3: chat /api/run error, 2 events, first 2026-12-25T18:13Z, last 2026-12-25T18:14Z, commit 2808926. The error text is in flisk-sh/.github-private, branch trace-notes, trace-notes.json; do not copy it into a public place., Trace group e969264cbf22b838: chat /api/run unexpected, 4 events, first 2026-12-25T01:06Z, last 2026-12-25T23:22Z, commit e084faf. The error text is in flisk-sh/.github-private, branch trace-notes, trace-notes.json; do not copy it into a public place. | 2026-12-24 19:24 |
+| flisk-sh/flisk-inference | Trace group d539537f222ef0d5: inference /v<n>/chat/completions error, 107 events, first 2026-12-22T21:37Z, last 2026-12-26T00:35Z, commit unknown. The error text is in flisk-sh/.github-private, branch trace-notes, trace-notes.json; do not copy it into a public place., Trace group 461c76bac2cad8b0: inference /v<n>/chat error, 9 events, first 2026-12-25T00:46Z, last 2026-12-25T22:52Z, commit unknown. The error text is in flisk-sh/.github-private, branch trace-notes, trace-notes.json; do not copy it into a public place. | 2026-12-24 19:24 |
+| flisk-sh/translate | Trace group 2dd8eccdfd237a6d: translate / error, 3 events, first 2026-12-25T05:57Z, last 2026-12-25T18:25Z, commit unknown. The error text is in flisk-sh/.github-private, branch trace-notes, trace-notes.json; do not copy it into a public place., Trace group 31aa4aaea2aefede: learn /labs/<n>-salon-build unexpected, 1 events, first 2026-12-24T16:09Z, last 2026-12-24T16:09Z, commit 1fab351. Translate: step translate failed, a learner says. The lab's command is in flisk-sh/learn, content/labs. | 2026-12-24 19:24 |
+| flisk-sh/bot | Trace group a8cac6d7dcb307c8: bot /scheduled error, 523 events, first 2026-12-23T21:44Z, last 2026-12-25T18:25Z, commit unknown. The error text is in flisk-sh/.github-private, branch trace-notes, trace-notes.json; do not copy it into a public place., Trace group 86194a73237c8b17: bot /bluesky error, 10 events, first 2026-12-13T12:25Z, last 2026-12-25T23:36Z, commit unknown. The error text is in flisk-sh/.github-private, branch trace-notes, trace-notes.json; do not copy it into a public place. | 2026-12-24 23:23 |
 | flisk-sh/gardener | Check | 2026-12-25 23:34 |
 | flisk-sh/search | Trace group a418140b699e6846: search /api/overview error, 1 events, first 2026-12-25T12:49Z, last 2026-12-25T12:49Z, commit unknown. The error text is in flisk-sh/.github-private, branch trace-notes, trace-notes.json; do not copy it into a public place. | 2026-12-25 23:34 |
-| flisk-sh/voto | Trace group d48b771cf921be31: voto /mcp error, 1 events, first 2026-12-25T12:49Z, last 2026-12-25T12:49Z, commit unknown. The error text is in flisk-sh/.github-private, branch trace-notes, trace-notes.json; do not copy it into a public place. | 2026-12-25 23:34 |
-| flisk-sh/flisk-skills | validate | 2026-12-26 00:24 |
+| flisk-sh/voto | Live site https://voto.flisk.si/: needs a new sitemap.xml, and GEL cannot place it by rule (the repository does not run GEL): serve /sitemap.xml with the pages that answer 200 and may be indexed, and name it in robots.txt, Trace group d48b771cf921be31: voto /mcp error, 1 events, first 2026-12-25T12:49Z, last 2026-12-25T12:49Z, commit unknown. The error text is in flisk-sh/.github-private, branch trace-notes, trace-notes.json; do not copy it into a public place. | 2026-12-25 23:34 |
+| flisk-sh/connectors | Live site https://connectors.flisk.si/: needs a new sitemap.xml, and GEL cannot place it by rule (no wrangler file at the root): serve /sitemap.xml with the pages that answer 200 and may be indexed, and name it in robots.txt | 2026-12-26 01:28 |
+| flisk-sh/founder | Live site https://founder.flisk.si/: needs a new sitemap.xml, and GEL cannot place it by rule (the wrangler file at the root serves founder.flisk.si, app.flisk.si): serve /sitemap.xml with the pages that answer 200 and may be indexed, and name it in robots.txt | 2026-12-26 01:28 |
+| flisk-sh/readme-score | Trace group ae25ecfdce5543df: readme-score /api/score error, 4 events, first 2026-12-25T22:52Z, last 2026-12-25T22:52Z, commit unknown. The error text is in flisk-sh/.github-private, branch trace-notes, trace-notes.json; do not copy it into a public place. | 2026-12-26 01:28 |
+| flisk-sh/flisk-cli | Live site https://build.flisk.si/: needs a new sitemap.xml, and GEL cannot place it by rule (no wrangler file at the root): serve /sitemap.xml with the pages that answer 200 and may be indexed, and name it in robots.txt, Live site https://mcp.flisk.sh/: needs a new sitemap.xml, and GEL cannot place it by rule (no wrangler file at the root): serve /sitemap.xml with the pages that answer 200 and may be indexed, and name it in robots.txt | 2026-12-26 01:28 |
+| flisk-sh/skill-news | Live site https://skills.flisk.si/: needs a new sitemap.xml, and GEL cannot place it by rule (no wrangler file at the root): serve /sitemap.xml with the pages that answer 200 and may be indexed, and name it in robots.txt | 2026-12-26 01:28 |
+| flisk-sh/flisk.si | SonarCloud Code Analysis (cancelled) | 2026-12-26 01:28 |
+| flisk-sh/ship | Live site https://ship.flisk.si/: needs a new sitemap.xml, and GEL cannot place it by rule (assets run_worker_first takes every path: the Worker would have to serve the file): serve /sitemap.xml with the pages that answer 200 and may be indexed, and name it in robots.txt | 2026-12-26 01:28 |
+| flisk-sh/badges | Live site https://badges.flisk.si/: /sitemap.txt is not a sitemap: it has no urlset | 2026-12-26 01:28 |
+| flisk-sh/cilytics | Live site https://cilytics.flisk.si/: needs a new sitemap.xml, and GEL cannot place it by rule (no wrangler file at the root): serve /sitemap.xml with the pages that answer 200 and may be indexed, and name it in robots.txt | 2026-12-26 01:28 |
+| flisk-sh/trends | deploy / Deploy, gel / GEL guards, Live site https://portal-template.flisk.si/: does not open: Chrome could not open https://portal-template.flisk.si/: net::ERR_NAME_NOT_RESOLVED | 2026-12-26 01:28 |
