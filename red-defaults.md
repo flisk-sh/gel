@@ -1,4 +1,4 @@
-# Red default branches (2026-12-26 17:34 UTC)
+# Red default branches (2026-12-26 18:23 UTC)
 
 48 fixed, 21 still red.
 
@@ -6,6 +6,7 @@
 
 | Repository | Was failing | Red since | Fixed | Pull request |
 |---|---|---|---|---|
+| flisk-sh/trends | gel / GEL guards | 2026-12-26 01:28 | 2026-12-26 18:23 | https://github.com/flisk-sh/trends/pull/8 |
 | flisk-sh/flisk-user-management | 🩺 Flisk doctor | 2026-12-26 13:29 | 2026-12-26 14:30 | https://github.com/flisk-sh/flisk-user-management/pull/60 |
 | flisk-sh/pages | Build and deploy (cancelled) | 2026-12-26 11:30 | 2026-12-26 13:29 | https://github.com/flisk-sh/pages/pull/419 |
 | flisk-sh/readme-score | Trace group ae25ecfdce5543df: readme-score /api/score error, 4 events, first 2026-12-25T22:52Z, last 2026-12-25T22:52Z, commit unknown. The error text is in flisk-sh/.github-private, branch trace-notes, trace-notes.json; do not copy it into a public place. | 2026-12-26 01:28 | 2026-12-26 13:29 | https://github.com/flisk-sh/readme-score/pull/184 |
@@ -30,7 +31,6 @@
 | flisk-sh/scoop-bucket | publish | 2026-12-21 20:42 | 2026-12-23 23:29 | https://github.com/flisk-sh/scoop-bucket/pull/35 |
 | flisk-sh/live-preview | first-run | 2026-12-23 13:23 | 2026-12-23 23:29 | https://github.com/flisk-sh/live-preview/pull/52 |
 | flisk-sh/flisk-demo-animation | deploy | 2026-12-23 19:30 | 2026-12-23 23:29 | https://github.com/flisk-sh/flisk-demo-animation/pull/47 |
-| flisk-sh/run-my-agents | release-gate / Release gate, Mac app compiles (cancelled) | 2026-12-23 14:44 | 2026-12-23 22:24 | https://github.com/flisk-sh/run-my-agents/pull/529 |
 | flisk-sh/control | Tests and app build (cancelled) | 2026-12-23 01:35 | 2026-12-23 22:24 | https://github.com/flisk-sh/control/pull/32 |
 | flisk-sh/account | test, deploy / Deploy | 2026-12-23 19:30 | 2026-12-23 22:24 | https://github.com/flisk-sh/account/pull/36 |
 | flisk-sh/flisk-labs | build | 2026-12-23 20:23 | 2026-12-23 22:24 | https://github.com/flisk-sh/flisk-labs/pull/112 |
@@ -71,7 +71,6 @@
 | flisk-sh/skill-news | Live site https://skills.flisk.si/: needs a new sitemap.xml, and GEL cannot place it by rule (no wrangler file at the root): serve /sitemap.xml with the pages that answer 200 and may be indexed, and name it in robots.txt | 2026-12-26 01:28 |
 | flisk-sh/ship | Live site https://ship.flisk.si/: needs a new sitemap.xml, and GEL cannot place it by rule (assets run_worker_first takes every path: the Worker would have to serve the file): serve /sitemap.xml with the pages that answer 200 and may be indexed, and name it in robots.txt | 2026-12-26 01:28 |
 | flisk-sh/cilytics | Live site https://cilytics.flisk.si/: needs a new sitemap.xml, and GEL cannot place it by rule (no wrangler file at the root): serve /sitemap.xml with the pages that answer 200 and may be indexed, and name it in robots.txt | 2026-12-26 01:28 |
-| flisk-sh/trends | gel / GEL guards | 2026-12-26 01:28 |
 | flisk-sh/grow | Trace group 4931206835756e21: grow /api error, 10 events, first 2026-12-17T22:32Z, last 2026-12-26T01:51Z, commit unknown. The error text is in flisk-sh/.github-private, branch trace-notes, trace-notes.json; do not copy it into a public place. | 2026-12-26 06:36 |
 | flisk-sh/analytics | Trace group d0f97ec07f46178f: analytics /page error, 80 events, first 2026-12-26T00:48Z, last 2026-12-26T05:50Z, commit unknown. The error text is in flisk-sh/.github-private, branch trace-notes, trace-notes.json; do not copy it into a public place., Trace group c5df8ca5f020ed48: analytics /api/trends error, 40 events, first 2026-12-26T05:50Z, last 2026-12-26T05:50Z, commit unknown. The error text is in flisk-sh/.github-private, branch trace-notes, trace-notes.json; do not copy it into a public place. | 2026-12-26 06:36 |
 | flisk-sh/platform | Trace group 86791edba15dc5fc: platform /api/check unexpected, 7 events, first 2026-12-26T02:42Z, last 2026-12-26T14:54Z, commit 4bbae3f. The error text is in flisk-sh/.github-private, branch trace-notes, trace-notes.json; do not copy it into a public place., Trace group 1d26c75f0d6b6964: platform /api/check unexpected, 7 events, first 2026-12-26T02:42Z, last 2026-12-26T14:54Z, commit 4bbae3f. The error text is in flisk-sh/.github-private, branch trace-notes, trace-notes.json; do not copy it into a public place. | 2026-12-26 06:36 |
@@ -80,3 +79,4 @@
 | flisk-sh/fleet | CI passed, Worker bundle | 2026-12-26 14:30 |
 | flisk-sh/flisk-saas-starter | 🚀 Flisk end-to-end smoke test (pinned) | 2026-12-26 14:30 |
 | flisk-sh/ranker | Trace group 08c2d8d7dc807117: ranker /page error, 56 events, first 2026-12-26T12:48Z, last 2026-12-26T12:48Z, commit unknown. The error text is in flisk-sh/.github-private, branch trace-notes, trace-notes.json; do not copy it into a public place., Trace group f720cf1ae5ecd0dc: ranker / error, 1 events, first 2026-12-26T12:48Z, last 2026-12-26T12:48Z, commit unknown. The error text is in flisk-sh/.github-private, branch trace-notes, trace-notes.json; do not copy it into a public place. | 2026-12-26 17:31 |
+| flisk-sh/run-my-agents | Mac app (cancelled) | 2026-12-26 18:23 |
