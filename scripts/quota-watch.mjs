@@ -1,9 +1,9 @@
 #!/usr/bin/env node
 // Hourly: reads the account's Workers requests (today, and the seven days before) and the connector lists, and keeps one
-// issue in --home (default flisk-sh/gel) while something is off. Rules in lib/quota-watch.mjs. Dry run unless --apply.
+// issue in --home (default flisk-sh/gel) while something is off. A second issue is for the rows that Durable Objects read and write. Rules in lib/quota-watch.mjs. Dry run unless --apply.
 // Needs CLOUDFLARE_ACCOUNT_ID, CLOUDFLARE_ANALYTICS_TOKEN (Account Analytics: Read) and GH_TOKEN (issues: write).
 import { execFileSync } from "node:child_process";
-import { judge, body, notice, perHourNow, LISTS, TITLE } from "../lib/quota-watch.mjs";
+import { judge, body, notice, perHourNow, judgeRows, rowsBody, LISTS, ROWS_TITLE, TITLE } from "../lib/quota-watch.mjs";
 import { raise, resolve } from "../lib/stuck.mjs";
 
 if (["1", "true", "on", "yes"].includes(String(process.env.GEL_PAUSE ?? "").toLowerCase())) { console.log("GEL_PAUSE is set: nothing to do"); process.exit(0); }
@@ -19,20 +19,26 @@ const now = new Date();
 const midnight = new Date(now.toISOString().slice(0, 10));
 const thisHour = new Date(Math.floor(now / 3_600_000) * 3_600_000);
 
-async function rows(from, to, dims) {
-  const query = `query($a:String!,$from:Time!,$to:Time!){viewer{accounts(filter:{accountTag:$a}){r:workersInvocationsAdaptive(limit:5000,filter:{datetime_geq:$from,datetime_lt:$to}){sum{requests} dimensions{${dims}}}}}}`;
+async function ask(query, variables) {
   const res = await fetch("https://api.cloudflare.com/client/v4/graphql", {
     method: "POST",
     headers: { "content-type": "application/json", authorization: `Bearer ${token}` },
-    body: JSON.stringify({ query, variables: { a: account, from: from.toISOString(), to: to.toISOString() } }),
+    body: JSON.stringify({ query, variables: { a: account, ...variables } }),
     signal: AbortSignal.timeout(30_000),
   });
   if (!res.ok) throw new Error(`Cloudflare answered ${res.status}`);
   const json = await res.json();
   if (json.errors?.length) throw new Error(json.errors.map((e) => e.message).join("; "));
-  const out = json.data?.viewer?.accounts?.[0]?.r;
-  if (!Array.isArray(out)) throw new Error("Cloudflare returned no Workers analytics for this account");
+  const out = json.data?.viewer?.accounts?.[0];
+  if (!Array.isArray(out?.r)) throw new Error("Cloudflare returned no analytics for this account");
   return out;
+}
+const rows = async (from, to, dims) => (await ask(`query($a:String!,$from:Time!,$to:Time!){viewer{accounts(filter:{accountTag:$a}){r:workersInvocationsAdaptive(limit:5000,filter:{datetime_geq:$from,datetime_lt:$to}){sum{requests} dimensions{${dims}}}}}}`, { from: from.toISOString(), to: to.toISOString() })).r;
+/** Rows read and written today per Durable Object class. Only the list of its requests knows which Worker a class belongs to. */
+async function storage() {
+  const { r, s } = await ask("query($a:String!,$d:Date!){viewer{accounts(filter:{accountTag:$a}){r:durableObjectsPeriodicGroups(limit:1000,filter:{date:$d}){sum{rowsRead rowsWritten} dimensions{namespaceId}} s:durableObjectsInvocationsAdaptiveGroups(limit:1000,filter:{date:$d}){dimensions{namespaceId scriptName}}}}}", { d: midnight.toISOString().slice(0, 10) });
+  const script = new Map(s.map((x) => [x.dimensions.namespaceId, x.dimensions.scriptName]));
+  return r.map((x) => ({ script: script.get(x.dimensions.namespaceId) ?? "unknown", read: x.sum.rowsRead, written: x.sum.rowsWritten }));
 }
 
 const answers = async (url) => {
@@ -96,3 +102,13 @@ if (v.alarm) {
   const tell = notice(v, hours, now, said);
   if (tell) console.log(issue ? gh(["issue", "comment", issue, "--body", tell]).trim() : `would comment:\n${tell}`);
 } else if (apply && resolve(gh, home, TITLE, `Back to normal: ${v.used} requests today, heading for ${v.end}.`)) console.log("alarm closed");
+
+// after the requests, so that a failure here cannot hold back that alarm
+const w = judgeRows(await storage(), now);
+console.log(w.all.map((c) => `${c.used} rows ${c.what} today, heading for ${c.end}`).join("; "));
+if (w.close.length) {
+  for (const script of new Set(w.close.flatMap((c) => c.top.map(([s]) => s)))) await learn(script);
+  const text = rowsBody(w, name, now);
+  console.log(text);
+  if (apply) console.log(raise(gh, home, ROWS_TITLE, text));
+} else if (apply && resolve(gh, home, ROWS_TITLE, "Back to normal.")) console.log("storage alarm closed");

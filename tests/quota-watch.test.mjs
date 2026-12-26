@@ -1,6 +1,6 @@
 import { test } from "node:test";
 import assert from "node:assert/strict";
-import { LISTS, body, judge, perHourNow, projected, quiet } from "../lib/quota-watch.mjs";
+import { LISTS, body, judge, perHourNow, projected, quiet, judgeRows, rowsBody } from "../lib/quota-watch.mjs";
 
 const at = (h) => new Date(`2026-12-21T${h}:00Z`);
 
@@ -50,4 +50,16 @@ test("the issue shows what runs now, so a scraper that stopped does not hide wha
   const v = judge({ today: { videos: 59_000, search: 5000 }, now: at("15:00") });
   assert.match(body(v, [["videos", 59_000]], (s) => s, at("15:00"), pace), /per hour[\s\S]*\| search \| 400 \|\n\| videos \| 10 \|\n\nWhat to do/);
   assert.doesNotMatch(body(v, [["videos", 59_000]], (s) => s, at("15:00")), /per hour/);
+});
+
+test("storage rows: the ledger's growth is told the day before it takes the account down, and a normal day is not", () => {
+  const day = (read, written = 13_000) => [{ script: "gel-ledger", read, written }, { script: "flisk-search", read: 300, written: 300 }];
+  assert.deepEqual(judgeRows(day(300_000), at("12:00")).close, []);
+  assert.deepEqual(judgeRows(day(400_000), at("01:00")).close, [], "one busy hour after midnight says little");
+  const [c] = judgeRows(day(2_600_000), at("21:00")).close; // Dec 25
+  assert.equal(c.what, "read");
+  assert.equal(judgeRows(day(2_000_000), at("12:00")).close[0].end, 4_000_600);
+  assert.equal(judgeRows(day(0, 60_000), at("20:00")).close[0].what, "written");
+  const text = rowsBody({ close: [c] }, (s) => (s === "gel-ledger" ? s : "a private Worker"), at("21:00"));
+  assert.match(text, /@odykyi[\s\S]*Rows read: 2,600,300[\s\S]*\| gel-ledger \| 2,600,000 \|\n\| a private Worker \| 300 \|/);
 });
