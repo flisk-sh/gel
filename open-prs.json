@@ -1,36 +1,4 @@
 {
-  "at": "2026-12-26T00:31:13.806Z",
-  "repos": [
-    {
-      "repo": "flisk-sh/bot",
-      "branch": "main",
-      "prs": [
-        {
-          "number": 108,
-          "title": "chore(gel): batched changes (pin v1.38.0 (+237c497))",
-          "kind": "gel",
-          "author": "flisk-gel[bot]",
-          "branch": "gel/batch",
-          "base": "main",
-          "draft": false,
-          "labels": [],
-          "created": "2026-12-25",
-          "ageDays": 0,
-          "ageHours": 5,
-          "state": "unknown",
-          "failing": [
-            "CI passed",
-            "gel / GEL guards",
-            "test"
-          ],
-          "files": 1,
-          "additions": 2,
-          "deletions": 2,
-          "maintainerCanModify": false,
-          "major": false,
-          "asked": null
-        }
-      ]
-    }
-  ]
+  "at": "2026-12-26T01:19:32.716Z",
+  "repos": []
 }
