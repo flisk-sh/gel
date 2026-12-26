@@ -3,10 +3,11 @@
 // "Red default branches" workflow publishes it on the red-defaults branch. Prints nothing when analytics does not answer, so the file
 // of the hour before stays: an empty list would say that all is well.
 import { LOOKS, URL_ISSUES, listOf } from "../lib/visitor-issues.mjs";
+import { TASKS, isLate, lastRunOf } from "../lib/cloud-tasks.mjs";
 import { orgGh } from "../lib/org-pr.mjs";
 
 if (["1", "true", "on", "yes"].includes(String(process.env.GEL_PAUSE ?? "").toLowerCase())) { console.error("GEL_PAUSE is set: nothing to do"); process.exit(0); }
-const { gh, api, firstLine, org } = orgGh(process.argv.slice(2), () => Infinity);
+const { gh, api, firstLine, notFound, org } = orgGh(process.argv.slice(2), () => Infinity);
 let json = null;
 try {
   const res = await fetch(URL_ISSUES, { headers: { "user-agent": "gel-visitor-issues/1.0 (+https://github.com/flisk-sh/gel)" }, signal: AbortSignal.timeout(20_000) });
@@ -19,5 +20,11 @@ const pullsOf = (repo) => {
   return pulls.get(repo);
 };
 const lookOf = (id) => { try { return JSON.parse(Buffer.from(api(`repos/${org}/gel/contents/${id}.json?ref=${LOOKS}`).content, "base64").toString("utf8")); } catch { return null; } };
-const list = listOf(json, { org, names, pullsOf, lookOf });
+// Whether the task that fixes these still runs, for the card in analytics (docs/adr/0069). When GitHub cannot say, the list goes out without it.
+const fixerOf = () => {
+  const task = TASKS.find((t) => t.name === "fix-red-main");
+  try { const last = lastRunOf(task.name, { api, home: `${org}/gel`, notFound }); return { last, late: isLate(task, last) }; }
+  catch (e) { console.error(`the last run of the fixer is not known: ${firstLine(e)}`); return undefined; }
+};
+const list = listOf(json, { org, names, pullsOf, lookOf, fixer: json ? fixerOf() : undefined });
 if (list) { console.log(JSON.stringify(list, null, 2)); console.error(`${list.issues.length} visitor issue(s), ${list.issues.filter((i) => i.status === "waiting").length} waiting`); }
