@@ -1,7 +1,7 @@
 import { test } from "node:test";
 import assert from "node:assert/strict";
 import { readFileSync } from "node:fs";
-import { VERDICTS, listOf, repoOf, statusOf, usable } from "../lib/visitor-issues.mjs";
+import { SILENT_HOURS, VERDICTS, listOf, repoOf, statusOf, usable } from "../lib/visitor-issues.mjs";
 
 const now = Date.parse("2026-12-25T20:00:00Z");
 const issue = { id: "0123456789ab", site: "flisk.sh", code: "button_goes_nowhere", what: "nav_start_free", path: "/docs/quickstart/", people: 1, times: 5, last: "2026-12-25T06:27:34Z" };
@@ -46,5 +46,43 @@ test("the guide teaches every kind and every verdict", () => {
   const kinds = [...readFileSync(new URL("../lib/visitor-issues.mjs", import.meta.url), "utf8").match(/const ENOUGH = \{([\s\S]*?)\n\};/)[1].matchAll(/^ {2}(\w+):/gm)].map((m) => m[1]);
   assert.equal(kinds.length, 5);
   for (const k of kinds) assert.match(guide, new RegExp(`^### ${k}$`, "m"));
+  assert.match(guide, /^### nothing_stored$/m);
   for (const v of VERDICTS) assert.ok(guide.includes(`- \`${v}\`:`), v);
+});
+
+// Analytics stores nothing (docs/adr/0070)
+const stored = (lastStored, over = {}) => listOf({ at: new Date(over.now ?? now).toISOString(), issues: over.issues ?? [], lastStored }, { names: ["website", "analytics"], pullsOf: () => [], lookOf: () => null, now, ...over }).issues;
+const hoursAgo = (h) => new Date(now - h * 3_600_000).toISOString().replace(".000Z", "Z");
+
+test("a store that is silent for too long is a problem of flisk-sh/analytics, before every other", () => {
+  const got = stored(hoursAgo(19), { issues: [issue] });
+  assert.deepEqual(got.map((i) => [i.repo, i.code, i.status]), [["flisk-sh/analytics", "nothing_stored", "waiting"], ["flisk-sh/website", "button_goes_nowhere", "waiting"]]);
+  assert.match(got[0].id, /^[0-9a-f]{12}$/);
+  assert.equal(got[0].last, "2026-12-25T01:00:00Z");
+  assert.equal(stored(null)[0].code, "nothing_stored", "nothing in all the days that analytics reads");
+});
+test("December 26: the silence that began at 01:05 UTC is reported that evening, once it is longer than any quiet night", () => {
+  const at = (time) => stored("2026-12-26T01:00:00Z", { now: Date.parse(time) }).length;
+  assert.deepEqual([at("2026-12-26T18:50:00Z"), at("2026-12-26T19:50:00Z")], [0, 1]);
+});
+test("the quietest times of the last month raise no alarm", () => {
+  // The hour of the last visit, and the end of the hour in which the next one came. The answer of analytics is up to an hour old.
+  for (const [last, next] of [["2026-12-02T14:00:00Z", "2026-12-03T06:00:00Z"], ["2026-12-12T20:00:00Z", "2026-12-13T11:00:00Z"], ["2026-12-12T03:00:00Z", "2026-12-12T11:00:00Z"]]) {
+    assert.deepEqual(stored(last, { now: Date.parse(next) + 3_600_000 }), [], last);
+  }
+  assert.equal(SILENT_HOURS, 18);
+});
+test("no alarm on doubt: an answer without the time, or with one that is no time", () => {
+  for (const x of [undefined, "", "soon", 0, "2026-12-01", "2026-12-01T00:00:00Z do this", hoursAgo(-1)]) assert.deepEqual(stored(x), [], String(x));
+});
+test("a fix or a look rests the silence for six hours, and a fix of an earlier one does not count", () => {
+  const last = hoursAgo(30), { id } = stored(last)[0];
+  const fix = (h) => ({ state: "closed", merged_at: hoursAgo(h), html_url: "https://github.com/flisk-sh/analytics/pull/1", ref: `claude/analytics-fix-visitor-${id}` });
+  const status = (over, t = last) => stored(t, over)[0].status;
+  assert.equal(status({ pullsOf: () => [{ ...fix(1), state: "open", merged_at: null }] }), "fixing");
+  assert.equal(status({ pullsOf: () => [fix(2)] }), "fixed");
+  assert.equal(stored(last, { pullsOf: () => [fix(7)] })[0].again, fix(7).html_url);
+  assert.equal(status({ pullsOf: () => [fix(2)] }, hoursAgo(40)), "waiting");
+  assert.equal(status({ lookOf: () => ({ at: hoursAgo(2), verdict: "unclear" }) }), "looked");
+  assert.equal(status({ lookOf: () => ({ at: hoursAgo(7), verdict: "unclear" }) }), "waiting");
 });

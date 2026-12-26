@@ -63,6 +63,20 @@ Three people or more went from `path` to the help page `what`.
 - Compare the page with the questions of the help page. If one answer belongs on the page, put it there in one or two sentences, with a link to the rest.
 - Otherwise the verdict is `unclear`.
 
+### nothing_stored
+
+Analytics answers, but no visit, click or event was stored on any of our sites for more than 18 hours ([ADR 0070](adr/0070-gel-notices-when-analytics-stores-nothing.md)). `last` is the hour of
+the last one, or `null` when there was none for 7 days. Every visit is lost until this is fixed, so do it before the other issues. There is no button to find: skip the first section.
+
+1. Ask `https://analytics.flisk.si/api/issues` once. If `lastStored` is newer than `last` in the entry, it works again: change nothing, verdict `works`.
+2. Read what merged in flisk-sh/analytics in the hours before and after `last`, first in `src/ingest.js`. If a merged pull request already repairs it, wait for the next run: verdict `works`.
+3. Compare the record that `handleBeacon` writes with the limits of Analytics Engine: at most 20 blobs, 20 doubles and 1 index. It drops a record over a limit and tells nobody. On December 26, 2026
+   a 21st blob stopped everything for 11 hours, with every page and `/health` at 200.
+4. Then follow a visit from the page: `a.js` and `h.js` load, they post to `/e` or `/_f/e`, and `handleBeacon` reaches `writeDataPoint`. Look for a rule that takes everybody for a bot, for the owner
+   or for over the daily limit. An answer of 204 proves nothing: the beacon gives it also when it stores nothing. Do not send visits to the live site to try it.
+5. Reading can be at fault too: a rule that hides visits and now hides all of them (`runSql` in `src/stats.js`).
+6. The fix needs a test that sends a visit through `handleBeacon` and fails without it. If the cause is outside the repository, such as a fault at Cloudflare, the verdict is `needs-owner`.
+
 ## When there was nothing to change
 
 Write `<id>.json` to the branch `visitor-looks` of flisk-sh/gel: `{"at":"<UTC time as 2026-12-25T20:00:00Z>","verdict":"works"}`. The verdict is one of:
@@ -71,7 +85,7 @@ Write `<id>.json` to the branch `visitor-looks` of flisk-sh/gel: `{"at":"<UTC ti
 - `needs-owner`: the cause is clear and the fix is a choice for the owner
 - `unclear`: looked, and found no cause
 
-The issue then rests until a visitor meets it again. Say the reason in the last lines of the run, not in the file: analytics shows only these words.
+The issue then rests until a visitor meets it again (`nothing_stored`: for 6 hours). Say the reason in the last lines of the run, not in the file: analytics shows only these words.
 
 ## What we learned
 
