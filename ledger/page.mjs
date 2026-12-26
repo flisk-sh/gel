@@ -4,6 +4,9 @@ const esc = (s) => String(s ?? "").replace(/[&<>"']/g, (c) => `&#${c.charCodeAt(
 const web = (u) => (/^https:\/\//.test(u ?? "") ? u : null);
 const when = (t, now) => { const m = Math.round((t - now) / 60_000), a = Math.abs(m), n = a < 120 ? `${a} min` : a < 2880 ? `${Math.round(a / 60)} h` : `${Math.round(a / 1440)} days`; return m === 0 ? "now" : m > 0 ? `in ${n}` : `${n} ago`; };
 
+/** A draft that says what it waits for may be quiet. One that does not say it is on the list after this long. */
+export const DRAFT_QUIET = 6 * 60 * 60_000;
+
 /** What the owner wants to know of each piece of work: is it moving, does it wait for them, or is nobody on it? */
 export function nowState(r, ledger) {
   if (r.state === "owner" || r.kind === "approval") return "waits for the owner";
@@ -26,6 +29,7 @@ export function page(ledger, now) {
   const count = (s) => all.filter((r) => r.now === s).length, stuck = count("stalled"), asks = count("waits for the owner");
   // these chats are numbers here and nothing else: the page is public, and they can be about private work
   const s = ledger.sessions(), said = Object.values(s).some(Boolean) ? `<p>Claude chats, by their own word: ${s.working} working, ${s.asked} ${s.asked === 1 ? "waits" : "wait"} for the owner, ${s.limit} stopped by the usage limit, ${s.back} cut off and expected back, ${s.silent} stalled.</p>\n` : "";
+  const word = (r) => Math.max(r.data.sign ?? 0, r.data.entered ?? 0), quiet = shown.filter((r) => r.kind === "pull" && r.state === "draft" && !r.data.waits && now - word(r) > DRAFT_QUIET).sort((a, b) => word(a) - word(b));
   const lasted = (ms) => { const m = Math.round(ms / 60_000); return m < 120 ? `${m} min` : m < 2880 ? `${Math.round(m / 60)} h` : `${Math.round(m / 1440)} days`; };
   const late = (m) => (m.late.length ? `${m.late.length}: ` : "0") + m.late.slice(-10).map((x) => { const c = x.checks[0], t = `<a href="https://github.com/${esc(m.repo)}/pull/${Number(x.number)}">#${Number(x.number)}</a> (${esc(c.name)} ${c.how === "red" ? "red" : "running"})`; return c.required ? `<strong>${t}</strong>` : t; }).join(", ") + (m.unread ? `, ${m.unread} not read` : "");
   return `<!doctype html>
@@ -54,6 +58,9 @@ ${secret ? `<p>And ${secret} in private work.</p>` : ""}
 <h2>Open work</h2>
 ${table(["What", "Now", "Kind", "State", "Waits for", "Deadline", "Trouble"], shown.map((r) => [name(r), r.now, r.kind, r.state, esc(r.waits_on), when(r.deadline, now), r.cause ? `${esc(r.cause)}, try ${r.attempt}` : ""]), "None.")}
 ${hidden ? `<p>And ${hidden} in private work.</p>` : ""}
+<h2>Drafts that say nothing</h2>
+<p>A draft with no push and no comment for ${DRAFT_QUIET / 3_600_000} hours, and no line "Waits for:" in its description.</p>
+${table(["What", "Last word"], quiet.map((r) => [name(r), when(word(r), now)]), "None.")}
 <h2>How merges went in the last seven days</h2>
 <p>A pull request did not wait when a check was still running or red at the moment it merged. The repository requires the ones in bold.</p>
 ${table(["Repository", "Merged", "Middle time from opened to merged", "Did not wait for its checks"], ledger.mergeTable(now).map((m) => [esc(m.repo), m.merged, lasted(m.middle), late(m)]), "Nothing merged yet.")}
