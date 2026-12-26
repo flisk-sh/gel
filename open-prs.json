@@ -1,4 +1,100 @@
 {
-  "at": "2026-12-26T01:19:32.716Z",
-  "repos": []
+  "at": "2026-12-26T04:02:49.142Z",
+  "repos": [
+    {
+      "repo": "flisk-sh/flisk-cli",
+      "branch": "main",
+      "prs": [
+        {
+          "number": 1394,
+          "title": "MCP tools: show service names that equal a .env value",
+          "kind": "contributor",
+          "author": "jay23606",
+          "branch": "pr-go/1372-mcp-tools-replace-service-names-with-red",
+          "base": "main",
+          "draft": false,
+          "labels": [
+            "documentation",
+            "release-input",
+            "area: cli",
+            "area: tests",
+            "tech: typescript",
+            "tech: bun",
+            "tech: javascript",
+            "tech: vitest"
+          ],
+          "created": "2026-12-26",
+          "ageDays": 0,
+          "ageHours": 2,
+          "state": "clean",
+          "failing": [],
+          "files": 7,
+          "additions": 164,
+          "deletions": 13,
+          "maintainerCanModify": true,
+          "major": false,
+          "asked": null
+        },
+        {
+          "number": 1395,
+          "title": "fix(mcp): return NOT_IN_PROJECT from project_info outside a project",
+          "kind": "contributor",
+          "author": "helmipradita",
+          "branch": "fix/1373-project-info-not-in-project",
+          "base": "main",
+          "draft": false,
+          "labels": [
+            "documentation",
+            "release-input",
+            "area: cli",
+            "area: tests",
+            "tech: typescript",
+            "tech: bun",
+            "tech: javascript",
+            "tech: vitest"
+          ],
+          "created": "2026-12-26",
+          "ageDays": 0,
+          "ageHours": 0,
+          "state": "blocked",
+          "failing": [],
+          "files": 9,
+          "additions": 87,
+          "deletions": 12,
+          "maintainerCanModify": true,
+          "major": false,
+          "asked": null
+        }
+      ]
+    },
+    {
+      "repo": "flisk-sh/business",
+      "branch": "main",
+      "prs": [
+        {
+          "number": 25,
+          "title": "chore(gel): batched changes (sitemap)",
+          "kind": "gel",
+          "author": "flisk-gel[bot]",
+          "branch": "gel/batch",
+          "base": "main",
+          "draft": false,
+          "labels": [],
+          "created": "2026-12-26",
+          "ageDays": 0,
+          "ageHours": 3,
+          "state": "unstable",
+          "failing": [
+            "build-test / Build and test"
+          ],
+          "files": 3,
+          "additions": 24,
+          "deletions": 0,
+          "maintainerCanModify": false,
+          "major": false,
+          "asked": null
+        }
+      ]
+    }
+  ]
 }
