@@ -20,7 +20,8 @@ export function drift(pkg, entry) {
     const asked = isMap(pkg[kind]) ? pkg[kind] : {}, locked = isMap(entry[kind]) ? entry[kind] : {};
     for (const dep of new Set([...Object.keys(asked), ...Object.keys(locked)])) {
       const [a, b] = [Object.hasOwn(asked, dep) ? asked[dep] : undefined, Object.hasOwn(locked, dep) ? locked[dep] : undefined];
-      if (a === b) continue;
+      // Bun lists a package that is optional too under optionalDependencies alone at the root, and under both in a workspace folder
+      if (a === b || (b === undefined && ["dependencies", "devDependencies"].includes(kind) && isMap(pkg.optionalDependencies) && Object.hasOwn(pkg.optionalDependencies, dep))) continue;
       if (a === undefined) out.push(`${dep} is gone from package.json`);
       else out.push(b === undefined ? `${dep} ${a} is not in the lockfile` : `${dep} is ${a}, the lockfile has ${b}`);
     }

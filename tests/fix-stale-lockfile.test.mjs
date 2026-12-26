@@ -1,9 +1,9 @@
 import { test } from "node:test";
 import assert from "node:assert/strict";
-import { mkdirSync, mkdtempSync, readFileSync, rmSync, writeFileSync, existsSync } from "node:fs";
+import { existsSync, mkdirSync, mkdtempSync, readFileSync, rmSync, unlinkSync, writeFileSync } from "node:fs";
 import { tmpdir } from "node:os";
 import { dirname, join } from "node:path";
-import { run, staleIn } from "../guards/stale-lockfile/index.mjs";
+import { drift, run, staleIn } from "../guards/stale-lockfile/index.mjs";
 import { fixStaleLockfile } from "../lib/fix-stale-lockfile.mjs";
 import { FIXERS, outsideOf } from "../lib/fixers.mjs";
 
@@ -61,8 +61,13 @@ test("what it cannot do safely leaves the lockfile byte for byte", () => {
     [files, () => true, /still differs/],
     [files, bun([], 2), /newer format/],
     [member({ shared: "workspace:*" }), () => assert.fail("Bun must not run"), /comes from the workspace/],
+    // a plain range on a package of this repository: the registry may have a stranger's package of that name
+    [{ ...member({ shared: "^1.0.0" }), "svc/shared/package.json": pkg("shared", {}) }, () => assert.fail("Bun must not run"), /shared comes from the workspace/],
+    [files, (dir) => { unlinkSync(join(dir, "bun.lock")); return true; }, /asks for no packages/],
+    [member({ hono: "5" }), (dir) => { unlinkSync(join(dir, "bun.lock")); return true; }, /asks for no packages/],
   ]) on(tree, (root, read, findings) => {
-    const { file } = findings[0], before = read(file), res = fixStaleLockfile(root, findings, [], sync);
+    const own = findings.filter((f) => f.file !== "bun.lock" || findings.length === 1), { file } = own[0], before = read(file);
+    const res = fixStaleLockfile(root, own, Object.keys(tree), sync);
     assert.deepEqual([res.files, res.fixed, read(file)], [[], 0, before]);
     assert.match(res.unresolved[0].why, why);
   });
@@ -72,6 +77,13 @@ test("a pull request that changes package.json alone is caught, also one folder 
   const files = { "package.json": pkg("r", {}, { workspaces: ["web"] }), "web/package.json": pkg("web", { ms: "2" }), "bun.lock": lock({ "": { name: "r" }, web: { name: "web" } }) };
   assert.deepEqual(run({ files: ["web/package.json"], read: (f) => files[f] ?? null }).findings.map((f) => [f.file, f.message.includes("web: ms 2 is not in the lockfile")]), [["bun.lock", true]]);
   assert.equal(run({ files: ["README.md"], read: (f) => files[f] ?? null }).pass, true);
+});
+
+test("a package that is optional too is no drift, as Bun lists it", () => {
+  const both = { name: "a", dependencies: { ms: "2" }, optionalDependencies: { ms: "2" } };
+  assert.deepEqual(drift(both, { optionalDependencies: { ms: "2" } }), []);
+  assert.deepEqual(drift(both, { dependencies: { ms: "2" }, optionalDependencies: { ms: "2" } }), []);
+  assert.deepEqual(drift(both, {}), ["ms 2 is not in the lockfile"]);
 });
 
 test("a file it cannot read is no finding", () => {
