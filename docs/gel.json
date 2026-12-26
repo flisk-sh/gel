@@ -26,6 +26,8 @@
     "vite-client-types": "report",
     "file-url-path": "report",
     "path-outside": "report",
+    "stale-lockfile": "report",
+    "security-txt-expiry": "report",
     "unread-page": "report",
     "curl-https-only": "report",
     "log-injection": "report",

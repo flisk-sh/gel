@@ -66,6 +66,17 @@
   "ok": true
  },
  {
+  "guard": "stale-lockfile",
+  "cases": 6,
+  "good": 3,
+  "bad": 3,
+  "recall": 1,
+  "precision": 1,
+  "falseBlocks": 0,
+  "wrong": [],
+  "ok": true
+ },
+ {
   "guard": "dead-links",
   "cases": 19,
   "good": 13,
@@ -982,6 +993,17 @@
   "guard": "unread-page",
   "cases": 6,
   "good": 4,
+  "bad": 2,
+  "recall": 1,
+  "precision": 1,
+  "falseBlocks": 0,
+  "wrong": [],
+  "ok": true
+ },
+ {
+  "guard": "security-txt-expiry",
+  "cases": 5,
+  "good": 3,
   "bad": 2,
   "recall": 1,
   "precision": 1,

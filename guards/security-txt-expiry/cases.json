@@ -1,0 +1,7 @@
+[
+ { "name": "a file that expires in five months", "label": "bad", "ctx": { "now": "2026-12-26T00:00:00Z" }, "files": { "website/public/.well-known/security.txt": "Contact: mailto:security@example.com\nExpires: 2027-06-01T00:00:00Z\n" } },
+ { "name": "a Worker whose text is over", "label": "bad", "ctx": { "now": "2026-12-26T00:00:00Z" }, "files": { "src/index.js": "const SECURITY = `Contact: mailto:security@example.com\nExpires: 2026-12-01T00:00:00.000Z\n`;\n" } },
+ { "name": "eleven months left", "label": "good", "ctx": { "now": "2026-12-26T00:00:00Z" }, "files": { "public/.well-known/security.txt": "Contact: mailto:security@example.com\nExpires: 2027-12-01T00:00:00Z\n" } },
+ { "name": "the date is worked out at run time", "label": "good", "ctx": { "now": "2026-12-26T00:00:00Z" }, "files": { "src/seo.ts": "return `Contact: ${c}\\nExpires: ${expires.toISOString()}\\n`;\n" } },
+ { "name": "an HTTP header, a cookie and a test", "label": "good", "ctx": { "now": "2026-12-26T00:00:00Z" }, "files": { "src/a.js": "res.setHeader('x', 'Expires: Thu, 01 Jan 1970 00:00:00 GMT');\n", "test/security.test.js": "const t = 'Expires: 2020-01-01T00:00:00Z';\n" } }
+]
