@@ -1,6 +1,6 @@
 # 0056. A check that failed by chance is told from a real failure
 
-Date: 2026-12-25. Status: proposed. Continues ADR 0053.
+Date: 2026-12-25. Status: accepted. Continues ADR 0053.
 
 ## Context
 
