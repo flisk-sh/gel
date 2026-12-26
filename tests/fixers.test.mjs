@@ -19,7 +19,7 @@ test("no script keeps its own copy of the fixer list", () => {
 });
 
 test("fixers that need the network or a model stay out of pull requests", () => {
-  assert.deepEqual(PR_FIXERS, ["pinned-actions", "sonar-patterns", "crawl-trap", "directory-policy", "workflow-checkout-safety", "shared-files", "workflow-job-permissions", "install-ignore-scripts", "frozen-install", "workflow-pipe-to-shell", "workflow-global-install", "docker-hardening", "curl-https-only", "shell-install-scripts", "html-sanitization", "vite-client-types", "package-metadata", "workflow-timeouts"]);
+  assert.deepEqual(PR_FIXERS, ["pinned-actions", "sonar-patterns", "crawl-trap", "directory-policy", "workflow-checkout-safety", "shared-files", "workflow-job-permissions", "install-ignore-scripts", "frozen-install", "workflow-pipe-to-shell", "workflow-global-install", "docker-hardening", "curl-https-only", "shell-install-scripts", "html-sanitization", "vite-client-types", "package-metadata", "file-url-path", "workflow-timeouts"]);
   assert.equal(FIXERS["crawl-trap"].autoMerge, false, "crawler policy is merged by a person");
   // the ledger has to be able to read what such a draft waits for
   for (const [name, f] of Object.entries(FIXERS)) for (const what of Object.values(f.waits ?? {})) assert.equal(waitsFor(`text\n\nWaits for: ${what}`).what, what, name);

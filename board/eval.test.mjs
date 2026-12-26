@@ -11,8 +11,9 @@ import { GATE } from "./server.mjs";
 import { result } from "./actions-result.mjs";
 import { mergeSaved, guardRowsFor, agentNote } from "./src/logic.js";
 import { namesFile, parseBlocks, applyBlocks, pickFiles, endpoint } from "./inference-agent.mjs";
+import { fileURLToPath } from "node:url";
 
-const HERE = new URL(".", import.meta.url).pathname;
+const HERE = fileURLToPath(new URL(".", import.meta.url));
 const GEL_BIN = join(HERE, "../bin/gel.mjs");
 const CHROME = "/Applications/Google Chrome.app/Contents/MacOS/Google Chrome";
 const GIT = ["/usr/bin/git", "/opt/homebrew/bin/git", "/usr/local/bin/git"].find((p) => existsSync(p)) ?? "/usr/bin/git";

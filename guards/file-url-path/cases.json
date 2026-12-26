@@ -1,0 +1,72 @@
+[
+ {
+  "name": "the root of a repo (flisk-sh/founder#125)",
+  "label": "bad",
+  "files": {
+   "test/activity-labels.test.js": "import { readFileSync } from 'node:fs';\n\nconst root = new URL('..', import.meta.url).pathname;\nreadFileSync(`${root}/a.json`);\n"
+  }
+ },
+ {
+  "name": "the file itself, in TypeScript",
+  "label": "bad",
+  "files": {
+   "src/engine.ts": "import path from \"path\";\nconst here = import.meta.dirname || path.dirname(new URL(import.meta.url).pathname);\n"
+  }
+ },
+ {
+  "name": "over more than one line, with a comma in the string",
+  "label": "bad",
+  "files": {
+   "scripts/a.mjs": "import { spawn } from \"node:child_process\";\nspawn(\"node\", [new URL(\n  \"./x,y.mjs\",\n  import.meta.url,\n)\n  .pathname]);\n"
+  }
+ },
+ {
+  "name": "the drive letter repaired by hand, the space not",
+  "label": "bad",
+  "files": {
+   "scripts/b.mjs": "import { existsSync } from \"node:fs\";\nexistsSync(new URL(\"x.mjs\", import.meta.url).pathname.replace(/^\\/([A-Za-z]:)/, \"$1\"));\n"
+  }
+ },
+ {
+  "name": "fileURLToPath",
+  "label": "good",
+  "files": {
+   "scripts/a.mjs": "import { fileURLToPath } from \"node:url\";\nconst root = fileURLToPath(new URL(\"..\", import.meta.url));\n"
+  }
+ },
+ {
+  "name": "a browser bundle: the URL is a web address",
+  "label": "good",
+  "files": {
+   "src/logo.ts": "import { html } from \"./html\";\nexport const logo = new URL(\"./logo.png\", import.meta.url).pathname;\n"
+  }
+ },
+ {
+  "name": "a fixture in a string, a template and a comment",
+  "label": "good",
+  "files": {
+   "tests/a.test.mjs": "import { test } from \"node:test\";\n// const old = new URL(\"..\", import.meta.url).pathname;\nconst one = 'new URL(\"..\", import.meta.url).pathname';\nconst two = `const root = new URL(\"..\", import.meta.url).pathname;`;\n"
+  }
+ },
+ {
+  "name": "the path of a web address",
+  "label": "good",
+  "files": {
+   "src/server.mjs": "import http from \"node:http\";\nhttp.createServer((req) => new URL(req.url, \"http://localhost\").pathname);\nconst file = new URL(\"./a\", import.meta.url);\nconst path = new URL(\"https://flisk.si/a\", import.meta.url).pathname;\n"
+  }
+ },
+ {
+  "name": "decoded by hand, and one a person marked",
+  "label": "good",
+  "files": {
+   "scripts/c.mjs": "import { readFileSync } from \"node:fs\";\nreadFileSync(decodeURIComponent(new URL(\"a.txt\", import.meta.url).pathname));\nconst shown = new URL(\"b\", import.meta.url).pathname; // NOSONAR shown to a person, never opened\n"
+  }
+ },
+ {
+  "name": "built output",
+  "label": "good",
+  "files": {
+   "dist/a.js": "import fs from \"node:fs\";\nfs.readFileSync(new URL(\"a\", import.meta.url).pathname);\n"
+  }
+ }
+]

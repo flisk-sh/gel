@@ -957,6 +957,17 @@
   "ok": true
  },
  {
+  "guard": "file-url-path",
+  "cases": 10,
+  "good": 6,
+  "bad": 4,
+  "recall": 1,
+  "precision": 1,
+  "falseBlocks": 0,
+  "wrong": [],
+  "ok": true
+ },
+ {
   "guard": "shared-files",
   "cases": 5,
   "good": 2,

@@ -24,6 +24,7 @@
     "docker-pip-binary": "report",
     "workflow-pipe-to-shell": "report",
     "vite-client-types": "report",
+    "file-url-path": "report",
     "curl-https-only": "report",
     "log-injection": "report",
     "os-command-path": "report",
