@@ -1,5 +1,5 @@
 {
-  "at": "2026-12-26T18:54:52.939Z",
+  "at": "2026-12-26T21:59:16.388Z",
   "repos": [
     {
       "repo": "flisk-sh/chat",
@@ -411,7 +411,7 @@
     {
       "repo": "flisk-sh/flisk-cli",
       "branch": "main",
-      "open": 41,
+      "open": 40,
       "taken": 0,
       "hunts": [],
       "queue": [
@@ -829,7 +829,7 @@
       "repo": "flisk-sh/run-my-agents",
       "branch": "main",
       "open": 30,
-      "taken": 0,
+      "taken": 1,
       "hunts": [],
       "queue": [
         {
@@ -1563,14 +1563,6 @@
           "created": "2026-12-20"
         },
         {
-          "number": 715,
-          "title": "Cloudflare gate: the bot check is on for a site",
-          "labels": [],
-          "priority": 5,
-          "author": "github-actions[bot]",
-          "created": "2026-12-26"
-        },
-        {
           "number": 728,
           "title": "GEL ledger needs a look",
           "labels": [],
@@ -1581,6 +1573,14 @@
         {
           "number": 729,
           "title": "Durable Objects: the account is heading for the daily limit of storage rows",
+          "labels": [],
+          "priority": 5,
+          "author": "github-actions[bot]",
+          "created": "2026-12-26"
+        },
+        {
+          "number": 732,
+          "title": "Workers requests: the account is heading for the daily limit",
           "labels": [],
           "priority": 5,
           "author": "github-actions[bot]",
@@ -2975,57 +2975,6 @@
       ]
     },
     {
-      "repo": "flisk-sh/create-microservices",
-      "branch": "main",
-      "open": 5,
-      "taken": 0,
-      "hunts": [],
-      "queue": [
-        {
-          "number": 8,
-          "title": "fix(scaffold): `npx create-microservices app --yes` writes an old `.tdk` project; the latest `flisk status` then fails (\"no .flisk/project.json found\")",
-          "labels": [
-            "bug",
-            "good first issue",
-            "help wanted",
-            "area: cli",
-            "dx",
-            "difficulty: medium",
-            "tech: typescript",
-            "tech: javascript",
-            "tech: tilt",
-            "packaging",
-            "onboarding",
-            "developer-experience",
-            "quality",
-            "priority: P1",
-            "ux",
-            "usability",
-            "migration",
-            "naming"
-          ],
-          "priority": 1,
-          "author": "odykyi",
-          "created": "2026-11-15"
-        },
-        {
-          "number": 2,
-          "title": "feat: let the scaffolder choose a backend runtime and framework",
-          "labels": [
-            "enhancement",
-            "help wanted",
-            "hacktoberfest",
-            "area: cli",
-            "dx",
-            "difficulty: medium"
-          ],
-          "priority": 5,
-          "author": "odykyi",
-          "created": "2026-10-20"
-        }
-      ]
-    },
-    {
       "repo": "flisk-sh/flisk-ecommerce-example",
       "branch": "main",
       "open": 3,
@@ -3311,6 +3260,30 @@
           "priority": 5,
           "author": "odykyi",
           "created": "2026-12-22"
+        }
+      ]
+    },
+    {
+      "repo": "flisk-sh/create-microservices",
+      "branch": "main",
+      "open": 4,
+      "taken": 0,
+      "hunts": [],
+      "queue": [
+        {
+          "number": 2,
+          "title": "feat: let the scaffolder choose a backend runtime and framework",
+          "labels": [
+            "enhancement",
+            "help wanted",
+            "hacktoberfest",
+            "area: cli",
+            "dx",
+            "difficulty: medium"
+          ],
+          "priority": 5,
+          "author": "odykyi",
+          "created": "2026-10-20"
         }
       ]
     },
