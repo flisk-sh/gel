@@ -56,6 +56,16 @@ GitHub environment `firewall-gate`, which only `main` can use, so a pull request
 - flisk-sh/secrets ADR 0037 is the lasting check on the old addresses of videos.flisk.si. The gate is for the next site, which nobody
   has listed yet.
 
+## Changed on 2026-12-26: a floor per site, and installs are never checked
+
+At 14:44 UTC the gate turned the check on for flisk.sh. A Worker had jumped, but only 15 requests had come to the site itself: the floor of 1,000 was
+tested on the Worker's total and not on the site. A terminal cannot pass a check, so `curl -fsSL https://flisk.sh/install.sh | sh` got an error 403
+for hours.
+
+- A site is gated only when at least 1,000 requests came to that site.
+- `/install`, `/install/jekyll` and files ending in `.sh` or `.ps1` are never checked, on any site. The owner said yes to this lasting exception on
+  26 December. A scraper can load these few files without a check; pages can still be checked.
+
 ## Proposed on 2026-12-26: the check on every site
 
 Status: proposed. It is live only once the owner merges the pull request that adds this section.
