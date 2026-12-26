@@ -25,10 +25,18 @@ Most of our sites build the sitemap in a Worker, so reading the repository canno
 flisk.si names the sitemap of every product in its robots.txt, from its catalog. [A sitemap line may name another host](https://developers.google.com/crawling/docs/robots-txt/robots-txt-spec), so
 a crawler also finds the sitemap of a site whose own robots.txt GEL cannot edit.
 
+## Amended 2026-12-26: flisk.si and flisk.sh list every site
+
+The owner wants to open one address and find every site we built, and saw 14 pages of flisk.si. So these two sitemaps, and no others, list the other
+sites too: the front page of each live site, then the pages of its own sitemap. [Google takes that](https://developers.google.com/search/docs/crawling-indexing/sitemaps/build-sitemap) where one owner holds every site in Search Console.
+
+What failed before was the copying by hand. Now the watch writes every live site with its pages to `flisk-sites.json` on the `site-watch` branch, and the `every-site` producer puts it in both
+repositories: at once when a site comes or goes, else when 25 pages changed, because each change is a deploy. A site that cannot be read keeps what is listed. A front page that says `noindex`, a sign-in site and a template are left out.
+
 ## Alternatives
 
 - **A guard on pull requests.** It cannot run the Worker that makes the sitemap, and nobody changes a file when a page dies.
-- **One big sitemap on flisk.si.** That is what failed: it was a copy, and it was old after a day.
+- **A sitemap index on flisk.si** that names each site's sitemap. It misses the sites without one, cannot name pages.flisk.si, whose sitemap is an index itself, and shows a person no sites.
 - **Edit the code of a Worker to answer `/sitemap.xml`.** A static file needs no route and costs no Worker request.
 - **A job of its own.** ADR 0040 cut their number, and the watch already knows the sites, their repositories and their links.
 

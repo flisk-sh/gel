@@ -4,14 +4,15 @@
 // lib/site-watch.mjs, reasons in ADR-0026. It also checks each site's sitemap (lib/sitemap.mjs, ADR 0066): sitemaps are the lists the batch writes.
 // A site is a custom domain in a Wrangler config, the CNAME of a GitHub Pages site, or a repository homepage under flisk.si or flisk.sh, so a new one is watched
 // with nobody adding it. --links N (default 2) also opens the first N pages each front page links to. --only a,b limits the
-// repositories. --previous <file> is the last result: a listed page it reported is looked at again. It reads only: scripts/red-defaults.mjs hands the result to the fixers.
+// repositories. --previous <file> is the last result: a listed page it reported is looked at again. --sites <file> gets every live site with its pages,
+// { at, sites: [[front page, ...pages]] }, for the sitemaps of flisk.si and flisk.sh (lib/batch/every-site.mjs). It reads only: scripts/red-defaults.mjs hands the result to the fixers.
 import { execFile } from "node:child_process";
-import { readFileSync } from "node:fs";
+import { readFileSync, writeFileSync } from "node:fs";
 import { promisify } from "node:util";
 import { withChrome } from "../lib/cdp.mjs";
 import { ghBin } from "../lib/org-pr.mjs";
 import { siteUrls } from "../lib/safe-deploy.mjs";
-import { checkSitemap, placeFor, PLACE_FILES, reportedPages } from "../lib/sitemap.mjs";
+import { checkSitemap, locsOf, placeFor, PLACE_FILES, reportedPages, sitePages } from "../lib/sitemap.mjs";
 import { byRepo, CHROME_ARGS, ownersOf, visit } from "../lib/site-watch.mjs";
 
 const argv = process.argv.slice(2);
@@ -97,6 +98,17 @@ await pool(visits.filter((v) => v.state !== "broken" && sites.includes(v.url)), 
     v.problems.push(...problems.map((text) => ({ host, text })));
   } catch (e) { console.error(`sitemap ${host} not checked: ${String(e.stderr ?? e.message).split("\n")[0]}`); } // one repository GitHub does not answer for must not lose the run
 });
+
+// Every live site with its pages. What cannot be read now keeps what flisk.si lists for it, so a bad minute takes no site out.
+const SIGN_IN = ["login.flisk.si", "account.flisk.si", "app.flisk.si"]; // nothing to find there without an account
+if (opt("sites")) {
+  const map = await get("https://flisk.si/sitemap.xml");
+  const listed = map.status === 200 ? locsOf(map.text) : [];
+  const lists = await pool(sites.filter((s) => !templates.has(owner.get(new URL(s).host)) && !SIGN_IN.includes(new URL(s).host)), 8, (site) => sitePages({ site, get, kept: listed.filter((l) => l.startsWith(site)) }));
+  const live = lists.filter((l) => l.length);
+  console.error(`\n${live.length} sites with ${live.flat().length} pages for the sitemaps of flisk.si and flisk.sh`);
+  if (map.status === 200) writeFileSync(opt("sites"), JSON.stringify({ at: new Date().toISOString(), sites: live }));
+}
 
 const count = (s) => visits.filter((v) => v.state === s).length;
 console.error(`\n${visits.length} pages: ${count("ok")} work, ${count("broken")} broken, ${count("unknown")} could not be judged, ${count("skipped")} not a web page`);
