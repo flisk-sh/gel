@@ -13,7 +13,7 @@ Most of our sites build the sitemap in a Worker, so reading the repository canno
 ## Decision
 
 1. **The `Site watch` reads the live sitemap** of each site that is not broken, in the run it already makes every 6 hours (`lib/sitemap.mjs`). A sitemap is wrong when it lists another
-   host, a file, an address twice, or a page that is gone or says `noindex`. Three listed pages are opened per run, others each time, and one that was reported is opened again until it works.
+   host, a file, an address twice, a page that is gone or says `noindex`, or is styled with XSL, which Chrome removed. Three listed pages are opened per run, others each time, and one that was reported is opened again until it works.
 2. **What is wrong in a sitemap a repository makes goes on the fix list** of `Red default branches`, as every other problem of a live site (ADR 0026). The cloud fixer repairs the code that makes it.
 3. **A missing sitemap is written by rule**, by the `sitemap` producer of `Batch org changes`. The watch opens the pages the front page links to (at most 50) and keeps those that answer 200,
    may be indexed, are allowed by robots.txt and are their own canonical address. The producer puts them in the folder the site serves, names the file in robots.txt and brings a test (ADR 0037).

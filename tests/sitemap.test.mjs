@@ -23,6 +23,7 @@ test("addresses of other sites, files and doubles are found: the list flisk.si s
   assert.match(p[2], /more than once: 1/);
   assert.deepEqual(judgeText("a.flisk.si", map(S, `${S}about/`, `${S}flisk.sh`)), []);
   assert.deepEqual(judgeText("a.flisk.si", `<sitemapindex><sitemap><loc>${S}one.xml</loc></sitemap></sitemapindex>`), []);
+  assert.match(judgeText("a.flisk.si", `<?xml-stylesheet type="text/xsl" href="/s.xsl"?>${map(S)}`)[0], /styled with XSL/);
   assert.match(judgeText("a.flisk.si", "User-agent: *")[0], /not a sitemap/);
 });
 
