@@ -13,4 +13,7 @@ test("the written TypeScript test holds no value that a strict tsc sees as possi
   assert.match(written, /\(file: string\)/);
   assert.match(written, /\(m\) => String\(m\[1\]\)\)/);
   assert.doesNotMatch(written, /=> m\[1\]/);
+  // Code-scanning alert 78: the address stands in one constant, not inside the text of a function.
+  assert.match(written, /^const front = "https:\/\/a\.flisk\.si\/";$/m);
+  assert.match(written, /filter\(\(p\) => !p\.startsWith\(front\)\)/);
 });
