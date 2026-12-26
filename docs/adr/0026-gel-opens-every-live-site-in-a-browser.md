@@ -30,6 +30,16 @@ GEL is responsible for finding a live site that does not work. A site's own repo
 6. **A deploy that breaks a script is rolled back at once.** `safe-deploy` in flisk-sh/.github also checks that a page's own scripts parse.
    The watch covers what that cannot see: errors while running, shared files, and sites that deploy another way.
 
+## Amended 2026-12-26: a green repository does not hide a broken site
+
+Point 4 had a gap. The instructions of the cloud task "Flisk: fix red default branches" called every line that is not a Trace group a red check, and
+said to skip a red check when nothing in the repository is red any more. The checks of a broken site are normally green, which is why this
+watch exists, so a run that followed the text skipped the site. Some runs repaired one anyway (flisk-sh/cilytics#105), so it depended on the run.
+
+A line that starts with "Live site" is now a kind of its own in the task (section S). It is never skipped because the checks are green. The task
+sees the fault on the live site first, changes nothing when the site works again, and never takes a page away to silence a line. It keeps the
+branch name and title of a CI repair, because those take the repository off the list while the pull request is open (`isCiRepair`).
+
 ## Alternatives
 
 - **A parse test in every repository.** It finds this fault and no other, and needs a copy in each repository.
