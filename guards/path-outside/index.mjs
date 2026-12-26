@@ -64,8 +64,10 @@ export function dotDots(text) {
     const from = mod ? fn === "relative" && mods.get(mod) : fns.get(fn);
     const close = from ? closing(code, m.index + m[0].length - 1) : -1;
     if (close < 0) continue;
-    const semi = code.slice(close + 1).search(/;|\n(?!\s*\.)/);
-    const rest = text.slice(close + 1, semi < 0 ? text.length : close + 1 + semi).replace(/\s+/g, "");
+    // to the end of the statement: a `;`, or a line end with no `.` first on the next line that has code
+    let stop = close + 1;
+    while (stop < code.length && code[stop] !== ";" && (code[stop] !== "\n" || code.slice(stop, stop + 200).trimStart()[0] === ".")) stop++;
+    const rest = text.slice(close + 1, stop).replace(/\s/g, "");
     const kind = flavour ?? /posix|win32/.exec(from)?.[0];
     const sep = SLASHES.test(rest) || (!rest && kind === "posix") ? "/" : !rest && kind !== "win32" ? "native" : null;
     known.push({ id, at: m.index, end: close, sep, mod: mod ?? null });
