@@ -1,59 +1,122 @@
 {
-  "at": "2026-12-26T17:45:23.438Z",
+  "at": "2026-12-26T18:55:57.233Z",
   "repos": [
     {
-      "repo": "flisk-sh/flisk-template-launch",
+      "repo": "flisk-sh/flisk-cli",
       "branch": "main",
       "prs": [
         {
-          "number": 88,
-          "title": "fix(paths): read files from any folder in 1 files (GEL)",
-          "kind": "gel",
-          "author": "flisk-gel[bot]",
-          "branch": "gel/fix-file-url-path",
+          "number": 1416,
+          "title": "fix(ui): fit TUIApp top search, status, and help-hint bars to single line (#1414)",
+          "kind": "contributor",
+          "author": "sarah-26-bit",
+          "branch": "fix/ui-topbar-single-line",
           "base": "main",
           "draft": false,
-          "labels": [],
+          "labels": [
+            "release-input",
+            "area: cli",
+            "area: tests",
+            "tech: typescript",
+            "tech: bun",
+            "tech: javascript",
+            "tech: vitest",
+            "tech: ink",
+            "area: tui",
+            "tech: react"
+          ],
           "created": "2026-12-26",
           "ageDays": 0,
-          "ageHours": 2,
-          "state": "unstable",
-          "failing": [
-            "Web"
+          "ageHours": 0,
+          "state": "clean",
+          "failing": [],
+          "files": 3,
+          "additions": 286,
+          "deletions": 23,
+          "maintainerCanModify": true,
+          "major": false,
+          "asked": null
+        },
+        {
+          "number": 1419,
+          "title": "fix(cli): reject empty stack names in stackExists and getResourcesForStack (#1418)",
+          "kind": "contributor",
+          "author": "sarah-26-bit",
+          "branch": "fix/empty-stack-selector",
+          "base": "main",
+          "draft": false,
+          "labels": [
+            "release-input",
+            "area: cli",
+            "area: tests",
+            "tech: typescript",
+            "tech: bun",
+            "tech: javascript",
+            "tech: vitest"
           ],
-          "files": 1,
-          "additions": 2,
-          "deletions": 1,
-          "maintainerCanModify": false,
+          "created": "2026-12-26",
+          "ageDays": 0,
+          "ageHours": 0,
+          "state": "blocked",
+          "failing": [],
+          "files": 5,
+          "additions": 57,
+          "deletions": 2,
+          "maintainerCanModify": true,
           "major": false,
           "asked": null
         }
       ]
     },
     {
-      "repo": "flisk-sh/flisk-tools",
+      "repo": "flisk-sh/code",
       "branch": "main",
       "prs": [
         {
-          "number": 183,
-          "title": "fix(paths): read files from any folder in 2 files (GEL)",
-          "kind": "gel",
-          "author": "flisk-gel[bot]",
-          "branch": "gel/fix-file-url-path",
+          "number": 679,
+          "title": "docs: fix two contradictions in known-limits.md (#676)",
+          "kind": "contributor",
+          "author": "Song-d-s",
+          "branch": "docs/fix-known-limits-contradictions",
           "base": "main",
           "draft": false,
           "labels": [],
           "created": "2026-12-26",
           "ageDays": 0,
-          "ageHours": 2,
+          "ageHours": 0,
+          "state": "clean",
+          "failing": [],
+          "files": 1,
+          "additions": 3,
+          "deletions": 3,
+          "maintainerCanModify": true,
+          "major": false,
+          "asked": null
+        }
+      ]
+    },
+    {
+      "repo": "flisk-sh/platform",
+      "branch": "main",
+      "prs": [
+        {
+          "number": 85,
+          "title": "docs: name all 11 checks in llms.txt",
+          "kind": "contributor",
+          "author": "zaiduuxd",
+          "branch": "patch-1",
+          "base": "main",
+          "draft": false,
+          "labels": [],
+          "created": "2026-12-26",
+          "ageDays": 0,
+          "ageHours": 0,
           "state": "blocked",
-          "failing": [
-            "Web"
-          ],
-          "files": 2,
-          "additions": 4,
-          "deletions": 2,
-          "maintainerCanModify": false,
+          "failing": [],
+          "files": 1,
+          "additions": 1,
+          "deletions": 1,
+          "maintainerCanModify": true,
           "major": false,
           "asked": null
         }
