@@ -5,6 +5,7 @@
 // Usage: node scripts/auto-release.mjs [--wait] [--apply]   (without --apply it only reports what it would release)
 import { execFileSync } from "node:child_process";
 import { existsSync } from "node:fs";
+import { readCheckRuns } from "../lib/check-runs.mjs";
 import { gateVerdict, nextVersion, tagCommit } from "../lib/auto-release.mjs";
 
 const argv = process.argv.slice(2);
@@ -18,7 +19,7 @@ const post = (path, body) => JSON.parse(execFileSync(GH, ["api", "-X", "POST", p
 
 if (["1", "true", "on", "yes"].includes(String(process.env.GEL_PAUSE ?? "").toLowerCase())) { console.log("GEL_PAUSE is set: nothing to do"); process.exit(0); }
 
-const verdict = (sha) => gateVerdict(api(`repos/${REPO}/commits/${sha}/check-runs?per_page=100`).check_runs ?? []);
+const verdict = (sha) => gateVerdict(readCheckRuns(api, REPO, sha));
 const sleep = (ms) => Atomics.wait(new Int32Array(new SharedArrayBuffer(4)), 0, 0, ms);
 if (wait) {
   const head = api(`repos/${REPO}/commits/main`).sha;
