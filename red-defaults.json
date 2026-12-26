@@ -1,5 +1,5 @@
 {
-  "at": "2026-12-26T01:28:40.291Z",
+  "at": "2026-12-26T02:30:50.157Z",
   "red": [
     {
       "repo": "flisk-sh/voto",
@@ -131,6 +131,7 @@
       "branch": "main",
       "private": false,
       "failing": [
+        "PR bot (cancelled)",
         "Live site https://build.flisk.si/: needs a new sitemap.xml, and GEL cannot place it by rule (no wrangler file at the root): serve /sitemap.xml with the pages that answer 200 and may be indexed, and name it in robots.txt",
         "Live site https://mcp.flisk.sh/: needs a new sitemap.xml, and GEL cannot place it by rule (no wrangler file at the root): serve /sitemap.xml with the pages that answer 200 and may be indexed, and name it in robots.txt"
       ]
@@ -364,6 +365,7 @@
     "flisk-sh/flisk-cli": {
       "since": "2026-12-26T01:28:40.291Z",
       "failing": [
+        "PR bot (cancelled)",
         "Live site https://build.flisk.si/: needs a new sitemap.xml, and GEL cannot place it by rule (no wrangler file at the root): serve /sitemap.xml with the pages that answer 200 and may be indexed, and name it in robots.txt",
         "Live site https://mcp.flisk.sh/: needs a new sitemap.xml, and GEL cannot place it by rule (no wrangler file at the root): serve /sitemap.xml with the pages that answer 200 and may be indexed, and name it in robots.txt"
       ]
