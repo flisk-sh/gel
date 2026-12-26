@@ -188,6 +188,11 @@ The owner does not click through settings for this. Each need was checked agains
   and the count of missed events on the status page can rise when machines are short.
 - **The token for one hour** is enough because a missed beat is noticed after 25 minutes, while the last token still works. The app's own key never
   leaves GitHub. The price: this token may write to branches in gel, because the app has no narrower right that can start a job. `main` stays protected.
+- **No question walks through a whole table** (since 26 December 2026). Every Durable Object of the account shares 5 million rows read a day. Ended records
+  stay for 90 days, and each event looked through all of them, plus five clean-ups over whole tables. So one request read about 800 rows on
+  25 December and 4,800 a day later, and that day the ledger alone used up the 5 million. Now each question has an index and the clean-up runs once a day.
+  `tests/ledger-reads.test.mjs` reads SQLite's own plan for each question and fails on one that walks. The price: a change writes a few more rows,
+  against about 20,000 a day of the 100,000 allowed.
 - **An organisation webhook** would be faster for other repositories. It needs a right the app does not have, so it waits until the slower way proves too slow.
 
 So steps 3 to 5 and most of step 6 need one yes. Seeing conversations directly needs one more step, which can come later or never.

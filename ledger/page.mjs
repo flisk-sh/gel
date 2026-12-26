@@ -22,8 +22,7 @@ export function page(ledger, now) {
   // a chat is shown through its pull requests, so it is not counted a second time
   const all = ledger.where("deadline IS NOT NULL ORDER BY cause IS NULL, deadline").filter((r) => r.kind !== "chat" && r.kind !== "session").map((r) => ({ ...r, now: nowState(r, ledger) })).sort((a, b) => RANK[a.now] - RANK[b.now]), shown = all.filter((r) => r.public), hidden = all.length - shown.length;
   const inbox = ledger.inbox(), mine = inbox.filter((i) => i.public), secret = inbox.length - mine.length, health = ledger.health(now);
-  const seen = new Set(ledger.where("public = 1").map((r) => r.id));
-  const audit = ledger.sql("SELECT at, record, what FROM audit ORDER BY n DESC LIMIT 200").filter((a) => seen.has(a.record)).slice(0, 30);
+  const audit = ledger.sql("SELECT a.at, a.record, a.what, r.public FROM (SELECT * FROM audit ORDER BY n DESC LIMIT 200) a JOIN records r ON r.id = a.record ORDER BY a.n DESC").filter((a) => a.public).slice(0, 30);
   const table = (heads, rows, none) => (rows.length ? `<div class="scroll"><table><thead><tr>${heads.map((h) => `<th scope="col">${h}</th>`).join("")}</tr></thead><tbody>${rows.map((r) => `<tr>${r.map((c) => `<td>${c}</td>`).join("")}</tr>`).join("")}</tbody></table></div>` : `<p>${none}</p>`);
   const name = (r) => { const t = esc(r.data.name ?? r.data.title ?? r.id), u = web(r.data.url); return u ? `<a href="${esc(u)}">${t}</a>` : t; };
   const count = (s) => all.filter((r) => r.now === s).length, stuck = count("stalled"), asks = count("waits for the owner");

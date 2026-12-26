@@ -9,14 +9,21 @@ const SCHEMA = [
   `CREATE TABLE IF NOT EXISTS records (id TEXT PRIMARY KEY, kind TEXT NOT NULL, state TEXT NOT NULL, owner TEXT, waits_on TEXT, deadline INTEGER,
     cause TEXT, attempt INTEGER NOT NULL DEFAULT 0, public INTEGER NOT NULL DEFAULT 0, data TEXT NOT NULL, version INTEGER NOT NULL, since INTEGER NOT NULL)`,
   "CREATE INDEX IF NOT EXISTS records_deadline ON records (deadline)",
+  // Ended records stay for KEEP, and the account may read 5 million rows a day. So no question may walk through a whole table
+  // (docs/adr/0053, tests/ledger-reads.test.mjs).
+  "CREATE INDEX IF NOT EXISTS records_kind ON records (kind, state, since)",
+  "CREATE INDEX IF NOT EXISTS records_open ON records (kind) WHERE deadline IS NOT NULL",
   "CREATE TABLE IF NOT EXISTS events (id TEXT PRIMARY KEY, at INTEGER NOT NULL)",
   "CREATE TABLE IF NOT EXISTS audit (n INTEGER PRIMARY KEY AUTOINCREMENT, at INTEGER NOT NULL, record TEXT, what TEXT NOT NULL)",
   `CREATE TABLE IF NOT EXISTS commands (key TEXT PRIMARY KEY, record TEXT NOT NULL, action TEXT NOT NULL, args TEXT NOT NULL, state TEXT NOT NULL,
     at INTEGER NOT NULL, lease INTEGER, result TEXT)`,
+  "CREATE INDEX IF NOT EXISTS commands_state ON commands (state, at)",
+  "CREATE INDEX IF NOT EXISTS commands_record ON commands (record, at)",
   "CREATE TABLE IF NOT EXISTS inbox (record TEXT PRIMARY KEY, at INTEGER NOT NULL, line TEXT NOT NULL)",
   // late: null until its checks were read, then the names of those that had not ended well when it merged, those the repository requires first
   `CREATE TABLE IF NOT EXISTS merges (id TEXT PRIMARY KEY, repo TEXT NOT NULL, number INTEGER NOT NULL, opened INTEGER NOT NULL, closed INTEGER NOT NULL,
     merged INTEGER NOT NULL, late TEXT)`,
+  "CREATE INDEX IF NOT EXISTS merges_closed ON merges (closed)",
   "CREATE TABLE IF NOT EXISTS meta (key TEXT PRIMARY KEY, value TEXT NOT NULL)",
 ];
 /** Whoever takes a command reports back within this time, or somebody else may take it. */
@@ -48,7 +55,7 @@ export class Ledger {
 
   /** When to look next: the earliest deadline, or the end of a lease on a command. Null when nothing is open. */
   next() {
-    const a = this.sql("SELECT MIN(deadline) AS t FROM records")[0].t, b = this.sql("SELECT MIN(lease) AS t FROM commands WHERE state = 'taken'")[0].t;
+    const a = this.sql("SELECT MIN(deadline) AS t FROM records WHERE deadline IS NOT NULL")[0].t, b = this.sql("SELECT MIN(lease) AS t FROM commands WHERE state = 'taken'")[0].t;
     return a === null ? b : b === null ? a : Math.min(a, b);
   }
 
@@ -139,13 +146,24 @@ export class Ledger {
         else if (r.kind === "pull" && this.get(`chat:${r.data.chat}`)?.data.held) this.put(now, { ...r, deadline: Math.max(this.get(`chat:${r.data.chat}`).deadline, now + WAKE_SPREAD) });
         else { const { state, cause } = expire(r); this.trouble(now, r, state, cause); }
       }
-      this.sql("DELETE FROM events WHERE at < ?", now - KEEP);
-      this.sql("DELETE FROM merges WHERE closed < ?", now - KEEP);
-      this.sql("DELETE FROM audit WHERE at < ?", now - KEEP);
-      this.sql("DELETE FROM commands WHERE at < ? AND state NOT IN ('queued', 'taken')", now - KEEP);
-      this.sql("DELETE FROM records WHERE deadline IS NULL AND since < ?", now - KEEP);
+      this.prune(now);
     });
     return this.next();
+  }
+
+  /** Removes what is older than KEEP, once a day: it looks through whole tables. Events and audit lines are in the order of their time, so there it stops at the first one to keep. */
+  prune(now) {
+    const day = new Date(now).toISOString().slice(0, 10), old = now - KEEP;
+    if (this.meta("pruned") === day) return;
+    this.setMeta("pruned", day);
+    for (const table of ["events", "audit"]) {
+      const kept = this.sql(`SELECT rowid AS n FROM ${table} WHERE at >= ? ORDER BY rowid LIMIT 1`, old)[0];
+      if (kept) this.sql(`DELETE FROM ${table} WHERE rowid < ?`, kept.n);
+      else this.sql(`DELETE FROM ${table}`);
+    }
+    this.sql("DELETE FROM merges WHERE closed < ?", old);
+    this.sql("DELETE FROM commands WHERE at < ? AND state NOT IN ('queued', 'taken')", old);
+    this.sql("DELETE FROM records WHERE deadline IS NULL AND since < ?", old);
   }
 
   /**
@@ -300,15 +318,15 @@ export class Ledger {
 
   /** For the outside watcher. Overdue means that the alarm did not fire. */
   health(now) {
-    const due = this.sql("SELECT MIN(deadline) AS t FROM records")[0].t;
+    const due = this.sql("SELECT MIN(deadline) AS t FROM records WHERE deadline IS NOT NULL")[0].t;
     return { ok: due === null || due > now - 5 * 60_000, last_event: Number(this.meta("last_event")) || null, overdue_since: due !== null && due <= now ? due : null, missed_events: Number(this.meta("missed") ?? 0), inbox: this.inbox().filter((i) => i.public && !i.waits).map(({ title, link }) => ({ title, link })) };
   }
 }
 
 const NAMED = /^[\w.-]+\/[\w.-]+$/;
 const run = (id) => `run:${id}`;
-/** A later run that does, or did, all of this one's work. */
-const heirOf = (l, id, data) => l.where("kind = 'run' AND state IN ('waiting', 'running', 'done')").find((o) => o.id !== id && o.data.slot === data.slot && covers(o.data, data) && (o.state !== "done" || (o.data.good && o.data.created >= data.created)));
+/** A later run that does, or did, all of this one's work. One that is done ended after it was created, so what ended before this one began (less an hour, for clocks that differ) is not read. */
+const heirOf = (l, id, data) => [...l.where("kind = 'run' AND state IN ('waiting', 'running')"), ...l.where("kind = 'run' AND state = 'done' AND since >= ?", data.created - 3_600_000)].find((o) => o.id !== id && o.data.slot === data.slot && covers(o.data, data) && (o.state !== "done" || (o.data.good && o.data.created >= data.created)));
 
 function seeRun(l, e, now) {
   const id = run(e.run), old = l.get(id);

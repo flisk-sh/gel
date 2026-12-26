@@ -283,6 +283,13 @@ Five of them answer from files since 14:12 UTC the same day, like citable and se
   dashboard, the rules before it in its localStorage key `flisk-waf-backup-1226`. No such request had found a file.
 - A 200 for a made-up file on business.flisk.si or platform.flisk.si is their home page, which they give for every unknown address.
 
+### The other daily limit: rows read by Durable Objects (Dec 26)
+
+Cloudflare warned at 90% of 5,000,000 rows read. This is not the request limit, and bots had no part in it. By 18:15 UTC our own ledger
+(`gel-ledger`) had read 5,044,574 rows in about 1,300 requests; every other Durable Object together read under 3,000. The day before it read 2,937,386.
+The cause was questions that walk through a whole table that grows every day, repaired in ADR 0053. To see it per object: `durableObjectsPeriodicGroups`
+with `sum { rowsRead rowsWritten }` by `namespaceId`, in the same GraphQL API.
+
 ### The owner's block for Dulles (Dec 25)
 
 - The owner saw most requests come through Dulles (IAD) and asked to ban it. Measured first: about 76,000 of the 121,000 requests there
