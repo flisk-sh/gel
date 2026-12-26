@@ -8,6 +8,7 @@
 // through. One that does not gets an issue in <org>/gel that closes itself (lib/deploy-alarm.mjs), written with ISSUES_TOKEN.
 // The run fails only on a fault of its own, and an alarm it could not write is one.
 import { execFileSync } from "node:child_process";
+import { readCheckRuns } from "../lib/check-runs.mjs";
 import { findDeploy, siteUrl, ACTION } from "../lib/safe-deploy.mjs";
 import { actionPin, repin, land, stuck, deployOutcome } from "../lib/safe-deploy-land.mjs";
 import { deployAlarms, deployState, openDeployAlarms, PRIVATE, writeDeployAlarms } from "../lib/deploy-alarm.mjs";
@@ -53,7 +54,7 @@ const settle = (repo, prUrl) => {
   tally[state]++;
   console.log(`${state.padEnd(5)} ${repo} ${prUrl} ${why}`.trimEnd());
 };
-const failedChecks = (repo, ref) => [...new Set((api(`repos/${repo}/commits/${ref}/check-runs?per_page=100`).check_runs ?? []).filter((c) => c.conclusion === "failure").map((c) => c.name))];
+const failedChecks = (repo, ref) => [...new Set(readCheckRuns(api, repo, ref).filter((c) => c.conclusion === "failure").map((c) => c.name))];
 const lastRun = (repo, path, ref) => api(`repos/${repo}/actions/workflows/${path.split("/").pop()}/runs?branch=${ref}&status=completed&per_page=1`).workflow_runs?.[0];
 
 const repos = JSON.parse(gh("repo", "list", org, "--limit", "400", "--no-archived", "--json", "name,defaultBranchRef,isFork,isPrivate"))

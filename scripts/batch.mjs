@@ -9,6 +9,7 @@
 // what an open PR already carries is still planned with them, so a limited run never drops it),
 // --max N (default 25, "all" for no cap) the PRs one run opens or moves. --sha and --wait are the pin producer's.
 // GEL_PAUSE stops the run; GEL_BATCH_SKIP=<name>,<name> turns producers off.
+import { readCheckRuns } from "../lib/check-runs.mjs";
 import { changesRequested } from "../lib/reviews.mjs";
 import { parseMax } from "../lib/bump-pin.mjs";
 import { orgGh, makeSettle, heldByHand } from "../lib/org-pr.mjs";
@@ -102,7 +103,7 @@ for (const r of repos) {
     const marksBefore = JSON.stringify(marks);
     const head = commits.at(-1)?.sha;
     if (pr && head) {
-      const failedNow = redChecks(newest(api(`repos/${repo}/commits/${head}/check-runs?per_page=100`).check_runs ?? []));
+      const failedNow = redChecks(newest(readCheckRuns(api, repo, head)));
       if (failedNow.length) {
         const noted = noteRed(marks, head, suspects(enabled.filter((p) => headlines.some((h) => madeBy(p, h)))));
         marks = noted.marks;
