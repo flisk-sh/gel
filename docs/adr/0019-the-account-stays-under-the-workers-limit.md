@@ -60,6 +60,9 @@ What pushed each day over, against the average of Dec 18 to 20 (45,717):
 - one Worker has 5,000 or more requests today and three times its quiet day (the lower quartile of the seven days before);
 - a list that Claude's connectors read as a file does not answer 200.
 
+Since Dec 26 it keeps a second issue open while the rows that all Durable Objects read (5,000,000 a day) or write (100,000 a day) are at half
+of the limit, or heading for four fifths of it.
+
 Replayed over the hourly counts of Dec 15 to 22, it raises on all four days that went over, 14 to 21 hours before the limit. On
 the other days it raises once, for one hour, for the crawler on tools.flisk.si.
 
