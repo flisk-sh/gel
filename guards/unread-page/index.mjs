@@ -21,7 +21,10 @@ export function hitsFor(file, text) {
   const code = codeOnly(text), lines = text.split("\n"), out = [];
   for (const m of text.matchAll(LISTS)) {
     // in a string: the last thing before it that is code is a quote, or the `}` of a `${}`
-    if (code[m.index] !== " " || !/["'`}]$/.test(code.slice(Math.max(0, m.index - 300), m.index).trimEnd())) continue;
+    const before = code.slice(Math.max(0, m.index - 300), m.index).trimEnd();
+    if (code[m.index] !== " " || !/["'`}]$/.test(before)) continue;
+    // a comment is blank as well: its first characters say so
+    if (/^\/[/*]/.test(text.slice(Math.max(0, m.index - 300) + before.length, m.index).trimStart())) continue;
     const line = lineAt(text, m.index), end = text.slice(m.index).search(/["'`]\s*[,)\]};]|\n/);
     const query = text.slice(m.index + m[0].length, end < 0 ? text.length : m.index + end);
     if (!/\bper_page=100(?!\d)/.test(query)) continue;

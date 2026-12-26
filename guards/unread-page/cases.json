@@ -39,6 +39,7 @@
   "name": "a comment, a test and a marked line",
   "label": "good",
   "files": {
+   "lib/f.mjs": "function a() {\n}\n// GET /repos/o/r/commits/c/check-runs?per_page=100 answers\nconst s = \"x\"; /* /check-runs?per_page=100 */\n/** reads\n * `/check-runs?per_page=100` */\n",
    "lib/e.mjs": "// GET /repos/o/r/commits/c/check-runs?per_page=100 answers with total\nexport const x = 1;\n\n\n\n\n\n\n\n\n\n\nconst seen = api(`repos/${repo}/commits/${sha}/check-runs?per_page=100`); // NOSONAR the caller checks the count\n",
    "tests/a.test.mjs": "const fake = { \"repos/o/n/commits/c1/check-runs?per_page=100\": { check_runs: [] } };\n"
   }
