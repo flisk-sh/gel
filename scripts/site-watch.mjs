@@ -1,14 +1,17 @@
 #!/usr/bin/env node
 // Opens every live site of the public repositories of --org (default flisk-sh) in headless Chrome and prints the broken ones as
-// JSON: { at, checked, repos: { "<owner/repo>": ["Live site <url>: <problem>"] } }. Rules in lib/site-watch.mjs, reasons in ADR-0026.
+// JSON: { at, checked, repos: { "<owner/repo>": ["Live site <url>: <problem>"] }, sitemaps: { "<owner/repo>": { host, pages } } }. Rules in
+// lib/site-watch.mjs, reasons in ADR-0026. It also checks each site's sitemap (lib/sitemap.mjs, ADR 0066): sitemaps are the lists the batch writes.
 // A site is a custom domain in a Wrangler config, the CNAME of a GitHub Pages site, or a repository homepage under flisk.si or flisk.sh, so a new one is watched
 // with nobody adding it. --links N (default 2) also opens the first N pages each front page links to. --only a,b limits the
-// repositories. It reads only: scripts/red-defaults.mjs hands the result to the fixers.
+// repositories. --previous <file> is the last result: a listed page it reported is looked at again. It reads only: scripts/red-defaults.mjs hands the result to the fixers.
 import { execFile } from "node:child_process";
+import { readFileSync } from "node:fs";
 import { promisify } from "node:util";
 import { withChrome } from "../lib/cdp.mjs";
 import { ghBin } from "../lib/org-pr.mjs";
 import { siteUrls } from "../lib/safe-deploy.mjs";
+import { checkSitemap, placeFor, PLACE_FILES, reportedPages } from "../lib/sitemap.mjs";
 import { byRepo, CHROME_ARGS, ownersOf, visit } from "../lib/site-watch.mjs";
 
 const argv = process.argv.slice(2);
@@ -35,14 +38,15 @@ let unread = 0;
 const found = await pool(repos, 12, async (r) => {
   const base = `repos/${org}/${r.name}`;
   try {
-    const paths = (await gh("api", `${base}/git/trees/${r.defaultBranchRef.name}?recursive=1`, "--jq", ".tree[].path")).split("\n").filter((p) => (CONFIG.test(p) || PAGES.test(p)) && !NOT_LIVE.test(p));
+    const all = (await gh("api", `${base}/git/trees/${r.defaultBranchRef.name}?recursive=1`, "--jq", ".tree[].path")).split("\n");
+    const paths = all.filter((p) => (CONFIG.test(p) || PAGES.test(p)) && !NOT_LIVE.test(p));
     const urls = [], cname = [];
     for (const p of paths) {
       const text = await gh("api", `${base}/contents/${p}`, "-H", "Accept: application/vnd.github.raw");
       if (PAGES.test(p)) cname.push(text.trim()); else urls.push(...siteUrls(text));
     }
-    return { urls, cname };
-  } catch (e) { unread++; console.error(`skip  ${r.name} ${String(e.stderr ?? e.message).split("\n")[0]}`); return { urls: [], cname: [] }; }
+    return { urls, cname, all };
+  } catch (e) { unread++; console.error(`skip  ${r.name} ${String(e.stderr ?? e.message).split("\n")[0]}`); return { urls: [], cname: [], all: [] }; }
 });
 const owner = ownersOf(repos.map((r, i) => ({ repo: `${org}/${r.name}`, homepage: r.homepageUrl, ...found[i] })));
 const sites = [...owner].filter(([, repo]) => !only || only.includes(repo.split("/")[1])).map(([h]) => `https://${h}/`);
@@ -65,8 +69,37 @@ const visits = await withChrome(async (browser) => {
   return [...fronts, ...(await pool(inner, 8, open))];
 }, { limitMs: 15 * 60_000, args: CHROME_ARGS });
 
+// Sitemaps. A bot check that stops Chrome often lets a plain request pass, and checkSitemap leaves alone what it cannot read. A missing one is a file the batch adds; where no rule can place it, it joins the fix list.
+const get = async (u) => {
+  try {
+    const r = await fetch(u, { signal: AbortSignal.timeout(20_000), headers: { "user-agent": "flisk-gel-site-watch" } });
+    return { status: r.status, headers: Object.fromEntries(r.headers), text: await r.text(), url: r.url };
+  } catch { return { status: 0, headers: {}, text: "", url: u }; }
+};
+const turn = Math.floor(Date.now() / (6 * 3_600_000));
+let before = [];
+try { before = reportedPages(readFileSync(opt("previous") ?? "/dev/null", "utf8")); } catch { /* the first run */ }
+const sitemaps = {};
+await pool(visits.filter((v) => v.state !== "broken" && sites.includes(v.url)), 8, async (v) => {
+  const { host } = new URL(v.url), repo = owner.get(host);
+  if (templates.has(repo)) return;
+  try {
+    const { problems, write } = await checkSitemap({ site: v.url, links: v.seen?.links, get, turn, before });
+    if (write) {
+      const i = repos.findIndex((r) => `${org}/${r.name}` === repo);
+      const texts = new Map();
+      for (const p of PLACE_FILES.filter((f) => found[i].all.includes(f))) texts.set(p, await gh("api", `repos/${repo}/contents/${p}`, "-H", "Accept: application/vnd.github.raw"));
+      const { why } = placeFor((p) => texts.get(p) ?? null, found[i].all, host);
+      if (why) problems.push(`needs a new sitemap.xml, and GEL cannot place it by rule (${why}): serve /sitemap.xml with the pages that answer 200 and may be indexed, and name it in robots.txt`);
+      else sitemaps[repo] = { host, pages: write };
+    }
+    if (write || problems.length) console.error(`sitemap ${host}${write ? ` ${write.length} pages to list` : ""}${problems.map((p) => `\n        ${p}`).join("")}`);
+    v.problems.push(...problems.map((text) => ({ host, text })));
+  } catch (e) { console.error(`sitemap ${host} not checked: ${String(e.stderr ?? e.message).split("\n")[0]}`); } // one repository GitHub does not answer for must not lose the run
+});
+
 const count = (s) => visits.filter((v) => v.state === s).length;
 console.error(`\n${visits.length} pages: ${count("ok")} work, ${count("broken")} broken, ${count("unknown")} could not be judged, ${count("skipped")} not a web page`);
-console.log(JSON.stringify({ at: new Date().toISOString(), checked: visits.length, repos: byRepo(visits, (h) => owner.get(h)) }, null, 2));
+console.log(JSON.stringify({ at: new Date().toISOString(), checked: visits.length, repos: byRepo(visits, (h) => owner.get(h)), sitemaps }, null, 2));
 // Nothing judged, or repositories unread, means the watch itself is broken: say so instead of publishing "all fine".
 if (unread || (visits.length && !count("ok"))) process.exit(1);

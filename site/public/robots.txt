@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://gel.flisk.si/sitemap.xml
