@@ -1,11 +1,10 @@
 {
-  "at": "2026-12-26T05:55:08.698Z",
+  "at": "2026-12-26T06:53:17.385Z",
   "repos": {
     "flisk-sh/analytics": [
       "Trace group d0f97ec07f46178f: analytics /page error, 30 events, first 2026-12-26T00:48Z, last 2026-12-26T00:48Z, commit unknown. The error text is in flisk-sh/.github-private, branch trace-notes, trace-notes.json; do not copy it into a public place."
     ],
     "flisk-sh/bot": [
-      "Trace group a8cac6d7dcb307c8: bot /scheduled error, 523 events, first 2026-12-23T21:44Z, last 2026-12-25T18:25Z, commit unknown. The error text is in flisk-sh/.github-private, branch trace-notes, trace-notes.json; do not copy it into a public place.",
       "Trace group 86194a73237c8b17: bot /bluesky error, 10 events, first 2026-12-13T12:25Z, last 2026-12-25T23:36Z, commit unknown. The error text is in flisk-sh/.github-private, branch trace-notes, trace-notes.json; do not copy it into a public place."
     ],
     "flisk-sh/chat": [
@@ -16,7 +15,7 @@
       "Trace group e969264cbf22b838: chat /api/run unexpected, 4 events, first 2026-12-25T01:06Z, last 2026-12-25T23:22Z, commit e084faf. The error text is in flisk-sh/.github-private, branch trace-notes, trace-notes.json; do not copy it into a public place."
     ],
     "flisk-sh/flisk-inference": [
-      "Trace group d539537f222ef0d5: inference /v<n>/chat/completions error, 109 events, first 2026-12-22T21:37Z, last 2026-12-26T01:07Z, commit unknown. The error text is in flisk-sh/.github-private, branch trace-notes, trace-notes.json; do not copy it into a public place.",
+      "Trace group d539537f222ef0d5: inference /v<n>/chat/completions error, 110 events, first 2026-12-22T21:37Z, last 2026-12-26T06:12Z, commit unknown. The error text is in flisk-sh/.github-private, branch trace-notes, trace-notes.json; do not copy it into a public place.",
       "Trace group 461c76bac2cad8b0: inference /v<n>/chat error, 11 events, first 2026-12-25T00:46Z, last 2026-12-26T00:48Z, commit unknown. The error text is in flisk-sh/.github-private, branch trace-notes, trace-notes.json; do not copy it into a public place."
     ],
     "flisk-sh/grow": [
@@ -33,7 +32,6 @@
       "Trace group a418140b699e6846: search /api/overview error, 1 events, first 2026-12-25T12:49Z, last 2026-12-25T12:49Z, commit unknown. The error text is in flisk-sh/.github-private, branch trace-notes, trace-notes.json; do not copy it into a public place."
     ],
     "flisk-sh/translate": [
-      "Trace group 2dd8eccdfd237a6d: translate / error, 3 events, first 2026-12-25T05:57Z, last 2026-12-25T18:25Z, commit unknown. The error text is in flisk-sh/.github-private, branch trace-notes, trace-notes.json; do not copy it into a public place.",
       "Trace group 31aa4aaea2aefede: learn /labs/<n>-salon-build unexpected, 1 events, first 2026-12-24T16:09Z, last 2026-12-24T16:09Z, commit 1fab351. Translate: step translate failed, a learner says. The lab's command is in flisk-sh/learn, content/labs."
     ],
     "flisk-sh/voto": [
@@ -41,18 +39,11 @@
     ]
   },
   "groups": {
-    "a8cac6d7dcb307c8": {
-      "repo": "flisk-sh/bot",
-      "since": "2026-12-24T22:58:03.204Z",
-      "listedAt": "2026-12-24T22:58:03.204Z",
-      "last": "2026-12-25T18:25:08.788Z",
-      "status": "open"
-    },
     "d539537f222ef0d5": {
       "repo": "flisk-sh/flisk-inference",
       "since": "2026-12-24T18:52:10.459Z",
       "listedAt": "2026-12-24T18:52:10.459Z",
-      "last": "2026-12-26T01:07:46.181Z",
+      "last": "2026-12-26T06:12:12.353Z",
       "status": "open"
     },
     "44fa9fb7885dc697": {
@@ -124,6 +115,15 @@
       "doneAt": "2026-12-26T00:53:40.028Z",
       "how": "stopped after a merge"
     },
+    "7250d5868de4b803": {
+      "repo": "flisk-sh/chat",
+      "since": "2026-12-25T12:54:10.971Z",
+      "listedAt": "2026-12-25T12:54:10.971Z",
+      "last": "2026-12-25T11:43:30.086Z",
+      "status": "done",
+      "doneAt": "2026-12-26T05:55:08.698Z",
+      "how": "stopped after a merge"
+    },
     "42421c7730e385e6": {
       "repo": "flisk-sh/translate",
       "since": "2026-12-25T00:51:57.846Z",
@@ -155,13 +155,6 @@
       "status": "done",
       "doneAt": "2026-12-25T12:54:10.971Z",
       "how": "stopped after a merge"
-    },
-    "2dd8eccdfd237a6d": {
-      "repo": "flisk-sh/translate",
-      "since": "2026-12-25T12:54:10.971Z",
-      "listedAt": "2026-12-25T12:54:10.971Z",
-      "last": "2026-12-25T18:25:08.788Z",
-      "status": "open"
     },
     "7dc2e298945017c3": {
       "repo": "flisk-sh/chat",
@@ -248,13 +241,22 @@
       "last": "2026-12-24T16:09:55.543Z",
       "status": "open"
     },
-    "7250d5868de4b803": {
-      "repo": "flisk-sh/chat",
+    "a8cac6d7dcb307c8": {
+      "repo": "flisk-sh/bot",
+      "since": "2026-12-24T22:58:03.204Z",
+      "listedAt": "2026-12-24T22:58:03.204Z",
+      "last": "2026-12-25T18:25:08.788Z",
+      "status": "done",
+      "doneAt": "2026-12-26T06:53:17.385Z",
+      "how": "stopped after a merge"
+    },
+    "2dd8eccdfd237a6d": {
+      "repo": "flisk-sh/translate",
       "since": "2026-12-25T12:54:10.971Z",
       "listedAt": "2026-12-25T12:54:10.971Z",
-      "last": "2026-12-25T11:43:30.086Z",
+      "last": "2026-12-25T18:25:08.788Z",
       "status": "done",
-      "doneAt": "2026-12-26T05:55:08.698Z",
+      "doneAt": "2026-12-26T06:53:17.385Z",
       "how": "stopped after a merge"
     },
     "963251bb5d76270c": {
