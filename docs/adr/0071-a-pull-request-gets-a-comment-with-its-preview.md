@@ -1,6 +1,6 @@
 # 0071. A pull request gets one comment that says where its preview is
 
-Date: 2026-12-26. Status: proposed. The owner asked for the comment, for Flisk Ship as the host, and for "coming soon" where there is no preview yet. How Ship keeps the pages is
+Date: 2026-12-26. Status: accepted by the owner, for `odykyi/agentic-comparison` first. The owner asked for the comment, for Flisk Ship as the host, and for "coming soon" where there is no preview yet. How Ship keeps the pages is
 [ship ADR 0050](https://github.com/flisk-sh/ship/blob/main/docs/adr/0050-previews-of-pull-requests.md).
 
 ## In short
