@@ -2,16 +2,16 @@
 import { test } from "node:test";
 import assert from "node:assert/strict";
 import { readFileSync } from "node:fs";
-import { TASKS, issueTitle, stopped, watchTasks } from "../lib/cloud-tasks.mjs";
+import { TASKS, issueTitle, lastRunOf, stopped, watchTasks } from "../lib/cloud-tasks.mjs";
 import { sections } from "../lib/needs-you.mjs";
 
 const now = Date.parse("2026-12-24T12:00:00Z");
 const ago = (h) => new Date(now - h * 3_600_000).toISOString();
 const task = { name: "x", title: "Flisk: x", every: 6 };
 
-test("a task that ran within four of its intervals is fine, an older or silent one is not", () => {
-  assert.equal(stopped(task, ago(23), now), null);
-  assert.match(stopped(task, ago(25), now), /Its last run was 2026-12-23 11:00 UTC/);
+test("one missed run is fine, two in a row or silence is not", () => {
+  assert.equal(stopped(task, ago(12.5), now), null);
+  assert.match(stopped(task, ago(14), now), /Its last run was 2026-12-23 22:00 UTC[\s\S]*usage limit/);
   assert.match(stopped(task, null, now), /never reported a run/);
 });
 
@@ -36,4 +36,17 @@ test("a stopped task opens its issue, a running one closes it, and a dry run wri
   watchTasks({ lastRun, home: "o/gel", gh, tasks, now });
   assert.ok(calls.some((c) => c.startsWith("issue create")), calls.join("; "));
   assert.ok(calls.includes("issue close 7"), calls.join("; "));
+});
+
+test("no file is never reported, and an error of GitHub is not a stop", () => {
+  const notFound = (e) => e.message === "404", home = "o/gel";
+  assert.equal(lastRunOf("a", { home, notFound, api: (path) => { assert.equal(path, "repos/o/gel/commits?sha=cloud-tasks&path=a&per_page=1"); return [{ commit: { committer: { date: ago(1) } } }]; } }), ago(1));
+  assert.equal(lastRunOf("a", { home, notFound, api: () => [] }), null);
+  assert.equal(lastRunOf("a", { home, notFound, api: () => { throw new Error("404"); } }), null);
+  assert.throws(() => lastRunOf("a", { home, notFound, api: () => { throw new Error("502"); } }), /502/);
+});
+
+test("the schedule watchdog looks at the tasks also when a step before it failed", () => {
+  const yml = readFileSync(new URL("../.github/workflows/schedule-watchdog.yml", import.meta.url), "utf8");
+  assert.match(yml.split("  merge-job:")[1], /issues: write[\s\S]*cloud task missed its runs\n {8}if: always\(\)[\s\S]*node scripts\/cloud-tasks\.mjs \$APPLY/);
 });

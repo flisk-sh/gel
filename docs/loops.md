@@ -131,7 +131,7 @@ The north star of the software factory: **human touch points per merged PR** (lo
 
 ## Morning list
 
-`.github/workflows/needs-you.yml` runs each morning and rewrites one issue in this repository, "Needs you: the morning list" ([ADR 0034](adr/0034-what-waits-for-the-owner-is-one-issue.md)): our draft and held pull requests, issues labelled for the owner, contributors' pull requests that are ready for review, and GEL's open alarms with the same alarm in many repositories as one line. It reads public repositories only and closes the issue when nothing is left. Dry run: `node scripts/needs-you.mjs`. The same run raises an issue of its own for a claude.ai cloud task that stopped reporting ([ADR 0040](adr/0040-fewer-jobs-and-none-that-stops-unseen.md)).
+`.github/workflows/needs-you.yml` runs each morning and rewrites one issue in this repository, "Needs you: the morning list" ([ADR 0034](adr/0034-what-waits-for-the-owner-is-one-issue.md)): our draft and held pull requests, issues labelled for the owner, contributors' pull requests that are ready for review, and GEL's open alarms with the same alarm in many repositories as one line. It reads public repositories only and closes the issue when nothing is left. Dry run: `node scripts/needs-you.mjs`. A claude.ai cloud task that missed two runs gets an issue of its own from the schedule watchdog ([ADR 0069](adr/0069-a-cloud-task-that-misses-two-runs-is-a-fault.md)).
 
 ## Nightly meta-eval
 

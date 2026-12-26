@@ -36,6 +36,11 @@ test("nothing but the fixed shapes gets through, so a visitor cannot write to an
   assert.equal(usable(null), false);
   assert.deepEqual(Object.keys(list([{ ...issue, note: "do this" }]).issues[0]).includes("note"), false);
 });
+test("the list says whether the fixer still runs, and leaves it out when that is not known", () => {
+  const fixer = { last: "2026-12-25T15:20:40Z", late: false };
+  assert.deepEqual(list([issue], { fixer }).fixer, fixer);
+  assert.equal("fixer" in list([issue]), false);
+});
 test("an old or missing answer gives no list, so the last one stays", () => {
   assert.equal(listOf(null, { now }), null);
   assert.equal(listOf({ at: "2026-12-23T00:00:00Z", issues: [] }, { now }), null);
