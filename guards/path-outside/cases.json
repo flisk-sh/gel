@@ -1,0 +1,66 @@
+[
+ {
+  "name": "a project check (flisk-sh/flisk-cli#856)",
+  "label": "bad",
+  "files": {
+   "cli/src/resource.ts": "import { isAbsolute, relative } from \"node:path\";\nexport function outside(root: string, target: string): boolean {\n  const rel = relative(root, target);\n  return rel.startsWith(\"..\") || isAbsolute(rel);\n}\n"
+  }
+ },
+ {
+  "name": "through the module, negated",
+  "label": "bad",
+  "files": {
+   "src/show.mjs": "import path from \"path\";\nexport const show = (root, file) => {\n  const rel = path.relative(root, file);\n  return !rel.startsWith('..') && !path.isAbsolute(rel) ? rel : file;\n};\n"
+  }
+ },
+ {
+  "name": "used in a condition and a call before",
+  "label": "bad",
+  "files": {
+   "src/f.mjs": "import { relative } from \"node:path\";\nexport function f(a, b) {\n  const rel = relative(a, b);\n  if (rel) { log(rel); }\n  for (const x of split(rel)) { use(x); }\n  return rel.startsWith(\"..\");\n}\n"
+  }
+ },
+ {
+  "name": "slashes on every system, and an alias",
+  "label": "bad",
+  "files": {
+   "hooks/a.mjs": "import { relative as from, sep } from \"node:path\";\nconst rel = from(\"/a\", \"/b\").split(sep).join(\"/\");\nif (rel.startsWith(\"..\")) process.exit(0);\n"
+  }
+ },
+ {
+  "name": "the right check",
+  "label": "good",
+  "files": {
+   "src/a.ts": "import { isAbsolute, relative, sep } from \"node:path\";\nexport const outside = (a: string, b: string) => {\n  const rel = relative(a, b);\n  return isAbsolute(rel) || rel === \"..\" || rel.startsWith(`..${sep}`);\n};\n"
+  }
+ },
+ {
+  "name": "a string that does not come from relative()",
+  "label": "good",
+  "files": {
+   "src/b.mjs": "import { normalize, relative } from \"node:path\";\nexport const climbs = (p) => normalize(p).startsWith(\"..\") || p.startsWith(\"..\");\nexport const show = (a, b) => relative(a, b);\nconst range = \"..5\";\nrange.startsWith(\"..\");\n"
+  }
+ },
+ {
+  "name": "somebody else's relative(), and the same name in another function",
+  "label": "good",
+  "files": {
+   "src/c.mjs": "import { relative } from \"./dates.mjs\";\nconst rel = relative(1, 2);\nrel.startsWith(\"..\");\n",
+   "src/d.mjs": "import { relative } from \"node:path\";\nfunction one(a, b) { const rel = relative(a, b); return rel; }\nfunction two(rel) { return rel.startsWith(\"..\"); }\n"
+  }
+ },
+ {
+  "name": "the same name for something else on the way",
+  "label": "good",
+  "files": {
+   "src/e.mjs": "import { relative } from \"node:path\";\nconst rel = relative(\"/a\", \"/b\");\nexport const up = names.filter((rel) => rel.startsWith(\"..\"));\nexport const two = names.map(rel => rel.startsWith(\"..\"));\nfunction three(a, rel) { if (a) return rel.startsWith(\"..\"); }\nfunction four() { const rel = other(); return rel.startsWith(\"..\"); }\n"
+  }
+ },
+ {
+  "name": "a fixture in a string, a comment and a marked line",
+  "label": "good",
+  "files": {
+   "tests/a.test.mjs": "import { relative } from \"node:path\";\nconst rel = relative(\"/a\", \"/b\");\n// rel.startsWith(\"..\")\nconst bad = 'rel.startsWith(\"..\")';\nrel.startsWith(\"..\"); // NOSONAR shown only\n"
+  }
+ }
+]
