@@ -1,20 +1,20 @@
 {
-  "at": "2026-12-26T11:30:50.145Z",
+  "at": "2026-12-26T12:31:24.848Z",
   "red": [
     {
-      "repo": "flisk-sh/trends",
+      "repo": "flisk-sh/flisk.si",
       "branch": "main",
       "private": false,
       "failing": [
-        "gel / GEL guards"
+        "Live site https://trends.flisk.si/: the shared header shows no name on trends.flisk.si: add this site to _data/catalog.yml (an item, or bar.sites) with its name, icon and one sentence, see docs/adr/0003"
       ]
     },
     {
-      "repo": "flisk-sh/pages",
+      "repo": "flisk-sh/gardener",
       "branch": "main",
       "private": false,
       "failing": [
-        "Build and deploy (cancelled)"
+        "Check"
       ]
     },
     {
@@ -23,14 +23,6 @@
       "private": false,
       "failing": [
         "Trace group 31aa4aaea2aefede: learn /labs/<n>-salon-build unexpected, 1 events, first 2026-12-24T16:09Z, last 2026-12-24T16:09Z, commit 1fab351. Translate: step translate failed, a learner says. The lab's command is in flisk-sh/learn, content/labs."
-      ]
-    },
-    {
-      "repo": "flisk-sh/bot",
-      "branch": "main",
-      "private": false,
-      "failing": [
-        "Trace group 86194a73237c8b17: bot /bluesky error, 10 events, first 2026-12-13T12:25Z, last 2026-12-25T23:36Z, commit unknown. The error text is in flisk-sh/.github-private, branch trace-notes, trace-notes.json; do not copy it into a public place."
       ]
     },
     {
@@ -94,26 +86,17 @@
       "failing": [
         "Trace group 4931206835756e21: grow /api error, 10 events, first 2026-12-17T22:32Z, last 2026-12-26T01:51Z, commit unknown. The error text is in flisk-sh/.github-private, branch trace-notes, trace-notes.json; do not copy it into a public place."
       ]
+    },
+    {
+      "repo": "flisk-sh/bot",
+      "branch": "main",
+      "private": false,
+      "failing": [
+        "Trace group 86194a73237c8b17: bot /bluesky error, 10 events, first 2026-12-13T12:25Z, last 2026-12-25T23:36Z, commit unknown. The error text is in flisk-sh/.github-private, branch trace-notes, trace-notes.json; do not copy it into a public place."
+      ]
     }
   ],
   "waiting": [
-    {
-      "repo": "flisk-sh/flisk.si",
-      "branch": "main",
-      "private": false,
-      "failing": [
-        "SonarCloud Code Analysis (cancelled)",
-        "Live site https://trends.flisk.si/: the shared header shows no name on trends.flisk.si: add this site to _data/catalog.yml (an item, or bar.sites) with its name, icon and one sentence, see docs/adr/0003"
-      ]
-    },
-    {
-      "repo": "flisk-sh/gardener",
-      "branch": "main",
-      "private": false,
-      "failing": [
-        "Check"
-      ]
-    },
     {
       "repo": "flisk-sh/cilytics",
       "branch": "main",
@@ -144,6 +127,7 @@
       "branch": "main",
       "private": false,
       "failing": [
+        "Dependabot",
         "Live site https://founder.flisk.si/: needs a new sitemap.xml, and GEL cannot place it by rule (the wrangler file at the root serves founder.flisk.si, app.flisk.si): serve /sitemap.xml with the pages that answer 200 and may be indexed, and name it in robots.txt"
       ]
     },
@@ -169,8 +153,23 @@
       "branch": "main",
       "private": false,
       "failing": [
-        "Dependabot",
         "Live site https://ship.flisk.si/: needs a new sitemap.xml, and GEL cannot place it by rule (assets run_worker_first takes every path: the Worker would have to serve the file): serve /sitemap.xml with the pages that answer 200 and may be indexed, and name it in robots.txt"
+      ]
+    },
+    {
+      "repo": "flisk-sh/trends",
+      "branch": "main",
+      "private": false,
+      "failing": [
+        "gel / GEL guards"
+      ]
+    },
+    {
+      "repo": "flisk-sh/pages",
+      "branch": "main",
+      "private": false,
+      "failing": [
+        "Build and deploy (cancelled)"
       ]
     }
   ],
@@ -353,6 +352,7 @@
     "flisk-sh/founder": {
       "since": "2026-12-26T01:28:40.291Z",
       "failing": [
+        "Dependabot",
         "Live site https://founder.flisk.si/: needs a new sitemap.xml, and GEL cannot place it by rule (the wrangler file at the root serves founder.flisk.si, app.flisk.si): serve /sitemap.xml with the pages that answer 200 and may be indexed, and name it in robots.txt"
       ]
     },
@@ -576,7 +576,6 @@
     "flisk-sh/flisk.si": {
       "since": "2026-12-26T01:28:40.291Z",
       "failing": [
-        "SonarCloud Code Analysis (cancelled)",
         "Live site https://trends.flisk.si/: the shared header shows no name on trends.flisk.si: add this site to _data/catalog.yml (an item, or bar.sites) with its name, icon and one sentence, see docs/adr/0003"
       ]
     },
@@ -596,7 +595,6 @@
     "flisk-sh/ship": {
       "since": "2026-12-26T01:28:40.291Z",
       "failing": [
-        "Dependabot",
         "Live site https://ship.flisk.si/: needs a new sitemap.xml, and GEL cannot place it by rule (assets run_worker_first takes every path: the Worker would have to serve the file): serve /sitemap.xml with the pages that answer 200 and may be indexed, and name it in robots.txt"
       ]
     },
