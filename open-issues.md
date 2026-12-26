@@ -1,19 +1,19 @@
-# Open issues (2026-12-26 12:53 UTC)
+# Open issues (2026-12-26 16:02 UTC)
 
-445 open issues in 97 repositories; 199 are in the queues below (at most 20 each).
+440 open issues in 97 repositories; 195 are in the queues below (at most 20 each).
 
 | Repository | Open | In queue | Taken by an open PR | Hunts to close |
 |---|---|---|---|---|
 | flisk-sh/chat | 91 | 20 | 0 | 0 |
-| flisk-sh/flisk-cli | 40 | 20 | 0 | 0 |
+| flisk-sh/flisk-cli | 39 | 20 | 0 | 0 |
 | flisk-sh/code | 39 | 8 | 0 | 0 |
 | flisk-sh/run-my-agents | 30 | 20 | 0 | 0 |
 | flisk-sh/founder | 25 | 20 | 0 | 0 |
-| flisk-sh/gel | 13 | 11 | 0 | 0 |
 | flisk-sh/fliskos | 12 | 8 | 0 | 0 |
 | flisk-sh/flisk-sh.github.io | 11 | 10 | 0 | 0 |
 | flisk-sh/host | 10 | 8 | 0 | 0 |
 | flisk-sh/grow | 10 | 5 | 0 | 0 |
+| flisk-sh/gel | 10 | 8 | 0 | 0 |
 | flisk-sh/website | 8 | 7 | 0 | 0 |
 | flisk-sh/flisk-inference | 7 | 4 | 0 | 0 |
 | flisk-sh/releases | 6 | 5 | 0 | 0 |
@@ -25,7 +25,6 @@
 | flisk-sh/search | 4 | 1 | 0 | 0 |
 | flisk-sh/flisk-saas-starter | 3 | 0 | 0 | 0 |
 | flisk-sh/flisk-ecommerce-example | 3 | 2 | 0 | 0 |
-| flisk-sh/flisk-export | 3 | 2 | 0 | 0 |
 | flisk-sh/analytics | 3 | 2 | 0 | 0 |
 | flisk-sh/learn | 3 | 2 | 0 | 0 |
 | flisk-sh/connectors | 3 | 3 | 0 | 0 |
@@ -44,6 +43,7 @@
 | flisk-sh/codeql-starlark | 2 | 1 | 0 | 0 |
 | flisk-sh/command-comparer | 2 | 1 | 0 | 0 |
 | flisk-sh/readme-score | 2 | 1 | 0 | 0 |
+| flisk-sh/flisk-export | 2 | 1 | 0 | 0 |
 | flisk-sh/readme-diagram | 2 | 1 | 0 | 0 |
 | flisk-sh/homebrew-tap | 2 | 1 | 0 | 0 |
 | flisk-sh/flisk.si | 2 | 1 | 0 | 0 |
