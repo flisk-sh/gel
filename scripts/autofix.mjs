@@ -28,6 +28,7 @@ import { keepProvenInstalls } from "../lib/docker-install.mjs";
 import { alertRepos } from "../lib/alert-repos.mjs";
 import { reposWithoutLogs } from "../lib/fix-worker-logs.mjs";
 import { FIXERS, FIXER_NAMES, ALERT_RULES, isFixer, mcpNotSelfMerging, waitsOn } from "../lib/fixers.mjs";
+import { readCheckRuns } from "../lib/check-runs.mjs";
 import { CO_AUTHOR } from "../lib/credit.mjs";
 
 // a file in the cloned repo as JSON, or null when it is missing or not JSON
@@ -46,7 +47,7 @@ const dry = args.includes("--dry-run") || !process.env.GH_TOKEN;
 const sh = (cmd, a, o = {}) => execFileSync(cmd, a, { encoding: "utf8", stdio: ["ignore", "pipe", "pipe"], ...o });
 // the names of the checks that failed on a commit; [] when they cannot be read, so an unknown never reads as "inherited"
 const failedChecks = (repo, sha) => {
-  try { return JSON.parse(sh("gh", ["api", `repos/${repo}/commits/${sha.trim()}/check-runs?per_page=100`])).check_runs.filter((c) => ["failure", "timed_out"].includes(c.conclusion)).map((c) => c.name); }
+  try { return readCheckRuns((path) => JSON.parse(sh("gh", ["api", path])), repo, sha.trim()).filter((c) => ["failure", "timed_out"].includes(c.conclusion)).map((c) => c.name); }
   catch { return []; }
 };
 const log = (s) => { console.log(s); if (process.env.GITHUB_STEP_SUMMARY) appendFileSync(process.env.GITHUB_STEP_SUMMARY, s + "\n"); };
