@@ -14,7 +14,7 @@ import { changesRequested } from "../lib/reviews.mjs";
 import { parseMax } from "../lib/bump-pin.mjs";
 import { orgGh, makeSettle, heldByHand } from "../lib/org-pr.mjs";
 import { PRODUCERS } from "../lib/batch/index.mjs";
-import { titlesRe, madeBy, pickProducers, urgentFirst, planRepo, finalFiles, sameFiles, prTitle, prBody, readMarks, redChecks, suspects, noteRed, OUT_AFTER } from "../lib/batch/plan.mjs";
+import { titlesRe, madeBy, pickProducers, urgentFirst, inTurn, planRepo, finalFiles, sameFiles, prTitle, prBody, readMarks, redChecks, suspects, noteRed, OUT_AFTER } from "../lib/batch/plan.mjs";
 import { BUMP_BRANCH, newest } from "../lib/merge-green.mjs";
 import { askAgain } from "../lib/stale-pr.mjs";
 import { heldAlarms } from "../lib/held.mjs";
@@ -71,8 +71,8 @@ const tally = { out: 0, pr: 0, moved: 0, have: 0, none: 0, closed: 0, left: 0, c
 const per = Object.fromEntries(enabled.map((p) => [p.name, 0]));
 const settle = makeSettle({ gh, tally });
 
-const repos = urgentFirst(JSON.parse(gh("repo", "list", org, "--limit", "400", "--no-archived", "--json", "name,defaultBranchRef,isFork,isPrivate"))
-  .filter((r) => r.defaultBranchRef?.name && (!only || only.includes(r.name))), live, states, org);
+const repos = urgentFirst(inTurn(JSON.parse(gh("repo", "list", org, "--limit", "400", "--no-archived", "--json", "name,defaultBranchRef,isFork,isPrivate"))
+  .filter((r) => r.defaultBranchRef?.name && (!only || only.includes(r.name))), now, max), live, states, org);
 let touched = 0;
 const visited = []; // repos the pin was planned for, for the alarm on one that cannot take it
 

@@ -48,6 +48,7 @@ The pure rewrites in `lib/<name>.mjs` stay as they are, and their tests too. Onl
 - **One red producer must not hold the rest.** When a `gel/batch` PR goes red twice with the same producer in it, that producer leaves the batch for that repo and opens on its own branch `gel/<name>`, the way it does now. A comment says which one and why. The others keep moving.
 - **One writer.** All producers run in one workflow run with `concurrency: group: batch`, so two jobs never race on one branch. Producers that must react at once (a push to gel changing a rewrite) start a batch run limited to themselves with `--only-producer <name>`. It still moves the one branch, so it also plans every producer whose commit an open PR holds: a limited run never drops or closes another producer's change. Where such a producer cannot run (its `setup` failed), the PR is left as it is.
 - **Alerts first.** One run opens at most 25 PRs. Repos with an open Dependabot alert are taken first (a producer's optional `urgent(state)`), so a pin bump everywhere never makes a security fix wait.
+- **Every repo gets a turn.** The other repos go by name, and each 6-hour window starts about 25 further on. Before 26 December 2026 the last pushed repo went first. A merged batch PR is a push too, so the same 25 repos filled every run and about 100 waited until someone started a run without a cap.
 - **Kill switches stay.** `GEL_PAUSE` stops the whole run. A producer can be turned off by itself with the repository variable `GEL_BATCH_SKIP=<name>,<name>`.
 
 ## Migration
