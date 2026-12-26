@@ -1,68 +1,108 @@
 {
-  "at": "2026-12-26T18:55:57.233Z",
+  "at": "2026-12-26T21:59:44.942Z",
   "repos": [
     {
-      "repo": "flisk-sh/flisk-cli",
+      "repo": "flisk-sh/platform",
       "branch": "main",
       "prs": [
         {
-          "number": 1416,
-          "title": "fix(ui): fit TUIApp top search, status, and help-hint bars to single line (#1414)",
+          "number": 85,
+          "title": "docs: name all 11 checks in llms.txt",
           "kind": "contributor",
-          "author": "sarah-26-bit",
-          "branch": "fix/ui-topbar-single-line",
+          "author": "zaiduuxd",
+          "branch": "patch-1",
           "base": "main",
           "draft": false,
-          "labels": [
-            "release-input",
-            "area: cli",
-            "area: tests",
-            "tech: typescript",
-            "tech: bun",
-            "tech: javascript",
-            "tech: vitest",
-            "tech: ink",
-            "area: tui",
-            "tech: react"
-          ],
+          "labels": [],
           "created": "2026-12-26",
           "ageDays": 0,
-          "ageHours": 0,
-          "state": "clean",
+          "ageHours": 3,
+          "state": "blocked",
           "failing": [],
-          "files": 3,
-          "additions": 286,
-          "deletions": 23,
+          "files": 1,
+          "additions": 1,
+          "deletions": 1,
           "maintainerCanModify": true,
           "major": false,
           "asked": null
         },
         {
-          "number": 1419,
-          "title": "fix(cli): reject empty stack names in stackExists and getResourcesForStack (#1418)",
+          "number": 90,
+          "title": "docs: add support guide",
           "kind": "contributor",
-          "author": "sarah-26-bit",
-          "branch": "fix/empty-stack-selector",
+          "author": "zaiduuxd",
+          "branch": "docs/support-guide",
           "base": "main",
           "draft": false,
-          "labels": [
-            "release-input",
-            "area: cli",
-            "area: tests",
-            "tech: typescript",
-            "tech: bun",
-            "tech: javascript",
-            "tech: vitest"
-          ],
+          "labels": [],
           "created": "2026-12-26",
           "ageDays": 0,
           "ageHours": 0,
           "state": "blocked",
           "failing": [],
-          "files": 5,
-          "additions": 57,
-          "deletions": 2,
+          "files": 1,
+          "additions": 31,
+          "deletions": 0,
           "maintainerCanModify": true,
+          "major": false,
+          "asked": null
+        }
+      ]
+    },
+    {
+      "repo": "flisk-sh/run-my-agents",
+      "branch": "main",
+      "prs": [
+        {
+          "number": 555,
+          "title": "feat(board): search and filter agents in the sidebar",
+          "kind": "own",
+          "author": "odykyi",
+          "branch": "claude/board-search",
+          "base": "main",
+          "draft": false,
+          "labels": [],
+          "created": "2026-12-26",
+          "ageDays": 0,
+          "ageHours": 2,
+          "state": "blocked",
+          "failing": [
+            "CI passed",
+            "Mac app compiles"
+          ],
+          "files": 5,
+          "additions": 157,
+          "deletions": 11,
+          "maintainerCanModify": false,
+          "major": false,
+          "asked": null
+        }
+      ]
+    },
+    {
+      "repo": "flisk-sh/login",
+      "branch": "main",
+      "prs": [
+        {
+          "number": 105,
+          "title": "feat: one list of the sites where a person signs in",
+          "kind": "own",
+          "author": "odykyi",
+          "branch": "claude/project-thread-n5k7d8",
+          "base": "main",
+          "draft": false,
+          "labels": [],
+          "created": "2026-12-26",
+          "ageDays": 0,
+          "ageHours": 2,
+          "state": "unstable",
+          "failing": [
+            "check"
+          ],
+          "files": 7,
+          "additions": 160,
+          "deletions": 8,
+          "maintainerCanModify": false,
           "major": false,
           "asked": null
         }
@@ -83,39 +123,12 @@
           "labels": [],
           "created": "2026-12-26",
           "ageDays": 0,
-          "ageHours": 0,
+          "ageHours": 4,
           "state": "clean",
           "failing": [],
           "files": 1,
           "additions": 3,
           "deletions": 3,
-          "maintainerCanModify": true,
-          "major": false,
-          "asked": null
-        }
-      ]
-    },
-    {
-      "repo": "flisk-sh/platform",
-      "branch": "main",
-      "prs": [
-        {
-          "number": 85,
-          "title": "docs: name all 11 checks in llms.txt",
-          "kind": "contributor",
-          "author": "zaiduuxd",
-          "branch": "patch-1",
-          "base": "main",
-          "draft": false,
-          "labels": [],
-          "created": "2026-12-26",
-          "ageDays": 0,
-          "ageHours": 0,
-          "state": "blocked",
-          "failing": [],
-          "files": 1,
-          "additions": 1,
-          "deletions": 1,
           "maintainerCanModify": true,
           "major": false,
           "asked": null
