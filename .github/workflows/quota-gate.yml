@@ -2,7 +2,8 @@
 # docs/adr/0063-the-gate-challenges-a-site-whose-traffic-jumps.md, scripts/quota-gate.mjs. CLOUDFLARE_GATE_TOKEN can change the
 # firewall of flisk.si and flisk.sh: flisk-sh/secrets puts it in the environment firewall-gate, which only main can use.
 # To stop it, set the repository variable GEL_GATE to off (that also takes the check off); GEL_PAUSE stops it as it is.
-# GEL_GATE_SKIP lists host names it must leave alone. The heartbeat starts it every 15 minutes; the schedule is only the spare.
+# GEL_GATE_ALL set to off stops only the check on every site. GEL_GATE_SKIP lists host names it must leave alone.
+# The heartbeat starts it every 15 minutes; the schedule is only the spare.
 name: Workers quota gate
 on:
   schedule:
@@ -35,6 +36,7 @@ jobs:
           GH_TOKEN: ${{ github.token }}
           GEL_PAUSE: ${{ vars.GEL_PAUSE }}
           GEL_GATE: ${{ vars.GEL_GATE }}
+          GEL_GATE_ALL: ${{ vars.GEL_GATE_ALL }}
           GEL_GATE_SKIP: ${{ vars.GEL_GATE_SKIP }}
           CLOUDFLARE_GATE_TOKEN: ${{ secrets.CLOUDFLARE_GATE_TOKEN }}
           CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
