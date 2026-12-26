@@ -237,6 +237,7 @@ The `Site watch` workflow (`.github/workflows/site-watch.yml`, `scripts/site-wat
 
 - A site is a custom domain in a Wrangler config or a repository homepage under flisk.si or flisk.sh. Nobody registers one.
 - A problem needs two looks in a row. A site paused on purpose answers `503` with `Retry-After` and is left alone.
+- Its lines start with "Live site" (`TITLE` in `lib/site-watch.mjs`). The cloud task "Flisk: fix red default branches" knows them by those words and repairs them also when every check of the repository is green. Keep the words when you change either side.
 - `could not be judged` means Cloudflare challenged the runner: the site is not watched. The run log names it.
 
 ```bash
