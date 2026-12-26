@@ -11,7 +11,7 @@ export const name = "file-url-path";
 
 const NODE = /^node:|^(?:assert|child_process|crypto|fs|fs\/promises|http|https|module|net|os|path|process|readline|stream|url|util|worker_threads)$/;
 
-/** Pure: each `new URL(..., import.meta.url).pathname` in Node code, as [{ at, end, close, line, chained, relative, beside }]. */
+/** Pure: each `new URL(..., import.meta.url).pathname` in Node code, as [{ at, end, close, line, chained, self, relative, beside }]. */
 export function pathnames(text) {
   if (!/import\.meta\.url/.test(text) || !/\.\s*pathname\b/.test(text)) return [];
   const code = codeOnly(text), out = [];
@@ -19,8 +19,13 @@ export function pathnames(text) {
   for (const m of code.matchAll(/(?<![\w$.])new\s+URL\s*\(/g)) {
     const close = closing(code, m.index + m[0].length - 1);
     if (close < 0) continue;
-    const args = code.slice(m.index + m[0].length, close), first = text.slice(m.index + m[0].length, close);
-    if (!/(?:^|,)\s*import\.meta\.url\s*,?\s*$/.test(args) || /^\s*["'`][a-z][\w+.-]+:/i.test(first)) continue;
+    const from = m.index + m[0].length, args = code.slice(from, close).trimEnd().replace(/,$/, "").trimEnd();
+    if (!args.endsWith("import.meta.url")) continue;
+    // `new URL(import.meta.url)` is the file itself; else a comma comes before the base
+    const before = args.slice(0, -"import.meta.url".length).trimEnd(), self = !before;
+    if (!self && !before.endsWith(",")) continue;
+    const first = text.slice(from, from + before.length).trimStart();
+    if (/^["'`][a-z][\w+.-]+:/i.test(first)) continue;
     const tail = /^\s*\.\s*pathname(?![\w$])/.exec(code.slice(close + 1));
     if (!tail) continue;
     const end = close + 1 + tail[0].length;
@@ -28,8 +33,8 @@ export function pathnames(text) {
     if (/(?<![\w$.])decodeURI(?:Component)?\s*\(\s*$/.test(code.slice(0, m.index))) continue;
     if (/^\s*=(?!=)/.test(code.slice(end))) continue;
     // a request's address is not a file
-    if (/^\s*(?:req|request)\s*\.\s*url\b/.test(first)) continue;
-    out.push({ at: m.index, end, close, line: lineAt(text, m.index), chained: /^\s*(?:\?\.|[.[])/.test(code.slice(end)), relative: /^\s*(?:import\.meta\.url|["'`][^$%"'`][^%]*)\s*(?:,|$)/.test(first) });
+    if (/^(?:req|request)\.url\b/.test(first)) continue;
+    out.push({ at: m.index, end, close, line: lineAt(text, m.index), chained: /^\s*(?:\?\.|[.[])/.test(code.slice(end)), self, relative: self || (/^["'`][^$"'`]/.test(first) && !first.includes("%")) });
   }
   // the rest of its line works with URLs as well: there the escaped form can be the right one
   for (const h of out) {
