@@ -113,6 +113,8 @@ The config fixers (`lib/fix-config.mjs`, [ADR 0024](adr/0024-config-gaps-are-fix
 
 `stale-lockfile` (branch `gel/fix-stale-lockfile`, same matrix, auto-merged, not run on pull requests because Bun asks the registry) lets Bun write a `bun.lock` again that is behind its package.json. Nothing is installed and package.json is never changed. A lockfile is put back when Bun fails, when it would still differ, when its format version would change, or when a folder with its own lockfile uses packages of this repository ([ADR 0071](adr/0071-a-stale-lockfile-is-written-again-by-bun.md)).
 
+`security-txt-expiry` (branch `gel/fix-security-txt-expiry`, same matrix, **not** auto-merged, not run on pull requests) writes a new `Expires:` date, the first day of a month and less than a year ahead. A person merges it after a look at the contact ([ADR 0072](adr/0072-a-person-renews-the-security-contact.md)).
+
 **Every job on one page.** [status.md](https://github.com/flisk-sh/gel/blob/fix-report/status.md) says for each GEL job whether its changes go in the batch, whether it works, and which pull requests to look at. `lib/jobs.mjs` is the list it is made from; a test fails when a workflow, a batch producer or a fixer is not in it ([ADR 0039](adr/0039-what-goes-in-the-batch-and-one-page-that-shows-every-job.md)).
 
 `.github/workflows/fix-report.yml` counts each night what every fixer found, proposed, merged, had closed and had reverted over 30 days, and how its findings moved in 7 days. The result is `fix-report.md` on the [`fix-report` branch](https://github.com/flisk-sh/gel/blob/fix-report/fix-report.md): numbers only, no repository names. Locally: `node scripts/fix-report.mjs`.
