@@ -1,20 +1,20 @@
 {
-  "at": "2026-12-25T23:34:09.512Z",
+  "at": "2026-12-26T00:24:45.090Z",
   "red": [
     {
-      "repo": "flisk-sh/flisk-export",
-      "branch": "main",
+      "repo": "flisk-sh/website",
+      "branch": "master",
       "private": false,
       "failing": [
-        "publish"
+        "build"
       ]
     },
     {
-      "repo": "flisk-sh/gardener",
+      "repo": "flisk-sh/flisk-skills",
       "branch": "main",
       "private": false,
       "failing": [
-        "Check"
+        "validate"
       ]
     },
     {
@@ -25,14 +25,6 @@
         "Trace group 31aa4aaea2aefede: learn /labs/<n>-salon-build unexpected, 1 events, first 2026-12-24T16:09Z, last 2026-12-24T16:09Z, commit 1fab351. Translate: step translate failed, a learner says. The lab's command is in flisk-sh/learn, content/labs.",
         "Trace group 297ab742c1dd8b2b: translate /api/translate error, 14 events, first 2026-12-24T22:53Z, last 2026-12-25T12:49Z, commit unknown. The error text is in flisk-sh/.github-private, branch trace-notes, trace-notes.json; do not copy it into a public place.",
         "Trace group 2dd8eccdfd237a6d: translate / error, 3 events, first 2026-12-25T05:57Z, last 2026-12-25T18:25Z, commit unknown. The error text is in flisk-sh/.github-private, branch trace-notes, trace-notes.json; do not copy it into a public place."
-      ]
-    },
-    {
-      "repo": "flisk-sh/learn",
-      "branch": "main",
-      "private": false,
-      "failing": [
-        "Trace group c129e58d43ef8de9: learn /api/ask error, 9 events, first 2026-12-24T22:53Z, last 2026-12-25T12:49Z, commit unknown. The error text is in flisk-sh/.github-private, branch trace-notes, trace-notes.json; do not copy it into a public place."
       ]
     },
     {
@@ -69,26 +61,17 @@
         "Trace group 7dc2e298945017c3: chat /api/run error, 2 events, first 2026-12-25T18:13Z, last 2026-12-25T18:14Z, commit 2808926. The error text is in flisk-sh/.github-private, branch trace-notes, trace-notes.json; do not copy it into a public place.",
         "Trace group e969264cbf22b838: chat /api/run unexpected, 3 events, first 2026-12-25T01:06Z, last 2026-12-25T11:40Z, commit 2ae2a7d. The error text is in flisk-sh/.github-private, branch trace-notes, trace-notes.json; do not copy it into a public place."
       ]
-    }
-  ],
-  "waiting": [
+    },
     {
-      "repo": "flisk-sh/videos",
+      "repo": "flisk-sh/learn",
       "branch": "main",
       "private": false,
       "failing": [
-        "deploy / Deploy",
-        "Test"
+        "Trace group c129e58d43ef8de9: learn /api/ask error, 9 events, first 2026-12-24T22:53Z, last 2026-12-25T12:49Z, commit unknown. The error text is in flisk-sh/.github-private, branch trace-notes, trace-notes.json; do not copy it into a public place."
       ]
-    },
-    {
-      "repo": "flisk-sh/website",
-      "branch": "master",
-      "private": false,
-      "failing": [
-        "build"
-      ]
-    },
+    }
+  ],
+  "waiting": [
     {
       "repo": "flisk-sh/flisk-inference",
       "branch": "main",
@@ -98,6 +81,14 @@
         "Web",
         "Trace group d539537f222ef0d5: inference /v<n>/chat/completions error, 84 events, first 2026-12-22T21:37Z, last 2026-12-25T20:08Z, commit unknown. The error text is in flisk-sh/.github-private, branch trace-notes, trace-notes.json; do not copy it into a public place.",
         "Trace group 7def73f4f9b92642: inference /v<n>/guest/messages error, 23 events, first 2026-12-24T23:47Z, last 2026-12-25T12:40Z, commit unknown. The error text is in flisk-sh/.github-private, branch trace-notes, trace-notes.json; do not copy it into a public place."
+      ]
+    },
+    {
+      "repo": "flisk-sh/gardener",
+      "branch": "main",
+      "private": false,
+      "failing": [
+        "Check"
       ]
     }
   ],
@@ -234,7 +225,9 @@
       "failing": [
         "deploy / Deploy",
         "Test"
-      ]
+      ],
+      "fixedAt": "2026-12-26T00:24:45.090Z",
+      "pr": "https://github.com/flisk-sh/videos/pull/79"
     },
     "flisk-sh/code": {
       "since": "2026-12-25T15:31:13.859Z",
@@ -579,7 +572,9 @@
       "since": "2026-12-25T20:29:39.154Z",
       "failing": [
         "publish"
-      ]
+      ],
+      "fixedAt": "2026-12-26T00:24:45.090Z",
+      "pr": "https://github.com/flisk-sh/flisk-export/pull/109"
     },
     "flisk-sh/gardener": {
       "since": "2026-12-25T23:34:09.512Z",
@@ -597,6 +592,12 @@
       "since": "2026-12-25T23:34:09.512Z",
       "failing": [
         "Trace group d48b771cf921be31: voto /mcp error, 1 events, first 2026-12-25T12:49Z, last 2026-12-25T12:49Z, commit unknown. The error text is in flisk-sh/.github-private, branch trace-notes, trace-notes.json; do not copy it into a public place."
+      ]
+    },
+    "flisk-sh/flisk-skills": {
+      "since": "2026-12-26T00:24:45.090Z",
+      "failing": [
+        "validate"
       ]
     }
   }
