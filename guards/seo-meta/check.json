@@ -2,6 +2,8 @@
   "name": "seo-meta",
   "set": "core",
   "guard": "site",
+  "what": "A page with no title, description, canonical or social tags",
+  "rule": "a full HTML page of a static site lacks a non-empty `<title>`, a meta description, `<html lang>`, a viewport, a canonical link, `og:title`, `og:description`, `og:image` or `twitter:card`. The site folder is the first of `public/`, `site/public/`, `site/`, `static/`, the repo root that holds an HTML page (four folders deep at most). `noindex` pages, 404 or 500 pages, fragments with no `<html>` and `dist/`, `build/`, `node_modules/` are skipped. Tune with `seo_meta.skip` (globs) and `seo_meta.optional` (tag names, for example `[\"twitter:card\"]`). Whole tree",
   "kinds": [
     "site"
   ],

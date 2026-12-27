@@ -5,7 +5,7 @@ import { GROUPS } from "./guards-data.mjs";
 import { BASE_CSS, HEAD, esc, header } from "./style.mjs";
 
 const FEW = 5; // fewer finished fixes than this say little about a rule
-const about = Object.fromEntries(GROUPS.flatMap((g) => g[3]).map(([name, , what]) => [name, what]));
+const about = Object.fromEntries(GROUPS.flatMap((g) => g[3]).map(([name, what]) => [name, what]));
 
 export function scorePage(report) {
   const rules = report.fixers.map((r) => {

@@ -2,6 +2,8 @@
   "name": "secret-scan",
   "set": "core",
   "guard": "secrets",
+  "what": "AWS, GitHub, Anthropic, OpenAI, Stripe, Slack keys and private key blocks",
+  "rule": "an AWS, GitHub, Anthropic, OpenAI, Stripe live or Slack key, or a private key block, is in a file (test files, sample TLS keys and doc placeholders are skipped)",
   "kinds": [
     "any"
   ],

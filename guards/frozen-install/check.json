@@ -2,6 +2,8 @@
   "name": "frozen-install",
   "set": "core",
   "guard": "installs",
+  "what": "Installs that can drift from the lockfile",
+  "rule": "a workflow installs with `npm install`, `bun install`, `yarn install`, `pnpm install` or `pip install` and no frozen form (`npm ci`, `--frozen-lockfile`, `--immutable`, `--require-hashes`; packages named by exact version pass when the install runs none of their code, with `--ignore-scripts` or `--only-binary :all:`, [ADR 0083](adr/0083-an-exact-version-that-runs-no-code-may-be-installed-by-name.md)), or a `package.json` with dependencies has no lockfile beside it, nor beside the workspace root that lists it as a member. Global installs (`-g`) are skipped",
   "kinds": [
     "workflows",
     "package"

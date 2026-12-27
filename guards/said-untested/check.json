@@ -2,6 +2,8 @@
   "name": "said-untested",
   "set": "core",
   "guard": "honest-pr",
+  "what": "The pull request says itself that it was not tried",
+  "rule": "a pull request changes product code and its own description says that something was not tried (an open box, or a line that begins with it). A draft passes, and so does a line that names its follow-up, \"tracked in #12\" ([ADR 0049](adr/0049-a-change-is-tried-for-real-before-it-ships.md))",
   "kinds": [
     "pull-request"
   ],

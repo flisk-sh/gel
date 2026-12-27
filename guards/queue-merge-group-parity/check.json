@@ -2,6 +2,8 @@
   "name": "queue-merge-group-parity",
   "set": "core",
   "guard": "merge-queue",
+  "what": "A required check that does not run on merge_group",
+  "rule": "a repo that runs a merge queue has a workflow that behaves differently on `merge_group`: a required check (from `queue.requiredChecks`) whose workflow has no `merge_group` trigger; a concurrency group with no `github.ref`, `github.sha` or `github.run_id` (a constant, or `github.head_ref`, which is empty on `merge_group`); a job with no `timeout-minutes`, or a `needs` chain longer than the queue's check timeout (default 60); a diff base read from `github.base_ref` or `github.event.pull_request.base.*`; bash-only syntax in a `run` step with no `shell` on a Windows job (or `mapfile`, `readarray`, `declare -A` on a macOS job). Applies when a workflow has `merge_group` or `docs/gel.json` has `queue`. Whole tree. See [Before you turn on a merge queue](queue.md)",
   "kinds": [
     "merge-queue"
   ],

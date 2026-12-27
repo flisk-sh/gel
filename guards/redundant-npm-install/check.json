@@ -2,6 +2,8 @@
   "name": "redundant-npm-install",
   "set": "core",
   "guard": "installs",
+  "what": "A release job that installs an npm its Node already ships",
+  "rule": "a release job installs its own npm for trusted publishing although the npm inside its Node (24.5.0 or newer) can do it, so alerts on what npm bundles wait there for an npm release; `gel fix` drops the step and its pin ([ADR 0043](adr/0043-a-release-job-uses-the-npm-its-node-ships.md))",
   "kinds": [
     "release"
   ],

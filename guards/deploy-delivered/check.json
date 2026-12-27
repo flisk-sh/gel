@@ -2,6 +2,8 @@
   "name": "deploy-delivered",
   "set": "core",
   "guard": "release",
+  "what": "A deploy workflow that can go green without deploying",
+  "rule": "a deploy workflow (named or built like one: `wrangler`, `deploy-pages`, `npm publish`, `flyctl deploy` and others) gates its steps on a secret-backed variable being set (`if: env.X != ''`) and no step fails when it is empty, so an unset `CLOUDFLARE_API_TOKEN` gives a green run that deployed nothing; or the latest deploy run on the default branch (`ctx.deployRuns`, read by `gel-ctx`) ended `success` with every deploy step `skipped`. Fix by failing the job when the secret is empty (`exit 1`). If the skip is on purpose, list the file in `deploy_delivered.allow_skip`",
   "kinds": [
     "release"
   ],

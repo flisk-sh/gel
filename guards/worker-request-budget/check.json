@@ -2,6 +2,8 @@
   "name": "worker-request-budget",
   "set": "core",
   "guard": "worker",
+  "what": "A Worker eating the 100,000 requests a day free limit",
+  "rule": "a Cloudflare Worker is eating the free plan's 100,000 requests a day, which takes every Worker on the account down until midnight UTC. An MCP connector answers a handshake (initialize, an initialized notice, tools/list) for every Claude session that has it on: a listing with 1,100 connected accounts cost 50,000 requests a day for about 100 tool calls. Traffic is not in the source, so the guard reads `gel worker-usage --account <id> --write docs/bench/worker-usage.json` (Cloudflare GraphQL; `CLOUDFLARE_API_TOKEN` with Account Analytics: Read; add `--tool-calls citable=100` from the directory's usage page). `docs/gel.json` may declare `worker_budget` (`result`, `max_age_days` 7, `max_share` 0.25 per script, `max_total_share` 0.6, `max_requests_per_tool_call` 50, `scripts`). It applies when declared, or when a wrangler config sits beside a source file that serves `/mcp`. A missing or stale measurement, or a limit crossed, fails. Archived repos need none",
   "kinds": [
     "worker"
   ],

@@ -2,6 +2,8 @@
   "name": "legal-pages",
   "set": "core",
   "guard": "site",
+  "what": "No privacy policy, terms or contact address",
+  "rule": "the same site folder has no privacy policy page, no terms of service page or no contact address: a file named `privacy` or `privacy-policy`, `terms`, `terms-of-service`, `terms-and-conditions`, `tos` or `contact` (`.html`, `.md`, `.mdx` or a folder with `index.html`), or a link to it (for contact, a `mailto:` link counts) from `index.html`. A Jekyll `index.html` (front matter) is read as served: its `{% include %}` files from `_includes/` and its `layout:` from `_layouts/`. `legal_pages.require` narrows the list (`[\"privacy\"]`; default privacy, terms and contact). Whole tree",
   "kinds": [
     "site"
   ],

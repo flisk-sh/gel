@@ -2,6 +2,8 @@
   "name": "model-deprecation",
   "set": "core",
   "guard": "ai",
+  "what": "A hardcoded model id a provider is retiring",
+  "rule": "a non-test, non-markdown source file contains a hardcoded AI model id (`@cf/...`, `gpt-...`, `claude-...`, `gemini-...`) that a provider has retired or is retiring within N days (default 30), based on `guards/model-deprecation/models.json` (id, provider, retireOn, replacement)",
   "kinds": [
     "ai"
   ],

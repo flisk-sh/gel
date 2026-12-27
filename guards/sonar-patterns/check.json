@@ -2,6 +2,8 @@
   "name": "sonar-patterns",
   "set": "core",
   "guard": "code-safety",
+  "what": "Bash tests and regexes that SonarCloud flags",
+  "rule": "a file whose first line is a bash shebang tests with `[ ... ]` instead of `[[ ... ]]` (comments, heredoc bodies and `#!/bin/sh` files are skipped), or a non-test `.ts` file has a backtracking-prone regex (one finding per line): `.replace`/`.match`/`.split` with `/x.*$/m` on every line, trailing `\\s*$`, `.replace(/x+$/, ...)`, `.replace(/^x+/, ...)`, `.replace(/^x+|x+$/g, ...)`, a `split`/`replace` regex padded with `\\s*`, or lazy `(.+?)\\s*$`. Freeze existing hits in `docs/gel.json` as `\"sonar_patterns\": {\"baseline\": {\"scripts/x.sh\": 2}}`: a file with at most its baseline count passes, any other file must be clean. Lower the numbers as files are fixed",
   "kinds": [
     "js",
     "shell"

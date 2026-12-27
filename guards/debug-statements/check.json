@@ -2,6 +2,8 @@
   "name": "debug-statements",
   "set": "core",
   "guard": "leftovers",
+  "what": "A debugger, dump or print left in shipped code",
+  "rule": "debug output left in code a user runs. Anywhere outside tests, `scripts/`, `bin/` and build or config files: `debugger`, PHP `var_dump`, `print_r`, `dd`, `dump`, Ruby `binding.pry`, `byebug`, Python `pdb.set_trace()`, `breakpoint()`. `console.log` and `console.debug` only in browser-facing source (`public/`, `site/`, or a `.jsx`, `.tsx`, `.vue`, `.svelte`, `.astro` file); `src/` is not assumed to be browser code, because a CLI or server prints on purpose. Comment lines and lines containing `gel-ignore` are skipped. Reads changed files on a pull request",
   "kinds": [
     "any"
   ],

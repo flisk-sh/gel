@@ -2,6 +2,8 @@
   "name": "log-injection",
   "set": "core",
   "guard": "code-safety",
+  "what": "Log calls that print unchecked outside input",
+  "rule": "mirrors SonarCloud **S5145**. A line heuristic, not data flow, so keep it in `report` mode: a non-test `.ts`/`.js`/`.mjs`/`.cjs` log call (`console.*`, `log()`, `logger.*`, `core.info|warning|error`) that carries `error.message`, `req.body|query|params|headers`, `searchParams`, `process.argv` or `github.event`; or an `::error::` / `::warning::` / `::notice::` line in a workflow or `.sh` file that interpolates `${{ github.event.* }}`, `github.head_ref`, `inputs.*`, `steps.*.outputs.*` or a `$MESSAGE`-style variable. A line that strips line breaks (`.replace(/[\\r\\n]/g, ...)`, `sanitize`, `JSON.stringify(`, `tr -d '\\r\\n'`) passes. Freeze existing hits as `\"log_injection\": {\"baseline\": {\"src/a.ts\": 2}}`",
   "kinds": [
     "js",
     "workflows",

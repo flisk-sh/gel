@@ -2,6 +2,8 @@
   "name": "os-command-path",
   "set": "core",
   "guard": "code-safety",
+  "what": "Commands that PATH picks, by bare name",
+  "rule": "mirrors SonarCloud **S4036**. A non-test `.ts`/`.js`/`.mjs`/`.cjs` file that imports `child_process` and calls `exec`, `execSync`, `execFile`, `execFileSync`, `spawn` or `spawnSync` with a string literal command that has no slash (for `exec`/`execSync`, the first word of the command line). `process.execPath`, a variable, `/usr/bin/git` or `./run.sh` passes; a RegExp `.exec(` is not a process. `process.execPath, [\"x\", ...]` (bun's `bun x`) in a file with a node shebang is flagged too. A call split over lines, `execFileSync(\\n  \"docker\",`, counts, reported on the command's line. `gel fix` swaps a bare `bunx`/`bun`/`node` for `process.execPath` (and gives a node-shebang file a bun shebang) only when every way the repo starts the file (package.json scripts, workflows, shell scripts, the shebang, importers) uses that runtime. Text heuristic, so `report` by default. Freeze existing hits as `\"os_command_path\": {\"baseline\": {\"scripts/x.mjs\": 2}}`",
   "kinds": [
     "js"
   ],

@@ -2,6 +2,8 @@
   "name": "html-a11y-basics",
   "set": "core",
   "guard": "site",
+  "what": "No main landmark, skip link or labelled controls",
+  "rule": "an HTML file in the five-second-test page list (`index.html`, `public/index.html`, `docs/index.html`, `site/index.html`) or configured in `html_a11y.pages` has no `<main>` (or `role=\"main\"`), or no early skip-to-content link in `<body>` (to `#main`, `#content` or another id on the page). A Jekyll page is read with its `{% include %}` files and `layout:`. Offline",
   "kinds": [
     "site"
   ],

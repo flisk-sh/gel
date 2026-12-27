@@ -2,6 +2,8 @@
   "name": "hardcoded-ip",
   "set": "core",
   "guard": "code-safety",
+  "what": "IP addresses written into the code",
+  "rule": "mirrors SonarCloud **S1313**. A quoted string in a non-test source file is an IPv4 address or a URL with one as its host; loopback, `0.0.0.0`, broadcast and documentation ranges pass. Reports by default",
   "kinds": [
     "any"
   ],

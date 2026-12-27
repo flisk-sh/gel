@@ -2,6 +2,8 @@
   "name": "repo-health",
   "set": "core",
   "guard": "repo-basics",
+  "what": "No LICENSE, SECURITY, CONTRIBUTING or CODEOWNERS",
+  "rule": "a repo has no LICENSE, SECURITY.md, CONTRIBUTING.md or CODEOWNERS (root, `.github/` or `docs/`), or its README has no sentence saying what it is for. List files the org supplies from its `.github` repo in `docs/gel.json` as `\"repo_health\": {\"inherit\": [\"security\", \"contributing\"]}`",
   "kinds": [
     "any"
   ],

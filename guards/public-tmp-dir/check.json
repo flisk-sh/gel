@@ -2,6 +2,8 @@
   "name": "public-tmp-dir",
   "set": "core",
   "guard": "code-safety",
+  "what": "Fixed paths in the shared temp directory",
+  "rule": "mirrors SonarCloud **S5443**. A non-test JS/TS or Python file names `/tmp`, `/var/tmp` or `/dev/shm`, or calls `os.tmpdir()` / `tempfile.gettempdir()`. Fix: `fs.mkdtemp` or `tempfile.mkdtemp`. Reports by default",
   "kinds": [
     "any"
   ],

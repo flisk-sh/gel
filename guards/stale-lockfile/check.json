@@ -2,6 +2,8 @@
   "name": "stale-lockfile",
   "set": "core",
   "guard": "installs",
+  "what": "A bun.lock behind its package.json",
+  "rule": "a `bun.lock` lists other dependencies or ranges than the `package.json` files it covers: a range that moved, a package added or removed, a workspace it does not know. `bun install --frozen-lockfile` then stops, or installs an older version than package.json asks for. A folder with a lockfile of its own inside a workspace is judged against that lockfile and the root's. On a pull request a changed package.json is enough to look at its lockfile. Only `bun.lock` is read, not npm, pnpm or yarn; `overrides` and `catalog` values are not compared. The nightly autofix runs `bun install --lockfile-only`. From flisk-sh/flisk-saas-starter#54, where Dependabot raised package.json alone",
   "kinds": [
     "package"
   ],

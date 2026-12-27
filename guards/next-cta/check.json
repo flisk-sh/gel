@@ -2,6 +2,8 @@
   "name": "next-cta",
   "set": "flisk",
   "guard": "flisk-site",
+  "what": "No single, marked next action",
+  "rule": "a landing page (same pages as `five-second-test`; `next_cta.pages` changes them) does not mark its single most likely next action. Fails when no element has `data-next-cta`; more than one has it; the marked element lacks the class (`next_cta.class`, default `next-cta`); the marked element is not the first `<a>`, `<button>`, `<input>` or `<textarea>` after the first `<h1>`; or the page defines no CSS for the class (inline `<style>` or a repo stylesheet linked with `<link rel=\"stylesheet\">`) with an `animation` and a `prefers-reduced-motion` rule. A page with no `<h1>` is left to `five-second-test`. `next_cta.rendered` (`{ \"result\": \"docs/bench/five-second.json\" }`) also judges the DOM a browser drew, for pages drawn by script (markup rules only). Copy the CSS from [next-cta.css](next-cta.css): a conic-gradient border spun with `@property`, colors from CSS variables, static under reduced motion. For an Astryx or other design-system page, put the class in the theme layer, not in one page",
   "kinds": [
     "site"
   ],

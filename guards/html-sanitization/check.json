@@ -2,6 +2,8 @@
   "name": "html-sanitization",
   "set": "core",
   "guard": "code-safety",
+  "what": "Tag filters and URL checks that are easy to get around",
+  "rule": "a regex filters script/style tags, strips tags in one pass, or checks a URL by substring (the CodeQL js/bad-tag-filter and incomplete-sanitization rules). Reports by default; existing hits are frozen under `html_sanitization.baseline`",
   "kinds": [
     "js"
   ],

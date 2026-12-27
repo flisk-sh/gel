@@ -2,6 +2,8 @@
   "name": "cleartext-url",
   "set": "core",
   "guard": "code-safety",
+  "what": "Unencrypted HTTP URLs in code and workflows",
+  "rule": "mirrors SonarCloud **S5332** (javascript, githubactions). A quoted `http://`, `ftp://`, `telnet://`, `amqp://` or `smtp://` URL in a non-test JS/TS file, or an `http://` URL on a non-comment line of a workflow. Loopback (including `a.b.localhost`), `example.*`, XML namespaces and hosts filled in at run time (`${host}`, `$HOST`) pass; a literal `{name}` placeholder counts, as in SonarCloud. Fix: use `https://`, or `# NOSONAR` with the reason. Reports by default",
   "kinds": [
     "js",
     "workflows"

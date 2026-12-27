@@ -2,6 +2,8 @@
   "name": "crawl-trap",
   "set": "core",
   "guard": "worker",
+  "what": "robots.txt invites crawlers into pages proxied from another API",
+  "rule": "a Cloudflare Worker builds pages from another site's API, one upstream call per address (a template URL such as `https://${lang}.wikipedia.org/...`), and its robots.txt (a committed file, or a string the Worker serves) has `Allow:` for a path prefix: a crawler never runs out of links and spends the account's 100,000 requests a day (GPTBot did this to library.flisk.si on 2026-12-01, 6,000 requests an hour). Applies when a wrangler config exists; fetching the Worker's own route hosts does not count. `docs/gel.json` may list bounded prefixes in `crawl_trap.allow`. `gel fix crawl-trap` and the nightly autofix open the PR that turns the `Allow:` into `Disallow:` (a person merges it)",
   "kinds": [
     "worker"
   ],

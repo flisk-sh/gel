@@ -2,6 +2,8 @@
   "name": "shared-ci",
   "set": "flisk",
   "guard": "flisk-delivery",
+  "what": "A flisk-sh deploy or release that skips the shared CI",
+  "rule": "in a flisk-sh repo, a workflow deploys a Worker without `flisk-sh/.github`'s `deploy-worker.yml` (a bare `wrangler deploy`, `wrangler-action`, `run deploy`, or a `wrangler deploy` inside an `actions/safe-deploy` step; `safe-deploy` alone stays fine for a site or Pages deploy), or publishes (`npm publish`, `gh release create`, a pushed image) in a job that does not `needs:` a job using `release-gate.yml`. Outside flisk-sh it says nothing. Blocks by default, and a pin bump never lowers it ([ADR-0009](adr/0009-deploy-and-release-go-through-the-shared-ci.md))",
   "kinds": [
     "workflows"
   ],

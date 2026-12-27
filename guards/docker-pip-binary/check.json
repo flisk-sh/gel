@@ -2,6 +2,8 @@
   "name": "docker-pip-binary",
   "set": "core",
   "guard": "docker",
+  "what": "pip install in a Dockerfile that can run setup scripts",
+  "rule": "mirrors SonarCloud **docker:S8541**. A Dockerfile `RUN` line calls `pip install`, `pip3 install` or `python -m pip install` with no `--only-binary` option. Fix: `--only-binary :all:`. Reports by default",
   "kinds": [
     "docker"
   ],

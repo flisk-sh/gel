@@ -2,6 +2,8 @@
   "name": "unread-page",
   "set": "core",
   "guard": "code-traps",
+  "what": "Check lists read only one page long",
+  "rule": "JavaScript or TypeScript asks GitHub for 100 (the most a page holds) check runs, check suites or workflow runs of a commit, and nothing nearby asks for page two (`page=`, `--paginate`) or compares `total_count`. A failed check after the first 100 is then not seen: gel's own commits have up to 239. Test files, one check by name (`check_name=`) and lists that are not about one commit are left alone. No fixer: how to read the next page depends on the caller, so a person writes it (`lib/check-runs.mjs` is an example). Mark a line `// NOSONAR` when the count is checked elsewhere. From a review of flisk-sh/gel#679",
   "kinds": [
     "js"
   ],

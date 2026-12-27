@@ -2,6 +2,8 @@
   "name": "migrations-append-only",
   "set": "core",
   "guard": "migrations",
+  "what": "A migration already on main was edited, renamed or deleted",
+  "rule": "a pull request edits, renames or deletes a migration that is already on the base branch (Rails, Django, Alembic, Prisma, Knex, Drizzle, Supabase, Flyway, golang-migrate and others). Adding a migration is fine",
   "kinds": [
     "database",
     "pull-request"

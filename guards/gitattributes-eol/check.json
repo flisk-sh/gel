@@ -2,6 +2,8 @@
   "name": "gitattributes-eol",
   "set": "core",
   "guard": "agents",
+  "what": "Line-ending rules that break the plugin directory",
+  "rule": "a `.gitattributes` line-ending rule (`text`, `text=auto`, `eol=crlf`, `crlf`, `-binary`) lacks `eol=lf` as its only eol setting, or a file has more than 256 such rules. The Claude plugin directory refuses a repo before scanning it for these, even for `* text=auto`. `-text`, `-crlf` and bare `binary` are fine. Offline, whole tree",
   "kinds": [
     "any"
   ],

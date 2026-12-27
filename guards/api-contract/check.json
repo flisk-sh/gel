@@ -2,6 +2,8 @@
   "name": "api-contract",
   "set": "core",
   "guard": "api",
+  "what": "An OpenAPI change that breaks an existing client",
+  "rule": "a pull request changes an OpenAPI or Swagger spec (JSON or YAML) so that an existing client breaks: an endpoint or method removed, a new required parameter or request body, a path parameter or a 2xx response gone",
   "kinds": [
     "api",
     "pull-request"

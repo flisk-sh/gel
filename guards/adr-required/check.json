@@ -2,6 +2,8 @@
   "name": "adr-required",
   "set": "core",
   "guard": "decisions",
+  "what": "A sensitive path changed with no decision record",
+  "rule": "opt-in: a pull request touches a path listed in `adr_required.paths` and adds no ADR (a new `.md` under `adr_required.directory`, default `docs/adr`) with Context, Decision, Alternatives and Consequences sections. `min_lane` sets the lowest risk lane that triggers it. No `paths`, no rule",
   "kinds": [
     "pull-request"
   ],

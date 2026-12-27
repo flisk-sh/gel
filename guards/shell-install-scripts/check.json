@@ -2,6 +2,8 @@
   "name": "shell-install-scripts",
   "set": "core",
   "guard": "installs",
+  "what": "Shell scripts that install packages with lifecycle scripts on",
+  "rule": "mirrors SonarCloud **shell:S6505**. A `.sh` / `.bash` command installs packages (`bun`, `npm`, `pnpm`, `yarn`) without `--ignore-scripts`. Global installs, comments, heredocs and `echo` text are skipped. Fix: add the flag, or `# NOSONAR` with the reason when a script is needed. Reports by default",
   "kinds": [
     "shell"
   ],

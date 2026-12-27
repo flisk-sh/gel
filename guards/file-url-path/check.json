@@ -2,6 +2,8 @@
   "name": "file-url-path",
   "set": "core",
   "guard": "code-traps",
+  "what": "File paths that break in a folder with a space",
+  "rule": "a JavaScript or TypeScript file that imports a Node module uses `new URL(..., import.meta.url).pathname`. That is the path of a web address: a space is `%20` and a Windows path starts with `/C:/`, so the file is not found there. Browser code (no Node import), strings, comments and a `decodeURIComponent(...)` around it are left alone. A URL kept in a variable first is not seen. `gel fix` writes `fileURLToPath(new URL(...))` and its import; a `.pathname` with more code after it (`.replace(...)`), an address from a variable and a line that works with other URLs are left for a person. Mark a line `// NOSONAR` to keep it. From a review of flisk-sh/founder#125",
   "kinds": [
     "js"
   ],

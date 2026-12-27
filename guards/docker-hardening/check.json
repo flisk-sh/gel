@@ -2,6 +2,8 @@
   "name": "docker-hardening",
   "set": "core",
   "guard": "docker",
+  "what": "Dockerfiles that run install scripts, copy everything or run as root",
+  "rule": "a Dockerfile installs without `--ignore-scripts`, runs `npx --yes` (which installs on demand and runs lifecycle scripts), runs an unpinned `npx`/`bunx`, copies `.` or a glob, or its final image runs as root (SonarCloud S6505, S8543, S6470, S6471). Reports by default; existing hits are frozen under `docker_hardening.baseline`",
   "kinds": [
     "docker"
   ],

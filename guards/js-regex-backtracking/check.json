@@ -2,6 +2,8 @@
   "name": "js-regex-backtracking",
   "set": "core",
   "guard": "code-safety",
+  "what": "Slow backtracking regexes in JavaScript files",
+  "rule": "mirrors SonarCloud **javascript:S5852**: the `sonar-patterns` regex shapes in a non-test `.js`/`.mjs`/`.cjs` file (built output under `dist/`, `build/`, `node_modules/` and `*.min.js` skipped). A separate guard so a repo that blocks on `sonar-patterns` is not made stricter by a pin bump. Freeze existing hits as `\"js_regex_backtracking\": {\"baseline\": {\"scripts/x.mjs\": 1}}`",
   "kinds": [
     "js"
   ],

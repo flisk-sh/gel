@@ -1,5 +1,7 @@
-// Site-only data: how the guards are grouped and drawn on the page. Every name in GUARD_NAMES must appear once;
-// site/build.mjs throws if one is missing or unknown, so a new guard cannot ship without a card.
+// How the guards are grouped and drawn on the page: the icons are here, the words are on the cards (guards/<name>/check.json).
+import { families } from "../lib/families.mjs";
+import { CARDS } from "../lib/guards.mjs";
+
 export const ICONS = {
   key: '<circle cx="8" cy="15" r="4"/><path d="M11 12l9-9M16 7l3 3"/>',
   pin: '<path d="M12 17v5M8 3h8l-1 7 3 3H6l3-3z"/>',
@@ -28,119 +30,5 @@ export const ICONS = {
   cloud: '<path d="M7 18a4 4 0 01-.5-8 6 6 0 0111.5 1.5A3.5 3.5 0 0117 18z"/>',
 };
 
-// [guard, icon, one line of what it catches]
-export const GROUPS = [
-  ["Secrets and supply chain", "key", "What leaks out and what you pull in.", [
-    ["secret-scan", "key", "AWS, GitHub, Anthropic, OpenAI, Stripe, Slack keys and private key blocks"],
-    ["public-env-secrets", "eye", "A secret-named variable the bundler ships to the browser"],
-    ["pinned-actions", "pin", "Another org's action used by tag instead of a commit SHA"],
-    ["install-ignore-scripts", "pkg", "Package installs in CI that still run lifecycle scripts"],
-    ["shell-install-scripts", "pkg", "Shell scripts that install packages with lifecycle scripts on"],
-    ["frozen-install", "pkg", "Installs that can drift from the lockfile"],
-    ["curl-https-only", "term", "curl calls that do not force HTTPS"],
-    ["docker-hardening", "pkg", "Dockerfiles that run install scripts, copy everything or run as root"],
-    ["workflow-global-install", "pkg", "Global installs in CI with scripts on or no fixed version"],
-    ["redundant-npm-install", "pkg", "A release job that installs an npm its Node already ships"],
-    ["bidi-chars", "eye", "Hidden direction characters that make code read differently"],
-  ]],
-  ["Workflow safety", "lock", "The files that run with your token.", [
-    ["workflow-permissions", "lock", "No token scope, write-all, or a fork's code under pull_request_target"],
-    ["workflow-checkout-safety", "shield", "Checkouts that keep credentials or fetch the PR head in a risky trigger"],
-    ["workflow-timeouts", "clock", "Jobs with no timeout-minutes, so a hang runs six hours"],
-    ["log-injection", "bug", "Log calls that print unchecked outside input"],
-    ["hardcoded-ip", "eye", "IP addresses written into the code"],
-    ["cleartext-url", "eye", "Unencrypted HTTP URLs in code and workflows"],
-    ["insecure-random", "eye", "Predictable random numbers where a secret may be needed"],
-    ["docker-env-secret", "lock", "Secrets set with ENV or ARG in a Dockerfile"],
-    ["public-tmp-dir", "eye", "Fixed paths in the shared temp directory"],
-    ["sri-integrity", "lock", "Script and style tags from other hosts with no integrity hash"],
-    ["third-party-hosts", "lock", "Fonts, styles and scripts loaded from another company's host"],
-    ["docker-pip-binary", "lock", "pip install in a Dockerfile that can run setup scripts"],
-    ["workflow-pipe-to-shell", "lock", "curl piped into a shell in a workflow"],
-    ["vite-client-types", "bug", "Vite TypeScript apps with no vite/client types"],
-    ["file-url-path", "bug", "File paths that break in a folder with a space"],
-    ["stale-lockfile", "bug", "A bun.lock behind its package.json"],
-    ["path-outside", "bug", "Path checks that refuse names like ..assets"],
-    ["unread-page", "eye", "Check lists read only one page long"],
-    ["sonar-patterns", "bug", "Bash tests and regexes that SonarCloud flags"],
-    ["workflow-job-permissions", "lock", "Write scopes granted to the whole workflow"],
-    ["os-command-path", "term", "Commands that PATH picks, by bare name"],
-    ["html-sanitization", "bug", "Tag filters and URL checks that are easy to get around"],
-    ["js-regex-backtracking", "bug", "Slow backtracking regexes in JavaScript files"],
-  ]],
-  ["Honest pull requests", "check", "What a PR says against what the checks say.", [
-    ["done-without-green", "check", "The PR says all checks pass while one is red"],
-    ["checks-green", "check", "Another check on the last commit is red or misconfigured"],
-    ["change-verified", "flask", "The project's own install, build and test did not pass"],
-    ["tests-with-change", "flask", "Product code changed and no test did"],
-    ["said-untested", "flask", "The pull request says itself that it was not tried"],
-    ["browser-tests-run", "flask", "Browser tests that no pull request runs"],
-    ["stale-base", "merge", "The branch predates a change to CI or scoring on main"],
-    ["risk-history", "chart", "A touched file with a history of trouble"],
-    ["repeat-fix", "flask", "A repeat fix on a file that adds no new test"],
-    ["perf-budget", "bolt", "A named benchmark got worse than its budget"],
-  ]],
-  ["Contracts and data", "db", "Changes that break what others rely on.", [
-    ["migrations-append-only", "db", "A migration already on main was edited, renamed or deleted"],
-    ["api-contract", "plug", "An OpenAPI change that breaks an existing client"],
-    ["adr-required", "file", "A sensitive path changed with no decision record"],
-  ]],
-  ["Repo hygiene", "heart", "The things every repo should have.", [
-    ["repo-health", "heart", "No LICENSE, SECURITY, CONTRIBUTING or CODEOWNERS"],
-    ["package-metadata", "pkg", "A package.json without license, engines, description or repository"],
-    ["status-declared", "file", "No declared status and owner, or an active repo gone quiet"],
-    ["dependabot-config", "pkg", "An ecosystem in use that Dependabot does not cover"],
-    ["gitattributes-eol", "file", "Line-ending rules that break the plugin directory"],
-    ["dead-links", "link", "Links to files that are not in the repo"],
-    ["debug-statements", "bug", "A debugger, dump or print left in shipped code"],
-    ["env-example-parity", "file", "Code reads a variable the .env.example does not list"],
-    ["release-integrity", "rocket", "A release with no changelog entry, red check or checksums"],
-    ["deploy-delivered", "rocket", "A deploy workflow that can go green without deploying"],
-    ["shared-ci", "rocket", "A flisk-sh deploy or release that skips the shared CI"],
-    ["conflict-markers", "merge", "Git conflict markers left in a file"],
-  ]],
-  ["Merge queue", "merge", "Queues that cost too much or never merge.", [
-    ["queue-merge-group-parity", "merge", "A required check that does not run on merge_group"],
-    ["queue-cost-budget", "chart", "A wide merge_group matrix that reruns everything"],
-    ["queue-main-duplicates", "merge", "The commit the queue tested is tested again on main"],
-    ["queue-required-satisfiable", "check", "A required check or rule that can never be satisfied"],
-  ]],
-  ["Cloudflare Workers", "cloud", "Free plan limits and silent logs.", [
-    ["worker-request-budget", "bolt", "A Worker eating the 100,000 requests a day free limit"],
-    ["crawl-trap", "bolt", "robots.txt invites crawlers into pages proxied from another API"],
-    ["crawl-loop", "bolt", "A page links to its own search with words from the page, so a crawler never runs out of links"],
-    ["worker-site-hygiene", "cloud", "Too many fonts, no touch icon, or a page over its byte budget"],
-    ["security-txt-expiry", "bug", "A security contact that is about to expire"],
-    ["wrangler-observability", "eye", "Production Worker logs are switched off"],
-    ["shared-files", "cloud", "A file shared between repos was pasted or edited by hand and drifted from its source"],
-  ]],
-  ["Landing pages", "eye", "Can a stranger start in five seconds on a phone.", [
-    ["five-second-test", "eye", "The first screen needs more than five seconds to understand"],
-    ["cta-label", "cursor", "The first button says nothing about what you get"],
-    ["next-cta", "cursor", "No single, marked next action"],
-    ["click-map", "cursor", "Measured clicks show a dead button or a missed target"],
-    ["endowment", "file", "A logged-out visitor gets nothing of their own, or it is gone on return"],
-    ["input-in-viewport", "eye", "The first input is below the fold on a phone"],
-    ["html-a11y-basics", "eye", "No main landmark, skip link or labelled controls"],
-    ["grasp", "file", "A README or description a newcomer cannot repeat back"],
-  ]],
-  ["Site and discovery", "globe", "Found by people, search and agents.", [
-    ["seo-meta", "globe", "A page with no title, description, canonical or social tags"],
-    ["site-files", "globe", "No robots.txt, sitemap or llms.txt"],
-    ["legal-pages", "shield", "No privacy policy, terms or contact address"],
-    ["site-chrome", "shield", "A Flisk page without the shared header"],
-    ["shared-legal-pages", "shield", "A Flisk site with its own privacy, terms, about or contact page"],
-    ["agent-readiness", "bot", "llms.txt promises an MCP server the site does not describe"],
-    ["agent-surface", "bot", "The OpenAPI, JSON-LD, llms.txt or trust pages an agent reads are missing or hollow"],
-    ["mcp-server", "plug", "MCP servers that directories cannot verify"],
-    ["privacy-page", "file", "A Worker with no privacy page, or a stale one"],
-  ]],
-  ["LLM and product", "bot", "Where models touch the code, and what the product is for.", [
-    ["llm-surface", "bot", "Every prompt and outside text that reaches a model, tracked"],
-    ["model-deprecation", "bot", "A hardcoded model id a provider is retiring"],
-    ["north-star", "target", "The one headline metric is missing, stale or not met"],
-    ["product-brief", "target", "What, who, why, how, where, when: unanswered or without a number"],
-    ["ice-score", "chart", "An ICE table whose scores or math do not hold up"],
-    ["directory-policy", "bot", "Plugin text the Claude plugin directory would hold back"],
-  ]],
-];
+// [title, icon, blurb, [[check, one line of what it catches]]], from the cards.
+export const GROUPS = families(Object.values(CARDS)).map((f) => [f.title, f.icon, f.what, f.checks.map((c) => [c.name, c.what])]);

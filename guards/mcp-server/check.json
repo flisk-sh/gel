@@ -2,6 +2,8 @@
   "name": "mcp-server",
   "set": "core",
   "guard": "agents",
+  "what": "MCP servers that directories cannot verify",
+  "rule": "a repo that routes `/mcp`, or declares `mcp_server` in `docs/gel.json`, has a server that directories and clients cannot verify. From source: a tool definition (`name` with an `inputSchema`, or `registerTool(\"name\", {...})`) with no `title`, no `annotations`, or a `description` under `min_description` characters (default 20, Tedix's bar); a list in `capabilities` (`resources`, `prompts`) with no `\"resources/list\"` or `\"prompts/list\"` handler; nothing answers `\"initialize\"` or `\"server/discover\"` (the handshake checks are skipped when `package.json` depends on `@modelcontextprotocol/sdk` or `/server`). From a probe: no `mcp_server.url`, no `docs/bench/mcp-probe.json` (written by `gel mcp-probe --url <url> --write docs/bench/mcp-probe.json`, which connects the way a scanner does and never calls a tool), a probe older than `max_age_days` (default 7) or of another URL, a required step that failed, a 403 from a WAF, no tools listed, or a live tool with a short description. Config: `\"mcp_server\": {\"url\": \"https://host/mcp\", \"result\": \"docs/bench/mcp-probe.json\", \"max_age_days\": 7, \"min_description\": 20}`. `gel fix mcp-server` probes again, takes unanswered lists out of `capabilities`, and has a model write missing titles, short descriptions and annotations (`FLISK_INFERENCE_KEY` or `ANTHROPIC_API_KEY`). It also reports a live server that answers only the legacy `initialize` (no `server/discover`). Lessons behind each rule: [mcp-connectors.md](mcp-connectors.md)",
   "kinds": [
     "mcp"
   ],

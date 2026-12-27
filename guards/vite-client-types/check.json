@@ -2,6 +2,8 @@
   "name": "vite-client-types",
   "set": "core",
   "guard": "code-traps",
+  "what": "Vite TypeScript apps with no vite/client types",
+  "rule": "a package.json lists `vite`, its folder holds TypeScript (a tsconfig or a `.ts`/`.tsx` file), and no `.d.ts` or tsconfig there names `vite/client`, so `import.meta.env` fails to type-check (TS2339). A generated tsconfig with its own `types` (Flisk writes `[\"node\"]`) hides Vite's types. Fix: `src/vite-env.d.ts` with `/// <reference types=\"vite/client\" />`; the nightly autofix writes it. Reports by default",
   "kinds": [
     "package"
   ],

@@ -2,6 +2,8 @@
   "name": "grasp",
   "set": "core",
   "guard": "landing-page",
+  "what": "A README or description a newcomer cannot repeat back",
+  "rule": "a text a newcomer meets first cannot be read once and repeated back. Judged by default: the `package.json` `description` and the first paragraph of `README.md`. Fails when: the first sentence (the core) is over 25 words; a filler word appears as a whole word (`seamless`, `robust`, `powerful`, `leverage`, `cutting-edge` and 17 more); a description is over 240 characters (a UI string 280; a markdown paragraph has no length limit); a text is empty. A 0-100 score is shown in the report and never fails. Add sources in `docs/gel.json`: `\"grasp\": {\"docs\": [\"docs/*.md\"], \"json\": [{\"file\": \"src/strings.json\", \"path\": \"en.*\", \"kind\": \"ui\"}], \"package_json\": true, \"readme\": true, \"core_words\": 25, \"description_chars\": 240, \"ui_chars\": 280, \"banned_extra\": []}`. `json` walks string values at `path` (`*` = every key or index); `kind` is `description` (default), `ui` (length only) or `doc` (core only)",
   "kinds": [
     "any"
   ],

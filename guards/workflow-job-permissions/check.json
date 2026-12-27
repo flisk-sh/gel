@@ -2,6 +2,8 @@
   "name": "workflow-job-permissions",
   "set": "core",
   "guard": "workflow-safety",
+  "what": "Write scopes granted to the whole workflow",
+  "rule": "a `write` scope is granted to the whole workflow instead of the job that needs it (S8233); `gel fix` moves it. Reports by default; existing hits are frozen under `workflow_job_permissions.baseline`",
   "kinds": [
     "workflows"
   ],

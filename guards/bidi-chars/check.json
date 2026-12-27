@@ -2,6 +2,8 @@
   "name": "bidi-chars",
   "set": "core",
   "guard": "leftovers",
+  "what": "Hidden direction characters that make code read differently",
+  "rule": "a source file holds a bidirectional control character (S6389). Reports by default; existing hits are frozen under `bidi_chars.baseline`",
   "kinds": [
     "any"
   ],

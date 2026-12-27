@@ -2,6 +2,8 @@
   "name": "release-integrity",
   "set": "core",
   "guard": "release",
+  "what": "A release with no changelog entry, red check or checksums",
+  "rule": "a release whose tag is not SemVer, whose commit is gone or off the default branch, with no CHANGELOG entry, a red or missing check, an earlier failed release run, or assets without checksums (or an SBOM, if required). Feed it `gel release-ctx --repo o/n --tag v1.2.3 > ctx.json`, then `gel run --ctx ctx.json`; it complements the org `release-gate` rather than replacing it",
   "kinds": [
     "release"
   ],

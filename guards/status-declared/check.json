@@ -2,6 +2,8 @@
   "name": "status-declared",
   "set": "flisk",
   "guard": "flisk-product",
+  "what": "No declared status and owner, or an active repo gone quiet",
+  "rule": "opt-in: `docs/gel.json` exists and has no `status` (production, active, experimental, archived) or no `owner`, or an `active` repo has had no commit for `stale_after_days` (default 365, needs `ctx.lastCommitAt`), or an `active` or `production` repo whose README, landing `index.html` (up to 4 folders deep) or landing source (`page`, `strings`, `landing`, `home`, `console`, `copy`, `i18n`, `content` .js/.ts, string literals only) still says beta, alpha, preview or early access",
   "kinds": [
     "any"
   ],

@@ -2,6 +2,8 @@
   "name": "dead-links",
   "set": "core",
   "guard": "repo-basics",
+  "what": "Links to files that are not in the repo",
+  "rule": "a markdown or HTML link points to a file that is not in the repo. Links in code, in HTML comments and with a placeholder (`%BASE_URL%`) are skipped",
   "kinds": [
     "any"
   ],

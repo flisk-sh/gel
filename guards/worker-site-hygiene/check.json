@@ -2,6 +2,8 @@
   "name": "worker-site-hygiene",
   "set": "core",
   "guard": "site",
+  "what": "Too many fonts, no touch icon, or a page over its byte budget",
+  "rule": "checks static pages (`index.html`, `public/`, `docs/`, `site/`) for Google font families (`worker_site_hygiene.max_fonts`), a missing `apple-touch-icon`, and a byte budget (`max_bytes`); and, when `docs/bench/site-hygiene.json` exists or `worker_site_hygiene.result` is set, validates the measurement: age (`max_age_days`, default 30), Permissions-Policy, HTTPS redirect, `robots.txt` Cache-Control, `/.well-known/security.txt`, `/llms.txt` and 404 size (`max_404_bytes`)",
   "kinds": [
     "site"
   ],

@@ -2,6 +2,8 @@
   "name": "endowment",
   "set": "flisk",
   "guard": "flisk-product",
+  "what": "A logged-out visitor gets nothing of their own, or it is gone on return",
+  "rule": "opt-in (applies only when `docs/gel.json` has `endowment`): a logged-out visitor of the landing page gets nothing of their own. The scheduled visit (`gel endowment`, published to the `endowment` branch) is missing or older than `max_age_days`, found no box to type into, or what it typed was gone on the return visit. See [docs/endowment](endowment/README.md)",
   "kinds": [
     "site"
   ],

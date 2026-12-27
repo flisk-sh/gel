@@ -2,6 +2,8 @@
   "name": "insecure-random",
   "set": "core",
   "guard": "code-safety",
+  "what": "Predictable random numbers where a secret may be needed",
+  "rule": "mirrors SonarCloud **S2245**. A non-test JS/TS file calls `Math.random()`. Fix: `crypto.getRandomValues()` or `crypto.randomUUID()`, or `// NOSONAR` for non-secret use. Reports by default",
   "kinds": [
     "js"
   ],
