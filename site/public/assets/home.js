@@ -70,11 +70,12 @@ addEventListener("hashchange", openGuard); openGuard();
   const light = (i) => { rows.forEach((r, n) => r.classList.toggle("on", n === i)); wires.forEach((w, n) => { w.setAttribute("class", n === i ? "on" : ""); w.style.setProperty("--c", lines[n].color); }); if (i >= 0) svg.append(wires[i]); };
   const tell = (i) => { const b = document.createElement("b"); b.textContent = lines[i].guard; say.style.setProperty("--c", lines[i].color); say.replaceChildren(b, ` ${lines[i].line}`); };
   new IntersectionObserver(([e]) => { shown = e.isIntersecting; }).observe(stage);
+  const away = () => document.hidden || !shown;
   const go = async (from, stay) => {
     const id = ++run, live = () => run === id;
     if (REDUCED.matches) { light(from); tell(from); return; }
     for (let i = from; live(); i = (i + 1) % lines.length) {
-      while ((document.hidden || !shown) && live()) await wait(400);
+      while (away() && live()) await wait(400);
       if (!live()) return;
       const c = lines[i].color; light(-1);
       agent.classList.add("hit"); await wait(110); agent.classList.remove("hit"); need.classList.add("hit");
