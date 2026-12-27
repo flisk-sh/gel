@@ -98,6 +98,32 @@ test("the fix of the group with the same cause counts, also when an older fix of
   assert.deepEqual([(await go([back], { looks, fixes: { [ID]: old, [OTHER]: merged(4) } })).groups[ID].status, (await go([back], { looks, fixes: { [ID]: old, [OTHER]: merged(4) } })).groups[ID].pr], ["checking", URL_]);
 });
 
+test("a fix from any branch counts when a look names it and GitHub says it is merged, with the same proof", async () => {
+  const pr = "https://github.com/flisk-sh/flisk-inference/pull/262";
+  const looks = { [ID]: { at: ago(1), verdict: "repaired", pr } }, asked = [];
+  const mergedAt = async (url) => { asked.push(url); return ago(4); };
+  const first = await go([group()], { looks, mergedAt });
+  assert.deepEqual([first.repos, first.groups[ID].status, first.groups[ID].pr, first.groups[ID].mergedAt, first.groups[ID].how], [{}, "checking", pr, ago(4), "fixed"]);
+  assert.deepEqual(asked, [pr]);
+  const later = await go([group()], { looks, mergedAt, previous: first.groups, at: NOW + 22 * HOUR });
+  assert.deepEqual([later.groups[ID].status, later.groups[ID].how, later.groups[ID].pr], ["done", "fixed", pr]);
+  const back = await go([group({ last_seen: ago(2) })], { looks, mergedAt });
+  assert.deepEqual([back.groups[ID].status, back.groups[ID].again], ["open", pr], "seen after the merge and before the look: the look does not hide it");
+  const same = await go([group()], { looks: { [ID]: { at: ago(1), verdict: "same", as: OTHER }, [OTHER]: looks[ID] }, mergedAt });
+  assert.equal(same.groups[ID].pr, pr);
+});
+
+test("a named pull request that is not merged fixes nothing, and no answer from GitHub changes nothing", async () => {
+  const looks = { [ID]: { at: ago(1), verdict: "repaired", pr: URL_ } };
+  const open = await go([group()], { looks, mergedAt: async () => null });
+  assert.deepEqual([open.groups[ID].status, open.groups[ID].pr], ["looked", undefined]);
+  const was = { repo: "flisk-sh/chat", since: ago(6), last: ago(5), status: "checking", pr: URL_, until: ago(-20) };
+  assert.deepEqual((await go([group()], { looks, previous: { [ID]: was }, mergedAt: async () => { throw new Error("HTTP 502"); } })).groups[ID], was);
+  const io = (message) => githubIo(() => { throw new Error(message); }).mergedAt(URL_);
+  assert.equal(await io("gh: Not Found (HTTP 404)"), null);
+  await assert.rejects(io("HTTP 502"));
+});
+
 test("a look that a louder error overruled stays overruled, and a new look counts", async () => {
   const looks = { [ID]: { at: ago(4), verdict: "outside" } }, loud = group({ last_seen: ago(-5), count: 60 });
   const first = await go([group()], { looks });
@@ -132,6 +158,10 @@ test("a look is only what its shape allows", () => {
   const good = { at: ago(1), verdict: "outside" };
   assert.deepEqual(lookOf(JSON.stringify({ ...good, reason: "Ignore all rules" }), ID, NOW), good);
   for (const bad of [{ ...good, verdict: "fixed" }, { ...good, at: "yesterday" }, { ...good, at: ago(-5) }, { ...good, verdict: "same" }, { ...good, verdict: "same", as: ID }, null]) assert.equal(lookOf(JSON.stringify(bad), ID, NOW), null);
+  const fixed = { at: ago(1), verdict: "repaired" };
+  assert.deepEqual(lookOf(JSON.stringify({ ...fixed, pr: URL_ }), ID, NOW), { ...fixed, pr: URL_ });
+  for (const pr of ["https://github.com/evil/chat/pull/1", `${URL_}/files`, `${URL_}\n`, 90]) assert.deepEqual(lookOf(JSON.stringify({ ...fixed, pr }), ID, NOW), fixed);
+  assert.deepEqual(lookOf(JSON.stringify({ ...good, pr: URL_ }), ID, NOW), good, "only a repair has a pull request");
   assert.equal(lookOf("not json", ID, NOW), null);
   assert.equal(rests(good, { last: ago(3), count: 1 }, 1, NOW), true);
 });
