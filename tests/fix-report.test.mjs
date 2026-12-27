@@ -4,7 +4,7 @@ import { addDay, daysAgo, findingsNow, markdown, rows, KEEP_DAYS } from "../lib/
 import { changeRows } from "../lib/status.mjs";
 import { CHANGES } from "../lib/jobs.mjs";
 
-const pr = (fixer, state, title = "t", repo = "o/secret-repo") => ({ repo, title, state, headRefName: `gel/fix-${fixer}` });
+const pr = (fixer, state, title = "t", repo = "o/secret-repo") => ({ repo, title, state, headRefName: `gel/fix-${fixer}`, objections: 0, rebuilds: 0, commits: [{ merge: false, authors: ["GEL autofix", "flisk-gel"] }] });
 const gel = (guard, findings) => ({ gel: { guards: [{ guard, findings }] } });
 
 test("counts each fixer's pull requests by how they ended", () => {
@@ -14,7 +14,7 @@ test("counts each fixer's pull requests by how they ended", () => {
     reverts: [{ repo: "o/b", title: 'Revert "ci: limit"' }, { repo: "o/c", title: 'Revert "ci: limit"' }],
     stuck: ["GEL autofix stuck: workflow-timeouts in o/z"],
   });
-  assert.deepEqual(a, { fixer: "workflow-timeouts", repos: 2, findings: 5, change: -4, proposed: 4, merged: 2, open: 1, turnedDown: 1, reverted: 1, stuck: 1 });
+  assert.deepEqual(a, { fixer: "workflow-timeouts", repos: 2, findings: 5, change: -4, proposed: 4, merged: 2, firstTry: 2, open: 1, turnedDown: 1, reverted: 1, stuck: 1 });
   assert.equal(b.change, null, "no earlier number is not zero change");
 });
 
@@ -51,6 +51,7 @@ test("the report names regressions and never a repository", () => {
   const list = rows({ fixers: ["x", "y"], prs: [pr("x", "MERGED")], reverts: [{ repo: "o/secret-repo", title: 'Revert "t"' }], stuck: ["GEL autofix stuck: x in o/secret-repo"], now: { x: { repos: 1, findings: 2 }, y: { repos: 1, findings: 1 } }, before: { x: 2, y: 0 } });
   const md = markdown(list, { at: "2026-12-23T00:00:00Z", days: 30 });
   assert.match(md, /1 of 1 fixes merged \(100%\)/);
+  assert.match(md, /1 of the 1 finished ones were right the first time \(100%\)/);
   assert.match(md, /Look at: `x` \(1 reverted\); `y` \(1 more findings than 7 days ago\)/);
   assert.match(markdown(rows({ fixers: ["x"], prs: [], reverts: [], stuck: [], now: null, before: null }), { at: "", days: 30 }), /needs a week of history/);
   assert.doesNotMatch(md + JSON.stringify(list), /secret-repo/);
