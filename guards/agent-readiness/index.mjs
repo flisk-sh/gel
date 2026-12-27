@@ -52,7 +52,7 @@ export function run({ files, read }) {
         const chars = typeof card[k] === "string" ? [...card[k]].length : 0;
         if (chars > 100) add(file)(`"${k}" is ${chars} characters; the Server Card schema allows at most 100`);
       }
-      if (typeof card.name === "string" && !/^[a-zA-Z0-9.-]+\/[a-zA-Z0-9._-]+$/.test(card.name)) add(file)(`"name" ${card.name} must be reverse-DNS with one slash, like sh.flisk/app`);
+      if (typeof card.name === "string" && !/^[a-zA-Z0-9.-]+\/[a-zA-Z0-9._-]+$/.test(card.name)) add(file)(`"name" ${card.name} must be reverse-DNS with one slash, like com.example/app`);
       const remotes = Array.isArray(card.remotes) ? card.remotes : [];
       if (!remotes.length) add(file)('has no "remotes": a card with no endpoint tells an agent nothing');
       for (const r of remotes) if (!isHttps(r?.url)) add(file)(`remote "${r?.url ?? ""}" is not an https URL`);

@@ -3,8 +3,8 @@ import assert from "node:assert/strict";
 import { mkdtempSync, mkdirSync, writeFileSync, readFileSync } from "node:fs";
 import { tmpdir } from "node:os";
 import { join } from "node:path";
-import { run } from "../guards/shared-files/index.mjs";
-import { SHARED } from "../guards/shared-files/manifest.mjs";
+import { run } from "../house/flisk/shared-files/index.mjs";
+import { SHARED } from "../house/flisk/shared-files/manifest.mjs";
 import { sources, copyOf, manifest, fixSharedFiles, copyPaths, refreshedCopy } from "../lib/shared-files.mjs";
 
 const NAME = "mcp-count/counter.js";
@@ -12,7 +12,7 @@ const text = sources()[NAME];
 const judge = (files) => run({ files: Object.keys(files), read: (f) => files[f] ?? null });
 
 test("manifest.mjs matches templates/shared (node scripts/sync-shared-files.mjs --write)", () => {
-  assert.equal(readFileSync(new URL("../guards/shared-files/manifest.mjs", import.meta.url), "utf8"), manifest());
+  assert.equal(readFileSync(new URL("../house/flisk/shared-files/manifest.mjs", import.meta.url), "utf8"), manifest());
   assert.deepEqual(Object.keys(SHARED).sort(), Object.keys(sources()).sort());
 });
 

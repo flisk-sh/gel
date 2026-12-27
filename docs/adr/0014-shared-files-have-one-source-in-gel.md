@@ -13,7 +13,7 @@ imported, never pasted: copies drift (flisk.sh's `a.js` was already behind its s
 The source lives in GEL, in `templates/shared/<name>`. A repo's copy is a file whose first line is `// gel:shared <name> <hash>`,
 then the source unchanged. The `shared-files` guard (whole tree, `block`) fails a copy that was edited by hand, that is behind the
 source, or that names no source. `gel fix shared-files` rewrites a copy, also inside a failing PR (`lib/fixers.mjs`). The hashes of
-the sources are in `guards/shared-files/manifest.mjs`, written by `scripts/sync-shared-files.mjs --write`; GEL's own tests fail
+the sources are in `house/flisk/shared-files/manifest.mjs`, written by `scripts/sync-shared-files.mjs --write`; GEL's own tests fail
 when it is out of date. A repo moves to a new source by bumping its GEL pin, and the `Bump GEL pins` job brings every marked copy to the target's source in the same commit (a copy keeps its source's file name, which is how the job finds it), so nobody has to act and the guard is never red on a bump PR.
 
 ## Alternatives

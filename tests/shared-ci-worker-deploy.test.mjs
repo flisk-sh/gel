@@ -1,6 +1,6 @@
 import { test } from "node:test";
 import assert from "node:assert/strict";
-import { run } from "../guards/shared-ci/index.mjs";
+import { run } from "../house/flisk/shared-ci/index.mjs";
 
 const wf = (deploy) => `name: W
 on:

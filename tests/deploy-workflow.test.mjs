@@ -1,7 +1,7 @@
 import { test } from "node:test";
 import assert from "node:assert/strict";
 import { parseYaml } from "../lib/yaml-lite.mjs";
-import { run as sharedCi } from "../guards/shared-ci/index.mjs";
+import { run as sharedCi } from "../house/flisk/shared-ci/index.mjs";
 import { databaseReason, deploysAlready, migration, skipReason, workflow, OFF } from "../lib/deploy-workflow.mjs";
 
 const d1 = `[[d1_databases]]\nbinding = "DB"\ndatabase_name = "x"\ndatabase_id = "y"\n`;

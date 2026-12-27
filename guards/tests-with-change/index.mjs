@@ -36,20 +36,20 @@ export const isLoopBranch = (ref) => /^gel\/(fix-[a-z0-9-]+|bump-pin|batch)$/.te
 const ADDS_BEHAVIOUR = /^fix\((?:site-chrome|sitemap)\): /;
 const owesTest = (ctx) => ctx.prHead === "gel/batch" && (ctx.subjects ?? []).some((s) => ADDS_BEHAVIOUR.test(s));
 
-// A file that is an exact copy of one in another flisk-sh repository has its tests there (ADR 0046). The copy is proven, not
+// A file that is an exact copy of one in another repository of the same owner has its tests there (ADR 0046). The copy is proven, not
 // assumed: a workflow runs scripts/sync-<name>.mjs with --check, the script names the file and the source, and this pull request
 // changes neither of the two.
 const WORKFLOW = /^\.github\/workflows\/[^/]+\.ya?ml$/;
 const escape = (s) => s.replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
-function isSyncedCopy(file, { files = [], read, changed }) {
-  if (!read) return false;
+function isSyncedCopy(file, { files = [], read, changed, owner }) {
+  if (!read || !owner) return false;
   const base = file.slice(file.lastIndexOf("/") + 1);
   const script = `sync-${base.slice(0, base.lastIndexOf("."))}.mjs`;
   const own = files.filter((f) => {
     if (changed.has(f) || !(f === `scripts/${script}` || f.endsWith(`/scripts/${script}`))) return false;
     if (!file.startsWith(f.slice(0, -`scripts/${script}`.length))) return false;
     const text = read(f) ?? "";
-    return text.includes(base) && text.includes("--check") && /raw\.githubusercontent\.com\/flisk-sh\//.test(text);
+    return text.includes(base) && text.includes("--check") && text.includes(`raw.githubusercontent.com/${owner}/`);
   });
   if (!own.length) return false;
   const runs = new RegExp(`^(?!\\s*#).*${escape(script)}\\s+--check\\b`, "m");
@@ -67,7 +67,7 @@ export function run({ changes, cfg, ctx = {}, files, read }) {
   // A deleted test is a test change too: removing code and its tests together is fine.
   if (changes.some((x) => x.status === "D" && matchAny(tests, x.from ?? x.file))) return { pass: true, findings: [] };
   const changed = new Set(changes.flatMap((x) => [x.file, x.from].filter(Boolean)));
-  const src = touched.filter((x) => isSource(x.file) && !isSyncedCopy(x.file, { files, read, changed }));
+  const src = touched.filter((x) => isSource(x.file) && !isSyncedCopy(x.file, { files, read, changed, owner: ctx.repo?.split("/")[0] }));
   if (!src.length) return { pass: true, findings: [] };
   return {
     pass: false,

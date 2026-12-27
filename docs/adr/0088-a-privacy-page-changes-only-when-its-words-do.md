@@ -1,4 +1,4 @@
-# ADR 0087: A privacy page changes only when its words do
+# ADR 0088: A privacy page changes only when its words do
 
 - Date: 2026-12-27
 - Amends: ADR 0058
@@ -20,4 +20,4 @@ flisk-sh/ranker#188 also turned "10 minutes" into "600 seconds" and moved a pers
 ## Consequences
 
 - The marker of a page can name older facts than the code has. It is brought up to date with the next change of words.
-- The words of the page moved to `guards/privacy-page/words.mjs`, so that the guard can read them.
+- The words of the page moved to `house/flisk/privacy-page/words.mjs`, so that the guard can read them.

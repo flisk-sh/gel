@@ -1,7 +1,7 @@
-// The endowment guard over the recorded visit (guards/endowment/cases.json holds the verdicts; these are the messages).
+// The endowment guard over the recorded visit (house/flisk/endowment/cases.json holds the verdicts; these are the messages).
 import { test } from "node:test";
 import assert from "node:assert/strict";
-import { judge, limits, run } from "../guards/endowment/index.mjs";
+import { judge, limits, run } from "../house/flisk/endowment/index.mjs";
 
 const cfg = { endowment: { url: "https://example.com/" } };
 const ctx = { now: "2026-12-21T12:00:00Z" };

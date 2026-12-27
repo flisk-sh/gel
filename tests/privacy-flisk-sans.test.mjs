@@ -1,7 +1,7 @@
 // A site that links the shared Flisk Sans stylesheet sends the visitor's address to GitHub: the generated page has to keep saying so.
 import { test } from "node:test";
 import assert from "node:assert/strict";
-import { collectFacts, factsHash } from "../guards/privacy-page/index.mjs";
+import { collectFacts, factsHash } from "../house/flisk/privacy-page/index.mjs";
 import { render } from "../lib/fix-privacy-page.mjs";
 
 const facts = (page) => collectFacts(["wrangler.toml", "src/index.js"], (f) => ({ "wrangler.toml": 'name = "x"\n', "src/index.js": page })[f] ?? null);

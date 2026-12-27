@@ -1,6 +1,6 @@
 import { test } from "node:test";
 import assert from "node:assert/strict";
-import { run } from "../guards/status-declared/index.mjs";
+import { run } from "../house/flisk/status-declared/index.mjs";
 
 const cfg = (status) => ({ status, owner: "@acme/core" });
 const check = (status, files) => run({ cfg: cfg(status), files: Object.keys(files), read: (f) => files[f] ?? null });

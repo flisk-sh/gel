@@ -23,6 +23,13 @@ What a finding does in a repo: **report** warns, **block** fails the check, off 
 What a project has that a guard can look at, such as `docker` or `site`. A guard with none of its kinds in a repository **does not apply** there, which is not a pass.
 _Avoid_: type, category
 
+**Core**:
+The guards for everyone, in `guards/`.
+
+**House**:
+The checks, levels and values of one organisation, on top of Core. Ours is `house/flisk/`.
+_Avoid_: custom rules, private rules (our house is public)
+
 **Card**:
 The `check.json` next to a guard: its set, kinds, what it finds, the exact rule and why it is here. The README, `docs/guards.md` and the site are written from it.
 

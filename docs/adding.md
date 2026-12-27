@@ -6,6 +6,8 @@ Run tests with real Node (`node --version`; the `node` on PATH may be Bun): `npm
 
 A new or stricter check is its own guard (ADR-0001). It needs a reason and room ([ADR 0082](adr/0082-guards-are-split-into-core-and-house.md), part 4): Core has at most 100 checks, a house 20, and `gel selftest` says how many are left.
 
+Would a stranger thank us for the finding? Then it is Core, in `guards/<name>/`. Does it only make sense if you know Flisk? Then it is in `house/flisk/<name>/`. A generic check with a value of ours stays in Core and reads the value from `cfg`; ours is under `settings` in `house/flisk/house.json`.
+
 1. `guards/<name>/index.mjs`: export `name`, `run({ files, cfg, read })` and, so a fixer and the parity job can use it, `hitsFor(file, text)`. No `node:` imports (ADR-0004).
 2. `guards/<name>/cases.json`: at least 2 good and 2 bad cases. A baseline case too, if it takes a baseline.
 3. `guards/<name>/check.json`: its card. `kinds` from the closed list in `lib/kinds.mjs` (`pull-request` next to another means both), `settings` for the `docs/gel.json` keys that make it apply, and `optIn` when nothing else does. `set` and `guard` say where it belongs. `what` is one line for the README and the site, `rule` the exact rule for [guards.md](guards.md). `level` is `"report"` ([ADR 0086](adr/0086-a-new-check-reports-until-somebody-asks-for-more.md)). `because` is the reason: `{"seen": [<address>, <address>]}` with the same mistake in two repositories, or `{"risk": "key"|"access"|"data", "how": "..."}`.

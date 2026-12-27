@@ -33,7 +33,7 @@ Set the repository variable `GEL_PAUSE` to `1` to stop it.
 
 A file several repos use has one source in `templates/shared/<name>` ([ADR-0014](docs/adr/0014-shared-files-have-one-source-in-gel.md)). A repo's copy is the same text under a first line `// gel:shared <name> <hash>`, in a file that keeps the source's file name (`counter.js`). The `shared-files` guard fails a copy that was edited by hand or is behind its source.
 
-- Change the source, then `node scripts/sync-shared-files.mjs --write` (it rewrites `guards/shared-files/manifest.mjs`; a test fails when you forget).
+- Change the source, then `node scripts/sync-shared-files.mjs --write` (it rewrites `house/flisk/shared-files/manifest.mjs`; a test fails when you forget).
 - The pin producer brings every marked copy to the new source in the same commit as the pin (`sharedCopies` in `lib/batch/pin.mjs`), so the guard is never red on a bump PR and nobody has to act. `gel fix shared-files` does the same by hand.
 - A new copy: `// gel:shared <name> <hash>` plus the source text, from `copyOf` in `lib/shared-files.mjs`; keep the source's file name so the bump job finds it.
 - Sign-in for a Flisk site is `flisk-session/flisk-session.js` (flisk-sh/connectors ADR 0142). Never write a session cookie or a GitHub sign-in in a site; its tests are `tests/flisk-session.test.mjs`.
@@ -158,11 +158,13 @@ gh workflow run "Regenerate Flisk Dockerfiles" -R flisk-sh/gel -f dry_run=true  
 
 ## Default levels
 
-With no `mode` in `docs/gel.json`, `secret-scan`, `conflict-markers`, `public-env-secrets`, `pinned-actions`, `workflow-permissions`, `legal-pages` and `shared-ci` block (`DEFAULT_BLOCK` in `lib/config.mjs`). Every other guard reports. A repo opts out per guard with `"report"` or `"off"`.
+With no `mode` in `docs/gel.json`, `secret-scan`, `conflict-markers`, `public-env-secrets` and `workflow-permissions` block everywhere (`DEFAULT_BLOCK` in `lib/config.mjs`), and `legal-pages`, `pinned-actions`, `shared-ci` and `site-chrome` in our own repositories (`house/flisk/house.json`). Every other guard reports. A repo opts out per guard with `"report"` or `"off"`.
 
 ## Adding a guard
 
 The full checklist, also for fixers, scheduled jobs and ADRs, is in [docs/adding.md](docs/adding.md). Decisions are in `docs/adr/`, terms in `GLOSSARY.md`.
+
+A file in `guards/` names no Flisk host or repository: our values are in `house/flisk/house.json`, and a check that is only ours is in `house/flisk/<name>/` ([ADR 0087](docs/adr/0087-how-a-repository-gets-its-house.md)).
 
 A guard is `guards/<name>/index.mjs` (no node imports, takes `{ files, read, cfg }`) and `guards/<name>/cases.json` (at least 2 good and 2 bad). Then add the name to `GUARD_NAMES` in `lib/guards.mjs` (and to `WHOLE_TREE` if it judges the whole repo), its card `check.json` with a reason and `"level": "report"`, and regenerate the lists and the scores. Never type a row into `README.md`, `docs/guards.md` or the site: they are written from the cards.
 

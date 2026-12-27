@@ -7,6 +7,7 @@ import { tmpdir } from "node:os";
 import { join, dirname } from "node:path";
 import { fileURLToPath } from "node:url";
 import { GUARD_NAMES } from "../lib/guards.mjs";
+import { houseOf } from "../lib/houses.mjs";
 import { NEEDS_DECLARATION } from "../lib/init.mjs";
 
 const gel = join(dirname(fileURLToPath(import.meta.url)), "..", "bin", "gel.mjs");
@@ -18,7 +19,8 @@ const repo = () => {
   execFileSync("git", ["add", "-A"], { cwd: root });
   return root;
 };
-const init = (root, ...a) => spawnSync(process.execPath, [gel, "init", "--root", root, ...a], { encoding: "utf8" });
+const init = (root, ...a) => spawnSync(process.execPath, [gel, "init", "--root", root, ...a], { encoding: "utf8", env: { ...process.env, GITHUB_REPOSITORY: "acme/shop" } });
+const CORE = GUARD_NAMES.filter((g) => houseOf(g) === null);
 
 test("init writes the caller and a config with every guard blocking", () => {
   const root = repo();
@@ -26,7 +28,8 @@ test("init writes the caller and a config with every guard blocking", () => {
   assert.ok(existsSync(join(root, ".github/workflows/gel.yml")));
   const cfg = JSON.parse(readFileSync(join(root, "docs/gel.json"), "utf8"));
   assert.equal(cfg.mode, "block");
-  for (const g of GUARD_NAMES) assert.equal(cfg.guards[g], NEEDS_DECLARATION.includes(g) ? "report" : "block", g);
+  for (const g of CORE) assert.equal(cfg.guards[g], NEEDS_DECLARATION.includes(g) ? "report" : "block", g);
+  assert.deepEqual(Object.keys(cfg.guards), CORE, "a stranger's file names no check of a house");
   assert.equal(r.status, 1, "an unpinned action is a blocking finding, so init exits 1");
   assert.match(r.stdout, /BLOCK {2}pinned-actions/);
 });
@@ -35,7 +38,7 @@ test("--strict blocks every guard, with no exception", () => {
   const root = repo();
   init(root, "--strict");
   const cfg = JSON.parse(readFileSync(join(root, "docs/gel.json"), "utf8"));
-  for (const g of GUARD_NAMES) assert.equal(cfg.guards[g], "block", g);
+  for (const g of CORE) assert.equal(cfg.guards[g], "block", g);
 });
 
 test("init keeps an existing config unless --force, and --dry-run writes nothing", () => {

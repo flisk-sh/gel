@@ -2,7 +2,7 @@
 import { test } from "node:test";
 import assert from "node:assert/strict";
 import { planShared, relink, withRedirects } from "../lib/shared-pages.mjs";
-import { run } from "../guards/privacy-page/index.mjs";
+import { run } from "../house/flisk/privacy-page/index.mjs";
 
 const BAR = '<script src="https://flisk.si/assets/bar.js"></script>';
 const repo = (files) => [(f) => files[f] ?? null, Object.keys(files)];

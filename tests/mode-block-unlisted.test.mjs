@@ -5,13 +5,14 @@ import { mkdtempSync, mkdirSync, writeFileSync } from "node:fs";
 import { tmpdir } from "node:os";
 import { join } from "node:path";
 import { test } from "node:test";
-import { loadConfig, DEFAULT_BLOCK } from "../lib/config.mjs";
+import { loadConfig, defaultBlock } from "../lib/config.mjs";
+import { HOUSES } from "../lib/houses.mjs";
 import { GUARD_NAMES } from "../lib/guards.mjs";
 
 const repo = (cfg) => {
   const root = mkdtempSync(join(tmpdir(), "gel-mode-"));
   mkdirSync(join(root, "docs"));
-  writeFileSync(join(root, "docs", "gel.json"), JSON.stringify(cfg));
+  writeFileSync(join(root, "docs", "gel.json"), JSON.stringify({ house: "flisk", ...cfg }));
   return root;
 };
 
@@ -34,7 +35,7 @@ test("mode report: every guard stays report, even a default-block one", () => {
 
 test("no mode: only the default-block guards block, and a repo can override one", () => {
   const cfg = loadConfig(repo({}));
-  for (const g of GUARD_NAMES) assert.equal(cfg.guards[g], DEFAULT_BLOCK.includes(g) ? "block" : "report", g);
+  for (const g of GUARD_NAMES) assert.equal(cfg.guards[g], defaultBlock(HOUSES.flisk).includes(g) ? "block" : "report", g);
   assert.equal(loadConfig(repo({ guards: { "legal-pages": "report", "secret-scan": "off" } })).guards["legal-pages"], "report");
   assert.equal(loadConfig(repo({ guards: { "secret-scan": "off" } })).guards["secret-scan"], "off");
 });

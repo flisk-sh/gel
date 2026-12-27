@@ -1,11 +1,11 @@
-// grow#294, library#58 and ranker#188: drafts for the owner to approve that said nothing new (ADR 0087).
+// grow#294, library#58 and ranker#188: drafts for the owner to approve that said nothing new (ADR 0088).
 import { test } from "node:test";
 import assert from "node:assert/strict";
 import { mkdtempSync, mkdirSync, readFileSync, writeFileSync } from "node:fs";
 import { tmpdir } from "node:os";
 import { join } from "node:path";
 import { fixPrivacyPage, render, keepWords } from "../lib/fix-privacy-page.mjs";
-import { run } from "../guards/privacy-page/index.mjs";
+import { run } from "../house/flisk/privacy-page/index.mjs";
 
 const facts = { tables: {}, browserStorage: { localStorage: [], sessionStorage: [], indexedDB: [] }, cookies: ["a", "c"], lifetimes: { a: ["10 minutes"] }, thirdParty: ["flisk.si", "trendshift.io"], scripts: [], signIn: null, publicText: [] };
 const worker = { "wrangler.toml": 'name = "x"\n', "src/index.js": 'export const c = `sid_state=${v}; HttpOnly; Max-Age=600`; fetch("https://api.github.com/x");\n' };

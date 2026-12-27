@@ -2,7 +2,7 @@
 // when it cannot read something. Also: hostile text must stay cheap and must not crash (gel PR 501 hung for 25 s and crashed on a table called toString).
 import { test } from "node:test";
 import assert from "node:assert/strict";
-import { collectFacts, factsHash } from "../guards/privacy-page/index.mjs";
+import { collectFacts, factsHash } from "../house/flisk/privacy-page/index.mjs";
 import { render } from "../lib/fix-privacy-page.mjs";
 
 const factsOf = (files) => collectFacts(Object.keys(files), (f) => files[f] ?? "");

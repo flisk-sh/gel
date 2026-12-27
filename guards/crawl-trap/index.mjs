@@ -72,7 +72,7 @@ export function run({ cfg = {}, files = [], read = () => null }) {
       findings.push({
         file: r.file,
         line: r.line ?? r.text.slice(0, m.index).split("\n").length,
-        message: `robots.txt lets crawlers into ${prefix}, and this Worker builds pages from ${hosts.slice(0, 3).join(", ")} per request: a crawler can walk the whole upstream through the account's 100,000 Worker requests a day (GPTBot did this to library.flisk.si on 2026-12-01). Disallow ${prefix}, or list it in docs/gel.json "crawl_trap": {"allow": ["${prefix}"]} if it is bounded`,
+        message: `robots.txt lets crawlers into ${prefix}, and this Worker builds pages from ${hosts.slice(0, 3).join(", ")} per request: a crawler can walk the whole upstream through the account's 100,000 Worker requests a day (GPTBot did this to one Worker for a night). Disallow ${prefix}, or list it in docs/gel.json "crawl_trap": {"allow": ["${prefix}"]} if it is bounded`,
       });
     }
   }

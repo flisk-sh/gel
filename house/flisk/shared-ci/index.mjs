@@ -7,7 +7,7 @@
 //            wrangler-action fails.
 //   release: the job that publishes `needs` (directly or through other jobs) a job that uses release-gate.yml.
 // Only repos of this org can call that CI, so anywhere else (ctx.repo) the guard says nothing.
-import { parseYaml } from "../../lib/yaml-lite.mjs";
+import { parseYaml } from "../../../lib/yaml-lite.mjs";
 
 export const name = "shared-ci";
 

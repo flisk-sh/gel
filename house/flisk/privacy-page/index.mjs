@@ -301,7 +301,7 @@ export function run({ files, read, cfg = {} }) {
   if (page) {
     const m = MARKER.exec(read(page) ?? "");
     const facts = m && collectFacts(files, read);
-    // new facts that change no word of the page are not stale: there is nothing for the owner to approve (ADR 0087)
+    // new facts that change no word of the page are not stale: there is nothing for the owner to approve (ADR 0088)
     const had = m && read(page);
     if (m && m[1] !== factsHash(facts) && !saysTheSame(had, keepWords(had, render(facts)), { contact: false })) return { pass: false, findings: [{ file: page, line: 1, message: "privacy-page: the generated privacy page is stale: the code's facts (tables, cookies, hosts) changed since it was written. Regenerate it (gel fix privacy-page)" }] };
     return { pass: true, findings: [] };
