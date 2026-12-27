@@ -73,12 +73,12 @@ One shared handshake file for all MCP servers would end the difference at its so
 
 The scores come from the collected list and are estimates: impact × confidence × ease, each 1 to 10.
 
-| Step | Phase | I | C | E | ICE |
-| --- | --- | --- | --- | --- | --- |
-| 1. `login-listed`, and the lines for Search and Trends | P0 | 7 | 9 | 9 | 567 |
-| 2. `mcp-address` | P0 | 7 | 9 | 8 | 504 |
-| 3. `worker-date` | P0 | 5 | 10 | 9 | 450 |
-| 4. `mcp-versions`, starting with our own fixer | P1 | 8 | 9 | 6 | 432 |
+| Step | Phase | I | C | E | ICE | Evidence |
+| --- | --- | --- | --- | --- | --- | --- |
+| 1. `login-listed`, and the lines for Search and Trends | P0 | 7 | 9 | 9 | 567 | [login's list](https://github.com/flisk-sh/login/blob/main/src/sites.js) has neither; [Search](https://github.com/flisk-sh/search/blob/main/wrangler.toml) and [Trends](https://github.com/flisk-sh/trends/blob/main/wrangler.toml) use login |
+| 2. `mcp-address` | P0 | 7 | 9 | 8 | 504 | [one Worker, two addresses](https://github.com/flisk-sh/flisk-cli/blob/main/workers/app-builder-mcp/wrangler.toml) |
+| 3. `worker-date` | P0 | 5 | 10 | 9 | 450 | [60 configs counted](#what-we-found) |
+| 4. `mcp-versions`, starting with our own fixer | P1 | 8 | 9 | 6 | 432 | [three versions in our fixer](../../lib/fix-mcp.mjs), [four in our guide](../mcp-connectors.md) |
 
 One pull request each. They need the cards and `house/flisk/` of ADR 0082 first.
 
