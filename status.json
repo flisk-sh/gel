@@ -1,5 +1,5 @@
 {
-  "at": "2026-12-27T02:58:29.194Z",
+  "at": "2026-12-27T03:00:53.481Z",
   "days": 7,
   "batch": {
     "prs": 939,
@@ -972,9 +972,9 @@
       "file": "ledger.yml",
       "kind": "watch",
       "does": "tells the ledger what runs, and carries out its repairs",
-      "last": "2026-12-27T02:58:06Z",
-      "lastGood": "2026-12-27T02:58:06Z",
-      "url": "https://github.com/flisk-sh/gel/actions/runs/52047509241",
+      "last": "2026-12-27T03:00:13Z",
+      "lastGood": "2026-12-27T03:00:13Z",
+      "url": "https://github.com/flisk-sh/gel/actions/runs/52047714063",
       "state": "works"
     },
     {
@@ -1062,18 +1062,18 @@
       "file": "ruleset-watch.yml",
       "kind": "watch",
       "does": "checks that main still requires its checks",
-      "last": "2026-12-27T02:57:23Z",
-      "lastGood": "2026-12-27T02:57:23Z",
-      "url": "https://github.com/flisk-sh/gel/actions/runs/52047443363",
+      "last": "2026-12-27T02:59:25Z",
+      "lastGood": "2026-12-27T02:59:25Z",
+      "url": "https://github.com/flisk-sh/gel/actions/runs/52047631920",
       "state": "works"
     },
     {
       "file": "schedule-watchdog.yml",
       "kind": "watch",
       "does": "starts scheduled jobs GitHub skipped, and watches the merge job",
-      "last": "2026-12-27T02:56:43Z",
-      "lastGood": "2026-12-27T02:56:43Z",
-      "url": "https://github.com/flisk-sh/gel/actions/runs/52047379162",
+      "last": "2026-12-27T02:58:49Z",
+      "lastGood": "2026-12-27T02:58:49Z",
+      "url": "https://github.com/flisk-sh/gel/actions/runs/52047574789",
       "state": "works"
     },
     {
