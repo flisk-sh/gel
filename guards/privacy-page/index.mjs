@@ -6,6 +6,8 @@
 // The facts (collectFacts) are the only source of the generated page (lib/fix-privacy-page.mjs): tables and columns from migrations/*.sql,
 // cookie names and the lifetime of each (literal or from a constant), third-party hosts the code calls or loads, public wording, sign-in. Whole tree.
 // Tune in docs/gel.json: "privacy_page": { "skip": true } for a repo that is not public.
+import { render, keepWords, saysTheSame } from "./words.mjs";
+
 export const name = "privacy-page";
 
 const SITE_ROOTS = ["public", "site/public", "site", "static", "."];
@@ -199,7 +201,7 @@ function written(text) {
   }).filter((c) => ATTRIBUTE.test(c.rest));
 }
 const CENTURY = 100 * 365 * 86400; // a longer lifetime is a misread, not a fact
-const span = (n) => { for (const [size, unit] of [[86400, "day"], [3600, "hour"]]) if (n % size === 0) return `${n / size} ${unit}${n === size ? "" : "s"}`; return `${n} second${n === 1 ? "" : "s"}`; };
+const span = (n) => { for (const [size, unit] of [[86400, "day"], [3600, "hour"], [60, "minute"]]) if (n % size === 0) return `${n / size} ${unit}${n === size ? "" : "s"}`; return `${n} second${n === 1 ? "" : "s"}`; };
 
 function cookiesOf(texts) {
   const { files, calls, values, start } = resolver(texts);
@@ -298,7 +300,10 @@ export function run({ files, read, cfg = {} }) {
   const page = files.find((f) => /^privacy\.md$/i.test(f)) ?? files.find((f) => /^docs\/privacy\.md$/i.test(f));
   if (page) {
     const m = MARKER.exec(read(page) ?? "");
-    if (m && m[1] !== factsHash(collectFacts(files, read))) return { pass: false, findings: [{ file: page, line: 1, message: "privacy-page: the generated privacy page is stale: the code's facts (tables, cookies, hosts) changed since it was written. Regenerate it (gel fix privacy-page)" }] };
+    const facts = m && collectFacts(files, read);
+    // new facts that change no word of the page are not stale: there is nothing for the owner to approve (ADR 0087)
+    const had = m && read(page);
+    if (m && m[1] !== factsHash(facts) && !saysTheSame(had, keepWords(had, render(facts)), { contact: false })) return { pass: false, findings: [{ file: page, line: 1, message: "privacy-page: the generated privacy page is stale: the code's facts (tables, cookies, hosts) changed since it was written. Regenerate it (gel fix privacy-page)" }] };
     return { pass: true, findings: [] };
   }
   if (code(files).some((f) => SHARED.test(read(f) ?? ""))) return { pass: true, findings: [] };
