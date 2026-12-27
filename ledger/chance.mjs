@@ -56,6 +56,18 @@ export function brokenDownload(job, log) {
   return NETWORK[said[1]] ?? null;
 }
 
+/** The shared last job of many repositories ("CI passed"): it runs nothing and is red when a job before it is. */
+const SUM = ['echo "$RESULTS"', "for result in $RESULTS; do", 'case "$result" in success | skipped) ;; *) exit 1 ;; esac', "done"].join("\n");
+
+/** Whether this job only sums up the others, and none of them was cancelled. Which of them failed is on the commit, as a check of its own. */
+export function onlySumsUp(job, log) {
+  if (job.conclusion !== "failure" || (job.steps ?? []).filter((s) => RED.has(s.conclusion)).length !== 1) return false;
+  const lines = linesOf(log), start = lines.findLastIndex((l) => l.startsWith("##[group]Run ")), shell = lines.findIndex((l, i) => i > start && l.startsWith("shell: "));
+  if (start < 0 || shell < 0 || lines.slice(start + 1, shell).map((l) => l.trim()).join("\n") !== SUM) return false;
+  const results = lines.slice(shell).filter((l) => /^ {2}RESULTS: /.test(l)).flatMap((l) => l.trim().split(/\s+/).slice(1));
+  return results.includes("failure") && results.every((r) => ["success", "skipped", "failure"].includes(r));
+}
+
 /** Whether GEL's guards are red only because the checks in `names` are. */
 export function onlyEchoes(job, log, names) {
   if (job.conclusion !== "failure") return false;
@@ -78,9 +90,11 @@ export async function chance({ runs, statuses }, read) {
   if (!others.length) return null;
   for (const r of others) {
     const { job, log } = await read(r.id), broken = brokenDownload(job, log);
+    if (!broken && onlySumsUp(job, log)) continue;
     if (!broken) return null;
     why.push(`${short(r.name)}: a download failed (${broken}) in the step ${short(job.steps.find((s) => RED.has(s.conclusion)).name)}`);
   }
+  if (!why.length) return null;
   for (const r of guards) { const { job, log } = await read(r.id); if (!onlyEchoes(job, log, others.map((o) => o.name))) return null; }
   return why.join("; ").slice(0, 200);
 }

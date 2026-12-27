@@ -18,7 +18,7 @@ import { PRODUCERS } from "../lib/batch/index.mjs";
 import { titlesRe, madeBy, pickProducers, urgentFirst, inTurn, planRepo, finalFiles, sameFiles, prTitle, prBody, readMarks, redChecks, suspects, noteRed, OUT_AFTER } from "../lib/batch/plan.mjs";
 import { BUMP_BRANCH, newest } from "../lib/merge-green.mjs";
 import { askAgain } from "../lib/stale-pr.mjs";
-import { redBecauseOfBase, baseRepaired } from "../lib/inherited-red.mjs";
+import { redBecauseOfBase, baseRepaired, withStoppedLegs } from "../lib/inherited-red.mjs";
 import { heldAlarms } from "../lib/held.mjs";
 
 const argv = process.argv.slice(2);
@@ -113,7 +113,8 @@ for (const r of repos) {
     if (pr && head) {
       const failedNow = redChecks(newest(readCheckRuns(api, repo, head)));
       const builtOn = commits[0].parents?.[0]?.sha;
-      const inherited = failedNow.length && builtOn ? redBecauseOfBase(failedNow, redChecks(runsOf(repo, builtOn))) : null;
+      const before = failedNow.length && builtOn ? runsOf(repo, builtOn) : [];
+      const inherited = redBecauseOfBase(failedNow, withStoppedLegs(redChecks(before), before));
       if (inherited) {
         delete marks.red[head];
         const today = api(`repos/${repo}/git/ref/heads/${base}`).object.sha;
