@@ -1,0 +1,273 @@
+[
+  {
+    "name": "every row has its picture and a screen",
+    "label": "good",
+    "files": {
+      "kit/KIT": "1\n",
+      "portal.config.tsx": "export default definePortal({\n  name: 'Shop', slug: 'shop', picture: 'shop',\n  menu: [{title: 'Work', items: [{label: 'Home', to: '/', picture: 'websites', icon: HomeIcon}]}],\n  screens: [{path: '/', load: () => import('./src/home')}],\n  links: [{label: 'Learn', href: 'https://learn.flisk.si/'}, {label: 'Privacy', href: 'https://flisk.si/privacy/'}, {label: 'Terms', href: 'https://flisk.si/terms/'}],\n});\n"
+    },
+    "cfg": {
+      "site_menu": {
+        "words": {
+          "Home": "websites",
+          "Deploy": "ship"
+        },
+        "pictures": [
+          "websites",
+          "ship",
+          "stack",
+          "doc",
+          "shop"
+        ]
+      }
+    }
+  },
+  {
+    "name": "a site without the shared menu is not judged",
+    "label": "good",
+    "files": {
+      "portal.config.tsx": "export default definePortal({\n  name: 'Shop', slug: 'shop', \n  menu: [{title: 'Work', items: [{label: 'Home', to: '/', picture: 'websites', icon: HomeIcon}]}],\n  screens: [{path: '/', load: () => import('./src/home')}],\n  links: [{label: 'Learn', href: 'https://learn.flisk.si/'}, {label: 'Privacy', href: 'https://flisk.si/privacy/'}, {label: 'Terms', href: 'https://flisk.si/terms/'}],\n});\n"
+    },
+    "cfg": {
+      "site_menu": {
+        "words": {
+          "Home": "websites",
+          "Deploy": "ship"
+        },
+        "pictures": [
+          "websites",
+          "ship",
+          "stack",
+          "doc",
+          "shop"
+        ]
+      }
+    }
+  },
+  {
+    "name": "different on purpose, with the reason in the file",
+    "label": "good",
+    "files": {
+      "kit/KIT": "1\n",
+      "portal.config.tsx": "// gel:menu-ok the owner asked for a menu without pictures\nexport default definePortal({\n  name: 'Shop', slug: 'shop', picture: 'shop',\n  menu: [{title: 'Work', items: [{label: 'Home', to: '/', icon: HomeIcon}]}],\n  screens: [{path: '/', load: () => import('./src/home')}],\n  links: [{label: 'Learn', href: 'https://learn.flisk.si/'}, {label: 'Privacy', href: 'https://flisk.si/privacy/'}, {label: 'Terms', href: 'https://flisk.si/terms/'}],\n});\n"
+    },
+    "cfg": {
+      "site_menu": {
+        "words": {
+          "Home": "websites",
+          "Deploy": "ship"
+        },
+        "pictures": [
+          "websites",
+          "ship",
+          "stack",
+          "doc",
+          "shop"
+        ]
+      }
+    }
+  },
+  {
+    "name": "a row without a picture",
+    "label": "bad",
+    "files": {
+      "kit/KIT": "1\n",
+      "portal.config.tsx": "export default definePortal({\n  name: 'Shop', slug: 'shop', picture: 'shop',\n  menu: [{title: 'Work', items: [{label: 'Home', to: '/', icon: HomeIcon}]}],\n  screens: [{path: '/', load: () => import('./src/home')}],\n  links: [{label: 'Learn', href: 'https://learn.flisk.si/'}, {label: 'Privacy', href: 'https://flisk.si/privacy/'}, {label: 'Terms', href: 'https://flisk.si/terms/'}],\n});\n"
+    },
+    "cfg": {
+      "site_menu": {
+        "words": {
+          "Home": "websites",
+          "Deploy": "ship"
+        },
+        "pictures": [
+          "websites",
+          "ship",
+          "stack",
+          "doc",
+          "shop"
+        ]
+      }
+    }
+  },
+  {
+    "name": "a site without a picture next to its name",
+    "label": "bad",
+    "files": {
+      "kit/KIT": "1\n",
+      "portal.config.tsx": "export default definePortal({\n  name: 'Shop', slug: 'shop',\n  menu: [{title: 'Work', items: [{label: 'Home', to: '/', picture: 'websites', icon: HomeIcon}]}],\n  screens: [{path: '/', load: () => import('./src/home')}],\n  links: [{label: 'Learn', href: 'https://learn.flisk.si/'}, {label: 'Privacy', href: 'https://flisk.si/privacy/'}, {label: 'Terms', href: 'https://flisk.si/terms/'}],\n});\n"
+    },
+    "cfg": {
+      "site_menu": {
+        "words": {
+          "Home": "websites",
+          "Deploy": "ship"
+        },
+        "pictures": [
+          "websites",
+          "ship",
+          "stack",
+          "doc",
+          "shop"
+        ]
+      }
+    }
+  },
+  {
+    "name": "another picture for a name every site has",
+    "label": "bad",
+    "files": {
+      "kit/KIT": "1\n",
+      "portal.config.tsx": "export default definePortal({\n  name: 'Shop', slug: 'shop', picture: 'shop',\n  menu: [{title: 'Work', items: [{label: 'Home', to: '/', picture: 'stack', icon: HomeIcon}]}],\n  screens: [{path: '/', load: () => import('./src/home')}],\n  links: [{label: 'Learn', href: 'https://learn.flisk.si/'}, {label: 'Privacy', href: 'https://flisk.si/privacy/'}, {label: 'Terms', href: 'https://flisk.si/terms/'}],\n});\n"
+    },
+    "cfg": {
+      "site_menu": {
+        "words": {
+          "Home": "websites",
+          "Deploy": "ship"
+        },
+        "pictures": [
+          "websites",
+          "ship",
+          "stack",
+          "doc",
+          "shop"
+        ]
+      }
+    }
+  },
+  {
+    "name": "a row to a screen that is not there",
+    "label": "bad",
+    "files": {
+      "kit/KIT": "1\n",
+      "portal.config.tsx": "export default definePortal({\n  name: 'Shop', slug: 'shop', picture: 'shop',\n  menu: [{title: 'Work', items: [{label: 'Home', to: '/orders', picture: 'websites', icon: HomeIcon}]}],\n  screens: [{path: '/', load: () => import('./src/home')}],\n  links: [{label: 'Learn', href: 'https://learn.flisk.si/'}, {label: 'Privacy', href: 'https://flisk.si/privacy/'}, {label: 'Terms', href: 'https://flisk.si/terms/'}],\n});\n"
+    },
+    "cfg": {
+      "site_menu": {
+        "words": {
+          "Home": "websites",
+          "Deploy": "ship"
+        },
+        "pictures": [
+          "websites",
+          "ship",
+          "stack",
+          "doc",
+          "shop"
+        ]
+      }
+    }
+  },
+  {
+    "name": "no link to the terms",
+    "label": "bad",
+    "files": {
+      "kit/KIT": "1\n",
+      "portal.config.tsx": "export default definePortal({\n  name: 'Shop', slug: 'shop', picture: 'shop',\n  menu: [{title: 'Work', items: [{label: 'Home', to: '/', picture: 'websites', icon: HomeIcon}]}],\n  screens: [{path: '/', load: () => import('./src/home')}],\n  links: [{label: 'Learn', href: 'https://learn.flisk.si/'}, {label: 'Privacy', href: 'https://flisk.si/privacy/'}],\n});\n"
+    },
+    "cfg": {
+      "site_menu": {
+        "words": {
+          "Home": "websites",
+          "Deploy": "ship"
+        },
+        "pictures": [
+          "websites",
+          "ship",
+          "stack",
+          "doc",
+          "shop"
+        ]
+      }
+    }
+  },
+  {
+    "name": "a cabinet that asks for the script menu",
+    "label": "good",
+    "files": {
+      "src/console.js": "export function cabinetPage({ login }) {\n  return `<script src=\"https://flisk.si/assets/bar.js\"></script><script>window.fliskMenu={folded:true}</script><div class=\"cab\"><aside>${nav}<form method=\"post\" action=\"/auth/signout\">@${login}</form></aside></div>`;\n}\n"
+    },
+    "cfg": {
+      "site_menu": {
+        "words": {
+          "Home": "websites",
+          "Deploy": "ship"
+        },
+        "pictures": [
+          "websites",
+          "ship",
+          "stack",
+          "doc",
+          "shop"
+        ]
+      }
+    }
+  },
+  {
+    "name": "an app with a sign-out in its own side column is not a cabinet",
+    "label": "good",
+    "files": {
+      "src/page.js": "export function chatPage({ login }) {\n  return `<script src=\"https://flisk.si/assets/bar.js\"></script><div class=\"cab\"><aside>${nav}<form method=\"post\" action=\"/auth/signout\">@${login}</form></aside></div>`;\n}\n"
+    },
+    "cfg": {
+      "site_menu": {
+        "words": {
+          "Home": "websites",
+          "Deploy": "ship"
+        },
+        "pictures": [
+          "websites",
+          "ship",
+          "stack",
+          "doc",
+          "shop"
+        ]
+      }
+    }
+  },
+  {
+    "name": "a signed-in cabinet without the Flisk menu",
+    "label": "bad",
+    "files": {
+      "src/console.js": "export function cabinetPage({ login }) {\n  return `<script src=\"https://flisk.si/assets/bar.js\"></script><div class=\"cab\"><aside>${nav}<form method=\"post\" action=\"/auth/signout\">@${login}</form></aside></div>`;\n}\n"
+    },
+    "cfg": {
+      "site_menu": {
+        "words": {
+          "Home": "websites",
+          "Deploy": "ship"
+        },
+        "pictures": [
+          "websites",
+          "ship",
+          "stack",
+          "doc",
+          "shop"
+        ]
+      }
+    }
+  },
+  {
+    "name": "a row of the script menu without a picture",
+    "label": "bad",
+    "files": {
+      "public/index.html": "<script>if (me) { window.fliskMenu = { rows: [{ label: 'Keys', href: '/keys' }] }; }</script>"
+    },
+    "cfg": {
+      "site_menu": {
+        "words": {
+          "Home": "websites",
+          "Deploy": "ship"
+        },
+        "pictures": [
+          "websites",
+          "ship",
+          "stack",
+          "doc",
+          "shop"
+        ]
+      }
+    }
+  }
+]

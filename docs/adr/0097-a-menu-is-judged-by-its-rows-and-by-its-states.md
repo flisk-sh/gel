@@ -99,7 +99,7 @@ It builds each site that has `kit/KIT`, opens it in Chrome with made-up answers 
 ### 4. What is left alone
 
 - **Pages without a side menu.** The public pages of Chat, Fleet and Host have none, and that is right. No rule asks for one.
-- **Signed-in cabinets outside the template.** They get the menu from a script ([flisk.si#247](https://github.com/flisk-sh/flisk.si/pull/247)), which is not on any site yet. When it is, `Menu watch` opens that script on a stand-in page. That is a step of its own.
+- **What a cabinet keeps of its own.** Host, Fleet and Inference are not made from the template. Their signed-in cabinets get the menu from one script ([flisk.si#247](https://github.com/flisk-sh/flisk.si/pull/247)). The owner asked for them on 2026-12-27, so they are in from the start: `menu-rows` reads the rows a cabinet gives that script and names a cabinet that does not ask for it, and `Menu watch` opens them signed in. Their own columns and public pages stay as they are. Chat is an app with a column of its own, not a cabinet.
 - **Taste.** Which rows a site has, and their order, stays with the site.
 
 ### The order
@@ -113,7 +113,7 @@ One pull request each. Impact × confidence × ease, each 1 to 10. The scores ar
 | 3. `Menu watch`, once a day | P0 | 9 | 8 | 5 | 360 | Seven sites opened by hand for this ADR |
 | 4. The `menu` producer | P1 | 7 | 8 | 6 | 336 | The rows are data; it needs step 1 |
 | 5. `Menu watch` before a kit change goes out | P1 | 8 | 7 | 5 | 280 | A kit change reaches seven sites by itself |
-| 6. The script menu in signed-in cabinets | P2 | 6 | 5 | 4 | 120 | Waits for flisk.si#247 |
+| 6. The script menu in signed-in cabinets | P0 | 6 | 5 | 4 | 120 | Asked for by the owner on 2026-12-27: the source part goes with step 1, the browser part with step 3, once flisk.si#247 is merged |
 
 **Way in and budget** (ADR 0082). A site without its picture, and rows without one, were each found in two repositories. The Flisk house goes from 11 to 12 of 20 checks. `Menu watch` is a job, not a check.
 

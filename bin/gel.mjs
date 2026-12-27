@@ -661,7 +661,7 @@ async function main() {
     const res = await runClosed(guard, newest ? newest(root, cfg, base, readText) : base);
     // a finding always counts; only a pass with nothing to look at becomes "does not apply" (ADR 0082)
     // a guard can turn one finding into a warning (risk-history, when the pull request has a test)
-    results.push({ guard: name, level: res.advisory && level === "block" ? "report" : level, pass: res.pass, findings: res.findings, ...(res.crashed ? { crashed: true } : {}), ...(res.pass && !appliesTo(cardOf(name), kinds, cfg) && { applies: false }) });
+    results.push({ guard: name, level: res.advisory && level === "block" ? "report" : level, pass: res.pass, findings: res.findings, ...(res.crashed ? { crashed: true } : {}), ...(res.unread && { unread: res.unread }), ...(res.pass && !appliesTo(cardOf(name), kinds, cfg) && { applies: false }) });
   }
   const blocked = results.filter((r) => !r.pass && r.level === "block");
   const record = {
@@ -686,6 +686,8 @@ async function main() {
     lines.push("", `### ${r.guard}`);
     for (const f of collapse(r.findings).slice(0, 30)) lines.push(`- ${f.file}${f.line ? `:${f.line}` : ""} ${f.message}`);
   }
+  // what a guard could not read is said next to what it found: silence would look like a pass
+  for (const r of results.filter((x) => x.unread)) lines.push("", `\`${r.guard}\`: ${r.unread}`);
   const md = lines.join("\n");
   console.log(md);
   if (process.env.GITHUB_STEP_SUMMARY) appendFileSync(process.env.GITHUB_STEP_SUMMARY, md + "\n");
