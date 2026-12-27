@@ -1,4 +1,4 @@
-// The seven checks on how an API looks (ADR 0082, part 5, and ADR 0088). What each finds is in its cases.json; here is what they share.
+// The seven checks on how an API looks (ADR 0082, part 5, and ADR 0092). What each finds is in its cases.json; here is what they share.
 import { test } from "node:test";
 import assert from "node:assert/strict";
 import { mkdirSync, mkdtempSync, writeFileSync } from "node:fs";
