@@ -8,7 +8,7 @@
 import { SHARED } from "./manifest.mjs";
 export const name = "shared-files";
 
-const CODE = /\.(?:[cm]?[jt]s|[jt]sx)$/;
+const CODE = /\.(?:[cm]?[jt]s|[jt]sx|jsonc)$/;
 export const MARKER = /^\/\/ gel:shared (\S+) ([0-9a-f]{8})\r?\n/;
 // Small stable hash (FNV-1a, 32 bit).
 export const hash = (s) => { let h = 0x811c9dc5; for (let i = 0; i < s.length; i++) { h ^= s.charCodeAt(i); h = Math.imul(h, 0x01000193) >>> 0; } return h.toString(16).padStart(8, "0"); };
