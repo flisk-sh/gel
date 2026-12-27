@@ -1,5 +1,5 @@
 {
-  "at": "2026-12-27T19:53:19.511Z",
+  "at": "2026-12-27T21:53:33.221Z",
   "repos": [
     {
       "repo": "flisk-sh/browser",
@@ -16,7 +16,7 @@
           "labels": [],
           "created": "2026-12-27",
           "ageDays": 0,
-          "ageHours": 7,
+          "ageHours": 9,
           "state": "unstable",
           "failing": [
             "mac"
@@ -39,110 +39,12 @@
           "labels": [],
           "created": "2026-12-26",
           "ageDays": 0,
-          "ageHours": 21,
+          "ageHours": 23,
           "state": "unstable",
           "failing": [],
           "files": 2,
           "additions": 59,
           "deletions": 2,
-          "maintainerCanModify": true,
-          "major": false,
-          "asked": null
-        }
-      ]
-    },
-    {
-      "repo": "flisk-sh/chat",
-      "branch": "main",
-      "prs": [
-        {
-          "number": 1234,
-          "title": "fix: put quick answers before collapsed model details",
-          "kind": "own",
-          "author": "Zabeeh-Ullah-Dev",
-          "branch": "zabeeh/fix-643-quick-answer-model-details",
-          "base": "main",
-          "draft": false,
-          "labels": [
-            "area: frontend",
-            "area: api",
-            "tests",
-            "area: i18n"
-          ],
-          "created": "2026-12-27",
-          "ageDays": 0,
-          "ageHours": 5,
-          "state": "blocked",
-          "failing": [
-            "test"
-          ],
-          "files": 14,
-          "additions": 91,
-          "deletions": 5,
-          "maintainerCanModify": false,
-          "major": false,
-          "asked": null
-        }
-      ]
-    },
-    {
-      "repo": "flisk-sh/flisk-cli",
-      "branch": "main",
-      "prs": [
-        {
-          "number": 1438,
-          "title": "Optimize native log tail retrieval (#894)",
-          "kind": "contributor",
-          "author": "Poorna959",
-          "branch": "fix/894-native-runtime-performance",
-          "base": "main",
-          "draft": false,
-          "labels": [
-            "documentation",
-            "release-input",
-            "area: cli",
-            "area: tests",
-            "tech: typescript",
-            "tech: bun",
-            "tech: javascript",
-            "tech: vitest"
-          ],
-          "created": "2026-12-27",
-          "ageDays": 0,
-          "ageHours": 11,
-          "state": "clean",
-          "failing": [],
-          "files": 7,
-          "additions": 1303,
-          "deletions": 80,
-          "maintainerCanModify": true,
-          "major": false,
-          "asked": null
-        },
-        {
-          "number": 1452,
-          "title": "fix: explain missing Flisk-generated files with regenerate guidance",
-          "kind": "contributor",
-          "author": "joshuaal3",
-          "branch": "fix/config-explain-missing-generated-files",
-          "base": "main",
-          "draft": false,
-          "labels": [
-            "release-input",
-            "area: cli",
-            "area: tests",
-            "tech: typescript",
-            "tech: bun",
-            "tech: vitest"
-          ],
-          "created": "2026-12-27",
-          "ageDays": 0,
-          "ageHours": 0,
-          "state": "blocked",
-          "failing": [],
-          "files": 2,
-          "additions": 50,
-          "deletions": 0,
           "maintainerCanModify": true,
           "major": false,
           "asked": null
@@ -164,7 +66,7 @@
           "labels": [],
           "created": "2026-12-27",
           "ageDays": 0,
-          "ageHours": 3,
+          "ageHours": 5,
           "state": "unstable",
           "failing": [],
           "files": 1,
