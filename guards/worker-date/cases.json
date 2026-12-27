@@ -1,0 +1,71 @@
+[
+ {
+  "name": "old date in toml",
+  "label": "bad",
+  "cfg": {
+   "worker_date_floor": "2026-11-01"
+  },
+  "files": {
+   "wrangler.toml": "name = \"edge\"\ncompatibility_date = \"2025-01-01\"\n"
+  }
+ },
+ {
+  "name": "old date in jsonc of a subfolder",
+  "label": "bad",
+  "cfg": {
+   "worker_date_floor": "2026-11-01"
+  },
+  "files": {
+   "workers/api/wrangler.jsonc": "{\n  // api\n  \"compatibility_date\": \"2026-10-01\",\n}\n"
+  }
+ },
+ {
+  "name": "old date in one environment",
+  "label": "bad",
+  "cfg": {
+   "worker_date_floor": "2026-11-01"
+  },
+  "files": {
+   "wrangler.toml": "compatibility_date = \"2026-11-01\"\n[env.staging]\ncompatibility_date = \"2024-09-23\" # old\n"
+  }
+ },
+ {
+  "name": "date on the floor",
+  "label": "good",
+  "cfg": {
+   "worker_date_floor": "2026-11-01"
+  },
+  "files": {
+   "wrangler.toml": "compatibility_date = \"2026-11-01\"\n"
+  }
+ },
+ {
+  "name": "newer date",
+  "label": "good",
+  "cfg": {
+   "worker_date_floor": "2026-11-01"
+  },
+  "files": {
+   "wrangler.json": "{\"compatibility_date\": \"2026-12-01\"}"
+  }
+ },
+ {
+  "name": "old date only in a comment",
+  "label": "good",
+  "cfg": {
+   "worker_date_floor": "2026-11-01"
+  },
+  "files": {
+   "wrangler.toml": "# was compatibility_date = \"2025-01-01\"\ncompatibility_date = \"2026-11-09\"\n",
+   "wrangler.jsonc": "{\n  // \"compatibility_date\": \"2025-01-01\"\n  \"compatibility_date\": \"2026-11-01\"\n}"
+  }
+ },
+ {
+  "name": "no floor set",
+  "label": "good",
+  "cfg": {},
+  "files": {
+   "wrangler.toml": "compatibility_date = \"2025-01-01\"\n"
+  }
+ }
+]

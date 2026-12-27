@@ -1,0 +1,20 @@
+{
+  "name": "worker-date",
+  "set": "core",
+  "guard": "worker",
+  "what": "Workers with an old compatibility date",
+  "rule": "a `wrangler.toml`, `wrangler.json` or `wrangler.jsonc` sets a `compatibility_date` (at the top or in an environment) older than `worker_date_floor` of `docs/gel.json` (a date; a house sets it for its repositories). A newer date passes. With no floor the check does not apply. Test folders are skipped. Reports only ([ADR 0085](adr/0085-a-value-that-several-repositories-share-is-checked-against-one-list.md)). Offline, reads the config only",
+  "kinds": [
+    "worker"
+  ],
+  "needs": [
+    "worker_date_floor"
+  ],
+  "level": "report",
+  "because": {
+    "seen": [
+      "https://github.com/flisk-sh/flisk.si/blob/main/workers/edge/wrangler.toml",
+      "https://github.com/flisk-sh/website/blob/main/workers/apex-headers/wrangler.toml"
+    ]
+  }
+}

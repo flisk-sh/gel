@@ -108,7 +108,7 @@ Planted defects are ones the bench inserted itself, so "caught" measures recall 
 any other repository its checks are off, unless `docs/gel.json` names one under `"guards"` or takes the whole house with `"house": "flisk"` ([ADR 0082](docs/adr/0082-guards-are-split-into-core-and-house.md), [ADR 0087](docs/adr/0087-how-a-repository-gets-its-house.md)).
 
 <!-- gel:guards -->
-**Core**: 20 guards with 82 checks
+**Core**: 20 guards with 83 checks
 
 | Guard | Finds |
 | --- | --- |
@@ -129,7 +129,7 @@ any other repository its checks are off, unless `docs/gel.json` names one under 
 | Merge queue | `queue-merge-group-parity` A required check that does not run on merge_group<br>`queue-cost-budget` A wide merge_group matrix that reruns everything<br>`queue-main-duplicates` The commit the queue tested is tested again on main<br>`queue-required-satisfiable` A required check or rule that can never be satisfied |
 | Site | `worker-site-hygiene` Too many fonts, no touch icon, or a page over its byte budget<br>`html-a11y-basics` No main landmark, skip link or labelled controls<br>`seo-meta` A page with no title, description, canonical or social tags<br>`site-files` No robots.txt, sitemap or llms.txt<br>`legal-pages` No privacy policy, terms or contact address<br>`sri-integrity` Script and style tags from other hosts with no integrity hash<br>`third-party-hosts` Fonts, styles and scripts loaded from another company's host |
 | Landing page | `five-second-test` The first screen needs more than five seconds to understand<br>`cta-label` The first button says nothing about what you get<br>`click-map` Measured clicks show a dead button or a missed target<br>`input-in-viewport` The first input is below the fold on a phone<br>`grasp` A README or description a newcomer cannot repeat back |
-| Cloudflare Workers | `worker-request-budget` A Worker eating the 100,000 requests a day free limit<br>`crawl-trap` robots.txt invites crawlers into pages proxied from another API<br>`crawl-loop` A page links to its own search with words from the page, so a crawler never runs out of links<br>`wrangler-observability` Production Worker logs are switched off |
+| Cloudflare Workers | `worker-request-budget` A Worker eating the 100,000 requests a day free limit<br>`crawl-trap` robots.txt invites crawlers into pages proxied from another API<br>`crawl-loop` A page links to its own search with words from the page, so a crawler never runs out of links<br>`wrangler-observability` Production Worker logs are switched off<br>`worker-date` Workers with an old compatibility date |
 | Agents | `gitattributes-eol` Line-ending rules that break the plugin directory<br>`agent-readiness` llms.txt promises an MCP server the site does not describe<br>`agent-surface` The OpenAPI, JSON-LD, llms.txt or trust pages an agent reads are missing or hollow<br>`mcp-server` MCP servers that directories cannot verify<br>`directory-policy` Plugin text the Claude plugin directory would hold back |
 | AI | `model-deprecation` A hardcoded model id a provider is retiring<br>`llm-surface` Every prompt and outside text that reaches a model, tracked |
 

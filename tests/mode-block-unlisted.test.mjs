@@ -7,7 +7,7 @@ import { join } from "node:path";
 import { test } from "node:test";
 import { loadConfig, defaultBlock } from "../lib/config.mjs";
 import { HOUSES } from "../lib/houses.mjs";
-import { GUARD_NAMES } from "../lib/guards.mjs";
+import { GUARD_NAMES, reportsByItself } from "../lib/guards.mjs";
 
 const repo = (cfg) => {
   const root = mkdtempSync(join(tmpdir(), "gel-mode-"));
@@ -18,7 +18,7 @@ const repo = (cfg) => {
 
 test("mode block: a guard the file does not list blocks", () => {
   const cfg = loadConfig(repo({ mode: "block", guards: { "secret-scan": "block" } }));
-  for (const g of GUARD_NAMES) assert.equal(cfg.guards[g], "block", g);
+  for (const g of GUARD_NAMES) assert.equal(cfg.guards[g], reportsByItself(g) ? "report" : "block", g);
 });
 
 test("mode block: a guard listed as report or off keeps that level", () => {

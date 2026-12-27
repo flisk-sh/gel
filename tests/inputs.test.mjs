@@ -7,7 +7,7 @@ import { join, relative } from "node:path";
 import { test } from "node:test";
 import { fileURLToPath } from "node:url";
 import { loadConfig, inputsReport, CONFIG_KEYS, INPUT_ENV } from "../lib/config.mjs";
-import { GUARD_NAMES, guardDir } from "../lib/guards.mjs";
+import { GUARD_NAMES, guardDir, reportsByItself } from "../lib/guards.mjs";
 import { sh } from "../lib/verify.mjs";
 
 const at = (p) => fileURLToPath(new URL(`../${p}`, import.meta.url));
@@ -37,7 +37,7 @@ test("config merges objects and replaces arrays and scalars", () => {
 test("mode overrides the file and the config input", () => {
   const cfg = loadConfig(repo({ mode: "report", house: "flisk" }), { GEL_MODE: "block", GEL_CONFIG: '{"mode":"report"}' });
   assert.equal(cfg.mode, "block");
-  for (const g of GUARD_NAMES) assert.equal(cfg.guards[g], "block", g);
+  for (const g of GUARD_NAMES) assert.equal(cfg.guards[g], reportsByItself(g) ? "report" : "block", g);
 });
 
 test("block, report and off win over the file, config and mode report", () => {
