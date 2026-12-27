@@ -1,13 +1,12 @@
 {
-  "at": "2026-12-27T20:22:51.263Z",
+  "at": "2026-12-27T21:27:27.053Z",
   "red": [
     {
-      "repo": "flisk-sh/gel",
+      "repo": "flisk-sh/flisk-service-definitions",
       "branch": "main",
       "private": false,
       "failing": [
-        "selftest",
-        "deploy / Deploy"
+        "SonarCloud Code Analysis"
       ]
     },
     {
@@ -36,16 +35,7 @@
       ]
     }
   ],
-  "waiting": [
-    {
-      "repo": "flisk-sh/flisk-service-definitions",
-      "branch": "main",
-      "private": false,
-      "failing": [
-        "SonarCloud Code Analysis"
-      ]
-    }
-  ],
+  "waiting": [],
   "blocked": [],
   "sonar": [],
   "history": {
