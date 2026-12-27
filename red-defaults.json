@@ -1,6 +1,22 @@
 {
-  "at": "2026-12-27T17:36:11.683Z",
+  "at": "2026-12-27T18:22:49.799Z",
   "red": [
+    {
+      "repo": "flisk-sh/ads",
+      "branch": "main",
+      "private": false,
+      "failing": [
+        "partner-path"
+      ]
+    },
+    {
+      "repo": "flisk-sh/search",
+      "branch": "main",
+      "private": false,
+      "failing": [
+        "deploy / Deploy"
+      ]
+    },
     {
       "repo": "flisk-sh/code",
       "branch": "main",
@@ -10,36 +26,11 @@
       ]
     },
     {
-      "repo": "flisk-sh/flisk-service-definitions",
-      "branch": "main",
-      "private": false,
-      "failing": [
-        "SonarCloud Code Analysis"
-      ]
-    },
-    {
-      "repo": "flisk-sh/demos",
-      "branch": "main",
-      "private": false,
-      "failing": [
-        "SonarCloud Code Analysis (cancelled)"
-      ]
-    },
-    {
       "repo": "flisk-sh/voto",
       "branch": "main",
       "private": false,
       "failing": [
         "Trace group 2fc4940fa2b179c6: voto /api error, 4 events, first 2026-12-27T00:57Z, last 2026-12-27T00:57Z, commit unknown. The error text is in flisk-sh/.github-private, branch trace-notes, trace-notes.json; do not copy it into a public place. Our own code threw it."
-      ]
-    },
-    {
-      "repo": "flisk-sh/bot",
-      "branch": "main",
-      "private": false,
-      "failing": [
-        "Trace group 86194a73237c8b17: bot /bluesky error, 12 events, first 2026-12-17T11:11Z, last 2026-12-27T12:34Z, commit unknown. The error text is in flisk-sh/.github-private, branch trace-notes, trace-notes.json; do not copy it into a public place.",
-        "Trace group 963251bb5d76270c: bot /bluesky error, 9 events, first 2026-12-14T20:08Z, last 2026-12-27T06:58Z, commit unknown. The error text is in flisk-sh/.github-private, branch trace-notes, trace-notes.json; do not copy it into a public place."
       ]
     },
     {
@@ -69,23 +60,40 @@
         "Trace group cf034a06ac6cf2cf: chat /api/run error, 1 events, first 2026-12-27T06:57Z, last 2026-12-27T06:57Z, commit 4ddea86. The error text is in flisk-sh/.github-private, branch trace-notes, trace-notes.json; do not copy it into a public place.",
         "Trace group 6dafea168e487724: chat /api/run error, 1 events, first 2026-12-27T02:37Z, last 2026-12-27T02:37Z, commit dd7140e. The error text is in flisk-sh/.github-private, branch trace-notes, trace-notes.json; do not copy it into a public place."
       ]
+    },
+    {
+      "repo": "flisk-sh/bot",
+      "branch": "main",
+      "private": false,
+      "failing": [
+        "Trace group 86194a73237c8b17: bot /bluesky error, 12 events, first 2026-12-17T11:11Z, last 2026-12-27T12:34Z, commit unknown. The error text is in flisk-sh/.github-private, branch trace-notes, trace-notes.json; do not copy it into a public place.",
+        "Trace group 963251bb5d76270c: bot /bluesky error, 9 events, first 2026-12-14T20:08Z, last 2026-12-27T06:58Z, commit unknown. The error text is in flisk-sh/.github-private, branch trace-notes, trace-notes.json; do not copy it into a public place."
+      ]
     }
   ],
   "waiting": [
+    {
+      "repo": "flisk-sh/flisk-service-definitions",
+      "branch": "main",
+      "private": false,
+      "failing": [
+        "SonarCloud Code Analysis"
+      ]
+    },
+    {
+      "repo": "flisk-sh/demos",
+      "branch": "main",
+      "private": false,
+      "failing": [
+        "SonarCloud Code Analysis (cancelled)"
+      ]
+    },
     {
       "repo": "flisk-sh/homebrew-tap",
       "branch": "main",
       "private": false,
       "failing": [
         "test (macos-latest) (cancelled)"
-      ]
-    },
-    {
-      "repo": "flisk-sh/ads",
-      "branch": "main",
-      "private": false,
-      "failing": [
-        "partner-path"
       ]
     }
   ],
@@ -575,12 +583,10 @@
       "pr": "https://github.com/flisk-sh/gardener/pull/89"
     },
     "flisk-sh/search": {
-      "since": "2026-12-26T19:24:49.041Z",
+      "since": "2026-12-27T18:22:49.799Z",
       "failing": [
-        "Trace group 9609e94e6bd3bdf4: search /mcp error, 155 events, first 2026-12-26T16:23Z, last 2026-12-26T21:46Z, commit unknown. The error text is in flisk-sh/.github-private, branch trace-notes, trace-notes.json; do not copy it into a public place."
-      ],
-      "fixedAt": "2026-12-27T13:26:52.533Z",
-      "pr": "https://github.com/flisk-sh/search/pull/154"
+        "deploy / Deploy"
+      ]
     },
     "flisk-sh/voto": {
       "since": "2026-12-25T23:34:09.512Z",
