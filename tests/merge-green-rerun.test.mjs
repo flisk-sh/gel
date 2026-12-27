@@ -19,7 +19,7 @@ const REAL = stamp(["##[group]Run npm test", "\u001b[36;1mnpm test\u001b[0m", "s
 const commit = (messageHeadline) => ({ messageHeadline, committedDate: at, authors: [{ login: "odykyi", name: "odykyi" }] });
 
 /** One pass over one pull request with one red check. Returns the job's words and what it wrote to GitHub. */
-function run({ pr = {}, log = DOWNLOAD, attempt = 1, statuses = {}, apply = true } = {}) {
+function run({ pr = {}, log = DOWNLOAD, attempt = 1, statuses = {}, apply = true, oldGh = false } = {}) {
   const dir = mkdtempSync(join(tmpdir(), "merge-rerun-"));
   try {
     const gh = join(dir, "gh"), wrote = join(dir, "wrote");
@@ -36,7 +36,7 @@ function run({ pr = {}, log = DOWNLOAD, attempt = 1, statuses = {}, apply = true
       ["commits/sha1/check-runs", { total_count: 1, check_runs: [failed] }],
       ["/annotations", [{ message: "Process completed with exit code 22." }]],
       ["/status\\?", { total_count: 0, statuses: [], ...statuses }],
-      ["actions/jobs/7/logs", log],
+      ["actions/jobs/7/logs( --allow-escape-sequences)?$", log],
       ["actions/jobs/7$", { conclusion: "failure", run_attempt: attempt, steps: [{ name: "Install the tool", conclusion: "failure" }] }],
       ["git/commits/sha1$", { tree: { sha: "tree1" } }],
       [".", { default_branch: "main", private: false, login: "gel", id: 1 }],
@@ -46,6 +46,10 @@ function run({ pr = {}, log = DOWNLOAD, attempt = 1, statuses = {}, apply = true
 const fs = require("node:fs"), line = process.argv.slice(2).join(" ");
 if (/-X (POST|PATCH) /.test(line)) fs.appendFileSync(${JSON.stringify(wrote)}, JSON.stringify([line, JSON.parse(fs.readFileSync(0, "utf8"))]) + "\\n");
 const [, answer] = ${JSON.stringify(answers)}.find(([re]) => new RegExp(re).test(line));
+// the runner's gh refuses colour codes without the flag, and an older gh does not know the flag (flisk-saas-starter#142)
+const flag = line.includes(" --allow-escape-sequences");
+if (flag && ${oldGh}) { process.stderr.write("unknown flag: --allow-escape-sequences\\n"); process.exit(1); }
+if (!flag && !${oldGh} && typeof answer === "string" && answer.includes("\\u001b")) { process.stderr.write("the response contains terminal escape sequences; pass --allow-escape-sequences to output it anyway\\n"); process.exit(1); }
 if (answer === null) { process.stderr.write("HTTP 410: Gone\\n"); process.exit(1); }
 process.stdout.write(typeof answer === "string" ? answer : JSON.stringify(answer));
 `);
@@ -64,6 +68,10 @@ test("a failed download: one empty commit on the branch, and no force", () => {
   assert.deepEqual([made.tree, made.parents], ["tree1", ["sha1"]]);
   assert.match(path, /git\/refs\/heads\/claude\/x/);
   assert.deepEqual(moved, { sha: "made" });
+});
+
+test("a gh that does not know the flag for colour codes reads the log too", () => {
+  assert.match(run({ oldGh: true }).out, /^rerun /m);
 });
 
 test("a dry run says it and writes nothing", () => {
