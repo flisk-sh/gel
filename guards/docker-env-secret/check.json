@@ -7,5 +7,6 @@
   "kinds": [
     "docker"
   ],
-  "because": "before ADR 0082"
+  "because": "before ADR 0082",
+  "keep": "key"
 }

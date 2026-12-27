@@ -11,5 +11,6 @@
   "because": {
     "risk": "key",
     "how": "an address is kept in server logs, browser history and the Referer header, so a key in it is read by people who should not have it"
-  }
+  },
+  "keep": "key"
 }
