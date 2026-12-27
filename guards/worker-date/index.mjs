@@ -15,7 +15,8 @@ const SET = /\bcompatibility_date["']?\s*[=:]\s*["'](\d{4}-\d{2}-\d{2})["']/g;
 export function hitsFor(file, text, floor) {
   if (!DATE.test(floor ?? "")) return [];
   // comments go first: a date in a comment is not set
-  const code = file.endsWith(".toml") ? text.replace(/^([^"'#\n]*(?:(?:"[^"\n]*"|'[^'\n]*')[^"'#\n]*)*)#.*$/gm, "$1") : plainJson(text);
+  // a "#" inside a string stays; the comment alternative starts at any other one
+  const code = file.endsWith(".toml") ? text.replace(/("[^"\n]*"|'[^'\n]*')|#.*/g, (_, string) => string ?? "") : plainJson(text);
   return code.split("\n").flatMap((line, i) => [...line.matchAll(SET)].filter((m) => m[1] < floor)
     .map((m) => ({ file, line: i + 1, message: `compatibility_date ${m[1]} is older than ${floor}: move it up, then test the Worker` })));
 }
