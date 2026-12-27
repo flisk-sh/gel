@@ -8,13 +8,16 @@ export class CallCounter {
   }
 
   // POST ?tool=<name> adds one; GET answers {"made": N}, the sum over the tools.
+  // The total is read once and then kept in memory, so a page that asks for it again and again reads no rows: every Durable Object
+  // of the account shares 5 million a day.
   async fetch(request) {
     if (request.method === 'POST') {
       this.sql.exec('INSERT INTO calls (tool, n) VALUES (?, 1) ON CONFLICT(tool) DO UPDATE SET n = n + 1', new URL(request.url).searchParams.get('tool'));
+      if (this.made !== undefined) this.made += 1;
       return new Response(null, { status: 204 });
     }
-    const [row] = this.sql.exec('SELECT COALESCE(SUM(n), 0) AS made FROM calls');
-    return Response.json({ made: row?.made });
+    this.made ??= [...this.sql.exec('SELECT COALESCE(SUM(n), 0) AS made FROM calls')][0]?.made;
+    return Response.json({ made: this.made });
   }
 }
 
