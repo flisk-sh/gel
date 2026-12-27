@@ -43,6 +43,9 @@ test("what it cannot prove is left as written", () => {
     ['import fs from "fs";\nconst a = `file://${new URL("x", import.meta.url).pathname}`;\n', /other URLs/],
     ['import fs from "fs";\nconst fileURLToPath = (u) => u;\nconst a = new URL("x", import.meta.url).pathname;\n', /something else/],
     ['import fs from "fs";\nconst a = new URL(new URL("x", import.meta.url).pathname, import.meta.url).pathname;\n', /inside another/],
+    // ship#143: a folder named `team%23one` would become `team#one`, and the address ends at the `#`
+    ['import fs from "fs";\nconst root = new URL("..", import.meta.url).pathname;\nopen(`file://${root}assets/og.html`);\n', /address is built from it/],
+    ['import fs from "fs";\nconst root = new URL("..", import.meta.url).pathname;\nopen("file://" + root);\n', /address is built from it/],
   ]) {
     const res = fix(t);
     assert.equal(res.text, t);
@@ -54,4 +57,8 @@ test("a fixture in a string is no finding, and the fixer may change code files o
   const t = 'import fs from "fs";\nconst bad = `new URL("..", import.meta.url).pathname`;\n';
   assert.deepEqual([fix(t).text, fix(t).done], [t, 0]);
   assert.deepEqual(outsideOf("file-url-path", ["tests/a.test.mjs", "src/b.ts", "package.json"]), ["package.json"]);
+});
+
+test("another variable in a file: address does not hold a path back", () => {
+  assert.equal(fix('import fs from "fs";\nconst root = new URL("..", import.meta.url).pathname;\nopen(`file://${rootUrl}a`, root);\n').done, 1);
 });
