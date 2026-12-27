@@ -38,6 +38,15 @@ A file several repos use has one source in `templates/shared/<name>` ([ADR-0014]
 - A new copy: `// gel:shared <name> <hash>` plus the source text, from `copyOf` in `lib/shared-files.mjs`; keep the source's file name so the bump job finds it.
 - Sign-in for a Flisk site is `flisk-session/flisk-session.js` (flisk-sh/connectors ADR 0142). Never write a session cookie or a GitHub sign-in in a site; its tests are `tests/flisk-session.test.mjs`.
 
+## Do not write the rules for agents anywhere else
+
+Who may message whom, which model does which job, what goes live alone and what always asks the owner is one file: `templates/shared/agent-policy/agent-policy.jsonc` ([ADR 0079](docs/adr/0079-the-rules-for-agents-are-one-policy-file.md)). The `direct-agents` skill in flisk-sh/flisk-skills carries a copy, which the pin producer brings up to date. Do not repeat the rules in the `AGENTS.md` of a product.
+
+- A change needs a new `version`, a line for it in `VERSIONS` in `tests/agent-policy.test.mjs`, and `node scripts/sync-shared-files.mjs --write`.
+- Only the owner merges it: the merge job skips it (`POLICY_PATHS` in `lib/merge-green.mjs`). Open it as a draft.
+- The file is public. No names, quotes, chat ids or links to a chat.
+- A rule with no control says so (`"by": "none"`). Do not name a control that does not exist.
+
 ## Do not commit MCP bench files by hand
 
 `docs/bench/mcp-probe.json` and `docs/bench/worker-usage.json` in a repo with an MCP server go stale after 7 days. The `Refresh MCP bench files` workflow (`.github/workflows/bench-refresh.yml`, `scripts/bench-refresh.mjs`) measures every repo whose `docs/gel.json` names `"mcp_server": {"url"}` each Monday and Thursday, and opens one PR per repo on the branch `gel/bench-refresh`, which the merge-green job merges. A new MCP repo needs only that `mcp_server.url`; if its `/mcp` needs a key, add the server to `mcpProbeKeys` in flisk-sh/secrets.

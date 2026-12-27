@@ -1,0 +1,76 @@
+{
+  "version": 1,
+  "decision": "https://github.com/flisk-sh/gel/blob/main/docs/adr/0079-the-rules-for-agents-are-one-policy-file.md",
+  "roles": {
+    "owner": "The person all work is for. Only the owner gives a yes or widens this policy.",
+    "coordinator": "One project that sets priorities, answers the other projects and brings the owner one list.",
+    "project": "Does the work in its own repositories."
+  },
+  "messages": [
+    { "from": "owner", "to": ["coordinator", "project"], "for": "anything" },
+    { "from": "coordinator", "to": ["owner"], "for": "one plan, one list of what only the owner can do, and results" },
+    { "from": "coordinator", "to": ["project"], "for": "one settled instruction: the goal, what done means, and what may go live" },
+    { "from": "project", "to": ["coordinator"], "for": "a result, a problem or a need" },
+    { "from": "project", "to": ["owner"], "for": "a question about its own work that only the owner can answer" }
+  ],
+  "models": [
+    { "job": "message-between-projects", "model": "haiku" },
+    { "job": "look-and-report-check", "model": "haiku" },
+    { "job": "everything-else", "model": "project-setting" }
+  ],
+  "changes": {
+    "alone": {
+      "when": ["small", "reviewed", "every check passed", "easy to undo", "in no category of always_ask"],
+      "then": "Goes live without a question and is listed for the owner."
+    },
+    "always_ask": ["money", "terms", "sign-ins", "security", "access", "secrets", "privacy", "deletes", "npm-releases", "switching-on-features"],
+    "else": "The owner says yes first. The pull request stays a draft until then."
+  },
+  "rules": [
+    {
+      "id": "one-coordinator",
+      "rule": "A project messages the coordinator, never another project. A route that is not under messages is closed.",
+      "control": { "by": "none", "note": "Messages between projects leave no trace that GitHub or the ledger can read." }
+    },
+    {
+      "id": "message-only-with-news",
+      "rule": "Send a message only for a result, a problem or a need.",
+      "control": { "by": "none", "note": "The coordinator sees it and says so." }
+    },
+    {
+      "id": "model-by-job",
+      "rule": "Use the model that models names for the job. A small model carries words and looks; it does not change code or decide.",
+      "control": { "by": "none", "note": "A project's settings hold one model for its threads and one for its main chat, not one for each job. The ledger is not told the model." }
+    },
+    {
+      "id": "ask-once-with-buttons",
+      "rule": "Ask the owner with buttons, once, in the project that does the work. Look first whether the answer was already given.",
+      "control": { "by": "none", "note": "Counted by hand in the weekly review." }
+    },
+    {
+      "id": "a-yes-is-the-owners",
+      "rule": "A yes comes from the owner's own words or button. A coordinator passes on where it was given, and never gives, widens or guesses it.",
+      "control": { "by": "none", "note": "Agents work with the owner's GitHub account, so GitHub cannot tell the two apart." }
+    },
+    {
+      "id": "waiting-work-is-a-draft",
+      "rule": "Work that waits for the owner is a draft and says for what, on a line that starts with 'Waits for:'.",
+      "control": { "by": "gel", "where": "lib/merge-green.mjs", "note": "The merge job leaves drafts alone. It cannot tell that a pull request should have been one." }
+    },
+    {
+      "id": "drafts-say-why",
+      "rule": "A draft without that line counts as forgotten.",
+      "control": { "by": "ledger", "where": "ledger/page.mjs", "note": "Public repositories only." }
+    },
+    {
+      "id": "checks-end-before-merge",
+      "rule": "Never merge before every check has ended.",
+      "control": { "by": "ledger", "where": "ledger/merges.mjs", "note": "Shown for each public repository after the merge. The required checks block it before." }
+    },
+    {
+      "id": "policy-changes-are-the-owners",
+      "rule": "Only the owner merges a change to this file.",
+      "control": { "by": "gel", "where": "lib/merge-green.mjs", "note": "The merge job never merges one. It cannot stop an agent that merges by hand with the owner's account." }
+    }
+  ]
+}

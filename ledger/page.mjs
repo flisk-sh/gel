@@ -7,6 +7,11 @@ const when = (t, now) => { const m = Math.round((t - now) / 60_000), a = Math.ab
 /** A draft that says what it waits for may be quiet. One that does not say it is on the list after this long. */
 export const DRAFT_QUIET = 6 * 60 * 60_000;
 
+/** The rules for agents that this page can check, and where they are written (docs/adr/0079). A test compares them with the policy. */
+export const POLICY = "https://github.com/flisk-sh/gel/blob/main/templates/shared/agent-policy/agent-policy.jsonc";
+export const CHECKED = ["drafts-say-why", "checks-end-before-merge"];
+const rule = (id) => `Rule <a href="${POLICY}">${id}</a>.`;
+
 /** What the owner wants to know of each piece of work: is it moving, does it wait for them, or is nobody on it? */
 export function nowState(r, ledger) {
   if (r.state === "owner" || r.kind === "approval") return "waits for the owner";
@@ -58,11 +63,12 @@ ${secret ? `<p>And ${secret} in private work.</p>` : ""}
 ${table(["What", "Now", "Kind", "State", "Waits for", "Deadline", "Trouble"], shown.map((r) => [name(r), r.now, r.kind, r.state, esc(r.waits_on), when(r.deadline, now), r.cause ? `${esc(r.cause)}, try ${r.attempt}` : ""]), "None.")}
 ${hidden ? `<p>And ${hidden} in private work.</p>` : ""}
 <h2>Drafts that say nothing</h2>
-<p>A draft with no push and no comment for ${DRAFT_QUIET / 3_600_000} hours, and no line "Waits for:" in its description.</p>
+<p>A draft with no push and no comment for ${DRAFT_QUIET / 3_600_000} hours, and no line "Waits for:" in its description. ${rule(CHECKED[0])}</p>
 ${table(["What", "Last word"], quiet.map((r) => [name(r), when(word(r), now)]), "None.")}
 <h2>How merges went in the last seven days</h2>
-<p>A pull request did not wait when a check was still running or red at the moment it merged. The repository requires the ones in bold.</p>
+<p>A pull request did not wait when a check was still running or red at the moment it merged. The repository requires the ones in bold. ${rule(CHECKED[1])}</p>
 ${table(["Repository", "Merged", "Middle time from opened to merged", "Did not wait for its checks"], ledger.mergeTable(now).map((m) => [esc(m.repo), m.merged, lasted(m.middle), late(m)]), "Nothing merged yet.")}
+<p>This page can't check the other rules for agents. It is not told which model a chat uses, or who writes to whom.</p>
 <h2>What happened</h2>
 ${table(["When", "Record", "What"], audit.map((a) => [when(a.at, now), esc(a.record), esc(a.what)]), "Nothing yet.")}
 </main>

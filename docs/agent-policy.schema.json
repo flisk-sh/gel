@@ -1,0 +1,83 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "The policy for the agents that work for one owner (docs/adr/0079)",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["version", "decision", "roles", "messages", "models", "changes", "rules"],
+  "properties": {
+    "version": { "type": "integer", "minimum": 1 },
+    "decision": { "type": "string", "pattern": "^https://github\\.com/flisk-sh/gel/blob/main/docs/adr/\\d{4}-[a-z0-9-]+\\.md$" },
+    "roles": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["owner", "coordinator", "project"],
+      "properties": { "owner": { "$ref": "#/$defs/text" }, "coordinator": { "$ref": "#/$defs/text" }, "project": { "$ref": "#/$defs/text" } }
+    },
+    "messages": {
+      "type": "array",
+      "minItems": 1,
+      "uniqueItems": true,
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["from", "to", "for"],
+        "properties": {
+          "from": { "$ref": "#/$defs/role" },
+          "to": { "type": "array", "minItems": 1, "uniqueItems": true, "items": { "$ref": "#/$defs/role" } },
+          "for": { "$ref": "#/$defs/text" }
+        }
+      }
+    },
+    "models": {
+      "type": "array",
+      "minItems": 1,
+      "uniqueItems": true,
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["job", "model"],
+        "properties": { "job": { "$ref": "#/$defs/id" }, "model": { "enum": ["haiku", "sonnet", "opus", "project-setting"] } }
+      }
+    },
+    "changes": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["alone", "always_ask", "else"],
+      "properties": {
+        "alone": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": ["when", "then"],
+          "properties": { "when": { "type": "array", "minItems": 1, "uniqueItems": true, "items": { "$ref": "#/$defs/text" } }, "then": { "$ref": "#/$defs/text" } }
+        },
+        "always_ask": { "type": "array", "minItems": 1, "uniqueItems": true, "items": { "$ref": "#/$defs/id" } },
+        "else": { "$ref": "#/$defs/text" }
+      }
+    },
+    "rules": {
+      "type": "array",
+      "minItems": 1,
+      "uniqueItems": true,
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["id", "rule", "control"],
+        "properties": {
+          "id": { "$ref": "#/$defs/id" },
+          "rule": { "$ref": "#/$defs/text" },
+          "control": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": ["by", "note"],
+            "properties": { "by": { "enum": ["gel", "ledger", "none"] }, "where": { "$ref": "#/$defs/text" }, "note": { "$ref": "#/$defs/text" } }
+          }
+        }
+      }
+    }
+  },
+  "$defs": {
+    "id": { "type": "string", "pattern": "^[a-z][a-z0-9]*(-[a-z0-9]+)*$" },
+    "role": { "enum": ["owner", "coordinator", "project"] },
+    "text": { "type": "string", "minLength": 3, "maxLength": 240 }
+  }
+}
