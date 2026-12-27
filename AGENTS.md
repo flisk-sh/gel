@@ -264,6 +264,8 @@ The `Site watch` workflow (`.github/workflows/site-watch.yml`, `scripts/site-wat
 gh workflow run "Site watch" -R flisk-sh/gel -f dry_run=true   # report only
 ```
 
+The `Menu watch` workflow (`.github/workflows/menu-watch.yml`, `scripts/menu-watch.mjs`, rules and the list of sites in `lib/menu-watch.mjs`, [ADR 0097](docs/adr/0097-a-menu-is-judged-by-its-rows-and-by-its-states.md) and [0099](docs/adr/0099-a-signed-in-cabinet-has-the-side-menu-too.md)) does the same for side menus, once a day. It builds each site from its source and opens its menu with made-up answers and no network: signed out and in, with no project and with twelve, wide, folded and on a phone. Its lines go on the same list. The job that builds a site runs that site's code, so it has no token. On this computer: `node scripts/menu-watch.mjs look --work <folder with clones> --only platform --out <folder>`; the pictures are in the folder.
+
 ## A new site: the fixer has to be allowed to open it
 
 The cloud fixer opens only the hosts in the network setting of its environment on claude.ai, which only the owner changes. `lib/fixer-sites.mjs` holds a copy (`REACH`) and the sites left out, each with its reason (`LEFT_OUT`). The `Site watch` compares every live site with both and raises "GEL loop: the fixer cannot open a live site" ([ADR 0077](docs/adr/0077-every-live-site-is-one-the-fixer-may-open-or-has-a-reason.md)).

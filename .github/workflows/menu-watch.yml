@@ -1,0 +1,106 @@
+# Builds every site with a side menu and opens the menu in Chrome, in each of its states, with made-up answers (scripts/menu-watch.mjs).
+# Publishes the faults as menu-watch.json on the `menu-watch` branch. The hourly "Red default branches" job adds them to its list, so the
+# cloud fixers open the fix in the right repository. Reasons in docs/adr/0097 and 0099.
+# The look job runs the sites' own code and has no token. The publish job has the token and runs only GEL's code.
+# Kill switch: set the repository variable GEL_PAUSE to 1.
+name: Menu watch
+on:
+  schedule:
+    - cron: "50 4 * * *"
+  workflow_dispatch:
+    inputs:
+      dry_run:
+        description: Report only, publish nothing
+        type: boolean
+        default: false
+permissions:
+  contents: read
+concurrency:
+  group: menu-watch
+  cancel-in-progress: false
+jobs:
+  look:
+    if: vars.GEL_PAUSE != '1'
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    permissions:
+      contents: read
+    strategy:
+      fail-fast: false
+      matrix: # the sites of lib/menu-watch.mjs; tests/menu-watch.test.mjs compares the two lists
+        repo: [platform, business, ship, trends, partners, search, grow, host, fleet, flisk-inference]
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          repository: flisk-sh/${{ matrix.repo }}
+          path: work/${{ matrix.repo }}
+          persist-credentials: false
+      # the pictures of the rows, and the script that draws the menu of a cabinet
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          repository: flisk-sh/flisk.si
+          path: assets
+          persist-credentials: false
+      - uses: oven-sh/setup-bun@0c5077e51419868618aeaa5fe8019c62421857d6 # v2.2.0
+      - name: Open the menu in every state
+        env:
+          REPO: ${{ matrix.repo }}
+        run: |
+          curl --proto =https -fsS --max-time 30 -o bar.js https://flisk.si/assets/bar.js || : > bar.js
+          node scripts/menu-watch.mjs look --work work --only "$REPO" --out out --assets assets --bar bar.js
+          mkdir -p result pictures
+          mv "out/$REPO.json" result/
+          mv out/*.jpg pictures/ 2>/dev/null || true
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: menu-watch-${{ matrix.repo }}
+          path: result
+          if-no-files-found: error
+          retention-days: 3
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        if: always()
+        with:
+          name: pictures-${{ matrix.repo }}
+          path: pictures
+          if-no-files-found: ignore
+          retention-days: 7
+  publish:
+    # a site that could not be built does not hold back the others; the run is red either way
+    needs: look
+    if: ${{ !cancelled() && vars.GEL_PAUSE != '1' }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    permissions:
+      contents: write # the menu-watch branch
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8
+        with:
+          pattern: menu-watch-*
+          path: ${{ runner.temp }}/menus
+          merge-multiple: true
+      - name: Put the results together
+        env:
+          GH_TOKEN: ${{ github.token }}
+          REPO: ${{ github.repository }}
+        run: |
+          gh api "repos/$REPO/contents/menu-watch.json?ref=menu-watch" -H "Accept: application/vnd.github.raw" > previous.json 2>/dev/null || true
+          node scripts/menu-watch.mjs join "$RUNNER_TEMP/menus" --previous previous.json > menu-watch.json
+          { echo '```json'; cat menu-watch.json; echo '```'; } >> "$GITHUB_STEP_SUMMARY"
+      - name: Publish on the menu-watch branch
+        if: ${{ !inputs.dry_run }}
+        env:
+          GH_TOKEN: ${{ github.token }}
+          REPO: ${{ github.repository }}
+        run: |
+          set -euo pipefail
+          if ! gh api "repos/$REPO/git/ref/heads/menu-watch" >/dev/null 2>&1; then
+            gh api "repos/$REPO/git/refs" -f ref=refs/heads/menu-watch -f sha="$GITHUB_SHA" >/dev/null
+          fi
+          cur=$(gh api "repos/$REPO/contents?ref=menu-watch" --jq '.[] | select(.name == "menu-watch.json") | .sha')
+          gh api -X PUT "repos/$REPO/contents/menu-watch.json" -f message="chore: side menus" -f content="$(base64 -w0 menu-watch.json)" -f branch=menu-watch ${cur:+-f sha="$cur"} >/dev/null
