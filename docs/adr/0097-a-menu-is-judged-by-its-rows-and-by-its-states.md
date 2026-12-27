@@ -1,6 +1,6 @@
 # 0097. The side menu of a site is judged by its rows and by its states
 
-Date: 2026-12-27. Status: proposed. Nothing here is built. Builds on [ADR 0026](0026-gel-opens-every-live-site-in-a-browser.md), [0030](0030-every-flisk-page-carries-the-shared-header.md) and [0082](0082-guards-are-split-into-core-and-house.md).
+Date: 2026-12-27. Status: accepted by the owner on 2026-12-27, with the recommended [choices](#choices): build steps 1 to 5. Builds on [ADR 0026](0026-gel-opens-every-live-site-in-a-browser.md), [0030](0030-every-flisk-page-carries-the-shared-header.md) and [0082](0082-guards-are-split-into-core-and-house.md).
 
 ## Context
 
