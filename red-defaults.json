@@ -1,5 +1,5 @@
 {
-  "at": "2026-12-27T13:26:52.533Z",
+  "at": "2026-12-27T14:05:19.786Z",
   "red": [
     {
       "repo": "flisk-sh/voto",
@@ -477,7 +477,9 @@
       "since": "2026-12-24T19:24:09.746Z",
       "failing": [
         "Trace group 372eff09504b392c: translate /api/translate error, 2 events, first 2026-12-26T18:47Z, last 2026-12-26T18:47Z, commit unknown. The error text is in flisk-sh/.github-private, branch trace-notes, trace-notes.json; do not copy it into a public place."
-      ]
+      ],
+      "fixedAt": "2026-12-27T14:05:19.786Z",
+      "pr": "https://github.com/flisk-sh/translate/pull/62"
     },
     "flisk-sh/ship": {
       "since": "2026-12-26T01:28:40.291Z",
