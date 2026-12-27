@@ -1,5 +1,5 @@
 {
-  "at": "2026-12-27T05:56:06.627Z",
+  "at": "2026-12-27T07:01:52.895Z",
   "repos": [
     {
       "repo": "flisk-sh/chat",
@@ -2336,74 +2336,6 @@
       ]
     },
     {
-      "repo": "flisk-sh/grow",
-      "branch": "main",
-      "open": 10,
-      "taken": 0,
-      "hunts": [],
-      "queue": [
-        {
-          "number": 24,
-          "title": "chore(repo): automatically delete head branches is off, so merged branches pile up",
-          "labels": [
-            "documentation",
-            "enhancement",
-            "good first issue",
-            "help wanted",
-            "json-output",
-            "cli",
-            "starters",
-            "developer-experience",
-            "tests",
-            "chore",
-            "area: runtime",
-            "difficulty: easy",
-            "priority: P3",
-            "hygiene",
-            "automation",
-            "agents",
-            "consistency",
-            "dependencies"
-          ],
-          "priority": 3,
-          "author": "odykyi",
-          "created": "2026-11-15"
-        },
-        {
-          "number": 200,
-          "title": "Real session revocation: drop legacy cookies and add a server-side valid-after",
-          "labels": [],
-          "priority": 5,
-          "author": "odykyi",
-          "created": "2026-12-06"
-        },
-        {
-          "number": 201,
-          "title": "Decide and add an Origin check on cookie-authenticated POST /api/sites",
-          "labels": [],
-          "priority": 5,
-          "author": "odykyi",
-          "created": "2026-12-06"
-        },
-        {
-          "number": 202,
-          "title": "Audit the animated URL field for a visible keyboard focus ring",
-          "labels": [],
-          "priority": 5,
-          "author": "odykyi",
-          "created": "2026-12-06"
-        },
-        {
-          "number": 203,
-          "title": "Repo health: add a licence, private vulnerability reporting, and the gel CLI",
-          "labels": [],
-          "priority": 5,
-          "author": "odykyi",
-          "created": "2026-12-06"
-        }
-      ]
-    },
-    {
       "repo": "flisk-sh/releases",
       "branch": "main",
       "open": 6,
@@ -2541,64 +2473,40 @@
       ]
     },
     {
-      "repo": "flisk-sh/flisk-inference",
+      "repo": "flisk-sh/grow",
       "branch": "main",
-      "open": 7,
+      "open": 9,
       "taken": 0,
       "hunts": [],
       "queue": [
         {
-          "number": 46,
-          "title": "chore(repo): automatically delete head branches is off, so merged branches pile up",
-          "labels": [
-            "documentation",
-            "enhancement",
-            "good first issue",
-            "help wanted",
-            "developer-experience",
-            "difficulty: easy",
-            "priority: P3",
-            "tests",
-            "chore",
-            "json-output",
-            "cli",
-            "starters",
-            "area: runtime",
-            "hygiene",
-            "automation",
-            "agents",
-            "consistency",
-            "dependencies"
-          ],
-          "priority": 3,
-          "author": "odykyi",
-          "created": "2026-11-15"
-        },
-        {
-          "number": 132,
-          "title": "Add OmniRoute as an upstream provider",
+          "number": 200,
+          "title": "Real session revocation: drop legacy cookies and add a server-side valid-after",
           "labels": [],
-          "priority": 5,
-          "author": "odykyi",
-          "created": "2026-12-02"
-        },
-        {
-          "number": 151,
-          "title": "test: verify the five Workers AI features against the live binding",
-          "labels": [
-            "documentation",
-            "enhancement"
-          ],
           "priority": 5,
           "author": "odykyi",
           "created": "2026-12-06"
         },
         {
-          "number": 152,
-          "title": "decide: Workers AI caps and budget for the new features",
-          "labels": [
-            "chore"
-          ],
+          "number": 201,
+          "title": "Decide and add an Origin check on cookie-authenticated POST /api/sites",
+          "labels": [],
+          "priority": 5,
+          "author": "odykyi",
+          "created": "2026-12-06"
+        },
+        {
+          "number": 202,
+          "title": "Audit the animated URL field for a visible keyboard focus ring",
+          "labels": [],
+          "priority": 5,
+          "author": "odykyi",
+          "created": "2026-12-06"
+        },
+        {
+          "number": 203,
+          "title": "Repo health: add a licence, private vulnerability reporting, and the gel CLI",
+          "labels": [],
           "priority": 5,
           "author": "odykyi",
           "created": "2026-12-06"
@@ -2827,6 +2735,44 @@
       ]
     },
     {
+      "repo": "flisk-sh/flisk-inference",
+      "branch": "main",
+      "open": 6,
+      "taken": 0,
+      "hunts": [],
+      "queue": [
+        {
+          "number": 132,
+          "title": "Add OmniRoute as an upstream provider",
+          "labels": [],
+          "priority": 5,
+          "author": "odykyi",
+          "created": "2026-12-02"
+        },
+        {
+          "number": 151,
+          "title": "test: verify the five Workers AI features against the live binding",
+          "labels": [
+            "documentation",
+            "enhancement"
+          ],
+          "priority": 5,
+          "author": "odykyi",
+          "created": "2026-12-06"
+        },
+        {
+          "number": 152,
+          "title": "decide: Workers AI caps and budget for the new features",
+          "labels": [
+            "chore"
+          ],
+          "priority": 5,
+          "author": "odykyi",
+          "created": "2026-12-06"
+        }
+      ]
+    },
+    {
       "repo": "flisk-sh/connectors",
       "branch": "main",
       "open": 3,
@@ -2944,113 +2890,6 @@
           "priority": 5,
           "author": "kburym",
           "created": "2026-10-11"
-        }
-      ]
-    },
-    {
-      "repo": "flisk-sh/analytics",
-      "branch": "main",
-      "open": 3,
-      "taken": 0,
-      "hunts": [],
-      "queue": [
-        {
-          "number": 20,
-          "title": "chore(repo): automatically delete head branches is off, so merged branches pile up",
-          "labels": [
-            "documentation",
-            "enhancement",
-            "good first issue",
-            "help wanted",
-            "json-output",
-            "cli",
-            "starters",
-            "developer-experience",
-            "tests",
-            "chore",
-            "area: runtime",
-            "difficulty: easy",
-            "priority: P3",
-            "hygiene",
-            "automation",
-            "agents",
-            "consistency",
-            "dependencies"
-          ],
-          "priority": 3,
-          "author": "odykyi",
-          "created": "2026-11-15"
-        },
-        {
-          "number": 125,
-          "title": "Governance: make risk-history enforceable, add CODEOWNERS, track north-star",
-          "labels": [],
-          "priority": 5,
-          "author": "odykyi",
-          "created": "2026-12-06"
-        }
-      ]
-    },
-    {
-      "repo": "flisk-sh/learn",
-      "branch": "main",
-      "open": 3,
-      "taken": 0,
-      "hunts": [],
-      "queue": [
-        {
-          "number": 22,
-          "title": "chore(repo): automatically delete head branches is off, so merged branches pile up",
-          "labels": [
-            "documentation",
-            "enhancement",
-            "good first issue",
-            "help wanted",
-            "json-output",
-            "cli",
-            "starters",
-            "developer-experience",
-            "tests",
-            "chore",
-            "area: runtime",
-            "difficulty: easy",
-            "priority: P3",
-            "hygiene",
-            "automation",
-            "agents",
-            "consistency",
-            "dependencies"
-          ],
-          "priority": 3,
-          "author": "odykyi",
-          "created": "2026-11-15"
-        },
-        {
-          "number": 31,
-          "title": "feat(theme): learn.flisk.si has no dark mode, unlike the other flisk.si sites",
-          "labels": [
-            "documentation",
-            "enhancement",
-            "good first issue",
-            "help wanted",
-            "json-output",
-            "cli",
-            "starters",
-            "developer-experience",
-            "tests",
-            "chore",
-            "area: runtime",
-            "difficulty: easy",
-            "priority: P3",
-            "hygiene",
-            "automation",
-            "agents",
-            "consistency",
-            "dependencies"
-          ],
-          "priority": 3,
-          "author": "odykyi",
-          "created": "2026-11-15"
         }
       ]
     },
@@ -3444,42 +3283,6 @@
       ]
     },
     {
-      "repo": "flisk-sh/readme-score",
-      "branch": "main",
-      "open": 2,
-      "taken": 0,
-      "hunts": [],
-      "queue": [
-        {
-          "number": 48,
-          "title": "chore(repo): automatically delete head branches is off, so merged branches pile up",
-          "labels": [
-            "documentation",
-            "enhancement",
-            "good first issue",
-            "help wanted",
-            "dependencies",
-            "difficulty: easy",
-            "priority: P3",
-            "json-output",
-            "cli",
-            "starters",
-            "developer-experience",
-            "tests",
-            "chore",
-            "area: runtime",
-            "hygiene",
-            "automation",
-            "agents",
-            "consistency"
-          ],
-          "priority": 3,
-          "author": "odykyi",
-          "created": "2026-11-15"
-        }
-      ]
-    },
-    {
       "repo": "flisk-sh/flisk-export",
       "branch": "main",
       "open": 2,
@@ -3580,6 +3383,59 @@
         {
           "number": 33,
           "title": "chore(repo): flisk-sh/flisk.si has no GitHub topics, so it cannot be found in search",
+          "labels": [
+            "documentation",
+            "enhancement",
+            "good first issue",
+            "help wanted",
+            "json-output",
+            "cli",
+            "starters",
+            "developer-experience",
+            "tests",
+            "chore",
+            "area: runtime",
+            "difficulty: easy",
+            "priority: P3",
+            "hygiene",
+            "automation",
+            "agents",
+            "consistency",
+            "dependencies"
+          ],
+          "priority": 3,
+          "author": "odykyi",
+          "created": "2026-11-15"
+        }
+      ]
+    },
+    {
+      "repo": "flisk-sh/analytics",
+      "branch": "main",
+      "open": 2,
+      "taken": 0,
+      "hunts": [],
+      "queue": [
+        {
+          "number": 125,
+          "title": "Governance: make risk-history enforceable, add CODEOWNERS, track north-star",
+          "labels": [],
+          "priority": 5,
+          "author": "odykyi",
+          "created": "2026-12-06"
+        }
+      ]
+    },
+    {
+      "repo": "flisk-sh/learn",
+      "branch": "main",
+      "open": 2,
+      "taken": 0,
+      "hunts": [],
+      "queue": [
+        {
+          "number": 31,
+          "title": "feat(theme): learn.flisk.si has no dark mode, unlike the other flisk.si sites",
           "labels": [
             "documentation",
             "enhancement",
