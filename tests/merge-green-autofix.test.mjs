@@ -37,7 +37,7 @@ test("a Worker logs pull request merges, with only wrangler configs in it (ADR 0
 });
 
 test("what a person decides stays with a person", () => {
-  for (const n of Object.keys(FIXERS).filter((n) => !FIXERS[n].autoMerge)) assert.equal(ask({ headRefName: `gel/fix-${n}` }).why, "not an agent branch", n);
+  for (const n of Object.keys(FIXERS).filter((n) => !FIXERS[n].autoMerge)) assert.equal(ask({ headRefName: `gel/fix-${n}` }).why, "a person merges this kind of fix", n);
   assert.match(ask({ body: `x\n\n${PERSON} it did not build` }).why, /hands it to a person/);
   assert.equal(ask({ labels: [{ name: "hold" }] }).verdict, "skip");
   assert.equal(ask({ reviewDecision: "CHANGES_REQUESTED" }).verdict, "skip");
