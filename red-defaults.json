@@ -1,28 +1,30 @@
 {
-  "at": "2026-12-27T22:26:50.412Z",
+  "at": "2026-12-27T23:22:17.364Z",
   "red": [
+    {
+      "repo": "flisk-sh/pages",
+      "branch": "main",
+      "private": false,
+      "failing": [
+        "Live site https://publish.flisk.si/: sends visitors to https://pages.flisk.si with 302, a temporary redirect: answer 301 or 308"
+      ]
+    },
     {
       "repo": "flisk-sh/cogito",
       "branch": "main",
       "private": false,
       "failing": [
-        "deploy / Deploy"
+        "deploy / Deploy",
+        "Live site https://cogito.flisk.si/: does not open: Chrome could not open https://cogito.flisk.si/: net::ERR_NAME_NOT_RESOLVED"
       ]
     },
     {
-      "repo": "flisk-sh/code",
+      "repo": "flisk-sh/partners",
       "branch": "main",
       "private": false,
       "failing": [
-        "SonarCloud Code Analysis"
-      ]
-    },
-    {
-      "repo": "flisk-sh/compose-index",
-      "branch": "main",
-      "private": false,
-      "failing": [
-        "deploy / Deploy"
+        "Live site https://partners.flisk.si/: needs a new sitemap.xml, and GEL cannot place it by rule (the wrangler file at the root serves partners.flisk.si, ads.flisk.si): serve /sitemap.xml with the pages that answer 200 and may be indexed, and name it in robots.txt",
+        "Live site https://ads.flisk.si/: sends visitors to https://partners.flisk.si with 302, a temporary redirect: answer 301 or 308"
       ]
     },
     {
@@ -113,12 +115,10 @@
       "pr": "https://github.com/flisk-sh/flisk-template-launch/pull/30"
     },
     "flisk-sh/pages": {
-      "since": "2026-12-26T11:30:50.145Z",
+      "since": "2026-12-27T23:22:17.364Z",
       "failing": [
-        "Build and deploy (cancelled)"
-      ],
-      "fixedAt": "2026-12-26T13:29:32.474Z",
-      "pr": "https://github.com/flisk-sh/pages/pull/419"
+        "Live site https://publish.flisk.si/: sends visitors to https://pages.flisk.si with 302, a temporary redirect: answer 301 or 308"
+      ]
     },
     "flisk-sh/flisk-marketplaces": {
       "since": "2026-12-20T22:15:43.582Z",
@@ -187,7 +187,8 @@
     "flisk-sh/cogito": {
       "since": "2026-12-27T22:26:50.412Z",
       "failing": [
-        "deploy / Deploy"
+        "deploy / Deploy",
+        "Live site https://cogito.flisk.si/: does not open: Chrome could not open https://cogito.flisk.si/: net::ERR_NAME_NOT_RESOLVED"
       ]
     },
     "flisk-sh/connectors": {
@@ -210,7 +211,8 @@
     "flisk-sh/code": {
       "since": "2026-12-27T15:33:03.742Z",
       "failing": [
-        "SonarCloud Code Analysis"
+        "SonarCloud Code Analysis",
+        "Live site https://getcode.flisk.si/: sends visitors to https://code.flisk.si with 302, a temporary redirect: answer 301 or 308"
       ]
     },
     "flisk-sh/fleet": {
@@ -661,6 +663,15 @@
       "since": "2026-12-27T19:14:31.303Z",
       "failing": [
         "deploy / Deploy"
+      ],
+      "fixedAt": "2026-12-27T23:22:17.364Z",
+      "pr": "https://github.com/flisk-sh/compose-index/pull/2"
+    },
+    "flisk-sh/partners": {
+      "since": "2026-12-27T23:22:17.364Z",
+      "failing": [
+        "Live site https://partners.flisk.si/: needs a new sitemap.xml, and GEL cannot place it by rule (the wrangler file at the root serves partners.flisk.si, ads.flisk.si): serve /sitemap.xml with the pages that answer 200 and may be indexed, and name it in robots.txt",
+        "Live site https://ads.flisk.si/: sends visitors to https://partners.flisk.si with 302, a temporary redirect: answer 301 or 308"
       ]
     }
   }
