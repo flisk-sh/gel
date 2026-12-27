@@ -24,4 +24,4 @@ A house in `house/<name>/` is code that comes with GEL. Somebody else needs rule
 ## Consequences
 
 - An organisation with many repositories copies the file into each.
-- Core has 90 of its 100 checks.
+- Core has 91 of its 100 checks.
