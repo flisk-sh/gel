@@ -2,6 +2,7 @@
 // Every count comes from site/fix-score.json, a snapshot of fix-report.json (branch `fix-report`) without its history. The text under
 // "What went wrong" is about that snapshot: read it again when you take a newer one.
 import { GROUPS } from "./guards-data.mjs";
+import { BASE_CSS, HEAD, esc, header } from "./style.mjs";
 
 const FEW = 5; // fewer finished fixes than this say little about a rule
 const about = Object.fromEntries(GROUPS.flatMap((g) => g[3]).map(([name, , what]) => [name, what]));
@@ -22,7 +23,6 @@ export function scorePage(report) {
   const perfect = judged.filter((r) => r.right === r.done).length;
   const day = new Date(report.at).toLocaleDateString("en-GB", { day: "numeric", month: "long", year: "numeric", timeZone: "UTC" });
 
-  const esc = (s) => String(s).replace(/[&<>"]/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" })[c]);
   const n = (x, one, many = `${one}s`) => `${x} ${x === 1 ? one : many}`;
   const why = (r) => [r.reworked && `${r.reworked} reworked`, r.closed && `${r.closed} closed`, r.undone && `${r.undone} undone`].filter(Boolean).join(", ") || "no misses";
   const row = (r) => `<li><div class="rule"><code>${r.name}</code><span>${esc(r.what)}</span></div>
@@ -48,48 +48,42 @@ export function scorePage(report) {
 <meta property="og:description" content="${right} of ${done} finished fixes, all in Flisk's own repositories. Every rule is listed, weakest first.">
 <meta property="og:image" content="https://gel.flisk.si/og.png">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="theme-color" content="#000000">
-<link rel="icon" href="/icon.svg" type="image/svg+xml">
-<link rel="icon" href="/favicon.ico" sizes="48x48">
-<link rel="apple-touch-icon" href="/apple-touch-icon.png">
-<link rel="stylesheet" href="https://flisk.si/assets/fonts/flisk-sans.css?v=1">
-<style>
-:root{--bg:#000;--card:#0a0a0b;--ink:#fff;--soft:#d6d3cc;--muted:#a19d97;--line:rgba(255,255,255,.14);--pink:#ff9fd8;--violet:#b49cff;--cyan:#7fe3f5;color-scheme:dark}
-*{box-sizing:border-box;min-width:0}
-body{margin:0;background:var(--bg);color:var(--ink);font:400 16px/1.6 "Flisk Sans",system-ui,-apple-system,"Segoe UI",sans-serif;-webkit-font-smoothing:antialiased;overflow-x:clip}
-a{color:inherit;text-underline-offset:3px}a:focus-visible{outline:2px solid var(--violet);outline-offset:3px}
-code{font-family:ui-monospace,"SF Mono",Menlo,monospace;overflow-wrap:anywhere}
-.wrap{max-width:1120px;margin:0 auto;padding:0 max(16px,3vw)}
+${HEAD}
+<style>${BASE_CSS}
+*{min-width:0}
+.wrap{max-width:1264px;margin:0 auto;padding:0 var(--pad)}
 header{padding:clamp(36px,6vw,76px) 0 clamp(32px,5vw,56px)}
-.top{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(28px,5vw,64px);align-items:center}
-h1{font-size:clamp(34px,5vw,54px);font-weight:500;line-height:1.06;letter-spacing:-.016em;margin:0 0 20px;text-wrap:balance}
-h2{font-size:clamp(26px,3.4vw,38px);font-weight:500;line-height:1.12;letter-spacing:-.016em;margin:0 0 12px;text-wrap:balance}
+.first{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(28px,5vw,64px);align-items:center}
+h1{font-size:clamp(40px,5.4vw,68px);font-weight:400;line-height:1.02;letter-spacing:-.045em;margin:0 0 20px;text-wrap:balance}
+h2{font-size:clamp(26px,3.4vw,38px);font-weight:400;line-height:1.08;letter-spacing:-.035em;margin:0 0 12px;text-wrap:balance}
 h3{font-size:18px;font-weight:500;margin:0 0 6px}
-p{max-width:64ch;margin:0 0 14px;color:var(--soft)}.lead{font-size:18px}
+p{max-width:64ch;margin:0 0 14px;color:var(--dim)}.lead{font-size:18px}
 .field{display:grid;grid-template-columns:repeat(auto-fill,minmax(13px,1fr));gap:5px}
-.field i{aspect-ratio:1;border-radius:50%;background:rgba(200,205,255,.2)}
-i.w{background:var(--violet)!important}i.c{background:var(--pink)!important}i.u{background:var(--cyan)!important}
-figure{margin:0}figcaption{display:grid;gap:4px;margin-top:18px;font-size:14px;color:var(--soft)}
-figcaption i{display:inline-block;width:11px;height:11px;border-radius:50%;margin-right:9px;background:rgba(200,205,255,.35)}
+.field i{aspect-ratio:1;border-radius:50%;background:light-dark(#d3d1c8,#454a40)}
+i.w{background:light-dark(#7a4fd8,#b49cff)!important}i.c{background:var(--red)!important}i.u{background:light-dark(#d98a2b,#f0b35c)!important}
+figure{margin:0}figcaption{display:grid;gap:4px;margin-top:18px;font-size:14px;color:var(--dim)}
+figcaption i{display:inline-block;width:11px;height:11px;border-radius:50%;margin-right:9px;background:light-dark(#d3d1c8,#454a40)}
 section{padding:clamp(36px,5vw,64px) 0;border-top:1px solid var(--line)}
 ul{list-style:none;margin:28px 0 0;padding:0}
 li{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(0,1fr) 64px 150px;gap:4px 24px;align-items:center;padding:13px 0;border-top:1px solid var(--line)}
-.rule code{font-size:15px}.rule span{display:block;color:var(--muted);font-size:14px;line-height:1.45}
-.track{height:10px;border-radius:5px;background:rgba(255,159,216,.42);overflow:hidden}.track i{display:block;height:100%;background:#cfd2f5}
-li b{font-size:22px;font-weight:500;text-align:right;font-variant-numeric:tabular-nums}.short{color:var(--pink)}
-.n{font-size:14px;font-variant-numeric:tabular-nums}.n span{display:block;color:var(--muted)}
+.rule code{font-size:15px}.rule span{display:block;color:var(--dim);font-size:14px;line-height:1.45}
+.track{height:10px;border-radius:5px;background:light-dark(#f0c3d1,#6d3247);overflow:hidden}.track i{display:block;height:100%;background:var(--acc)}
+li b{font-size:22px;font-weight:500;text-align:right;font-variant-numeric:tabular-nums}.short{color:var(--red)}
+.n{font-size:14px;font-variant-numeric:tabular-nums}.n span{display:block;color:var(--dim)}
 .two{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:28px clamp(28px,5vw,64px);margin-top:24px}.two p{margin:0}
-.after{margin:22px 0 0;font-size:15px;color:var(--muted)}
-footer{border-top:1px solid var(--line);padding:24px 0 44px;font-size:14px;color:var(--muted)}
-@media(max-width:760px){.top,.two{grid-template-columns:minmax(0,1fr)}
+.after{margin:22px 0 0;font-size:15px;color:var(--dim)}
+@media(max-width:760px){.first,.two{grid-template-columns:minmax(0,1fr)}
  li{grid-template-columns:minmax(0,1fr) auto;gap:8px 16px}.rule{grid-column:1/-1}.track{grid-column:1/-1}li b{grid-column:2;grid-row:3}.n{grid-row:3}}
 </style>
 <script defer data-domain="gel.flisk.si" src="https://flisk.sh/a.js"></script>
+<script src="https://flisk.si/assets/bar.js" data-product="GEL" data-icon="gel" data-accent="#0fb58a" data-siblings="Cilytics,Ranker" data-text="How often GEL's fixes are right the first time." defer></script>
+<script src="https://flisk.si/assets/footer.js" defer></script>
 </head>
 <body>
-<script src="https://flisk.si/assets/bar.js" data-product="GEL" data-icon="gel" data-accent="#b49cff" data-siblings="Cilytics,Ranker" data-text="How often GEL's fixes are right the first time." defer></script>
-<main>
-<header><div class="wrap top">
+<a class="skip" href="#main">Skip to content</a>
+${header("/score/")}
+<main id="main" tabindex="-1">
+<header><div class="wrap first">
  <div>
   <h1>GEL gets ${pct(right, done)}% of its fixes right the first time.</h1>
   <p class="lead">GEL finds problems in a repository and opens a pull request that fixes them. In the ${report.days} days to ${day}, ${done} of those fixes were finished. ${right} were right as GEL opened them and ${done - right} were not.</p>
@@ -128,11 +122,10 @@ footer{border-top:1px solid var(--line);padding:24px 0 44px;font-size:14px;color
   <div><h3>Right the first time</h3><p>The fix merged, no reviewer asked for a change, nobody but GEL added a commit, and GEL did not have to build it again. Many fixes merge by themselves once the checks pass, so this does not mean that a person reviewed each one.</p></div>
   <div><h3>Where it is too strict</h3><p>GEL sometimes builds a fix again only because the main branch moved, or closes one because the problem was already gone. Both count as misses here.</p></div>
   <div><h3>What is left out</h3><p>${n(open, "fix", "fixes")} still open when we counted, and GEL's routine upkeep, such as moving its own version forward. A mistake that somebody repaired later in a separate pull request does not show up either.</p></div>
-  <div><h3>Check it yourself</h3><p>The numbers come from GEL's <a href="https://github.com/flisk-sh/gel/blob/fix-report/fix-report.md">public fix report</a>. The report is rewritten during the day, so it can be newer than this page.</p></div>
+  <div><h3>Check it yourself</h3><p>The numbers come from GEL's <a href="https://github.com/flisk-sh/gel/blob/fix-report/fix-report.md">public fix report</a>. The report is rewritten during the day, so it can be newer than this page, which was counted on ${day}.</p></div>
  </div>
 </div></section>
 </main>
-<footer><div class="wrap">Counted on ${day}. <a href="/">GEL</a> &middot; <a href="https://github.com/flisk-sh/gel">GitHub</a> &middot; <a href="https://flisk.si/privacy/">Privacy</a> &middot; <a href="https://flisk.si/terms/">Terms</a></div></footer>
 </body>
 </html>
 `;
