@@ -35,7 +35,7 @@ export function hitsFor(file, text, list) {
 export function customHosts(file, text) {
   let routes;
   if (file.endsWith(".toml")) {
-    const top = text.replace(/^\s*#.*$/gm, "").split(/^\s*\[\[?\s*env\./m)[0];
+    const top = text.replace(/^[ \t]*#.*$/gm, "").split(/^[ \t]*\[\[?[ \t]*env\./m)[0];
     const blocks = [...(top.match(/\{[^{}]*\}/g) ?? []), ...top.split(/^[ \t]*(?=\[)/m).filter((s) => /^\[\[\s*routes\s*\]\]/.test(s))];
     routes = blocks.filter((b) => /\bcustom_domain\s*=\s*true\b/.test(b)).map((b) => /\bpattern\s*=\s*["']([^"']+)["']/.exec(b)?.[1]);
   } else {
