@@ -130,7 +130,7 @@ ${sprite}
 <div class="duo"><div><h3>What they said</h3><div class="field" role="img" aria-label="${C.withChecks} dots, one for each pull request. ${C.flagged} are coloured because a check was red, and ${C.flaggedMerged} of those were merged.">${dots}</div>
 <p class="key"><span><i></i>checks agreed</span><span><i class="r"></i>a check was red</span><span><i class="m"></i>red, and merged</span></p></div><span class="arrow" aria-hidden="true">→</span>
 <div><h3>What their checks said</h3><div class="paper"><p class="cap">done-without-green</p>${receipt.map(([k, v], i) => `<div class="r" style="--i:${i}">${k}<span>${v}</span></div>`).join("")}<div class="sum"><span class="cap">Said green, was red</span><b>${share}%</b></div></div></div></div>
-<p class="note">Public pull requests from ${esc(C.window.replace("..", " to "))} whose text says “all tests pass”, “all checks pass” or “ready to merge”. GEL cannot see which checks are required, so a red optional one counts too.</p>
+<p class="note">Public pull requests from ${esc(C.window.replaceAll("..", " to "))} whose text says “all tests pass”, “all checks pass” or “ready to merge”. GEL cannot see which checks are required, so a red optional one counts too.</p>
 <div class="open"><h3>Try it on a folder you have</h3><div class="term"><i>$</i> ${CODES[2][1].replace("--root .", "<span>--root .<u></u></span>")}</div><p class="note">Needs Node 20 or newer. It reads your files and changes nothing.</p></div></div></section>
 
 <section class="alt"><div class="wrap"><h2 id="bench">${S.repos} public repos. <em>One planted defect at a time.</em></h2>
