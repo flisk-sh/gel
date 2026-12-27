@@ -135,6 +135,6 @@ const asSeconds = (l) => (/^- `[^`]+`: kept for /.test(l) ? l.replace(/\b(\d+) (
 /** True when the two pages say the same things, whatever the order, the date or the wording of a lifetime. Without `contact`, the contact section is not compared. */
 export function saysTheSame(had, next, { contact = true } = {}) {
   const facts = (page) => sections(page).filter((s) => contact || s.title !== "## Contact")
-    .flatMap((s) => s.blocks.flat().filter((l) => !isComment(l) && !FRAME.some((f) => f.test(l))).map((l) => `${s.title}\n${asSeconds(l)}`)).sort().join("\n");
+    .flatMap((s) => s.blocks.flat().filter((l) => !isComment(l) && !FRAME.some((f) => f.test(l))).map((l) => `${s.title}\n${asSeconds(l)}`)).sort((a, b) => a.localeCompare(b, "en")).join("\n");
   return facts(had) === facts(next);
 }
