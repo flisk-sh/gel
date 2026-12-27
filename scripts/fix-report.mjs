@@ -12,7 +12,7 @@ import { addDay, daysAgo, findingsNow, markdown, rows } from "../lib/fix-report.
 const { opt, gh, firstLine, org } = orgGh(process.argv.slice(2), () => Infinity);
 const days = Number(opt("days") ?? 30), at = new Date().toISOString(), day = at.slice(0, 10);
 const since = new Date(Date.parse(at) - days * 86_400_000).toISOString().slice(0, 10);
-const query = (fields, size) => `query($q:String!,$endCursor:String){search(query:$q,type:ISSUE,first:${size},after:$endCursor){issueCount pageInfo{hasNextPage endCursor} nodes{... on PullRequest{title state headRefName repository{nameWithOwner} ${fields}}}}}`;
+const query = (fields, size) => `query($q:String!,$endCursor:String){search(query:$q,type:ISSUE,first:${size},after:$endCursor){issueCount pageInfo{hasNextPage endCursor} nodes{... on PullRequest{number title state headRefName repository{nameWithOwner} ${fields}}}}}`;
 // GitHub's search stops at 1,000 results: a longer window has to say so instead of counting short
 const search = (q, fields = "", size = 100) => {
   const pages = gh("api", "graphql", "--paginate", "-f", `query=${query(fields, size)}`, "-f", `q=${q}`, "--jq", ".data.search | {n: .issueCount, prs: .nodes} | @json").trim().split("\n").filter(Boolean).map((l) => JSON.parse(l));

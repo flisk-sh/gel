@@ -13,6 +13,7 @@ rebuilt files, sorted imports or changed tests. The report counted those like a 
 - A finished fix is **right the first time** when it merged, no reviewer asked for a change, nobody but GEL added a commit, and GEL did
   not have to build it again. `reworkOf` in `lib/first-try.mjs` is the one place that says so.
 - `fix-report.md` gives that share for all fixers together and for each one. Closed ones count against it; open ones are left out.
+- A fix that was undone later is not right either. A revert is found by GitHub's title or by the number it names, `revert: ... (#303)`.
 - A merge of the default branch into the pull request is not a correction.
 
 ## Alternatives

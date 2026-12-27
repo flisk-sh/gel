@@ -1,6 +1,6 @@
 import { test } from "node:test";
 import assert from "node:assert/strict";
-import { addDay, daysAgo, findingsNow, markdown, rows, KEEP_DAYS } from "../lib/fix-report.mjs";
+import { addDay, daysAgo, findingsNow, markdown, rows, undoneBy, KEEP_DAYS } from "../lib/fix-report.mjs";
 import { changeRows } from "../lib/status.mjs";
 import { CHANGES } from "../lib/jobs.mjs";
 
@@ -14,8 +14,19 @@ test("counts each fixer's pull requests by how they ended", () => {
     reverts: [{ repo: "o/b", title: 'Revert "ci: limit"' }, { repo: "o/c", title: 'Revert "ci: limit"' }],
     stuck: ["GEL autofix stuck: workflow-timeouts in o/z"],
   });
-  assert.deepEqual(a, { fixer: "workflow-timeouts", repos: 2, findings: 5, change: -4, proposed: 4, merged: 2, firstTry: 2, open: 1, turnedDown: 1, reverted: 1, stuck: 1 });
+  assert.deepEqual(a, { fixer: "workflow-timeouts", repos: 2, findings: 5, change: -4, proposed: 4, merged: 2, firstTry: 1, open: 1, turnedDown: 1, reverted: 1, stuck: 1 });
   assert.equal(b.change, null, "no earlier number is not zero change");
+});
+
+test("a revert written by hand is found by the number it names, in its own repository only", () => {
+  const fix = { ...pr("html-sanitization", "MERGED", "fix(security): 8 fixes (GEL)", "o/a"), number: 303 };
+  const by = (title, repo = "o/a") => undoneBy(fix, [{ repo, title }]);
+  assert.equal(by("revert: 8 CodeQL sanitization fixes (#303), main is red"), true);
+  assert.equal(by("revert: something else (#3030)"), false);
+  assert.equal(by("fix: open the revert issue again (#303)"), false);
+  assert.equal(by("revert: 8 fixes (#303)", "o/b"), false);
+  const [row] = rows({ fixers: ["html-sanitization"], prs: [fix], reverts: [{ repo: "o/a", title: "revert: 8 fixes (#303)" }], stuck: [], now: null, before: null });
+  assert.deepEqual([row.merged, row.firstTry, row.reverted], [1, 0, 1]);
 });
 
 test("findings that could not be read are unknown, not zero", () => {
@@ -51,7 +62,7 @@ test("the report names regressions and never a repository", () => {
   const list = rows({ fixers: ["x", "y"], prs: [pr("x", "MERGED")], reverts: [{ repo: "o/secret-repo", title: 'Revert "t"' }], stuck: ["GEL autofix stuck: x in o/secret-repo"], now: { x: { repos: 1, findings: 2 }, y: { repos: 1, findings: 1 } }, before: { x: 2, y: 0 } });
   const md = markdown(list, { at: "2026-12-23T00:00:00Z", days: 30 });
   assert.match(md, /1 of 1 fixes merged \(100%\)/);
-  assert.match(md, /1 of the 1 finished ones were right the first time \(100%\)/);
+  assert.match(md, /0 of the 1 finished ones were right the first time \(0%\)/, "an undone fix was not right");
   assert.match(md, /Look at: `x` \(1 reverted\); `y` \(1 more findings than 7 days ago\)/);
   assert.match(markdown(rows({ fixers: ["x"], prs: [], reverts: [], stuck: [], now: null, before: null }), { at: "", days: 30 }), /needs a week of history/);
   assert.doesNotMatch(md + JSON.stringify(list), /secret-repo/);
