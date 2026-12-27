@@ -1,11 +1,12 @@
-# Red default branches (2026-12-27 01:35 UTC)
+# Red default branches (2026-12-27 02:27 UTC)
 
-50 fixed, 23 still red.
+51 fixed, 22 still red.
 
 ## Fixed
 
 | Repository | Was failing | Red since | Fixed | Pull request |
 |---|---|---|---|---|
+| flisk-sh/badges | build | 2026-12-26 22:30 | 2026-12-27 02:27 | https://github.com/flisk-sh/badges/pull/62 |
 | flisk-sh/analytics | Trace group c5df8ca5f020ed48: analytics /api/trends error, 40 events, first 2026-12-26T05:50Z, last 2026-12-26T05:50Z, commit unknown. The error text is in flisk-sh/.github-private, branch trace-notes, trace-notes.json; do not copy it into a public place. | 2026-12-26 06:36 | 2026-12-27 01:35 | https://github.com/flisk-sh/analytics/pull/286 |
 | flisk-sh/sdd | smoke-install (macos-latest) (cancelled) | 2026-12-26 13:29 | 2026-12-26 20:27 | https://github.com/flisk-sh/sdd/pull/14 |
 | flisk-sh/skill-news | Live site https://skills.flisk.si/: needs a new sitemap.xml, and GEL cannot place it by rule (no wrangler file at the root): serve /sitemap.xml with the pages that answer 200 and may be indexed, and name it in robots.txt | 2026-12-26 01:28 | 2026-12-26 20:27 | https://github.com/flisk-sh/skill-news/pull/43 |
@@ -80,7 +81,6 @@
 | flisk-sh/readme-score | Trace group 7f852b11c6bfea9d: readme-score /api/count error, 1 events, first 2026-12-26T18:47Z, last 2026-12-26T18:47Z, commit unknown. The error text is in flisk-sh/.github-private, branch trace-notes, trace-notes.json; do not copy it into a public place. | 2026-12-26 22:30 |
 | flisk-sh/business | Trace group 3c3132636a1086b9: business /api/sites error, 9 events, first 2026-12-26T20:07Z, last 2026-12-26T23:50Z, commit 7b05c27. The error text is in flisk-sh/.github-private, branch trace-notes, trace-notes.json; do not copy it into a public place. | 2026-12-26 22:30 |
 | flisk-sh/login | Trace group c334d0697ef37563: login /page error, 16 events, first 2026-12-26T18:47Z, last 2026-12-26T21:46Z, commit unknown. The error text is in flisk-sh/.github-private, branch trace-notes, trace-notes.json; do not copy it into a public place. | 2026-12-26 22:30 |
-| flisk-sh/badges | build | 2026-12-26 22:30 |
 | flisk-sh/jobs | Trace group 684069a7766c3ace: jobs /api error, 1 events, first 2026-12-26T19:29Z, last 2026-12-26T19:29Z, commit unknown. The error text is in flisk-sh/.github-private, branch trace-notes, trace-notes.json; do not copy it into a public place., Trace group a2e1107e8221ad92: jobs /api/count error, 1 events, first 2026-12-26T18:47Z, last 2026-12-26T18:47Z, commit unknown. The error text is in flisk-sh/.github-private, branch trace-notes, trace-notes.json; do not copy it into a public place. | 2026-12-26 22:30 |
 | flisk-sh/link-preview | Trace group d4dd2b75a992e027: link-preview /api/count error, 1 events, first 2026-12-26T18:47Z, last 2026-12-26T18:47Z, commit unknown. The error text is in flisk-sh/.github-private, branch trace-notes, trace-notes.json; do not copy it into a public place. | 2026-12-26 22:30 |
 | flisk-sh/vercel-store | codeql / Analyze (javascript-typescript) (cancelled) | 2026-12-26 23:32 |
