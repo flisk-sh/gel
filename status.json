@@ -1,5 +1,5 @@
 {
-  "at": "2026-12-27T02:54:39.989Z",
+  "at": "2026-12-27T02:58:29.194Z",
   "days": 7,
   "batch": {
     "prs": 939,
@@ -945,18 +945,19 @@
       "kind": "on-pr",
       "does": "thanks a contributor after a merge",
       "state": "nothing to do",
-      "last": "2026-12-27T02:53:43Z",
+      "last": "2026-12-27T02:56:22Z",
       "lastGood": null,
-      "url": "https://github.com/flisk-sh/gel/actions/runs/52047086568"
+      "url": "https://github.com/flisk-sh/gel/actions/runs/52047346226"
     },
     {
       "file": "fix-report.yml",
       "kind": "watch",
       "does": "writes this page and the fixers' numbers",
-      "last": "2026-12-27T02:25:04Z",
+      "last": "2026-12-27T02:54:04Z",
       "lastGood": "2026-12-27T02:25:04Z",
-      "url": "https://github.com/flisk-sh/gel/actions/runs/52044110160",
-      "state": "works"
+      "url": "https://github.com/flisk-sh/gel/actions/runs/52047119017",
+      "state": "failing",
+      "failures": 1
     },
     {
       "file": "heartbeat.yml",
@@ -971,9 +972,9 @@
       "file": "ledger.yml",
       "kind": "watch",
       "does": "tells the ledger what runs, and carries out its repairs",
-      "last": "2026-12-27T02:54:29Z",
-      "lastGood": "2026-12-27T02:54:29Z",
-      "url": "https://github.com/flisk-sh/gel/actions/runs/52047159934",
+      "last": "2026-12-27T02:58:06Z",
+      "lastGood": "2026-12-27T02:58:06Z",
+      "url": "https://github.com/flisk-sh/gel/actions/runs/52047509241",
       "state": "works"
     },
     {
@@ -1061,18 +1062,18 @@
       "file": "ruleset-watch.yml",
       "kind": "watch",
       "does": "checks that main still requires its checks",
-      "last": "2026-12-27T02:54:27Z",
-      "lastGood": "2026-12-27T02:54:27Z",
-      "url": "https://github.com/flisk-sh/gel/actions/runs/52047157375",
+      "last": "2026-12-27T02:57:23Z",
+      "lastGood": "2026-12-27T02:57:23Z",
+      "url": "https://github.com/flisk-sh/gel/actions/runs/52047443363",
       "state": "works"
     },
     {
       "file": "schedule-watchdog.yml",
       "kind": "watch",
       "does": "starts scheduled jobs GitHub skipped, and watches the merge job",
-      "last": "2026-12-27T02:53:28Z",
-      "lastGood": "2026-12-27T02:53:28Z",
-      "url": "https://github.com/flisk-sh/gel/actions/runs/52047061742",
+      "last": "2026-12-27T02:56:43Z",
+      "lastGood": "2026-12-27T02:56:43Z",
+      "url": "https://github.com/flisk-sh/gel/actions/runs/52047379162",
       "state": "works"
     },
     {
@@ -1142,9 +1143,9 @@
       "file": "flisk-ci.yml",
       "kind": "own",
       "does": "dependency review and CodeQL for GEL",
-      "last": "2026-12-27T02:36:51Z",
-      "lastGood": "2026-12-27T02:36:51Z",
-      "url": "https://github.com/flisk-sh/gel/actions/runs/52045361602",
+      "last": "2026-12-27T02:53:43Z",
+      "lastGood": "2026-12-27T02:53:43Z",
+      "url": "https://github.com/flisk-sh/gel/actions/runs/52047086255",
       "state": "works"
     },
     {
