@@ -36,8 +36,9 @@ jobs:
         run: |
           gh api "repos/${{ github.repository }}/contents/red-defaults.json?ref=red-defaults" --jq .content 2>/dev/null | base64 -d > previous.json || true
           gh api "repos/${{ github.repository }}/contents/site-watch.json?ref=site-watch" --jq .content 2>/dev/null | base64 -d > site-watch.json || true
+          gh api "repos/${{ github.repository }}/contents/menu-watch.json?ref=menu-watch" --jq .content 2>/dev/null | base64 -d > menu-watch.json || true
           gh api "repos/${{ github.repository }}/contents/trace-watch.json?ref=trace-watch" --jq .content 2>/dev/null | base64 -d > trace-watch.json || true
-          node scripts/red-defaults.mjs --previous previous.json --sites site-watch.json --traces trace-watch.json --report red-defaults.md > red-defaults.json
+          node scripts/red-defaults.mjs --previous previous.json --sites site-watch.json --menus menu-watch.json --traces trace-watch.json --report red-defaults.md > red-defaults.json
           cat red-defaults.md >> "$GITHUB_STEP_SUMMARY"
       # What visitors ran into (docs/adr/0064), for the same fixer and for the Issues card of analytics. It must not stop the list above.
       - name: List what visitors ran into
