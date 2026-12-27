@@ -10,7 +10,7 @@ export const name = "mcp-versions";
 import { served } from "../mcp-server/index.mjs";
 
 const SOURCE = /\.[cm]?[jt]sx?$/i;
-const SKIP = /(?:^|\/)(?:bench|tests?|__tests__|fixtures|testdata)\/|\.test\.[cm]?[jt]sx?$/i;
+const SKIP = /(?:(?:^|\/)(?:bench|tests?|__tests__|fixtures|testdata)\/)|(?:\.test\.[cm]?[jt]sx?$)/i;
 // only a server compares a method with these; a client sends them
 const SERVER = /(?:\bcase\s+|[=!]={1,2}\s*)["'](?:initialize|server\/discover)["']/;
 const MODERN = "2026-07-28"; // stateless: offered by server/discover, never answered by initialize
@@ -75,7 +75,7 @@ function answered(code) {
   return { echo, line, values: echo || unknown || !values.length ? null : values };
 }
 
-const sorted = (list) => [...new Set(list)].sort().reverse();
+const sorted = (list) => [...new Set(list)].sort((a, b) => b.localeCompare(a));
 const same = (a, b) => sorted(a).join() === sorted(b).join();
 const shown = (list) => sorted(list).join(", ") || "none";
 
