@@ -68,13 +68,48 @@ export function sendTrace(env, ctx, event) {
   ctx?.waitUntil?.(work);
 }
 
+// Errors in the visitor's browser (flisk-sh/gel ADR 0097), off unless the app asks: traced(handler, { browser: true }) and, on its pages,
+// <script src="/api/trace.js" defer></script>. A report is the error's type, a cleaned message, the script's file and line, and the first
+// part of the page's path. Anyone can send one, so it is never of the kind 'error', which can end in a revert.
+const BROWSER_PATH = '/api/trace', BROWSER_PER_MINUTE = 10, BROWSER_BYTES = 2000; // the cap leaves room for the server's own rows
+const BROWSER_SCRIPT = `(()=>{let n=0;const send=(e,file,line,col)=>{if(n++>=5)return;try{navigator.sendBeacon('/api/trace',JSON.stringify({name:e&&e.name,message:String(e&&e.message||e).slice(0,300),file,line,col,page:location.pathname}))}catch{}};
+addEventListener('error',(v)=>{if(v.filename&&v.filename.startsWith(location.origin))send(v.error||v.message,v.filename,v.lineno,v.colno)});
+addEventListener('unhandledrejection',(v)=>{const r=v.reason;if(r&&r.stack&&r.stack.includes(location.origin))send(r)})})();`;
+let minute = 0, inMinute = 0; // per isolate
+
+/** The row for one report of a browser, or null when it is not one. */
+export function browserProblem(text, { routes = [] } = {}) {
+  let d;
+  try { d = JSON.parse(text); } catch { return null; }
+  if (typeof d?.message !== 'string' || !d.message || typeof d.page !== 'string') return null;
+  const name = /^\w{1,40}$/.test(d.name) ? d.name : 'Error';
+  const file = String(d.file ?? '').split(/[?#]/)[0].split('/').pop();
+  const at = /^[\w.-]{1,80}\.m?js$/.test(file) && Number.isInteger(d.line) && Number.isInteger(d.col) ? `${file}:${d.line}:${d.col}` : undefined;
+  let route;
+  try { route = routeOf({ url: new URL(d.page, 'https://page.invalid').href }, routes); } catch { return null; }
+  return { route, kind: 'unexpected', why: `browser: ${name}: ${cleanMessage(d.message)}`, detail: at };
+}
+
+async function fromBrowser(request, env, ctx, routes) {
+  const url = new URL(request.url);
+  if (request.method === 'GET' && url.pathname === `${BROWSER_PATH}.js`) return new Response(BROWSER_SCRIPT, { headers: { 'content-type': 'text/javascript; charset=utf-8', 'cache-control': 'public, max-age=3600', 'x-content-type-options': 'nosniff' } });
+  if (request.method !== 'POST' || url.pathname !== BROWSER_PATH) return null;
+  const now = Math.floor(Date.now() / 60_000);
+  if (now !== minute) [minute, inMinute] = [now, 0];
+  if (request.headers.get('origin') === url.origin && /^[1-9]\d{0,3}$/.test(request.headers.get('content-length') ?? '') && Number(request.headers.get('content-length')) <= BROWSER_BYTES && ++inMinute <= BROWSER_PER_MINUTE) sendTrace(env, ctx, browserProblem((await request.text()).slice(0, BROWSER_BYTES), { routes }));
+  return new Response(null, { status: 204 });
+}
+
 /**
  * Wraps a Worker's fetch. The answer, or the error it throws, is unchanged.
  * @param {(request: Request, env: any, ctx?: any) => Response | Promise<Response>} handler
- * @param {{ routes?: string[], slowMs?: number }} [options] routes: fixed paths to report in full; slowMs: a longer answer is slow
+ * @param {{ routes?: string[], slowMs?: number, browser?: boolean }} [options] routes: fixed paths to report in full; slowMs: a longer answer is slow;
+ *   browser: also take the errors of the app's own pages
  */
-export function traced(handler, { routes = [], slowMs = 15_000 } = {}) {
+export function traced(handler, { routes = [], slowMs = 15_000, browser = false } = {}) {
   return async (request, env, ctx) => {
+    const own = browser ? await fromBrowser(request, env, ctx, routes) : null;
+    if (own) return own;
     const started = Date.now();
     const tell = (status, error) => {
       try {
