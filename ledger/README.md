@@ -29,4 +29,4 @@ Nothing here imports the rest of gel, so the folder can move to a repository of 
 - Pull requests are only watched, and only those of public repositories. What the merge job says about them is sorted by `pullState` in `kinds.mjs`.
 - Claude chats are seen through their open pull requests (docs/adr/0054). A stalled one gets one comment, only in the repositories of `WAKE_IN` and at most ten a day in all (docs/adr/0061). Elsewhere it is only watched. A draft that waits says so in its description, on a line of its own: `Waits for: the owner, to say if it goes live`. It is then in the inbox and not stalled.
 - A draft or red pull request that its chat left alone for three hours is stalled, also when the chat works on another one (docs/adr/0057).
-- A red pull request is stalled at once when every red check failed by chance. The new try is not switched on (docs/adr/0056).
+- A red pull request is stalled at once when every red check failed by chance. The merge job starts its checks again, once (docs/adr/0056).

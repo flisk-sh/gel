@@ -4,9 +4,10 @@
 // only a pull request of those repositories keeps it.
 // The rules are lib/merge-green.mjs. Why a job and not `gh pr merge --auto`: docs/adr/0006. Pin bumps: docs/adr/0014.
 import { readCheckRuns, readWorkflowRuns } from "../lib/check-runs.mjs";
-import { verdict, requiredOnly, requiredChecks, newest, backlogStep, capped, readStatuses, retryDue, cannotPass, needsFresh, freshStep, isFixPr, needsPushes, pushesPath, readReplaced, AGENT_AUTHOR, RETRY, ORG_PREFIX, SINCE, BACKLOG, DEPENDABOT } from "../lib/merge-green.mjs";
+import { verdict, requiredOnly, requiredChecks, newest, backlogStep, capped, readStatuses, retryDue, mayRerun, cannotPass, needsFresh, freshStep, isFixPr, needsPushes, pushesPath, readReplaced, AGENT_AUTHOR, RETRY, RERUN, ORG_PREFIX, SINCE, BACKLOG, DEPENDABOT } from "../lib/merge-green.mjs";
 import { contributorVerdict, approvals, CONTRIBUTOR_EXCLUDED, CONTRIBUTORS_PER_RUN } from "../lib/merge-contributor.mjs";
 import { orgGh } from "../lib/org-pr.mjs";
+import { chance } from "../ledger/chance.mjs";
 
 const argv = process.argv.slice(2);
 const { opt, gh, api, post, firstLine, apply, signoff, org, only } = orgGh(argv, () => Infinity);
@@ -49,6 +50,27 @@ async function withoutImpossible(repo, runs) {
   return runs.filter((r) => !cannotPass(r, { isPublic, projectStatus: sonar.get(repo) }));
 }
 
+// commits whose red checks were read, by sha: a pass comes every minute, and a finished job's log does not change
+const read = new Map();
+/** Is this commit red only because a download broke off? A log that cannot be read is no yes, and the next pass asks again. */
+async function failedDownload(url, repo, sha, seen) {
+  if (read.has(sha)) return read.get(sha);
+  let why;
+  try { why = await chance(seen, async (id) => ({ job: api(`repos/${repo}/actions/jobs/${id}`), log: gh("api", `repos/${repo}/actions/jobs/${id}/logs`) })); }
+  catch (e) { console.log(`note  ${url} cannot read why it is red: ${firstLine(e)}`); return null; }
+  read.set(sha, why);
+  // the ledger page shows which step it was, for public repositories only: a private step name does not belong in this log
+  console.log(why ? `rerun ${url} a download failed, its checks start again once` : `real  ${url} is not red because of a download, no rerun`);
+  return why;
+}
+
+/** Starts every check again with an empty commit. Not forced: if someone pushed meanwhile, this is refused and their push runs the checks. */
+function startAgain(repo, pr, headline) {
+  const { tree } = api(`repos/${repo}/git/commits/${pr.headRefOid}`);
+  const commit = post(`repos/${repo}/git/commits`, { message: `${headline}\n\n${signoff}`, tree: tree.sha, parents: [pr.headRefOid] });
+  post(`repos/${repo}/git/refs/heads/${pr.headRefName}`, { sha: commit.sha }, "PATCH");
+}
+
 async function pass() {
   const search = (...a) => JSON.parse(gh("search", "prs", "--owner", org, "--state", "open", "--limit", "200", "--json", "url,repository", ...a));
   const found = [...search("--author", author, "--created", `>=${SINCE}`), ...search("--author", author, "--created", `<${SINCE}`), ...search("--author", DEPENDABOT)];
@@ -72,10 +94,12 @@ async function pass() {
       const checks = api(`repos/${repo}/commits/${pr.headRefOid}/check-runs?per_page=100`);
       if (checks.total_count > checks.check_runs.length) { console.log(`skip  ${url} more than 100 check runs`); continue; }
       const readStatus = () => api(`repos/${repo}/commits/${pr.headRefOid}/status?per_page=100`);
-      const { statuses } = readStatuses(readStatus, process.env.STATUS_TOKEN && (() => withToken(process.env.STATUS_TOKEN, readStatus)), () => { console.log(`note  ${url} commit statuses are not readable with either token: decided on check runs alone`); return { statuses: [] }; });
+      let unread = false;
+      const { statuses, total_count: posted } = readStatuses(readStatus, process.env.STATUS_TOKEN && (() => withToken(process.env.STATUS_TOKEN, readStatus)), () => { console.log(`note  ${url} commit statuses are not readable with either token: decided on check runs alone`); unread = true; return { statuses: [] }; });
       // a pin bump, or a gel/batch PR of gelOnly producers, waits for the required checks alone (docs/adr/0014); GitHub still enforces them at merge
       const required = requiredOnly(pr) ? requiredChecks(() => api(`repos/${repo}/rules/branches/${baseOf(repo)}`)) : [];
-      let v = verdict({ pr, repo: name, base: baseOf(repo), runs: await withoutImpossible(repo, checks.check_runs), statuses, required, author });
+      const runs = await withoutImpossible(repo, checks.check_runs);
+      let v = verdict({ pr, repo: name, base: baseOf(repo), runs, statuses, required, author });
       const old = v.backlog;
       if (old) {
         const used = new Set([...mergedOld(), ...backlog.keys()]);
@@ -105,12 +129,11 @@ async function pass() {
         const notes = Object.fromEntries(v.failedRuns.map((r) => [r.id, api(`repos/${repo}/check-runs/${r.id}/annotations`).map((a) => a.message ?? "")]));
         if (retryDue({ pr, failed: v.failedRuns, notes })) {
           console.log(`retry ${url} checks never started`);
-          if (apply) {
-            const { tree } = api(`repos/${repo}/git/commits/${pr.headRefOid}`);
-            const commit = post(`repos/${repo}/git/commits`, { message: `${RETRY}\n\n${signoff}`, tree: tree.sha, parents: [pr.headRefOid] });
-            // not forced: if someone pushed meanwhile, this is refused and their push runs the checks
-            post(`repos/${repo}/git/refs/heads/${pr.headRefName}`, { sha: commit.sha }, "PATCH");
-          }
+          if (apply) startAgain(repo, pr, RETRY);
+        // a commit status that cannot be read, or is not on the page, may be red for a reason of its own
+        } else if (mayRerun(pr) && !unread && !(posted > statuses.length)) {
+          const why = await failedDownload(url, repo, pr.headRefOid, { runs: newest(runs), statuses });
+          if (why && apply) startAgain(repo, pr, RERUN);
         }
       }
       // --match-head-commit: merge exactly the commit whose checks were read.

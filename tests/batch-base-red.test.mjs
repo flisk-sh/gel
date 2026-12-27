@@ -8,7 +8,7 @@ import { tmpdir } from "node:os";
 import { join } from "node:path";
 import { fileURLToPath } from "node:url";
 import { TITLE as TRIM, trim } from "../lib/batch/ci-trim.mjs";
-import { baseRepaired } from "../lib/inherited-red.mjs";
+import { baseRepaired, withStoppedLegs } from "../lib/inherited-red.mjs";
 import { readMarks, writeMarks } from "../lib/batch/plan.mjs";
 
 const script = fileURLToPath(new URL("../scripts/batch.mjs", import.meta.url));
@@ -101,4 +101,18 @@ test("a check that is missing on main today is not a repaired one", () => {
   assert.equal(baseRepaired(["check"], []), false);
   assert.equal(baseRepaired(null, [check("success")]), false);
   assert.equal(baseRepaired(["check", "lint"], [check("success"), check("success", "lint")]), true);
+});
+
+// hackathon-starter#11: Node 24 failed first on the PR and Node 26 first on main, and GitHub stopped the other legs each time
+test("another leg of the same matrix failed first on main: still main's red, and rebuilt", () => {
+  const legs = (a, b) => [check(a, "build (24.x, ubuntu)"), check(b, "build (26.x, ubuntu)")];
+  const { out, parents, marks } = run({ pr: legs("failure", "cancelled"), old: legs("cancelled", "failure"), today: legs("success", "success") });
+  assert.deepEqual(parents, ["new"], out);
+  assert.deepEqual(marks, { red: {}, out: [] });
+});
+
+test("a stopped leg counts only when its own matrix broke", () => {
+  const runs = [check("cancelled", "build (24.x)"), check("cancelled", "e2e (24.x)"), check("cancelled", "lint"), check("success", "build (22.x)")];
+  assert.deepEqual(withStoppedLegs(["build (26.x)"], runs), ["build (26.x)", "build (24.x)"]);
+  assert.deepEqual(withStoppedLegs(["lint"], runs), ["lint"]);
 });

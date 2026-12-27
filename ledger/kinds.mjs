@@ -59,7 +59,7 @@ export const REPAIRS = {
   // pull requests are only watched for now: `pull` is not in ACT
   "not merged in time": { first: 10 * MIN, steps: ["wake"] },
   "its turn did not come": { first: 10 * MIN, steps: ["wake"] },
-  // a new try, and only one: a check that fails twice did not fail by chance. The hands do not know this action yet (docs/adr/0056)
+  // a new try, and only one: a check that fails twice did not fail by chance. The merge job makes it, not the hands (docs/adr/0056)
   "failed by chance": { first: 45 * MIN, steps: ["rerun"] },
   "nobody fixed it": { first: 10 * MIN, steps: ["wake"] },
   "draft left behind": { first: 10 * MIN, steps: ["wake"] },

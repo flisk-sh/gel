@@ -54,6 +54,24 @@ test("a real failure is never called temporary", async () => {
   for (const [name, given] of Object.entries(real)) assert.equal(await ask(given), null, name);
 });
 
+// fleet's last job, as its workflow has it: red because a job before it is
+const SUM = ['echo "$RESULTS"', "for result in $RESULTS; do", '  case "$result" in success | skipped) ;; *) exit 1 ;; esac', "done"];
+const sumLog = (results, script = SUM) => stamp([`##[group]Run ${script[0]}`, ...script.map((l) => `\u001b[36;1m${l}\u001b[0m`), "shell: /usr/bin/bash -e {0}", "env:", `  RESULTS: ${results}`, "##[endgroup]", results, "##[error]Process completed with exit code 1."]);
+const withSum = (log, first = { job: jobOf(), log: logOf() }) => chance({ runs: [check(1, SMOKE), check(5, "CI passed")], statuses: [] }, async (id) => (id === 1 ? first : { job: jobOf(), log }));
+
+test("the job that only sums up the others is red because of them, and proves nothing by itself", async () => {
+  assert.equal(await withSum(sumLog("success failure")), "Flisk end-to-end smoke test (latest): a download failed (HTTP 503) in the step Install Tilt");
+  assert.equal(await withSum(sumLog("failure cancelled")), null, "a job was cancelled");
+  assert.equal(await withSum(sumLog("success success")), null, "nothing before it failed");
+  assert.equal(await withSum(sumLog("success failure", ["npm test", ...SUM])), null, "it does something else too");
+  assert.equal(await withSum(sumLog("success failure"), { job: jobOf(), log: sumLog("failure") }), null, "no download failed");
+});
+
+test("fleet#307: a download inside a script of the repository stays a real failure", async () => {
+  const log = logOf({ script: ["bunx wrangler@4 deploy --dry-run --outdir dist-worker"], out: ["curl: (22) The requested URL returned error: 503", "ERROR Running custom build `sh scripts/fetch-browserpod.sh` failed."], exit: 1 });
+  assert.equal(await ask({ log }), null);
+});
+
 test("only a step that downloads from outside and installs it counts", () => {
   assert.equal(onlyDownloads(TILT.join("\n")), true);
   assert.equal(onlyDownloads("curl -fsSL \\\n  https://github.com/a/b/releases/download/v1/b.tgz | sudo tar -xz -C /usr/local/bin"), true);

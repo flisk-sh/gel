@@ -1,6 +1,6 @@
 # 0056. A check that failed by chance is told from a real failure
 
-Date: 2026-12-25. Status: accepted. Continues ADR 0053.
+Date: 2026-12-25. Status: accepted. The new try was allowed and built on 2026-12-27. Continues ADR 0053.
 
 ## Context
 
@@ -33,26 +33,35 @@ real failure**, because the worse mistake is to call a real failure temporary. A
 - The script of that step only downloads, checks, unpacks and installs. Every address in it is one of five GitHub hosts. A command it does not know, a script of the
   repository, a variable in place of an address, our own sites and localhost are all refused.
 - curl spoke last, with a network error, HTTP 429 or HTTP 5xx, and the step ended with curl's own exit code. A 404 is real.
-- Every other red check is the same, or is the GEL guards, red only because of these checks. A red check of another app, a red commit status, or a cancelled or running check: real.
+- Every other red check is the same, or is the GEL guards, red only because of these checks, or is the shared last job that only sums up the others
+  ("CI passed", since 2026-12-27; known by its script, not by its name, and not when a job was cancelled). A red check of another app, a red commit status, or a cancelled or running check: real.
 
 The ledger then shows the pull request as stalled at once, with the cause `failed by chance` and the step that broke. If GitHub cannot be read, the job's log says so and the
 ledger keeps what it knew.
 
-## The new try is designed, and switched off
+## The new try
 
-`REPAIRS` names one step, `rerun`. Pull requests are not in `ACT`, so the ledger only writes "would rerun", and `hands.mjs` does not know the action.
+**The owner allowed it on 27 December 2026, for all repositories:** GEL may start the checks again, once, after a download that broke off. Real failures stay red.
 
-If the owner allows it, the merge job should do it, the way it does for jobs GitHub never started: one empty commit on `claude/*` and GEL's own branches, never twice for one
-head commit, and never on a pull request that is a draft, on hold or for a person. This needs no new right. A real re-run of the failed job would need the App to get
-"Actions: write" in every repository, and it would not start the GEL guards again after the job.
+The merge job does it (`mayRerun` in `lib/merge-green.mjs`), the way it does for jobs GitHub never started: one empty commit, `ci: run the checks again after a failed
+download`. This needs no new right. A real re-run of the failed job would need the App to get "Actions: write" in every repository, and it would not start the GEL guards again after the job.
 
-**Decision for the owner:** may GEL start the checks again, once, on a pull request in another repository that failed by chance?
+- Only on `claude/*` and GEL's own branches. Never on a pull request that is a draft, on hold, from a fork, for a person, or has changes requested: the merge job leaves those before it looks at a check.
+- Never twice in a row: a head commit that itself only started the checks again gets no second one. A new commit of an agent may get one again.
+- Not when the commit statuses or a log cannot be read. The merge job then says so and asks again at its next look.
+- The merge still waits for every check on the new commit. Nothing is merged because of a rerun alone.
+- It writes `rerun` or `real` for each red pull request it looked at, without the step's name, because its log is public. The dry run of the workflow writes the same and changes nothing.
+- `GEL_PAUSE` stops it together with the merge job. The ledger still shows the cause, and does nothing itself.
+
+**What it does not cover.** fleet#307 was red on 27 December because GitHub answered 503 to a download, and one new run settled it. The rule still calls it a real failure: the download
+sat in a script of the repository, inside the step that also builds the Worker. The log alone cannot prove that such a step tests nothing. The remedy for that kind is a longer retry in the script itself.
 
 ## Alternatives
 
 - **Search the logs for words such as "503" or "timed out".** 35 of gel's 122 failed logs hold such words, most of them in the names of tests that passed.
 - **Start every failed check again once.** It hides flaky tests, and 163 of the 281 red pull requests got a new commit after they turned red.
 - **Retry inside the workflow** (`curl --retry 5 --retry-all-errors`). It prevents this case altogether and is the better first step for a workflow that downloads. It belongs in each repository.
+- **Trust the last words of any log** ("curl: … 503"), whatever the step does. It would cover fleet#307, and also a test that prints such a line.
 
 ## Consequences
 
