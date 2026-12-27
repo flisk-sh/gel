@@ -1,10 +1,10 @@
 {
-  "at": "2026-12-27T01:04:40.905Z",
+  "at": "2026-12-27T03:57:50.076Z",
   "repos": [
     {
       "repo": "flisk-sh/chat",
       "branch": "main",
-      "open": 91,
+      "open": 89,
       "taken": 0,
       "hunts": [],
       "queue": [
@@ -110,25 +110,6 @@
           "priority": 2,
           "author": "odykyi",
           "created": "2026-12-01"
-        },
-        {
-          "number": 757,
-          "title": "fix(i18n): Arabic prompt on /ar/ ends with an English reply cut off mid-sentence and no page (4 tool calls, 0 files)",
-          "labels": [
-            "bug",
-            "help wanted",
-            "difficulty: medium",
-            "priority: P2",
-            "quality",
-            "user-experience",
-            "area: api",
-            "consistency",
-            "i18n",
-            "area: i18n"
-          ],
-          "priority": 2,
-          "author": "odykyi",
-          "created": "2026-12-02"
         },
         {
           "number": 793,
@@ -399,6 +380,21 @@
             "enhancement",
             "difficulty: medium",
             "area: frontend",
+            "user-experience",
+            "priority: P3"
+          ],
+          "priority": 3,
+          "author": "odykyi",
+          "created": "2026-11-24"
+        },
+        {
+          "number": 443,
+          "title": "feat(home): landing composer: personal greeting, removable attachment chips, category chips, inline model and settings menus",
+          "labels": [
+            "enhancement",
+            "difficulty: medium",
+            "area: frontend",
+            "journey: first-visit",
             "user-experience",
             "priority: P3"
           ],
@@ -834,8 +830,8 @@
     {
       "repo": "flisk-sh/run-my-agents",
       "branch": "main",
-      "open": 30,
-      "taken": 1,
+      "open": 29,
+      "taken": 0,
       "hunts": [],
       "queue": [
         {
@@ -1259,175 +1255,6 @@
       ]
     },
     {
-      "repo": "flisk-sh/code",
-      "branch": "main",
-      "open": 44,
-      "taken": 0,
-      "hunts": [],
-      "queue": [
-        {
-          "number": 296,
-          "title": "Autopilot runs destructive commands (force push, terraform destroy, recursive delete, kubectl delete) without asking",
-          "labels": [
-            "enhancement",
-            "dogfood",
-            "needs-decision",
-            "priority: P2"
-          ],
-          "priority": 2,
-          "author": "odykyi",
-          "created": "2026-12-16"
-        },
-        {
-          "number": 268,
-          "title": "Factory: GET /api/factory returns every run ever made, refreshed every 3 s, with no limit or retention",
-          "labels": [
-            "bug",
-            "dogfood",
-            "has-repro",
-            "priority: P3"
-          ],
-          "priority": 3,
-          "author": "odykyi",
-          "created": "2026-12-15"
-        },
-        {
-          "number": 316,
-          "title": "Usage and Factory limits are tokens only: no cost, no per-run or per-task breakdown, and the 50M-token run cap cannot be lowered",
-          "labels": [
-            "enhancement",
-            "dogfood",
-            "priority: P3"
-          ],
-          "priority": 3,
-          "author": "odykyi",
-          "created": "2026-12-16"
-        },
-        {
-          "number": 355,
-          "title": "Scheduled routines cannot be edited: only On/Off, Run now and Delete",
-          "labels": [
-            "enhancement",
-            "dogfood",
-            "priority: P3"
-          ],
-          "priority": 3,
-          "author": "odykyi",
-          "created": "2026-12-16"
-        },
-        {
-          "number": 204,
-          "title": "UI bugs in the Mac app: 22 from one click-through",
-          "labels": [
-            "bug",
-            "area: web-ui"
-          ],
-          "priority": 5,
-          "author": "odykyi",
-          "created": "2026-12-12"
-        },
-        {
-          "number": 208,
-          "title": "Feature requests: limits that running tasks hit (long work, rate limits, folders, MCP)",
-          "labels": [
-            "enhancement"
-          ],
-          "priority": 5,
-          "author": "odykyi",
-          "created": "2026-12-12"
-        },
-        {
-          "number": 210,
-          "title": "Tasks cannot ask the person a multiple-choice question",
-          "labels": [
-            "enhancement"
-          ],
-          "priority": 5,
-          "author": "odykyi",
-          "created": "2026-12-13"
-        },
-        {
-          "number": 220,
-          "title": "Score each task and show it where it went wrong",
-          "labels": [],
-          "priority": 5,
-          "author": "odykyi",
-          "created": "2026-12-13"
-        },
-        {
-          "number": 674,
-          "title": "\"unknown command: docter\" could suggest \"doctor\"",
-          "labels": [
-            "enhancement",
-            "good first issue",
-            "help wanted",
-            "error-messages",
-            "area: launcher",
-            "difficulty: easy"
-          ],
-          "priority": 5,
-          "author": "odykyi",
-          "created": "2026-12-26"
-        },
-        {
-          "number": 675,
-          "title": "\"flisk-code help extra\" ignores the extra word, but \"version extra\" refuses it",
-          "labels": [
-            "bug",
-            "good first issue",
-            "help wanted",
-            "small-fix",
-            "area: launcher",
-            "difficulty: easy"
-          ],
-          "priority": 5,
-          "author": "odykyi",
-          "created": "2026-12-26"
-        },
-        {
-          "number": 676,
-          "title": "Known limits: two statements no longer match the app",
-          "labels": [
-            "documentation",
-            "good first issue",
-            "help wanted",
-            "docs-mismatch",
-            "area: docs",
-            "difficulty: easy"
-          ],
-          "priority": 5,
-          "author": "odykyi",
-          "created": "2026-12-26"
-        },
-        {
-          "number": 677,
-          "title": "web_fetch: common HTML entities such as &rarr;, &deg; and &eacute; stay undecoded",
-          "labels": [
-            "bug",
-            "good first issue",
-            "help wanted",
-            "difficulty: easy"
-          ],
-          "priority": 5,
-          "author": "odykyi",
-          "created": "2026-12-26"
-        },
-        {
-          "number": 678,
-          "title": "web_fetch: image alt text is dropped, and <summary> is glued to the next text",
-          "labels": [
-            "bug",
-            "good first issue",
-            "help wanted",
-            "difficulty: easy"
-          ],
-          "priority": 5,
-          "author": "odykyi",
-          "created": "2026-12-26"
-        }
-      ]
-    },
-    {
       "repo": "flisk-sh/flisk-sh.github.io",
       "branch": "main",
       "open": 11,
@@ -1608,6 +1435,125 @@
           "priority": 5,
           "author": "odykyi",
           "created": "2026-11-14"
+        }
+      ]
+    },
+    {
+      "repo": "flisk-sh/code",
+      "branch": "main",
+      "open": 40,
+      "taken": 0,
+      "hunts": [],
+      "queue": [
+        {
+          "number": 268,
+          "title": "Factory: GET /api/factory returns every run ever made, refreshed every 3 s, with no limit or retention",
+          "labels": [
+            "bug",
+            "dogfood",
+            "has-repro",
+            "priority: P3"
+          ],
+          "priority": 3,
+          "author": "odykyi",
+          "created": "2026-12-15"
+        },
+        {
+          "number": 316,
+          "title": "Usage and Factory limits are tokens only: no cost, no per-run or per-task breakdown, and the 50M-token run cap cannot be lowered",
+          "labels": [
+            "enhancement",
+            "dogfood",
+            "priority: P3"
+          ],
+          "priority": 3,
+          "author": "odykyi",
+          "created": "2026-12-16"
+        },
+        {
+          "number": 204,
+          "title": "UI bugs in the Mac app: 22 from one click-through",
+          "labels": [
+            "bug",
+            "area: web-ui"
+          ],
+          "priority": 5,
+          "author": "odykyi",
+          "created": "2026-12-12"
+        },
+        {
+          "number": 208,
+          "title": "Feature requests: limits that running tasks hit (long work, rate limits, folders, MCP)",
+          "labels": [
+            "enhancement"
+          ],
+          "priority": 5,
+          "author": "odykyi",
+          "created": "2026-12-12"
+        },
+        {
+          "number": 220,
+          "title": "Score each task and show it where it went wrong",
+          "labels": [],
+          "priority": 5,
+          "author": "odykyi",
+          "created": "2026-12-13"
+        },
+        {
+          "number": 674,
+          "title": "\"unknown command: docter\" could suggest \"doctor\"",
+          "labels": [
+            "enhancement",
+            "good first issue",
+            "help wanted",
+            "error-messages",
+            "area: launcher",
+            "difficulty: easy"
+          ],
+          "priority": 5,
+          "author": "odykyi",
+          "created": "2026-12-26"
+        },
+        {
+          "number": 675,
+          "title": "\"flisk-code help extra\" ignores the extra word, but \"version extra\" refuses it",
+          "labels": [
+            "bug",
+            "good first issue",
+            "help wanted",
+            "small-fix",
+            "area: launcher",
+            "difficulty: easy"
+          ],
+          "priority": 5,
+          "author": "odykyi",
+          "created": "2026-12-26"
+        },
+        {
+          "number": 677,
+          "title": "web_fetch: common HTML entities such as &rarr;, &deg; and &eacute; stay undecoded",
+          "labels": [
+            "bug",
+            "good first issue",
+            "help wanted",
+            "difficulty: easy"
+          ],
+          "priority": 5,
+          "author": "odykyi",
+          "created": "2026-12-26"
+        },
+        {
+          "number": 678,
+          "title": "web_fetch: image alt text is dropped, and <summary> is glued to the next text",
+          "labels": [
+            "bug",
+            "good first issue",
+            "help wanted",
+            "difficulty: easy"
+          ],
+          "priority": 5,
+          "author": "odykyi",
+          "created": "2026-12-26"
         }
       ]
     },
