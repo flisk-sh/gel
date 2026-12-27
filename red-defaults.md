@@ -1,11 +1,12 @@
-# Red default branches (2026-12-27 13:26 UTC)
+# Red default branches (2026-12-27 14:05 UTC)
 
-67 fixed, 6 still red.
+68 fixed, 5 still red.
 
 ## Fixed
 
 | Repository | Was failing | Red since | Fixed | Pull request |
 |---|---|---|---|---|
+| flisk-sh/translate | Trace group 372eff09504b392c: translate /api/translate error, 2 events, first 2026-12-26T18:47Z, last 2026-12-26T18:47Z, commit unknown. The error text is in flisk-sh/.github-private, branch trace-notes, trace-notes.json; do not copy it into a public place. | 2026-12-24 19:24 | 2026-12-27 14:05 | https://github.com/flisk-sh/translate/pull/62 |
 | flisk-sh/flisk-tools | Trace group bb879a21700515ac: tools /api/count error, 1 events, first 2026-12-26T18:47Z, last 2026-12-26T18:47Z, commit unknown. The error text is in flisk-sh/.github-private, branch trace-notes, trace-notes.json; do not copy it into a public place. | 2026-12-26 22:30 | 2026-12-27 13:26 | https://github.com/flisk-sh/flisk-tools/pull/184 |
 | flisk-sh/run-my-agents | Trace group ab3da1b920857685: run-my-agents /api/count error, 1 events, first 2026-12-26T18:47Z, last 2026-12-26T18:47Z, commit unknown. The error text is in flisk-sh/.github-private, branch trace-notes, trace-notes.json; do not copy it into a public place. | 2026-12-26 22:30 | 2026-12-27 13:26 | https://github.com/flisk-sh/run-my-agents/pull/555 |
 | flisk-sh/fleet | Trace group 801b13a0195f9c28: fleet /api/count error, 1 events, first 2026-12-26T18:47Z, last 2026-12-26T18:47Z, commit unknown. The error text is in flisk-sh/.github-private, branch trace-notes, trace-notes.json; do not copy it into a public place. | 2026-12-26 22:30 | 2026-12-27 13:26 | https://github.com/flisk-sh/fleet/pull/312 |
@@ -81,6 +82,5 @@
 | flisk-sh/gel | tell, deploy / Deploy | 2026-12-22 13:41 |
 | flisk-sh/chat | Trace group e969264cbf22b838: chat /api/run unexpected, 9 events, first 2026-12-25T01:06Z, last 2026-12-27T01:45Z, commit 495512c. The error text is in flisk-sh/.github-private, branch trace-notes, trace-notes.json; do not copy it into a public place., Trace group 12c3e38a6528da7e: chat /api/run error, 4 events, first 2026-12-27T03:28Z, last 2026-12-27T03:30Z, commit c1b30bc. The error text is in flisk-sh/.github-private, branch trace-notes, trace-notes.json; do not copy it into a public place., Trace group cf034a06ac6cf2cf: chat /api/run error, 1 events, first 2026-12-27T06:57Z, last 2026-12-27T06:57Z, commit 4ddea86. The error text is in flisk-sh/.github-private, branch trace-notes, trace-notes.json; do not copy it into a public place., Trace group 6dafea168e487724: chat /api/run error, 1 events, first 2026-12-27T02:37Z, last 2026-12-27T02:37Z, commit dd7140e. The error text is in flisk-sh/.github-private, branch trace-notes, trace-notes.json; do not copy it into a public place. | 2026-12-24 19:24 |
 | flisk-sh/flisk-inference | Trace group d539537f222ef0d5: inference /v<n>/chat/completions error, 139 events, first 2026-12-22T21:37Z, last 2026-12-27T03:09Z, commit unknown. The error text is in flisk-sh/.github-private, branch trace-notes, trace-notes.json; do not copy it into a public place. | 2026-12-24 19:24 |
-| flisk-sh/translate | Trace group 372eff09504b392c: translate /api/translate error, 2 events, first 2026-12-26T18:47Z, last 2026-12-26T18:47Z, commit unknown. The error text is in flisk-sh/.github-private, branch trace-notes, trace-notes.json; do not copy it into a public place. | 2026-12-24 19:24 |
 | flisk-sh/bot | Trace group 86194a73237c8b17: bot /bluesky error, 12 events, first 2026-12-17T11:11Z, last 2026-12-27T12:34Z, commit unknown. The error text is in flisk-sh/.github-private, branch trace-notes, trace-notes.json; do not copy it into a public place., Trace group 963251bb5d76270c: bot /bluesky error, 9 events, first 2026-12-14T20:08Z, last 2026-12-27T06:58Z, commit unknown. The error text is in flisk-sh/.github-private, branch trace-notes, trace-notes.json; do not copy it into a public place. | 2026-12-24 23:23 |
 | flisk-sh/voto | Trace group 2fc4940fa2b179c6: voto /api error, 4 events, first 2026-12-27T00:57Z, last 2026-12-27T00:57Z, commit unknown. The error text is in flisk-sh/.github-private, branch trace-notes, trace-notes.json; do not copy it into a public place. Our own code threw it. | 2026-12-25 23:34 |
