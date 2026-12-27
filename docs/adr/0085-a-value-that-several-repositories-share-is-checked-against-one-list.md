@@ -32,7 +32,7 @@ Two facts change what the rules should say:
 ### 1. The check is in Core, the value is in the house
 
 Each shared value has one place, and a check compares a repository with it. The value is never written into a check. The values go in one file of the Flisk house,
-`house/flisk/values.json`.
+`house/flisk/house.json`.
 
 | Check | Set and family (ADR 0082) | Kind | It reports | The value |
 | --- | --- | --- | --- | --- |
