@@ -42,7 +42,7 @@ export function run({ files, read, cfg = {}, changes, readBase }) {
     described ||= known.length > 0;
     // The shape most errors share. An answer that has no field in common with it is one a client has to handle on its own.
     const count = new Map();
-    for (const e of known) { const k = shapeOf(doc, e.props).sort().join(" "); count.set(k, (count.get(k) ?? 0) + 1); }
+    for (const e of known) { const k = shapeOf(doc, e.props).sort((a, b) => a.localeCompare(b)).join(" "); count.set(k, (count.get(k) ?? 0) + 1); }
     const usual = [...count].sort((a, b) => b[1] - a[1])[0]?.[0].split(" ") ?? [];
     const odd = known.filter((e) => !shapeOf(doc, e.props).some((p) => usual.includes(p)));
     if (odd.length) add(odd[0].path, `${odd.length} of ${known.length} error answers look different from the others (${some(odd.map((e) => e.where))}): most have ${usual.map((p) => p.split(":")[0]).join(", ")}`);
