@@ -28,7 +28,7 @@ We do not buy a larger limit. That is the owner's standing choice.
 
 ## How it is checked
 
-- `tests/trace-watch.test.mjs`: the limit takes no place on the list, a real error beside it does.
+- `tests/account-limit.test.mjs`: the limit takes no place on the list, a real error beside it does.
 - `tests/quota-watch.test.mjs`: the alarm at half of the limit.
 - Part 2 has no check over all repositories. Each app that falls short gets its own test with the fix, as platform did (its ADR 0020).
 

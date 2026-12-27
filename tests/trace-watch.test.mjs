@@ -53,19 +53,6 @@ test("each missing condition turns a candidate into a list entry or a skip", () 
   assert.equal(classify(null, NOW).action, "skip");
 });
 
-test("the account's storage limit is one cause, not a bug of each app that met it", async () => {
-  const words = "Error: Exceeded allowed rows read or written in Durable Objects free tier.";
-  const limit = (id, app, over) => group({ id, app, repo: `flisk-sh/${app}`, why: words, commits: [{ sha: null, count: 3, first: ago(3), last: ago(1) }], ...over });
-  const real = group({ why: "Error: fetch failed" });
-  const groups = [limit("a".repeat(16), "tools"), limit("c".repeat(16), "voto", { why: `the clock failed: ${words}` }), real];
-  // one was on the list of the run before, from before this rule
-  const previous = { ["a".repeat(16)]: { repo: "flisk-sh/tools", since: ago(8), last: ago(1), status: "open" } };
-  const { out, log } = await plan({ groups, previous, now: NOW, io: fake().io });
-  assert.deepEqual(Object.keys(out.repos), ["flisk-sh/chat"], "only the real one takes a turn of the fixer");
-  assert.equal(log.filter((l) => /^::notice::2 groups in 2 apps are one cause/.test(l)).length, 1, "it is said once");
-  assert.ok(!(await plan({ groups: [real], now: NOW, io: fake().io })).log.some((l) => l.startsWith("::notice::")));
-});
-
 test("GitHub must agree: the commit is the merge of one pull request and the error began just after it", () => {
   const f = facts(group());
   const check = (over = {}) => revertCheck({ f, sha: SHA, commit: merge, pulls: [pr()], defaultBranch: "main", ...over });
