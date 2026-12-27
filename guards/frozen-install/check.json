@@ -1,0 +1,7 @@
+{
+  "name": "frozen-install",
+  "kinds": [
+    "workflows",
+    "package"
+  ]
+}

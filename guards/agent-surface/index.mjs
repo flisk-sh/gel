@@ -54,7 +54,7 @@ const routing = (p) => new RegExp([
 const ROUTES_LITERAL = routing(PATH_LITERAL);
 
 // The first source file that routes an API path, or undefined.
-function findApi(files, read) {
+export function findApi(files, read) {
   const src = files.filter((f) => SRC.test(f) && !isSupport(f) && !isBuild(f));
   const exported = src.flatMap((f) => [...(read(f) ?? "").matchAll(PATH_CONST)].filter((m) => m[1]).map((m) => m[2]));
   return src.find((f) => {

@@ -73,9 +73,9 @@ test("gel brief prints the six rows, exits 0 when every answer has a fresh numbe
 test("in block mode gel run fails on a brief with an unbacked answer, and passes when a target is simply not met yet", () => {
   const cfg = { mode: "block", guards: { "product-brief": "block" }, status: "active", owner: "t", brief: BRIEF };
   const { who, ...five } = NUMBERS;
-  assert.notEqual(gelRun(["run", "--root", repo(cfg, five)]).status, 0);
+  assert.notEqual(gelRun(["run", "--all", "--root", repo(cfg, five)]).status, 0);
   const honest = repo(cfg, { ...NUMBERS, who: { ...NUMBERS.who, value: 0 } });
-  const res = gelRun(["run", "--root", honest]);
+  const res = gelRun(["run", "--all", "--root", honest]);
   assert.match(res.stdout, /\| product-brief \| block \| pass \|/, res.stdout);
 });
 
@@ -86,6 +86,6 @@ test("on a pull request that touches an unrelated file the numbers and their sou
   const base = git("rev-parse", "HEAD").stdout.trim();
   git("checkout", "-q", "-b", "change");
   writeFileSync(join(d, "notes.txt"), "hi\n"); git("add", "-A"); git("commit", "-qm", "c");
-  const res = gelRun(["run", "--root", d, "--base", base]);
+  const res = gelRun(["run", "--all", "--root", d, "--base", base]);
   assert.match(res.stdout, /\| product-brief \| block \| pass \|/, res.stdout);
 });

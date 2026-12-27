@@ -1,0 +1,6 @@
+{
+  "name": "stale-base",
+  "kinds": [
+    "pull-request"
+  ]
+}

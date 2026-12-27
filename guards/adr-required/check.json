@@ -1,0 +1,10 @@
+{
+  "name": "adr-required",
+  "kinds": [
+    "pull-request"
+  ],
+  "settings": [
+    "adr_required"
+  ],
+  "optIn": true
+}

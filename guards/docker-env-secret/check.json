@@ -1,0 +1,6 @@
+{
+  "name": "docker-env-secret",
+  "kinds": [
+    "docker"
+  ]
+}

@@ -1,6 +1,6 @@
 # 0082. Guards are split into Core, for everyone, and House, for one organisation
 
-Date: 2026-12-27. Status: accepted by the owner on 2026-12-27, with the recommended [choices](#choices). Nothing here is built yet. The API checks in part 5 wait for the Platform API ADR.
+Date: 2026-12-27. Status: accepted by the owner on 2026-12-27, with the recommended [choices](#choices). Built so far: step 1.
 
 ## Context
 
@@ -72,20 +72,23 @@ A closed list, one or more per guard. A new kind needs an ADR.
 | --- | --- |
 | `any` | always |
 | `pull-request` | a pull request to compare with its base |
-| `workflows` | a file in `.github/workflows` |
+| `workflows` | a file in `.github/workflows` or `.github/actions`, or an `action.yml` |
 | `js` | JavaScript or TypeScript source |
 | `shell` | `.sh` or `.bash` files |
 | `docker` | a Dockerfile |
 | `package` | a `package.json` |
 | `database` | a migrations folder |
 | `api` | an OpenAPI file, or code that routes `/v1/` or `/api/` |
-| `site` | an `index.html` in a site folder |
+| `site` | a page, a stylesheet, `robots.txt` or `llms.txt` outside the tests, or code that sends a page |
 | `worker` | a Wrangler config |
 | `mcp` | an MCP server |
-| `ai` | code that calls a model |
+| `ai` | code that calls a model or names one |
 | `plugin` | a `.claude-plugin/plugin.json` |
 | `release` | a tag or a deploy workflow |
 | `merge-queue` | a `merge_group` trigger |
+
+`pull-request` next to another kind means both. A guard whose key is in `docs/gel.json` always applies, and an opt-in guard applies only then. How each kind is seen
+is in [`lib/kinds.mjs`](../../lib/kinds.mjs). It can be wrong, so a finding always counts: only a pass can turn into "does not apply".
 
 A result is then one of three: **pass**, **findings** or **does not apply**. The last is never counted as a pass. The table on a pull request shows findings first, then one line such as
 "31 passed, 48 do not apply".

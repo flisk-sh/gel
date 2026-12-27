@@ -1,0 +1,9 @@
+{
+  "name": "queue-cost-budget",
+  "kinds": [
+    "merge-queue"
+  ],
+  "settings": [
+    "queue"
+  ]
+}

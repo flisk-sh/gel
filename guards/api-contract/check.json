@@ -1,0 +1,7 @@
+{
+  "name": "api-contract",
+  "kinds": [
+    "api",
+    "pull-request"
+  ]
+}

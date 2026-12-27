@@ -1,0 +1,11 @@
+{
+  "name": "product-brief",
+  "kinds": [
+    "any"
+  ],
+  "settings": [
+    "brief",
+    "north_star"
+  ],
+  "optIn": true
+}

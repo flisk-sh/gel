@@ -1,0 +1,6 @@
+{
+  "name": "workflow-timeouts",
+  "kinds": [
+    "workflows"
+  ]
+}

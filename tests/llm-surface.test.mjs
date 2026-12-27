@@ -100,7 +100,7 @@ test("gel llm-surface --write saves the inventory and a second run is clean", ()
     assert.match(gel("llm-surface", "--write"), /1 prompts, 1 inputs, 1 model calls, 1 answer sinks; 0 findings/);
     const saved = JSON.parse(readFileSync(join(root, "docs/llm-surface.json"), "utf8"));
     assert.equal(saved.entries.length, 4);
-    const out = gel("run");
+    const out = gel("run", "--all");
     assert.match(out, /\| llm-surface \| report \| pass \|/);
   } finally { rmSync(root, { recursive: true, force: true }); }
 });

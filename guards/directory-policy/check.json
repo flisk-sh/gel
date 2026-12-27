@@ -1,0 +1,6 @@
+{
+  "name": "directory-policy",
+  "kinds": [
+    "plugin"
+  ]
+}

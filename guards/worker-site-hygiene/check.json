@@ -1,0 +1,9 @@
+{
+  "name": "worker-site-hygiene",
+  "kinds": [
+    "site"
+  ],
+  "settings": [
+    "worker_site_hygiene"
+  ]
+}

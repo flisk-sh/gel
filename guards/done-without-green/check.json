@@ -1,0 +1,6 @@
+{
+  "name": "done-without-green",
+  "kinds": [
+    "pull-request"
+  ]
+}

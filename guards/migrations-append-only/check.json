@@ -1,0 +1,7 @@
+{
+  "name": "migrations-append-only",
+  "kinds": [
+    "database",
+    "pull-request"
+  ]
+}

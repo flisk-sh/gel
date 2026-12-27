@@ -1,0 +1,6 @@
+{
+  "name": "wrangler-observability",
+  "kinds": [
+    "worker"
+  ]
+}

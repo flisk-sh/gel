@@ -1,0 +1,12 @@
+{
+  "name": "north-star",
+  "kinds": [
+    "any"
+  ],
+  "settings": [
+    "north_star",
+    "north_star_candidate",
+    "status"
+  ],
+  "optIn": true
+}

@@ -1,0 +1,7 @@
+{
+  "name": "security-txt-expiry",
+  "kinds": [
+    "site",
+    "worker"
+  ]
+}

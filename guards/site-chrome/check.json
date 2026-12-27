@@ -1,0 +1,7 @@
+{
+  "name": "site-chrome",
+  "kinds": [
+    "site",
+    "worker"
+  ]
+}

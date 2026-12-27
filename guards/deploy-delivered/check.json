@@ -1,0 +1,6 @@
+{
+  "name": "deploy-delivered",
+  "kinds": [
+    "release"
+  ]
+}
