@@ -1,5 +1,5 @@
 {
-  "at": "2026-12-27T07:52:05.851Z",
+  "at": "2026-12-27T08:32:56.053Z",
   "days": 30,
   "fixers": [
     {
@@ -134,8 +134,8 @@
     },
     {
       "fixer": "frozen-install",
-      "repos": 11,
-      "findings": 29,
+      "repos": 9,
+      "findings": 22,
       "change": null,
       "proposed": 7,
       "merged": 4,
@@ -277,8 +277,8 @@
     },
     {
       "fixer": "file-url-path",
-      "repos": 2,
-      "findings": 4,
+      "repos": 3,
+      "findings": 6,
       "change": null,
       "proposed": 12,
       "merged": 10,
@@ -316,8 +316,8 @@
     },
     {
       "fixer": "security-txt-expiry",
-      "repos": 0,
-      "findings": 0,
+      "repos": 1,
+      "findings": 1,
       "change": null,
       "proposed": 0,
       "merged": 0,
@@ -516,7 +516,7 @@
         "third-party-hosts": 38,
         "workflow-job-permissions": 0,
         "install-ignore-scripts": 1,
-        "frozen-install": 29,
+        "frozen-install": 22,
         "workflow-pipe-to-shell": 0,
         "workflow-global-install": 0,
         "docker-hardening": 526,
@@ -527,10 +527,10 @@
         "dependabot-config": 10,
         "package-metadata": 424,
         "redundant-npm-install": 0,
-        "file-url-path": 4,
+        "file-url-path": 6,
         "path-outside": 0,
         "stale-lockfile": 0,
-        "security-txt-expiry": 0,
+        "security-txt-expiry": 1,
         "workflow-timeouts": 0,
         "wrangler-observability": 1,
         "crawl-loop": 0,
