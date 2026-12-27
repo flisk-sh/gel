@@ -5,7 +5,8 @@
 // A site is a custom domain in a Wrangler config, the CNAME of a GitHub Pages site, or a repository homepage under flisk.si or flisk.sh, so a new one is watched
 // with nobody adding it. --links N (default 2) also opens the first N pages each front page links to. --only a,b limits the
 // repositories. --previous <file> is the last result: a listed page it reported is looked at again. --sites <file> gets every live site with its pages,
-// { at, sites: [[front page, ...pages]] }, for the sitemaps of flisk.si and flisk.sh (lib/batch/every-site.mjs). It reads only: scripts/red-defaults.mjs hands the result to the fixers.
+// { at, sites: [[front page, ...pages]] }, for the sitemaps of flisk.si and flisk.sh (lib/batch/every-site.mjs). --hosts <file> gets every live site with its repository,
+// for the list of sites the cloud fixer may open (lib/fixer-sites.mjs). It reads only: scripts/red-defaults.mjs hands the result to the fixers.
 import { execFile } from "node:child_process";
 import { readFileSync, writeFileSync } from "node:fs";
 import { promisify } from "node:util";
@@ -52,6 +53,9 @@ const found = await pool(repos, 12, async (r) => {
 const owner = ownersOf(repos.map((r, i) => ({ repo: `${org}/${r.name}`, homepage: r.homepageUrl, ...found[i] })));
 const sites = [...owner].filter(([, repo]) => !only || only.includes(repo.split("/")[1])).map(([h]) => `https://${h}/`);
 console.error(`${sites.length} live sites in ${repos.length} repositories`);
+
+// before a browser opens: the list does not depend on how a site answers. Not when a repository could not be read, because its sites would look gone
+if (opt("hosts") && !unread) writeFileSync(opt("hosts"), JSON.stringify({ at: new Date().toISOString(), hosts: Object.fromEntries(owner) }));
 
 const ours = (h) => owner.has(h);
 const templates = new Set(repos.filter((r) => r.isTemplate).map((r) => `${org}/${r.name}`));
