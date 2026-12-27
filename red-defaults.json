@@ -1,12 +1,12 @@
 {
-  "at": "2026-12-27T21:27:27.053Z",
+  "at": "2026-12-27T22:26:50.412Z",
   "red": [
     {
-      "repo": "flisk-sh/flisk-service-definitions",
+      "repo": "flisk-sh/cogito",
       "branch": "main",
       "private": false,
       "failing": [
-        "SonarCloud Code Analysis"
+        "deploy / Deploy"
       ]
     },
     {
@@ -31,11 +31,45 @@
       "private": false,
       "failing": [
         "Trace group 86791edba15dc5fc: platform /api/check unexpected, 49 events, first 2026-12-26T02:42Z, last 2026-12-27T18:45Z, commit d50cd4d. The error text is in flisk-sh/.github-private, branch trace-notes, trace-notes.json; do not copy it into a public place.",
-        "Trace group 1d26c75f0d6b6964: platform /api/check unexpected, 45 events, first 2026-12-26T02:42Z, last 2026-12-27T18:30Z, commit d50cd4d. The error text is in flisk-sh/.github-private, branch trace-notes, trace-notes.json; do not copy it into a public place."
+        "Trace group 1d26c75f0d6b6964: platform /api/check unexpected, 45 events, first 2026-12-26T02:42Z, last 2026-12-27T18:30Z, commit d50cd4d. The error text is in flisk-sh/.github-private, branch trace-notes, trace-notes.json; do not copy it into a public place.",
+        "Trace group e6f5877da1249e23: platform /api/check unexpected, 3 events, first 2026-12-27T21:48Z, last 2026-12-27T21:52Z, commit 5e8c03c. The error text is in flisk-sh/.github-private, branch trace-notes, trace-notes.json; do not copy it into a public place."
+      ]
+    },
+    {
+      "repo": "flisk-sh/login",
+      "branch": "main",
+      "private": false,
+      "failing": [
+        "Trace group c334d0697ef37563: login /page error, 19 events, first 2026-12-26T18:47Z, last 2026-12-27T18:36Z, commit unknown. The error text is in flisk-sh/.github-private, branch trace-notes, trace-notes.json; do not copy it into a public place."
+      ]
+    },
+    {
+      "repo": "flisk-sh/search",
+      "branch": "main",
+      "private": false,
+      "failing": [
+        "Trace group 963028b531385557: search /mcp error, 1 events, first 2026-12-27T18:36Z, last 2026-12-27T18:36Z, commit unknown. The error text is in flisk-sh/.github-private, branch trace-notes, trace-notes.json; do not copy it into a public place."
+      ]
+    },
+    {
+      "repo": "flisk-sh/voto",
+      "branch": "main",
+      "private": false,
+      "failing": [
+        "Trace group 34ad42ad93db4e40: voto /page error, 2 events, first 2026-12-27T18:36Z, last 2026-12-27T18:36Z, commit unknown. The error text is in flisk-sh/.github-private, branch trace-notes, trace-notes.json; do not copy it into a public place."
       ]
     }
   ],
-  "waiting": [],
+  "waiting": [
+    {
+      "repo": "flisk-sh/flisk-service-definitions",
+      "branch": "main",
+      "private": false,
+      "failing": [
+        "SonarCloud Code Analysis"
+      ]
+    }
+  ],
   "blocked": [],
   "sonar": [],
   "history": {
@@ -151,12 +185,10 @@
       "pr": "https://github.com/flisk-sh/failedci2claude/pull/30"
     },
     "flisk-sh/cogito": {
-      "since": "2026-12-20T22:15:43.582Z",
+      "since": "2026-12-27T22:26:50.412Z",
       "failing": [
-        "SonarCloud Code Analysis"
-      ],
-      "fixedAt": "2026-12-21T07:28:35.463Z",
-      "pr": "https://github.com/flisk-sh/cogito/pull/21"
+        "deploy / Deploy"
+      ]
     },
     "flisk-sh/connectors": {
       "since": "2026-12-26T01:28:40.291Z",
@@ -366,12 +398,10 @@
       "pr": "https://github.com/flisk-sh/flisk-auth-queue-email-example/pull/23"
     },
     "flisk-sh/login": {
-      "since": "2026-12-26T22:30:58.285Z",
+      "since": "2026-12-27T22:26:50.412Z",
       "failing": [
-        "Trace group c334d0697ef37563: login /page error, 16 events, first 2026-12-26T18:47Z, last 2026-12-26T21:46Z, commit unknown. The error text is in flisk-sh/.github-private, branch trace-notes, trace-notes.json; do not copy it into a public place."
-      ],
-      "fixedAt": "2026-12-27T13:26:52.533Z",
-      "pr": "https://github.com/flisk-sh/login/pull/113"
+        "Trace group c334d0697ef37563: login /page error, 19 events, first 2026-12-26T18:47Z, last 2026-12-27T18:36Z, commit unknown. The error text is in flisk-sh/.github-private, branch trace-notes, trace-notes.json; do not copy it into a public place."
+      ]
     },
     "flisk-sh/control": {
       "since": "2026-12-23T01:35:44.075Z",
@@ -514,7 +544,8 @@
       "since": "2026-12-27T15:33:03.742Z",
       "failing": [
         "Trace group 86791edba15dc5fc: platform /api/check unexpected, 49 events, first 2026-12-26T02:42Z, last 2026-12-27T18:45Z, commit d50cd4d. The error text is in flisk-sh/.github-private, branch trace-notes, trace-notes.json; do not copy it into a public place.",
-        "Trace group 1d26c75f0d6b6964: platform /api/check unexpected, 45 events, first 2026-12-26T02:42Z, last 2026-12-27T18:30Z, commit d50cd4d. The error text is in flisk-sh/.github-private, branch trace-notes, trace-notes.json; do not copy it into a public place."
+        "Trace group 1d26c75f0d6b6964: platform /api/check unexpected, 45 events, first 2026-12-26T02:42Z, last 2026-12-27T18:30Z, commit d50cd4d. The error text is in flisk-sh/.github-private, branch trace-notes, trace-notes.json; do not copy it into a public place.",
+        "Trace group e6f5877da1249e23: platform /api/check unexpected, 3 events, first 2026-12-27T21:48Z, last 2026-12-27T21:52Z, commit 5e8c03c. The error text is in flisk-sh/.github-private, branch trace-notes, trace-notes.json; do not copy it into a public place."
       ]
     },
     "flisk-sh/flisk-export": {
@@ -534,20 +565,16 @@
       "pr": "https://github.com/flisk-sh/gardener/pull/89"
     },
     "flisk-sh/search": {
-      "since": "2026-12-27T18:22:49.799Z",
+      "since": "2026-12-27T22:26:50.412Z",
       "failing": [
-        "deploy / Deploy"
-      ],
-      "fixedAt": "2026-12-27T20:22:51.263Z",
-      "pr": "https://github.com/flisk-sh/search/pull/171"
+        "Trace group 963028b531385557: search /mcp error, 1 events, first 2026-12-27T18:36Z, last 2026-12-27T18:36Z, commit unknown. The error text is in flisk-sh/.github-private, branch trace-notes, trace-notes.json; do not copy it into a public place."
+      ]
     },
     "flisk-sh/voto": {
-      "since": "2026-12-25T23:34:09.512Z",
+      "since": "2026-12-27T22:26:50.412Z",
       "failing": [
-        "Trace group 2fc4940fa2b179c6: voto /api error, 4 events, first 2026-12-27T00:57Z, last 2026-12-27T00:57Z, commit unknown. The error text is in flisk-sh/.github-private, branch trace-notes, trace-notes.json; do not copy it into a public place. Our own code threw it."
-      ],
-      "fixedAt": "2026-12-27T19:14:31.303Z",
-      "pr": "https://github.com/flisk-sh/voto/pull/50"
+        "Trace group 34ad42ad93db4e40: voto /page error, 2 events, first 2026-12-27T18:36Z, last 2026-12-27T18:36Z, commit unknown. The error text is in flisk-sh/.github-private, branch trace-notes, trace-notes.json; do not copy it into a public place."
+      ]
     },
     "flisk-sh/flisk-skills": {
       "since": "2026-12-26T00:24:45.090Z",
