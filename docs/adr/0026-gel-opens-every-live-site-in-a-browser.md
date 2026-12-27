@@ -40,6 +40,12 @@ A line that starts with "Live site" is now a kind of its own in the task (sectio
 sees the fault on the live site first, changes nothing when the site works again, and never takes a page away to silence a line. It keeps the
 branch name and title of a CI repair, because those take the repository off the list while the pull request is open (`isCiRepair`).
 
+## Amended 2026-12-27: a move between our own addresses is permanent
+
+The owner asked for Search Console findings to be fixed for every site at once. A front page that sends visitors to another Flisk host with 302, 303
+or 307 is now a problem, because a search engine may then keep the old address. 301 and 308 pass, and so does a redirect to a sign-in. Only the
+front page is looked at. A redirect rule made in the Cloudflare dashboard has no code to repair: the line then stays until a person changes the rule.
+
 ## Alternatives
 
 - **A parse test in every repository.** It finds this fault and no other, and needs a copy in each repository.
