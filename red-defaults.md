@@ -1,11 +1,14 @@
-# Red default branches (2026-12-27 19:14 UTC)
+# Red default branches (2026-12-27 20:22 UTC)
 
-66 fixed, 8 still red.
+69 fixed, 5 still red.
 
 ## Fixed
 
 | Repository | Was failing | Red since | Fixed | Pull request |
 |---|---|---|---|---|
+| flisk-sh/homebrew-tap | test (macos-latest) (cancelled) | 2026-12-27 15:33 | 2026-12-27 20:22 | https://github.com/flisk-sh/homebrew-tap/pull/49 |
+| flisk-sh/demos | SonarCloud Code Analysis (cancelled) | 2026-12-27 17:36 | 2026-12-27 20:22 | https://github.com/flisk-sh/demos/pull/63 |
+| flisk-sh/search | deploy / Deploy | 2026-12-27 18:22 | 2026-12-27 20:22 | https://github.com/flisk-sh/search/pull/171 |
 | flisk-sh/bot | Trace group 86194a73237c8b17: bot /bluesky error, 12 events, first 2026-12-17T11:11Z, last 2026-12-27T12:34Z, commit unknown. The error text is in flisk-sh/.github-private, branch trace-notes, trace-notes.json; do not copy it into a public place., Trace group 963251bb5d76270c: bot /bluesky error, 9 events, first 2026-12-14T20:08Z, last 2026-12-27T06:58Z, commit unknown. The error text is in flisk-sh/.github-private, branch trace-notes, trace-notes.json; do not copy it into a public place. | 2026-12-24 23:23 | 2026-12-27 19:14 | https://github.com/flisk-sh/bot/pull/125 |
 | flisk-sh/chat | Trace group e969264cbf22b838: chat /api/run unexpected, 9 events, first 2026-12-25T01:06Z, last 2026-12-27T01:45Z, commit 495512c. The error text is in flisk-sh/.github-private, branch trace-notes, trace-notes.json; do not copy it into a public place., Trace group 12c3e38a6528da7e: chat /api/run error, 4 events, first 2026-12-27T03:28Z, last 2026-12-27T03:30Z, commit c1b30bc. The error text is in flisk-sh/.github-private, branch trace-notes, trace-notes.json; do not copy it into a public place., Trace group cf034a06ac6cf2cf: chat /api/run error, 1 events, first 2026-12-27T06:57Z, last 2026-12-27T06:57Z, commit 4ddea86. The error text is in flisk-sh/.github-private, branch trace-notes, trace-notes.json; do not copy it into a public place., Trace group 6dafea168e487724: chat /api/run error, 1 events, first 2026-12-27T02:37Z, last 2026-12-27T02:37Z, commit dd7140e. The error text is in flisk-sh/.github-private, branch trace-notes, trace-notes.json; do not copy it into a public place. | 2026-12-24 19:24 | 2026-12-27 19:14 | https://github.com/flisk-sh/chat/pull/1235 |
 | flisk-sh/flisk-inference | Trace group d539537f222ef0d5: inference /v<n>/chat/completions error, 139 events, first 2026-12-22T21:37Z, last 2026-12-27T03:09Z, commit unknown. The error text is in flisk-sh/.github-private, branch trace-notes, trace-notes.json; do not copy it into a public place. | 2026-12-24 19:24 | 2026-12-27 19:14 | https://github.com/flisk-sh/flisk-inference/pull/266 |
@@ -77,11 +80,8 @@
 
 | Repository | Failing | Red since |
 |---|---|---|
-| flisk-sh/gel | tell, deploy / Deploy | 2026-12-22 13:41 |
+| flisk-sh/gel | selftest, deploy / Deploy | 2026-12-22 13:41 |
 | flisk-sh/flisk-service-definitions | SonarCloud Code Analysis | 2026-12-27 15:33 |
 | flisk-sh/code | SonarCloud Code Analysis | 2026-12-27 15:33 |
-| flisk-sh/homebrew-tap | test (macos-latest) (cancelled) | 2026-12-27 15:33 |
 | flisk-sh/platform | Trace group 86791edba15dc5fc: platform /api/check unexpected, 49 events, first 2026-12-26T02:42Z, last 2026-12-27T18:45Z, commit d50cd4d. The error text is in flisk-sh/.github-private, branch trace-notes, trace-notes.json; do not copy it into a public place., Trace group 1d26c75f0d6b6964: platform /api/check unexpected, 45 events, first 2026-12-26T02:42Z, last 2026-12-27T18:30Z, commit d50cd4d. The error text is in flisk-sh/.github-private, branch trace-notes, trace-notes.json; do not copy it into a public place. | 2026-12-27 15:33 |
-| flisk-sh/demos | SonarCloud Code Analysis (cancelled) | 2026-12-27 17:36 |
-| flisk-sh/search | deploy / Deploy | 2026-12-27 18:22 |
 | flisk-sh/compose-index | deploy / Deploy | 2026-12-27 19:14 |
