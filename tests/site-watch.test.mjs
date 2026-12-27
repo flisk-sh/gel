@@ -48,6 +48,16 @@ test("a page Cloudflare does not let us see is unknown, never broken", () => {
   assert.equal(judge({ url: URL_, events: [], seen: drawn }).state, "unknown");
 });
 
+test("a front page that moved to another of our addresses says so for good", () => {
+  const old = "https://demo.flisk.sh/";
+  const moved = (status, to, from = old) => judge({ url: from, seen: drawn, events: [{ method: "Network.requestWillBeSent", params: { type: "Document", request: { url: to }, redirectResponse: { url: from, status } } }, page({ url: to })] });
+  assert.match(moved(302, "https://demo.flisk.si/").problems[0].text, /demo\.flisk\.si with 302, a temporary redirect/);
+  assert.equal(moved(307, "https://demo.flisk.si/").problems[0].host, "demo.flisk.sh");
+  for (const fine of [moved(301, "https://demo.flisk.si/"), moved(308, "https://demo.flisk.si/"), moved(302, "https://login.flisk.si/"), moved(302, "https://account.flisk.si/"), moved(302, "https://app.flisk.si/"),
+    moved(302, "https://publish.flisk.si/auth/github"), moved(302, "https://demo.flisk.sh/en/"), moved(302, "https://github.com/x"),
+    moved(302, "https://demo.flisk.si/d/1", "https://demo.flisk.sh/new")]) assert.equal(fine.state, "ok");
+});
+
 // Each look is one entry: the events Chrome sent, and what the page showed.
 const browserOf = (looks) => {
   const events = [];
