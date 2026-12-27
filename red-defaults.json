@@ -1,12 +1,13 @@
 {
-  "at": "2026-12-27T19:14:31.303Z",
+  "at": "2026-12-27T20:22:51.263Z",
   "red": [
     {
-      "repo": "flisk-sh/homebrew-tap",
+      "repo": "flisk-sh/gel",
       "branch": "main",
       "private": false,
       "failing": [
-        "test (macos-latest) (cancelled)"
+        "selftest",
+        "deploy / Deploy"
       ]
     },
     {
@@ -42,14 +43,6 @@
       "private": false,
       "failing": [
         "SonarCloud Code Analysis"
-      ]
-    },
-    {
-      "repo": "flisk-sh/demos",
-      "branch": "main",
-      "private": false,
-      "failing": [
-        "SonarCloud Code Analysis (cancelled)"
       ]
     }
   ],
@@ -146,7 +139,7 @@
     "flisk-sh/gel": {
       "since": "2026-12-22T13:41:34.751Z",
       "failing": [
-        "tell",
+        "selftest",
         "deploy / Deploy"
       ]
     },
@@ -287,7 +280,9 @@
       "since": "2026-12-27T15:33:03.742Z",
       "failing": [
         "test (macos-latest) (cancelled)"
-      ]
+      ],
+      "fixedAt": "2026-12-27T20:22:51.263Z",
+      "pr": "https://github.com/flisk-sh/homebrew-tap/pull/49"
     },
     "flisk-sh/scoop-bucket": {
       "since": "2026-12-21T20:42:07.846Z",
@@ -301,7 +296,9 @@
       "since": "2026-12-27T17:36:11.683Z",
       "failing": [
         "SonarCloud Code Analysis (cancelled)"
-      ]
+      ],
+      "fixedAt": "2026-12-27T20:22:51.263Z",
+      "pr": "https://github.com/flisk-sh/demos/pull/63"
     },
     "flisk-sh/website": {
       "since": "2026-12-25T19:41:31.752Z",
@@ -550,7 +547,9 @@
       "since": "2026-12-27T18:22:49.799Z",
       "failing": [
         "deploy / Deploy"
-      ]
+      ],
+      "fixedAt": "2026-12-27T20:22:51.263Z",
+      "pr": "https://github.com/flisk-sh/search/pull/171"
     },
     "flisk-sh/voto": {
       "since": "2026-12-25T23:34:09.512Z",
