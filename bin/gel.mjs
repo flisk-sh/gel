@@ -549,9 +549,9 @@ async function main() {
   }
   if (cmd === "init") {
     // gel init [--root .] [--mode block|report] [--strict] [--force] [--dry-run]: add GEL to a repo (caller workflow +
-    // docs/gel.json, every guard "block") and scan it at once. Exits 1 when a blocking guard already finds something.
+    // docs/gel.json; "block" in a house repository, "report" in any other) and scan it at once. Exits 1 when a blocking guard already finds something.
     const root = resolve(opt("root", "."));
-    const files = initPlan(root, { mode: opt("mode", "block"), strict: args.includes("--strict") });
+    const files = initPlan(root, { mode: opt("mode", undefined), strict: args.includes("--strict") });
     const done = args.includes("--dry-run") ? files.map((f) => ({ path: f.path, action: f.exists && !args.includes("--force") ? "would keep" : "would write" })) : initApply(root, files, { force: args.includes("--force") });
     for (const d of done) console.log(`${d.action.padEnd(10)} ${d.path}`);
     if (args.includes("--dry-run")) process.exit(0);
@@ -565,7 +565,10 @@ async function main() {
       console.log(`${level === "block" ? "BLOCK" : "report"}  ${g}: ${r.count}`);
       for (const f of r.findings.slice(0, 10)) console.log(`   ${f.file}${f.line ? `:${f.line}` : ""} ${f.message}`);
     }
-    console.log(blocking ? `\ngel init: ${blocking} blocking finding(s). CI will fail until they are fixed.` : "\ngel init: clean. Every guard passes.");
+    const found = Object.values(scan).some((r) => r.count);
+    if (blocking) console.log(`\ngel init: ${blocking} blocking finding(s). CI will fail until they are fixed.`);
+    else if (cfg.mode === "report") console.log(`\ngel init: ${found ? "findings above are only reported" : "clean"}. Nothing blocks. To turn blocking on, set "mode": "block" in docs/gel.json.`);
+    else console.log("\ngel init: clean. Every guard passes.");
     process.exit(blocking ? 1 : 0);
   }
   if (cmd === "queue-ready") {

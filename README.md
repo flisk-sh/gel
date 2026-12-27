@@ -23,7 +23,9 @@ git clone https://github.com/flisk-sh/gel && cd gel
 node bin/gel.mjs run --root /path/to/your/repo
 ```
 
-It prints a table of the guards with findings and their level, one line that counts the rest (`58 passed, 23 do not apply`; `--all` lists them), then the first findings of each. A guard with nothing to look at, such as a Docker guard in a repository without a Dockerfile, does not apply and is never counted as a pass. Most guards are in `report` mode until you say otherwise. Five block with no config: `secret-scan`, `conflict-markers`, `public-env-secrets`, `pinned-actions` and `workflow-permissions`. Set one to `report` or `off` in `docs/gel.json` to opt out, or set `"mode": "report"` to keep everything advisory.
+It prints a table of the guards with findings and their level, one line that counts the rest (`58 passed, 23 do not apply`; `--all` lists them), then the first findings of each. A guard with nothing to look at, such as a Docker guard in a repository without a Dockerfile, does not apply and is never counted as a pass. Most guards are in `report` mode until you say otherwise. Four block with no config: `secret-scan`, `conflict-markers`, `public-env-secrets` and `workflow-permissions`. Set one to `report` or `off` in `docs/gel.json` to opt out, or set `"mode": "report"` to keep everything advisory.
+
+`node bin/gel.mjs init --root /path/to/your/repo` writes the workflow and `docs/gel.json`. A new repository starts in `report` mode: GEL shows what it finds and blocks nothing. To turn blocking on, change `"mode"` to `"block"` in that file, or run `init --mode block`. Flisk's own repositories start in `block` mode.
 
 Pin to a tag or a commit if you want a fixed version. `@v1` is a moving tag that follows `main`, so it picks up new guards without a change on your side.
 
