@@ -1,11 +1,12 @@
-# Red default branches (2026-12-27 08:34 UTC)
+# Red default branches (2026-12-27 09:24 UTC)
 
-54 fixed, 19 still red.
+55 fixed, 18 still red.
 
 ## Fixed
 
 | Repository | Was failing | Red since | Fixed | Pull request |
 |---|---|---|---|---|
+| flisk-sh/flisk-ecommerce-example | CI passed, storefront-build (cancelled) | 2026-12-27 08:34 | 2026-12-27 09:24 | https://github.com/flisk-sh/flisk-ecommerce-example/pull/82 |
 | flisk-sh/maps | Trace group ec7a715b5f2b4795: maps /api/count error, 2 events, first 2026-12-26T16:23Z, last 2026-12-26T18:47Z, commit unknown. The error text is in flisk-sh/.github-private, branch trace-notes, trace-notes.json; do not copy it into a public place. | 2026-12-26 19:24 | 2026-12-27 07:32 | https://github.com/flisk-sh/maps/pull/105 |
 | flisk-sh/ranker | Trace group 63fcb5016ed1de98: ranker /api error, 6 events, first 2026-12-26T16:23Z, last 2026-12-26T16:23Z, commit unknown. The error text is in flisk-sh/.github-private, branch trace-notes, trace-notes.json; do not copy it into a public place. | 2026-12-26 17:31 | 2026-12-27 07:32 | https://github.com/flisk-sh/ranker/pull/186 |
 | flisk-sh/flisk-saas-starter | 🚀 Flisk end-to-end smoke test (pinned) | 2026-12-26 14:30 | 2026-12-27 03:26 | https://github.com/flisk-sh/flisk-saas-starter/pull/137 |
@@ -83,4 +84,3 @@
 | flisk-sh/login | Trace group c334d0697ef37563: login /page error, 16 events, first 2026-12-26T18:47Z, last 2026-12-26T21:46Z, commit unknown. The error text is in flisk-sh/.github-private, branch trace-notes, trace-notes.json; do not copy it into a public place. | 2026-12-26 22:30 |
 | flisk-sh/jobs | Trace group 684069a7766c3ace: jobs /api error, 1 events, first 2026-12-26T19:29Z, last 2026-12-26T19:29Z, commit unknown. The error text is in flisk-sh/.github-private, branch trace-notes, trace-notes.json; do not copy it into a public place., Trace group a2e1107e8221ad92: jobs /api/count error, 1 events, first 2026-12-26T18:47Z, last 2026-12-26T18:47Z, commit unknown. The error text is in flisk-sh/.github-private, branch trace-notes, trace-notes.json; do not copy it into a public place. | 2026-12-26 22:30 |
 | flisk-sh/link-preview | Trace group d4dd2b75a992e027: link-preview /api/count error, 1 events, first 2026-12-26T18:47Z, last 2026-12-26T18:47Z, commit unknown. The error text is in flisk-sh/.github-private, branch trace-notes, trace-notes.json; do not copy it into a public place. | 2026-12-26 22:30 |
-| flisk-sh/flisk-ecommerce-example | CI passed, storefront-build (cancelled) | 2026-12-27 08:34 |
