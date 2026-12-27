@@ -1,8 +1,8 @@
 {
-  "at": "2026-12-27T22:26:54.905Z",
+  "at": "2026-12-27T23:22:23.533Z",
   "fixer": {
-    "last": "2026-12-27T09:20:34Z",
-    "late": true
+    "last": "2026-12-27T23:12:25Z",
+    "late": false
   },
   "issues": [
     {
@@ -13,7 +13,8 @@
       "what": "nav_start_free",
       "path": "/docs/quickstart/",
       "last": "2026-12-19T00:00:00Z",
-      "status": "waiting"
+      "status": "looked",
+      "verdict": "works"
     }
   ]
 }
