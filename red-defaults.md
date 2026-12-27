@@ -1,6 +1,6 @@
-# Red default branches (2026-12-27 07:32 UTC)
+# Red default branches (2026-12-27 08:34 UTC)
 
-55 fixed, 18 still red.
+54 fixed, 19 still red.
 
 ## Fixed
 
@@ -60,7 +60,6 @@
 | flisk-sh/flisk-template-launch | Dependabot | 2026-12-20 22:15 | 2026-12-21 00:40 | https://github.com/flisk-sh/flisk-template-launch/pull/30 |
 | flisk-sh/flisk-marketplaces | SonarCloud Code Analysis | 2026-12-20 22:15 | 2026-12-21 00:40 | https://github.com/flisk-sh/flisk-marketplaces/pull/95 |
 | flisk-sh/flisk-model | gel / GEL guards | 2026-12-20 22:15 | 2026-12-21 00:40 | https://github.com/flisk-sh/flisk-model/pull/60 |
-| flisk-sh/flisk-ecommerce-example | storefront-build | 2026-12-20 22:15 | 2026-12-20 22:37 | https://github.com/flisk-sh/flisk-ecommerce-example/pull/68 |
 
 ## Still red
 
@@ -84,3 +83,4 @@
 | flisk-sh/login | Trace group c334d0697ef37563: login /page error, 16 events, first 2026-12-26T18:47Z, last 2026-12-26T21:46Z, commit unknown. The error text is in flisk-sh/.github-private, branch trace-notes, trace-notes.json; do not copy it into a public place. | 2026-12-26 22:30 |
 | flisk-sh/jobs | Trace group 684069a7766c3ace: jobs /api error, 1 events, first 2026-12-26T19:29Z, last 2026-12-26T19:29Z, commit unknown. The error text is in flisk-sh/.github-private, branch trace-notes, trace-notes.json; do not copy it into a public place., Trace group a2e1107e8221ad92: jobs /api/count error, 1 events, first 2026-12-26T18:47Z, last 2026-12-26T18:47Z, commit unknown. The error text is in flisk-sh/.github-private, branch trace-notes, trace-notes.json; do not copy it into a public place. | 2026-12-26 22:30 |
 | flisk-sh/link-preview | Trace group d4dd2b75a992e027: link-preview /api/count error, 1 events, first 2026-12-26T18:47Z, last 2026-12-26T18:47Z, commit unknown. The error text is in flisk-sh/.github-private, branch trace-notes, trace-notes.json; do not copy it into a public place. | 2026-12-26 22:30 |
+| flisk-sh/flisk-ecommerce-example | CI passed, storefront-build (cancelled) | 2026-12-27 08:34 |
