@@ -1,11 +1,11 @@
-# Open issues (2026-12-27 19:52 UTC)
+# Open issues (2026-12-27 21:53 UTC)
 
-448 open issues in 99 repositories; 194 are in the queues below (at most 20 each).
+447 open issues in 99 repositories; 194 are in the queues below (at most 20 each).
 
 | Repository | Open | In queue | Taken by an open PR | Hunts to close |
 |---|---|---|---|---|
 | flisk-sh/chat | 89 | 20 | 0 | 0 |
-| flisk-sh/flisk-cli | 53 | 20 | 0 | 1 |
+| flisk-sh/flisk-cli | 52 | 20 | 0 | 1 |
 | flisk-sh/code | 35 | 5 | 0 | 0 |
 | flisk-sh/run-my-agents | 29 | 20 | 0 | 0 |
 | flisk-sh/founder | 25 | 20 | 0 | 0 |
@@ -49,7 +49,7 @@
 | flisk-sh/analytics | 2 | 1 | 0 | 0 |
 | flisk-sh/learn | 2 | 1 | 0 | 0 |
 | flisk-sh/login | 2 | 2 | 0 | 0 |
-| flisk-sh/ads | 2 | 1 | 0 | 0 |
+| flisk-sh/partners | 2 | 1 | 0 | 0 |
 | flisk-sh/translate | 2 | 1 | 0 | 0 |
 | flisk-sh/flisk-user-management | 1 | 0 | 0 | 0 |
 | flisk-sh/flisk-labs | 1 | 0 | 0 | 0 |
