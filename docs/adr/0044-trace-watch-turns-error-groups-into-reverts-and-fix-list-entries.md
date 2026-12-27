@@ -1,6 +1,6 @@
 # 0044. Trace watch turns error groups into reverts and fix-list entries
 
-Date: 2026-12-24. Status: accepted by the owner's decision of the same day (flisk-sh/.github [ADR 0006](https://github.com/flisk-sh/.github/blob/main/docs/adr/0006-the-platform-course-finds-our-bugs.md), decision 5): the fixer is a GEL job, working name Trace watch, not a second bot or product, and no model runs inside it. It reads Traces with the token GitHub signs for the job ([flisk-sh/connectors ADR 0150](https://github.com/flisk-sh/connectors/blob/main/docs/adr/0150-gel-reads-traces-with-a-github-oidc-token.md), accepted 2026-12-24).
+Date: 2026-12-24. Status: accepted by the owner's decision of the same day (flisk-sh/.github [ADR 0006](https://github.com/flisk-sh/.github/blob/main/docs/adr/0006-the-platform-course-finds-our-bugs.md), decision 5): the fixer is a GEL job, working name Trace watch, not a second bot or product, and no model runs inside it. It reads Traces with the token GitHub signs for the job ([flisk-sh/connectors ADR 0150](https://github.com/flisk-sh/connectors/blob/main/docs/adr/0150-gel-reads-traces-with-a-github-oidc-token.md), accepted 2026-12-24). Extended by [ADR 0048](0048-a-bug-travels-from-traces-to-a-merged-fix-by-itself.md) and [ADR 0081](0081-an-error-from-traces-is-settled-only-when-it-stays-away.md).
 
 ## Context
 

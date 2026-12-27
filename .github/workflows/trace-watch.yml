@@ -26,6 +26,7 @@ jobs:
     permissions:
       contents: read
       id-token: write # only this job: the token for traces.flisk.si
+      issues: write # the one issue with what only the owner can settle
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
@@ -45,7 +46,7 @@ jobs:
         run: |
           gh api "repos/${{ github.repository }}/contents/trace-watch.json?ref=trace-watch" --jq .content 2>/dev/null | base64 -d > previous.json || true
           node scripts/trace-watch.mjs --previous previous.json --notes trace-notes.json $DRY > trace-watch.json
-          if [ -s trace-watch.json ]; then { echo '```json'; cat trace-watch.json; echo '```'; } >> "$GITHUB_STEP_SUMMARY"; fi
+          if [ -s trace-watch.json ]; then { node -e 'const { score } = JSON.parse(require("fs").readFileSync("trace-watch.json")); for (const k in score) console.log(`- ${k}: ${score[k]}`)'; echo; echo '```json'; cat trace-watch.json; echo '```'; } >> "$GITHUB_STEP_SUMMARY"; fi
       - name: Publish on the trace-watch branch
         if: ${{ !inputs.dry_run }}
         env:
@@ -75,3 +76,11 @@ jobs:
           cur=$(gh api "repos/$NOTES/contents/trace-notes.json?ref=trace-notes" --jq .sha 2>/dev/null || true)
           case "$cur" in *message*) cur= ;; esac
           gh api -X PUT "repos/$NOTES/contents/trace-notes.json" -f message="chore: trace notes" -f content="$(base64 -w0 trace-notes.json)" -f branch=trace-notes ${cur:+-f sha="$cur"} >/dev/null
+      # Last, so that a fault here stops nothing above (docs/adr/0081).
+      - name: Say what needs the owner
+        if: ${{ !inputs.dry_run }}
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          [ -s trace-watch.json ] || exit 0
+          node scripts/trace-owner.mjs --apply < trace-watch.json

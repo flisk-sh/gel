@@ -1,6 +1,6 @@
 # 0048. A bug travels from Traces to a merged fix by itself
 
-Date: 2026-12-24. Status: accepted by the owner, who asked for the whole path to be decided, built and shown on one real bug. Continues [ADR 0044](0044-trace-watch-turns-error-groups-into-reverts-and-fix-list-entries.md). Belongs to [.github ADR 0006](https://github.com/flisk-sh/.github/blob/main/docs/adr/0006-the-platform-course-finds-our-bugs.md).
+Date: 2026-12-24. Status: accepted by the owner, who asked for the whole path to be decided, built and shown on one real bug. Extended by [ADR 0081](0081-an-error-from-traces-is-settled-only-when-it-stays-away.md), which says when a group is done. Continues [ADR 0044](0044-trace-watch-turns-error-groups-into-reverts-and-fix-list-entries.md). Belongs to [.github ADR 0006](https://github.com/flisk-sh/.github/blob/main/docs/adr/0006-the-platform-course-finds-our-bugs.md).
 
 ## Context
 
