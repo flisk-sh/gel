@@ -1,4 +1,4 @@
-# 0088. An API is judged by its description, and only a new one by how it looks
+# 0092. An API is judged by its description, and only a new one by how it looks
 
 Date: 2026-12-27. Status: accepted, as step 5 of [ADR 0082](0082-guards-are-split-into-core-and-house.md), part 5. The rules themselves are in
 [platform ADR 0022](https://github.com/flisk-sh/platform/blob/main/docs/adr/0022-every-product-has-an-api.md), which the owner accepted on 2026-12-27.
