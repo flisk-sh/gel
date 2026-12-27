@@ -1,5 +1,5 @@
 {
-  "at": "2026-12-27T14:05:26.778Z",
+  "at": "2026-12-27T15:33:08.543Z",
   "fixer": {
     "last": "2026-12-27T09:20:34Z",
     "late": false
@@ -13,16 +13,6 @@
       "what": "nav_start_free",
       "path": "/docs/quickstart/",
       "last": "2026-12-19T00:00:00Z",
-      "status": "waiting"
-    },
-    {
-      "id": "b030f86ed00d",
-      "repo": "flisk-sh/videos",
-      "site": "videos.flisk.si",
-      "code": "page_again",
-      "what": "",
-      "path": "/watch",
-      "last": "2026-12-22T00:00:00Z",
       "status": "waiting"
     }
   ]
