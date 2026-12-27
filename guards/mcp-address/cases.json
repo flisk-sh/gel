@@ -1,0 +1,114 @@
+[
+ {
+  "name": "old address in the readme",
+  "label": "bad",
+  "cfg": {
+   "mcp_retired": [
+    {
+     "old": "mcp.example.com",
+     "new": "app.example.org/mcp",
+     "why": "a directory listing still uses it"
+    }
+   ]
+  },
+  "files": {
+   "README.md": "Add https://mcp.example.com/mcp to your client.\n"
+  }
+ },
+ {
+  "name": "old address in a server card",
+  "label": "bad",
+  "cfg": {
+   "mcp_retired": [
+    {
+     "old": "mcp.example.com",
+     "new": "app.example.org/mcp",
+     "why": "a directory listing still uses it"
+    }
+   ]
+  },
+  "files": {
+   "site/.well-known/mcp-server-card.json": "{\"url\": \"https://MCP.example.com/mcp\"}\n"
+  }
+ },
+ {
+  "name": "second host not listed",
+  "label": "bad",
+  "cfg": {},
+  "files": {
+   "workers/app/wrangler.toml": "main = \"src/index.js\"\nroutes = [\n  { pattern = \"app.example.org\", custom_domain = true },\n  { pattern = \"mcp.example.com\", custom_domain = true },\n]\n",
+   "workers/app/src/index.js": "export default { fetch(req) { const { pathname } = new URL(req.url); if (pathname === \"/mcp\") return answer(req); } };\n"
+  }
+ },
+ {
+  "name": "second host in jsonc",
+  "label": "bad",
+  "cfg": {},
+  "files": {
+   "wrangler.jsonc": "{\n // routes\n \"routes\": [{\"pattern\": \"a.example.org\", \"custom_domain\": true}, {\"pattern\": \"b.example.org\", \"custom_domain\": true}]\n}",
+   "src/index.ts": "export default { fetch(req) { const { pathname } = new URL(req.url); if (pathname === \"/mcp\") return answer(req); } };\n"
+  }
+ },
+ {
+  "name": "new address",
+  "label": "good",
+  "cfg": {
+   "mcp_retired": [
+    {
+     "old": "mcp.example.com",
+     "new": "app.example.org/mcp",
+     "why": "a directory listing still uses it"
+    }
+   ]
+  },
+  "files": {
+   "README.md": "Add https://app.example.org/mcp to your client. Not xmcp.example.com or mcp.example.com.au.\n"
+  }
+ },
+ {
+  "name": "old address in history",
+  "label": "good",
+  "cfg": {
+   "mcp_retired": [
+    {
+     "old": "mcp.example.com",
+     "new": "app.example.org/mcp",
+     "why": "a directory listing still uses it"
+    }
+   ]
+  },
+  "files": {
+   "CHANGELOG.md": "moved from mcp.example.com\n",
+   "docs/adr/0001-move.md": "mcp.example.com\n",
+   "docs/bench/mcp-probe.json": "{\"url\":\"https://mcp.example.com/mcp\"}"
+  }
+ },
+ {
+  "name": "retired host keeps its route",
+  "label": "good",
+  "cfg": {
+   "mcp_retired": [
+    {
+     "old": "mcp.example.com",
+     "new": "app.example.org/mcp",
+     "why": "a directory listing still uses it"
+    }
+   ]
+  },
+  "files": {
+   "workers/app/wrangler.toml": "main = \"src/index.js\"\nroutes = [\n  { pattern = \"app.example.org\", custom_domain = true },\n  { pattern = \"mcp.example.com\", custom_domain = true },\n]\n",
+   "workers/app/src/index.js": "export default { fetch(req) { const { pathname } = new URL(req.url); if (pathname === \"/mcp\") return answer(req); } };\n"
+  }
+ },
+ {
+  "name": "two hosts without mcp, www and a staging host",
+  "label": "good",
+  "cfg": {},
+  "files": {
+   "site/wrangler.toml": "main = \"src/index.js\"\nroutes = [\n  { pattern = \"app.example.org\", custom_domain = true },\n  { pattern = \"mcp.example.com\", custom_domain = true },\n]\n",
+   "site/src/index.js": "export default { fetch() { return page(); } };\n",
+   "api/wrangler.toml": "routes = [{ pattern = \"api.example.org\", custom_domain = true }, { pattern = \"www.api.example.org\", custom_domain = true }]\n[env.staging]\nroutes = [{ pattern = \"staging.example.org\", custom_domain = true }]\n",
+   "api/src/index.js": "export default { fetch(req) { const { pathname } = new URL(req.url); if (pathname === \"/mcp\") return answer(req); } };\n"
+  }
+ }
+]
