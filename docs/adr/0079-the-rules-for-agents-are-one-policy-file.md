@@ -1,6 +1,6 @@
 # 0079. The rules for agents are one policy file
 
-Date: 2026-12-27. Status: proposed. The owner chose this design on 2026-12-27; accepted when the owner merges it.
+Date: 2026-12-27. Status: accepted by the owner on 2026-12-27, who also said yes to the merge.
 
 ## Context
 
