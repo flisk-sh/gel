@@ -46,8 +46,11 @@ test("customDomains takes the nearest wrangler config and titleFromName reads ca
 test("addDiscover copies the initialize reply for both routing styles", () => {
   const one = addDiscover(`  if (msg.method === 'initialize') return reply({ protocolVersion: '2025-06-18', capabilities: { tools: {} }, instructions: 'Read; then (write).' });\n`);
   assert.match(one, /if \(msg\.method === "server\/discover"\) return reply\(\{ resultType: "complete", supportedVersions: \["2026-07-28".*instructions: 'Read; then \(write\)\.' \}\);/);
+  const list = `const V = ["2025-06-18", "2024-11-05"];\n`;
   const block = `    case "initialize": {\n      const asked = String(params.protocolVersion ?? "");\n      return ok({\n        protocolVersion: V.includes(asked)\n          ? asked\n          : V[0],\n        capabilities: {},\n      });\n    }\n`;
-  const out = addDiscover(block);
+  assert.equal(addDiscover(block), block); // no list to read
+  const out = addDiscover(list + block).slice(list.length);
+  assert.match(out, /supportedVersions: \["2026-07-28", "2025-06-18", "2024-11-05"\]/);
   assert.match(out, /^    case "server\/discover":\n      return ok\(\{/);
   assert.doesNotMatch(out.slice(0, out.indexOf('case "initialize"')), /asked/);
   new Function("params", "V", "ok", "method", `switch (method) {\n${out}}`);
