@@ -31,7 +31,11 @@ test("outside a house init only reports, and one word turns blocking on", () => 
   assert.match(r.stdout, /Nothing blocks/);
   assert.doesNotMatch(r.stdout, /^BLOCK/m);
   assert.equal(written(root).mode, "report");
-  assert.deepEqual(Object.keys(written(root).guards), NEEDS_DECLARATION);
+  assert.deepEqual(Object.keys(written(root).guards), NEEDS_DECLARATION.filter((g) => houseOf(g) === null), "no check of a house is named");
+  assert.doesNotMatch(r.stdout, /north-star/);
+  const caller = readFileSync(join(root, ".github/workflows/gel.yml"), "utf8");
+  assert.match(caller, /gel\.yml@v1\n {4}with: \{ gel_ref: v1 \}/);
+  assert.match(caller, /branches: \[main, master\]/);
   writeFileSync(join(root, "docs/gel.json"), JSON.stringify({ ...written(root), mode: "block" }));
   const run = spawnSync(process.execPath, [gel, "run", "--root", root], { encoding: "utf8", env: { ...process.env, GITHUB_REPOSITORY: "acme/shop" } });
   assert.equal(run.status, 1, run.stdout);
@@ -42,6 +46,7 @@ test("a house repository still starts in block mode", () => {
   initFor("flisk-sh/shop", root);
   assert.equal(written(root).mode, "block");
   assert.equal(written(root).guards["pinned-actions"], "block");
+  assert.match(readFileSync(join(root, ".github/workflows/gel.yml"), "utf8"), /gel\.yml@[0-9a-f]{40} /);
 });
 
 test("init --mode block writes the caller and a config with every guard blocking", () => {

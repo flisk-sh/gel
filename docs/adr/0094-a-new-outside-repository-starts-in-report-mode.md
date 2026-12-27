@@ -10,6 +10,7 @@ A new user who is stopped before seeing what the checks do is likely to remove t
 ## Decision
 
 In a repository with no house, `gel init` writes `"mode": "report"`. It lists only the checks that cannot judge a bare checkout, so changing `"mode"` to `"block"` turns blocking on.
+The workflow it writes, and the one `rollout.mjs` opens there, follows the `v1` tag: nobody bumps an outsider's pin, and the pinned template was 34 releases old.
 `--mode block` and `--strict` still block from the start. A repository of a house starts in `block` mode, as before.
 
 ## Alternatives
