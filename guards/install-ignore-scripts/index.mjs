@@ -11,6 +11,8 @@
 // Global installs (`-g`, `--global`) and comment lines are skipped.
 // Existing hits are frozen in docs/gel.json as "install_ignore_scripts": {"baseline": {"<file>": <count>}}: a file may
 // only get cleaner, a file not listed must be clean. Lower the numbers after fixing files.
+import { commandLines, partsOf } from "../../lib/command-lines.mjs";
+
 export const name = "install-ignore-scripts";
 
 const INSTALL = /(^|[\s;&|(`'"])(?:bun\s+(?:install|add|i)|npm\s+(?:ci|install|add|i)|pnpm\s+(?:install|add|i)|yarn\s+(?:install|add))(?=\s|$|[;&|)`'"])/;
@@ -34,19 +36,18 @@ function unpinnedPackage(args) {
 export function hitsFor(file, text) {
   if (!isWorkflow(file)) return [];
   const out = [];
-  text.split("\n").forEach((raw, i) => {
-    if (/^\s*#/.test(raw) || /^\s*-?\s*uses\s*:/.test(raw)) return;
-    const line = raw.replace(/\s+#.*$/, "");
+  commandLines(text).forEach((l, i) => {
+    if (/^\s*-?\s*uses\s*:/.test(l.text)) return;
     // Each command on the line on its own: `bun install --ignore-scripts || bun install` still runs scripts when the
     // first install fails, and SonarCloud flags the fallback.
-    for (const part of line.split(/\|\||&&|;/)) {
+    for (const part of partsOf(l)) {
       if (INSTALL.test(part) && !/--ignore-scripts|YARN_ENABLE_SCRIPTS=(?:false|0)/.test(part) && !GLOBAL.test(part)) {
         out.push({ file, line: i + 1, message: `install runs dependency scripts, add --ignore-scripts (S6505): ${part.trim().replace(/^-\s*(run:\s*)?|^run:\s*/, "").slice(0, 80)}` });
       }
     }
-    const m = RUNNER.exec(line);
+    const m = RUNNER.test(l.text) ? RUNNER.exec(l.whole) : null;
     // `npx --yes` installs a missing package without asking, and the install runs its lifecycle scripts.
-    if (m && m[2] === "npx" && /(^|\s)(?:--yes|-y)(?=\s|$)/.test(m[3]) && !/--ignore-scripts/.test(line)) {
+    if (m && m[2] === "npx" && /(^|\s)(?:--yes|-y)(?=\s|$)/.test(m[3]) && !/--ignore-scripts/.test(l.whole)) {
       out.push({ file, line: i + 1, message: "`npx --yes` installs the package on demand and runs its lifecycle scripts: install it first with --ignore-scripts, or add --ignore-scripts (S6505)" });
     }
     if (m && !SAFE_RUN.test(m[3]) && !GLOBAL.test(m[3])) {

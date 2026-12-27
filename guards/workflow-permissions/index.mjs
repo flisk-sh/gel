@@ -9,7 +9,6 @@ export const name = "workflow-permissions";
 //   - `pull_request_target` checks out the pull request head
 // A workflow that only runs as `workflow_call` gets its caller's token, so the caller is checked instead.
 
-const TRIGGERS = /\b(push|pull_request|pull_request_target|schedule|workflow_dispatch|issues|issue_comment|release|merge_group|workflow_run|repository_dispatch|discussion|check_run|check_suite|create|delete|deployment|fork|gollum|label|milestone|page_build|public|registry_package|status|watch)\b/;
 
 function onBlock(lines) {
   const i = lines.findIndex((l) => /^["']?on["']?\s*:/.test(l));
@@ -17,6 +16,16 @@ function onBlock(lines) {
   const out = [lines[i].replace(/^["']?on["']?\s*:/, "")];
   for (let j = i + 1; j < lines.length && (/^\s/.test(lines[j]) || lines[j].trim() === ""); j++) out.push(lines[j]);
   return out.join("\n");
+}
+
+const withoutHash = (l) => { const at = l.search(/(?:^|\s)#/); return at < 0 ? l : l.slice(0, at); };
+// The events that start the workflow. Only the names count: an input called `release` or a comment that says "push" is no event.
+function events(on) {
+  const [inline, ...rest] = on.split("\n").map(withoutHash);
+  if (inline.trim()) return [inline, ...rest].join(" ").match(/\w+/g) ?? []; // `push` or `[push, pull_request]`, also over more lines
+  const body = rest.filter((l) => l.trim());
+  const indent = body[0]?.match(/^\s*/)[0].length;
+  return body.filter((l) => l.match(/^\s*/)[0].length === indent).map((l) => /^\s*(?:-\s*)?["']?(\w+)/.exec(l)?.[1]).filter(Boolean);
 }
 
 function jobs(lines) {
@@ -46,12 +55,12 @@ export function run({ files, read }) {
     const text = read(f);
     if (text === null) continue;
     const lines = text.split("\n");
-    const on = onBlock(lines);
-    const onlyCall = /workflow_call/.test(on) && !TRIGGERS.test(on.replace(/workflow_call/g, ""));
+    const on = events(onBlock(lines));
+    const onlyCall = on.length > 0 && on.every((e) => e === "workflow_call");
     lines.forEach((l, i) => {
       if (/^\s*permissions\s*:\s*["']?write-all["']?\s*(#.*)?$/.test(l)) findings.push({ file: f, line: i + 1, message: "permissions: write-all gives the token every scope" });
     });
-    if (/pull_request_target/.test(on)) {
+    if (on.includes("pull_request_target")) {
       lines.forEach((l, i) => {
         if (/^\s*ref\s*:.*github\.event\.pull_request\.head\.(sha|ref)|^\s*ref\s*:.*github\.head_ref/.test(l))
           findings.push({ file: f, line: i + 1, message: "pull_request_target checks out the pull request's own code with a write token" });

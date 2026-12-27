@@ -14,19 +14,23 @@ export function hitsFor(file, text) {
   const out = [];
   const lines = text.split("\n");
   for (let i = 0; i < lines.length; i++) {
-    const start = i;
     let cmd = lines[i];
+    const starts = [[0, i]]; // where each line begins in the joined command, so a finding names the line of its pip call
     // Join `\` continuations, dropping comment lines inside the instruction.
     while (/\\\s*$/.test(cmd) && i + 1 < lines.length) {
       i++;
-      cmd = cmd.replace(/\\\s*$/, " ") + (/^\s*#/.test(lines[i]) ? "" : lines[i]);
+      cmd = cmd.replace(/\\\s*$/, " ");
+      starts.push([cmd.length, i]);
+      cmd += (/^\s*#/.test(lines[i]) ? "" : lines[i]);
     }
     if (!/^\s*RUN\s/i.test(cmd) || /NOSONAR/.test(cmd)) continue;
     // One finding per pip call: split the instruction at `&&`, `;` and `||`.
-    for (const part of cmd.split(/&&|\|\||;/)) {
+    let at = 0;
+    for (const part of cmd.split(/(&&|\|\||;)/)) {
+      const pip = at + Math.max(0, part.search(/\bpip|\bpython/));
+      at += part.length;
       if (PIP_INSTALL.test(part) && !/--only-binary\b/.test(part)) {
-        out.push({ file, line: start + 1, message: "pip install without `--only-binary :all:` can run a package's setup script during the build (S8541)" });
-        break;
+        out.push({ file, line: starts.findLast(([from]) => from <= pip)[1] + 1, message: "pip install without `--only-binary :all:` can run a package's setup script during the build (S8541)" });
       }
     }
   }

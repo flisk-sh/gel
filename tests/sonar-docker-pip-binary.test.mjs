@@ -2,13 +2,13 @@ import assert from "node:assert/strict";
 import { test } from "node:test";
 import { hitsFor, run } from "../guards/docker-pip-binary/index.mjs";
 
-test("docker-pip-binary flags pip install and names the RUN line", () => {
+test("docker-pip-binary flags pip install and names the line of each call", () => {
   const h = hitsFor("Dockerfile", "FROM x\nRUN apt-get update \\\n && pip install -r r.txt\n");
   assert.equal(h.length, 1);
-  assert.equal(h[0].line, 2);
+  assert.equal(h[0].line, 3);
   assert.match(h[0].message, /S8541/);
   assert.equal(hitsFor("Dockerfile", "RUN python -m pip install a\n").length, 1);
-  assert.equal(hitsFor("Dockerfile", "RUN pip3 install a && pip install b\n").length, 1);
+  assert.equal(hitsFor("Dockerfile", "RUN pip3 install a && pip install b\n").length, 2);
 });
 
 test("docker-pip-binary leaves --only-binary, comments and other files alone", () => {

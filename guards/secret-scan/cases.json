@@ -145,5 +145,7 @@
     "Rq7Lx2Vm9Tp4Wn8KcY3H\n"
    ]
   }
- }
+ },
+ {"name": "a real key after a sample one on the same line", "label": "bad", "files": {"src/a.js": ["const k = ['AKIA", "IOSFODNN7EXAMPLE', 'AKIA", "QZ7RTPLMNVKXWDJH'];\n"]}},
+ {"name": "a long class name that starts with sk-", "label": "good", "files": {"src/a.css": ".sk-loading-spinner-container-wrapper-large { color: red }\n"}}
 ]

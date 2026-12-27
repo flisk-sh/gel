@@ -5,7 +5,7 @@ const RULES = [
   ["AWS access key", /\bAKIA[0-9A-Z]{16}\b/],
   ["GitHub token", /\b(?:gh[pousr]_[A-Za-z0-9]{36,}|github_pat_[A-Za-z0-9_]{50,})\b/],
   ["Anthropic key", /\bsk-ant-[A-Za-z0-9_-]{20,}/],
-  ["OpenAI key", /\bsk-(?:proj-)?[A-Za-z0-9_-]{32,}/],
+  ["OpenAI key", /\bsk-(?!ant-)(?:proj-)?(?=[a-z_-]*[A-Z0-9])[A-Za-z0-9_-]{32,}/], // a key has a digit or a capital, a class name like sk-loading-spinner has not
   ["Stripe live key", /\b[sr]k_live_[A-Za-z0-9]{16,}/],
   ["Slack token", /\bxox[abprs]-[A-Za-z0-9-]{10,}/],
   ["Private key", /-----BEGIN (?:RSA |EC |OPENSSH |DSA |PGP )?PRIVATE KEY-----/],
@@ -25,7 +25,7 @@ export function run({ root, files }) {
     const text = readText(root, f);
     if (text === null) continue;
     text.split("\n").forEach((line, i) => {
-      for (const [label, re] of RULES) { const m = line.match(re); if (m && !PLACEHOLDER.test(m[0])) findings.push({ file: f, line: i + 1, message: `${label} (rotate it, then remove it)` }); }
+      for (const [label, re] of RULES) { if ([...line.matchAll(new RegExp(re, "g"))].some((m) => !PLACEHOLDER.test(m[0]))) findings.push({ file: f, line: i + 1, message: `${label} (rotate it, then remove it)` }); }
     });
   }
   return { pass: findings.length === 0, findings };

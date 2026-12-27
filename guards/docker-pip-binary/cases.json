@@ -5,5 +5,6 @@
  { "name": "only-binary set", "label": "good", "files": { "Dockerfile": "FROM python:3.12\nRUN pip install --only-binary :all: flask\nRUN pip3 install --only-binary=:all: -r r.txt\n" } },
  { "name": "comment and nosonar", "label": "good", "files": { "Dockerfile": "FROM python:3.12\n# RUN pip install x\nRUN pip install x # NOSONAR\n" } },
  { "name": "no pip install", "label": "good", "files": { "Dockerfile": "FROM python:3.12\nRUN pip list\nRUN echo pip install\n" } },
- { "name": "not a dockerfile", "label": "good", "files": { "setup.sh": "RUN pip install flask\n" } }
+ { "name": "not a dockerfile", "label": "good", "files": { "setup.sh": "RUN pip install flask\n" } },
+ {"name": "a second install in the same RUN", "label": "bad", "files": {"Dockerfile": "FROM python:3.12\nRUN pip install --only-binary :all: a \\\n && pip install b\n"}}
 ]

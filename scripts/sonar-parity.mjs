@@ -32,16 +32,28 @@ export function caughtBy(guards, path, line, text) {
   return hits;
 }
 
-export function report(rows) {
+// A rule from one of SonarCloud's data-flow engines (jssecurity:S5145, tssecurity:S8707) follows a value from input to use. GEL
+// leaves those to SonarCloud (ADR 0003), so they are counted apart from the rules a guard could match.
+const isDataFlow = (rule) => /^\w+security:/.test(rule);
+
+export function report(rows, unread = 0) {
   const missed = rows.filter((r) => !r.caught.length);
   const byRule = new Map();
   for (const r of missed) {
     const k = `${r.tool} ${r.rule}`;
-    const e = byRule.get(k) ?? { k, desc: r.desc, n: 0, ex: r.url };
+    const e = byRule.get(k) ?? { k, desc: r.desc, n: 0, ex: r.url, flow: isDataFlow(r.rule) };
     e.n++; byRule.set(k, e);
   }
   const top = [...byRule.values()].sort((a, b) => b.n - a.n);
-  return `GEL catches ${rows.length - missed.length} of ${rows.length} open SonarCloud security issues in ${ORG}. Misses, by rule:\n\n| alerts | rule | what | example |\n|---|---|---|---|\n${top.map((e) => `| ${e.n} | ${e.k} | ${String(e.desc ?? "").replace(/\|/g, "/")} | [alert](${e.ex}) |`).join("\n")}\n\nWritten weekly by \`scripts/sonar-parity.mjs\`. Data-flow (taint) rules cannot be matched line by line; SonarCloud keeps checking those.`;
+  const table = (list) => `| alerts | rule | what | example |\n|---|---|---|---|\n${list.map((e) => `| ${e.n} | ${e.k} | ${String(e.desc ?? "").replace(/\|/g, "/")} | [alert](${e.ex}) |`).join("\n")}`;
+  const sum = (list) => list.reduce((n, e) => n + e.n, 0);
+  const could = top.filter((e) => !e.flow), flow = top.filter((e) => e.flow);
+  return [
+    `GEL catches ${rows.length - missed.length} of ${rows.length} open SonarCloud security issues in ${ORG}.${unread ? ` ${unread} more are in files that can't be read any more (a repository that is private or gone, or a file that moved) and are not counted.` : ""}`,
+    `## A guard could match these (${sum(could)})`, could.length ? table(could) : "None.",
+    `## Left to SonarCloud (${sum(flow)})`, "These rules follow a value from input to use, which a guard does not do ([ADR 0003](https://github.com/flisk-sh/gel/blob/main/docs/adr/0003-guards-match-lines-not-data-flow.md)).", ...(flow.length ? [table(flow)] : []),
+    "Written weekly by `scripts/sonar-parity.mjs`.",
+  ].join("\n\n");
 }
 
 // SonarCloud's API answers without a token for public projects; a project key is `<org>_<repo>`.
@@ -79,6 +91,7 @@ async function main() {
   const cache = new Map();
   const revs = new Map();
   const rows = [];
+  let unread = 0;
   for (const i of await sonarIssues()) {
     const key = `${i.repo}:${i.path}`;
     if (!revs.has(i.repo)) revs.set(i.repo, await analysedRevision(i.repo));
@@ -86,12 +99,12 @@ async function main() {
       try { cache.set(key, Buffer.from(JSON.parse(gh(["api", contentsPath(i.repo, i.path, revs.get(i.repo))])).content, "base64").toString("utf8")); } catch { cache.set(key, null); }
     }
     const text = cache.get(key);
-    if (text == null) continue;
+    if (text == null) { unread++; continue; }
     rows.push({ tool: "SonarCloud", rule: i.rule, desc: i.desc, url: i.url, caught: caughtBy(guards, i.path, i.line, text) });
   }
   // no readable file at all is a broken run, not "nothing missed"
   if (!rows.length) throw new Error("no SonarCloud issue with a readable file");
-  const body = report(rows);
+  const body = report(rows, unread);
   console.log(body);
   if (process.argv.includes("--issue")) {
     const home = (args) => execFileSync(process.env.GH_BIN || "gh", args, { encoding: "utf8", env: { ...process.env, GH_TOKEN: process.env.ISSUES_TOKEN || process.env.GH_TOKEN } });

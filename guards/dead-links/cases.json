@@ -136,5 +136,12 @@
   "files": {
    "docs/index.md": "[use](./guide/gone)\n"
   }
- }
+ },
+ {"name": "a link shown as code", "label": "good", "files": {"README.md": "Write `[text](file.md)` for a link.\n"}},
+ {"name": "a link in an HTML comment", "label": "good", "files": {"README.md": "<!-- [old](gone.md) -->\n"}},
+ {"name": "a link in a tilde fence", "label": "good", "files": {"README.md": "~~~\n[a](gone.md)\n~~~\n"}},
+ {"name": "a dead link after a code block in a list", "label": "bad", "files": {"README.md": "- ```sh\n  x\n  ```\n\n[a](gone.md)\n"}},
+ {"name": "a dead link with a title in single quotes", "label": "bad", "files": {"README.md": "[a](gone.md 'title')\n"}},
+ {"name": "code as the text of a dead link", "label": "bad", "files": {"README.md": "[`a`](gone.md)\n"}},
+ {"name": "Vite's base address", "label": "good", "files": {"index.html": "<link rel=\"icon\" href=\"%BASE_URL%favicon.svg\">\n"}}
 ]

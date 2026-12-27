@@ -54,5 +54,7 @@
     }
    }
   }
- }
+ },
+ {"name": "a step's name says npm install -g", "label": "good", "files": {".github/workflows/ci.yml": "on: push\npermissions: {}\njobs:\n  t:\n    runs-on: ubuntu-latest\n    timeout-minutes: 5\n    steps:\n      - name: npm install -g foo\n        run: ./setup.sh\n"}},
+ {"name": "the package on the next line", "label": "good", "files": {".github/workflows/ci.yml": "on: push\npermissions: {}\njobs:\n  t:\n    runs-on: ubuntu-latest\n    timeout-minutes: 5\n    steps:\n      - run: |\n          npm install -g \\\n            --ignore-scripts foo@1.2.3\n"}}
 ]

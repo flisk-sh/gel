@@ -14,10 +14,12 @@ export function hitsFor(file, text) {
   const md = /\.(md|mdx|markdown)$/i.test(file);
   const out = [];
   let fence = false, open = null, mid = false;
+  // Inside a conflict a fence line does not end it: both sides of a README conflict often hold a code block. Only our side counts
+  // for whether the text after the conflict is in a fence.
   text.split("\n").forEach((raw, i) => {
     const line = raw.replace(/\r$/, "");
-    if (md && /^\s*(```|~~~)/.test(line)) { fence = !fence; open = null; mid = false; return; }
-    if (fence) return;
+    if (md && /^\s*(```|~~~)/.test(line)) { if (!mid) fence = !fence; return; }
+    if (fence && !open) return;
     const o = OPEN.exec(line);
     if (o) { open = o[1].trim() === "SEARCH" ? null : { line: i + 1, side: o[1].trim() }; mid = false; return; }
     if (open && MID.test(line)) { mid = true; return; }

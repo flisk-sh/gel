@@ -96,5 +96,6 @@
   "files": {
    "scripts/m.mjs": "#!/usr/bin/env bun\nimport { execFileSync } from \"node:child_process\";\nconst w = (...a) => execFileSync(process.execPath, [\"x\", \"wrangler@4\", ...a]);\n"
   }
- }
+ },
+ {"name": "a script by its path", "label": "good", "files": {"scripts/a.mjs": "import { spawn } from \"node:child_process\";\nspawn(\"./run.sh\", []);\n"}}
 ]

@@ -54,5 +54,7 @@
   "files": {
    "node_modules/x/a.js": "<<<<<<< HEAD\na\n=======\nb\n>>>>>>> main\n"
   }
- }
+ },
+ {"name": "a README conflict with a code block on both sides", "label": "bad", "files": {"README.md": "<<<<<<< HEAD\n```sh\nnpm i\n```\n=======\n```sh\nbun i\n```\n>>>>>>> main\n"}},
+ {"name": "a conflict shown in a fence after a real code block", "label": "good", "files": {"README.md": "```sh\nnpm i\n```\n\n```\n<<<<<<< HEAD\na\n=======\nb\n>>>>>>> main\n```\n"}}
 ]

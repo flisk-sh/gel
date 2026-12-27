@@ -47,5 +47,7 @@
   "files": {
    "notes.txt": "ENV TOKEN=x\n"
   }
- }
+ },
+ {"name": "a secret on a continued line", "label": "bad", "files": {"Dockerfile": "FROM node:22\nENV A=1 \\\n    DB_PASSWORD=x\n"}},
+ {"name": "the word in a quoted value", "label": "good", "files": {"Dockerfile": "FROM node:22\nENV HELP=\"set TOKEN=x first\" \\\n    B=2\n"}}
 ]

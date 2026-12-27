@@ -97,5 +97,11 @@
     "files": {
       "public/app.js": "console.log('boot');\n"
     }
-  }
+  },
+ {"name": "print_r that returns the text", "label": "good", "files": {"src/a.php": "<?php\n$s = print_r($x, true);\n"}},
+ {"name": "console.log in a comment after code", "label": "good", "files": {"public/a.js": "run(\"https://x\"); // console.log(1)\n"}},
+ {"name": "console.log in a JSX comment", "label": "good", "files": {"src/a.jsx": "  {/* console.log(1) */}\n"}},
+ {"name": "console.log after a web address", "label": "bad", "files": {"public/a.js": "go(\"https://x\"); console.log(1)\n"}},
+ {"name": "debugger in a .cjs file", "label": "bad", "files": {"src/a.cjs": "debugger;\n"}},
+ {"name": "a library kept in vendor/", "label": "good", "files": {"public/vendor/lib.js": "console.log(1)\n"}}
 ]
