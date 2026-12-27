@@ -1,5 +1,5 @@
 {
-  "at": "2026-12-27T19:52:34.088Z",
+  "at": "2026-12-27T21:53:00.683Z",
   "repos": [
     {
       "repo": "flisk-sh/chat",
@@ -407,7 +407,7 @@
     {
       "repo": "flisk-sh/flisk-cli",
       "branch": "main",
-      "open": 53,
+      "open": 52,
       "taken": 0,
       "hunts": [
         {
@@ -575,28 +575,6 @@
             "needs-test",
             "tdd",
             "difficulty: medium",
-            "quality: reliability",
-            "priority: P2"
-          ],
-          "priority": 2,
-          "author": "odykyi",
-          "created": "2026-12-12"
-        },
-        {
-          "number": 894,
-          "title": "perf: `flisk logs` on a local-process project reads, splits and regex-parses each service's entire append-only log to return --tail lines",
-          "labels": [
-            "bug",
-            "good first issue",
-            "performance",
-            "area: cli",
-            "tech: typescript",
-            "dogfood",
-            "has-repro",
-            "root-cause-known",
-            "needs-test",
-            "tdd",
-            "difficulty: easy",
             "quality: reliability",
             "priority: P2"
           ],
@@ -820,6 +798,28 @@
             "dx",
             "first-run",
             "discoverability"
+          ],
+          "priority": 5,
+          "author": "odykyi",
+          "created": "2026-11-30"
+        },
+        {
+          "number": 147,
+          "title": "flisk project demo leaves the fresh clone dirty: DEMO_GUIDE.md deleted, README and install-deps.sh rewritten, 'Premium resources unlocked (12 files)'",
+          "labels": [
+            "bug",
+            "help wanted",
+            "priority:medium",
+            "area: cli",
+            "tech: typescript",
+            "dogfood",
+            "has-repro",
+            "needs-test",
+            "triaged",
+            "dx",
+            "first-run",
+            "docs-mismatch",
+            "starter-templates"
           ],
           "priority": 5,
           "author": "odykyi",
@@ -3307,7 +3307,7 @@
       ]
     },
     {
-      "repo": "flisk-sh/ads",
+      "repo": "flisk-sh/partners",
       "branch": "main",
       "open": 2,
       "taken": 0,
