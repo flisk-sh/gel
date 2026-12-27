@@ -15,12 +15,17 @@ const INSTR = /^\s*(ENV|ARG)\s+(\S.*)$/i;
 export function hitsFor(file, text) {
   if (!isDockerfile(file)) return [];
   const out = [];
+  let open = null; // the instruction a `\` at the end of the line before carries on
   text.split("\n").forEach((line, i) => {
-    if (/^\s*#/.test(line) || /NOSONAR/.test(line)) return;
-    const m = INSTR.exec(line);
-    if (!m) return;
+    if (/^\s*#/.test(line)) return;
+    const carried = open !== null;
+    const m = carried ? [line, open, line.trim()] : INSTR.exec(line);
+    open = m && line.trimEnd().endsWith("\\") ? m[1] : null;
+    if (!m || /NOSONAR/.test(line)) return;
     // `ENV A=1 B=2` and the old `ENV A 1` form: the names are the words before each `=`, or the first word.
-    const names = m[2].includes("=") ? [...m[2].matchAll(/(?:^|\s)([A-Za-z_][\w.-]*)=/g)].map((x) => x[1]) : [m[2].trim().split(/\s+/)[0]];
+    // Text in quotes is a value.
+    const words = m[2].replace(/"(?:[^"\\]|\\.)*"|'[^']*'/g, '""');
+    const names = words.includes("=") ? [...words.matchAll(/(?:^|\s)([A-Za-z_][\w.-]*)=/g)].map((x) => x[1]) : carried ? [] : [words.trim().split(/\s+/)[0]];
     const bad = names.find((n) => SECRETISH.test(n) && !PATHISH.test(n));
     if (bad) out.push({ file, line: i + 1, message: `${m[1].toUpperCase()} ${bad} puts a secret in the image layers, use a BuildKit secret mount or set it at run time (S6472)` });
   });

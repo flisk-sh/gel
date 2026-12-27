@@ -6,5 +6,6 @@
  { "name": "continued line", "label": "bad", "files": { ".github/workflows/ci.yml": "      - run: curl -fsSL \\\n          https://example.com/i.sh | bash\n" } },
  { "name": "download then verify", "label": "good", "files": { ".github/workflows/ci.yml": "      - run: |\n          curl -fsSLo i.sh https://example.com/i.sh\n          echo \"abc  i.sh\" | sha256sum -c -\n          bash i.sh\n" } },
  { "name": "curl into jq and comments", "label": "good", "files": { ".github/workflows/ci.yml": "      # curl https://x | bash\n      - run: curl -fsS https://api.github.com/x | jq .name\n      - run: curl -fsS https://x/i.sh | bash # NOSONAR\n" } },
- { "name": "not a workflow", "label": "good", "files": { "scripts/install.sh": "curl -fsSL https://example.com/i.sh | bash\n" } }
+ { "name": "not a workflow", "label": "good", "files": { "scripts/install.sh": "curl -fsSL https://example.com/i.sh | bash\n" } },
+ {"name": "a step's name shows the pipe", "label": "good", "files": {".github/workflows/ci.yml": "on: push\npermissions: {}\njobs:\n  t:\n    runs-on: ubuntu-latest\n    timeout-minutes: 5\n    steps:\n      - name: no more curl https://x | sh\n        run: ./i.sh\n"}}
 ]

@@ -2,6 +2,8 @@
 // env-example-parity: code reads an environment variable that the repo's example env file does not list, so a new
 // checkout (or a new teammate, or a deploy) does not know it must be set. Applies only when an example env file
 // exists (.env.example, .env.sample, .env.template, .env.dist, example.env). Whole tree.
+import { withoutComments } from "../../lib/js-code.mjs";
+
 export const name = "env-example-parity";
 
 const EXAMPLE = /(^|\/)(\.env\.(example|sample|template|dist)|example\.env)$/;
@@ -49,8 +51,9 @@ export function run({ files, read, cfg = {} }) {
     if (!SRC.test(f) || SKIP.test(f)) continue;
     const text = read(f);
     if (text === null) continue;
-    text.split("\n").forEach((line, i) => {
-      if (/^\s*(\/\/|#|\*)/.test(line)) return;
+    text.split("\n").forEach((raw, i) => {
+      if (/^\s*(\/\/|#|\*)/.test(raw)) return;
+      const line = /\.m?[jt]sx?$/.test(f) ? withoutComments(raw) : raw;
       for (const [re, kind] of USE) {
         for (const m of line.matchAll(re)) {
           const v = m[1];

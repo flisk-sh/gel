@@ -110,5 +110,6 @@
       ".env.example": "A=1\n",
       "src/a.ts": "const on = process.env.FEATURE_FLAG === \"1\";\n"
     }
-  }
+  },
+ {"name": "a variable named in a comment after code", "label": "good", "files": {".env.example": "A=1\n", "src/a.js": "run(); // was process.env.OLD_KEY\n"}}
 ]

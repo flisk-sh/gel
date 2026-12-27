@@ -80,5 +80,8 @@
   "files": {
    ".github/workflows/ci.yml": "steps:\n  - uses: flisk-sh/something@v1\n"
   }
- }
+ },
+ {"name": "a step on one line", "label": "bad", "files": {".github/workflows/ci.yml": "on: push\npermissions: {}\njobs:\n  t:\n    runs-on: ubuntu-latest\n    timeout-minutes: 5\n    steps:\n      - { uses: actions/checkout@v4 }\n"}},
+ {"name": "a quoted key", "label": "bad", "files": {".github/workflows/ci.yml": "on: push\npermissions: {}\njobs:\n  t:\n    runs-on: ubuntu-latest\n    timeout-minutes: 5\n    steps:\n      - \"uses\": actions/checkout@v4\n"}},
+ {"name": "a pinned step on one line", "label": "good", "files": {".github/workflows/ci.yml": "on: push\npermissions: {}\njobs:\n  t:\n    runs-on: ubuntu-latest\n    timeout-minutes: 5\n    steps:\n      - { name: get, uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 }\n"}}
 ]

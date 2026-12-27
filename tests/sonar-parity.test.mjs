@@ -16,6 +16,15 @@ test("the report lists only misses, most frequent first", () => {
   assert.doesNotMatch(out, /S c/);
 });
 
+test("the report keeps data-flow rules apart and says what it could not read", () => {
+  const out = report([{ tool: "S", rule: "docker:S1", caught: [] }, { tool: "S", rule: "jssecurity:S2", caught: [] }, { tool: "S", rule: "jssecurity:S2", caught: [] }], 7);
+  assert.match(out, /could match these \(1\)/);
+  assert.match(out, /Left to SonarCloud \(2\)/);
+  assert.ok(out.indexOf("docker:S1") < out.indexOf("Left to SonarCloud") && out.indexOf("Left to SonarCloud") < out.indexOf("jssecurity:S2"));
+  assert.match(out, /7 more are in files that can't be read/);
+  assert.doesNotMatch(report([{ tool: "S", rule: "a", caught: ["x"] }]), /can't be read/);
+});
+
 const page = (total, issues) => new Response(JSON.stringify({ total, issues }), { status: 200 });
 
 test("sonarIssues reads every page and splits a project key into repo and path", async () => {

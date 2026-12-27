@@ -2,6 +2,9 @@
 // file text or null; the CLI supplies it (lib/guards.mjs), a browser passes its own.
 export const name = "pinned-actions";
 const SHA = /@[0-9a-f]{40}\b/;
+// `uses: x` or `"uses": x`, and in a step on one line, `- { name: get, uses: x }`
+const USES = /^\s*(?:-\s*)?["']?uses["']?\s*:\s*["']?([^\s"'#]+)/;
+const USES_INLINE = /[{,]\s*["']?uses["']?\s*:\s*["']?([^\s"'#,}]+)/;
 const TAG = /^([^/@]+)\/[^@]+@(?:v\d+(?:\.\d+)*|main)$/;
 
 // Owners whose actions may be pinned by tag: GEL itself, the repo's own owner,
@@ -21,7 +24,7 @@ export function run({ files, cfg, read }) {
     const text = read(f);
     if (text === null) continue;
     text.split("\n").forEach((line, i) => {
-      const m = line.match(/^\s*(?:-\s*)?uses:\s*["']?([^\s"'#]+)/);
+      const m = line.match(/^\s*-\s*\{/.test(line) ? USES_INLINE : USES);
       if (!m) return;
       const ref = m[1];
       if (ref.startsWith("./") || ref.startsWith("docker://")) return;
