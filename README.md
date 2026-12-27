@@ -110,7 +110,7 @@ any other repository its checks are off, unless `docs/gel.json` names one under 
 The name of a guard stands for its checks in `"guards"`, `"enforce"` and the CI inputs, so `{"guards": {"workflow-safety": "block"}}` is one line for seven of them; a check named next to it wins ([ADR 0089](docs/adr/0089-a-guards-name-stands-for-its-checks.md)).
 
 <!-- gel:guards -->
-**Core**: 20 guards with 90 checks
+**Core**: 20 guards with 91 checks
 
 | Guard | Finds |
 | --- | --- |
@@ -132,7 +132,7 @@ The name of a guard stands for its checks in `"guards"`, `"enforce"` and the CI 
 | Site | `worker-site-hygiene` Too many fonts, no touch icon, or a page over its byte budget<br>`html-a11y-basics` No main landmark, skip link or labelled controls<br>`seo-meta` A page with no title, description, canonical or social tags<br>`site-files` No robots.txt, sitemap or llms.txt<br>`legal-pages` No privacy policy, terms or contact address<br>`sri-integrity` Script and style tags from other hosts with no integrity hash<br>`third-party-hosts` Fonts, styles and scripts loaded from another company's host |
 | Landing page | `five-second-test` The first screen needs more than five seconds to understand<br>`cta-label` The first button says nothing about what you get<br>`click-map` Measured clicks show a dead button or a missed target<br>`input-in-viewport` The first input is below the fold on a phone<br>`grasp` A README or description a newcomer cannot repeat back |
 | Cloudflare Workers | `worker-request-budget` A Worker eating the 100,000 requests a day free limit<br>`crawl-trap` robots.txt invites crawlers into pages proxied from another API<br>`crawl-loop` A page links to its own search with words from the page, so a crawler never runs out of links<br>`wrangler-observability` Production Worker logs are switched off<br>`worker-date` Workers with an old compatibility date |
-| Agents | `gitattributes-eol` Line-ending rules that break the plugin directory<br>`agent-readiness` llms.txt promises an MCP server the site does not describe<br>`agent-surface` The JSON-LD, llms.txt or trust pages an agent reads are missing or hollow<br>`mcp-server` MCP servers that directories cannot verify<br>`directory-policy` Plugin text the Claude plugin directory would hold back |
+| Agents | `gitattributes-eol` Line-ending rules that break the plugin directory<br>`agent-readiness` llms.txt promises an MCP server the site does not describe<br>`agent-surface` The JSON-LD, llms.txt or trust pages an agent reads are missing or hollow<br>`mcp-server` MCP servers that directories cannot verify<br>`directory-policy` Plugin text the Claude plugin directory would hold back<br>`mcp-address` MCP servers published under a retired or second address |
 | AI | `model-deprecation` A hardcoded model id a provider is retiring<br>`llm-surface` Every prompt and outside text that reaches a model, tracked |
 
 **House: Flisk**: 3 guards with 11 checks
