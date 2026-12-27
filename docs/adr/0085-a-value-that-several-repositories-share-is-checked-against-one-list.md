@@ -1,6 +1,6 @@
 # 0085. A value that several repositories share is checked against one list
 
-Date: 2026-12-27. Status: accepted by the owner on 2026-12-27, with the recommended [choices](#choices). Nothing here is built yet. Builds on [ADR 0082](0082-guards-are-split-into-core-and-house.md).
+Date: 2026-12-27. Status: accepted by the owner on 2026-12-27, with the recommended [choices](#choices). Nothing here is built yet. Corrected the same day: `login-listed` is not built, because only one site was missing ([below](#rule-1-is-a-fix-not-a-check)). Builds on [ADR 0082](0082-guards-are-split-into-core-and-house.md).
 
 ## Context
 
@@ -8,7 +8,7 @@ The owner asked to turn what the projects keep running into into GEL rules, for 
 repository to the next. The projects collected a list: twelve scored rules, nine working rules and 34 candidates without a score. This ADR decides on the first four
 rules and says for every other item where it goes.
 
-The four have the same shape. A value lives in many repositories, each copy was right on the day it was written, and nothing compares them afterwards.
+Rules 2 to 4 have the same shape. A value lives in many repositories, each copy was right on the day it was written, and nothing compares them afterwards.
 
 ### What we found
 
@@ -16,7 +16,7 @@ Checked again on 2026-12-27, in the code on the default branches of the public r
 
 | # | Rule | Found | Differs from the collected list |
 | --- | --- | --- | --- |
-| 1 | A site that uses Flisk Login is on login's list | Search and Trends set `LOGIN_ORIGIN` to login and are not in `login/src/sites.js`. Login logs that today (`site_not_on_list`), and its code says it will refuse them once the log is empty | The portal template is missing too. It is a template, so it needs an exception, not a line |
+| 1 | A site that uses Flisk Login is on login's list | Search signs people in through login and is not in `login/src/sites.js`. Login logs that today (`site_not_on_list`), and its code says it will refuse such a site once the log is empty | **Trends is not a case.** It sets `LOGIN_ORIGIN`, a leftover of the template, but nobody signs in there: its Worker runs only for `/healthz` |
 | 2 | An MCP server has one public address | `build.flisk.si` and `mcp.flisk.sh` are routes of one Worker, and our own pages name both. Helpdock is named under `.si` in one file and under `.sh` in three others | Nothing. The two `.sh` addresses could not be opened from here |
 | 3 | Workers use one `compatibility_date` | 60 configs: 33 on 2026-10-01, 18 on 2026-11-01, 5 on 2026-11-09, 2 on 2026-12-01, 2 on 2025-01-01 | It counted 59, with 19 on 2026-11-01 and 3 on 2026-11-09 |
 | 4 | MCP servers offer one list of protocol versions | Three lists among the live servers that offer one. Search and the app builder offer only 2025-03-26 beside 2026-07-28. Fleet, Code and Browser repeat whatever version the client names | **Pages contradicts itself:** `server/discover` offers 2025-06-18, and `initialize` answers a client that asks for it with 2025-03-26. The demo server has no `server/discover` either |
@@ -31,26 +31,28 @@ Two facts change what the rules should say:
 
 ### 1. The check is in Core, the value is in the house
 
-Each shared value has one place, and a check compares a repository with it. The value is never written into a check. Three of the four values go in one file of the Flisk house,
-`house/flisk/values.json`. The fourth, the list of sites, already has a home in login, and stays there.
+Each shared value has one place, and a check compares a repository with it. The value is never written into a check. The values go in one file of the Flisk house,
+`house/flisk/values.json`.
 
 | Check | Set and family (ADR 0082) | Kind | It reports | The value |
 | --- | --- | --- | --- | --- |
-| `login-listed` | House, `flisk-site` | `worker` | a Worker that sends people to login and whose own domain is not on login's list, or is there without a sign-in address | `login.flisk.si/sites.json`, read by `gel-ctx` at the start of a run |
 | `mcp-address` | Core, `agents` | `mcp` | a file that names a retired MCP address; a Worker that serves `/mcp` on a second host that is not listed as retired | `mcp.retired`: old address, new address, and why the old one still answers |
 | `worker-date` | Core, `worker` | `worker` | a `compatibility_date` older than the floor. A newer one passes | `worker.compatibility_date_floor`, to start with 2026-11-01 |
 | `mcp-versions` | Core, `agents` | `mcp` | a server that repeats the client's version unchecked; that offers different versions in `server/discover` and `initialize`; or that offers another list than the house's | `mcp.versions`: 2026-07-28, 2025-06-18, 2025-03-26, 2024-11-05 |
 
-All four **report**. None blocks, and moving one to `block` is a later decision of the owner. With no house, `worker-date` does not apply, `mcp-address` has no retired addresses to look for,
+All three **report**. None blocks, and moving one to `block` is a later decision of the owner. With no house, `worker-date` does not apply, `mcp-address` has no retired addresses to look for,
 and `mcp-versions` keeps its first two findings, which are errors for anybody: the [specification](https://modelcontextprotocol.io/specification/2025-11-25/basic/lifecycle) says that
 a server answers an unknown version with one it does support.
 
-**Way in.** Each was found in two repositories or more, which is what ADR 0082 asks. **Budget.** With the seven API checks of ADR 0082, Core goes from 89 to 92 of 100, and the Flisk house from 11 to 12 of 20.
+**Way in.** Each was found in two repositories or more, which is what ADR 0082 asks. **Budget.** With the seven API checks of ADR 0082, Core goes from 89 to 92 of 100. The Flisk house stays at 11 of 20.
+
+#### Rule 1 is a fix, not a check
+
+One site was missing, not two, so the rule does not meet the way in of ADR 0082: a mistake seen once is fixed where it is. Search gets its line in login's list. Login already writes a missing site to its log
+at the first sign-in, which is surer than reading a config: `LOGIN_ORIGIN` alone would have reported Trends and the portal template for nothing. If a second site is ever missing, the check can be proposed again.
 
 ### 2. How each one stays honest
 
-- **`login-listed`** never judges on a missing answer. When login does not answer, the result is "does not apply", with the reason. Hosts that use login for one step only (`connectors.flisk.si`, `flisk.sh`),
-  login itself and templates are exceptions in the house file, each with a reason. It sees only a site that sets `LOGIN_ORIGIN` in its Wrangler config; one that writes the address in its code is missed.
 - **`mcp-address`** skips changelogs, ADRs and stored test results: they say what was true then. A retired address keeps working. The check is about what we publish, and it never asks to remove a route.
 - **`worker-date`** is a floor and not "the same everywhere", because moving seven Workers back would be wrong. The floor goes up by a pull request that says which behaviour switches on in between.
 - **`mcp-versions`** reads the source first, and the stored probe where there is one. `gel mcp-probe` gets one more request, with a version nobody supports, to see whether the server repeats it.
@@ -62,7 +64,6 @@ A new fixer is tried in two repositories first ([ADR 0075](0075-a-new-rule-is-tr
 
 | Check | Who fixes it |
 | --- | --- |
-| `login-listed` | An agent adds the line in login, with the sign-in address the site really uses. Its daily check opens that address. A change to sign-in always asks the owner |
 | `mcp-address` | A fixer replaces the address in documents. A listing in a directory outside our repositories is changed by a person |
 | `worker-date` | A producer of the batch, only from 2026-10-01 or later to 2026-11-01, where no behaviour changes. The two Workers on 2025-01-01 get a pull request of their own, tried live first |
 | `mcp-versions` | First `lib/fix-mcp.mjs` reads the house's list. Then an agent fixes the servers that repeat or contradict |
@@ -75,12 +76,12 @@ The scores come from the collected list and are estimates: impact × confidence 
 
 | Step | Phase | I | C | E | ICE | Evidence |
 | --- | --- | --- | --- | --- | --- | --- |
-| 1. `login-listed`, and the lines for Search and Trends | P0 | 7 | 9 | 9 | 567 | [login's list](https://github.com/flisk-sh/login/blob/main/src/sites.js) has neither; [Search](https://github.com/flisk-sh/search/blob/main/wrangler.toml) and [Trends](https://github.com/flisk-sh/trends/blob/main/wrangler.toml) use login |
+| 1. Search on login's list | P0 | 7 | 9 | 9 | 567 | [Search](https://github.com/flisk-sh/search/blob/main/wrangler.toml) uses login, [the list](https://github.com/flisk-sh/login/blob/main/src/sites.js) does not have it |
 | 2. `mcp-address` | P0 | 7 | 9 | 8 | 504 | [one Worker, two addresses](https://github.com/flisk-sh/flisk-cli/blob/main/workers/app-builder-mcp/wrangler.toml) |
 | 3. `worker-date` | P0 | 5 | 10 | 9 | 450 | [60 configs counted](#what-we-found) |
 | 4. `mcp-versions`, starting with our own fixer | P1 | 8 | 9 | 6 | 432 | [three versions in our fixer](../../lib/fix-mcp.mjs), [four in our guide](../mcp-connectors.md) |
 
-One pull request each. They need the cards and `house/flisk/` of ADR 0082 first.
+One pull request each. Steps 2 to 4 need `house/flisk/` of ADR 0082 first.
 
 ## Choices
 
@@ -145,14 +146,12 @@ Risk is not in the list: nothing from it had arrived. Private repositories were 
 
 - **Fix the differences once and add no check.** Cheaper today. But each copy was right once, and the next Worker starts from an old one.
 - **Write the values into the checks.** Fewer files, but a stranger who runs GEL gets our addresses, which ADR 0082 has just taken out.
-- **Keep login's list as a copy in GEL.** No request at run time. The copy would be a second list that goes stale, which is the fault this ADR is about.
 - **One date for every Worker, exactly.** Easier to explain, but at 2026-11-01 it moves seven Workers back, and at 2026-12-01 it takes 58 across the change of the module loader.
 - **All twelve rules at once.** Four of them touch sign-in, secrets or the owner's choices, and a reviewer could not read it.
 
 ## Consequences
 
 - A shared value changes in one place, and the reports show who still has the old one.
-- `login-listed` depends on a live answer, so the same commit can give another result on another day. It reports only, so nothing turns red.
 - The first runs give findings in most Workers, because 35 of 60 are below the floor. The producer clears 33 of them.
 - Somebody has to raise the floor and the version list. Without that they grow old like the copies did.
 - To take a check back: set it to `off` in the house. No repository has to change.
