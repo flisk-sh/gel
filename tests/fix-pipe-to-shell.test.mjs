@@ -18,7 +18,7 @@ test("a one-line run becomes download, check, run at the pinned commit", () => {
   const out = verifiedScript(`        run: curl --proto =https -fsSL ${URL_} | bash`, resolve);
   assert.equal(out, [
     "        run: |",
-    `          curl --proto =https -fsSL -o "$RUNNER_TEMP/gel-install.sh" https://raw.githubusercontent.com/tilt-dev/tilt/${SHA}/scripts/install.sh`,
+    `          curl --proto =https -fsSL --retry 5 --retry-all-errors -o "$RUNNER_TEMP/gel-install.sh" https://raw.githubusercontent.com/tilt-dev/tilt/${SHA}/scripts/install.sh`,
     `          echo "${DIGEST}  $RUNNER_TEMP/gel-install.sh" | shasum -a 256 -c -`,
     '          bash "$RUNNER_TEMP/gel-install.sh"',
   ].join("\n"));
@@ -64,4 +64,8 @@ test("resolveRaw asks gh for the commit and hashes the file at it", () => {
 
 test("the fixer is registered for S8482", () => {
   assert.deepEqual(ALERT_RULES["workflow-pipe-to-shell"], ["githubactions:S8482"]);
+});
+
+test("a download that says how often to try again keeps its own number", () => {
+  assert.match(verifiedScript(`          curl -fsSL --retry 2 ${URL_} | sh`, resolve), /^ +curl -fsSL --retry 2 -o /);
 });
