@@ -93,6 +93,7 @@ test("errors of a browser are taken only when the app asks, from its own pages, 
   for (let i = 0; i < 20; i++) await h(post("https://learn.flisk.si", report), s.env, s.ctx);
   await s.done();
   assert.ok(s.rows.length <= 10, "capped in a minute");
+  assert.equal(browserProblem(JSON.stringify({ ...report, message: "'#jane doe' is not a valid selector, reading 'x'" })).why, "browser: TypeError: [text] is not a valid selector, reading 'x'");
   assert.equal(browserProblem("nonsense"), null);
   assert.equal(browserProblem(JSON.stringify({ ...report, page: "//[" })), null);
   const script = await (await h(new Request("https://learn.flisk.si/api/trace.js"), s.env, s.ctx)).text();

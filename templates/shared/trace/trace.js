@@ -77,6 +77,9 @@ addEventListener('error',(v)=>{if(v.filename&&v.filename.startsWith(location.ori
 addEventListener('unhandledrejection',(v)=>{const r=v.reason;if(r&&r.stack&&r.stack.includes(location.origin))send(r)})})();`;
 let minute = 0, inMinute = 0; // per isolate
 
+// A browser puts what a person typed into single quotes too, for example in a selector it refuses. A name from the code is short, without a space.
+const noTyped = (message) => message.replaceAll(/(['`])(?:(?=[^'`]*\s)[^'`]*|[^'`]{31,})\1/g, '[text]');
+
 /** The row for one report of a browser, or null when it is not one. */
 export function browserProblem(text, { routes = [] } = {}) {
   let d;
@@ -87,7 +90,7 @@ export function browserProblem(text, { routes = [] } = {}) {
   const at = /^[\w.-]{1,80}\.m?js$/.test(file) && Number.isInteger(d.line) && Number.isInteger(d.col) ? `${file}:${d.line}:${d.col}` : undefined;
   let route;
   try { route = routeOf({ url: new URL(d.page, 'https://page.invalid').href }, routes); } catch { return null; }
-  return { route, kind: 'unexpected', why: `browser: ${name}: ${cleanMessage(d.message)}`, detail: at };
+  return { route, kind: 'unexpected', why: `browser: ${name}: ${cleanMessage(noTyped(d.message))}`, detail: at };
 }
 
 async function fromBrowser(request, env, ctx, routes) {
