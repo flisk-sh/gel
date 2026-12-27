@@ -1,6 +1,6 @@
-# Red default branches (2026-12-27 16:35 UTC)
+# Red default branches (2026-12-27 17:36 UTC)
 
-64 fixed, 9 still red.
+62 fixed, 11 still red.
 
 ## Fixed
 
@@ -46,7 +46,6 @@
 | flisk-sh/fliskos | Mac app (cancelled) | 2026-12-25 12:23 | 2026-12-25 14:23 | https://github.com/flisk-sh/fliskos/pull/264 |
 | flisk-sh/secrets | rotate | 2026-12-25 02:24 | 2026-12-25 09:34 | https://github.com/flisk-sh/secrets/pull/149 |
 | flisk-sh/browser | mac (cancelled) | 2026-12-24 22:16 | 2026-12-25 09:34 | https://github.com/flisk-sh/browser/pull/305 |
-| flisk-sh/ads | Live site https://ads.flisk.si/: does not open: Chrome could not open https://ads.flisk.si/: net::ERR_NAME_NOT_RESOLVED | 2026-12-25 01:22 | 2026-12-25 07:22 | https://github.com/flisk-sh/ads/pull/35 |
 | flisk-sh/flisk-template-analog | Dependabot | 2026-12-24 23:23 | 2026-12-25 00:17 | https://github.com/flisk-sh/flisk-template-analog/pull/49 |
 | flisk-sh/flisk-docker-compose-example | 🐳 Docker Compose project setup E2E | 2026-12-24 00:22 | 2026-12-24 01:35 | https://github.com/flisk-sh/flisk-docker-compose-example/pull/67 |
 | flisk-sh/create-microservices | Test | 2026-12-24 00:22 | 2026-12-24 01:35 | https://github.com/flisk-sh/create-microservices/pull/49 |
@@ -60,7 +59,6 @@
 | flisk-sh/flisk-auth-queue-email-example | Dependabot | 2026-12-23 00:32 | 2026-12-23 20:23 | https://github.com/flisk-sh/flisk-auth-queue-email-example/pull/23 |
 | flisk-sh/portal-template | gel / GEL guards | 2026-12-22 13:41 | 2026-12-22 16:16 | https://github.com/flisk-sh/portal-template/pull/5 |
 | flisk-sh/console | deploy / Deploy | 2026-12-22 08:03 | 2026-12-22 11:23 | - |
-| flisk-sh/demos | live (cancelled), SonarCloud Code Analysis (cancelled) | 2026-12-21 21:22 | 2026-12-21 23:51 | https://github.com/flisk-sh/demos/pull/49 |
 | flisk-sh/studio | deploy / Deploy, test | 2026-12-21 16:24 | 2026-12-21 17:31 | https://github.com/flisk-sh/studio/pull/83 |
 | flisk-sh/host | SonarCloud Code Analysis | 2026-12-20 22:15 | 2026-12-21 12:28 | https://github.com/flisk-sh/host/pull/169 |
 | flisk-sh/cogito | SonarCloud Code Analysis | 2026-12-20 22:15 | 2026-12-21 07:28 | https://github.com/flisk-sh/cogito/pull/21 |
@@ -84,3 +82,5 @@
 | flisk-sh/code | SonarCloud Code Analysis | 2026-12-27 15:33 |
 | flisk-sh/homebrew-tap | test (macos-latest) (cancelled) | 2026-12-27 15:33 |
 | flisk-sh/platform | Trace group 86791edba15dc5fc: platform /api/check unexpected, 40 events, first 2026-12-26T02:42Z, last 2026-12-27T14:48Z, commit e9d0cdc. The error text is in flisk-sh/.github-private, branch trace-notes, trace-notes.json; do not copy it into a public place., Trace group 1d26c75f0d6b6964: platform /api/check unexpected, 40 events, first 2026-12-26T02:42Z, last 2026-12-27T14:48Z, commit e9d0cdc. The error text is in flisk-sh/.github-private, branch trace-notes, trace-notes.json; do not copy it into a public place. | 2026-12-27 15:33 |
+| flisk-sh/demos | SonarCloud Code Analysis (cancelled) | 2026-12-27 17:36 |
+| flisk-sh/ads | partner-path | 2026-12-27 17:36 |
