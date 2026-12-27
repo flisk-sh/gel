@@ -1,0 +1,7 @@
+{
+  "name": "shared-legal-pages",
+  "kinds": [
+    "site",
+    "worker"
+  ]
+}

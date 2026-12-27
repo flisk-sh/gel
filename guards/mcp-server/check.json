@@ -1,0 +1,9 @@
+{
+  "name": "mcp-server",
+  "kinds": [
+    "mcp"
+  ],
+  "settings": [
+    "mcp_server"
+  ]
+}

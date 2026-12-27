@@ -1,0 +1,6 @@
+{
+  "name": "crawl-trap",
+  "kinds": [
+    "worker"
+  ]
+}

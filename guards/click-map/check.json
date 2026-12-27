@@ -1,0 +1,10 @@
+{
+  "name": "click-map",
+  "kinds": [
+    "site"
+  ],
+  "settings": [
+    "click_map"
+  ],
+  "optIn": true
+}

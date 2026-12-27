@@ -1,0 +1,6 @@
+{
+  "name": "public-tmp-dir",
+  "kinds": [
+    "any"
+  ]
+}

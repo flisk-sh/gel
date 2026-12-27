@@ -1,0 +1,7 @@
+{
+  "name": "cleartext-url",
+  "kinds": [
+    "js",
+    "workflows"
+  ]
+}

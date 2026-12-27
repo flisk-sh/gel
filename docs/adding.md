@@ -8,12 +8,13 @@ A new or stricter check is its own guard (ADR-0001).
 
 1. `guards/<name>/index.mjs`: export `name`, `run({ files, cfg, read })` and, so a fixer and the parity job can use it, `hitsFor(file, text)`. No `node:` imports (ADR-0004).
 2. `guards/<name>/cases.json`: at least 2 good and 2 bad cases. A baseline case too, if it takes a baseline.
-3. `lib/guards.mjs`: add to `GUARD_NAMES`, and to `WHOLE_TREE` if it judges the whole repo.
-4. `lib/config.mjs`: add any new `gel.json` key to `CONFIG_KEYS`. Add to `DEFAULT_BLOCK` only if it must block with no config.
-5. `templates/gel.json` and `docs/gel.json`: give its level.
-6. `README.md` and `docs/guards.md`: a row each.
-7. `site/guards-data.mjs`: a card in one group (`tests/site-guards.test.mjs` fails without it). Then `node site/build.mjs`.
-8. `node bin/gel.mjs selftest --json > scores.json` (`scores-sync` test).
+3. `guards/<name>/check.json`: its card. `kinds` from the closed list in `lib/kinds.mjs` (`pull-request` next to another means both), `settings` for the `docs/gel.json` keys that make it apply, and `optIn` when nothing else does.
+4. `lib/guards.mjs`: add to `GUARD_NAMES`, and to `WHOLE_TREE` if it judges the whole repo.
+5. `lib/config.mjs`: add any new `gel.json` key to `CONFIG_KEYS`. Add to `DEFAULT_BLOCK` only if it must block with no config.
+6. `templates/gel.json` and `docs/gel.json`: give its level.
+7. `README.md` and `docs/guards.md`: a row each.
+8. `site/guards-data.mjs`: a card in one group (`tests/site-guards.test.mjs` fails without it). Then `node site/build.mjs`.
+9. `node bin/gel.mjs selftest --json > scores.json` (`scores-sync` test).
 
 ## A fixer
 

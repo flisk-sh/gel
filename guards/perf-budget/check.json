@@ -1,0 +1,10 @@
+{
+  "name": "perf-budget",
+  "kinds": [
+    "pull-request"
+  ],
+  "settings": [
+    "perf_budget"
+  ],
+  "optIn": true
+}

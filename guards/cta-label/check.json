@@ -1,0 +1,9 @@
+{
+  "name": "cta-label",
+  "kinds": [
+    "site"
+  ],
+  "settings": [
+    "cta_label"
+  ]
+}

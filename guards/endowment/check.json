@@ -1,0 +1,10 @@
+{
+  "name": "endowment",
+  "kinds": [
+    "site"
+  ],
+  "settings": [
+    "endowment"
+  ],
+  "optIn": true
+}

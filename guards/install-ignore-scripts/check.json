@@ -1,0 +1,6 @@
+{
+  "name": "install-ignore-scripts",
+  "kinds": [
+    "workflows"
+  ]
+}

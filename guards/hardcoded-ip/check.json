@@ -1,0 +1,6 @@
+{
+  "name": "hardcoded-ip",
+  "kinds": [
+    "any"
+  ]
+}

@@ -1,0 +1,8 @@
+{
+  "name": "log-injection",
+  "kinds": [
+    "js",
+    "workflows",
+    "shell"
+  ]
+}

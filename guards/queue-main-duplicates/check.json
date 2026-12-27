@@ -1,0 +1,9 @@
+{
+  "name": "queue-main-duplicates",
+  "kinds": [
+    "merge-queue"
+  ],
+  "settings": [
+    "queue"
+  ]
+}

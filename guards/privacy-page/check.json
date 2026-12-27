@@ -1,0 +1,6 @@
+{
+  "name": "privacy-page",
+  "kinds": [
+    "worker"
+  ]
+}

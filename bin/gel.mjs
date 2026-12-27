@@ -9,7 +9,8 @@ import { pickLane, lanePlan } from "../lib/lane.mjs";
 import { matchAny } from "../lib/glob.mjs";
 import { walk, readText } from "../lib/fs.mjs";
 import { NS_BRANCH, ENDOWMENT_BRANCH, northStarArgs, endowmentArgs, branchResult, fetchBranch, newerResult, publish as publishNorthStar } from "../lib/north-star-branch.mjs";
-import { GUARD_NAMES, WHOLE_TREE, loadGuard } from "../lib/guards.mjs";
+import { GUARD_NAMES, WHOLE_TREE, cardOf, loadGuard } from "../lib/guards.mjs";
+import { appliesTo, kindsOf } from "../lib/kinds.mjs";
 import { selftest } from "../lib/selftest.mjs";
 import { diffChanges, movedOnBase, baseReader, branchSubjects } from "../lib/diff.mjs";
 import { readRecords, metrics, metricsMarkdown } from "../lib/metrics.mjs";
@@ -47,7 +48,7 @@ import { measure as measureClicks } from "../lib/click-map.mjs";
 import { judge as judgeEndowment, limits as endowmentLimits } from "../guards/endowment/index.mjs";
 import { measure as measureEndowment, countUnits } from "../lib/endowment.mjs";
 import { gradeRepo } from "../lib/grades.mjs";
-import { runClosed, collapse } from "../lib/judge.mjs";
+import { runClosed, collapse, resultTable } from "../lib/judge.mjs";
 import { plan as initPlan, apply as initApply } from "../lib/init.mjs";
 import { scorecard, scorecardMarkdown } from "../lib/queue.mjs";
 import { collectQueue } from "../lib/queue-collect.mjs";
@@ -599,7 +600,7 @@ async function main() {
     if (process.env.GITHUB_OUTPUT) appendFileSync(process.env.GITHUB_OUTPUT, [`lane=${plan.lane}`, `lane_reason=${plan.reason}`, `scripts=${plan.scripts.join(" ")}`, `python_tests=${plan.pythonTests}`, `codeql=${plan.codeql}`].join("\n") + "\n");
     process.exit(0);
   }
-  if (cmd !== "run") { console.log("usage: gel init [--root .] [--mode block|report] [--strict] [--force] [--dry-run] | gel queue-ready [--root .] [--repo o/n | --snapshot queue.json] [--json] | gel five-second (--url u | --file f) [--write f] | gel click-map (--url u | --file f) [--merge] [--write f] | gel endowment (--measure | --url u | --file f) [--owned-aged N --kept N] [--merge] [--write f] [--publish] | gel input-viewport (--url u | --file f) [--size WxH,..] [--write f] | gel worker-usage --account id [--day 1] [--tool-calls s=n,..] [--write f] | gel mcp-probe --url https://host/mcp [--write f] | gel north-star [--root .] [--measure] [--json] | gel brief [--root .] [--json] | gel llm-surface [--root .] [--write] [--json] | gel lane [--root .] [--base <sha>] [--min A|B|C] [--json] | gel verify [--root .] [--base <sha>] [--ctx ctx.json] | gel perf [--root .] [--ctx ctx.json] [--update-baseline] | gel run [--root .] [--base <sha>] [--ctx ctx.json] [--record gel-record.jsonl] | gel selftest [--json] | gel factory (<prs.json> | --repo o/n [--limit 100]) [--json] | gel promote <gel-record.jsonl ...> [--labels f] [--root .] [--write] [--json] | gel metrics <gel-record.jsonl ...> [--labels gel-labels.json] [--json] | gel eval [selftest|collect --repo o/n] [--only a,b] [--runs runs.json] [--baseline b.json] [--record f] [--strict] [--json] | gel meta <gel-record.jsonl ...> [--evals f] [--outcomes f] | gel meta selftest | gel fix install-ignore-scripts|frozen-install|docker-hardening|html-sanitization|vite-client-types|pinned-actions|sonar-patterns|crawl-trap|mcp-server [--root .] [--repo owner/name] [--max-files 15] [--json] | gel release-ctx --repo owner/name --tag v1.2.3 [--sha s] [--phase pre|post]"); process.exit(2); }
+  if (cmd !== "run") { console.log("usage: gel init [--root .] [--mode block|report] [--strict] [--force] [--dry-run] | gel queue-ready [--root .] [--repo o/n | --snapshot queue.json] [--json] | gel five-second (--url u | --file f) [--write f] | gel click-map (--url u | --file f) [--merge] [--write f] | gel endowment (--measure | --url u | --file f) [--owned-aged N --kept N] [--merge] [--write f] [--publish] | gel input-viewport (--url u | --file f) [--size WxH,..] [--write f] | gel worker-usage --account id [--day 1] [--tool-calls s=n,..] [--write f] | gel mcp-probe --url https://host/mcp [--write f] | gel north-star [--root .] [--measure] [--json] | gel brief [--root .] [--json] | gel llm-surface [--root .] [--write] [--json] | gel lane [--root .] [--base <sha>] [--min A|B|C] [--json] | gel verify [--root .] [--base <sha>] [--ctx ctx.json] | gel perf [--root .] [--ctx ctx.json] [--update-baseline] | gel run [--root .] [--base <sha>] [--ctx ctx.json] [--record gel-record.jsonl] [--all] | gel selftest [--json] | gel factory (<prs.json> | --repo o/n [--limit 100]) [--json] | gel promote <gel-record.jsonl ...> [--labels f] [--root .] [--write] [--json] | gel metrics <gel-record.jsonl ...> [--labels gel-labels.json] [--json] | gel eval [selftest|collect --repo o/n] [--only a,b] [--runs runs.json] [--baseline b.json] [--record f] [--strict] [--json] | gel meta <gel-record.jsonl ...> [--evals f] [--outcomes f] | gel meta selftest | gel fix install-ignore-scripts|frozen-install|docker-hardening|html-sanitization|vite-client-types|pinned-actions|sonar-patterns|crawl-trap|mcp-server [--root .] [--repo owner/name] [--max-files 15] [--json] | gel release-ctx --repo owner/name --tag v1.2.3 [--sha s] [--phase pre|post]"); process.exit(2); }
 
   const root = resolve(opt("root", "."));
   const cfg = loadConfig(root);
@@ -623,6 +624,7 @@ async function main() {
   if (changes && (cfg.guards["repeat-fix"] !== "off" || cfg.guards["tests-with-change"] !== "off") && ctx.subjects === undefined) { const subjects = branchSubjects(root, opt("base")); if (subjects) ctx.subjects = subjects; }
 
   const started = Date.now();
+  const kinds = kindsOf({ files: all.filter((f) => !matchAny(cfg.ignore, f)), read: (f) => readText(root, f), ctx, changes });
   const results = [];
   for (const name of GUARD_NAMES) {
     const level = cfg.guards[name];
@@ -635,8 +637,9 @@ async function main() {
     // runClosed: a guard that crashes fails instead of taking the whole run down, and repeated findings are dropped (lib/judge.mjs)
     const newest = name === "north-star" ? northStarArgs : name === "endowment" ? endowmentArgs : null;
     const res = await runClosed(guard, newest ? newest(root, cfg, base, readText) : base);
+    // a finding always counts; only a pass with nothing to look at becomes "does not apply" (ADR 0082)
     // a guard can turn one finding into a warning (risk-history, when the pull request has a test)
-    results.push({ guard: name, level: res.advisory && level === "block" ? "report" : level, pass: res.pass, findings: res.findings, ...(res.crashed ? { crashed: true } : {}) });
+    results.push({ guard: name, level: res.advisory && level === "block" ? "report" : level, pass: res.pass, findings: res.findings, ...(res.crashed ? { crashed: true } : {}), ...(res.pass && !appliesTo(cardOf(name), kinds, cfg) && { applies: false }) });
   }
   const blocked = results.filter((r) => !r.pass && r.level === "block");
   const record = {
@@ -650,14 +653,13 @@ async function main() {
     needsPerson: lane === "C",
     files: (changed ?? all).length,
     // the first findings travel with the record, so a person can label them real or false later (gel metrics)
-    results: results.map((r) => ({ guard: r.guard, level: r.level, pass: r.pass, findings: r.findings.length, top: r.findings.slice(0, 10).map((f) => ({ file: f.file, line: f.line, message: f.message })) })),
+    results: results.map((r) => ({ guard: r.guard, level: r.level, pass: r.pass, ...(r.applies === false && { applies: false }), findings: r.findings.length, top: r.findings.slice(0, 10).map((f) => ({ file: f.file, line: f.line, message: f.message })) })),
     blocked: blocked.map((b) => b.guard),
     ms: Date.now() - started,
   };
   if (opt("record")) appendFileSync(opt("record"), JSON.stringify(record) + "\n");
 
-  const lines = [`## GEL  lane ${lane}`, `${reason}${lane === "C" ? ". Sensitive change." : ""}`, "", ...(cfg.inputs ? [...inputsReport(cfg.inputs), ""] : []), "| Guard | Level | Result |", "| --- | --- | --- |"];
-  for (const r of results) lines.push(`| ${r.guard} | ${r.level} | ${r.pass ? "pass" : `${r.findings.length} finding(s)`} |`);
+  const lines = [`## GEL  lane ${lane}`, `${reason}${lane === "C" ? ". Sensitive change." : ""}`, "", ...(cfg.inputs ? [...inputsReport(cfg.inputs), ""] : []), ...resultTable(results, { all: args.includes("--all") })];
   for (const r of results.filter((x) => !x.pass)) {
     lines.push("", `### ${r.guard}`);
     for (const f of collapse(r.findings).slice(0, 30)) lines.push(`- ${f.file}${f.line ? `:${f.line}` : ""} ${f.message}`);

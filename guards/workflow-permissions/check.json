@@ -1,0 +1,6 @@
+{
+  "name": "workflow-permissions",
+  "kinds": [
+    "workflows"
+  ]
+}

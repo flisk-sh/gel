@@ -1,0 +1,8 @@
+{
+  "name": "curl-https-only",
+  "kinds": [
+    "workflows",
+    "shell",
+    "docker"
+  ]
+}

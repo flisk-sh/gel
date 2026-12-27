@@ -1,0 +1,6 @@
+{
+  "name": "checks-green",
+  "kinds": [
+    "pull-request"
+  ]
+}
