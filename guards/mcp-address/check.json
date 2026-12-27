@@ -1,0 +1,17 @@
+{
+  "name": "mcp-address",
+  "set": "core",
+  "guard": "agents",
+  "what": "MCP servers published under a retired or second address",
+  "rule": "a file names an address that `mcp_retired` of `docs/gel.json` lists as old (a house sets the list), or a Worker that serves `/mcp` has a second custom domain that is not listed. Changelogs, ADRs, stored test results, test folders and wrangler configs are not searched for old addresses: a retired address keeps answering. Reports only ([ADR 0085](adr/0085-a-value-that-several-repositories-share-is-checked-against-one-list.md), [ADR 0094](adr/0094-retired-mcp-addresses-are-one-list.md)). Offline, whole tree",
+  "kinds": [
+    "mcp"
+  ],
+  "level": "report",
+  "because": {
+    "seen": [
+      "https://github.com/flisk-sh/flisk-cli/blob/main/workers/app-builder-mcp/wrangler.toml",
+      "https://github.com/flisk-sh/flisk-marketplaces/blob/main/INSTALL.md"
+    ]
+  }
+}
