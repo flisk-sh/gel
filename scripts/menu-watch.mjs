@@ -1,10 +1,11 @@
 #!/usr/bin/env node
 // Builds the sites with a side menu and opens each menu in headless Chrome, in every state and shape of lib/menu-watch.mjs (ADR 0097).
-//   node scripts/menu-watch.mjs look --work <folder with the clones> --only <site> --out <folder> [--assets <clone of flisk.si>] [--bar <bar.js>] [--kit <kit>]
+//   node scripts/menu-watch.mjs look --work <folder with the clones> --only <site> --out <folder> [--assets <clone of flisk.si>] [--bar <bar.js>] [--kit <kit>] [--new-only] [--fail]
 //   node scripts/menu-watch.mjs join <folder with the results> [--previous <the last result>]
 // look builds one site, answers its calls with made-up data and lets nothing out: a request that this file does not answer fails. It runs
 // the site's own code, so its job has no token. It writes <out>/<site>.json and a picture of each run. join reads the results of all
-// sites, checks them and prints { at, checked, repos }. --kit <kit/ of the template> builds the site with that kit in place of its own copy.
+// sites, checks them and prints { at, checked, repos }. --kit <kit/ of the template> builds the site with that kit in place of its own copy,
+// --new-only leaves out the faults the site has with its own copy, and --fail makes a fault the exit code (a pull request in the template).
 import { execFileSync } from "node:child_process";
 import { appendFileSync, cpSync, existsSync, mkdirSync, readFileSync, readdirSync, statSync, writeFileSync } from "node:fs";
 import { extname, join, resolve, sep } from "node:path";
@@ -56,11 +57,14 @@ async function look(site, { built, assets, bar, out }) {
   const origin = `https://${site.host}`; // its own name, because the menu reads it to say which site this is; nothing is asked of the real one
   const runs = [];
   await withChrome(async (browser) => {
-    const states = new Map();
+    const states = new Map(), missing = new Map();
     browser.on(({ method, params, sessionId }) => {
       if (method !== "Fetch.requestPaused") return;
       let r = null;
       try { r = respond(params.request.url, { site, built, assets, bar, state: states.get(sessionId) }); } catch (e) { console.error(`${params.request.url}: ${e.message}`); }
+      // the kit draws letters in place of a picture that is not there, so the page alone does not show it
+      const u = params.request.url;
+      if (!r && assets && params.resourceType === "Image" && u.startsWith("https://flisk.si/")) missing.get(sessionId)?.add(new URL(u).pathname);
       const done = r
         ? browser.send("Fetch.fulfillRequest", { requestId: params.requestId, responseCode: r.status, responseHeaders: [{ name: "content-type", value: r.type }, { name: "access-control-allow-origin", value: "*" }], body: Buffer.from(r.body).toString("base64") }, sessionId)
         : browser.send("Fetch.failRequest", { requestId: params.requestId, errorReason: "BlockedByClient" }, sessionId);
@@ -73,6 +77,7 @@ async function look(site, { built, assets, bar, out }) {
         width, height, mobile: false, scale: 1, settleMs: 1200,
         prepare: async (sessionId) => {
           states.set(sessionId, state);
+          missing.set(sessionId, new Set());
           await browser.send("Fetch.enable", { patterns: [{ urlPattern: "*" }] }, sessionId);
           await browser.send("Network.enable", {}, sessionId);
           await browser.send("Network.clearBrowserCookies", {}, sessionId);
@@ -85,7 +90,7 @@ async function look(site, { built, assets, bar, out }) {
       let isPressed = !want;
       for (let i = 0; i < 10 && !isPressed; i++) if (!(isPressed = await tab.evaluate(press, want))) await sleep(300); // a slow page draws its menu late
       if (want) await sleep(600);
-      const shot = await tab.evaluate(readMenu, run);
+      const shot = { ...(await tab.evaluate(readMenu, run)), missing: [...missing.get(tab.sessionId)] };
       const { data } = await tab.send("Page.captureScreenshot", { format: "jpeg", quality: 60 });
       writeFileSync(join(out, `${site.repo}-${run.state}-${run.shape}.jpg`.replace(/ /g, "-")), Buffer.from(data, "base64"));
       if (run.shape === "phone" && shot.menu) {
@@ -127,9 +132,11 @@ async function main() {
     writeFileSync(join(out, `${site.repo}.json`), JSON.stringify({ repo: site.repo, checked: 0, faults: [] }));
     return;
   }
-  const built = build(site, resolve(opt("work") ?? "work", site.repo), out, opt("kit") && resolve(opt("kit")));
-  const runs = await look(site, { built, bar, assets: opt("assets") && resolve(opt("assets")), out });
-  const faults = siteFaults(runs, site);
+  const open = async (kit) => look(site, { built: build(site, resolve(opt("work") ?? "work", site.repo), out, kit), bar, assets: opt("assets") && resolve(opt("assets")), out });
+  // a new kit is judged against the copy the site has now: a fault that was there already is not this change's
+  const before = argv.includes("--new-only") ? await open() : null;
+  const runs = await open(opt("kit") && resolve(opt("kit")));
+  const faults = siteFaults(runs, site, before);
   writeFileSync(join(out, `${site.repo}.json`), JSON.stringify({ repo: site.repo, checked: runs.length, faults }, null, 2));
   console.log(`${site.repo}: ${runs.length} menus, ${faults.length} faults${faults.map((f) => `\n  ${f.key}: ${f.text}`).join("")}`);
   if (process.env.GITHUB_STEP_SUMMARY) appendFileSync(process.env.GITHUB_STEP_SUMMARY, `**${site.repo}**: ${runs.length} menus, ${faults.length ? faults.map((f) => `\n- ${f.text}`).join("") : "no fault"}\n\n`);

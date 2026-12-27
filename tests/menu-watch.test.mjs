@@ -27,6 +27,7 @@ test("each fault a person can see is named", () => {
   assert.deepEqual(keys(menu(two)), ["two-lit"]);
   assert.deepEqual(keys(menu([row({ path: "/b", current: true })])), ["wrong-lit"]);
   assert.deepEqual(keys(menu([row({ picture: "broken" })])), ["picture"]);
+  assert.deepEqual(keys(menu([row()], { missing: ["/assets/icons/gone.svg"] })), ["picture"]);
   assert.deepEqual(keys(menu([row({ text: "", name: "" })])), ["no-name"]);
   assert.deepEqual(keys(menu([row({ out: true })])), ["sticks-out"]);
   assert.deepEqual(keys(menu([row({ cut: true })])), ["cut"]);
@@ -58,6 +59,15 @@ test("the same fault in several states is said once, with where it was", () => {
   const out = siteFaults([{ ...bad, shape: "wide", state: "empty" }, { ...bad, shape: "folded", state: "empty" }]);
   assert.equal(out.length, 1);
   assert.match(out[0].text, /\(wide, empty and 1 more\)$/);
+});
+
+test("after a change only what got worse counts, row by row and state by state", () => {
+  const run = (rows, state = "empty") => ({ state, shape: "wide", shot: menu(rows) });
+  const a = row({ text: "A", picture: "broken" }), b = row({ text: "B", picture: "broken" }), good = row({ text: "B" });
+  assert.deepEqual(siteFaults([run([a, good])], {}, [run([a, good])]), []);
+  assert.deepEqual(siteFaults([run([row(), good])], {}, [run([a, good])]), []);
+  assert.equal(siteFaults([run([a, b])], {}, [run([a, good])]).length, 1);
+  assert.equal(siteFaults([run([a]), run([a], "x")], {}, [run([a]), run([row()], "x")])[0].text, 'a picture does not load: "A" (wide, x)');
 });
 
 test("a fault of every site of the kit is the template's, one of some sites is theirs", () => {
