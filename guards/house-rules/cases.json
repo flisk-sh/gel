@@ -1,0 +1,80 @@
+[
+ {
+  "name": "a file the house asks for is missing",
+  "label": "bad",
+  "files": {
+   "docs/house.json": "{\"rules\":[{\"exists\":\"CODEOWNERS\",\"why\":\"someone must own it\"}]}",
+   "README.md": "x"
+  }
+ },
+ {
+  "name": "a text that must not be there",
+  "label": "bad",
+  "files": {
+   "docs/house.json": "{\"rules\":[{\"files\":\"src/**\",\"mustNot\":\"console.log\"}]}",
+   "src/a.js": "a();\nconsole.log(1);\n"
+  }
+ },
+ {
+  "name": "a text that must be there",
+  "label": "bad",
+  "files": {
+   "docs/house.json": "{\"rules\":[{\"files\":\"src/**/*.js\",\"must\":\"SPDX-License-Identifier\"}]}",
+   "src/a.js": "a();\n"
+  }
+ },
+ {
+  "name": "the house file is broken",
+  "label": "bad",
+  "files": {
+   "docs/house.json": "{"
+  }
+ },
+ {
+  "name": "a pull request drops the rule it breaks",
+  "label": "bad",
+  "files": {
+   "docs/house.json": "{\"rules\":[]}",
+   "src/a.js": "console.log(1);\n"
+  },
+  "base": {
+   "docs/house.json": "{\"rules\":[{\"files\":\"src/**\",\"mustNot\":\"console.log\"}]}",
+   "src/a.js": "a();\n"
+  }
+ },
+ {
+  "name": "every rule is kept",
+  "label": "good",
+  "files": {
+   "docs/house.json": "{\"rules\":[{\"exists\":\"CODEOWNERS\",\"why\":\"someone must own it\"},{\"files\":\"src/**\",\"mustNot\":\"console.log\"}]}",
+   "CODEOWNERS": "* @a\n",
+   "src/a.js": "a();\n"
+  }
+ },
+ {
+  "name": "no house file",
+  "label": "good",
+  "files": {
+   "src/a.js": "console.log(1);\n"
+  }
+ },
+ {
+  "name": "a text outside the files of the rule",
+  "label": "good",
+  "files": {
+   "docs/house.json": "{\"rules\":[{\"files\":\"src/**\",\"mustNot\":\"console.log\"}]}",
+   "scripts/a.js": "console.log(1);\n"
+  }
+ },
+ {
+  "name": "the rule arrives with the change that keeps it",
+  "label": "good",
+  "files": {
+   "docs/house.json": "{\"rules\":[{\"exists\":\"CODEOWNERS\",\"why\":\"someone must own it\"}]}",
+   "CODEOWNERS": "* @a\n"
+  },
+  "base": {
+   "README.md": "x"
+  }
+ }
+]
