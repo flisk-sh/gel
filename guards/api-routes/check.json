@@ -1,0 +1,17 @@
+{
+  "name": "api-routes",
+  "set": "core",
+  "guard": "api",
+  "level": "report",
+  "what": "An API description that no test compares with the routes",
+  "rule": "a repository routes an API and has an OpenAPI file or makes one in code, and no test reads its `paths`, no library makes it from the routes, and no tool such as Schemathesis or Dredd runs against it",
+  "kinds": [
+    "api"
+  ],
+  "because": {
+    "seen": [
+      "https://github.com/mcowger/plexus/issues/1258",
+      "https://github.com/managoat/managoat/issues/571"
+    ]
+  }
+}

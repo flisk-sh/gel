@@ -1,0 +1,17 @@
+{
+  "name": "api-spec",
+  "set": "core",
+  "guard": "api",
+  "level": "report",
+  "what": "An API with no OpenAPI file, or one that leaves out what a program needs",
+  "rule": "code routes `/v1/` or `/api/` (a router call, a route table or a comparison with the request path, not a path string alone) and no OpenAPI file, `llms.txt` or source file describes it; an `openapi.json` is not valid JSON; or an operation in the file has no `operationId`, no description or summary, or no responses. A house can name the version a new file has (`\"api\": {\"openapi\": \"3.1\"}`). A description made in code is read live, with `gel api <address>`",
+  "kinds": [
+    "api"
+  ],
+  "because": {
+    "seen": [
+      "https://github.com/flisk-sh/jobs/blob/a8c980f6d75d1a7c1c7410ed96e3f88040a28b8d/src/app.ts",
+      "https://github.com/flisk-sh/translate/blob/7fb2c33f9b15e90312d004d5cd5cadb97a920cb9/src/index.js"
+    ]
+  }
+}

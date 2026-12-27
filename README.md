@@ -108,7 +108,7 @@ Planted defects are ones the bench inserted itself, so "caught" measures recall 
 any other repository its checks are off, unless `docs/gel.json` names one under `"guards"` or takes the whole house with `"house": "flisk"` ([ADR 0082](docs/adr/0082-guards-are-split-into-core-and-house.md), [ADR 0087](docs/adr/0087-how-a-repository-gets-its-house.md)).
 
 <!-- gel:guards -->
-**Core**: 20 guards with 82 checks
+**Core**: 20 guards with 89 checks
 
 | Guard | Finds |
 | --- | --- |
@@ -119,7 +119,7 @@ any other repository its checks are off, unless `docs/gel.json` names one under 
 | Leftovers | `conflict-markers` Git conflict markers left in a file<br>`bidi-chars` Hidden direction characters that make code read differently<br>`debug-statements` A debugger, dump or print left in shipped code |
 | Tests | `tests-with-change` Product code changed and no test did<br>`browser-tests-run` Browser tests that no pull request runs<br>`change-verified` The project's own install, build and test did not pass<br>`perf-budget` A named benchmark got worse than its budget<br>`risk-history` A touched file with a history of trouble<br>`repeat-fix` A repeat fix on a file that adds no new test |
 | Migrations | `migrations-append-only` A migration already on main was edited, renamed or deleted |
-| API | `api-contract` An OpenAPI change that breaks an existing client |
+| API | `api-contract` An OpenAPI change that breaks an existing client<br>`api-spec` An API with no OpenAPI file, or one that leaves out what a program needs<br>`api-version` A new API whose addresses carry no version<br>`api-key` A key or password that travels in the address of an API<br>`api-errors` Errors that look different from call to call, or don't say when to come back<br>`api-shape` A new API that mixes two styles of names, or answers with a bare list<br>`api-sunset` A deprecated call of an API that does not say when it ends<br>`api-routes` An API description that no test compares with the routes |
 | Decisions | `adr-required` A sensitive path changed with no decision record |
 | Repo basics | `dead-links` Links to files that are not in the repo<br>`repo-health` No LICENSE, SECURITY, CONTRIBUTING or CODEOWNERS<br>`dependabot-config` An ecosystem in use that Dependabot does not cover<br>`package-metadata` A package.json without license, engines, description or repository<br>`env-example-parity` Code reads a variable the .env.example does not list<br>`security-txt-expiry` A security contact that is about to expire |
 | Docker | `docker-hardening` Dockerfiles that run install scripts, copy everything or run as root<br>`docker-env-secret` Secrets set with ENV or ARG in a Dockerfile<br>`docker-pip-binary` pip install in a Dockerfile that can run setup scripts |
@@ -130,7 +130,7 @@ any other repository its checks are off, unless `docs/gel.json` names one under 
 | Site | `worker-site-hygiene` Too many fonts, no touch icon, or a page over its byte budget<br>`html-a11y-basics` No main landmark, skip link or labelled controls<br>`seo-meta` A page with no title, description, canonical or social tags<br>`site-files` No robots.txt, sitemap or llms.txt<br>`legal-pages` No privacy policy, terms or contact address<br>`sri-integrity` Script and style tags from other hosts with no integrity hash<br>`third-party-hosts` Fonts, styles and scripts loaded from another company's host |
 | Landing page | `five-second-test` The first screen needs more than five seconds to understand<br>`cta-label` The first button says nothing about what you get<br>`click-map` Measured clicks show a dead button or a missed target<br>`input-in-viewport` The first input is below the fold on a phone<br>`grasp` A README or description a newcomer cannot repeat back |
 | Cloudflare Workers | `worker-request-budget` A Worker eating the 100,000 requests a day free limit<br>`crawl-trap` robots.txt invites crawlers into pages proxied from another API<br>`crawl-loop` A page links to its own search with words from the page, so a crawler never runs out of links<br>`wrangler-observability` Production Worker logs are switched off |
-| Agents | `gitattributes-eol` Line-ending rules that break the plugin directory<br>`agent-readiness` llms.txt promises an MCP server the site does not describe<br>`agent-surface` The OpenAPI, JSON-LD, llms.txt or trust pages an agent reads are missing or hollow<br>`mcp-server` MCP servers that directories cannot verify<br>`directory-policy` Plugin text the Claude plugin directory would hold back |
+| Agents | `gitattributes-eol` Line-ending rules that break the plugin directory<br>`agent-readiness` llms.txt promises an MCP server the site does not describe<br>`agent-surface` The JSON-LD, llms.txt or trust pages an agent reads are missing or hollow<br>`mcp-server` MCP servers that directories cannot verify<br>`directory-policy` Plugin text the Claude plugin directory would hold back |
 | AI | `model-deprecation` A hardcoded model id a provider is retiring<br>`llm-surface` Every prompt and outside text that reaches a model, tracked |
 
 **House: Flisk**: 3 guards with 11 checks

@@ -1,0 +1,70 @@
+[
+ {
+  "name": "an apiKey scheme in the query",
+  "label": "bad",
+  "files": {
+   "openapi.json": "{\n \"openapi\": \"3.1.0\",\n \"info\": {\n  \"title\": \"Shop\",\n  \"version\": \"1\"\n },\n \"paths\": {\n  \"/v1/items\": {\n   \"get\": {\n    \"operationId\": \"listItems\",\n    \"description\": \"The items\",\n    \"responses\": {\n     \"200\": {\n      \"description\": \"x\",\n      \"content\": {\n       \"application/json\": {\n        \"schema\": {\n         \"type\": \"object\",\n         \"properties\": {\n          \"items\": {\n           \"type\": \"array\",\n           \"items\": {\n            \"type\": \"object\"\n           }\n          },\n          \"next\": {\n           \"type\": \"string\"\n          }\n         }\n        }\n       }\n      }\n     },\n     \"400\": {\n      \"description\": \"x\",\n      \"content\": {\n       \"application/json\": {\n        \"schema\": {\n         \"type\": \"object\",\n         \"properties\": {\n          \"error\": {\n           \"type\": \"object\",\n           \"properties\": {\n            \"code\": {\n             \"type\": \"string\"\n            },\n            \"message\": {\n             \"type\": \"string\"\n            }\n           }\n          }\n         }\n        }\n       }\n      }\n     }\n    }\n   }\n  }\n },\n \"components\": {\n  \"securitySchemes\": {\n   \"k\": {\n    \"type\": \"apiKey\",\n    \"in\": \"query\",\n    \"name\": \"key\"\n   }\n  }\n }\n}"
+  }
+ },
+ {
+  "name": "an access token as a query parameter",
+  "label": "bad",
+  "files": {
+   "openapi.json": "{\n \"openapi\": \"3.1.0\",\n \"info\": {\n  \"title\": \"Shop\",\n  \"version\": \"1\"\n },\n \"paths\": {\n  \"/v1/items\": {\n   \"get\": {\n    \"operationId\": \"listItems\",\n    \"description\": \"The items\",\n    \"responses\": {\n     \"200\": {\n      \"description\": \"x\",\n      \"content\": {\n       \"application/json\": {\n        \"schema\": {\n         \"type\": \"object\",\n         \"properties\": {\n          \"items\": {\n           \"type\": \"array\",\n           \"items\": {\n            \"type\": \"object\"\n           }\n          },\n          \"next\": {\n           \"type\": \"string\"\n          }\n         }\n        }\n       }\n      }\n     },\n     \"400\": {\n      \"description\": \"x\",\n      \"content\": {\n       \"application/json\": {\n        \"schema\": {\n         \"type\": \"object\",\n         \"properties\": {\n          \"error\": {\n           \"type\": \"object\",\n           \"properties\": {\n            \"code\": {\n             \"type\": \"string\"\n            },\n            \"message\": {\n             \"type\": \"string\"\n            }\n           }\n          }\n         }\n        }\n       }\n      }\n     }\n    },\n    \"parameters\": [\n     {\n      \"name\": \"access_token\",\n      \"in\": \"query\"\n     }\n    ]\n   }\n  }\n }\n}"
+  }
+ },
+ {
+  "name": "a Swagger 2 key in the query",
+  "label": "bad",
+  "files": {
+   "openapi.json": "{\"swagger\":\"2.0\",\"paths\":{},\"securityDefinitions\":{\"k\":{\"type\":\"apiKey\",\"in\":\"query\",\"name\":\"k\"}}}"
+  }
+ },
+ {
+  "name": "a new API with a header of its own, where the house uses Bearer",
+  "label": "bad",
+  "base": {
+   "README.md": "readme"
+  },
+  "cfg": {
+   "api": {
+    "key": "bearer"
+   }
+  },
+  "files": {
+   "openapi.json": "{\n \"openapi\": \"3.1.0\",\n \"info\": {\n  \"title\": \"Shop\",\n  \"version\": \"1\"\n },\n \"paths\": {\n  \"/v1/items\": {\n   \"get\": {\n    \"operationId\": \"listItems\",\n    \"description\": \"The items\",\n    \"responses\": {\n     \"200\": {\n      \"description\": \"x\",\n      \"content\": {\n       \"application/json\": {\n        \"schema\": {\n         \"type\": \"object\",\n         \"properties\": {\n          \"items\": {\n           \"type\": \"array\",\n           \"items\": {\n            \"type\": \"object\"\n           }\n          },\n          \"next\": {\n           \"type\": \"string\"\n          }\n         }\n        }\n       }\n      }\n     },\n     \"400\": {\n      \"description\": \"x\",\n      \"content\": {\n       \"application/json\": {\n        \"schema\": {\n         \"type\": \"object\",\n         \"properties\": {\n          \"error\": {\n           \"type\": \"object\",\n           \"properties\": {\n            \"code\": {\n             \"type\": \"string\"\n            },\n            \"message\": {\n             \"type\": \"string\"\n            }\n           }\n          }\n         }\n        }\n       }\n      }\n     }\n    },\n    \"security\": [\n     {\n      \"k\": []\n     }\n    ]\n   }\n  }\n },\n \"components\": {\n  \"securitySchemes\": {\n   \"k\": {\n    \"type\": \"apiKey\",\n    \"in\": \"header\",\n    \"name\": \"X-Key\"\n   }\n  }\n }\n}"
+  }
+ },
+ {
+  "name": "Authorization: Bearer",
+  "label": "good",
+  "base": {
+   "README.md": "readme"
+  },
+  "cfg": {
+   "api": {
+    "key": "bearer"
+   }
+  },
+  "files": {
+   "openapi.json": "{\n \"openapi\": \"3.1.0\",\n \"info\": {\n  \"title\": \"Shop\",\n  \"version\": \"1\"\n },\n \"paths\": {\n  \"/v1/items\": {\n   \"get\": {\n    \"operationId\": \"listItems\",\n    \"description\": \"The items\",\n    \"responses\": {\n     \"200\": {\n      \"description\": \"x\",\n      \"content\": {\n       \"application/json\": {\n        \"schema\": {\n         \"type\": \"object\",\n         \"properties\": {\n          \"items\": {\n           \"type\": \"array\",\n           \"items\": {\n            \"type\": \"object\"\n           }\n          },\n          \"next\": {\n           \"type\": \"string\"\n          }\n         }\n        }\n       }\n      }\n     },\n     \"400\": {\n      \"description\": \"x\",\n      \"content\": {\n       \"application/json\": {\n        \"schema\": {\n         \"type\": \"object\",\n         \"properties\": {\n          \"error\": {\n           \"type\": \"object\",\n           \"properties\": {\n            \"code\": {\n             \"type\": \"string\"\n            },\n            \"message\": {\n             \"type\": \"string\"\n            }\n           }\n          }\n         }\n        }\n       }\n      }\n     }\n    }\n   }\n  }\n },\n \"security\": [\n  {\n   \"k\": []\n  }\n ],\n \"components\": {\n  \"securitySchemes\": {\n   \"k\": {\n    \"type\": \"http\",\n    \"scheme\": \"bearer\"\n   }\n  }\n }\n}"
+  }
+ },
+ {
+  "name": "a header of its own, with no house",
+  "label": "good",
+  "base": {
+   "README.md": "readme"
+  },
+  "files": {
+   "openapi.json": "{\n \"openapi\": \"3.1.0\",\n \"info\": {\n  \"title\": \"Shop\",\n  \"version\": \"1\"\n },\n \"paths\": {\n  \"/v1/items\": {\n   \"get\": {\n    \"operationId\": \"listItems\",\n    \"description\": \"The items\",\n    \"responses\": {\n     \"200\": {\n      \"description\": \"x\",\n      \"content\": {\n       \"application/json\": {\n        \"schema\": {\n         \"type\": \"object\",\n         \"properties\": {\n          \"items\": {\n           \"type\": \"array\",\n           \"items\": {\n            \"type\": \"object\"\n           }\n          },\n          \"next\": {\n           \"type\": \"string\"\n          }\n         }\n        }\n       }\n      }\n     },\n     \"400\": {\n      \"description\": \"x\",\n      \"content\": {\n       \"application/json\": {\n        \"schema\": {\n         \"type\": \"object\",\n         \"properties\": {\n          \"error\": {\n           \"type\": \"object\",\n           \"properties\": {\n            \"code\": {\n             \"type\": \"string\"\n            },\n            \"message\": {\n             \"type\": \"string\"\n            }\n           }\n          }\n         }\n        }\n       }\n      }\n     }\n    }\n   }\n  }\n },\n \"security\": [\n  {\n   \"k\": []\n  }\n ],\n \"components\": {\n  \"securitySchemes\": {\n   \"k\": {\n    \"type\": \"apiKey\",\n    \"in\": \"header\",\n    \"name\": \"X-Key\"\n   }\n  }\n }\n}"
+  }
+ },
+ {
+  "name": "a page token of a list and the key of a row",
+  "label": "good",
+  "files": {
+   "openapi.json": "{\n \"openapi\": \"3.1.0\",\n \"info\": {\n  \"title\": \"Shop\",\n  \"version\": \"1\"\n },\n \"paths\": {\n  \"/v1/items/{key}\": {\n   \"get\": {\n    \"operationId\": \"listItems\",\n    \"description\": \"The items\",\n    \"responses\": {\n     \"200\": {\n      \"description\": \"x\",\n      \"content\": {\n       \"application/json\": {\n        \"schema\": {\n         \"type\": \"object\",\n         \"properties\": {\n          \"items\": {\n           \"type\": \"array\",\n           \"items\": {\n            \"type\": \"object\"\n           }\n          },\n          \"next\": {\n           \"type\": \"string\"\n          }\n         }\n        }\n       }\n      }\n     },\n     \"400\": {\n      \"description\": \"x\",\n      \"content\": {\n       \"application/json\": {\n        \"schema\": {\n         \"type\": \"object\",\n         \"properties\": {\n          \"error\": {\n           \"type\": \"object\",\n           \"properties\": {\n            \"code\": {\n             \"type\": \"string\"\n            },\n            \"message\": {\n             \"type\": \"string\"\n            }\n           }\n          }\n         }\n        }\n       }\n      }\n     }\n    },\n    \"parameters\": [\n     {\n      \"name\": \"key\",\n      \"in\": \"path\"\n     },\n     {\n      \"name\": \"token\",\n      \"in\": \"query\"\n     }\n    ]\n   }\n  }\n }\n}"
+  }
+ }
+]

@@ -2,5 +2,16 @@
   "name": "flisk",
   "owners": ["flisk-sh"],
   "block": ["legal-pages", "pinned-actions", "shared-ci", "site-chrome"],
-  "settings": { "own_hosts": ["flisk.si", "flisk.sh"] }
+  "settings": {
+    "own_hosts": ["flisk.si", "flisk.sh"],
+    "api": {
+      "openapi": "3.1",
+      "key": "bearer",
+      "error": ["error.code", "error.message"],
+      "names": "camelCase",
+      "time": "date-time",
+      "list": ["items", "next"],
+      "sunset": ["Deprecation", "Sunset"]
+    }
+  }
 }

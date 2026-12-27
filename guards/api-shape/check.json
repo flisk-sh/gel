@@ -1,0 +1,18 @@
+{
+  "name": "api-shape",
+  "set": "core",
+  "guard": "api",
+  "level": "report",
+  "what": "A new API that mixes two styles of names, or answers with a bare list",
+  "rule": "a pull request adds an API to an OpenAPI file with both `camelCase` and `snake_case` names, or with a call that answers with a list that is not in an object, so nothing can be added next to it. A house can choose the style (`\"api\": {\"names\": \"camelCase\", \"time\": \"date-time\", \"list\": [\"items\", \"next\"]}`); `\"any\"` leaves one free",
+  "kinds": [
+    "api",
+    "pull-request"
+  ],
+  "because": {
+    "seen": [
+      "https://github.com/swagger-api/swagger-petstore/blob/5cb909fc7780bc708151bce0014939acba8b212a/src/main/resources/openapi.yaml",
+      "https://github.com/discord/discord-api-spec/blob/860a27080be053cf05dc1a7f810eec5e0631ef43/specs/openapi.json"
+    ]
+  }
+}

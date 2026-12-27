@@ -36,6 +36,7 @@ import { CONFIG_FIXERS } from "../lib/fix-config.mjs";
 import { repairLocks } from "../lib/docker-install.mjs";
 import { syncDriftedLocks, keepSynced } from "../lib/lock-sync.mjs";
 import { probe as mcpProbe } from "../lib/mcp-probe.mjs";
+import { look as lookAtApi } from "../lib/api-live.mjs";
 import { FIXER_NAMES, isFixer, outsideOf } from "../lib/fixers.mjs";
 import { collectRelease } from "../lib/release-ctx.mjs";
 import { collectHistory } from "../lib/history.mjs";
@@ -494,6 +495,15 @@ async function main() {
     // a published finding is the guard's to report: a red run here would turn the default branch red every week
     if (publish) for (const p of problems.filter(Boolean)) console.error(`::warning::endowment: ${p.replace(/[\r\n]+/g, " ")}`);
     process.exit(ok || publish ? 0 : 1);
+  }
+
+  // gel api <address>: the live description of an API, for projects that make openapi.json in code. The values come from docs/gel.json and the house of --root.
+  if (cmd === "api") {
+    if (!args[1] || args[1].startsWith("--")) { console.log("usage: gel api <https://host or the address of openapi.json> [--new] [--root .] [--json]   (--new: judge it as a new API)"); process.exit(2); }
+    const { url, findings } = await lookAtApi(args[1], { cfg: loadConfig(resolve(opt("root", "."))), fresh: args.includes("--new") });
+    if (args.includes("--json")) console.log(JSON.stringify({ url, findings }, null, 2));
+    else console.log([`${url}: ${findings.length || "no"} finding${findings.length === 1 ? "" : "s"}`, ...findings.map((f) => `- ${f.check}: ${f.message}`)].join("\n"));
+    process.exit(findings.length ? 1 : 0);
   }
 
   if (cmd === "mcp-probe") {
