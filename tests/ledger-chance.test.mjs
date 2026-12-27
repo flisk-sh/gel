@@ -74,6 +74,7 @@ test("fleet#307: a download inside a script of the repository stays a real failu
 
 test("only a step that downloads from outside and installs it counts", () => {
   assert.equal(onlyDownloads(TILT.join("\n")), true);
+  assert.equal(onlyDownloads(TILT.join("\n").replace("-fsSL ", "-fsSL --retry 5 --retry-all-errors ")), true, "as the autofix writes it since 2026-12-27");
   assert.equal(onlyDownloads("curl -fsSL \\\n  https://github.com/a/b/releases/download/v1/b.tgz | sudo tar -xz -C /usr/local/bin"), true);
   for (const more of ["npm test", "./smoke.sh", "bash scripts/smoke.sh", "bash -c 'npm test'", 'echo "$(npm test)"', "bash \"$RUNNER_TEMP/../work/smoke.sh\"", "curl -fsS https://raw.githubusercontent.com/flisk-sh/flisk/main/install.sh", "curl -fsS localhost:3000", "curl -fsS https://github.com.evil.example/x", "curl -fsS http://github.com/x", "if true; then curl -fsS https://github.com/x; fi"]) assert.equal(onlyDownloads(`${TILT[0]}\n${more}`), false, more);
   assert.equal(onlyDownloads("echo hello"), false);
