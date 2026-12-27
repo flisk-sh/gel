@@ -41,6 +41,24 @@ test("switching asks for the account picker", () => {
   assert.equal(started("/auth/start?switch=1").to.searchParams.get("prompt"), "select_account");
 });
 
+test("signing in again asks for a real sign-in, not for a pick", () => {
+  const { to } = started("/auth/start?again=1&switch=1&as=ann");
+  assert.deepEqual([to.searchParams.get("prompt"), to.searchParams.get("login_hint")], ["login", "ann"]);
+});
+
+test("an account picked from login's list is as old as its real sign-in", async () => {
+  const { cookie, s } = started();
+  const since = async (auth_time) => {
+    const { user, next } = await auth.done(get(`/auth/done?s=${s}&flisk_token=${await token({ auth_time })}`, cookie), env, NOW);
+    const res = await auth.finish(env, user, next, NOW);
+    return (await auth.read(get("/", pair(res.headers.getSetCookie()[1])), env, NOW)).since;
+  };
+  assert.equal(await since(NOW / 1000 - 7200), NOW - 7200_000);
+  assert.equal(auth.isFresh({ ...ANN, since: await since(NOW / 1000 - 7200) }, 3600, NOW), false);
+  assert.equal(await since(NOW / 1000 + 7200), NOW, "never in the future");
+  for (const none of [undefined, "1", 1.5]) assert.equal(await since(none), NOW, "a login that does not say it yet");
+});
+
 test("a link can suggest the account, and only a GitHub name is passed on", () => {
   const hint = (path) => started(path).to.searchParams.get("login_hint");
   assert.equal(hint("/auth/start?switch=1&as=ben"), "ben");
