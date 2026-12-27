@@ -33,6 +33,7 @@ what the product does:
 | `template-tags` | the newest release of each starter template in flisk-cli (added 2026-12-24, [ADR-0011](https://github.com/flisk-sh/.github/blob/main/docs/adr/0011-a-template-releases-itself.md)) |
 | `install-deps` | the current `install-deps.sh` of Flisk in place of the old copy, in repositories that commit one (added 2026-12-25, [flisk-cli#993](https://github.com/flisk-sh/flisk-cli/issues/993)) |
 | `sync-retry` | three tries in `scripts/sync-service-jwt.mjs` where a workflow runs it with `--check`, so one 503 from GitHub no longer turns a pull request red (added 2026-12-26) |
+| `portal-kit` | the shared folder `kit/` of flisk-sh/portal-template in every portal (added 2026-12-27, [ADR 8 there](https://github.com/flisk-sh/portal-template/blob/main/docs/adr/0008-gel-brings-the-kit-to-every-portal.md)) |
 
 A change **gets a pull request of its own** when it can fail for a reason of that repository, or a person has to read it:
 
