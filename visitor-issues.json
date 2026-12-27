@@ -1,8 +1,29 @@
 {
-  "at": "2026-12-27T11:22:48.039Z",
+  "at": "2026-12-27T12:26:09.415Z",
   "fixer": {
     "last": "2026-12-27T09:20:34Z",
     "late": false
   },
-  "issues": []
+  "issues": [
+    {
+      "id": "88f4874fd214",
+      "repo": "flisk-sh/website",
+      "site": "flisk.sh",
+      "code": "button_goes_nowhere",
+      "what": "nav_start_free",
+      "path": "/docs/quickstart/",
+      "last": "2026-12-19T00:00:00Z",
+      "status": "waiting"
+    },
+    {
+      "id": "b030f86ed00d",
+      "repo": "flisk-sh/videos",
+      "site": "videos.flisk.si",
+      "code": "page_again",
+      "what": "",
+      "path": "/watch",
+      "last": "2026-12-22T00:00:00Z",
+      "status": "waiting"
+    }
+  ]
 }
