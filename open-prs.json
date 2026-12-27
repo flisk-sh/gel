@@ -1,51 +1,35 @@
 {
-  "at": "2026-12-27T16:05:00.300Z",
+  "at": "2026-12-27T18:54:09.370Z",
   "repos": [
     {
-      "repo": "flisk-sh/browser",
-      "branch": "initial",
+      "repo": "flisk-sh/chat",
+      "branch": "main",
       "prs": [
         {
-          "number": 315,
-          "title": "fix(reader): preserve descriptive image Markdown",
+          "number": 1234,
+          "title": "fix: put quick answers before collapsed model details",
           "kind": "own",
           "author": "Zabeeh-Ullah-Dev",
-          "branch": "fix/309-image-alt-markdown",
-          "base": "initial",
+          "branch": "zabeeh/fix-643-quick-answer-model-details",
+          "base": "main",
           "draft": false,
-          "labels": [],
+          "labels": [
+            "area: frontend",
+            "area: api",
+            "tests",
+            "area: i18n"
+          ],
           "created": "2026-12-27",
           "ageDays": 0,
-          "ageHours": 3,
-          "state": "unstable",
+          "ageHours": 4,
+          "state": "blocked",
           "failing": [
-            "mac"
+            "test"
           ],
-          "files": 3,
-          "additions": 44,
-          "deletions": 1,
+          "files": 14,
+          "additions": 91,
+          "deletions": 5,
           "maintainerCanModify": false,
-          "major": false,
-          "asked": null
-        },
-        {
-          "number": 313,
-          "title": "fix(reader): keep code blocks fenced in Markdown",
-          "kind": "contributor",
-          "author": "ReeceHarding",
-          "branch": "fence-pre-blocks",
-          "base": "initial",
-          "draft": false,
-          "labels": [],
-          "created": "2026-12-26",
-          "ageDays": 0,
-          "ageHours": 18,
-          "state": "unstable",
-          "failing": [],
-          "files": 2,
-          "additions": 59,
-          "deletions": 2,
-          "maintainerCanModify": true,
           "major": false,
           "asked": null
         }
@@ -75,7 +59,7 @@
           ],
           "created": "2026-12-27",
           "ageDays": 0,
-          "ageHours": 7,
+          "ageHours": 10,
           "state": "clean",
           "failing": [],
           "files": 7,
@@ -84,33 +68,86 @@
           "maintainerCanModify": true,
           "major": false,
           "asked": null
-        },
+        }
+      ]
+    },
+    {
+      "repo": "flisk-sh/browser",
+      "branch": "initial",
+      "prs": [
         {
-          "number": 1446,
-          "title": "fix(config): do not write .flisk/.project-id in config verify --json",
+          "number": 313,
+          "title": "fix(reader): keep code blocks fenced in Markdown",
           "kind": "contributor",
-          "author": "koushalkarthik15",
-          "branch": "fix/config-verify-json-no-project-id",
+          "author": "ReeceHarding",
+          "branch": "fence-pre-blocks",
+          "base": "initial",
+          "draft": false,
+          "labels": [],
+          "created": "2026-12-26",
+          "ageDays": 0,
+          "ageHours": 20,
+          "state": "unstable",
+          "failing": [],
+          "files": 2,
+          "additions": 59,
+          "deletions": 2,
+          "maintainerCanModify": true,
+          "major": false,
+          "asked": null
+        }
+      ]
+    },
+    {
+      "repo": "flisk-sh/code",
+      "branch": "main",
+      "prs": [
+        {
+          "number": 697,
+          "title": "fix: decode common HTML entities in web_fetch",
+          "kind": "contributor",
+          "author": "surya57596",
+          "branch": "fix/677-html-entity-decoding",
           "base": "main",
           "draft": false,
-          "labels": [
-            "documentation",
-            "release-input",
-            "area: cli",
-            "area: tests",
-            "tech: typescript",
-            "tech: bun",
-            "tech: javascript",
-            "tech: vitest"
-          ],
+          "labels": [],
           "created": "2026-12-27",
           "ageDays": 0,
           "ageHours": 1,
-          "state": "blocked",
-          "failing": [],
-          "files": 4,
+          "state": "unstable",
+          "failing": [
+            "SonarCloud Code Analysis"
+          ],
+          "files": 2,
           "additions": 28,
           "deletions": 2,
+          "maintainerCanModify": true,
+          "major": false,
+          "asked": null
+        }
+      ]
+    },
+    {
+      "repo": "flisk-sh/awesome-mcp-servers",
+      "branch": "main",
+      "prs": [
+        {
+          "number": 18,
+          "title": "Add WorldMoney Board",
+          "kind": "contributor",
+          "author": "klcautomation",
+          "branch": "add-worldmoney-board",
+          "base": "main",
+          "draft": false,
+          "labels": [],
+          "created": "2026-12-27",
+          "ageDays": 0,
+          "ageHours": 2,
+          "state": "unstable",
+          "failing": [],
+          "files": 1,
+          "additions": 17,
+          "deletions": 0,
           "maintainerCanModify": true,
           "major": false,
           "asked": null
