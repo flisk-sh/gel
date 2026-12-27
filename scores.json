@@ -880,6 +880,17 @@
   "ok": true
  },
  {
+  "guard": "menu-rows",
+  "cases": 12,
+  "good": 5,
+  "bad": 7,
+  "recall": 1,
+  "precision": 1,
+  "falseBlocks": 0,
+  "wrong": [],
+  "ok": true
+ },
+ {
   "guard": "site-chrome",
   "cases": 8,
   "good": 5,
