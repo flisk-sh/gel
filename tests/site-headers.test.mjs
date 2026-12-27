@@ -52,10 +52,11 @@ test("every site page uses Flisk Sans and no old text font", () => {
   const csp = rules["/*"]["content-security-policy"][0];
   assert.match(csp, /style-src [^;]*https:\/\/flisk\.si/);
   assert.match(csp, /font-src [^;]*https:\/\/raw\.githubusercontent\.com/);
+  assert.match(csp, /font-src 'self'/, "Handjet, the pixel letters, is served by the site");
   assert.doesNotMatch(csp, /fonts\.(googleapis|gstatic)\.com/);
-  for (const page of ["index"]) {
+  for (const page of ["index", "score/index"]) {
     const html = readFileSync(new URL(`${page}.html`, dir), "utf8");
-    assert.match(html, /<link rel="stylesheet" href="https:\/\/flisk\.si\/assets\/fonts\/flisk-sans\.css\?v=1">/, page);
+    assert.match(html, /<link rel="stylesheet" href="https:\/\/flisk\.si\/assets\/fonts\/flisk-sans\.css\?v=2">/, page);
     assert.match(html, /"Flisk Sans"|--sans:"Flisk Sans"/, page);
     assert.doesNotMatch(html, /fonts\.(googleapis|gstatic)\.com|Inter,|Geist|Space Grotesk/, page);
   }
