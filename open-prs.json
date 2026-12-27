@@ -1,5 +1,5 @@
 {
-  "at": "2026-12-26T22:02:00.891Z",
+  "at": "2026-12-27T01:05:43.621Z",
   "repos": [
     {
       "repo": "flisk-sh/platform",
@@ -16,7 +16,7 @@
           "labels": [],
           "created": "2026-12-26",
           "ageDays": 0,
-          "ageHours": 3,
+          "ageHours": 7,
           "state": "blocked",
           "failing": [],
           "files": 1,
@@ -37,7 +37,7 @@
           "labels": [],
           "created": "2026-12-26",
           "ageDays": 0,
-          "ageHours": 0,
+          "ageHours": 3,
           "state": "blocked",
           "failing": [],
           "files": 1,
@@ -64,7 +64,7 @@
           "labels": [],
           "created": "2026-12-26",
           "ageDays": 0,
-          "ageHours": 2,
+          "ageHours": 5,
           "state": "blocked",
           "failing": [
             "CI passed",
@@ -94,7 +94,7 @@
           "labels": [],
           "created": "2026-12-26",
           "ageDays": 0,
-          "ageHours": 2,
+          "ageHours": 5,
           "state": "unstable",
           "failing": [
             "check"
@@ -103,6 +103,33 @@
           "additions": 160,
           "deletions": 8,
           "maintainerCanModify": false,
+          "major": false,
+          "asked": null
+        }
+      ]
+    },
+    {
+      "repo": "flisk-sh/browser",
+      "branch": "initial",
+      "prs": [
+        {
+          "number": 313,
+          "title": "fix(reader): keep code blocks fenced in Markdown",
+          "kind": "contributor",
+          "author": "ReeceHarding",
+          "branch": "fence-pre-blocks",
+          "base": "initial",
+          "draft": false,
+          "labels": [],
+          "created": "2026-12-26",
+          "ageDays": 0,
+          "ageHours": 3,
+          "state": "unstable",
+          "failing": [],
+          "files": 2,
+          "additions": 59,
+          "deletions": 2,
+          "maintainerCanModify": true,
           "major": false,
           "asked": null
         }
@@ -123,8 +150,8 @@
           "labels": [],
           "created": "2026-12-26",
           "ageDays": 0,
-          "ageHours": 4,
-          "state": "clean",
+          "ageHours": 7,
+          "state": "unstable",
           "failing": [],
           "files": 1,
           "additions": 3,
