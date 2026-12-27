@@ -1,50 +1,85 @@
 # GEL: Guard, Eval, Loop
 
-GEL is a GitHub Action and a command line tool that runs its checks (guards) on every pull request. They catch what AI coding agents and tired people ship by mistake: a leaked key, an unpinned action, a workflow with an open token, a PR that says "all tests pass" while a check is red, an edited migration, a breaking API change.
+GEL checks every pull request for what AI coding agents and tired people ship by mistake. It finds leaked keys, open workflow tokens, edited migrations, breaking API changes, and "all tests pass" claims beside a red check.
 
-It is plain Node with no dependencies, no model and no network. It starts in report mode for most guards (a few block by default, see below), so little blocks until you promote a guard. This repo scans in about 0.1 s.
+It works on any repository, on GitHub or in a folder on your computer. It is free and open source, has no dependencies, and needs no account, server or AI model.
 
-What GEL is doing across flisk-sh right now, job by job: [status page](https://github.com/flisk-sh/gel/blob/fix-report/status.md), written again every 6 hours.
+## Try it in one minute
 
-## Quick start
+With Node 20 or newer, in any repository:
 
-Add it as a step in a workflow you already have:
+```bash
+npx github:flisk-sh/gel run --root .
+```
+
+It changes nothing. It prints a table of what it found, counts the checks that passed or do not apply to your repository, then shows the first findings of each.
+
+## Add it to your repository
+
+```bash
+npx github:flisk-sh/gel init --root .
+```
+
+This writes two files: `.github/workflows/gel.yml` and `docs/gel.json`. Commit them. GEL now runs on every pull request in **report mode**: it shows what it finds and blocks nothing.
+
+When you trust what it shows, change `"mode": "report"` to `"mode": "block"` in `docs/gel.json`. From then on a finding fails the check.
+
+Or add it as a step in a workflow you already have:
 
 ```yaml
 - uses: actions/checkout@v4   # pin it to a SHA; GEL will tell you
   with: { fetch-depth: 0 }
-- uses: flisk-sh/gel@v1.12.0
+- uses: flisk-sh/gel@v1
 ```
 
-Or run it on a folder, with no GitHub involved:
+With no `docs/gel.json` at all, everything only reports except four safety checks, which block: `secret-scan`, `conflict-markers`, `public-env-secrets` and `workflow-permissions`.
 
-```bash
-git clone https://github.com/flisk-sh/gel && cd gel
-node bin/gel.mjs run --root /path/to/your/repo
+`@v1` is a moving tag, so you get new checks without a change on your side. A new check only reports until you ask for more. Pin a commit SHA to freeze the version.
+
+## Make it yours
+
+Everything is optional and lives in `docs/gel.json`:
+
+```json
+{
+  "mode": "block",
+  "guards": { "dead-links": "report", "debug-statements": "off" },
+  "ignore": ["vendor/**"],
+  "trusted_owners": ["your-org"]
+}
 ```
 
-It prints a table of the guards with findings and their level, one line that counts the rest (`58 passed, 23 do not apply`; `--all` lists them), then the first findings of each. A guard with nothing to look at, such as a Docker guard in a repository without a Dockerfile, does not apply and is never counted as a pass. Most guards are in `report` mode until you say otherwise. Five block with no config: `secret-scan`, `conflict-markers`, `public-env-secrets`, `pinned-actions` and `workflow-permissions`. Set one to `report` or `off` in `docs/gel.json` to opt out, or set `"mode": "report"` to keep everything advisory.
+| You want to | Write |
+| --- | --- |
+| stop one check from running | `"guards": {"<check>": "off"}` |
+| see a check without failing the build | `"guards": {"<check>": "report"}` |
+| make one check block while the rest report | `"enforce": ["<check>"]` |
+| set a whole group at once, such as all workflow checks | `"guards": {"workflow-safety": "block"}` ([ADR 0089](docs/adr/0089-a-guards-name-stands-for-its-checks.md)) |
+| skip files | `"ignore": ["vendor/**"]` |
+| let an owner's actions be used by tag | `"trusted_owners": ["your-org"]` (your own is always trusted) |
 
-Pin to a tag or a commit if you want a fixed version. `@v1` is a moving tag that follows `main`, so it picks up new guards without a change on your side.
+A level in `"guards"` wins over `"mode"` for that check, except that `"mode": "report"` keeps everything from blocking apart from `"enforce"`. A check added since 2026-12-27 reports until you name it, also under `"mode": "block"` ([ADR 0086](docs/adr/0086-a-new-check-reports-until-somebody-asks-for-more.md)).
 
-### Other ways to run it
+### Your own rules
 
-**As a whole job**, `.github/workflows/gel.yml`. Pass `gel_ref` as well, so the guards run from the same version as the workflow.
+Put them in one file of data, `docs/house.json`. No code to write:
 
-```yaml
-name: GEL
-on: [pull_request, push]
-permissions: { contents: read }
-jobs:
-  gel:
-    permissions: { contents: read, checks: read, pull-requests: read }
-    uses: flisk-sh/gel/.github/workflows/gel.yml@v1.12.0
-    with: { gel_ref: v1.12.0 }
+```json
+{
+  "rules": [
+    { "exists": "CODEOWNERS" },
+    { "files": "src/**", "mustNot": "console.log", "why": "use the logger" },
+    { "files": "**/Dockerfile", "must": "USER ", "why": "never run as root" }
+  ],
+  "block": ["house-rules"]
+}
 ```
+
+A rule says a file must exist, or that files must or must not contain a text. `"block"` lists what fails the build, and `"settings"` can give values to checks, such as `{"own_hosts": ["example.com"]}`. A pull request is judged by the file on its base branch, so it cannot loosen its own rules ([ADR 0091](docs/adr/0091-a-house-of-your-own-is-one-file-of-data.md)).
 
 ### Settings from CI inputs
 
-The action and the reusable workflow take the same optional inputs, so a repo can set GEL up without `docs/gel.json`, or change it for one workflow:
+The action and the reusable workflow take the same optional inputs, so you can set GEL up without `docs/gel.json`, or change it for one workflow:
 
 | Input | Value |
 | --- | --- |
@@ -53,9 +88,9 @@ The action and the reusable workflow take the same optional inputs, so a repo ca
 | `config` | a JSON object with any `docs/gel.json` keys |
 
 ```yaml
-    uses: flisk-sh/gel/.github/workflows/gel.yml@<sha>
+    uses: flisk-sh/gel/.github/workflows/gel.yml@v1
     with:
-      gel_ref: <sha>
+      gel_ref: v1
       mode: block
       off: "dead-links, ice-score"
       config: '{"ignore": ["vendor/**"]}'
@@ -65,55 +100,10 @@ The action and the reusable workflow take the same optional inputs, so a repo ca
 - `config` follows the same level rules as the file. Without a `mode`, a guard listed as `"block"` under `"guards"` only reports (except the guards that block by default, which keep blocking), so set `mode` too or use the `block` input.
 - The run fails on an unknown guard name or `config` key, a guard in two lists, a bad mode or level, or a `config` that is not a JSON object.
 - The run prints which inputs apply, the whole `config` value, and every guard whose level differs from what the file alone gives, marking the lowered ones. The run record keeps the same under `inputs`.
-- **The pinned commit must contain this feature, in both `uses` and `gel_ref`.** An older engine ignores the inputs without a word.
+- **If you pin a commit, pin the same one in `uses` and `gel_ref`.** An engine older than the inputs ignores them without a word.
 - Locally the same settings are the env vars `GEL_MODE`, `GEL_BLOCK`, `GEL_REPORT`, `GEL_OFF` and `GEL_CONFIG`.
 
-**Across an org**, one pull request per repo (needs `gh` signed in):
-
-```bash
-node scripts/rollout.mjs --org your-org            # dry run
-node scripts/rollout.mjs --org your-org --apply
-```
-
-**Fixing a failing pull request**: opt in with `templates/gel-fix-caller.yml`. When a pull request from the same repo fails `pinned-actions`, `sonar-patterns`, `crawl-trap` or `workflow-checkout-safety`, `gel-fix.yml` pushes one fix commit to the PR branch, touching only files the PR already changes (details in [docs/loops.md](docs/loops.md)). The shared GEL workflow stays read-only.
-
-**Keeping pins current**: the `Batch org changes` workflow runs every 6 hours, so merges are batched. It waits for gel's own checks on the new commit, then opens one PR per repo, which the merge job lands by itself once every checks pass. Each PR moves the pin in `gel.yml` and, where the repo has it, `gel-fix.yml` (both `uses` and `gel_ref`) to the newest `main` commit whose `selftest` and GEL checks passed. The next run updates that PR instead of opening another. In a repo with `"mode": "block"`, guards that did not block at the old pin go into `docs/gel.json` as `"report"`, so a bump never turns CI red by itself. It runs with the `GEL_AUTOFIX_GITHUB_TOKEN` secret, which needs write access to contents, pull requests and workflows. Set the variable `GEL_PAUSE` to 1 to stop it. To run it by hand: `node scripts/bump-pins.mjs --org your-org [--only a,b] [--sha <full sha>] [--apply]`.
-
-**Every Worker deploys**: the `Ensure deploy workflow` workflow runs daily. A public Worker repository without a deploy gets the shared one from flisk-sh/.github, unless an automatic release could do harm there. One self-merging PR per repo on `gel/deploy-workflow`. Dry run: `node scripts/deploy-workflow.mjs [--only a,b]`.
-
-**CI skips what cannot change**: the `Trim CI` workflow runs daily. In every repo, a workflow that calls the shared tests, CodeQL or dependency review from flisk-sh/.github skips a PR whose files are only `.github/workflows/gel*.yml`, `.github/workflows/endowment.yml` or `docs/gel.json`, so a pin bump runs the GEL guards alone. Each `pull_request` workflow without a concurrency group gets one per PR that cancels the run for the previous commit. One self-merging PR per repo on `gel/ci-trim` ([ADR 0015](docs/adr/0015-ci-minutes-are-spent-in-batches.md)). Dry run, which also lists every workflow it leaves alone and why: `node scripts/ci-trim.mjs --max all`.
-
-**Deploys prove new tokens**: the `Ensure deploy event` workflow runs daily. It makes every deploy workflow that reads `CLOUDFLARE_API_TOKEN` also run on `repository_dispatch` `deploy-token-rotated`, which flisk-sh/secrets sends after it stores a new token. One self-merging PR per repo on `gel/deploy-event`. Dry run: `node scripts/deploy-event.mjs [--only a,b]`.
-
-**Reviewers on every PR**: the `Ensure reviewers CODEOWNERS` workflow runs daily. It makes `@flisk-sh/reviewers` a code owner in every public repo that runs GEL, so GitHub asks that team to review each new PR. It opens one PR per repo on `gel/codeowners`, with auto-merge on, and skips repos where the team has no write access. To run it by hand: `node scripts/codeowners.mjs [--only a,b] [--team @org/team] [--apply]`.
-
-## Results
-
-Bench on 30 public repos (11,350 files) and 231 real pull requests:
-
-| | With GEL | Their own CI today |
-| --- | --- | --- |
-| Leaked keys caught (5 formats, planted) | 150 / 150 | 1 of 30 repos scans for keys |
-| Unpinned actions caught (planted) | 90 / 90 | 3 of 30 repos check pins |
-| Open workflow token caught (planted: no `permissions`, `write-all`, fork head under `pull_request_target`) | 90 / 90 | 3 of 30 repos audit workflow permissions |
-| Broken repo links caught (planted) | 90 / 90 | 1 of 30 repos checks links |
-| PRs that said green while a check was red | 35 of 231 flagged | 0 of 30 repos check this |
-| Findings on clean repos | secrets 0; workflow-permissions 45 in 18 of 30 repos, 5 of 5 read by hand real; dead links 16 of 21 not real | |
-
-Planted defects are ones the bench inserted itself, so "caught" measures recall on known cases, not on the wild. Method, limits and what GEL misses: [docs/bench/README.md](docs/bench/README.md). Raw numbers: [docs/bench/results.json](docs/bench/results.json).
-
-## What it catches
-
-**Core** is for everyone. A **house** is what one organisation wants on top of it: its own checks, levels and values. The only one so far is Flisk's, and it runs in the repositories of `flisk-sh`. In
-any other repository its checks are off, unless `docs/gel.json` names one under `"guards"` or takes the whole house with `"house": "flisk"` ([ADR 0082](docs/adr/0082-guards-are-split-into-core-and-house.md), [ADR 0087](docs/adr/0087-how-a-repository-gets-its-house.md)).
-
-The name of a guard stands for its checks in `"guards"`, `"enforce"` and the CI inputs, so `{"guards": {"workflow-safety": "block"}}` is one line for seven of them; a check named next to it wins ([ADR 0089](docs/adr/0089-a-guards-name-stands-for-its-checks.md)).
-
-**A house of your own** is one file of data, `docs/house.json`: files that must exist, text that must or must not be in files, values, and what blocks. A pull request is judged by the file on its base branch ([ADR 0091](docs/adr/0091-a-house-of-your-own-is-one-file-of-data.md)).
-
-```json
-{ "rules": [{ "exists": "CODEOWNERS" }, { "files": "src/**", "mustNot": "console.log", "why": "use the logger" }], "block": ["house-rules"] }
-```
+## What it checks
 
 <!-- gel:guards -->
 **Core**: 20 guards with 93 checks
@@ -141,37 +131,43 @@ The name of a guard stands for its checks in `"guards"`, `"enforce"` and the CI 
 | Agents | `gitattributes-eol` Line-ending rules that break the plugin directory<br>`agent-readiness` llms.txt promises an MCP server the site does not describe<br>`agent-surface` The JSON-LD, llms.txt or trust pages an agent reads are missing or hollow<br>`mcp-server` MCP servers that directories cannot verify<br>`directory-policy` Plugin text the Claude plugin directory would hold back<br>`mcp-address` MCP servers published under a retired or second address<br>`mcp-versions` MCP servers that offer the wrong protocol versions |
 | AI | `model-deprecation` A hardcoded model id a provider is retiring<br>`llm-surface` Every prompt and outside text that reaches a model, tracked |
 
-**House: Flisk**: 3 guards with 11 checks
+<details><summary>House: Flisk: 3 guards with 11 checks, only for Flisk's own repositories</summary>
 
 | Guard | Finds |
 | --- | --- |
 | Flisk: delivery | `shared-ci` A flisk-sh deploy or release that skips the shared CI<br>`shared-files` A file shared between repos was pasted or edited by hand and drifted from its source |
 | Flisk: site | `next-cta` No single, marked next action<br>`shared-legal-pages` A Flisk site with its own privacy, terms, about or contact page<br>`site-chrome` A Flisk page without the shared header<br>`privacy-page` A Worker with no privacy page, or a stale one |
 | Flisk: product | `status-declared` No declared status and owner, or an active repo gone quiet<br>`north-star` The one headline metric is missing, stale or not met<br>`product-brief` What, who, why, how, where, when: unanswered or without a number<br>`ice-score` An ICE table whose scores or math do not hold up<br>`endowment` A logged-out visitor gets nothing of their own, or it is gone on return |
+
+</details>
 <!-- /gel:guards -->
 
-`gel grade` grades `click-map`, `ice-score` and `product-brief` as bad, passed, good, high or super high. [`e2e/README.md`](e2e/README.md) gives the thresholds and shows which grades have a real example.
+[docs/guards.md](docs/guards.md) has the exact rules, options and edge cases. Checks with nothing to look at in your repository, such as a Docker check without a Dockerfile, do not apply and are never counted as a pass. `migrations-append-only`, `api-contract`, `tests-with-change`, `adr-required` and `stale-base` compare a pull request with its base, so a scan of a folder passes them.
 
-The exact rules, options and edge cases for every guard are in [docs/guards.md](docs/guards.md). `migrations-append-only`, `api-contract`, `tests-with-change`, `adr-required` and `stale-base` compare a PR with its base, so a push scan passes them.
+The folded list above is the **Flisk house**: checks of the company that builds GEL, about its own sites and shared files. They do not run in your repository unless you name one.
 
-## Configure
+## Fix, record, and the rest
 
-Optional. GEL runs on any repo without a config file, with every guard in `report` mode. To tune a guard or promote it to `block`, add `docs/gel.json` (or pass [CI inputs](#settings-from-ci-inputs)):
+- **Automatic fixes.** Copy [templates/gel-fix-caller.yml](templates/gel-fix-caller.yml) and add the secret `GEL_AUTOFIX_GITHUB_TOKEN`. When a pull request from the same repository fails a check GEL can fix offline, it pushes one fix commit that touches only files the pull request already changes. Locally, `gel fix <check>` does the same.
+- **Many repositories.** From a clone, `node scripts/rollout.mjs --org your-org` shows which would get GEL, and `--apply` opens one report-only pull request in each (needs `gh` signed in).
+- **The record.** Each run appends one JSON line to `gel-record.jsonl`, so you can see which checks were right before you make them block.
+- **Risk lanes.** GEL labels a change **A** (docs and tests), **B** (product code) or **C** (workflows, secrets, auth, payment, migrations, deploy config: a person should approve) from the changed files.
+- **More.** [docs/guards.md](docs/guards.md) has the exact rule of every check. [docs/loops.md](docs/loops.md) covers scheduled measurements, precision reports and fix jobs.
 
-```json
-{
-  "mode": "report",
-  "guards": { "secret-scan": "block", "dead-links": "report" },
-  "trusted_owners": ["your-org"],
-  "ignore": ["vendor/**"]
-}
-```
+## Results
 
-- `report` writes findings and never fails the job. `block` fails it. Promote a guard once its run records show it was right.
-- `trusted_owners` may use their actions by tag. Your own org is always trusted.
-- A top-level `"mode": "report"` keeps every guard advisory, whatever the per-guard level says.
-- `"enforce": ["<guard>"]` is the one exception: a guard listed there blocks even under `"mode": "report"`. The daily MCP promoter writes it once `mcp-server` has been clean for a week.
-- A top-level `"mode": "block"` is the level of every guard the file does not list, except a check added since 2026-12-27, which reports until you name it ([ADR 0086](docs/adr/0086-a-new-check-reports-until-somebody-asks-for-more.md)). List a guard as `report` or `off` to opt it out.
+Bench on 30 public repos (11,350 files) and 231 real pull requests:
+
+| | With GEL | Their own CI today |
+| --- | --- | --- |
+| Leaked keys caught (5 formats, planted) | 150 / 150 | 1 of 30 repos scans for keys |
+| Unpinned actions caught (planted) | 90 / 90 | 3 of 30 repos check pins |
+| Open workflow token caught (planted: no `permissions`, `write-all`, fork head under `pull_request_target`) | 90 / 90 | 3 of 30 repos audit workflow permissions |
+| Broken repo links caught (planted) | 90 / 90 | 1 of 30 repos checks links |
+| PRs that said green while a check was red | 35 of 231 flagged | 0 of 30 repos check this |
+| Findings on clean repos | secrets 0; workflow-permissions 45 in 18 of 30 repos, 5 of 5 read by hand real; dead links 16 of 21 not real | |
+
+Planted defects are ones the bench inserted itself, so "caught" measures recall on known cases, not on the wild. Method, limits and what GEL misses: [docs/bench/README.md](docs/bench/README.md). Raw numbers: [docs/bench/results.json](docs/bench/results.json).
 
 ### The level does not make GEL find more
 
@@ -182,29 +178,10 @@ What GEL does not find, even with every guard on `block`:
 - Whether the change is right. It does not run your code, so a logic bug or a slowdown passes. `tests-with-change` only asks that a test file changed, not that a test covers the change.
 - Whether another check is red or misconfigured. A failing SonarCloud check, or a Sonar project that does not exist, is not a GEL finding. `sonar-patterns` only scans the code for risky regex shapes.
 - Whether a deploy really deployed. A workflow that skips because a secret is unset still ends green.
-- Whether the numbers in `docs/brief.json` or the north-star file are true. GEL checks that they exist and are recent.
 
 Treat `block` as "a known hygiene or safety rule is enforced", and keep your tests, build and other required checks for correctness.
 
 Each run appends one JSON line to `gel-record.jsonl`: repo, commit, lane, each guard's result, its first 10 findings and the time. That record is how you decide to promote a guard.
-
-## Lanes
-
-GEL picks a risk lane from the changed files, never from a label: **A** docs and tests, **B** product code, **C** workflows, `docs/gel.json`, auth, payment, secrets, migrations, Dockerfiles and deploy config, where a person approves.
-
-The lane also sets how much CI runs. `gel lane --base <sha>` prints the plan and writes it to the job outputs, and the shared Flisk CI (`flisk-sh/.github`) follows it:
-
-| Lane | Package scripts | Python | CodeQL |
-| --- | --- | --- | --- |
-| A docs, tests, copy | lint, typecheck (and test when a test file changed) | pytest only when a test changed | skipped |
-| B product code | lint, typecheck, test, build | pytest | yes |
-| C sensitive paths | B plus test:integration, test:e2e, integration, e2e | pytest | yes |
-
-A push to the default branch, the weekly run and a manual run have no diff to judge, so they always run lane C. `"minLane": "B"` (or `"C"`) in `docs/gel.json` sets a floor for a repo; a change can raise the lane, never lower it.
-
-## How the guards are tested
-
-Each guard has `guards/<name>/cases.json`, labelled good and bad. `node bin/gel.mjs selftest` must catch every bad case and pass every good one, or GEL's own CI fails. Every false alarm the bench found became a case first, then a fix.
 
 ## What GEL does not do
 
@@ -213,19 +190,13 @@ Each guard has `guards/<name>/cases.json`, labelled good and bad. `node bin/gel.
 - It never promotes a guard to `block` on its own. A person edits `docs/gel.json`, and that edit is lane C.
 - The five-second and phone-input guards read a committed browser measurement, because layout cannot be read from source.
 
-## Distribution (dry run)
+## How the guards are tested
 
-`gel distribute --dry-run [--root .] [--json]` reads `docs/capabilities.json` and prints, for each surface (API, MCP, CLI, SDK, action, listing, website), what GEL would generate from it next to what the repo has by hand. It writes nothing, fetches nothing and publishes nothing. A capability with no `method` is assumed GET.
-
-## Go further
-
-[docs/loops.md](docs/loops.md) covers the parts that run around the guards: a scheduled north star measurement, per-guard precision and promote/demote advice, nightly fix PRs, the factory metrics, the [Cilytics](https://cilytics.flisk.si/) org view, and the release gate and deploy health workflows in [flisk-sh/.github](https://github.com/flisk-sh/.github).
-
-[docs/mcp-connectors.md](docs/mcp-connectors.md) covers MCP connectors: how to tell a broken endpoint from one a directory has not scanned yet, what a Claude-directory listing can score on Tedix, and the server behavior that passes every scanner we tested.
+Each guard has `guards/<name>/cases.json`, labelled good and bad. `node bin/gel.mjs selftest` must catch every bad case and pass every good one, or GEL's own CI fails. Every false alarm the bench found became a case first, then a fix.
 
 ## Status
 
-Version v1.12.0, built and run by [flisk-sh](https://github.com/flisk-sh) on its own repos. It is not published to npm (`package.json` has `"private": true`); use it as an Action or from a clone. Releases: [GitHub releases](https://github.com/flisk-sh/gel/releases).
+Built by [Flisk](https://github.com/flisk-sh), which runs it on its own repositories ([what that looks like](docs/flisk.md)). It is not on npm; use it as an Action, with `npx github:flisk-sh/gel`, or from a clone. Versions: [GitHub releases](https://github.com/flisk-sh/gel/releases).
 
 ## License
 
