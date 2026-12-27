@@ -1,5 +1,5 @@
 {
-  "at": "2026-12-27T13:31:51.786Z",
+  "at": "2026-12-27T16:04:01.848Z",
   "repos": [
     {
       "repo": "flisk-sh/chat",
@@ -407,7 +407,7 @@
     {
       "repo": "flisk-sh/flisk-cli",
       "branch": "main",
-      "open": 50,
+      "open": 54,
       "taken": 0,
       "hunts": [
         {
@@ -1439,112 +1439,6 @@
       ]
     },
     {
-      "repo": "flisk-sh/code",
-      "branch": "main",
-      "open": 39,
-      "taken": 0,
-      "hunts": [],
-      "queue": [
-        {
-          "number": 268,
-          "title": "Factory: GET /api/factory returns every run ever made, refreshed every 3 s, with no limit or retention",
-          "labels": [
-            "bug",
-            "dogfood",
-            "has-repro",
-            "priority: P3"
-          ],
-          "priority": 3,
-          "author": "odykyi",
-          "created": "2026-12-15"
-        },
-        {
-          "number": 316,
-          "title": "Usage and Factory limits are tokens only: no cost, no per-run or per-task breakdown, and the 50M-token run cap cannot be lowered",
-          "labels": [
-            "enhancement",
-            "dogfood",
-            "priority: P3"
-          ],
-          "priority": 3,
-          "author": "odykyi",
-          "created": "2026-12-16"
-        },
-        {
-          "number": 204,
-          "title": "UI bugs in the Mac app: 22 from one click-through",
-          "labels": [
-            "bug",
-            "area: web-ui"
-          ],
-          "priority": 5,
-          "author": "odykyi",
-          "created": "2026-12-12"
-        },
-        {
-          "number": 208,
-          "title": "Feature requests: limits that running tasks hit (long work, rate limits, folders, MCP)",
-          "labels": [
-            "enhancement"
-          ],
-          "priority": 5,
-          "author": "odykyi",
-          "created": "2026-12-12"
-        },
-        {
-          "number": 220,
-          "title": "Score each task and show it where it went wrong",
-          "labels": [],
-          "priority": 5,
-          "author": "odykyi",
-          "created": "2026-12-13"
-        },
-        {
-          "number": 674,
-          "title": "\"unknown command: docter\" could suggest \"doctor\"",
-          "labels": [
-            "enhancement",
-            "good first issue",
-            "help wanted",
-            "error-messages",
-            "area: launcher",
-            "difficulty: easy"
-          ],
-          "priority": 5,
-          "author": "odykyi",
-          "created": "2026-12-26"
-        },
-        {
-          "number": 675,
-          "title": "\"flisk-code help extra\" ignores the extra word, but \"version extra\" refuses it",
-          "labels": [
-            "bug",
-            "good first issue",
-            "help wanted",
-            "small-fix",
-            "area: launcher",
-            "difficulty: easy"
-          ],
-          "priority": 5,
-          "author": "odykyi",
-          "created": "2026-12-26"
-        },
-        {
-          "number": 677,
-          "title": "web_fetch: common HTML entities such as &rarr;, &deg; and &eacute; stay undecoded",
-          "labels": [
-            "bug",
-            "good first issue",
-            "help wanted",
-            "difficulty: easy"
-          ],
-          "priority": 5,
-          "author": "odykyi",
-          "created": "2026-12-26"
-        }
-      ]
-    },
-    {
       "repo": "flisk-sh/fliskos",
       "branch": "main",
       "open": 12,
@@ -2141,6 +2035,82 @@
       ]
     },
     {
+      "repo": "flisk-sh/code",
+      "branch": "main",
+      "open": 37,
+      "taken": 0,
+      "hunts": [],
+      "queue": [
+        {
+          "number": 268,
+          "title": "Factory: GET /api/factory returns every run ever made, refreshed every 3 s, with no limit or retention",
+          "labels": [
+            "bug",
+            "dogfood",
+            "has-repro",
+            "priority: P3"
+          ],
+          "priority": 3,
+          "author": "odykyi",
+          "created": "2026-12-15"
+        },
+        {
+          "number": 316,
+          "title": "Usage and Factory limits are tokens only: no cost, no per-run or per-task breakdown, and the 50M-token run cap cannot be lowered",
+          "labels": [
+            "enhancement",
+            "dogfood",
+            "priority: P3"
+          ],
+          "priority": 3,
+          "author": "odykyi",
+          "created": "2026-12-16"
+        },
+        {
+          "number": 204,
+          "title": "UI bugs in the Mac app: 22 from one click-through",
+          "labels": [
+            "bug",
+            "area: web-ui"
+          ],
+          "priority": 5,
+          "author": "odykyi",
+          "created": "2026-12-12"
+        },
+        {
+          "number": 208,
+          "title": "Feature requests: limits that running tasks hit (long work, rate limits, folders, MCP)",
+          "labels": [
+            "enhancement"
+          ],
+          "priority": 5,
+          "author": "odykyi",
+          "created": "2026-12-12"
+        },
+        {
+          "number": 220,
+          "title": "Score each task and show it where it went wrong",
+          "labels": [],
+          "priority": 5,
+          "author": "odykyi",
+          "created": "2026-12-13"
+        },
+        {
+          "number": 677,
+          "title": "web_fetch: common HTML entities such as &rarr;, &deg; and &eacute; stay undecoded",
+          "labels": [
+            "bug",
+            "good first issue",
+            "help wanted",
+            "difficulty: easy"
+          ],
+          "priority": 5,
+          "author": "odykyi",
+          "created": "2026-12-26"
+        }
+      ]
+    },
+    {
       "repo": "flisk-sh/browser",
       "branch": "initial",
       "open": 6,
@@ -2226,87 +2196,6 @@
             "help wanted",
             "difficulty: easy",
             "area: ux"
-          ],
-          "priority": 5,
-          "author": "odykyi",
-          "created": "2026-12-26"
-        }
-      ]
-    },
-    {
-      "repo": "flisk-sh/platform",
-      "branch": "main",
-      "open": 6,
-      "taken": 0,
-      "hunts": [],
-      "queue": [
-        {
-          "number": 79,
-          "title": "Explain a failed deploy: packages that need different versions (npm ERESOLVE)",
-          "labels": [
-            "enhancement",
-            "good first issue",
-            "help wanted"
-          ],
-          "priority": 5,
-          "author": "odykyi",
-          "created": "2026-12-26"
-        },
-        {
-          "number": 80,
-          "title": "Explain a failed deploy: a TypeScript error",
-          "labels": [
-            "enhancement",
-            "good first issue",
-            "help wanted"
-          ],
-          "priority": 5,
-          "author": "odykyi",
-          "created": "2026-12-26"
-        },
-        {
-          "number": 81,
-          "title": "Explain a failed deploy: a package that is not on npm (E404)",
-          "labels": [
-            "enhancement",
-            "good first issue",
-            "help wanted"
-          ],
-          "priority": 5,
-          "author": "odykyi",
-          "created": "2026-12-26"
-        },
-        {
-          "number": 82,
-          "title": "llms.txt names 5 of the 11 checks that /api/check returns",
-          "labels": [
-            "documentation",
-            "good first issue",
-            "help wanted"
-          ],
-          "priority": 5,
-          "author": "odykyi",
-          "created": "2026-12-26"
-        },
-        {
-          "number": 83,
-          "title": "SDK: add check.pins, check.versions and check.mail",
-          "labels": [
-            "enhancement",
-            "good first issue",
-            "help wanted"
-          ],
-          "priority": 5,
-          "author": "odykyi",
-          "created": "2026-12-26"
-        },
-        {
-          "number": 84,
-          "title": "Site check: a page title shows &mdash; or &eacute; instead of the character",
-          "labels": [
-            "bug",
-            "good first issue",
-            "help wanted"
           ],
           "priority": 5,
           "author": "odykyi",
@@ -2448,6 +2337,75 @@
           "priority": 5,
           "author": "odykyi",
           "created": "2026-12-24"
+        }
+      ]
+    },
+    {
+      "repo": "flisk-sh/platform",
+      "branch": "main",
+      "open": 5,
+      "taken": 0,
+      "hunts": [],
+      "queue": [
+        {
+          "number": 79,
+          "title": "Explain a failed deploy: packages that need different versions (npm ERESOLVE)",
+          "labels": [
+            "enhancement",
+            "good first issue",
+            "help wanted"
+          ],
+          "priority": 5,
+          "author": "odykyi",
+          "created": "2026-12-26"
+        },
+        {
+          "number": 80,
+          "title": "Explain a failed deploy: a TypeScript error",
+          "labels": [
+            "enhancement",
+            "good first issue",
+            "help wanted"
+          ],
+          "priority": 5,
+          "author": "odykyi",
+          "created": "2026-12-26"
+        },
+        {
+          "number": 81,
+          "title": "Explain a failed deploy: a package that is not on npm (E404)",
+          "labels": [
+            "enhancement",
+            "good first issue",
+            "help wanted"
+          ],
+          "priority": 5,
+          "author": "odykyi",
+          "created": "2026-12-26"
+        },
+        {
+          "number": 83,
+          "title": "SDK: add check.pins, check.versions and check.mail",
+          "labels": [
+            "enhancement",
+            "good first issue",
+            "help wanted"
+          ],
+          "priority": 5,
+          "author": "odykyi",
+          "created": "2026-12-26"
+        },
+        {
+          "number": 84,
+          "title": "Site check: a page title shows &mdash; or &eacute; instead of the character",
+          "labels": [
+            "bug",
+            "good first issue",
+            "help wanted"
+          ],
+          "priority": 5,
+          "author": "odykyi",
+          "created": "2026-12-26"
         }
       ]
     },
