@@ -2,6 +2,8 @@
   "name": "workflow-global-install",
   "set": "core",
   "guard": "installs",
+  "what": "Global installs in CI with scripts on or no fixed version",
+  "rule": "a workflow installs globally without `--ignore-scripts` or a fixed version, or runs `bun x` on an unpinned package (S6505, S8543). Reports by default; existing hits are frozen under `workflow_global_install.baseline`",
   "kinds": [
     "workflows"
   ],

@@ -49,7 +49,7 @@ export function homePage({ guardNames, blocks, bench, first, triage, ci, northSt
   const S = bench.summary, C = bench.claims.summary, F = first.summary;
   const listed = GROUPS.flatMap((g) => g[3].map((x) => x[0]));
   const missing = guardNames.filter((n) => !listed.includes(n)), unknown = listed.filter((n) => !guardNames.includes(n));
-  if (missing.length || unknown.length || new Set(listed).size !== listed.length) throw new Error(`site/guards-data.mjs out of sync. missing: ${missing} unknown: ${unknown}`);
+  if (missing.length || unknown.length || new Set(listed).size !== listed.length) throw new Error(`the cards and the guard list are out of sync. missing: ${missing} unknown: ${unknown}`);
   const NG = guardNames.length;
 
   const prs = bench.claims.prs.filter((p) => p.checks > 0);
@@ -68,7 +68,7 @@ export function homePage({ guardNames, blocks, bench, first, triage, ci, northSt
   const lines = FIVE.map(([, guard, , color, , line]) => ({ color, guard, line }));
 
   const groups = GROUPS.map(([title, icon, blurb, items], i) => `<details${i ? "" : " open"}><summary>${ic(icon)}<h3>${esc(title)}</h3><span class="blurb">${esc(blurb)}</span><span class="cnt">${items.length}</span><i aria-hidden="true"></i></summary>
-<ul>${items.map(([n, , what]) => `<li id="${n}"><code>${n}</code>${blocks.includes(n) ? '<em class="blk">blocks</em>' : ""}<span>${esc(what)}</span></li>`).join("")}</ul></details>`).join("\n");
+<ul>${items.map(([n, what]) => `<li id="${n}"><code>${n}</code>${blocks.includes(n) ? '<em class="blk">blocks</em>' : ""}<span>${esc(what)}</span></li>`).join("")}</ul></details>`).join("\n");
 
   const state = (p) => (p.flagged ? (p.merged ? "m" : "r") : "");
   const dots = prs.map((p) => { const s = state(p); return s ? `<i class="${s}"></i>` : "<i></i>"; }).join("");

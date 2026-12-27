@@ -2,6 +2,8 @@
   "name": "docker-env-secret",
   "set": "core",
   "guard": "docker",
+  "what": "Secrets set with ENV or ARG in a Dockerfile",
+  "rule": "mirrors SonarCloud **S6472**. A Dockerfile `ENV` or `ARG` names a secret (PASSWORD, SECRET, TOKEN, API_KEY, PRIVATE_KEY, CREDENTIAL; names ending `_FILE`, `_PATH`, `_DIR`, `_URL`, `_NAME`, `_ID` are skipped). Fix: a BuildKit secret mount or a run-time variable. Reports by default",
   "kinds": [
     "docker"
   ],

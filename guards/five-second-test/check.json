@@ -2,6 +2,8 @@
   "name": "five-second-test",
   "set": "core",
   "guard": "landing-page",
+  "what": "The first screen needs more than five seconds to understand",
+  "rule": "the first screen of a landing page (`index.html`, `public/index.html`, `docs/index.html`; set `five_second.pages` to change) cannot be understood in five seconds on a phone: no `<h1>`, a headline over 12 words, a lead over 32 words, jargon such as endpoint, inference or MCP in either, or no link or button under the headline. Offline; tune `max_h1_words`, `max_lead_words` and `jargon` under `five_second`. A page drawn by script has no headline in its source: declare `five_second.rendered` (`result`, `max_age_days`) and commit a measurement from `gel five-second --url <page> --write docs/bench/five-second.json --merge` (headless Chrome at 375x812); the first screen the browser drew is judged by the same rules, counting only what a visitor can see (hidden, transparent, off-screen and screen-reader-only text is dropped), a headline covered by a cookie wall or popup fails, and a missing or stale measurement fails. The offline read cannot see CSS: a page that hides its real headline needs the rendered measurement",
   "kinds": [
     "site"
   ],

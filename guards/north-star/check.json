@@ -2,6 +2,8 @@
   "name": "north-star",
   "set": "flisk",
   "guard": "flisk-product",
+  "what": "The one headline metric is missing, stale or not met",
+  "rule": "opt-in (a repo with no `docs/gel.json` is skipped): the repo's one measured headline metric is missing, stale or not met. `docs/gel.json` declares `north_star` with a `metric`, a `baseline`, a `target` (`{\"ratio\": 8, \"better\": \"lower\"}`), an `evidence` (how it is measured: a repo file or https link) and a `result` file (`{\"value\": 2.5, \"baseline\": 26.1, \"unit\": \"s\", \"measuredAt\": \"...\"}`). The guard fails when the result is not in the repo, is older than `max_age_days` (default 30), or `baseline / value` (`value / baseline` for `\"higher\"`) is under the target ratio. A claim with no number gets no pass. `gel north-star --measure` runs your `measure` command, writes `result` and exits 1 when the target is not met, so a bench workflow can gate on it. When the measure itself exits non-zero but printed a number, the number is still written (and published), the run still exits 1, and the measure's `problem` field is printed: the measure may know something the ratio cannot (a page that scrolls sideways). A measure that finds nothing prints `\"value\": null` with a `problem` and gel exits 2 showing it. Archived repos need none",
   "kinds": [
     "any"
   ],

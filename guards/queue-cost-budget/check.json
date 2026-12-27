@@ -2,6 +2,8 @@
   "name": "queue-cost-budget",
   "set": "core",
   "guard": "merge-queue",
+  "what": "A wide merge_group matrix that reruns everything",
+  "rule": "a `merge_group` workflow of 10 or more legs (`queue.reuse_from_legs`) or with a matrix built at run time neither reuses the pull request's passing run nor path-filters its legs, or a matrix on `merge_group` is over `queue.max_matrix_legs` (20). A run-time matrix declares its size under `queue.legs`; `queue.queue_full` holds a written reason per workflow. Whole tree",
   "kinds": [
     "merge-queue"
   ],

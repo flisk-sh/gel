@@ -2,6 +2,8 @@
   "name": "install-ignore-scripts",
   "set": "core",
   "guard": "installs",
+  "what": "Package installs in CI that still run lifecycle scripts",
+  "rule": "mirrors SonarCloud **S6505** and **S8543**. A workflow or composite-action line runs `bun install|add`, `npm ci|install|add`, `pnpm install|add` or `yarn install|add` without `--ignore-scripts` (each command of a line on its own, so `bun install --ignore-scripts || bun install` fails on the fallback), runs `npx --yes` without `--ignore-scripts`, or runs `npx` / `bunx` on a package with no `@version` and no `--no-install`. Global installs (`-g`) and comments are skipped. Fix: `bun install --frozen-lockfile --ignore-scripts`, `npx --no-install tsc` or `npx wrangler@3.50.0`. Freeze existing hits as `\"install_ignore_scripts\": {\"baseline\": {\".github/workflows/ci.yml\": 3}}`",
   "kinds": [
     "workflows"
   ],

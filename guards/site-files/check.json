@@ -2,6 +2,8 @@
   "name": "site-files",
   "set": "core",
   "guard": "site",
+  "what": "No robots.txt, sitemap or llms.txt",
+  "rule": "a site folder with an `index.html` (`public/`, `site/public/`, `site/`, `static/`, root; `docs/` is documentation, not a site) has no `robots.txt`, no sitemap (a `*sitemap*.xml` file, or a `Sitemap:` line in `robots.txt`), no `llms.txt`, no favicon (`favicon.ico`, `.png`, `.svg` or a `<link rel=\"icon\">`) or no `404.html`. Only committed files count, so a site generated at build time needs its files committed or the check skipped: `site_files.skip` takes `robots.txt`, `sitemap`, `llms.txt`, `favicon`, `404`. Whole tree",
   "kinds": [
     "site"
   ],

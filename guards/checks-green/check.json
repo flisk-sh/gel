@@ -2,6 +2,8 @@
   "name": "checks-green",
   "set": "core",
   "guard": "honest-pr",
+  "what": "Another check on the last commit is red or misconfigured",
+  "rule": "another check on the pull request's last commit is red (`failure`, `timed_out`, `cancelled`, `action_required`, a failed commit status), a check says it is misconfigured even though it ended green or neutral (SonarCloud \"Project doesn't exist\", bad credentials, an expired token), `gel-ctx` waits up to `GEL_WAIT_SECONDS` (default 360, inside the job's 10 minute limit) for the other checks to finish, because GEL starts at the same time as they do. It stops waiting when a job of GitHub Actions has been queued for a minute: no runner is free, and GEL holds one (ADR 0033; not with `allow_pending: false`). A check still running after that only warns: busy runners made GEL fail on checks that later went green, and the running check reports its own result. `\"allow_pending\": false` makes a still-running check block again. Unlike `done-without-green` it does not need the PR text to claim anything. Tune with `checks_green`: `ignore` (check names), `allow_pending`",
   "kinds": [
     "pull-request"
   ],

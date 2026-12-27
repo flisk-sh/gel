@@ -2,6 +2,8 @@
   "name": "workflow-permissions",
   "set": "core",
   "guard": "workflow-safety",
+  "what": "No token scope, write-all, or a fork's code under pull_request_target",
+  "rule": "a workflow job has no `permissions` (and no top-level one), uses `write-all`, or checks out the fork's code under `pull_request_target`",
   "kinds": [
     "workflows"
   ],

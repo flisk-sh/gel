@@ -2,6 +2,8 @@
   "name": "ice-score",
   "set": "flisk",
   "guard": "flisk-product",
+  "what": "An ICE table whose scores or math do not hold up",
+  "rule": "an ICE table in a Markdown file (columns `I`/`Impact`, `C`/`Confidence`, `E`/`Ease` and `ICE`) does not hold up: a score is not a whole number from 1 to 10; `ICE` does not follow the table's formula (impact x confidence x ease, or their average: a table uses whichever most of its rows use, and a row that follows neither, or a table that mixes the two, is reported); a row in a later phase (`P1`, `P2`, `Later`) outscores a row in an earlier one (`P0`), so the build order contradicts the scores; or a confidence of 7 or more has no evidence (no link in the row and nothing in an `Evidence`, `Source` or `Proof` column). Blank template rows (`/10`, `[1-10]`), struck-through rows and tables inside a code fence are skipped. `gel grade` grades the tables bad, passed, good, high or super high by how many rows carry evidence. `\"ice\": {\"evidence_from\": 8}` in `docs/gel.json` moves the confidence that needs evidence (11 switches that rule off)",
   "kinds": [
     "any"
   ],

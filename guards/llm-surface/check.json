@@ -2,6 +2,8 @@
   "name": "llm-surface",
   "set": "core",
   "guard": "ai",
+  "what": "Every prompt and outside text that reaches a model, tracked",
+  "rule": "finds every place a repo touches an LLM and tracks it in `docs/llm-surface.json`: pre-prompts (`role: 'system'`, `SYSTEM`/`PROMPT` constants and templates), outside text interpolated into a prompt (with its length cap, fence and source label), model calls (`env.AI.run`, `chat/completions`, `api.anthropic.com`, `/v1/messages`) and where the answer goes (to the user: `Response`, `emit`, `send`, streams; into an action: `run`, `write`, `share`, `fetch`, `exec`). Flags a pre-prompt with no safety block or no refusal path, outside text with no fence, an answer that reaches an action with no confirm or taint step within 10 lines, and an answer sent to the user with no scrub. Fails a pull request that adds or changes a prompt, input, call or sink without updating the inventory (a push scan reports any drift). It is static and heuristic: accept a finding by adding `\"accepted\": \"<reason>\"` to that entry. `gel llm-surface [--write] [--json]` prints or writes the inventory. A safety block kept in a constant (`${SAFETY}`) counts for each prompt that includes it, also when the prompt's file imports it. A call entry records its `model` when the code names it. Opt-in: with `\"redteam\": {\"date\": \"...\", \"models\": [...]}` in the inventory, a call to a model outside that list, or one that cannot be read, is flagged. `llm_surface.ignore` skips files, `llm_surface.drift: false` keeps only the findings.",
   "kinds": [
     "ai"
   ],

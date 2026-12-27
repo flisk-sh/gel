@@ -2,6 +2,8 @@
   "name": "workflow-checkout-safety",
   "set": "core",
   "guard": "workflow-safety",
+  "what": "Checkouts that keep credentials or fetch the PR head in a risky trigger",
+  "rule": "mirrors SonarCloud **S7631**. A workflow triggered by `workflow_run` or `pull_request_target` has an `actions/checkout` step with no `persist-credentials: false`, or with a `ref:` of the PR head (`github.event.pull_request.head.*`, `github.head_ref`, `github.event.workflow_run.head_*`, `refs/pull/...`). Other triggers are not checked. Freeze existing hits as `\"workflow_checkout_safety\": {\"baseline\": {\".github/workflows/x.yml\": 1}}`",
   "kinds": [
     "workflows"
   ],

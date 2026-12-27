@@ -2,6 +2,8 @@
   "name": "package-metadata",
   "set": "core",
   "guard": "repo-basics",
+  "what": "A package.json without license, engines, description or repository",
+  "rule": "a `package.json` lacks required metadata: non-private packages must declare `license` (matching the LICENSE file's SPDX id), `engines`, `description`, and `repository`; `private: true` packages require `license` and `engines`",
   "kinds": [
     "package"
   ],

@@ -2,6 +2,8 @@
   "name": "dependabot-config",
   "set": "core",
   "guard": "repo-basics",
+  "what": "An ecosystem in use that Dependabot does not cover",
+  "rule": "the repo uses an ecosystem (npm, pip, go, cargo, docker, github-actions and others) that `.github/dependabot.yml` (or a Renovate config) does not cover",
   "kinds": [
     "any"
   ],

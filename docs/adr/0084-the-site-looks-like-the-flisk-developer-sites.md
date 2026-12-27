@@ -42,6 +42,6 @@ Rules:
 
 ## Consequences
 
-- `site/home.mjs` has the page, `site/home-css.mjs` and `site/style.mjs` the look, and `site/public/assets/` the motion. A new guard still needs only its card in `site/guards-data.mjs`.
+- `site/home.mjs` has the page, `site/home-css.mjs` and `site/style.mjs` the look, and `site/public/assets/` the motion. A new guard still needs only its card (since ADR 0082, step 3: `guards/<name>/check.json`).
 - The 3D library, the motion and the pixel font are copies of what Host uses. A change to the shared look has to be made on each site.
 - To go back, revert the pull request. No address changed.

@@ -2,6 +2,8 @@
   "name": "conflict-markers",
   "set": "core",
   "guard": "leftovers",
+  "what": "Git conflict markers left in a file",
+  "rule": "a file still has git's merge conflict markers (`<<<<<<<`, `=======`, `>>>>>>>` in order at line starts), as `docs/loops.md` on GEL main did after #200. The `<<<<<<< SEARCH` / `>>>>>>> REPLACE` edit format and conflicts shown in a Markdown fence pass. Blocks by default; no baseline",
   "kinds": [
     "any"
   ],

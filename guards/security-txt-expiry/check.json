@@ -2,6 +2,8 @@
   "name": "security-txt-expiry",
   "set": "core",
   "guard": "repo-basics",
+  "what": "A security contact that is about to expire",
+  "rule": "a `security.txt`, or JavaScript or TypeScript that builds one, has an `Expires:` date that is over or less than 180 days away. After that date a researcher should not trust the contact (RFC 9116). Tests and dates worked out at run time are left alone. `gel fix` writes the first day of a month less than a year ahead; a person merges it, because the date promises that the contact works. A signed file is left for a person. From reviews of flisk-sh/grow#163 and flisk-sh/learn#75",
   "kinds": [
     "site",
     "worker"

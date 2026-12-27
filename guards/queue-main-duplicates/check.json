@@ -2,6 +2,8 @@
   "name": "queue-main-duplicates",
   "set": "core",
   "guard": "merge-queue",
+  "what": "The commit the queue tested is tested again on main",
+  "rule": "a workflow runs on `merge_group` and also on `push` to the default branch (`main`, `master`, `queue.default_branch`), so the commit the queue just tested is tested again. `queue.main_duplicates` holds a written reason per workflow. Whole tree",
   "kinds": [
     "merge-queue"
   ],

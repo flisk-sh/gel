@@ -2,6 +2,8 @@
   "name": "change-verified",
   "set": "core",
   "guard": "tests",
+  "what": "The project's own install, build and test did not pass",
+  "rule": "opt-in (`verify` in `docs/gel.json`): `gel verify` ran the project's own `install`, `build` and `test` on the pull request and one exited non-zero or timed out; or product code changed and `gel verify` never ran; or a changed source file, put back to its base version, still passes the tests (no test exercises the change; the check runs the tests once per changed file, at most `max_revert_files`, default 5, and skips a file with uncommitted edits). Config: `\"verify\": {\"install\": \"bun install --frozen-lockfile\", \"build\": \"bun run build\", \"test\": \"node --test scripts/*.test.mjs\", \"source\": [\"src/**\"], \"revert_check\": true, \"timeout_s\": 600}`. The commands run on the PR's own checkout: use the workflow under `pull_request`, never `pull_request_target`",
   "kinds": [
     "pull-request"
   ],

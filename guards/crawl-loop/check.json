@@ -2,6 +2,8 @@
   "name": "crawl-loop",
   "set": "core",
   "guard": "worker",
+  "what": "A page links to its own search with words from the page, so a crawler never runs out of links",
+  "rule": "a Worker's page links to its own search with words taken from the page (a video page with \"More like this\" -> `/?q=<the title>`), written in place or through a name defined with such an address. Each search lists more pages with the same link, so a crawler that ignores robots.txt follows them without end and every step is a Worker request (videos.flisk.si, 2026-12-23, ADR 0041). A link that repeats the visitor's own search (`q`) or a fixed word is fine. `gel fix crawl-loop` and the nightly loop make each one a form button that leads to the same address; `gel:crawl-loop-ok <reason>` on the line above keeps a link",
   "kinds": [
     "worker"
   ],

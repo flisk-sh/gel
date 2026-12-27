@@ -24,7 +24,7 @@ What a project has that a guard can look at, such as `docker` or `site`. A guard
 _Avoid_: type, category
 
 **Card**:
-The `check.json` next to a guard: its name and its kinds.
+The `check.json` next to a guard: its set, kinds, what it finds, the exact rule and why it is here. The README, `docs/guards.md` and the site are written from it.
 
 **Baseline**:
 The number of findings a repo's file is allowed to keep, frozen so it can only go down.

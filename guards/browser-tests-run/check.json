@@ -2,6 +2,8 @@
   "name": "browser-tests-run",
   "set": "core",
   "guard": "tests",
+  "what": "Browser tests that no pull request runs",
+  "rule": "a repository has a Playwright suite and no workflow runs it on a pull request ([ADR 0049](adr/0049-a-change-is-tried-for-real-before-it-ships.md))",
   "kinds": [
     "js"
   ],

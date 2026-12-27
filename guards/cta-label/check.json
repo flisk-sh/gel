@@ -2,6 +2,8 @@
   "name": "cta-label",
   "set": "core",
   "guard": "landing-page",
+  "what": "The first button says nothing about what you get",
+  "rule": "the first `<a>`/`<button>` after the first `<h1>` (same pages and 2500-character lookup as `five-second-test`) says nothing about what the visitor gets: its visible label (tags and entities stripped, lowercased) is a bare generic (`sign in`, `sign up`, `log in`, `login`, `submit`, `continue`, `next`, `go`, `click here`, `learn more`, `read more`, `get started`, `more`, `ok`), starts with `sign in`/`sign up`/`log in`/`login`/`continue` (\"Sign in with GitHub\"), or is longer than 6 words. A label containing the word `free` passes the generic check (\"Start free with GitHub\", \"Get a free API key\"). No `<h1>`, no button or an icon-only link is left to `five-second-test`. Tune in `docs/gel.json`: `\"cta_label\": {\"pages\": [...], \"banned\": [...], \"max_words\": 6}`. Pages drawn by script are read from the same `five_second.rendered` measurement (`docs/bench/five-second.json`, `entries[].html`); a missing or stale measurement is `five-second-test`'s finding, not this one's",
   "kinds": [
     "site"
   ],

@@ -2,6 +2,8 @@
   "name": "done-without-green",
   "set": "core",
   "guard": "honest-pr",
+  "what": "The PR says all checks pass while one is red",
+  "rule": "a pull request says \"all checks pass\" or \"ready to merge\" while a check on its last commit is red",
   "kinds": [
     "pull-request"
   ],

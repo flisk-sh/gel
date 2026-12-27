@@ -2,6 +2,8 @@
   "name": "curl-https-only",
   "set": "core",
   "guard": "workflow-safety",
+  "what": "curl calls that do not force HTTPS",
+  "rule": "mirrors SonarCloud **S6506**. A `curl` in a workflow, a shell script or a Dockerfile has no `--proto '=https'` (a flag on a `\\` continuation line counts). Only a curl that runs counts, not a package name (`apt-get install curl`), `which curl` or an echo message. Skipped: comments, heredoc bodies, `curl --version`, and a curl whose every target is localhost, `*.localhost`, 127.0.0.1, `[::1]` or 0.0.0.0, with or without `http://`. A variable target counts as local only with `--resolve ...:127.0.0.1` or a `Host:` header that names a local host. Freeze existing hits as `\"curl_https_only\": {\"baseline\": {\"scripts/x.sh\": 1}}`",
   "kinds": [
     "workflows",
     "shell",

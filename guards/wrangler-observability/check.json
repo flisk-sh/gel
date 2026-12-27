@@ -2,6 +2,8 @@
   "name": "wrangler-observability",
   "set": "core",
   "guard": "worker",
+  "what": "Production Worker logs are switched off",
+  "rule": "`wrangler.toml`, `wrangler.json` or `wrangler.jsonc` exists and neither `observability.enabled` nor `observability.logs.enabled` is true, so production Worker logs are not kept. `gel fix` turns them on without a record of every request. Offline, reads the config only. Repos with no wrangler configuration file are skipped",
   "kinds": [
     "worker"
   ],

@@ -2,6 +2,8 @@
   "name": "agent-readiness",
   "set": "core",
   "guard": "agents",
+  "what": "llms.txt promises an MCP server the site does not describe",
+  "rule": "a site's agent-discovery files contradict each other: `llms.txt` or `llms-full.txt` advertises a remote MCP server (`https://host/mcp`) but there is no `.well-known/mcp-server-card.json`, `.well-known/mcp/server-card.json` or `.well-known/ai-catalog.json`; a published Server Card (MCP Server Card draft) lacks `$schema`, `name`, `version`, `description` or an https `remotes[].url`; an `ai-catalog.json` is empty or an entry has neither `url` nor `data`; a published `agent-card.json` has no description or no https `supportedInterfaces` (never required: a site with no agent publishes none); or a Jekyll `_config.yml` does not `include: .well-known`, so the files would 404. Offline, whole tree",
   "kinds": [
     "site",
     "mcp"

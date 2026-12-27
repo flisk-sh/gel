@@ -1,6 +1,6 @@
 # 0082. Guards are split into Core, for everyone, and House, for one organisation
 
-Date: 2026-12-27. Status: accepted by the owner on 2026-12-27, with the recommended [choices](#choices). Built so far: steps 1 and 2.
+Date: 2026-12-27. Status: accepted by the owner on 2026-12-27, with the recommended [choices](#choices). Built so far: steps 1 to 3.
 
 ## Context
 
@@ -181,7 +181,7 @@ With these seven new checks Core has 89 of its 100.
 
 | In flisk-sh/connectors | Here |
 | --- | --- |
-| Adding a connector is one file, `connectors/<name>.json` | Adding a check is one folder with a card, `check.json`: name, set, kinds, what it catches, why it exists, its fixer. README, `docs/guards.md`, the site and the template are written from the cards |
+| Adding a connector is one file, `connectors/<name>.json` | Adding a check is one folder with a card, `check.json`: name, set, kinds, what it catches, why it exists, its fixer. README, `docs/guards.md` and the site are written from the cards (`node scripts/cards.mjs --write`) |
 | `kind` is a closed list, and a new one needs an ADR ([0002](https://github.com/flisk-sh/connectors/blob/main/docs/adr/0002-connector-kinds.md)) | The kinds in part 2 |
 | The SVC side is Flisk's, the user side is a person's | Core is GEL's, House is an organisation's |
 | Three gateway tools, however many connectors exist ([0003](https://github.com/flisk-sh/connectors/blob/main/docs/adr/0003-small-gateway-surface.md)) | A pull request shows findings and one summary line, however many checks exist |

@@ -2,6 +2,8 @@
   "name": "shared-legal-pages",
   "set": "flisk",
   "guard": "flisk-site",
+  "what": "A Flisk site with its own privacy, terms, about or contact page",
+  "rule": "a Flisk site (it loads the shared bar, stylesheet or analytics) keeps its own privacy, terms, about or contact page, or links one (ADR 0023). Reports; the `shared-pages` batch producer moves it to flisk.si",
   "kinds": [
     "site",
     "worker"

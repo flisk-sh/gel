@@ -2,6 +2,8 @@
   "name": "env-example-parity",
   "set": "core",
   "guard": "repo-basics",
+  "what": "Code reads a variable the .env.example does not list",
+  "rule": "an example env file (`.env.example`, `.env.sample`, `.env.template`, `.env.dist`, `example.env`) exists, and code reads a variable it does not list: `process.env.X`, `process.env[\"X\"]`, `import.meta.env.X`, `os.environ[\"X\"]`, `os.getenv(\"X\")`, `ENV[\"X\"]`, `env(\"X\")`, `getenv(\"X\")`. A commented-out entry (`# X=`) counts as listed. Runtime and CI variables (`NODE_ENV`, `CI`, `PORT`, `GITHUB_*`, `VERCEL*`) are skipped; add others under `env_example_parity.ignore` in `docs/gel.json`. A read with a fallback (`?? \"x\"`, `|| \"x\"`, or a second argument to `os.environ.get`, `os.getenv`, `env`, `getenv`) is optional and skipped; a fallback of `undefined`, `null` or `None` is not. Tests, scripts, docs and workflows are not scanned. Whole tree. Validated on 7 real example files in 5 repos: 8 findings, 3 real (the other 5 were reads with a fallback, now skipped)",
   "kinds": [
     "any"
   ],

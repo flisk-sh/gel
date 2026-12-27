@@ -2,6 +2,8 @@
   "name": "workflow-pipe-to-shell",
   "set": "core",
   "guard": "workflow-safety",
+  "what": "curl piped into a shell in a workflow",
+  "rule": "mirrors SonarCloud **githubactions:S8482**. A workflow or composite-action line pipes `curl`/`wget` into `sh`, `bash`, `zsh`, `dash`, `node`, `python`, `perl`, `ruby`, `bun` or `deno` (also behind `sudo`), or runs `bash <(curl ...)` / `sh -c \"$(curl ...)\"`. `\\` continuations are joined; comments and NOSONAR lines are skipped. Fix: download to a file, check its checksum or signature, then run it. Reports by default",
   "kinds": [
     "workflows"
   ],

@@ -2,6 +2,8 @@
   "name": "shared-files",
   "set": "flisk",
   "guard": "flisk-delivery",
+  "what": "A file shared between repos was pasted or edited by hand and drifted from its source",
+  "rule": "a file used by several repos has one source in flisk-sh/gel (`templates/shared/<name>`). A copy is that text under a first line `// gel:shared <name> <hash>`, in a script or a `.jsonc` file. Reported when the copy was edited by hand (the text no longer matches its hash), is stale (GEL has a newer source) or names a source GEL does not have. `gel fix shared-files` rewrites the copy; `node scripts/sync-shared-files.mjs --check` keeps the hashes in `guards/shared-files/manifest.mjs` current in GEL itself. Judged on the whole tree.",
   "kinds": [
     "any"
   ],

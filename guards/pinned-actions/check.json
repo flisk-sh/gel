@@ -2,6 +2,8 @@
   "name": "pinned-actions",
   "set": "core",
   "guard": "workflow-safety",
+  "what": "Another org's action used by tag instead of a commit SHA",
+  "rule": "a workflow uses another org's action by tag or branch instead of a commit SHA",
   "kinds": [
     "workflows"
   ],

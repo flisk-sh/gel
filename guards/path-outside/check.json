@@ -2,6 +2,8 @@
   "name": "path-outside",
   "set": "core",
   "guard": "code-traps",
+  "what": "Path checks that refuse names like ..assets",
+  "rule": "a `const` that holds the result of `relative()` from a path module is asked `.startsWith(\"..\")`. That refuses a file inside the folder whose name begins with two dots (`..assets`). Strings, comments and values from anywhere else are left alone; `relative(...).startsWith(\"..\")` in one expression, `let` and `require` are not seen. `gel fix` writes `rel === \"..\" || rel.startsWith(\"..\" + sep)` and imports `sep`; a person merges it. Mark a line `// NOSONAR` to keep it. From a review of flisk-sh/flisk-cli#856",
   "kinds": [
     "js"
   ],

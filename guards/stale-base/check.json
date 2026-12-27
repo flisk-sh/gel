@@ -2,6 +2,8 @@
   "name": "stale-base",
   "set": "core",
   "guard": "honest-pr",
+  "what": "The branch predates a change to CI or scoring on main",
+  "rule": "a pull request branch was cut before the base branch changed its CI or scoring files (`.github/workflows/**`, `.github/actions/**`, `scripts/scores/**`, `Makefile`, `docs/gel.json`; tune with `stale_base.watch` and `stale_base.ignore`). Its checks then run old gates and can fail on something the base already fixed. It reads changed paths only, and a push scan passes. Fix: merge or rebase the base branch.",
   "kinds": [
     "pull-request"
   ],

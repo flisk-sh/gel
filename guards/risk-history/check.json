@@ -2,6 +2,8 @@
   "name": "risk-history",
   "set": "core",
   "guard": "tests",
+  "what": "A touched file with a history of trouble",
+  "rule": "opt-in on pull requests: a changed product file has a past that predicts trouble. Each file is scored 0 to 100 from its own git history (needs full history; a shallow clone, a push scan or a repo under `min_commits` does not apply and passes): fix and revert commits per change (up to 60), changed in the last 14 days (15), how often it changes (15), and no test in this pull request (10). It fails when a file scores `threshold` (default 60) or more, and the finding lists each part, so the number can be checked. A fix pull request (a subject starting `fix` or `hotfix`) that touches a test passes whatever the past scores; `repeat-fix` still asks a repeat fix for a new test file. Any other pull request that adds or changes a test gets the finding as a warning, which never blocks, even where the guard is on `block`. The history stops at the base commit, so a pull request's own commits do not count. Subjects starting `fix` or `hotfix` count as fixes and `Revert` as reverts. Tune with `risk_history` (`threshold`, `min_commits`, `weights`, `exempt`). It reads git, not the author, so a first-time contributor is not penalised",
   "kinds": [
     "pull-request"
   ],

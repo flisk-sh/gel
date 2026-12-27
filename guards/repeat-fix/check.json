@@ -2,6 +2,8 @@
   "name": "repeat-fix",
   "set": "core",
   "guard": "tests",
+  "what": "A repeat fix on a file that adds no new test",
+  "rule": "a pull request is a fix (a commit subject starts with `fix` or `hotfix`) and touches a product file that git history shows already took `min_fixes` (default 2) or more fix commits, and the pull request adds no new test file. Editing an existing test does not count: the new test is the one that fails without the fix. A push scan, a shallow clone and a pull request with no fix subject pass. Tune with `repeat_fix` (`min_fixes`, `tests`, `exempt`)",
   "kinds": [
     "pull-request"
   ],

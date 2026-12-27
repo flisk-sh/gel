@@ -2,6 +2,8 @@
   "name": "product-brief",
   "set": "flisk",
   "guard": "flisk-product",
+  "what": "What, who, why, how, where, when: unanswered or without a number",
+  "rule": "opt-in (applies when `docs/gel.json` has `brief` or a `north_star`): a product has not answered the six plain questions (what, who, why, how, where, when), or an answer has no number behind it. `brief` holds one entry per question with an `answer` (three words or more), a `metric`, a number `target` and optionally `\"better\": \"lower\"`; `docs/brief.json` (or `brief.result`) holds one measured number per question: `{\"who\": {\"value\": 0, \"measuredAt\": \"2026-11-20\", \"source\": \"https://...\"}}`. The guard fails when a question has no answer, metric or target, the same sentence answers two questions, a number is missing, has no `source` (a repo file or https link) or is older than `brief.max_age_days` (default 30). A target that is not met yet is not a failure: zero paying teams is an honest number. `gel brief` prints the six rows with MET or NOT MET; `gel grade` grades the brief bad, passed, good (3 of 6 targets met), high (5) or super high (6, all measured within 7 days). Archived repos need none",
   "kinds": [
     "any"
   ],

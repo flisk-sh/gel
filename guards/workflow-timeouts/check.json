@@ -2,6 +2,8 @@
   "name": "workflow-timeouts",
   "set": "core",
   "guard": "workflow-safety",
+  "what": "Jobs with no timeout-minutes, so a hang runs six hours",
+  "rule": "a workflow job that runs steps has no `timeout-minutes`, so a hang runs for GitHub's 360-minute default. A job that only calls a reusable workflow (`uses:`) is skipped: the timeout lives in the callee",
   "kinds": [
     "workflows"
   ],

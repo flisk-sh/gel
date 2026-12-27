@@ -2,6 +2,8 @@
   "name": "queue-required-satisfiable",
   "set": "core",
   "guard": "merge-queue",
+  "what": "A required check or rule that can never be satisfied",
+  "rule": "online (needs `ctx.queue`, from `gel queue-ready --repo o/n` or `--snapshot`): an active ruleset rule can never be satisfied, such as a required check or code scanning tool that never reported on a `merge_group` or default-branch commit, or a `code_coverage` or `code_quality` rule with no uploader. Without a snapshot it passes",
   "kinds": [
     "merge-queue"
   ],
