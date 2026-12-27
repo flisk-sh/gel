@@ -1,5 +1,5 @@
 {
-  "at": "2026-12-27T18:53:14.650Z",
+  "at": "2026-12-27T19:52:34.088Z",
   "repos": [
     {
       "repo": "flisk-sh/chat",
@@ -1892,82 +1892,6 @@
       ]
     },
     {
-      "repo": "flisk-sh/code",
-      "branch": "main",
-      "open": 36,
-      "taken": 0,
-      "hunts": [],
-      "queue": [
-        {
-          "number": 268,
-          "title": "Factory: GET /api/factory returns every run ever made, refreshed every 3 s, with no limit or retention",
-          "labels": [
-            "bug",
-            "dogfood",
-            "has-repro",
-            "priority: P3"
-          ],
-          "priority": 3,
-          "author": "odykyi",
-          "created": "2026-12-15"
-        },
-        {
-          "number": 316,
-          "title": "Usage and Factory limits are tokens only: no cost, no per-run or per-task breakdown, and the 50M-token run cap cannot be lowered",
-          "labels": [
-            "enhancement",
-            "dogfood",
-            "priority: P3"
-          ],
-          "priority": 3,
-          "author": "odykyi",
-          "created": "2026-12-16"
-        },
-        {
-          "number": 204,
-          "title": "UI bugs in the Mac app: 22 from one click-through",
-          "labels": [
-            "bug",
-            "area: web-ui"
-          ],
-          "priority": 5,
-          "author": "odykyi",
-          "created": "2026-12-12"
-        },
-        {
-          "number": 208,
-          "title": "Feature requests: limits that running tasks hit (long work, rate limits, folders, MCP)",
-          "labels": [
-            "enhancement"
-          ],
-          "priority": 5,
-          "author": "odykyi",
-          "created": "2026-12-12"
-        },
-        {
-          "number": 220,
-          "title": "Score each task and show it where it went wrong",
-          "labels": [],
-          "priority": 5,
-          "author": "odykyi",
-          "created": "2026-12-13"
-        },
-        {
-          "number": 677,
-          "title": "web_fetch: common HTML entities such as &rarr;, &deg; and &eacute; stay undecoded",
-          "labels": [
-            "bug",
-            "good first issue",
-            "help wanted",
-            "difficulty: easy"
-          ],
-          "priority": 5,
-          "author": "odykyi",
-          "created": "2026-12-26"
-        }
-      ]
-    },
-    {
       "repo": "flisk-sh/browser",
       "branch": "initial",
       "open": 6,
@@ -2057,6 +1981,69 @@
           "priority": 5,
           "author": "odykyi",
           "created": "2026-12-26"
+        }
+      ]
+    },
+    {
+      "repo": "flisk-sh/code",
+      "branch": "main",
+      "open": 35,
+      "taken": 0,
+      "hunts": [],
+      "queue": [
+        {
+          "number": 268,
+          "title": "Factory: GET /api/factory returns every run ever made, refreshed every 3 s, with no limit or retention",
+          "labels": [
+            "bug",
+            "dogfood",
+            "has-repro",
+            "priority: P3"
+          ],
+          "priority": 3,
+          "author": "odykyi",
+          "created": "2026-12-15"
+        },
+        {
+          "number": 316,
+          "title": "Usage and Factory limits are tokens only: no cost, no per-run or per-task breakdown, and the 50M-token run cap cannot be lowered",
+          "labels": [
+            "enhancement",
+            "dogfood",
+            "priority: P3"
+          ],
+          "priority": 3,
+          "author": "odykyi",
+          "created": "2026-12-16"
+        },
+        {
+          "number": 204,
+          "title": "UI bugs in the Mac app: 22 from one click-through",
+          "labels": [
+            "bug",
+            "area: web-ui"
+          ],
+          "priority": 5,
+          "author": "odykyi",
+          "created": "2026-12-12"
+        },
+        {
+          "number": 208,
+          "title": "Feature requests: limits that running tasks hit (long work, rate limits, folders, MCP)",
+          "labels": [
+            "enhancement"
+          ],
+          "priority": 5,
+          "author": "odykyi",
+          "created": "2026-12-12"
+        },
+        {
+          "number": 220,
+          "title": "Score each task and show it where it went wrong",
+          "labels": [],
+          "priority": 5,
+          "author": "odykyi",
+          "created": "2026-12-13"
         }
       ]
     },
