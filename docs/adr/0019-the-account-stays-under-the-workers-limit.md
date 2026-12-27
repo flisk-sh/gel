@@ -295,6 +295,20 @@ day that is about 500,000 rows, a tenth of the limit; that day figure is an esti
 every site still answered 200, by 18:31 the ledger threw "Exceeded allowed rows read or written in Durable Objects free tier". Until midnight UTC that also
 took down ads.flisk.si (500) and the call counters of search and citable (503). A page must not need a Durable Object to open.
 
+**The other Durable Objects, read in the code on Dec 27.** 19 more repositories use them. Together they read 2,195 rows on Dec 26 (until 23:40 UTC, with
+storage stopped from about 18:31), and none read more than 575. A Worker runs at most 100,000 times a day for the whole account, so a request
+that reads a handful of rows cannot use up 5 million. One whose reads grow with a table can. Four places grew or answered badly:
+
+| Where | What it did | Now |
+| --- | --- | --- |
+| Platform, the desk of practice sessions | each call walked through all sessions of the last 30 days, up to 100 more a day | an index for each question, and Learn's sessions are kept for 24 hours |
+| The call counter that 9 sites copy (`mcp-count/counter.js`) | each look at the total read a row per tool | the total is kept in memory |
+| Learn, the public list of badges | each look read a row per badge | the list is kept in memory until a badge changes |
+| Ship, previews of pull requests | an error page while storage was stopped | a 503 that says to try again later |
+
+The rule for a new Durable Object: what one request reads does not grow with the table. A test asks SQLite for the plan of each question and fails on
+`SCAN`, as `tests/ledger-reads.test.mjs` does.
+
 ### The owner's block for Dulles (Dec 25)
 
 - The owner saw most requests come through Dulles (IAD) and asked to ban it. Measured first: about 76,000 of the 121,000 requests there
