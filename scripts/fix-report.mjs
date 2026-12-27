@@ -5,23 +5,23 @@
 import { readFileSync, writeFileSync } from "node:fs";
 import { join } from "node:path";
 import { FIXER_NAMES } from "../lib/fixers.mjs";
-import { REWORK_FIELDS, fromNode } from "../lib/first-try.mjs";
+import { REWORK_FIELDS, REWORK_PAGE, fromNode } from "../lib/first-try.mjs";
 import { orgGh } from "../lib/org-pr.mjs";
 import { addDay, daysAgo, findingsNow, markdown, rows } from "../lib/fix-report.mjs";
 
 const { opt, gh, firstLine, org } = orgGh(process.argv.slice(2), () => Infinity);
 const days = Number(opt("days") ?? 30), at = new Date().toISOString(), day = at.slice(0, 10);
 const since = new Date(Date.parse(at) - days * 86_400_000).toISOString().slice(0, 10);
-const query = (fields) => `query($q:String!,$endCursor:String){search(query:$q,type:ISSUE,first:100,after:$endCursor){issueCount pageInfo{hasNextPage endCursor} nodes{... on PullRequest{title state headRefName repository{nameWithOwner} ${fields}}}}}`;
+const query = (fields, size) => `query($q:String!,$endCursor:String){search(query:$q,type:ISSUE,first:${size},after:$endCursor){issueCount pageInfo{hasNextPage endCursor} nodes{... on PullRequest{title state headRefName repository{nameWithOwner} ${fields}}}}}`;
 // GitHub's search stops at 1,000 results: a longer window has to say so instead of counting short
-const search = (q, fields = "") => {
-  const pages = gh("api", "graphql", "--paginate", "-f", `query=${query(fields)}`, "-f", `q=${q}`, "--jq", ".data.search | {n: .issueCount, prs: .nodes} | @json").trim().split("\n").filter(Boolean).map((l) => JSON.parse(l));
+const search = (q, fields = "", size = 100) => {
+  const pages = gh("api", "graphql", "--paginate", "-f", `query=${query(fields, size)}`, "-f", `q=${q}`, "--jq", ".data.search | {n: .issueCount, prs: .nodes} | @json").trim().split("\n").filter(Boolean).map((l) => JSON.parse(l));
   const prs = pages.flatMap((p) => p.prs);
   if ((pages[0]?.n ?? 0) > prs.length) throw new Error(`the search found ${pages[0].n} pull requests and returned ${prs.length}: use a smaller --days`);
   return prs;
 };
 
-const prs = search(`org:${org} is:pr head:gel/fix- created:>=${since}`, REWORK_FIELDS).map(fromNode);
+const prs = search(`org:${org} is:pr head:gel/fix- created:>=${since}`, REWORK_FIELDS, REWORK_PAGE).map(fromNode);
 const reverts = search(`org:${org} is:pr is:merged in:title Revert created:>=${since}`).map((r) => ({ repo: r.repository.nameWithOwner, title: r.title }));
 const stuck = JSON.parse(gh("issue", "list", "-R", `${org}/gel`, "--state", "open", "--search", "GEL autofix stuck in:title", "--limit", "200", "--json", "title")).map((i) => i.title);
 let data = null;
