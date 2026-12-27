@@ -62,4 +62,34 @@ So the path existed on paper and no bug could reach its end.
 
 ## Shown on one bug
 
-See the last section of this page when it is filled in. Until then the path is built and not proven.
+The report from the Context went the whole way on 2026-12-27. The bug: Translate said "od torek do sobote" for "Tuesday to Saturday", and right is "od torka do sobote" (group `31aa4aaea2aefede`, [flisk-sh/translate#46](https://github.com/flisk-sh/translate/issues/46)). Nobody wrote, reviewed or merged the fix by hand.
+
+| UTC | What happened |
+| --- | --- |
+| 24 December, 16:09 | A student presses "It did not work" |
+| 24 December, 18:52 | The group is on the fix list |
+| 27 December, 03:20 | The fixer starts, on its own schedule |
+| 27 December, 03:21 | It opens [flisk-sh/translate#62](https://github.com/flisk-sh/translate/pull/62), with a test that fails without the fix |
+| 27 December, 03:31 | The merge job merges it |
+| 27 December, 03:32 | The shared deploy puts it live |
+| 27 December, 04:15 | The live site answers "Odprto od torka do sobote", and "od srede do petka" for a sentence nobody had reported |
+| 27 December, 04:16 | Trace watch marks the group done, "fixed", with that pull request. This run was started by hand, to see it before the next one at 06:20 |
+
+It took 59 hours from the report to the live fix. The last part took 12 minutes. The rest was eight runs that did not fix it, each for another reason:
+
+| Run (UTC) | Why the bug was not fixed | What changed |
+| --- | --- | --- |
+| 24 December, 21:20 | It was last on the list, and the same four entries stayed in front | Every run starts further on (point 9) |
+| 25 December, 03:20 | An error of Learn itself stood in the place kept for Trace groups | A course report has a place of its own (point 9) |
+| 25 December, 09:20 | The fixer's cloud environment did not allow translate.flisk.si | The owner allowed the site |
+| 25 December, 15:20 | The free AI allowance of the day was used up, so Translate answered nothing | Nothing more: since 11:59 UTC that day Translate stops at its own share, and the next day it had one |
+| 26 December, 03:20 and 09:20 | The owner's Claude usage limit stopped the runs at the start | Nothing. The next run tries again |
+| 26 December, 15:20 | It got the wrong word with status 200 and wrote that the command works | The line says to judge the answer (point 4) |
+| 26 December, 21:20 | The run was refused access at the start | Nothing. The next run tries again |
+
+What this does not show:
+
+- **People repaired the path.** A Claude session read each failed run and mended what it could. Only the last run went through without help.
+- **One bug, with an exact example in an open issue.** A bug without one is harder to see.
+- **The fix is a rule after the model answers,** for a weekday after "od" and "do" in Slovenian. The model itself still makes the mistake. The second sentence of the issue is not fixed, so the issue stays open.
+- **A site the fixer cannot reach is a bug it cannot see.** The hosts of its environment are a setting of the owner. No job checks that a new product is among them.
