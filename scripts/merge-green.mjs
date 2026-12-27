@@ -7,6 +7,7 @@ import { readCheckRuns, readWorkflowRuns } from "../lib/check-runs.mjs";
 import { verdict, requiredOnly, requiredChecks, newest, backlogStep, capped, readStatuses, retryDue, mayRerun, cannotPass, needsFresh, freshStep, isFixPr, needsPushes, pushesPath, readReplaced, AGENT_AUTHOR, RETRY, RERUN, ORG_PREFIX, SINCE, BACKLOG, DEPENDABOT } from "../lib/merge-green.mjs";
 import { contributorVerdict, approvals, CONTRIBUTOR_EXCLUDED, CONTRIBUTORS_PER_RUN } from "../lib/merge-contributor.mjs";
 import { orgGh } from "../lib/org-pr.mjs";
+import { jobLog } from "../lib/nightly-coverage.mjs";
 import { chance } from "../ledger/chance.mjs";
 
 const argv = process.argv.slice(2);
@@ -56,7 +57,7 @@ const read = new Map();
 async function failedDownload(url, repo, sha, seen) {
   if (read.has(sha)) return read.get(sha);
   let why;
-  try { why = await chance(seen, async (id) => ({ job: api(`repos/${repo}/actions/jobs/${id}`), log: gh("api", `repos/${repo}/actions/jobs/${id}/logs`) })); }
+  try { why = await chance(seen, async (id) => ({ job: api(`repos/${repo}/actions/jobs/${id}`), log: jobLog((a) => gh(...a), repo, id) })); }
   catch (e) { console.log(`note  ${url} cannot read why it is red: ${firstLine(e)}`); return null; }
   read.set(sha, why);
   // the ledger page shows which step it was, for public repositories only: a private step name does not belong in this log

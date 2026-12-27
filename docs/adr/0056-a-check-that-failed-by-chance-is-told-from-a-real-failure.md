@@ -57,6 +57,9 @@ download`. This needs no new right. A real re-run of the failed job would need t
 not restart it. A pin bump and a batch of GEL's own files are judged by their required checks ([ADR 0014](0014-pin-bumps-merge-on-the-required-check-alone.md)), and that path did not hand the red
 checks on. Now it does, once every check has ended. The same path now also starts checks again that GitHub never started. The autofix writes `--retry 5 --retry-all-errors` into the downloads it pins.
 
+The first run after that said `cannot read why it is red`: the `gh` on GitHub's machines refuses a log with colour codes unless `--allow-escape-sequences` is given, and every job log has them. The merge
+job now reads logs with `jobLog()` of `lib/nightly-coverage.mjs`, which already knew this. The ledger does not use `gh` and was never affected.
+
 **What it does not cover.** fleet#307 was red on 27 December because GitHub answered 503 to a download, and one new run settled it. The rule still calls it a real failure: the download
 sat in a script of the repository, inside the step that also builds the Worker. The log alone cannot prove that such a step tests nothing. The remedy for that kind is a longer retry in the script itself.
 
