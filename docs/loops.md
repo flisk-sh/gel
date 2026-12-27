@@ -160,3 +160,7 @@ A daily `mcp-promote` job (`scripts/mcp-promote.mjs`) keeps each MCP repo's `doc
 ## Dependabot alerts
 
 The batch's `dependabot-alerts` producer ([batch-branch.md](batch-branch.md), [ADR-0013](adr/0013-dependabot-alerts-are-fixed-in-the-lockfile.md)) reads the org's open Dependabot alerts every 6 hours and puts the fix (a lockfile update, or a bare package.json range raised to the patched version with its bun.lock or package-lock.json regenerated) on `gel/batch`, in public and private repos. `Fix Dependabot alerts` (`scripts/dependabot-alerts.mjs`) is the fallback, three times a day, on `gel/dependabot-alert`. The merge-green job merges both. Alerts it cannot fix are listed with the reason. Dry run: `gh workflow run "Fix Dependabot alerts" -R flisk-sh/gel -f dry_run=true`.
+
+## The checks that may go
+
+`Keep report` (`scripts/keep-report.mjs`, monthly) reads the run records of every repository and writes `keep-report.md` on the `keep-report` branch: where each check applied, what it found, and which were quiet for 90 days or wrong too often. It proposes only; a person removes a check ([ADR 0090](adr/0090-a-monthly-report-names-the-checks-that-may-go.md)).
