@@ -39,8 +39,9 @@ So the path could not learn from a look, could not tell a bug from a busy servic
 6. **The fixer's instructions are a file in gel**, [docs/trace-groups.md](../trace-groups.md), as for visitor issues ([ADR 0064](0064-gel-fixes-what-visitors-run-into.md)), and no longer a hidden prompt.
 7. **A person merges every change to that file.** gel is public and merges green pull requests by itself. The fixer works alone and may push to every repository, so whoever changes its instructions steers it. The merge job skips a pull request that touches the file or its test (`GUIDE_PATHS`), and the test is red when that rule is taken out. The guide of the visitor issues steers the same fixer, so the rule now covers `docs/visitor-issues.md` too.
 8. **A limit that Traces names is not listed**: a group whose `cause` is of the type `limit`.
+9. **A fix from any branch counts, with the same proof** (added later that day). People and other threads fix errors on branches of their own name, and those groups stayed on the list. A `repaired` look may carry `pr`, the address of the pull request. When GitHub says that it is merged in one of our repositories, the group is `checking` and then done like a fix of the fixer, or it comes back. A pull request that is not merged is not counted.
 
-A fix is looked up by its exact branch. Before, only the 50 newest pull requests of a repository were read, and Chat opens that many in a few days.
+A fix is looked up by its exact branch, or by the address in a look. Before, only the 50 newest pull requests of a repository were read, and Chat opens that many in a few days.
 
 ## Options
 
@@ -58,6 +59,7 @@ A fix is looked up by its exact branch. Before, only the 50 newest pull requests
 - A fix is called fixed a day to a week later than before.
 - For an error that is seen less than once in two days, a week of silence is weak evidence. When it comes later, it comes back to the list all the same, as long as the pull request can be found.
 - The fixer can write a verdict to get rid of a hard group. The numbers show it: `looked` grows and `fixed` does not.
+- A look can name a pull request that has nothing to do with the error. The proof only shows that the error stayed away after it, so whoever writes the look has to know that it was the cause.
 - Anyone who can push a branch to gel can rest a group. Those people can change more than that already.
 - What the fixer learns and proposes for either guide waits until a person merges it.
 - Which errors reach the list, and how much their text says, is decided in flisk-sh/traces.
