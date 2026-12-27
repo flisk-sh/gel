@@ -353,4 +353,4 @@ for (const repo of repos) {
     alarm(repo, [`the run failed: ${String(e.stderr || e.message).split("\n")[0]}`]);
   }
 }
-log(`${opened} ${dry ? "would be opened" : "opened"} (max ${MAX}, cap ${WIP} open)`);
+log(`${opened} ${dry ? "would be opened" : "opened"} (max ${MAX}, cap ${cap.wip} open)`);

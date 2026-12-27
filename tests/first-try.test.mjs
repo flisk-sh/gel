@@ -27,10 +27,10 @@ test("an open pull request is neither a first try nor rework yet", () => {
 });
 
 test("a search result carries what the fields ask for", () => {
-  const node = { title: "t", state: "MERGED", headRefName: "gel/fix-x", repository: { nameWithOwner: "o/a" }, reviews: { totalCount: 1 }, timelineItems: { totalCount: 2 },
+  const node = { title: "t", state: "MERGED", headRefName: "gel/fix-x", repository: { nameWithOwner: "o/a" }, reviews: { totalCount: 1 }, timelineItems: { filteredCount: 2, totalCount: 9 },
     commits: { nodes: [{ commit: { parents: { totalCount: 2 }, authors: { nodes: [{ name: "odykyi" }] } } }] } };
   assert.deepEqual(fromNode(node), { repo: "o/a", title: "t", state: "MERGED", headRefName: "gel/fix-x", objections: 1, rebuilds: 2, commits: [{ merge: true, authors: ["odykyi"] }] });
-  for (const field of ["reviews(", "timelineItems(", "parents(", "authors("]) assert.ok(REWORK_FIELDS.includes(field), field);
+  for (const field of ["reviews(", "first:1){filteredCount}", "parents(", "authors("]) assert.ok(REWORK_FIELDS.includes(field), field);
 });
 
 test("the report gives the share of finished fixes, and leaves the open ones out", () => {
