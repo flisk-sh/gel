@@ -1,10 +1,10 @@
-# Builds gel.flisk.si from the guard list and scores, and deploys it. The token comes from flisk-sh/secrets (target gel-site).
+# Builds gel.flisk.si from the guard list and the bench, and deploys it. The token comes from flisk-sh/secrets (target gel-site).
 name: Deploy site
 
 on:
   push:
     branches: [main]
-    paths: ["site/**", "lib/guards.mjs", "scores.json", ".github/workflows/site-deploy.yml"]
+    paths: ["site/**", "lib/guards.mjs", "lib/config.mjs", "docs/bench/*.json", "docs/north-star/result.json", ".github/workflows/site-deploy.yml"]
   workflow_dispatch:
   # The rotator starts this after it stores a new token, and goes red if it fails (flisk-sh/secrets ADR-0028).
   repository_dispatch:
