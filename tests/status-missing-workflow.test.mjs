@@ -20,7 +20,7 @@ else process.stdout.write(JSON.stringify({ workflow_runs: [{ event: "push", head
 test("a register entry without a workflow is one red row, and the page is still written", () => {
   const dir = mkdtempSync(join(tmpdir(), "gel-status-"));
   try {
-    for (const d of ["lib", "guards", "scripts", ".github/workflows", "package.json"]) cpSync(join(root, d), join(dir, d), { recursive: true });
+    for (const d of ["lib", "guards", "house", "scripts", ".github/workflows", "package.json"]) cpSync(join(root, d), join(dir, d), { recursive: true });
     rmSync(join(dir, ".github/workflows", NO_FILE));
     const gh = join(dir, "gh"), out = join(dir, "out");
     writeFileSync(gh, GH);

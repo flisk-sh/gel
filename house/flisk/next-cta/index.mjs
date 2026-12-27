@@ -1,6 +1,6 @@
-import { readText } from "../../lib/fs.mjs";
+import { readText } from "../../../lib/fs.mjs";
 import { dirname, posix } from "node:path";
-import { benchFile } from "../../lib/bench-dir.mjs";
+import { benchFile } from "../../../lib/bench-dir.mjs";
 
 export const name = "next-cta";
 // A page has one most likely next action, and the visitor should see it at once. The page marks it with the attribute

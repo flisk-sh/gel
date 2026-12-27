@@ -2,8 +2,8 @@
 //
 // third-party-hosts (ADR 0022, rule 4 of ADR 0020): a page that loads a font, a stylesheet or a script from another company's server
 // sends the visitor's address to that company just to draw the page. This guard lists those loads in what a repo serves: .html, .css, and
-// the HTML and CSS held in code strings (a Worker that returns a page). Own hosts (flisk.si, flisk.sh and their subdomains) are not third
-// parties. It differs from sri-integrity, which asks for a hash on a remote tag and so accepts the load; this one asks for no load.
+// the HTML and CSS held in code strings (a Worker that returns a page). Own hosts are not third parties: "own_hosts": ["example.com"] in
+// docs/gel.json, with their subdomains (a house sets them for its repositories). It differs from sri-integrity, which asks for a hash on a remote tag and so accepts the load; this one asks for no load.
 //   link rel=stylesheet|preload|modulepreload|prefetch|preconnect|dns-prefetch href=<other host>, <script src=<other host>>,
 //   @import <other host>, and url(<other host>) of a font file or a font host.
 // A host a repo needs on purpose goes in docs/gel.json with a reason for each:
@@ -12,7 +12,7 @@
 // downloads the files, with their licences, and rewrites the links.
 export const name = "third-party-hosts";
 
-const OWN = /(^|\.)(flisk\.si|flisk\.sh|localhost)$/i;
+const isOwn = (host, own) => ["localhost", ...(Array.isArray(own) ? own : [])].some((o) => typeof o === "string" && o && (host === o.toLowerCase() || host.endsWith(`.${o.toLowerCase()}`)));
 const SKIP_DIR = /(^|\/)(node_modules|vendor|dist|dist-worker|build|\.wrangler|tests?|__tests__|fixtures?|bench|docs\/bench|out)\//;
 const PAGE = /\.(?:html?|css|[cm]?[jt]sx?)$/i;
 const HOST_RE = "(?:https?:)?\\/\\/([a-z0-9][a-z0-9.-]{0,251}\\.[a-z]{2,})";
@@ -25,8 +25,8 @@ const attr = (tag, a) => new RegExp(`\\b${a}\\s*=\\s*(?:"([^"]*)"|'([^']*)'|([^\
 
 const kindOf = (host, rel, tagName) => (tagName === "link" && /preconnect|dns-prefetch/i.test(rel ?? "") ? "connection hint" : FONT_HOSTS.test(host) ? "font" : tagName === "script" ? "script" : "style");
 
-/** Every load from another host in one file's text: [{ line, host, url, kind, tag }]. Bounded: each tag is read to 2000 characters. */
-export function refsOf(text) {
+/** Every load from another host in one file's text: [{ line, host, url, kind, tag }]. `own`: hosts that are ours. Bounded: each tag is read to 2000 characters. */
+export function refsOf(text, own = []) {
   const out = [];
   const lineOf = (i) => text.slice(0, i).split("\n").length;
   for (const m of text.matchAll(TAG)) {
@@ -46,7 +46,7 @@ export function refsOf(text) {
     if (FONT_HOSTS.test(host) || /\.(?:woff2?|ttf|otf|eot)(?:[?#]|$)/i.test(m[2])) { const url = m[0].replace(/^url\(\s*['"]?/i, ""); out.push({ line: lineOf(m.index), host, url, kind: "font", ...span(m, url) }); }
   }
   // an @import url(...) is also a url(...): one load, one entry
-  return out.filter((r) => !OWN.test(r.host) && !out.some((o) => o !== r && o.import && !r.import && o.end === r.end));
+  return out.filter((r) => !isOwn(r.host, own) && !out.some((o) => o !== r && o.import && !r.import && o.end === r.end));
 }
 
 /** The allow list of docs/gel.json: { entries: [{ host, reason }], bad: [host or index of an entry with no reason] }. */
@@ -63,9 +63,9 @@ export function allowOf(cfg) {
 }
 const allowed = (host, entries) => entries.some((e) => host === e.host || host.endsWith(`.${e.host}`));
 
-export function hitsFor(file, text, entries = []) {
+export function hitsFor(file, text, entries = [], own = []) {
   if (!PAGE.test(file) || SKIP_DIR.test(file) || /\.(?:test|spec)\.[a-z]+$/i.test(file)) return [];
-  return refsOf(text).filter((r) => !allowed(r.host, entries)).map((r) => ({
+  return refsOf(text, own).filter((r) => !allowed(r.host, entries)).map((r) => ({
     file, line: r.line,
     message: `third-party-hosts: this ${r.kind} comes from ${r.host}, which gets each visitor's address just to draw the page. Serve it from our own host (gel fix third-party-hosts), or allow it in docs/gel.json third_party_hosts.allow with a reason`,
   }));
@@ -77,7 +77,7 @@ export function run({ files, read, cfg = {} }) {
   for (const f of files) {
     if (!PAGE.test(f) || SKIP_DIR.test(f)) continue;
     const text = read(f);
-    if (text != null) findings.push(...hitsFor(f, text.slice(0, 1_000_000), entries));
+    if (text != null) findings.push(...hitsFor(f, text.slice(0, 1_000_000), entries, cfg.own_hosts));
   }
   return { pass: findings.length === 0, findings };
 }

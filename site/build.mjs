@@ -5,7 +5,7 @@ import { readFileSync, writeFileSync, mkdirSync } from "node:fs";
 import { dirname, join } from "node:path";
 import { fileURLToPath } from "node:url";
 import { GUARD_NAMES } from "../lib/guards.mjs";
-import { DEFAULT_BLOCK } from "../lib/config.mjs";
+import { MARKED_BLOCK } from "../lib/config.mjs";
 import { homePage } from "./home.mjs";
 import { scorePage } from "./score.mjs";
 
@@ -15,7 +15,7 @@ const read = (p) => JSON.parse(readFileSync(join(here, "..", p), "utf8"));
 /** Everything the home page says, from the files of this repository. */
 export const homeFacts = () => ({
   guardNames: GUARD_NAMES,
-  blocks: DEFAULT_BLOCK,
+  blocks: MARKED_BLOCK,
   bench: read("docs/bench/results.json"),
   first: read("docs/bench/results-v1.0.json"),
   triage: read("docs/bench/triage.json"),

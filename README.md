@@ -23,7 +23,7 @@ git clone https://github.com/flisk-sh/gel && cd gel
 node bin/gel.mjs run --root /path/to/your/repo
 ```
 
-It prints a table of the guards with findings and their level, one line that counts the rest (`58 passed, 23 do not apply`; `--all` lists them), then the first findings of each. A guard with nothing to look at, such as a Docker guard in a repository without a Dockerfile, does not apply and is never counted as a pass. Most guards are in `report` mode until you say otherwise. Seven block with no config: `secret-scan`, `conflict-markers`, `public-env-secrets`, `pinned-actions`, `workflow-permissions`, `legal-pages` and `shared-ci` (which only speaks in flisk-sh repos). Set one to `report` or `off` in `docs/gel.json` to opt out, or set `"mode": "report"` to keep everything advisory.
+It prints a table of the guards with findings and their level, one line that counts the rest (`58 passed, 23 do not apply`; `--all` lists them), then the first findings of each. A guard with nothing to look at, such as a Docker guard in a repository without a Dockerfile, does not apply and is never counted as a pass. Most guards are in `report` mode until you say otherwise. Five block with no config: `secret-scan`, `conflict-markers`, `public-env-secrets`, `pinned-actions` and `workflow-permissions`. Set one to `report` or `off` in `docs/gel.json` to opt out, or set `"mode": "report"` to keep everything advisory.
 
 Pin to a tag or a commit if you want a fixed version. `@v1` is a moving tag that follows `main`, so it picks up new guards without a change on your side.
 
@@ -103,6 +103,9 @@ Bench on 30 public repos (11,350 files) and 231 real pull requests:
 Planted defects are ones the bench inserted itself, so "caught" measures recall on known cases, not on the wild. Method, limits and what GEL misses: [docs/bench/README.md](docs/bench/README.md). Raw numbers: [docs/bench/results.json](docs/bench/results.json).
 
 ## What it catches
+
+**Core** is for everyone. A **house** is what one organisation wants on top of it: its own checks, levels and values. The only one so far is Flisk's, and it runs in the repositories of `flisk-sh`. In
+any other repository its checks are off, unless `docs/gel.json` names one under `"guards"` or takes the whole house with `"house": "flisk"` ([ADR 0082](docs/adr/0082-guards-are-split-into-core-and-house.md), [ADR 0087](docs/adr/0087-how-a-repository-gets-its-house.md)).
 
 <!-- gel:guards -->
 **Core**: 20 guards with 82 checks

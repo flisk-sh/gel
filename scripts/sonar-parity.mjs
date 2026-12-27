@@ -5,7 +5,7 @@
 //
 //   node scripts/sonar-parity.mjs [--issue]      needs GH_TOKEN that can read the repos' files
 import { execFileSync } from "node:child_process";
-import { readdirSync } from "node:fs";
+import { GUARD_NAMES, guardDir } from "../lib/guards.mjs";
 import { dirname, join } from "node:path";
 import { fileURLToPath, pathToFileURL } from "node:url";
 import { raise } from "../lib/stuck.mjs";
@@ -13,10 +13,10 @@ import { raise } from "../lib/stuck.mjs";
 const ORG = "flisk-sh";
 export const TITLE = "GEL misses these SonarCloud rules";
 
-export async function loadGuards(root) {
+export async function loadGuards() {
   const out = [];
-  for (const name of readdirSync(join(root, "guards"))) {
-    const m = await import(pathToFileURL(join(root, "guards", name, "index.mjs")).href);
+  for (const name of GUARD_NAMES) {
+    const m = await import(pathToFileURL(join(guardDir(name), "index.mjs")).href);
     if (m.hitsFor || m.run) out.push({ name, m });
   }
   return out;
@@ -87,7 +87,7 @@ export const contentsPath = (repo, path, rev) => `repos/${ORG}/${repo}/contents/
 
 async function main() {
   const gh = (args) => execFileSync(process.env.GH_BIN || "gh", args, { encoding: "utf8", maxBuffer: 1 << 28, stdio: ["ignore", "pipe", "pipe"] });
-  const guards = await loadGuards(dirname(dirname(fileURLToPath(import.meta.url))));
+  const guards = await loadGuards();
   const cache = new Map();
   const revs = new Map();
   const rows = [];

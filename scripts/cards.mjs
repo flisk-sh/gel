@@ -3,7 +3,7 @@
 //   node scripts/cards.mjs --write     without --write it only says which file is behind, and exits 1 when one is
 import { readFileSync, writeFileSync } from "node:fs";
 import { CARDS } from "../lib/guards.mjs";
-import { DEFAULT_BLOCK } from "../lib/config.mjs";
+import { MARKED_BLOCK } from "../lib/config.mjs";
 import { between, readmeList, rulesList } from "../lib/cards.mjs";
 import { homeFacts } from "../site/build.mjs";
 import { homePage } from "../site/home.mjs";
@@ -15,7 +15,7 @@ const cards = Object.values(CARDS);
 /** { path: text } of every file the cards write. */
 export const written = () => ({
   "README.md": between(read("README.md"), readmeList(cards)),
-  "docs/guards.md": between(read("docs/guards.md"), rulesList(cards, { blocks: DEFAULT_BLOCK })),
+  "docs/guards.md": between(read("docs/guards.md"), rulesList(cards, { blocks: MARKED_BLOCK })),
   "site/public/index.html": homePage(homeFacts()),
 });
 

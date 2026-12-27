@@ -193,7 +193,7 @@ export function run({ cfg = {}, files = [], read = () => null }) {
     const text = read(f) ?? "";
     if (!text.includes("<a")) continue;
     for (const l of loops(text, names))
-      findings.push({ file: f, line: l.line, message: `crawl-loop: this page links to its own search with words taken from the page (${l.why.length > 60 ? `${l.why.slice(0, 57)}...` : l.why}). A crawler follows such links from result to result without end, and every step runs the Worker (videos.flisk.si, 2026-12-23). Make it a form button (\`gel fix crawl-loop\`), or write \`${OPT_OUT} <reason>\` on the line above` });
+      findings.push({ file: f, line: l.line, message: `crawl-loop: this page links to its own search with words taken from the page (${l.why.length > 60 ? `${l.why.slice(0, 57)}...` : l.why}). A crawler follows such links from result to result without end, and every step runs the Worker. Make it a form button (\`gel fix crawl-loop\`), or write \`${OPT_OUT} <reason>\` on the line above` });
   }
   return { pass: findings.length === 0, findings };
 }

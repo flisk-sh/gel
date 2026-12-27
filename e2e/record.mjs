@@ -8,8 +8,8 @@
 import { readFileSync, writeFileSync } from "node:fs";
 import { join } from "node:path";
 import { toEntry } from "../lib/click-map.mjs";
-import { iceTables } from "../guards/ice-score/index.mjs";
-import { QUESTIONS } from "../guards/product-brief/index.mjs";
+import { iceTables } from "../house/flisk/ice-score/index.mjs";
+import { QUESTIONS } from "../house/flisk/product-brief/index.mjs";
 import { coverage } from "./coverage.mjs";
 
 const dir = import.meta.dirname;

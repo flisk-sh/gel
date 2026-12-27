@@ -10,7 +10,7 @@ const page = (body, head = `<style>${CSS}</style>`) => `<html><head>${head}</hea
 const GOOD = page('<h1>Run your AI</h1><p>Free key.</p><a class="b next-cta" data-next-cta href="#k">Get a free API key</a><a href="#x">Docs</a>');
 
 async function judge(files, cfg = {}) {
-  const m = await import("../guards/next-cta/index.mjs");
+  const m = await import("../house/flisk/next-cta/index.mjs");
   return m.run({ files: Object.keys(files), cfg, read: (f) => files[f] });
 }
 const msgs = (r) => r.findings.map((f) => f.message).join("\n");

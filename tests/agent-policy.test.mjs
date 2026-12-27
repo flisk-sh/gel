@@ -2,7 +2,7 @@
 import { test } from "node:test";
 import assert from "node:assert/strict";
 import { readFileSync } from "node:fs";
-import { hash, run } from "../guards/shared-files/index.mjs";
+import { hash, run } from "../house/flisk/shared-files/index.mjs";
 import { Ledger } from "../ledger/engine.mjs";
 import { pullState } from "../ledger/kinds.mjs";
 import { nodeStore } from "../ledger/node-store.mjs";

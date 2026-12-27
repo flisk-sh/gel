@@ -46,7 +46,8 @@ test("the guard finds fonts, styles and scripts from other hosts, in pages, css 
 
 test("own hosts, relative links, other rel values and test or vendor folders are not findings", () => {
   const f = { "index.html": '<link rel="stylesheet" href="/a.css"><script src="https://analytics.flisk.si/a.js"></script><link rel="canonical" href="https://example.com/"><link rel="alternate" href="https://other.dev/f">', "tests/x.html": PAGE, "vendor/y.html": PAGE };
-  assert.equal(run({ files: Object.keys(f), read: (x) => f[x] }).pass, true);
+  assert.equal(run({ files: Object.keys(f), read: (x) => f[x], cfg: { own_hosts: ["flisk.si"] } }).pass, true);
+  assert.equal(run({ files: Object.keys(f), read: (x) => f[x] }).findings.length, 1, "nobody's host is ours by itself");
 });
 
 test("an allowed host needs a reason: with one it passes, without one the entry is a finding", () => {
