@@ -3,7 +3,7 @@ import assert from "node:assert/strict";
 import { mkdtempSync, mkdirSync, writeFileSync, readFileSync, existsSync } from "node:fs";
 import { tmpdir } from "node:os";
 import { join } from "node:path";
-import { run, collectFacts, factsHash } from "../guards/privacy-page/index.mjs";
+import { run, collectFacts, factsHash } from "../house/flisk/privacy-page/index.mjs";
 import { render, fixPrivacyPage, keepWords } from "../lib/fix-privacy-page.mjs";
 import { walk } from "../lib/fs.mjs";
 import { run as surface } from "../guards/agent-surface/index.mjs";

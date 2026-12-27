@@ -4,7 +4,7 @@ import { fileURLToPath } from "node:url";
 import { caughtBy, loadGuards, report, sonarIssues } from "../scripts/sonar-parity.mjs";
 
 test("an alert is caught when a guard reports the file near the line", async () => {
-  const guards = await loadGuards(fileURLToPath(new URL("..", import.meta.url)));
+  const guards = await loadGuards();
   assert.ok(caughtBy(guards, "Dockerfile", 2, "FROM node\nRUN bun install\n").includes("docker-hardening"));
   assert.deepEqual(caughtBy(guards, "a.md", 1, "hello"), []);
 });

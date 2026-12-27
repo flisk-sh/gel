@@ -2,7 +2,7 @@
 import { test } from "node:test";
 import assert from "node:assert/strict";
 import { addChrome, openCsp, builtCsp, planChrome } from "../lib/site-chrome.mjs";
-import { missing } from "../guards/site-chrome/index.mjs";
+import { missing } from "../house/flisk/site-chrome/index.mjs";
 
 const bar = (q) => `<script src=${q}https://flisk.si/assets/bar.js${q} defer></script>`;
 const foot = (q) => `<script src=${q}https://flisk.si/assets/footer.js${q} defer></script>`;

@@ -1,7 +1,7 @@
 // The cookie section of the generated privacy page: which names are cookies, and which lifetime belongs to which (flisk-sh/ship#77 review).
 import { test } from "node:test";
 import assert from "node:assert/strict";
-import { collectFacts, factsHash } from "../guards/privacy-page/index.mjs";
+import { collectFacts, factsHash } from "../house/flisk/privacy-page/index.mjs";
 import { render } from "../lib/fix-privacy-page.mjs";
 
 const factsOf = (files) => collectFacts(["wrangler.toml", ...Object.keys(files)], (f) => files[f] ?? "");

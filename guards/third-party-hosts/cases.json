@@ -39,6 +39,12 @@
   "label": "good",
   "files": {
    "index.html": "<link rel=\"stylesheet\" href=\"/fonts/a.css\"><script src=\"https://analytics.flisk.si/a.js\"></script><link rel=\"canonical\" href=\"https://example.com/\">"
+  },
+  "cfg": {
+   "own_hosts": [
+    "flisk.si",
+    "flisk.sh"
+   ]
   }
  },
  {

@@ -1,7 +1,7 @@
 import { test } from "node:test";
 import assert from "node:assert/strict";
 import { heldBySharedCi } from "../lib/bump-pin.mjs";
-import { run } from "../guards/shared-ci/index.mjs";
+import { run } from "../house/flisk/shared-ci/index.mjs";
 
 const finding = [{ file: ".github/workflows/release.yml", line: 20, message: "shared-ci: job release publishes without the shared gate" }];
 

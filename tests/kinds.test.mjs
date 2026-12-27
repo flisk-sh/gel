@@ -6,7 +6,7 @@ import { mkdirSync, mkdtempSync, readFileSync, writeFileSync } from "node:fs";
 import { tmpdir } from "node:os";
 import { dirname, join } from "node:path";
 import { fileURLToPath } from "node:url";
-import { GUARD_NAMES, cardOf } from "../lib/guards.mjs";
+import { GUARD_NAMES, cardOf, guardDir } from "../lib/guards.mjs";
 import { KINDS, appliesTo, kindsOf } from "../lib/kinds.mjs";
 import { CONFIG_KEYS } from "../lib/config.mjs";
 import { caseDiff } from "../lib/diff.mjs";
@@ -30,7 +30,7 @@ test("every guard has a card with its own name, known kinds and known settings",
 // A kind that misses the guard's own bad cases would call a repository "does not apply" that the guard has work in.
 test("a guard applies to its own bad cases", () => {
   for (const n of GUARD_NAMES) {
-    const bad = JSON.parse(readFileSync(new URL(`../guards/${n}/cases.json`, import.meta.url), "utf8")).filter((c) => c.label === "bad");
+    const bad = JSON.parse(readFileSync(join(guardDir(n), "cases.json"), "utf8")).filter((c) => c.label === "bad");
     const seen = bad.filter((c) => appliesTo(cardOf(n), look(c.files ?? {}, { ctx: c.ctx, ...caseDiff(c.base, c.files) }), c.cfg ?? {}));
     assert.ok(seen.length * 2 >= bad.length, `${n} applies to ${seen.length} of its ${bad.length} bad cases: ${bad.filter((c) => !seen.includes(c)).map((c) => c.name).join("; ")}`);
   }

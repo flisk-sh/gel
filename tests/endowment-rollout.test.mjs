@@ -6,11 +6,11 @@ import { tmpdir } from "node:os";
 import { join } from "node:path";
 import { fileURLToPath } from "node:url";
 import { addConfig, callerProblem, callerWorkflow, engineRefs, planPilot, readPilots, CALLER, CONFIG, GEL_CI } from "../lib/endowment-rollout.mjs";
-import { run as endowment } from "../guards/endowment/index.mjs";
+import { run as endowment } from "../house/flisk/endowment/index.mjs";
 import { run as permissions } from "../guards/workflow-permissions/index.mjs";
 import { run as timeouts } from "../guards/workflow-timeouts/index.mjs";
 import { run as pinned } from "../guards/pinned-actions/index.mjs";
-import { run as sharedCi } from "../guards/shared-ci/index.mjs";
+import { run as sharedCi } from "../house/flisk/shared-ci/index.mjs";
 
 const at = (p) => fileURLToPath(new URL(`../${p}`, import.meta.url));
 const text = (p) => readFileSync(at(p), "utf8");

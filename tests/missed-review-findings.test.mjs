@@ -2,7 +2,7 @@
 import { test } from "node:test";
 import assert from "node:assert/strict";
 import { run as agentSurface } from "../guards/agent-surface/index.mjs";
-import { run as statusDeclared } from "../guards/status-declared/index.mjs";
+import { run as statusDeclared } from "../house/flisk/status-declared/index.mjs";
 import { rejectedFix } from "../lib/fix-alerts.mjs";
 
 const over = (guard, cfg) => (files) => guard({ cfg, files: Object.keys(files), read: (f) => files[f] ?? null });

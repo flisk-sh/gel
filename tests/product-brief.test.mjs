@@ -8,7 +8,7 @@ import { join } from "node:path";
 import { spawnSync } from "node:child_process";
 import { loadConfig } from "../lib/config.mjs";
 import { loadGuard } from "../lib/guards.mjs";
-import { QUESTIONS, met } from "../guards/product-brief/index.mjs";
+import { QUESTIONS, met } from "../house/flisk/product-brief/index.mjs";
 
 const gel = join(import.meta.dirname, "..", "bin", "gel.mjs");
 const today = new Date().toISOString().slice(0, 10);
@@ -27,7 +27,7 @@ function repo(cfg, numbers) {
 const gelRun = (args) => spawnSync(process.execPath, [gel, ...args], { encoding: "utf8" });
 
 test("the guard file has no node import, so it can run in a browser", () => {
-  const src = readFileSync(new URL("../guards/product-brief/index.mjs", import.meta.url), "utf8");
+  const src = readFileSync(new URL("../house/flisk/product-brief/index.mjs", import.meta.url), "utf8");
   assert.doesNotMatch(src, /^\s*import\b/m);
 });
 

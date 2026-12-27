@@ -1,13 +1,13 @@
 // GEL settings from CI inputs (GEL_MODE, GEL_BLOCK, GEL_REPORT, GEL_OFF, GEL_CONFIG).
 import assert from "node:assert/strict";
 import { spawnSync } from "node:child_process";
-import { mkdtempSync, mkdirSync, readFileSync, readdirSync, writeFileSync } from "node:fs";
+import { mkdtempSync, mkdirSync, readFileSync, writeFileSync } from "node:fs";
 import { tmpdir } from "node:os";
-import { join } from "node:path";
+import { join, relative } from "node:path";
 import { test } from "node:test";
 import { fileURLToPath } from "node:url";
 import { loadConfig, inputsReport, CONFIG_KEYS, INPUT_ENV } from "../lib/config.mjs";
-import { GUARD_NAMES } from "../lib/guards.mjs";
+import { GUARD_NAMES, guardDir } from "../lib/guards.mjs";
 import { sh } from "../lib/verify.mjs";
 
 const at = (p) => fileURLToPath(new URL(`../${p}`, import.meta.url));
@@ -35,7 +35,7 @@ test("config merges objects and replaces arrays and scalars", () => {
 });
 
 test("mode overrides the file and the config input", () => {
-  const cfg = loadConfig(repo({ mode: "report" }), { GEL_MODE: "block", GEL_CONFIG: '{"mode":"report"}' });
+  const cfg = loadConfig(repo({ mode: "report", house: "flisk" }), { GEL_MODE: "block", GEL_CONFIG: '{"mode":"report"}' });
   assert.equal(cfg.mode, "block");
   for (const g of GUARD_NAMES) assert.equal(cfg.guards[g], "block", g);
 });
@@ -101,7 +101,7 @@ test("the project's own commands do not inherit the inputs", () => {
 });
 
 test("CONFIG_KEYS has every key a guard or command reads", () => {
-  const sources = ["bin/gel.mjs", "lib/queue.mjs", "lib/lane.mjs", "lib/verify.mjs", "lib/grades.mjs", ...readdirSync(at("guards")).map((g) => `guards/${g}/index.mjs`)];
+  const sources = ["bin/gel.mjs", "lib/queue.mjs", "lib/lane.mjs", "lib/verify.mjs", "lib/grades.mjs", ...GUARD_NAMES.map((g) => relative(at("."), join(guardDir(g), "index.mjs")))];
   const read = new Set(sources.flatMap((f) => [...readFileSync(at(f), "utf8").matchAll(/\bcfg\??\.(?:\[")?([a-z][A-Za-z0-9_]*)/g)].map((m) => m[1])));
   for (const key of ["noConfigFile", "inputs", "json"]) read.delete(key);
   assert.deepEqual([...read].filter((k) => !CONFIG_KEYS.includes(k)), []);

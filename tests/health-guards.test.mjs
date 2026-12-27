@@ -3,12 +3,14 @@
 import assert from "node:assert/strict";
 import { readFileSync } from "node:fs";
 import { test } from "node:test";
+import { join } from "node:path";
+import { guardDir } from "../lib/guards.mjs";
 
 const GUARDS = ["repo-health", "status-declared", "dependabot-config", "gitattributes-eol"];
 
 for (const g of GUARDS) {
   test(`${g} imports nothing from node`, () => {
-    const src = readFileSync(new URL(`../guards/${g}/index.mjs`, import.meta.url), "utf8");
+    const src = readFileSync(join(guardDir(g), "index.mjs"), "utf8");
     assert.doesNotMatch(src, /\bfrom\s+["']node:/);
     assert.doesNotMatch(src, /\brequire\(/);
   });
@@ -21,7 +23,7 @@ test("repo-health passes a repo with every file and a real README line", async (
 });
 
 test("status-declared skips the age check without ctx.lastCommitAt", async () => {
-  const m = await import("../guards/status-declared/index.mjs");
+  const m = await import("../house/flisk/status-declared/index.mjs");
   assert.equal(m.run({ cfg: { status: "active", owner: "@a/b" }, ctx: {} }).pass, true);
   assert.equal(m.run({ cfg: { status: "active", owner: "@a/b" } }).pass, true);
 });
@@ -34,7 +36,7 @@ test("dependabot-config skips an unreadable dependabot file instead of guessing"
 
 for (const g of ["tests-with-change", "adr-required"]) {
   test(`${g} imports nothing from node and passes without a base`, async () => {
-    const src = readFileSync(new URL(`../guards/${g}/index.mjs`, import.meta.url), "utf8");
+    const src = readFileSync(join(guardDir(g), "index.mjs"), "utf8");
     assert.doesNotMatch(src, /\bfrom\s+["']node:/);
     const m = await import(`../guards/${g}/index.mjs`);
     assert.equal(m.run({ changes: null, cfg: { adr_required: { paths: ["**"] } }, read: () => null }).pass, true);

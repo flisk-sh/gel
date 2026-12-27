@@ -78,7 +78,7 @@ test("skipped from a measure that failed is still a failure", () => {
   assert.equal(gelRun(["north-star", "--root", d, "--measure"]).status, 2);
 });
 
-import { checkCandidate } from "../guards/north-star/index.mjs";
+import { checkCandidate } from "../house/flisk/north-star/index.mjs";
 const collect = (c, now = "2026-11-17T00:00:00Z", files = [], read = () => null) => {
   const out = [];
   checkCandidate(c, { files, read, now: Date.parse(now), at: (m) => out.push(m) });
@@ -108,7 +108,7 @@ test("a measured candidate must say whether its number is a proxy", () => {
 });
 
 test("the guard still holds the primary north star: a bad candidate does not hide a missing result", async () => {
-  const { run } = await import("../guards/north-star/index.mjs");
+  const { run } = await import("../house/flisk/north-star/index.mjs");
   const r = run({ cfg: { north_star_candidate: okCandidate }, files: [], read: () => null, ctx: { now: "2026-11-17T00:00:00Z" } });
   assert.equal(r.pass, false);
   assert.ok(r.findings.some((f) => /no "north_star"/.test(f.message)));

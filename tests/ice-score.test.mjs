@@ -5,14 +5,14 @@ import { mkdtempSync, readFileSync, writeFileSync } from "node:fs";
 import { tmpdir } from "node:os";
 import { join } from "node:path";
 import { spawnSync } from "node:child_process";
-import { iceTables, run } from "../guards/ice-score/index.mjs";
+import { iceTables, run } from "../house/flisk/ice-score/index.mjs";
 
 const gel = join(import.meta.dirname, "..", "bin", "gel.mjs");
 const TABLE = (rows) => `# Plan\n\nICE below.\n\n| Item | I | C | E | ICE | Phase |\n| --- | --- | --- | --- | --- | --- |\n${rows.join("\n")}\n`;
 const judge = (text, cfg = {}) => run({ cfg, files: ["ROADMAP.md"], read: () => text });
 
 test("the guard file has no node import, so it can run in a browser", () => {
-  const src = readFileSync(new URL("../guards/ice-score/index.mjs", import.meta.url), "utf8");
+  const src = readFileSync(new URL("../house/flisk/ice-score/index.mjs", import.meta.url), "utf8");
   assert.doesNotMatch(src, /^\s*import\b/m);
 });
 
@@ -53,7 +53,7 @@ test("confidence of 7 or more needs evidence; a link or an Evidence cell is enou
 test("gel run reports the table of a real file with its line", () => {
   const d = mkdtempSync(join(tmpdir(), "ice-"));
   writeFileSync(join(d, "ROADMAP.md"), TABLE(["| Idea | 8 | 6 | 7 | 300 | P0 |"]));
-  const res = spawnSync(process.execPath, [gel, "run", "--root", d], { encoding: "utf8" });
+  const res = spawnSync(process.execPath, [gel, "run", "--root", d], { encoding: "utf8", env: { ...process.env, GITHUB_REPOSITORY: "flisk-sh/plans" } });
   assert.match(res.stdout, /\| ice-score \| report \| 1 finding\(s\) \|/, res.stdout);
   assert.match(res.stdout, /ROADMAP\.md:7 ICE "Idea"/);
 });
