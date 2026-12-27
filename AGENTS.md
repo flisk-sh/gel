@@ -280,7 +280,7 @@ Flisk Analytics finds what goes wrong for visitors of our sites. The hourly `Red
 - **How it fixes each kind is in [docs/visitor-issues.md](docs/visitor-issues.md).** The task reads that file in every run. To teach it something, change the file; do not change the task.
 - A new kind of issue in analytics needs a row in `ENOUGH` and a section in that file. A test fails without them.
 - The same run notices when analytics answers but stores nothing: `nothing_stored`, the first entry of that file, after 10 to 18 hours without a visit, click or event on any of our sites, depending on how quiet the week was ([ADR 0070](docs/adr/0070-gel-notices-when-analytics-stores-nothing.md)). The rule is `silentHours` in `lib/visitor-issues.mjs`.
-- When there was nothing to change, the task writes `<id>.json` to the `visitor-looks` branch, and the issue rests until a visitor meets it again.
+- When there was nothing to change, the task writes `<id>.json` to the `visitor-looks` branch, and the issue rests until a visitor meets it again. A page that was only opened often (`page_again`, `looked_for_help`) rests for 14 days ([ADR 0078](docs/adr/0078-gel-looks-at-a-page-that-one-visitor-opened-again-and-again.md)).
 
 ## Do not read Traces errors by hand
 

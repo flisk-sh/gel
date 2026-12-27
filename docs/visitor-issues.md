@@ -2,18 +2,21 @@
 
 The cloud task "Flisk: fix red default branches" reads this file in every run ([ADR 0064](adr/0064-gel-fixes-what-visitors-run-into.md)). An entry of `visitor-issues.json` has
 `repo`, `site`, `code` (the kind), `what` (the button's event name), `path` (the page; `*` stands for a part that is hidden), `people`, `times`, `last` and `status`.
+Without `people` and `times` it is older than a week or a page of one visit, and `last` is only the day.
 
 ## For every issue
 
 1. **Find the button.** Search the repository for the event name in `data-cta`, `data-flisk-event` and `flisk('...')`. The page can come from a template that many pages share, so
    look at which pages get it. A menu, header or footer that the repository does not have comes from the shared bar in flisk-sh/flisk.si.
-2. **See it on the live site first.** Fetch the page and read the button as a visitor gets it: where it goes, what its script does. Load a page once; do not crawl
-   the site, because every request counts against the account's daily limit.
-3. **If it works there, change nothing.** It was fixed since, or it never was a fault. Write that down (last section).
-4. **Fix the cause, small.** Do what the button says. Keep its text, look, place and event name, so that analytics can see whether it helped.
+2. **An entry can be 30 days old.** Read what merged in the repository after `last`. A page or button that was changed since is often repaired already.
+   Then see on the live site that it works, and write that down.
+3. **See it on the live site first.** Fetch the page and read the button as a visitor gets it: where it goes, what its script does. Load a page once; do not crawl
+   the site, because every request counts against the account's daily limit. If the site answers with a browser check, do not work around it: read the code that makes the page, and its tests.
+4. **If it works there, change nothing.** It was fixed since, or it never was a fault. Write that down (last section).
+5. **Fix the cause, small.** Do what the button says. Keep its text, look, place and event name, so that analytics can see whether it helped.
    Do not redesign a page, change a price, a promise or a legal text, or take a button away. If only that would help, the verdict is `needs-owner`.
-5. **Add a test that fails without the fix**, in the repository's own style, on what the visitor gets: the built page or the answer of the Worker.
-6. If the entry has `again`, that pull request did not help. Read it first and look for another cause.
+6. **Add a test that fails without the fix**, in the repository's own style, on what the visitor gets: the built page or the answer of the Worker.
+7. If the entry has `again`, that pull request did not help. Read it first and look for another cause.
 
 ## The kinds
 
@@ -49,10 +52,12 @@ Three presses or more within two minutes on one page.
 
 ### page_again
 
-Three people or more opened one page four times or more within 15 minutes.
+Three visits or more opened one page four times or more within 15 minutes, or one visit opened it 7 times or more. The second kind has no numbers in the list. After a look the page rests for
+14 days. From one visit it is only a hint: with nothing to name, the verdict is `unclear`, and that is a good answer.
 
 - Read the page as somebody who has to do what it is about. What do they need next, and is it there, near the top, as a link or a command to copy?
 - One address for many things, such as `/watch?src=...`: analytics does not see the part after `?`, so five films look like one page. Put it in the path.
+- The page had one address for many things at the time of `last`, and has several now: verdict `works`. Seen on `/watch` of videos.flisk.si, December 22, 2026.
 - A list or a search result that people come back to is no fault: verdict `works`.
 - Change something only when you can name what is missing. Add the missing link or command. Otherwise the verdict is `unclear`.
 
@@ -85,7 +90,7 @@ Write `<id>.json` to the branch `visitor-looks` of flisk-sh/gel: `{"at":"<UTC ti
 - `needs-owner`: the cause is clear and the fix is a choice for the owner
 - `unclear`: looked, and found no cause
 
-The issue then rests until a visitor meets it again (`nothing_stored`: for 6 hours). Say the reason in the last lines of the run, not in the file: analytics shows only these words.
+The issue then rests until a visitor meets it again (`nothing_stored`: for 6 hours; `page_again` and `looked_for_help`: for 14 days). Say the reason in the last lines of the run, not in the file: analytics shows only these words.
 
 ## What we learned
 
