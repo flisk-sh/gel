@@ -244,6 +244,13 @@ The `Site watch` workflow (`.github/workflows/site-watch.yml`, `scripts/site-wat
 gh workflow run "Site watch" -R flisk-sh/gel -f dry_run=true   # report only
 ```
 
+## A new site: the fixer has to be allowed to open it
+
+The cloud fixer opens only the hosts in the network setting of its environment on claude.ai, which only the owner changes. `lib/fixer-sites.mjs` holds a copy (`REACH`) and the sites left out, each with its reason (`LEFT_OUT`). The `Site watch` compares every live site with both and raises "GEL loop: the fixer cannot open a live site" ([ADR 0077](docs/adr/0077-every-live-site-is-one-the-fixer-may-open-or-has-a-reason.md)).
+
+- Never add a host to `REACH` before the owner allowed it there. It opens nothing and hides the gap.
+- Whoever changes the setting changes the list with it.
+
 ## Do not write or repair a site's sitemap by hand
 
 The `Site watch` also reads the live sitemap of every site (`lib/sitemap.mjs`, [ADR 0066](docs/adr/0066-gel-checks-every-live-sitemap-and-writes-the-missing-ones.md)). It finds addresses of other hosts (except on flisk.si and flisk.sh), files, doubles and dead or `noindex` pages; those go on the same fix list. A site with no sitemap gets one from the `sitemap` producer of `Batch org changes` (`lib/batch/sitemap.mjs`): the pages its front page links to that answer 200 and may be indexed, a `Sitemap:` line in robots.txt, and a test.

@@ -21,6 +21,7 @@ jobs:
   watch:
     permissions:
       contents: write # the site-watch branch
+      issues: write # the alarm for a site the fixer may not open
     runs-on: ubuntu-latest
     timeout-minutes: 20
     steps:
@@ -33,8 +34,18 @@ jobs:
           GEL_PAUSE: ${{ vars.GEL_PAUSE }}
         run: |
           gh api "repos/${{ github.repository }}/contents/site-watch.json?ref=site-watch" -H "Accept: application/vnd.github.raw" > previous.json 2>/dev/null || true
-          node scripts/site-watch.mjs --previous previous.json --sites flisk-sites.json > site-watch.json
+          node scripts/site-watch.mjs --previous previous.json --sites flisk-sites.json --hosts live-hosts.json > site-watch.json
           { echo '```json'; cat site-watch.json; echo '```'; } >> "$GITHUB_STEP_SUMMARY"
+      # Not red on purpose: a red main would send the fixer to repair a list that only the owner can change (docs/adr/0077)
+      - name: Raise the alarm when the cloud fixer may not open a live site
+        if: always()
+        env:
+          GH_TOKEN: ${{ github.token }}
+          GEL_PAUSE: ${{ vars.GEL_PAUSE }}
+          ISSUE: ${{ !inputs.dry_run && '--issue' || '' }}
+        run: |
+          [ -s live-hosts.json ] || exit 0 # paused, or the sites could not all be read
+          node scripts/fixer-sites.mjs live-hosts.json $ISSUE
       - name: Publish on the site-watch branch
         if: ${{ !inputs.dry_run }}
         env:
