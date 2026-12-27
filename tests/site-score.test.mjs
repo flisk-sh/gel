@@ -12,7 +12,8 @@ const rule = (fixer, merged, firstTry, turnedDown = 0, reverted = 0) => ({ fixer
 test("the committed page is the one these numbers give, and the front page and the sitemap lead to it", () => {
   assert.equal(site("public/score/index.html"), scorePage(report));
   assert.ok(site("public/index.html").includes('href="/score/"'));
-  assert.ok(site("public/sitemap.xml").includes("https://gel.flisk.si/score/"));
+  const pages = [...site("public/sitemap.xml").matchAll(/<loc>([^<]+)<\/loc>/g)].map((m) => new URL(m[1]).pathname);
+  assert.deepEqual(pages, ["/", "/score/"]);
 });
 
 test("no rule is left out, and the page says whose repositories these are", () => {
