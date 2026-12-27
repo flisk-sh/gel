@@ -1,5 +1,5 @@
 {
-  "at": "2026-12-27T01:35:48.554Z",
+  "at": "2026-12-27T02:27:12.880Z",
   "red": [
     {
       "repo": "flisk-sh/flisk-saas-starter",
@@ -194,25 +194,7 @@
       ]
     }
   ],
-  "waiting": [
-    {
-      "repo": "flisk-sh/gel",
-      "branch": "main",
-      "private": false,
-      "failing": [
-        "tell",
-        "deploy / Deploy"
-      ]
-    },
-    {
-      "repo": "flisk-sh/badges",
-      "branch": "main",
-      "private": false,
-      "failing": [
-        "build"
-      ]
-    }
-  ],
+  "waiting": [],
   "blocked": [],
   "sonar": [],
   "history": {
@@ -660,7 +642,9 @@
       "since": "2026-12-26T22:30:58.285Z",
       "failing": [
         "build"
-      ]
+      ],
+      "fixedAt": "2026-12-27T02:27:12.880Z",
+      "pr": "https://github.com/flisk-sh/badges/pull/62"
     },
     "flisk-sh/ads": {
       "since": "2026-12-25T01:22:38.539Z",
