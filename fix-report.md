@@ -1,6 +1,6 @@
 # What GEL's fixers did
 
-Pull requests of the last 30 days. Written 2026-12-27T07:52:05.851Z by `scripts/fix-report.mjs`.
+Pull requests of the last 30 days. Written 2026-12-27T08:32:56.053Z by `scripts/fix-report.mjs`.
 
 **574 of 589 fixes merged (97%), 13 closed without merging, 2 open, 0 reverted.**
 
@@ -15,12 +15,13 @@ Pull requests of the last 30 days. Written 2026-12-27T07:52:05.851Z by `scripts/
 | `sonar-patterns` | 101 | - | 19 | 46 | 46 | 98% | 0 | 0 | 0 | 0 |
 | `curl-https-only` | 40 | - | 13 | 21 | 21 | 95% | 0 | 0 | 0 | 0 |
 | `third-party-hosts` | 38 | - | 8 | 0 | 0 | - | 0 | 0 | 0 | 0 |
-| `frozen-install` | 29 | - | 11 | 7 | 4 | 43% | 3 | 0 | 0 | 0 |
+| `frozen-install` | 22 | - | 9 | 7 | 4 | 43% | 3 | 0 | 0 | 0 |
 | `dependabot-config` | 10 | - | 3 | 69 | 69 | 100% | 0 | 0 | 0 | 0 |
 | `shell-install-scripts` | 7 | - | 1 | 21 | 21 | 100% | 0 | 0 | 0 | 0 |
-| `file-url-path` | 4 | - | 2 | 12 | 10 | 64% | 1 | 1 | 0 | 0 |
+| `file-url-path` | 6 | - | 3 | 12 | 10 | 64% | 1 | 1 | 0 | 0 |
 | `install-ignore-scripts` | 1 | - | 1 | 40 | 39 | 90% | 1 | 0 | 0 | 0 |
 | `privacy-page` | 1 | - | 1 | 87 | 82 | 92% | 4 | 1 | 0 | 0 |
+| `security-txt-expiry` | 1 | - | 1 | 0 | 0 | - | 0 | 0 | 0 | 0 |
 | `wrangler-observability` | 1 | - | 1 | 31 | 30 | 97% | 1 | 0 | 0 | 0 |
 | `crawl-loop` | 0 | - | 0 | 1 | 0 | 0% | 1 | 0 | 0 | 0 |
 | `crawl-trap` | 0 | - | 0 | 3 | 3 | 67% | 0 | 0 | 0 | 0 |
@@ -28,7 +29,6 @@ Pull requests of the last 30 days. Written 2026-12-27T07:52:05.851Z by `scripts/
 | `path-outside` | 0 | - | 0 | 3 | 3 | 67% | 0 | 0 | 0 | 0 |
 | `pinned-actions` | 0 | - | 0 | 37 | 37 | 92% | 0 | 0 | 0 | 0 |
 | `redundant-npm-install` | 0 | - | 0 | 2 | 2 | 50% | 0 | 0 | 0 | 0 |
-| `security-txt-expiry` | 0 | - | 0 | 0 | 0 | - | 0 | 0 | 0 | 0 |
 | `shared-files` | 0 | - | 0 | 0 | 0 | - | 0 | 0 | 0 | 0 |
 | `stale-lockfile` | 0 | - | 0 | 0 | 0 | - | 0 | 0 | 0 | 0 |
 | `vite-client-types` | 0 | - | 0 | 3 | 3 | 100% | 0 | 0 | 0 | 0 |
