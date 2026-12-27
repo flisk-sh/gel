@@ -1,6 +1,6 @@
 {
   "name": "flisk",
   "owners": ["flisk-sh"],
-  "block": ["legal-pages", "shared-ci", "site-chrome"],
+  "block": ["legal-pages", "pinned-actions", "shared-ci", "site-chrome"],
   "settings": { "own_hosts": ["flisk.si", "flisk.sh"] }
 }

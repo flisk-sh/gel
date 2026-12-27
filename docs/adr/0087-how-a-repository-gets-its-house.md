@@ -14,6 +14,8 @@ repository, such as `ice-score` and `north-star`, so a stranger may have set one
 - The house is `"house"` in `docs/gel.json`, else the one whose owners include the owner of the repository. `"none"` takes none. An unknown name stops the run.
 - **A house check that a repository names, runs there too**, in `"guards"`, `"enforce"` or a CI input. So nobody loses a guard they set up, and a stranger may borrow one of ours.
 - `legal-pages` blocks by default only in the Flisk house, as ADR 0082 chose. In a repository of a stranger with no settings it reports.
+- `pinned-actions` blocks by default only in the Flisk house too. The owner chose this on 2026-12-27: of 16 public repositories outside Flisk 11 were stopped on their first day, 9 of them by an action used by tag, and 8
+  are without it. A repository turns it back with `"enforce": ["pinned-actions"]`, the `block` input, or `"block"` in the `config` input. ADR 0082 keeps blocking by default for a leaked key, an open token or a broken file.
 - The own hosts of `third-party-hosts` are now `"own_hosts"`, and a copy of a file is known by the owner of the repository instead of by `flisk-sh`.
 - In `flisk-sh` every level stays as it was. A test compares them.
 

@@ -55,6 +55,7 @@ test("a stranger gets Core, and none of our values", () => {
   assert.equal(cfg.house, null);
   for (const g of house) assert.equal(cfg.guards[g], "off", g);
   assert.equal(cfg.guards["legal-pages"], "report");
+  assert.equal(cfg.guards["pinned-actions"], "report");
   assert.equal(cfg.guards["secret-scan"], "block");
   assert.equal(cfg.own_hosts, undefined);
   assert.equal(loadConfig(repo({ mode: "block" }), THEIRS).guards["shared-ci"], "off");
@@ -68,6 +69,11 @@ test("a stranger can borrow one check by its name, or take the house", () => {
   const all = loadConfig(repo({ house: "flisk" }), THEIRS);
   assert.equal(all.guards["shared-ci"], "block");
   assert.deepEqual(all.own_hosts, ["flisk.si", "flisk.sh"]);
+});
+
+test("a stranger turns a house's default block back on with one line", () => {
+  assert.equal(loadConfig(repo({ enforce: ["pinned-actions"] }), THEIRS).guards["pinned-actions"], "block");
+  assert.equal(loadConfig(repo(), { ...THEIRS, GEL_CONFIG: '{"guards":{"pinned-actions":"block"}}' }).guards["pinned-actions"], "block");
 });
 
 test("the repository's own settings win over the values of the house, and a house can be refused", () => {

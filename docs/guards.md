@@ -33,7 +33,7 @@ The files that run with your token. Core.
 
 | Check | Fails when | For | |
 | --- | --- | --- | --- |
-| `pinned-actions` | a workflow uses another org's action by tag or branch instead of a commit SHA | workflows | blocks by default, `gel fix pinned-actions` |
+| `pinned-actions` | a workflow uses another org's action by tag or branch instead of a commit SHA | workflows | `gel fix pinned-actions` |
 | `workflow-permissions` | a workflow job has no `permissions` (and no top-level one), uses `write-all`, or checks out the fork's code under `pull_request_target` | workflows | blocks by default |
 | `workflow-timeouts` | a workflow job that runs steps has no `timeout-minutes`, so a hang runs for GitHub's 360-minute default. A job that only calls a reusable workflow (`uses:`) is skipped: the timeout lives in the callee | workflows | `gel fix workflow-timeouts` |
 | `curl-https-only` | mirrors SonarCloud **S6506**. A `curl` in a workflow, a shell script or a Dockerfile has no `--proto '=https'` (a flag on a `\` continuation line counts). Only a curl that runs counts, not a package name (`apt-get install curl`), `which curl` or an echo message. Skipped: comments, heredoc bodies, `curl --version`, and a curl whose every target is localhost, `*.localhost`, 127.0.0.1, `[::1]` or 0.0.0.0, with or without `http://`. A variable target counts as local only with `--resolve ...:127.0.0.1` or a `Host:` header that names a local host. Freeze existing hits as `"curl_https_only": {"baseline": {"scripts/x.sh": 1}}` | workflows, shell, docker | `gel fix curl-https-only` |
