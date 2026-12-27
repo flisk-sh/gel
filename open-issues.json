@@ -1,5 +1,5 @@
 {
-  "at": "2026-12-27T09:59:05.634Z",
+  "at": "2026-12-27T12:56:48.021Z",
   "repos": [
     {
       "repo": "flisk-sh/chat",
@@ -1441,7 +1441,7 @@
     {
       "repo": "flisk-sh/code",
       "branch": "main",
-      "open": 40,
+      "open": 39,
       "taken": 0,
       "hunts": [],
       "queue": [
@@ -1532,19 +1532,6 @@
         {
           "number": 677,
           "title": "web_fetch: common HTML entities such as &rarr;, &deg; and &eacute; stay undecoded",
-          "labels": [
-            "bug",
-            "good first issue",
-            "help wanted",
-            "difficulty: easy"
-          ],
-          "priority": 5,
-          "author": "odykyi",
-          "created": "2026-12-26"
-        },
-        {
-          "number": 678,
-          "title": "web_fetch: image alt text is dropped, and <summary> is glued to the next text",
           "labels": [
             "bug",
             "good first issue",
@@ -1914,7 +1901,7 @@
     {
       "repo": "flisk-sh/gel",
       "branch": "main",
-      "open": 10,
+      "open": 9,
       "taken": 0,
       "hunts": [],
       "queue": [
@@ -2051,14 +2038,6 @@
           "priority": 5,
           "author": "github-actions[bot]",
           "created": "2026-12-20"
-        },
-        {
-          "number": 733,
-          "title": "GEL autofix stuck: file-url-path in flisk-sh/ship",
-          "labels": [],
-          "priority": 5,
-          "author": "github-actions[bot]",
-          "created": "2026-12-26"
         }
       ]
     },
