@@ -2,7 +2,7 @@
 import { test } from "node:test";
 import assert from "node:assert/strict";
 import producer, { SOURCE, kitChanges, portalsIn } from "../lib/batch/portal-kit.mjs";
-import { planRepo } from "../lib/batch/plan.mjs";
+import { comparedPaths, finalFiles, planRepo, sameFiles } from "../lib/batch/plan.mjs";
 
 const SHARED = "// gel:shared flisk-session/flisk-session.js 1234\n";
 const KIT = { "kit/KIT": "new\n", "kit/Portal.tsx": "portal 2", "kit/show.css": "a{}", "kit/server/flisk-session.js": `${SHARED}template` };
@@ -71,4 +71,11 @@ test("the batch writes the deletion too", async () => {
   assert.deepEqual(failed, []);
   assert.equal(planned[0].files.find((f) => f.path === "kit/Old.tsx").content, null);
   assert.deepEqual(kitChanges(new Map([["kit/a", "1"]]), new Map([["kit/a", "1"], ["src/b", "2"]]), ""), { write: [], remove: [] });
+});
+
+test("a kit file that was renamed does not make each run push the same branch again", () => {
+  const out = plan("flisk-sh/business", portal());
+  const final = finalFiles([{ files: out.files }]);
+  const onBranch = comparedPaths([{ filename: "kit/KIT", status: "modified" }, { filename: "kit/Portal.tsx", status: "modified" }, { filename: "kit/show.css", previous_filename: "kit/Old.tsx", status: "renamed" }]);
+  assert.equal(sameFiles(final, onBranch, (p) => final.get(p) ?? null), true);
 });

@@ -15,7 +15,7 @@ import { changesRequested } from "../lib/reviews.mjs";
 import { parseMax } from "../lib/bump-pin.mjs";
 import { orgGh, makeSettle, heldByHand } from "../lib/org-pr.mjs";
 import { PRODUCERS } from "../lib/batch/index.mjs";
-import { titlesRe, madeBy, pickProducers, urgentFirst, inTurn, planRepo, finalFiles, sameFiles, prTitle, prBody, readMarks, redChecks, suspects, noteRed, OUT_AFTER } from "../lib/batch/plan.mjs";
+import { titlesRe, madeBy, pickProducers, urgentFirst, inTurn, planRepo, finalFiles, sameFiles, comparedPaths, prTitle, prBody, readMarks, redChecks, suspects, noteRed, OUT_AFTER } from "../lib/batch/plan.mjs";
 import { BUMP_BRANCH, newest } from "../lib/merge-green.mjs";
 import { askAgain } from "../lib/stale-pr.mjs";
 import { redBecauseOfBase, baseRepaired, withStoppedLegs } from "../lib/inherited-red.mjs";
@@ -154,7 +154,7 @@ for (const r of repos) {
     const final = finalFiles(planned);
     const what = planned.map((p) => `${p.label}${p.notes.length ? ` [${p.notes.join("; ")}]` : ""}`).join(", ");
     let branchPaths = null;
-    try { branchPaths = api(`repos/${repo}/compare/${base}...${BRANCH}`).files.map((f) => f.filename); } catch (e) { if (!notFound(e)) throw e; }
+    try { branchPaths = comparedPaths(api(`repos/${repo}/compare/${base}...${BRANCH}`).files); } catch (e) { if (!notFound(e)) throw e; }
     const same = sameFiles(final, branchPaths, (path) => read(repo, path, BRANCH));
     if (same && pr && !repaired) {
       log(`have  ${repo} ${pr.url} ${what}`); tally.have++;
