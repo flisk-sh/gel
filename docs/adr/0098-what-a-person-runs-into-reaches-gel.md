@@ -1,4 +1,4 @@
-# 0097. What a person runs into reaches GEL
+# 0098. What a person runs into reaches GEL
 
 Date: 2026-12-27. Status: accepted. The owner said yes to the part about the browser on 2026-12-27, because it records something new. Extends [ADR 0048](0048-a-bug-travels-from-traces-to-a-merged-fix-by-itself.md) and [ADR 0081](0081-an-error-from-traces-is-settled-only-when-it-stays-away.md), whose path to a fix stays.
 

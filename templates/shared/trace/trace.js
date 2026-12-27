@@ -68,7 +68,7 @@ export function sendTrace(env, ctx, event) {
   ctx?.waitUntil?.(work);
 }
 
-// Errors in the visitor's browser (flisk-sh/gel ADR 0097), off unless the app asks: traced(handler, { browser: true }) and, on its pages,
+// Errors in the visitor's browser (flisk-sh/gel ADR 0098), off unless the app asks: traced(handler, { browser: true }) and, on its pages,
 // <script src="/api/trace.js" defer></script>. A report is the error's type, a cleaned message, the script's file and line, and the first
 // part of the page's path. Anyone can send one, so it is never of the kind 'error', which can end in a revert.
 const BROWSER_PATH = '/api/trace', BROWSER_PER_MINUTE = 10, BROWSER_BYTES = 2000; // the cap leaves room for the server's own rows
