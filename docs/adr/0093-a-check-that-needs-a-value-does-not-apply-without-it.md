@@ -1,6 +1,6 @@
 # 0093. A check that needs a value does not apply without it
 
-Date: 2026-12-27. Status: accepted as part of [ADR 0085](0085-a-value-that-several-repositories-share-is-checked-against-one-list.md). The numbers 0089 to 0092 are taken by open work on ADR 0082.
+Date: 2026-12-27. Status: accepted as part of [ADR 0085](0085-a-value-that-several-repositories-share-is-checked-against-one-list.md). The numbers 0089 to 0092 belong to the work on ADR 0082.
 
 ## Context
 
