@@ -2,6 +2,7 @@
 
 The cloud task "Flisk: fix red default branches" reads this file in every run ([ADR 0064](adr/0064-gel-fixes-what-visitors-run-into.md)). An entry of `visitor-issues.json` has
 `repo`, `site`, `code` (the kind), `what` (the button's event name), `path` (the page; `*` stands for a part that is hidden), `people`, `times`, `last` and `status`.
+Without `people` and `times` it is older than a week or a page of one visit, and `last` is only the day.
 
 ## For every issue
 
@@ -51,7 +52,7 @@ Three presses or more within two minutes on one page.
 
 ### page_again
 
-Three visits or more opened one page four times or more within 15 minutes, or one visit opened it 7 times or more. `times` is how often it was opened. After a look the page rests for
+Three visits or more opened one page four times or more within 15 minutes, or one visit opened it 7 times or more. The second kind has no numbers in the list. After a look the page rests for
 14 days. From one visit it is only a hint: with nothing to name, the verdict is `unclear`, and that is a good answer.
 
 - Read the page as somebody who has to do what it is about. What do they need next, and is it there, near the top, as a link or a command to copy?

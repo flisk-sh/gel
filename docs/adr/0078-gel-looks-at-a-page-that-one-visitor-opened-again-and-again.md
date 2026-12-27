@@ -16,9 +16,11 @@ problem, and publishes a page from one visit only within limits that the owner a
 
 1. **The list covers 30 days.** GEL looks once at each button problem, however old. "Works now" is an answer, and the card shows it.
 2. **A page counts from one visit that opened it 7 times or more**, or from three visits within a week as before. `looked_for_help` still needs three.
-3. **A page rests for 14 days after a look or a fix**, also when somebody opens it often again. A button still waits again at the next press that fails.
-4. The limit stays at 2 issues a run, buttons first, because analytics sorts them so.
-5. **The pull request of a fix is asked for by its branch name.** Before, GEL read the 100 pull requests that changed last. A repository can have more than that in 30 days, and a fixed issue would wait again.
+3. **An issue without numbers is enough.** The list is public, so analytics leaves out how many and at what time when that could point to one person: of everything older than a week, and of a page
+   that one visit opened. It has counted already.
+4. **A page rests for 14 days after a look or a fix**, also when somebody opens it often again. A button still waits again at the next press that fails.
+5. The limit stays at 2 issues a run, buttons first, because analytics sorts them so.
+6. **The pull request of a fix is asked for by its branch name.** Before, GEL read the 100 pull requests that changed last. A repository can have more than that in 30 days, and a fixed issue would wait again.
 
 ## Alternatives
 

@@ -25,11 +25,16 @@ test("a look rests the issue until it is seen again, and only a known verdict co
   assert.deepEqual(statusOf({ ...issue, last: "2026-12-25T11:00:00Z" }, [], look), { status: "waiting" });
   assert.deepEqual(statusOf(issue, [], { ...look, verdict: "<b>hi</b>" }), { status: "waiting" });
 });
-test("a button counts from the first press on, and a weak kind needs three people or 7 openings", () => {
+test("a button counts from the first press on, and a weak kind needs three people", () => {
   const n = (over) => list([{ ...issue, ...over }]).issues.length;
   assert.deepEqual([n({ times: 1 }), n({ code: "pressed_again", times: 1 }), n({ code: "failed", times: 1 })], [1, 1, 1]);
-  assert.deepEqual([n({ code: "page_again", what: "", people: 2, times: 6 }), n({ code: "page_again", what: "", people: 1, times: 7 }), n({ code: "page_again", what: "", people: 3 })], [0, 1, 1]);
+  assert.deepEqual([n({ code: "page_again", what: "", people: 2 }), n({ code: "page_again", what: "", people: 3 })], [0, 1]);
   assert.deepEqual([n({ code: "looked_for_help", what: "/docs/faq/", people: 2 }), n({ code: "looked_for_help", what: "/docs/faq/", people: 3 })], [0, 1]);
+});
+test("an issue without numbers is old or a page of one visit: analytics has counted, and nothing is made up", () => {
+  const { people, times, ...bare } = issue;
+  for (const i of [bare, { ...bare, code: "page_again", what: "" }]) assert.deepEqual(list([i]).issues, [{ ...i, repo: "flisk-sh/website", status: "waiting" }]);
+  assert.deepEqual(list([{ ...bare, people: 1 }, { ...bare, times: 1 }]).issues, [], "one number without the other is a shape we do not know");
 });
 test("a page rests for 14 days after a look or a fix, also when somebody opens it often again", () => {
   const page = { ...issue, code: "page_again", what: "", times: 9 }, look = (at) => ({ at, verdict: "unclear" }), fix = (merged_at) => [{ ...pull, merged_at }];
