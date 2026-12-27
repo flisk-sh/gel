@@ -1,0 +1,17 @@
+{
+  "name": "house-rules",
+  "set": "core",
+  "guard": "repo-basics",
+  "level": "report",
+  "what": "A rule of your own house is not kept",
+  "rule": "`docs/house.json` of the repository asks for a file that is not there, or for a text that must or must not be in some files; or the file itself is wrong. A pull request is judged by the rules on its base branch",
+  "kinds": [
+    "own-house"
+  ],
+  "because": {
+    "seen": [
+      "https://github.com/tinkworks/repo-rules/issues/78",
+      "https://github.com/mgiovani/stopslop/issues/75"
+    ]
+  }
+}
