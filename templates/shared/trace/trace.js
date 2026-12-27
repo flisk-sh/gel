@@ -77,8 +77,9 @@ addEventListener('error',(v)=>{if(v.filename&&v.filename.startsWith(location.ori
 addEventListener('unhandledrejection',(v)=>{const r=v.reason;if(r&&r.stack&&r.stack.includes(location.origin))send(r)})})();`;
 let minute = 0, inMinute = 0; // per isolate
 
-// A browser puts what a person typed into single quotes too, for example in a selector it refuses. A name from the code is short, without a space.
-const noTyped = (message) => message.replaceAll(/(['`])(?:(?=[^'`]*\s)[^'`]*|[^'`]{31,})\1/g, '[text]');
+// A browser puts what a person typed into quotes too, for example in a selector it refuses. Every quoted part goes, also one that was never
+// closed. The name in "reading 'x'" is from the code and stays. An apostrophe inside a word opens nothing.
+const noTyped = (message) => message.replaceAll(/\((?:reading|setting) '[A-Za-z_$][\w$]{0,30}'\)|(?<![A-Za-z])['`](?:.*?['`](?![A-Za-z])|.*)/gs, (part) => (part.startsWith('(') ? part : '[text]'));
 
 /** The row for one report of a browser, or null when it is not one. */
 export function browserProblem(text, { routes = [] } = {}) {
