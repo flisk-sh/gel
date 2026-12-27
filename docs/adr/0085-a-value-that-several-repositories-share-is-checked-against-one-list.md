@@ -1,6 +1,6 @@
 # 0085. A value that several repositories share is checked against one list
 
-Date: 2026-12-27. Status: proposed, waits for the owner. Nothing here is built and no check is switched on. Builds on [ADR 0082](0082-guards-are-split-into-core-and-house.md).
+Date: 2026-12-27. Status: accepted by the owner on 2026-12-27, with the recommended [choices](#choices). Nothing here is built yet. Builds on [ADR 0082](0082-guards-are-split-into-core-and-house.md).
 
 ## Context
 
@@ -82,11 +82,11 @@ The scores come from the collected list and are estimates: impact × confidence 
 
 One pull request each. They need the cards and `house/flisk/` of ADR 0082 first.
 
-## Open choices for the owner
+## Choices
 
-None of these was decided before. Recommended first.
+Each can be changed later.
 
-| Choice | Recommended | Instead |
+| Choice | Taken | Instead |
 | --- | --- | --- |
 | The address of the app builder | `build.flisk.si/mcp`: its config already calls it the address for people. `mcp.flisk.sh` keeps answering until the Claude directory names the new one | Keep `mcp.flisk.sh` as the published one, and retire the other |
 | The address of Helpdock | `helpdock.flisk.si/mcp`, as for the other products | `.sh` |
@@ -102,7 +102,7 @@ None of these was decided before. Recommended first.
 | # | Rule | ICE | Where it goes |
 | --- | --- | --- | --- |
 | 5 | Sign-in at `/auth/start`, return at `/auth/done`, sign-out as POST `/auth/logout` | 432 | Later, a check in `flisk-site`. New sites first. Moving an existing address touches sign-in, so the owner says yes per site |
-| 6 | One Node, Bun and Wrangler version, never `latest` | 378 | Later. "Never `latest`" is a Core check in `installs`; the versions are values of the house, and Node is open above |
+| 6 | One Node, Bun and Wrangler version, never `latest` | 378 | Later. "Never `latest`" is a Core check in `installs`; the versions are values of the house, and Node 24 is decided above |
 | 7 | An app stays open when a free limit runs out | 360 | Decided in [ADR 0080](0080-when-a-free-limit-runs-out-apps-stay-open.md), which has no check over all repositories. Later, and hard to see in code without wrong alarms |
 | 8 | A new API follows Platform ADR 0022 | 320 | Not here: it is part 5 of ADR 0082, and is being built there |
 | 9 | A malformed address answers 400 or 404 | 288 | Later, a Core check in `code-traps`: `decodeURIComponent` on a path with nothing that catches its error. Seen in Fleet's code |
