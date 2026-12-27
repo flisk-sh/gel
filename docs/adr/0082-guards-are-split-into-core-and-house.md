@@ -1,6 +1,6 @@
 # 0082. Guards are split into Core, for everyone, and House, for one organisation
 
-Date: 2026-12-27. Status: **proposed**. Nothing here is built. The owner asked for this record; the [open choices](#open-choices) are the owner's.
+Date: 2026-12-27. Status: accepted by the owner on 2026-12-27, with the recommended [choices](#choices). Nothing here is built yet. The API checks in part 5 wait for the Platform API ADR.
 
 ## Context
 
@@ -202,11 +202,11 @@ One pull request each. Every step is of use without the next one. Impact × conf
 | 7. The monthly report of what may go | P2 | 7 | 6 | 4 | 168 | needs step 1 and 90 days of records |
 | 8. A house for somebody else | P2 | 4 | 3 | 3 | 36 | nobody asked yet |
 
-## Open choices
+## Choices
 
-Each can be changed later, except where it says so.
+Each can be changed later.
 
-| Choice | Recommended | Instead |
+| Choice | Taken | Instead |
 | --- | --- | --- |
 | The names | **Core** and **House** | Public and Custom: plain, but our house is public too, so "public" would mean two things |
 | Where the Flisk house lives | In this repository, `house/flisk/` | A repository of its own: cleaner for strangers, and a second pin to move in every repository |
@@ -217,7 +217,7 @@ Each can be changed later, except where it says so.
 ## Alternatives
 
 - **Only sort the list into two sections of the README.** It costs an hour, and strangers still get our rules, a guard with nothing to do still says `pass`, and the list grows as before.
-- **Two repositories, GEL and Flisk's rules.** See the open choices. The split into folders comes first either way, and moving a folder out later is easy.
+- **Two repositories, GEL and Flisk's rules.** See the choices. The split into folders comes first either way, and moving a folder out later is easy.
 - **Take out the 20 guards that mirror a scanner.** SonarCloud finds the same things. But the fixers read these guards: the one for `docker-hardening` alone had 33 pull requests
   merged in 30 days ([fix report](https://github.com/flisk-sh/gel/blob/fix-report/fix-report.md)). They become checks inside a few guards instead.
 - **A stop on new guards.** Simple, but an incident that needs one would wait, or the stop would be ignored.
