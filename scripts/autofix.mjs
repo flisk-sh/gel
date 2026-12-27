@@ -11,7 +11,7 @@ import { changesRequested } from "../lib/reviews.mjs";
 import { declaredMcpRepos } from "../lib/nightly-coverage.mjs";
 import { BIOME_ARGS, biomeRuns } from "../lib/fix-format.mjs";
 import { blobAt, stageFix } from "../lib/fix-commit.mjs";
-import { execFileSync } from "node:child_process";
+import { execFileSync, spawnSync } from "node:child_process";
 import { appendFileSync, mkdtempSync, readFileSync } from "node:fs";
 import { tmpdir } from "node:os";
 import { join, dirname } from "node:path";
@@ -23,6 +23,7 @@ import { findingCounts, stuckReasons, stuckTitle, stuckRepos, revertTitle, findI
 import { isRebuildable, isRed, rebuildChangesNothing, isRejected, askAgain } from "../lib/stale-pr.mjs";
 import { fromNode } from "../lib/first-try.mjs";
 import { TRIAL_QUERY, TRIAL_REPOS, trialCap, trialOf } from "../lib/trial.mjs";
+import { checkText, selfCheck } from "../lib/self-check.mjs";
 import { redBecauseOfBase } from "../lib/inherited-red.mjs";
 import { readinessLines } from "../lib/pr-body.mjs";
 import { dockerLeaveOut } from "../lib/fix-codescan.mjs";
@@ -169,6 +170,18 @@ function alarm(repo, reasons, detail = "") {
 }
 
 let opened = 0;
+// The repository's own build, lint and tests on a code fix (docs/adr/0076). The job ends after 45 minutes, so all checks of one run share 25.
+const CHECKS_END = Date.now() + 25 * 60_000, CHECK_MAX = 8 * 60;
+const runDocker = (a, o = {}) => { const r = spawnSync("docker", a, { encoding: "utf8", maxBuffer: 1 << 28, timeout: 10 * 60_000, ...o }); return { exit: r.status ?? 1, out: r.stdout ?? "" }; };
+const bunPath = () => { try { return sh("sh", ["-c", 'readlink -f "$(command -v bun)"']).trim() || null; } catch { return null; } };
+function checkFix(repo, dir, files) {
+  const end = Math.min(Date.now() + CHECK_MAX * 1000, CHECKS_END);
+  const checked = selfCheck({ root: dir, files, allowed: FIXERS[FIXER].allowed, docker: runDocker, left: () => (end - Date.now()) / 1000, bun: bunPath() });
+  // the step names only: this log and the alarm are public, and the output of a private repository's tests is not
+  for (const k of ["failed", "passed", "unchecked"]) for (const l of checked[k]) log(`  check ${k}: ${l}`);
+  if (checked.rebuilt.length) log(`  the build wrote ${checked.rebuilt.length} more file(s) of ${repo}`);
+  return checked;
+}
 const firstLine = (e) => String(e?.stderr ?? e?.message ?? e).split("\n")[0];
 // Merge only when EVERY check on the PR is green. GitHub's auto-merge waits for required checks alone, and a fix merged
 // into citable with its lint job red (flisk-sh/citable#126). A PR still running when the job's time is up is merged by a
@@ -293,6 +306,9 @@ for (const repo of repos) {
       try { sh("npx", ["--yes", "--ignore-scripts", `@biomejs/biome@${run.version}`, ...BIOME_ARGS, ...run.files], { cwd: run.cwd, env: { PATH: process.env.PATH, HOME: process.env.HOME } }); }
       catch (e) { log(`  biome format failed: ${firstLine(e)}`); }
     }
+    const checked = FIXERS[FIXER].checked ? checkFix(repo, dir, report.files) : null;
+    if (checked?.failed.length) { log(`- ${repo}: no PR, its own checks fail with the fix`); alarm(repo, checked.failed); continue; }
+    if (checked) report.files.push(...checked.rebuilt);
     stageFix(g, dir, report.files);
     g("-c", "user.name=GEL autofix", "-c", "user.email=noreply@flisk.sh", "commit", "-q", "-s", "--trailer", CO_AUTHOR, "-m",
       `${title}\n\nOpened by the GEL autofix (flisk-sh/gel scripts/autofix.mjs). The ${FIXER}\nguard went from ${b} to ${a} findings and no other guard rose.`);
@@ -328,7 +344,7 @@ for (const repo of repos) {
     const counted = dropped ? `\n\nThe "after" counts were taken before the ${dropped} file(s) that did not build were put back, whole or in part.` : "";
     const ready = FIXER === "mcp-server" || FIXER === "privacy-page" ? "" : `\n\n${readinessLines("mechanical fix by GEL", `GEL ran the guards before and after: \`${FIXER}\` went from ${b} to ${a} findings and no other guard rose.`)}`;
     const waits = waitsOn(FIXER, repo);
-    const full = `${body}${counted}${ready}${selfMergeBlock ? `\n\n**A person merges this:** ${selfMergeBlock}. Declare the URL in \`docs/gel.json\` and commit \`gel mcp-probe --url <url> --write docs/bench/mcp-probe.json\` to let GEL merge its MCP fixes here.` : ""}${waits ? `\n\n${PERSON} it is a draft until the owner says yes.\n\nWaits for: ${waits}` : ""}`;
+    const full = `${body}${counted}${ready}${selfMergeBlock ? `\n\n**A person merges this:** ${selfMergeBlock}. Declare the URL in \`docs/gel.json\` and commit \`gel mcp-probe --url <url> --write docs/bench/mcp-probe.json\` to let GEL merge its MCP fixes here.` : ""}${checked ? `\n\n## Checked by GEL\n\n${checkText(checked)}` : ""}${checked?.rebuilt.length ? `\n\n${PERSON} it holds files that the repository's build wrote.` : ""}${waits ? `\n\n${PERSON} it is a draft until the owner says yes.\n\nWaits for: ${waits}` : ""}`;
     // a rebuilt PR gets today's body too: an old "A person merges this" line would hold it for ever
     const url = rebuild ? existing : sh("gh", ["pr", "create", "-R", repo, "--head", BRANCH, "--title", title, "--body", full, ...(waits ? ["--draft"] : [])]).trim();
     if (rebuild) sh("gh", ["api", "-X", "PATCH", `repos/${repo}/pulls/${url.split("/").pop()}`, "-f", `title=${title}`, "-f", `body=${full}`]);
@@ -337,7 +353,7 @@ for (const repo of repos) {
     // Without auto-merge a PR waits for a person and counts against the --wip cap forever: three of them stop the loop.
     // A robots.txt change decides what search and AI crawlers may read: a person merges it, so no auto-merge for crawl-trap.
     // An MCP fix merges itself only where GEL can probe the live server afterwards and revert it (lib/fixers.mjs).
-    const why = !FIXERS[FIXER].autoMerge ? (FIXER === "crawl-trap" ? "it changes crawler policy" : "this fixer does not merge its own pull requests") : waits ? `a draft that waits for ${waits}` : selfMergeBlock;
+    const why = !FIXERS[FIXER].autoMerge ? (FIXER === "crawl-trap" ? "it changes crawler policy" : "this fixer does not merge its own pull requests") : waits ? `a draft that waits for ${waits}` : checked?.rebuilt.length ? "it holds files the build wrote" : selfMergeBlock;
     // the merge job lands the others, so this run goes on to the next repository (docs/adr/0038)
     const result = why ? null : LANDED_FIXERS.includes(FIXER) ? "the merge job lands it once every check is green" : mergeWhenGreen(url);
     log(`  ${why ? `left for a person (${why})` : `merge: ${result}`}`);

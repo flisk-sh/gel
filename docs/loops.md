@@ -117,6 +117,8 @@ The config fixers (`lib/fix-config.mjs`, [ADR 0024](adr/0024-config-gaps-are-fix
 
 **A new rule starts in two repositories.** Until a fixer's pull requests merged as GEL opened them in two repositories, `scripts/autofix.mjs` keeps at most two of them open ([ADR 0075](adr/0075-a-new-rule-is-tried-in-two-repositories-first.md)). The run's log says which fixer is on trial.
 
+**A code fix is checked before it opens.** For a fixer marked `checked` in `lib/fixers.mjs`, the loop runs the repository's own `build`, `lint` and `test` (or the `verify` commands of `docs/gel.json`) in a container without any token ([ADR 0076](adr/0076-a-code-fix-runs-the-repositorys-own-checks-before-it-opens.md)). A step that passes without the fix and fails with it stops the pull request and raises the stuck issue. Committed build output is written again and goes along, and a person merges that one.
+
 **Every job on one page.** [status.md](https://github.com/flisk-sh/gel/blob/fix-report/status.md) says for each GEL job whether its changes go in the batch, whether it works, and which pull requests to look at. `lib/jobs.mjs` is the list it is made from; a test fails when a workflow, a batch producer or a fixer is not in it ([ADR 0039](adr/0039-what-goes-in-the-batch-and-one-page-that-shows-every-job.md)).
 
 `.github/workflows/fix-report.yml` counts each night what every fixer found, proposed, merged, got right the first time ([ADR 0074](adr/0074-the-fix-report-counts-rework.md)), had closed and had reverted over 30 days, and how its findings moved in 7 days. The result is `fix-report.md` on the [`fix-report` branch](https://github.com/flisk-sh/gel/blob/fix-report/fix-report.md): numbers only, no repository names. Locally: `node scripts/fix-report.mjs`.
