@@ -37,7 +37,7 @@ So the path could not learn from a look, could not tell a bug from a busy servic
 4. **An error that comes back is on the list again, with the pull request that did not help.** The fixer reads that one first and looks for another cause.
 5. **The numbers are honest.** Each run logs, and `score` in the file holds, how many groups are fixed and proven, being checked, waiting, come back, looked at, and stopped without a fix of ours. The last are never counted as fixed.
 6. **The fixer's instructions are a file in gel**, [docs/trace-groups.md](../trace-groups.md), as for visitor issues ([ADR 0064](0064-gel-fixes-what-visitors-run-into.md)), and no longer a hidden prompt.
-7. **A person merges every change to that file.** gel is public and merges green pull requests by itself. The fixer works alone and may push to every repository, so whoever changes its instructions steers it. The merge job skips a pull request that touches the file or its test (`GUIDE_PATHS`), and the test is red when that rule is taken out.
+7. **A person merges every change to that file.** gel is public and merges green pull requests by itself. The fixer works alone and may push to every repository, so whoever changes its instructions steers it. The merge job skips a pull request that touches the file or its test (`GUIDE_PATHS`), and the test is red when that rule is taken out. The guide of the visitor issues steers the same fixer, so the rule now covers `docs/visitor-issues.md` too.
 8. **A limit that Traces names is not listed**: a group whose `cause` is of the type `limit`.
 
 A fix is looked up by its exact branch. Before, only the 50 newest pull requests of a repository were read, and Chat opens that many in a few days.
@@ -59,7 +59,7 @@ A fix is looked up by its exact branch. Before, only the 50 newest pull requests
 - For an error that is seen less than once in two days, a week of silence is weak evidence. When it comes later, it comes back to the list all the same, as long as the pull request can be found.
 - The fixer can write a verdict to get rid of a hard group. The numbers show it: `looked` grows and `fixed` does not.
 - Anyone who can push a branch to gel can rest a group. Those people can change more than that already.
-- The guide of the visitor issues, `docs/visitor-issues.md`, does not wait for a person. That was decided in ADR 0064 and is not changed here.
+- What the fixer learns and proposes for either guide waits until a person merges it.
 - Which errors reach the list, and how much their text says, is decided in flisk-sh/traces.
 
 ## How it is checked

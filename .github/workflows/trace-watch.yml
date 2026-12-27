@@ -83,4 +83,4 @@ jobs:
           GH_TOKEN: ${{ github.token }}
         run: |
           [ -s trace-watch.json ] || exit 0
-          node scripts/trace-owner.mjs trace-watch.json --apply
+          node scripts/trace-owner.mjs --apply < trace-watch.json
