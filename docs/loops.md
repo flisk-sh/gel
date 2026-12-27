@@ -115,6 +115,8 @@ The config fixers (`lib/fix-config.mjs`, [ADR 0024](adr/0024-config-gaps-are-fix
 
 `security-txt-expiry` (branch `gel/fix-security-txt-expiry`, same matrix, **not** auto-merged, not run on pull requests) writes a new `Expires:` date, the first day of a month and less than a year ahead. A person merges it after a look at the contact ([ADR 0072](adr/0072-a-person-renews-the-security-contact.md)).
 
+**A new rule starts in two repositories.** Until a fixer's pull requests merged as GEL opened them in two repositories, `scripts/autofix.mjs` keeps at most two of them open ([ADR 0075](adr/0075-a-new-rule-is-tried-in-two-repositories-first.md)). The run's log says which fixer is on trial.
+
 **Every job on one page.** [status.md](https://github.com/flisk-sh/gel/blob/fix-report/status.md) says for each GEL job whether its changes go in the batch, whether it works, and which pull requests to look at. `lib/jobs.mjs` is the list it is made from; a test fails when a workflow, a batch producer or a fixer is not in it ([ADR 0039](adr/0039-what-goes-in-the-batch-and-one-page-that-shows-every-job.md)).
 
 `.github/workflows/fix-report.yml` counts each night what every fixer found, proposed, merged, got right the first time ([ADR 0074](adr/0074-the-fix-report-counts-rework.md)), had closed and had reverted over 30 days, and how its findings moved in 7 days. The result is `fix-report.md` on the [`fix-report` branch](https://github.com/flisk-sh/gel/blob/fix-report/fix-report.md): numbers only, no repository names. Locally: `node scripts/fix-report.mjs`.
