@@ -1,6 +1,9 @@
 {
   "name": "shared-files",
+  "set": "flisk",
+  "guard": "flisk-delivery",
   "kinds": [
     "any"
-  ]
+  ],
+  "because": "before ADR 0082"
 }

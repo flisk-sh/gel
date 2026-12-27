@@ -1,6 +1,9 @@
 {
   "name": "privacy-page",
+  "set": "flisk",
+  "guard": "flisk-site",
   "kinds": [
     "worker"
-  ]
+  ],
+  "because": "before ADR 0082"
 }

@@ -1,6 +1,9 @@
 {
   "name": "ice-score",
+  "set": "flisk",
+  "guard": "flisk-product",
   "kinds": [
     "any"
-  ]
+  ],
+  "because": "before ADR 0082"
 }

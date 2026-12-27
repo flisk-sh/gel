@@ -1,7 +1,10 @@
 {
   "name": "shared-legal-pages",
+  "set": "flisk",
+  "guard": "flisk-site",
   "kinds": [
     "site",
     "worker"
-  ]
+  ],
+  "because": "before ADR 0082"
 }

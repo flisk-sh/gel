@@ -1,6 +1,9 @@
 {
   "name": "directory-policy",
+  "set": "core",
+  "guard": "agents",
   "kinds": [
     "plugin"
-  ]
+  ],
+  "because": "before ADR 0082"
 }

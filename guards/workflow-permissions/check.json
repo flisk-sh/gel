@@ -1,6 +1,9 @@
 {
   "name": "workflow-permissions",
+  "set": "core",
+  "guard": "workflow-safety",
   "kinds": [
     "workflows"
-  ]
+  ],
+  "because": "before ADR 0082"
 }

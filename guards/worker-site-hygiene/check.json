@@ -1,9 +1,12 @@
 {
   "name": "worker-site-hygiene",
+  "set": "core",
+  "guard": "site",
   "kinds": [
     "site"
   ],
   "settings": [
     "worker_site_hygiene"
-  ]
+  ],
+  "because": "before ADR 0082"
 }

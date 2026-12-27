@@ -197,7 +197,7 @@ Optional. GEL runs on any repo without a config file, with every guard in `repor
 - `trusted_owners` may use their actions by tag. Your own org is always trusted.
 - A top-level `"mode": "report"` keeps every guard advisory, whatever the per-guard level says.
 - `"enforce": ["<guard>"]` is the one exception: a guard listed there blocks even under `"mode": "report"`. The daily MCP promoter writes it once `mcp-server` has been clean for a week.
-- A top-level `"mode": "block"` is the level of every guard the file does not list, so a guard added in a later GEL version blocks too. List a guard as `report` or `off` to opt it out.
+- A top-level `"mode": "block"` is the level of every guard the file does not list, except a check added since 2026-12-27, which reports until you name it ([ADR 0086](docs/adr/0086-a-new-check-reports-until-somebody-asks-for-more.md)). List a guard as `report` or `off` to opt it out.
 
 ### The level does not make GEL find more
 

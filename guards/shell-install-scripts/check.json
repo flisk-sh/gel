@@ -1,6 +1,9 @@
 {
   "name": "shell-install-scripts",
+  "set": "core",
+  "guard": "installs",
   "kinds": [
     "shell"
-  ]
+  ],
+  "because": "before ADR 0082"
 }

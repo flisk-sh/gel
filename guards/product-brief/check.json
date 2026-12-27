@@ -1,5 +1,7 @@
 {
   "name": "product-brief",
+  "set": "flisk",
+  "guard": "flisk-product",
   "kinds": [
     "any"
   ],
@@ -7,5 +9,6 @@
     "brief",
     "north_star"
   ],
-  "optIn": true
+  "optIn": true,
+  "because": "before ADR 0082"
 }

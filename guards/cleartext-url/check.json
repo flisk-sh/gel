@@ -1,7 +1,10 @@
 {
   "name": "cleartext-url",
+  "set": "core",
+  "guard": "code-safety",
   "kinds": [
     "js",
     "workflows"
-  ]
+  ],
+  "because": "before ADR 0082"
 }

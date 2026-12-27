@@ -1,6 +1,9 @@
 {
   "name": "install-ignore-scripts",
+  "set": "core",
+  "guard": "installs",
   "kinds": [
     "workflows"
-  ]
+  ],
+  "because": "before ADR 0082"
 }

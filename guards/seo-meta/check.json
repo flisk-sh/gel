@@ -1,6 +1,9 @@
 {
   "name": "seo-meta",
+  "set": "core",
+  "guard": "site",
   "kinds": [
     "site"
-  ]
+  ],
+  "because": "before ADR 0082"
 }

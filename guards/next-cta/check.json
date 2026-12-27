@@ -1,6 +1,9 @@
 {
   "name": "next-cta",
+  "set": "flisk",
+  "guard": "flisk-site",
   "kinds": [
     "site"
-  ]
+  ],
+  "because": "before ADR 0082"
 }

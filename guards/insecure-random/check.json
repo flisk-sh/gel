@@ -1,6 +1,9 @@
 {
   "name": "insecure-random",
+  "set": "core",
+  "guard": "code-safety",
   "kinds": [
     "js"
-  ]
+  ],
+  "because": "before ADR 0082"
 }

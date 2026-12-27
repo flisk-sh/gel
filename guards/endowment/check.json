@@ -1,10 +1,13 @@
 {
   "name": "endowment",
+  "set": "flisk",
+  "guard": "flisk-product",
   "kinds": [
     "site"
   ],
   "settings": [
     "endowment"
   ],
-  "optIn": true
+  "optIn": true,
+  "because": "before ADR 0082"
 }

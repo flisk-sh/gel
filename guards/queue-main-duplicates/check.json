@@ -1,9 +1,12 @@
 {
   "name": "queue-main-duplicates",
+  "set": "core",
+  "guard": "merge-queue",
   "kinds": [
     "merge-queue"
   ],
   "settings": [
     "queue"
-  ]
+  ],
+  "because": "before ADR 0082"
 }

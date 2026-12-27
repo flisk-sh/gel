@@ -1,6 +1,9 @@
 {
   "name": "stale-lockfile",
+  "set": "core",
+  "guard": "installs",
   "kinds": [
     "package"
-  ]
+  ],
+  "because": "before ADR 0082"
 }

@@ -1,6 +1,9 @@
 {
   "name": "repeat-fix",
+  "set": "core",
+  "guard": "tests",
   "kinds": [
     "pull-request"
-  ]
+  ],
+  "because": "before ADR 0082"
 }

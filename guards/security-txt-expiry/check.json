@@ -1,7 +1,10 @@
 {
   "name": "security-txt-expiry",
+  "set": "core",
+  "guard": "repo-basics",
   "kinds": [
     "site",
     "worker"
-  ]
+  ],
+  "because": "before ADR 0082"
 }

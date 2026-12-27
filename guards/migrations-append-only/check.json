@@ -1,7 +1,10 @@
 {
   "name": "migrations-append-only",
+  "set": "core",
+  "guard": "migrations",
   "kinds": [
     "database",
     "pull-request"
-  ]
+  ],
+  "because": "before ADR 0082"
 }

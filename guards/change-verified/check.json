@@ -1,10 +1,13 @@
 {
   "name": "change-verified",
+  "set": "core",
+  "guard": "tests",
   "kinds": [
     "pull-request"
   ],
   "settings": [
     "verify"
   ],
-  "optIn": true
+  "optIn": true,
+  "because": "before ADR 0082"
 }

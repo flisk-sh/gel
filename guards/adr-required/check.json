@@ -1,10 +1,13 @@
 {
   "name": "adr-required",
+  "set": "core",
+  "guard": "decisions",
   "kinds": [
     "pull-request"
   ],
   "settings": [
     "adr_required"
   ],
-  "optIn": true
+  "optIn": true,
+  "because": "before ADR 0082"
 }

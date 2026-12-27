@@ -1,6 +1,9 @@
 {
   "name": "model-deprecation",
+  "set": "core",
+  "guard": "ai",
   "kinds": [
     "ai"
-  ]
+  ],
+  "because": "before ADR 0082"
 }
