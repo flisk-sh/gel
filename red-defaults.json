@@ -1,15 +1,6 @@
 {
-  "at": "2026-12-27T08:34:45.984Z",
+  "at": "2026-12-27T09:24:24.668Z",
   "red": [
-    {
-      "repo": "flisk-sh/flisk-ecommerce-example",
-      "branch": "main",
-      "private": false,
-      "failing": [
-        "CI passed",
-        "storefront-build (cancelled)"
-      ]
-    },
     {
       "repo": "flisk-sh/learn",
       "branch": "main",
@@ -182,7 +173,9 @@
       "failing": [
         "CI passed",
         "storefront-build (cancelled)"
-      ]
+      ],
+      "fixedAt": "2026-12-27T09:24:24.668Z",
+      "pr": "https://github.com/flisk-sh/flisk-ecommerce-example/pull/82"
     },
     "flisk-sh/fliskos": {
       "since": "2026-12-25T12:23:50.518Z",
