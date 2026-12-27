@@ -4,5 +4,5 @@ export const SHARED = {
   "flisk-session/flisk-session.js": "8295b876",
   "mcp-count/counter.js": "b6c5694d",
   "person-data/person-data.js": "9a416530",
-  "trace/trace.js": "8af8c9f2",
+  "trace/trace.js": "da06dcfa",
 };

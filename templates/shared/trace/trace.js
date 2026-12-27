@@ -69,29 +69,39 @@ export function sendTrace(env, ctx, event) {
 }
 
 // Errors in the visitor's browser (flisk-sh/gel ADR 0098), off unless the app asks: traced(handler, { browser: true }) and, on its pages,
-// <script src="/api/trace.js" defer></script>. A report is the error's type, a cleaned message, the script's file and line, and the first
+// <script src="/api/trace.js" defer></script>. A report is the error's type, the message when it is a known one, the script's file and line, and the first
 // part of the page's path. Anyone can send one, so it is never of the kind 'error', which can end in a revert.
 const BROWSER_PATH = '/api/trace', BROWSER_PER_MINUTE = 10, BROWSER_BYTES = 2000; // the cap leaves room for the server's own rows
-const BROWSER_SCRIPT = `(()=>{let n=0;const send=(e,file,line,col)=>{if(n++>=5)return;try{navigator.sendBeacon('/api/trace',JSON.stringify({name:e&&e.name,message:String(e&&e.message||e).slice(0,300),file,line,col,page:location.pathname}))}catch{}};
+// An error's message can hold what a person typed, quoted or not ("Cannot save draft: ..."), and no cleaning can tell which words are theirs.
+// So a message is kept only when all of it is one of the browser's own sentences, around names from the code. Any other is left out, and the
+// row says the type and the place. The page asks this before it sends, and the Worker asks again.
+const NAME = String.raw`[A-Za-z_$][\w$]{0,30}(?:(?:\(\.\.\.\))?\??\.[A-Za-z_$][\w$]{0,30}){0,4}`;
+const KNOWN = `^(?:${[
+  `${NAME} is (?:not (?:a function|defined|a constructor|iterable|an object)|undefined|null)`,
+  `Cannot (?:read|set) properties of (?:undefined|null) \\((?:reading|setting) '${NAME}'\\)`,
+  `(?:undefined|null) is not an object \\(evaluating '${NAME}'\\)`,
+  `can't access property "${NAME}", ${NAME} is (?:undefined|null)`,
+  `Cannot access '${NAME}' before initialization`,
+  'Maximum call stack size exceeded', 'too much recursion', 'Assignment to constant variable\\.', 'Illegal invocation', 'Unexpected end of (?:JSON )?input',
+  'Failed to fetch', 'Load failed', 'NetworkError when attempting to fetch resource\\.',
+].join('|')})$`;
+const known = new RegExp(KNOWN);
+const BROWSER_SCRIPT = `(()=>{let n=0;const known=new RegExp(${JSON.stringify(KNOWN)});const send=(e,file,line,col)=>{if(n++>=5)return;try{const m=String(e&&e.message||e);navigator.sendBeacon('/api/trace',JSON.stringify({name:e&&e.name,message:known.test(m)?m:'',file,line,col,page:location.pathname}))}catch{}};
 addEventListener('error',(v)=>{if(v.filename&&v.filename.startsWith(location.origin))send(v.error||v.message,v.filename,v.lineno,v.colno)});
 addEventListener('unhandledrejection',(v)=>{const r=v.reason;if(r&&r.stack&&r.stack.includes(location.origin))send(r)})})();`;
 let minute = 0, inMinute = 0; // per isolate
-
-// A browser puts what a person typed into quotes too, for example in a selector it refuses. Every quoted part goes, also one that was never
-// closed. The name in "reading 'x'" is from the code and stays. An apostrophe inside a word opens nothing.
-const noTyped = (message) => message.replaceAll(/\((?:reading|setting) '[A-Za-z_$][\w$]{0,30}'\)|(?<![A-Za-z])['`](?:.*?['`](?![A-Za-z])|.*)/gs, (part) => (part.startsWith('(') ? part : '[text]'));
 
 /** The row for one report of a browser, or null when it is not one. */
 export function browserProblem(text, { routes = [] } = {}) {
   let d;
   try { d = JSON.parse(text); } catch { return null; }
-  if (typeof d?.message !== 'string' || !d.message || typeof d.page !== 'string') return null;
-  const name = /^\w{1,40}$/.test(d.name) ? d.name : 'Error';
+  if (typeof d?.message !== 'string' || typeof d.page !== 'string') return null;
+  const name = /^[A-Za-z]{0,30}Error$/.test(d.name) ? d.name : 'Error';
   const file = String(d.file ?? '').split(/[?#]/)[0].split('/').pop();
   const at = /^[\w.-]{1,80}\.m?js$/.test(file) && Number.isInteger(d.line) && Number.isInteger(d.col) ? `${file}:${d.line}:${d.col}` : undefined;
   let route;
   try { route = routeOf({ url: new URL(d.page, 'https://page.invalid').href }, routes); } catch { return null; }
-  return { route, kind: 'unexpected', why: `browser: ${name}: ${cleanMessage(noTyped(d.message))}`, detail: at };
+  return { route, kind: 'unexpected', why: known.test(d.message) ? `browser: ${name}: ${d.message}` : `browser: ${name}`, detail: at };
 }
 
 async function fromBrowser(request, env, ctx, routes) {
