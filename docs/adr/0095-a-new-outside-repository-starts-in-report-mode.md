@@ -1,4 +1,4 @@
-# 0094. A new outside repository starts in report mode
+# 0095. A new outside repository starts in report mode
 
 Date: 2026-12-27. Status: accepted by the owner on 2026-12-27.
 
