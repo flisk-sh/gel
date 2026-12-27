@@ -13,6 +13,7 @@ import { readFileSync, writeFileSync } from "node:fs";
 import { autoMergeWithFallback } from "../lib/bump-pin.mjs";
 import { isPaused } from "../lib/brakes.mjs";
 import { NO_ACCESS, readGroups } from "../lib/trace-read.mjs";
+import { LOOKS, lookOf, score, scoreLine } from "../lib/trace-proof.mjs";
 import { notesOf, plan, previousOf } from "../lib/trace-watch.mjs";
 
 /** The real GitHub calls, as plan() wants them. */
@@ -24,12 +25,21 @@ export function githubIo(gh = (...a) => execFileSync("gh", a, { encoding: "utf8"
     pulls: async (repo, sha) => api(`repos/${repo}/commits/${sha}/pulls`).map((p) => ({ number: p.number, url: p.html_url, title: p.title, merged_at: p.merged_at, base: { ref: p.base?.ref }, merge_commit_sha: p.merge_commit_sha, nodeId: p.node_id })),
     mergedSince: async (repo, iso) => api(`repos/${repo}/commits?since=${encodeURIComponent(iso)}&per_page=1`).length > 0,
     prState: async (url) => ({ OPEN: "open", MERGED: "merged", CLOSED: "closed" })[JSON.parse(gh("pr", "view", url, "--json", "state")).state] ?? "open",
-    // The newest pull request from our own branch claude/<anything>-fix-trace-<group id>, an open one first. A fork cannot make one.
+    mergedAt: async (url) => { const [, repo, n] = /^https:\/\/github\.com\/([\w.-]+\/[\w.-]+)\/pull\/(\d+)$/.exec(url); return api(`repos/${repo}/pulls/${n}`).merged_at; },
+    // The newest pull request from our own branch claude/<repository>-fix-trace-<group id>, an open one first. A fork cannot make one. Asked for
+    // by its branch: chat opens more than 50 pull requests in a few days, and a fix has to be found for two weeks.
     fixOf: async (repo, id) => {
-      const ours = api(`repos/${repo}/pulls?state=all&sort=created&direction=desc&per_page=50`)
-        .filter((p) => p.head?.repo?.full_name === repo && p.head.ref.startsWith("claude/") && p.head.ref.endsWith(`-fix-trace-${id}`));
+      const [org, name] = repo.split("/");
+      const ours = api(`repos/${repo}/pulls?state=all&sort=created&direction=desc&per_page=50&head=${org}:claude/${name}-fix-trace-${id}`)
+        .filter((p) => p.head?.repo?.full_name === repo && p.head.ref === `claude/${name}-fix-trace-${id}`);
       const p = ours.find((x) => x.state === "open") ?? ours.find((x) => x.merged_at);
       return p ? { state: p.state, url: p.html_url, merged_at: p.merged_at } : null;
+    },
+    // What the fixer wrote down when it changed nothing. No file is the normal case; any other fault must not read as "no look".
+    look: async (id) => {
+      let file;
+      try { file = api(`repos/flisk-sh/gel/contents/${id}.json?ref=${LOOKS}`); } catch (e) { if (/HTTP 404/.test(`${e?.stderr ?? ""}${e?.message ?? ""}`)) return null; throw e; }
+      return lookOf(Buffer.from(file.content, "base64").toString("utf8"), id, Date.now());
     },
     comment: async (prUrl, body) => { gh("pr", "comment", prUrl, "--body", body); },
     // GitHub's own revert, then auto-merge for it, the way scripts/mcp-verify.mjs does.
@@ -70,6 +80,8 @@ export async function run({ argv = [], env = {}, read = readGroups, io, log = (s
   for (const h of Object.values(previous).filter((x) => x?.status === "reverting").slice(0, 20)) if ((await github.prState(h.pr).catch(() => "open")) === "open") openReverts++;
   const { out, log: lines } = await plan({ groups: answer.groups ?? [], previous, now, io: github, dry: argv.includes("--dry-run"), openReverts });
   for (const l of lines) log(l);
+  out.score = score(out.groups);
+  log(scoreLine(out.score));
   // The text of the listed errors, for the fixer. It goes into a file of its own that the workflow sends to a private repository, never into
   // the log, the summary or trace-watch.json.
   const notes = opt("notes");

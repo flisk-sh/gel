@@ -169,7 +169,7 @@ test("nothing from an error's text reaches the published file, its log or a comm
 });
 
 test("facts() keeps only what may be public", () => {
-  assert.deepEqual(Object.keys(facts(group())).sort(), ["app", "commit", "commits", "count", "first", "id", "kind", "last", "repo", "route", "says", "state"]);
+  assert.deepEqual(Object.keys(facts(group())).sort(), ["app", "commit", "commits", "count", "first", "id", "kind", "last", "repo", "route", "says", "state", "threw"]);
   assert.equal(facts(group({ repo: "evil/chat" })).repo, null);
   assert.equal(facts(group({ route: "/a b\n[x](http://e)" })).route, "(route not shown)");
   assert.match(entryText(facts(group())), /^Trace group 39a359ca375e9035: chat \/api\/save error, 40 events, first 2026-12-24T09:00Z, last 2026-12-24T11:00Z, commit bbbbbbb\./);
@@ -292,8 +292,8 @@ test("the pull request that fixes a group is waited for, ends it when merged, an
   const open = (await go({ state: "open", url, merged_at: null })).out;
   assert.deepEqual([open.repos, open.groups[ID].status, open.groups[ID].pr], [{}, "fixing", url]);
   const merged = (await go({ state: "closed", url, merged_at: ago(2) })).out;
-  assert.deepEqual([merged.repos, merged.groups[ID].status, merged.groups[ID].how], [{}, "done", "fixed"]);
-  const back = (await go({ state: "closed", url, merged_at: ago(2) }, report({ last_seen: ago(1) }))).out;
+  assert.deepEqual([merged.repos, merged.groups[ID].status, merged.groups[ID].how], [{}, "checking", "fixed"]);
+  const back = (await go({ state: "closed", url, merged_at: ago(2) }, report({ last_seen: ago(0.5) }))).out;
   assert.equal(back.groups[ID].status, "open");
 });
 
