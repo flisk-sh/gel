@@ -1,6 +1,56 @@
 {
-  "at": "2026-12-27T18:54:09.370Z",
+  "at": "2026-12-27T19:53:19.511Z",
   "repos": [
+    {
+      "repo": "flisk-sh/browser",
+      "branch": "initial",
+      "prs": [
+        {
+          "number": 315,
+          "title": "fix(reader): preserve descriptive image Markdown",
+          "kind": "own",
+          "author": "Zabeeh-Ullah-Dev",
+          "branch": "fix/309-image-alt-markdown",
+          "base": "initial",
+          "draft": false,
+          "labels": [],
+          "created": "2026-12-27",
+          "ageDays": 0,
+          "ageHours": 7,
+          "state": "unstable",
+          "failing": [
+            "mac"
+          ],
+          "files": 3,
+          "additions": 44,
+          "deletions": 1,
+          "maintainerCanModify": false,
+          "major": false,
+          "asked": null
+        },
+        {
+          "number": 313,
+          "title": "fix(reader): keep code blocks fenced in Markdown",
+          "kind": "contributor",
+          "author": "ReeceHarding",
+          "branch": "fence-pre-blocks",
+          "base": "initial",
+          "draft": false,
+          "labels": [],
+          "created": "2026-12-26",
+          "ageDays": 0,
+          "ageHours": 21,
+          "state": "unstable",
+          "failing": [],
+          "files": 2,
+          "additions": 59,
+          "deletions": 2,
+          "maintainerCanModify": true,
+          "major": false,
+          "asked": null
+        }
+      ]
+    },
     {
       "repo": "flisk-sh/chat",
       "branch": "main",
@@ -21,7 +71,7 @@
           ],
           "created": "2026-12-27",
           "ageDays": 0,
-          "ageHours": 4,
+          "ageHours": 5,
           "state": "blocked",
           "failing": [
             "test"
@@ -59,7 +109,7 @@
           ],
           "created": "2026-12-27",
           "ageDays": 0,
-          "ageHours": 10,
+          "ageHours": 11,
           "state": "clean",
           "failing": [],
           "files": 7,
@@ -68,59 +118,31 @@
           "maintainerCanModify": true,
           "major": false,
           "asked": null
-        }
-      ]
-    },
-    {
-      "repo": "flisk-sh/browser",
-      "branch": "initial",
-      "prs": [
+        },
         {
-          "number": 313,
-          "title": "fix(reader): keep code blocks fenced in Markdown",
+          "number": 1452,
+          "title": "fix: explain missing Flisk-generated files with regenerate guidance",
           "kind": "contributor",
-          "author": "ReeceHarding",
-          "branch": "fence-pre-blocks",
-          "base": "initial",
-          "draft": false,
-          "labels": [],
-          "created": "2026-12-26",
-          "ageDays": 0,
-          "ageHours": 20,
-          "state": "unstable",
-          "failing": [],
-          "files": 2,
-          "additions": 59,
-          "deletions": 2,
-          "maintainerCanModify": true,
-          "major": false,
-          "asked": null
-        }
-      ]
-    },
-    {
-      "repo": "flisk-sh/code",
-      "branch": "main",
-      "prs": [
-        {
-          "number": 697,
-          "title": "fix: decode common HTML entities in web_fetch",
-          "kind": "contributor",
-          "author": "surya57596",
-          "branch": "fix/677-html-entity-decoding",
+          "author": "joshuaal3",
+          "branch": "fix/config-explain-missing-generated-files",
           "base": "main",
           "draft": false,
-          "labels": [],
+          "labels": [
+            "release-input",
+            "area: cli",
+            "area: tests",
+            "tech: typescript",
+            "tech: bun",
+            "tech: vitest"
+          ],
           "created": "2026-12-27",
           "ageDays": 0,
-          "ageHours": 1,
-          "state": "unstable",
-          "failing": [
-            "SonarCloud Code Analysis"
-          ],
+          "ageHours": 0,
+          "state": "blocked",
+          "failing": [],
           "files": 2,
-          "additions": 28,
-          "deletions": 2,
+          "additions": 50,
+          "deletions": 0,
           "maintainerCanModify": true,
           "major": false,
           "asked": null
@@ -142,7 +164,7 @@
           "labels": [],
           "created": "2026-12-27",
           "ageDays": 0,
-          "ageHours": 2,
+          "ageHours": 3,
           "state": "unstable",
           "failing": [],
           "files": 1,
