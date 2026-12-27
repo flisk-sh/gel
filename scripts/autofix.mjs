@@ -172,7 +172,7 @@ function alarm(repo, reasons, detail = "") {
 let opened = 0;
 // The repository's own build, lint and tests on a code fix (docs/adr/0076). The job ends after 45 minutes, so all checks of one run share 25.
 const CHECKS_END = Date.now() + 25 * 60_000, CHECK_MAX = 8 * 60;
-const runDocker = (a, o = {}) => { const r = spawnSync("docker", a, { encoding: "utf8", maxBuffer: 1 << 28, timeout: 10 * 60_000, ...o }); return { exit: r.status ?? 1, out: r.stdout ?? "" }; };
+const runDocker = (a, o = {}) => { const r = spawnSync("/usr/bin/docker", a, { encoding: "utf8", maxBuffer: 1 << 28, timeout: 10 * 60_000, ...o }); return { exit: r.status ?? 1, out: r.stdout ?? "" }; };
 const bunPath = () => { try { return sh("sh", ["-c", 'readlink -f "$(command -v bun)"']).trim() || null; } catch { return null; } };
 function checkFix(repo, dir, files) {
   const end = Math.min(Date.now() + CHECK_MAX * 1000, CHECKS_END);
