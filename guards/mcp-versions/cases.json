@@ -1,0 +1,98 @@
+[
+ {
+  "name": "repeats the client's version",
+  "label": "bad",
+  "cfg": {},
+  "files": {
+   "src/mcp.js": "\nexport function handle({ id, method, params }) {\n  if (method === \"initialize\") return ok(id, { protocolVersion: params?.protocolVersion ?? \"2025-06-18\" });\n}\nexport const routes = (app) => app.post(\"/mcp\", handle);\n"
+  }
+ },
+ {
+  "name": "discover offers more than initialize",
+  "label": "bad",
+  "cfg": {},
+  "files": {
+   "src/mcp.js": "\nexport function handle({ id, method, params }) {\n  if (method === \"server/discover\") return ok(id, { supportedVersions: [\"2026-07-28\", \"2025-06-18\"] });\n  if (method === \"initialize\") return ok(id, { protocolVersion: \"2025-03-26\" });\n}\nexport const routes = (app) => app.post(\"/mcp\", handle);\n"
+  }
+ },
+ {
+  "name": "another list than the house's",
+  "label": "bad",
+  "cfg": {
+   "mcp_versions": [
+    "2026-07-28",
+    "2025-06-18",
+    "2025-03-26",
+    "2024-11-05"
+   ]
+  },
+  "files": {
+   "src/mcp.js": "const MODERN = '2026-07-28';\nconst PROTOCOL = '2025-03-26';\nconst VERSIONS = [MODERN, PROTOCOL];\nexport function handle({ id, method, params }) {\n  if (method === \"server/discover\") return ok(id, { supportedVersions: VERSIONS });\n  if (method === \"initialize\") return ok(id, { protocolVersion: PROTOCOL });\n}\nexport const routes = (app) => app.post(\"/mcp\", handle);\n"
+  }
+ },
+ {
+  "name": "stored probe says it repeats",
+  "label": "bad",
+  "cfg": {
+   "mcp_server": {
+    "url": "https://a.example.org/mcp"
+   }
+  },
+  "files": {
+   "docs/bench/mcp-probe.json": "{\"protocol\": {\"repeats\": true}}"
+  }
+ },
+ {
+  "name": "the house list, checked",
+  "label": "good",
+  "cfg": {
+   "mcp_versions": [
+    "2026-07-28",
+    "2025-06-18",
+    "2025-03-26",
+    "2024-11-05"
+   ]
+  },
+  "files": {
+   "src/mcp.js": "const MODERN = \"2026-07-28\";\nconst OLDER = [\"2025-06-18\", \"2025-03-26\", \"2024-11-05\"];\nexport function handle({ id, method, params }) {\n  if (method === \"server/discover\") return ok(id, { supportedVersions: [MODERN, ...OLDER] });\n  if (method === \"initialize\") return ok(id, { protocolVersion: OLDER.includes(params?.protocolVersion) ? params.protocolVersion : OLDER[0] });\n}\nexport const routes = (app) => app.post(\"/mcp\", handle);\n"
+  }
+ },
+ {
+  "name": "no house, lists agree",
+  "label": "good",
+  "cfg": {},
+  "files": {
+   "src/mcp.js": "\nexport function handle({ id, method, params }) {\n  if (method === \"server/discover\") return ok(id, { supportedVersions: [\"2026-07-28\", \"2025-03-26\"] });\n  if (method === \"initialize\") return ok(id, { protocolVersion: \"2025-03-26\" });\n}\nexport const routes = (app) => app.post(\"/mcp\", handle);\n"
+  }
+ },
+ {
+  "name": "a client sends a version",
+  "label": "good",
+  "cfg": {
+   "mcp_versions": [
+    "2026-07-28",
+    "2025-06-18",
+    "2025-03-26",
+    "2024-11-05"
+   ]
+  },
+  "files": {
+   "scripts/check.js": "await rpc(\"initialize\", { protocolVersion: \"2024-11-05\" });\n"
+  }
+ },
+ {
+  "name": "versions from another file",
+  "label": "good",
+  "cfg": {
+   "mcp_versions": [
+    "2026-07-28",
+    "2025-06-18",
+    "2025-03-26",
+    "2024-11-05"
+   ]
+  },
+  "files": {
+   "src/mcp.js": "import { VERSIONS } from \"./v.js\";\nexport function handle({ id, method, params }) {\n  if (method === \"server/discover\") return ok(id, { supportedVersions: VERSIONS });\n  if (method === \"initialize\") return ok(id, { protocolVersion: pick(params) });\n}\nexport const routes = (app) => app.post(\"/mcp\", handle);\n"
+  }
+ }
+]

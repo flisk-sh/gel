@@ -1,0 +1,20 @@
+{
+  "name": "mcp-versions",
+  "set": "core",
+  "guard": "agents",
+  "what": "MCP servers that offer the wrong protocol versions",
+  "rule": "a server answers `initialize` with the version the client named, without checking it (or the stored probe says so), offers in `server/discover` other versions than `initialize` answers, or offers another list than `mcp_versions` of `docs/gel.json` (a house sets it). Versions are read from the source; one that comes from another file or an SDK is not guessed. Reports only ([ADR 0085](adr/0085-a-value-that-several-repositories-share-is-checked-against-one-list.md), [ADR 0095](adr/0095-mcp-versions-are-read-from-the-server-source.md)). Offline, whole tree",
+  "kinds": [
+    "mcp"
+  ],
+  "settings": [
+    "mcp_server"
+  ],
+  "level": "report",
+  "because": {
+    "seen": [
+      "https://github.com/flisk-sh/search/blob/main/src/mcp.js",
+      "https://github.com/flisk-sh/fleet/blob/main/src/mcp.js"
+    ]
+  }
+}
