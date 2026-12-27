@@ -36,7 +36,7 @@ function items(body, code, seen) {
 function constant(id, code, seen = new Set()) {
   if (!/^[A-Za-z_$][\w$]*$/.test(id) || seen.has(id)) return null;
   seen.add(id);
-  const at = new RegExp(`\\b(?:const|let|var)\\s+${id.replace(/\$/g, "\\$")}\\b[^=\\n]*=[ \\t]*`).exec(code);
+  const at = new RegExp(`\\b(?:const|let|var)\\s+${id.replace(/[.*+?^${}()|[\]\\]/g, "\\$&")}\\b[^=\\n]*=[ \\t]*`).exec(code);
   if (!at) return null;
   const rest = code.slice(at.index + at[0].length);
   const list = /^(?:Object\.freeze\(\s*|new Set\(\s*)?\[([^\][]*)\]/.exec(rest);
