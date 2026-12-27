@@ -1,0 +1,61 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1100 560" width="1100" height="560" font-family="Inter, Helvetica, Arial, sans-serif" role="img" aria-label="Today a finding ends as one fix. Proposed: a finding ends as a rule that runs on every pull request in every repository.">
+<defs><marker id="an" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#5b6472"/></marker><marker id="ar" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#c2412d"/></marker><marker id="ag" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#2f855a"/></marker><marker id="ab" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#2f64b3"/></marker></defs>
+<rect width="1100" height="560" fill="#ffffff"/>
+<text x="30" y="36" font-size="18" fill="#1f2937" font-weight="700" text-anchor="start">Today: a finding ends as one fix</text>
+<rect x="30" y="60" width="210" height="90" rx="8" fill="#f3f5f7" stroke="#9aa3af" stroke-width="1.6"/>
+<text x="135.0" y="92.0" font-size="15" fill="#1f2937" font-weight="600" text-anchor="middle">Somebody finds it</text>
+<text x="135.0" y="111.0" font-size="13" fill="#5b6472" font-weight="400" text-anchor="middle">Mara, Zeno, a reviewer,</text>
+<text x="135.0" y="129.0" font-size="13" fill="#5b6472" font-weight="400" text-anchor="middle">a visitor, you</text>
+<polyline points="240,105 298,105" fill="none" stroke="#5b6472" stroke-width="1.8" marker-end="url(#an)"/>
+<rect x="300" y="60" width="210" height="90" rx="8" fill="#f3f5f7" stroke="#9aa3af" stroke-width="1.6"/>
+<text x="405.0" y="101.0" font-size="15" fill="#1f2937" font-weight="600" text-anchor="middle">One fix</text>
+<text x="405.0" y="120.0" font-size="13" fill="#5b6472" font-weight="400" text-anchor="middle">in one repository</text>
+<polyline points="510,105 568,105" fill="none" stroke="#5b6472" stroke-width="1.8" marker-end="url(#an)"/>
+<rect x="570" y="60" width="210" height="90" rx="8" fill="#f3f5f7" stroke="#9aa3af" stroke-width="1.6"/>
+<text x="675.0" y="101.0" font-size="15" fill="#1f2937" font-weight="600" text-anchor="middle">One test</text>
+<text x="675.0" y="120.0" font-size="13" fill="#5b6472" font-weight="400" text-anchor="middle">for that exact case</text>
+<polyline points="780,105 838,105" fill="none" stroke="#5b6472" stroke-width="1.8" marker-end="url(#an)"/>
+<rect x="840" y="60" width="210" height="90" rx="8" fill="#fdecea" stroke="#c2412d" stroke-width="1.6"/>
+<text x="945.0" y="92.0" font-size="15" fill="#1f2937" font-weight="600" text-anchor="middle">Forgotten</text>
+<text x="945.0" y="111.0" font-size="13" fill="#5b6472" font-weight="400" text-anchor="middle">the kind of mistake</text>
+<text x="945.0" y="129.0" font-size="13" fill="#5b6472" font-weight="400" text-anchor="middle">is written nowhere</text>
+<polyline points="945,152 945,192 135,192 135,154" fill="none" stroke="#c2412d" stroke-width="1.8" stroke-dasharray="6 4" marker-end="url(#ar)"/>
+<text x="540" y="184" font-size="13" fill="#c2412d" font-weight="500" text-anchor="middle">the same kind comes back in another file or repository</text>
+<line x1="30" y1="225" x2="1070" y2="225" stroke="#aab2bd"/>
+<text x="30" y="260" font-size="18" fill="#1f2937" font-weight="700" text-anchor="start">Proposed: a finding ends as a rule</text>
+<rect x="30" y="290" width="210" height="90" rx="8" fill="#f3f5f7" stroke="#9aa3af" stroke-width="1.6"/>
+<text x="135.0" y="322.0" font-size="15" fill="#1f2937" font-weight="600" text-anchor="middle">Somebody finds it</text>
+<text x="135.0" y="341.0" font-size="13" fill="#5b6472" font-weight="400" text-anchor="middle">a model may look,</text>
+<text x="135.0" y="359.0" font-size="13" fill="#5b6472" font-weight="400" text-anchor="middle">a person may look</text>
+<rect x="300" y="290" width="210" height="90" rx="8" fill="#e8f0fb" stroke="#2f64b3" stroke-width="1.6"/>
+<text x="405.0" y="322.0" font-size="15" fill="#1f2937" font-weight="600" text-anchor="middle">Fix, with a &quot;Keeps:&quot; line</text>
+<text x="405.0" y="341.0" font-size="13" fill="#5b6472" font-weight="400" text-anchor="middle">what stops this kind</text>
+<text x="405.0" y="359.0" font-size="13" fill="#5b6472" font-weight="400" text-anchor="middle">from coming back</text>
+<rect x="570" y="290" width="210" height="90" rx="8" fill="#e8f0fb" stroke="#2f64b3" stroke-width="1.6"/>
+<text x="675.0" y="322.0" font-size="15" fill="#1f2937" font-weight="600" text-anchor="middle">Seen before?</text>
+<text x="675.0" y="341.0" font-size="13" fill="#5b6472" font-weight="400" text-anchor="middle">GEL counts the kind over</text>
+<text x="675.0" y="359.0" font-size="13" fill="#5b6472" font-weight="400" text-anchor="middle">all repositories</text>
+<rect x="840" y="290" width="230" height="90" rx="8" fill="#e8f5ec" stroke="#2f855a" stroke-width="1.6"/>
+<text x="955.0" y="322.0" font-size="15" fill="#1f2937" font-weight="600" text-anchor="middle">Rule</text>
+<text x="955.0" y="341.0" font-size="13" fill="#5b6472" font-weight="400" text-anchor="middle">no model, about a second,</text>
+<text x="955.0" y="359.0" font-size="13" fill="#5b6472" font-weight="400" text-anchor="middle">same answer every time</text>
+<polyline points="240,335 298,335" fill="none" stroke="#5b6472" stroke-width="1.8" marker-end="url(#an)"/>
+<polyline points="510,335 568,335" fill="none" stroke="#5b6472" stroke-width="1.8" marker-end="url(#an)"/>
+<polyline points="780,335 838,335" fill="none" stroke="#2f855a" stroke-width="1.8" marker-end="url(#ag)"/>
+<text x="809" y="327" font-size="13" fill="#2f855a" font-weight="500" text-anchor="middle">yes</text>
+<rect x="840" y="440" width="230" height="90" rx="8" fill="#fff6dc" stroke="#b7860b" stroke-width="1.6"/>
+<text x="955.0" y="472.0" font-size="15" fill="#1f2937" font-weight="600" text-anchor="middle">Replay</text>
+<text x="955.0" y="491.0" font-size="13" fill="#5b6472" font-weight="400" text-anchor="middle">red on the old code,</text>
+<text x="955.0" y="509.0" font-size="13" fill="#5b6472" font-weight="400" text-anchor="middle">silent on the fixed code</text>
+<polyline points="925,380 925,438" fill="none" stroke="#5b6472" stroke-width="1.8" marker-end="url(#an)"/>
+<text x="917" y="415" font-size="13" fill="#5b6472" font-weight="500" text-anchor="end">proof</text>
+<polyline points="985,438 985,382" fill="none" stroke="#2f855a" stroke-width="1.8" marker-end="url(#ag)"/>
+<text x="994" y="415" font-size="13" fill="#2f855a" font-weight="500" text-anchor="start">passes: keep it</text>
+<rect x="300" y="440" width="210" height="90" rx="8" fill="#f3f5f7" stroke="#9aa3af" stroke-width="1.6"/>
+<text x="405.0" y="481.0" font-size="15" fill="#1f2937" font-weight="600" text-anchor="middle">One test is enough</text>
+<text x="405.0" y="500.0" font-size="13" fill="#5b6472" font-weight="400" text-anchor="middle">until it is seen again</text>
+<polyline points="675,380 675,485 512,485" fill="none" stroke="#5b6472" stroke-width="1.8" marker-end="url(#an)"/>
+<text x="690" y="435" font-size="13" fill="#5b6472" font-weight="500" text-anchor="start">no</text>
+<polyline points="840,360 805,360 805,410 135,410 135,382" fill="none" stroke="#2f855a" stroke-width="1.8" marker-end="url(#ag)"/>
+<text x="430" y="403" font-size="13" fill="#2f855a" font-weight="500" text-anchor="middle">runs on every pull request in 110 repositories, so nobody has to find it again</text>
+</svg>
