@@ -21,6 +21,8 @@ import { isPaused, budget } from "../lib/brakes.mjs";
 import { SANDBOXES as SKIP } from "../lib/sandbox.mjs";
 import { findingCounts, stuckReasons, stuckTitle, stuckRepos, revertTitle, findIssue, raise, resolve } from "../lib/stuck.mjs";
 import { isRebuildable, isRed, rebuildChangesNothing, isRejected, askAgain } from "../lib/stale-pr.mjs";
+import { fromNode } from "../lib/first-try.mjs";
+import { TRIAL_QUERY, TRIAL_REPOS, trialCap, trialOf } from "../lib/trial.mjs";
 import { redBecauseOfBase } from "../lib/inherited-red.mjs";
 import { readinessLines } from "../lib/pr-body.mjs";
 import { dockerLeaveOut } from "../lib/fix-codescan.mjs";
@@ -134,6 +136,12 @@ const openPr = (repo) => {
   try { return sh("gh", ["pr", "list", "-R", repo, "--head", BRANCH, "--state", "open", "--json", "url", "-q", ".[0].url"]).trim(); } catch { return ""; }
 };
 
+/** This fixer's pull requests across the org, newest first, or null when GitHub does not say. */
+function fixesSoFar() {
+  try { return JSON.parse(sh("gh", ["api", "graphql", "-f", `query=${TRIAL_QUERY}`, "-f", `q=org:flisk-sh is:pr head:${BRANCH} sort:created-desc`])).data.search.nodes.map(fromNode); }
+  catch (e) { log(`::warning::the pull requests of ${FIXER} so far could not be read, so it counts as on trial: ${firstLine(e)}`); return null; }
+}
+
 /** True when the newest finished run of a deploy workflow on the default branch failed. */
 function deployRed(repo) {
   try {
@@ -206,8 +214,12 @@ const view = (url) => { try { return JSON.parse(sh("gh", ["pr", "view", url, "--
 const views = new Map(repos.filter((r) => waiting.get(r)).map((r) => [r, view(waiting.get(r))]));
 const rejected = new Set(FIXER === "mcp-server" ? [] : repos.filter((r) => isRejected(views.get(r))));
 const open = repos.filter((r) => waiting.get(r) && !rejected.has(r)).length;
-const { allow, why } = budget({ max: MAX, wip: WIP, open });
-log(`${open} loop PRs open (cap ${WIP}), may open ${allow} more`);
+// a rule without two clean merges is tried in two repositories first (docs/adr/0075); a repo named by hand is a person's choice
+const trial = opt("repo") ? { on: false } : trialOf(FIXER, fixesSoFar());
+const cap = trialCap(trial, { wip: WIP, open, rejected: rejected.size });
+const { allow, why } = budget({ max: MAX, ...cap });
+log(`${cap.open} loop PRs open (cap ${cap.wip}), may open ${allow} more`);
+if (trial.on) log(`On trial: ${FIXER} fixes ${TRIAL_REPOS} repositories at a time until ${TRIAL_REPOS} of them merged a fix as GEL opened it (${trial.proven} so far).`);
 // red PRs of the loop's own are rebuilt, whatever the cap says: they already count against it
 const red = new Set(!FIXERS[FIXER].autoMerge || FIXER === "mcp-server" ? [] : repos.filter((r) => isRebuildable(views.get(r))));
 if (!allow && !red.size && !rejected.size) { log(`Stopped by the brake: ${why}.`); process.exit(0); }
@@ -341,4 +353,4 @@ for (const repo of repos) {
     alarm(repo, [`the run failed: ${String(e.stderr || e.message).split("\n")[0]}`]);
   }
 }
-log(`${opened} ${dry ? "would be opened" : "opened"} (max ${MAX}, cap ${WIP} open)`);
+log(`${opened} ${dry ? "would be opened" : "opened"} (max ${MAX}, cap ${cap.wip} open)`);
