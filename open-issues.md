@@ -1,6 +1,6 @@
-# Open issues (2026-12-27 05:56 UTC)
+# Open issues (2026-12-27 07:01 UTC)
 
-460 open issues in 99 repositories; 207 are in the queues below (at most 20 each).
+455 open issues in 99 repositories; 202 are in the queues below (at most 20 each).
 
 | Repository | Open | In queue | Taken by an open PR | Hunts to close |
 |---|---|---|---|---|
@@ -12,11 +12,11 @@
 | flisk-sh/fliskos | 12 | 8 | 0 | 0 |
 | flisk-sh/flisk-sh.github.io | 11 | 10 | 0 | 0 |
 | flisk-sh/host | 10 | 8 | 0 | 0 |
-| flisk-sh/grow | 10 | 5 | 0 | 0 |
 | flisk-sh/gel | 10 | 8 | 0 | 0 |
+| flisk-sh/grow | 9 | 4 | 0 | 0 |
 | flisk-sh/website | 8 | 7 | 0 | 0 |
-| flisk-sh/flisk-inference | 7 | 4 | 0 | 0 |
 | flisk-sh/releases | 6 | 5 | 0 | 0 |
+| flisk-sh/flisk-inference | 6 | 3 | 0 | 0 |
 | flisk-sh/fleet | 6 | 5 | 0 | 0 |
 | flisk-sh/browser | 6 | 6 | 0 | 0 |
 | flisk-sh/platform | 6 | 6 | 0 | 0 |
@@ -27,8 +27,6 @@
 | flisk-sh/search | 4 | 1 | 0 | 0 |
 | flisk-sh/flisk-saas-starter | 3 | 0 | 0 | 0 |
 | flisk-sh/flisk-ecommerce-example | 3 | 2 | 0 | 0 |
-| flisk-sh/analytics | 3 | 2 | 0 | 0 |
-| flisk-sh/learn | 3 | 2 | 0 | 0 |
 | flisk-sh/connectors | 3 | 3 | 0 | 0 |
 | flisk-sh/maps | 3 | 0 | 0 | 0 |
 | flisk-sh/ship | 3 | 2 | 0 | 0 |
@@ -44,11 +42,12 @@
 | flisk-sh/flisk-thor-storefront | 2 | 1 | 0 | 0 |
 | flisk-sh/codeql-starlark | 2 | 1 | 0 | 0 |
 | flisk-sh/command-comparer | 2 | 1 | 0 | 0 |
-| flisk-sh/readme-score | 2 | 1 | 0 | 0 |
 | flisk-sh/flisk-export | 2 | 1 | 0 | 0 |
 | flisk-sh/readme-diagram | 2 | 1 | 0 | 0 |
 | flisk-sh/homebrew-tap | 2 | 1 | 0 | 0 |
 | flisk-sh/flisk.si | 2 | 1 | 0 | 0 |
+| flisk-sh/analytics | 2 | 1 | 0 | 0 |
+| flisk-sh/learn | 2 | 1 | 0 | 0 |
 | flisk-sh/login | 2 | 2 | 0 | 0 |
 | flisk-sh/translate | 2 | 1 | 0 | 0 |
 | flisk-sh/flisk-user-management | 1 | 0 | 0 | 0 |
@@ -72,6 +71,7 @@
 | flisk-sh/citable | 1 | 0 | 0 | 0 |
 | flisk-sh/flisk-template-launch | 1 | 0 | 0 | 0 |
 | flisk-sh/pages | 1 | 0 | 0 | 0 |
+| flisk-sh/readme-score | 1 | 0 | 0 | 0 |
 | flisk-sh/flisk-tools | 1 | 0 | 0 | 0 |
 | flisk-sh/live-preview | 1 | 0 | 0 | 0 |
 | flisk-sh/flisk-template-portal | 1 | 0 | 0 | 0 |
