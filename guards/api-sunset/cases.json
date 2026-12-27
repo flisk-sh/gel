@@ -1,0 +1,60 @@
+[
+ {
+  "name": "deprecated with no date",
+  "label": "bad",
+  "files": {
+   "openapi.json": "{\n \"openapi\": \"3.1.0\",\n \"info\": {\n  \"title\": \"Shop\",\n  \"version\": \"1\"\n },\n \"paths\": {\n  \"/v1/items\": {\n   \"get\": {\n    \"operationId\": \"listItems\",\n    \"description\": \"Use /v2/items.\",\n    \"responses\": {\n     \"200\": {\n      \"description\": \"x\",\n      \"content\": {\n       \"application/json\": {\n        \"schema\": {\n         \"type\": \"object\",\n         \"properties\": {\n          \"items\": {\n           \"type\": \"array\",\n           \"items\": {\n            \"type\": \"object\"\n           }\n          },\n          \"next\": {\n           \"type\": \"string\"\n          }\n         }\n        }\n       }\n      }\n     },\n     \"400\": {\n      \"description\": \"x\",\n      \"content\": {\n       \"application/json\": {\n        \"schema\": {\n         \"type\": \"object\",\n         \"properties\": {\n          \"error\": {\n           \"type\": \"object\",\n           \"properties\": {\n            \"code\": {\n             \"type\": \"string\"\n            },\n            \"message\": {\n             \"type\": \"string\"\n            }\n           }\n          }\n         }\n        }\n       }\n      }\n     }\n    },\n    \"deprecated\": true\n   }\n  }\n }\n}"
+  }
+ },
+ {
+  "name": "deprecated in YAML",
+  "label": "bad",
+  "files": {
+   "openapi.yaml": "openapi: 3.1.0\npaths:\n  /v1/items:\n    get:\n      deprecated: true\n      responses:\n        \"200\":\n          description: ok\n"
+  }
+ },
+ {
+  "name": "a date, where the house asks for the headers",
+  "label": "bad",
+  "cfg": {
+   "api": {
+    "sunset": [
+     "Deprecation",
+     "Sunset"
+    ]
+   }
+  },
+  "files": {
+   "openapi.json": "{\n \"openapi\": \"3.1.0\",\n \"info\": {\n  \"title\": \"Shop\",\n  \"version\": \"1\"\n },\n \"paths\": {\n  \"/v1/items\": {\n   \"get\": {\n    \"operationId\": \"listItems\",\n    \"description\": \"Ends 2027-03-01.\",\n    \"responses\": {\n     \"200\": {\n      \"description\": \"x\",\n      \"content\": {\n       \"application/json\": {\n        \"schema\": {\n         \"type\": \"object\",\n         \"properties\": {\n          \"items\": {\n           \"type\": \"array\",\n           \"items\": {\n            \"type\": \"object\"\n           }\n          },\n          \"next\": {\n           \"type\": \"string\"\n          }\n         }\n        }\n       }\n      }\n     },\n     \"400\": {\n      \"description\": \"x\",\n      \"content\": {\n       \"application/json\": {\n        \"schema\": {\n         \"type\": \"object\",\n         \"properties\": {\n          \"error\": {\n           \"type\": \"object\",\n           \"properties\": {\n            \"code\": {\n             \"type\": \"string\"\n            },\n            \"message\": {\n             \"type\": \"string\"\n            }\n           }\n          }\n         }\n        }\n       }\n      }\n     }\n    },\n    \"deprecated\": true\n   }\n  }\n }\n}"
+  }
+ },
+ {
+  "name": "a date in the description",
+  "label": "good",
+  "files": {
+   "openapi.json": "{\n \"openapi\": \"3.1.0\",\n \"info\": {\n  \"title\": \"Shop\",\n  \"version\": \"1\"\n },\n \"paths\": {\n  \"/v1/items\": {\n   \"get\": {\n    \"operationId\": \"listItems\",\n    \"description\": \"Ends March 1, 2027. Use /v2/items.\",\n    \"responses\": {\n     \"200\": {\n      \"description\": \"x\",\n      \"content\": {\n       \"application/json\": {\n        \"schema\": {\n         \"type\": \"object\",\n         \"properties\": {\n          \"items\": {\n           \"type\": \"array\",\n           \"items\": {\n            \"type\": \"object\"\n           }\n          },\n          \"next\": {\n           \"type\": \"string\"\n          }\n         }\n        }\n       }\n      }\n     },\n     \"400\": {\n      \"description\": \"x\",\n      \"content\": {\n       \"application/json\": {\n        \"schema\": {\n         \"type\": \"object\",\n         \"properties\": {\n          \"error\": {\n           \"type\": \"object\",\n           \"properties\": {\n            \"code\": {\n             \"type\": \"string\"\n            },\n            \"message\": {\n             \"type\": \"string\"\n            }\n           }\n          }\n         }\n        }\n       }\n      }\n     }\n    },\n    \"deprecated\": true\n   }\n  }\n }\n}"
+  }
+ },
+ {
+  "name": "the headers",
+  "label": "good",
+  "cfg": {
+   "api": {
+    "sunset": [
+     "Deprecation",
+     "Sunset"
+    ]
+   }
+  },
+  "files": {
+   "openapi.json": "{\n \"openapi\": \"3.1.0\",\n \"info\": {\n  \"title\": \"Shop\",\n  \"version\": \"1\"\n },\n \"paths\": {\n  \"/v1/items\": {\n   \"get\": {\n    \"operationId\": \"listItems\",\n    \"description\": \"The items\",\n    \"responses\": {\n     \"200\": {\n      \"description\": \"ok\",\n      \"headers\": {\n       \"Deprecation\": {},\n       \"Sunset\": {}\n      }\n     }\n    },\n    \"deprecated\": true\n   }\n  }\n }\n}"
+  }
+ },
+ {
+  "name": "nothing is deprecated",
+  "label": "good",
+  "files": {
+   "openapi.json": "{\n \"openapi\": \"3.1.0\",\n \"info\": {\n  \"title\": \"Shop\",\n  \"version\": \"1\"\n },\n \"paths\": {\n  \"/v1/items\": {\n   \"get\": {\n    \"operationId\": \"listItems\",\n    \"description\": \"The items\",\n    \"responses\": {\n     \"200\": {\n      \"description\": \"x\",\n      \"content\": {\n       \"application/json\": {\n        \"schema\": {\n         \"type\": \"object\",\n         \"properties\": {\n          \"items\": {\n           \"type\": \"array\",\n           \"items\": {\n            \"type\": \"object\"\n           }\n          },\n          \"next\": {\n           \"type\": \"string\"\n          }\n         }\n        }\n       }\n      }\n     },\n     \"400\": {\n      \"description\": \"x\",\n      \"content\": {\n       \"application/json\": {\n        \"schema\": {\n         \"type\": \"object\",\n         \"properties\": {\n          \"error\": {\n           \"type\": \"object\",\n           \"properties\": {\n            \"code\": {\n             \"type\": \"string\"\n            },\n            \"message\": {\n             \"type\": \"string\"\n            }\n           }\n          }\n         }\n        }\n       }\n      }\n     }\n    }\n   }\n  }\n }\n}"
+  }
+ }
+]

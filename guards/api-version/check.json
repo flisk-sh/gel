@@ -1,0 +1,18 @@
+{
+  "name": "api-version",
+  "set": "core",
+  "guard": "api",
+  "level": "report",
+  "what": "A new API whose addresses carry no version",
+  "rule": "a pull request adds an OpenAPI file, or a new version in one, and its paths have no `/v1` or the like, in the path or in the address of the server. A version in a parameter or header counts. Addresses that were there are left alone, and so are `/health`, `/openapi.json` and the like",
+  "kinds": [
+    "api",
+    "pull-request"
+  ],
+  "because": {
+    "seen": [
+      "https://github.com/flisk-sh/analytics/blob/82597751af79434f32d3a0b0c63366eab05f5c13/src/openapi.js",
+      "https://github.com/flisk-sh/founder/blob/5bad469885405db1e44c3edaffb2ef222fe98cb6/src/openapi.js"
+    ]
+  }
+}

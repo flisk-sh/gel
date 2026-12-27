@@ -1,0 +1,98 @@
+[
+ {
+  "name": "two styles in one new API",
+  "label": "bad",
+  "base": {
+   "README.md": "readme"
+  },
+  "files": {
+   "openapi.json": "{\n \"openapi\": \"3.1.0\",\n \"info\": {\n  \"title\": \"Shop\",\n  \"version\": \"1\"\n },\n \"paths\": {\n  \"/v1/items\": {\n   \"get\": {\n    \"operationId\": \"listItems\",\n    \"description\": \"The items\",\n    \"responses\": {\n     \"200\": {\n      \"description\": \"x\",\n      \"content\": {\n       \"application/json\": {\n        \"schema\": {\n         \"type\": \"object\",\n         \"properties\": {\n          \"items\": {\n           \"type\": \"array\",\n           \"items\": {\n            \"type\": \"object\"\n           }\n          },\n          \"next\": {\n           \"type\": \"string\"\n          }\n         }\n        }\n       }\n      }\n     },\n     \"400\": {\n      \"description\": \"x\",\n      \"content\": {\n       \"application/json\": {\n        \"schema\": {\n         \"type\": \"object\",\n         \"properties\": {\n          \"error\": {\n           \"type\": \"object\",\n           \"properties\": {\n            \"code\": {\n             \"type\": \"string\"\n            },\n            \"message\": {\n             \"type\": \"string\"\n            }\n           }\n          }\n         }\n        }\n       }\n      }\n     }\n    },\n    \"parameters\": [\n     {\n      \"name\": \"pageSize\",\n      \"in\": \"query\"\n     },\n     {\n      \"name\": \"sort_by\",\n      \"in\": \"query\"\n     },\n     {\n      \"name\": \"sortOrder\",\n      \"in\": \"query\"\n     }\n    ]\n   }\n  }\n }\n}"
+  }
+ },
+ {
+  "name": "a bare list",
+  "label": "bad",
+  "base": {
+   "README.md": "readme"
+  },
+  "files": {
+   "openapi.json": "{\n \"openapi\": \"3.1.0\",\n \"info\": {\n  \"title\": \"Shop\",\n  \"version\": \"1\"\n },\n \"paths\": {\n  \"/v1/items\": {\n   \"get\": {\n    \"operationId\": \"listItems\",\n    \"description\": \"The items\",\n    \"responses\": {\n     \"200\": {\n      \"description\": \"x\",\n      \"content\": {\n       \"application/json\": {\n        \"schema\": {\n         \"type\": \"array\",\n         \"items\": {\n          \"type\": \"object\"\n         }\n        }\n       }\n      }\n     }\n    }\n   }\n  }\n }\n}"
+  }
+ },
+ {
+  "name": "not the style, time and list of the house",
+  "label": "bad",
+  "base": {
+   "README.md": "readme"
+  },
+  "cfg": {
+   "api": {
+    "names": "camelCase",
+    "time": "date-time",
+    "list": [
+     "items",
+     "next"
+    ]
+   }
+  },
+  "files": {
+   "openapi.json": "{\n \"openapi\": \"3.1.0\",\n \"info\": {\n  \"title\": \"Shop\",\n  \"version\": \"1\"\n },\n \"paths\": {\n  \"/v1/items\": {\n   \"get\": {\n    \"operationId\": \"listItems\",\n    \"description\": \"The items\",\n    \"responses\": {\n     \"200\": {\n      \"description\": \"x\",\n      \"content\": {\n       \"application/json\": {\n        \"schema\": {\n         \"type\": \"object\",\n         \"properties\": {\n          \"data\": {\n           \"type\": \"array\",\n           \"items\": {\n            \"type\": \"object\",\n            \"properties\": {\n             \"created_at\": {\n              \"type\": \"integer\"\n             }\n            }\n           }\n          }\n         }\n        }\n       }\n      }\n     }\n    }\n   }\n  }\n }\n}"
+  }
+ },
+ {
+  "name": "snake_case all over",
+  "label": "good",
+  "base": {
+   "README.md": "readme"
+  },
+  "files": {
+   "openapi.json": "{\n \"openapi\": \"3.1.0\",\n \"info\": {\n  \"title\": \"Shop\",\n  \"version\": \"1\"\n },\n \"paths\": {\n  \"/v1/items\": {\n   \"get\": {\n    \"operationId\": \"listItems\",\n    \"description\": \"The items\",\n    \"responses\": {\n     \"200\": {\n      \"description\": \"x\",\n      \"content\": {\n       \"application/json\": {\n        \"schema\": {\n         \"type\": \"object\",\n         \"properties\": {\n          \"items\": {\n           \"type\": \"array\",\n           \"items\": {\n            \"type\": \"object\"\n           }\n          },\n          \"next\": {\n           \"type\": \"string\"\n          }\n         }\n        }\n       }\n      }\n     },\n     \"400\": {\n      \"description\": \"x\",\n      \"content\": {\n       \"application/json\": {\n        \"schema\": {\n         \"type\": \"object\",\n         \"properties\": {\n          \"error\": {\n           \"type\": \"object\",\n           \"properties\": {\n            \"code\": {\n             \"type\": \"string\"\n            },\n            \"message\": {\n             \"type\": \"string\"\n            }\n           }\n          }\n         }\n        }\n       }\n      }\n     }\n    },\n    \"parameters\": [\n     {\n      \"name\": \"page_size\",\n      \"in\": \"query\"\n     }\n    ]\n   }\n  }\n }\n}"
+  }
+ },
+ {
+  "name": "the shape of the house",
+  "label": "good",
+  "base": {
+   "README.md": "readme"
+  },
+  "cfg": {
+   "api": {
+    "names": "camelCase",
+    "time": "date-time",
+    "list": [
+     "items",
+     "next"
+    ]
+   }
+  },
+  "files": {
+   "openapi.json": "{\n \"openapi\": \"3.1.0\",\n \"info\": {\n  \"title\": \"Shop\",\n  \"version\": \"1\"\n },\n \"paths\": {\n  \"/v1/items\": {\n   \"get\": {\n    \"operationId\": \"listItems\",\n    \"description\": \"The items\",\n    \"responses\": {\n     \"200\": {\n      \"description\": \"x\",\n      \"content\": {\n       \"application/json\": {\n        \"schema\": {\n         \"type\": \"object\",\n         \"properties\": {\n          \"items\": {\n           \"type\": \"array\",\n           \"items\": {\n            \"type\": \"object\"\n           }\n          },\n          \"next\": {\n           \"type\": \"string\"\n          }\n         }\n        }\n       }\n      }\n     },\n     \"400\": {\n      \"description\": \"x\",\n      \"content\": {\n       \"application/json\": {\n        \"schema\": {\n         \"type\": \"object\",\n         \"properties\": {\n          \"error\": {\n           \"type\": \"object\",\n           \"properties\": {\n            \"code\": {\n             \"type\": \"string\"\n            },\n            \"message\": {\n             \"type\": \"string\"\n            }\n           }\n          }\n         }\n        }\n       }\n      }\n     }\n    }\n   }\n  },\n  \"/v1/items/{id}\": {\n   \"get\": {\n    \"operationId\": \"one\",\n    \"description\": \"The items\",\n    \"responses\": {\n     \"200\": {\n      \"description\": \"x\",\n      \"content\": {\n       \"application/json\": {\n        \"schema\": {\n         \"type\": \"object\",\n         \"properties\": {\n          \"createdAt\": {\n           \"type\": \"string\",\n           \"format\": \"date-time\"\n          },\n          \"tags\": {\n           \"type\": \"array\"\n          }\n         }\n        }\n       }\n      }\n     }\n    }\n   }\n  }\n }\n}"
+  }
+ },
+ {
+  "name": "an API that keeps the names of a well-known one",
+  "label": "good",
+  "base": {
+   "README.md": "readme"
+  },
+  "cfg": {
+   "api": {
+    "names": "any",
+    "list": "any"
+   }
+  },
+  "files": {
+   "openapi.json": "{\n \"openapi\": \"3.1.0\",\n \"info\": {\n  \"title\": \"Shop\",\n  \"version\": \"1\"\n },\n \"paths\": {\n  \"/v1/items\": {\n   \"get\": {\n    \"operationId\": \"listItems\",\n    \"description\": \"The items\",\n    \"responses\": {\n     \"200\": {\n      \"description\": \"x\",\n      \"content\": {\n       \"application/json\": {\n        \"schema\": {\n         \"type\": \"object\",\n         \"properties\": {\n          \"items\": {\n           \"type\": \"array\",\n           \"items\": {\n            \"type\": \"object\"\n           }\n          },\n          \"next\": {\n           \"type\": \"string\"\n          }\n         }\n        }\n       }\n      }\n     },\n     \"400\": {\n      \"description\": \"x\",\n      \"content\": {\n       \"application/json\": {\n        \"schema\": {\n         \"type\": \"object\",\n         \"properties\": {\n          \"error\": {\n           \"type\": \"object\",\n           \"properties\": {\n            \"code\": {\n             \"type\": \"string\"\n            },\n            \"message\": {\n             \"type\": \"string\"\n            }\n           }\n          }\n         }\n        }\n       }\n      }\n     }\n    },\n    \"parameters\": [\n     {\n      \"name\": \"max_tokens\",\n      \"in\": \"query\"\n     }\n    ]\n   }\n  }\n }\n}"
+  }
+ },
+ {
+  "name": "a bare list in an API that was there",
+  "label": "good",
+  "base": {
+   "openapi.json": "{\n \"openapi\": \"3.1.0\",\n \"info\": {\n  \"title\": \"Shop\",\n  \"version\": \"1\"\n },\n \"paths\": {\n  \"/v1/items\": {\n   \"get\": {\n    \"operationId\": \"listItems\",\n    \"description\": \"The items\",\n    \"responses\": {\n     \"200\": {\n      \"description\": \"x\",\n      \"content\": {\n       \"application/json\": {\n        \"schema\": {\n         \"type\": \"object\",\n         \"properties\": {\n          \"items\": {\n           \"type\": \"array\",\n           \"items\": {\n            \"type\": \"object\"\n           }\n          },\n          \"next\": {\n           \"type\": \"string\"\n          }\n         }\n        }\n       }\n      }\n     },\n     \"400\": {\n      \"description\": \"x\",\n      \"content\": {\n       \"application/json\": {\n        \"schema\": {\n         \"type\": \"object\",\n         \"properties\": {\n          \"error\": {\n           \"type\": \"object\",\n           \"properties\": {\n            \"code\": {\n             \"type\": \"string\"\n            },\n            \"message\": {\n             \"type\": \"string\"\n            }\n           }\n          }\n         }\n        }\n       }\n      }\n     }\n    }\n   }\n  }\n }\n}"
+  },
+  "files": {
+   "openapi.json": "{\n \"openapi\": \"3.1.0\",\n \"info\": {\n  \"title\": \"Shop\",\n  \"version\": \"1\"\n },\n \"paths\": {\n  \"/v1/items\": {\n   \"get\": {\n    \"operationId\": \"listItems\",\n    \"description\": \"The items\",\n    \"responses\": {\n     \"200\": {\n      \"description\": \"x\",\n      \"content\": {\n       \"application/json\": {\n        \"schema\": {\n         \"type\": \"array\",\n         \"items\": {\n          \"type\": \"object\"\n         }\n        }\n       }\n      }\n     }\n    }\n   }\n  }\n }\n}"
+  }
+ }
+]

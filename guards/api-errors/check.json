@@ -1,0 +1,17 @@
+{
+  "name": "api-errors",
+  "set": "core",
+  "guard": "api",
+  "level": "report",
+  "what": "Errors that look different from call to call, or don't say when to come back",
+  "rule": "an error answer in an OpenAPI file has no field in common with the shape most errors have; a `429` names no `Retry-After` header; or, with no file to read, the code of an API has no `code` in its errors and no problem document (RFC 9457). A house can name the fields for a new API (`\"api\": {\"error\": [\"error.code\", \"error.message\"]}`)",
+  "kinds": [
+    "api"
+  ],
+  "because": {
+    "seen": [
+      "https://github.com/flisk-sh/analytics/blob/82597751af79434f32d3a0b0c63366eab05f5c13/src/openapi.js",
+      "https://github.com/flisk-sh/fleet/blob/136c9a9f3d00d77904814c7ccdae0e98bfb63ada/src/openapi.js"
+    ]
+  }
+}

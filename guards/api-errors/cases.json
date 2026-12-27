@@ -1,0 +1,99 @@
+[
+ {
+  "name": "API errors carry no code or hint",
+  "label": "bad",
+  "files": {
+   "openapi.json": "{\"openapi\":\"3.1.0\",\"info\":{\"title\":\"t\",\"version\":\"1\"},\"paths\":{\"/v1/pods\":{\"get\":{\"operationId\":\"listPods\",\"description\":\"List pods.\",\"responses\":{\"200\":{\"description\":\"ok\"}}}}}}",
+   "src/api.js": "if (path === '/v1/pods' && request.method === 'GET') return listPods();\nreturn json(404, { error: 'no such API route' });\n"
+  }
+ },
+ {
+  "name": "one call answers with an error of its own",
+  "label": "bad",
+  "files": {
+   "openapi.json": "{\n \"openapi\": \"3.1.0\",\n \"info\": {\n  \"title\": \"Shop\",\n  \"version\": \"1\"\n },\n \"paths\": {\n  \"/v1/items\": {\n   \"get\": {\n    \"operationId\": \"listItems\",\n    \"description\": \"The items\",\n    \"responses\": {\n     \"200\": {\n      \"description\": \"x\",\n      \"content\": {\n       \"application/json\": {\n        \"schema\": {\n         \"type\": \"object\",\n         \"properties\": {\n          \"items\": {\n           \"type\": \"array\",\n           \"items\": {\n            \"type\": \"object\"\n           }\n          },\n          \"next\": {\n           \"type\": \"string\"\n          }\n         }\n        }\n       }\n      }\n     },\n     \"400\": {\n      \"description\": \"x\",\n      \"content\": {\n       \"application/json\": {\n        \"schema\": {\n         \"type\": \"object\",\n         \"properties\": {\n          \"error\": {\n           \"type\": \"object\",\n           \"properties\": {\n            \"code\": {\n             \"type\": \"string\"\n            },\n            \"message\": {\n             \"type\": \"string\"\n            }\n           }\n          }\n         }\n        }\n       }\n      }\n     }\n    }\n   },\n   \"post\": {\n    \"operationId\": \"add\",\n    \"description\": \"The items\",\n    \"responses\": {\n     \"400\": {\n      \"description\": \"x\",\n      \"content\": {\n       \"application/json\": {\n        \"schema\": {\n         \"type\": \"object\",\n         \"properties\": {\n          \"detail\": {\n           \"type\": \"string\"\n          }\n         }\n        }\n       }\n      }\n     },\n     \"404\": {\n      \"description\": \"x\",\n      \"content\": {\n       \"application/json\": {\n        \"schema\": {\n         \"type\": \"object\",\n         \"properties\": {\n          \"error\": {\n           \"type\": \"object\",\n           \"properties\": {\n            \"code\": {\n             \"type\": \"string\"\n            },\n            \"message\": {\n             \"type\": \"string\"\n            }\n           }\n          }\n         }\n        }\n       }\n      }\n     }\n    }\n   }\n  }\n }\n}"
+  }
+ },
+ {
+  "name": "the same name, once a text and twice an object",
+  "label": "bad",
+  "files": {
+   "openapi.json": "{\n \"openapi\": \"3.1.0\",\n \"info\": {\n  \"title\": \"Shop\",\n  \"version\": \"1\"\n },\n \"paths\": {\n  \"/v1/items\": {\n   \"get\": {\n    \"operationId\": \"listItems\",\n    \"description\": \"The items\",\n    \"responses\": {\n     \"200\": {\n      \"description\": \"x\",\n      \"content\": {\n       \"application/json\": {\n        \"schema\": {\n         \"type\": \"object\",\n         \"properties\": {\n          \"items\": {\n           \"type\": \"array\",\n           \"items\": {\n            \"type\": \"object\"\n           }\n          },\n          \"next\": {\n           \"type\": \"string\"\n          }\n         }\n        }\n       }\n      }\n     },\n     \"400\": {\n      \"description\": \"x\",\n      \"content\": {\n       \"application/json\": {\n        \"schema\": {\n         \"type\": \"object\",\n         \"properties\": {\n          \"error\": {\n           \"type\": \"object\",\n           \"properties\": {\n            \"code\": {\n             \"type\": \"string\"\n            },\n            \"message\": {\n             \"type\": \"string\"\n            }\n           }\n          }\n         }\n        }\n       }\n      }\n     }\n    }\n   },\n   \"post\": {\n    \"operationId\": \"add\",\n    \"description\": \"The items\",\n    \"responses\": {\n     \"400\": {\n      \"description\": \"x\",\n      \"content\": {\n       \"application/json\": {\n        \"schema\": {\n         \"type\": \"object\",\n         \"properties\": {\n          \"error\": {\n           \"type\": \"string\"\n          }\n         }\n        }\n       }\n      }\n     },\n     \"404\": {\n      \"description\": \"x\",\n      \"content\": {\n       \"application/json\": {\n        \"schema\": {\n         \"type\": \"object\",\n         \"properties\": {\n          \"error\": {\n           \"type\": \"object\",\n           \"properties\": {\n            \"code\": {\n             \"type\": \"string\"\n            },\n            \"message\": {\n             \"type\": \"string\"\n            }\n           }\n          }\n         }\n        }\n       }\n      }\n     }\n    }\n   }\n  }\n }\n}"
+  }
+ },
+ {
+  "name": "429 with no Retry-After",
+  "label": "bad",
+  "files": {
+   "openapi.json": "{\n \"openapi\": \"3.1.0\",\n \"info\": {\n  \"title\": \"Shop\",\n  \"version\": \"1\"\n },\n \"paths\": {\n  \"/v1/items\": {\n   \"get\": {\n    \"operationId\": \"listItems\",\n    \"description\": \"The items\",\n    \"responses\": {\n     \"429\": {\n      \"description\": \"x\",\n      \"content\": {\n       \"application/json\": {\n        \"schema\": {\n         \"type\": \"object\",\n         \"properties\": {\n          \"error\": {\n           \"type\": \"object\",\n           \"properties\": {\n            \"code\": {\n             \"type\": \"string\"\n            },\n            \"message\": {\n             \"type\": \"string\"\n            }\n           }\n          }\n         }\n        }\n       }\n      }\n     }\n    }\n   }\n  }\n }\n}"
+  }
+ },
+ {
+  "name": "a new API without the fields of the house",
+  "label": "bad",
+  "base": {
+   "README.md": "readme"
+  },
+  "cfg": {
+   "api": {
+    "error": [
+     "error.code",
+     "error.message"
+    ]
+   }
+  },
+  "files": {
+   "openapi.json": "{\n \"openapi\": \"3.1.0\",\n \"info\": {\n  \"title\": \"Shop\",\n  \"version\": \"1\"\n },\n \"paths\": {\n  \"/v1/items\": {\n   \"get\": {\n    \"operationId\": \"listItems\",\n    \"description\": \"The items\",\n    \"responses\": {\n     \"400\": {\n      \"description\": \"x\",\n      \"content\": {\n       \"application/json\": {\n        \"schema\": {\n         \"type\": \"object\",\n         \"properties\": {\n          \"error\": {\n           \"type\": \"string\"\n          }\n         }\n        }\n       }\n      }\n     }\n    }\n   }\n  }\n }\n}"
+  }
+ },
+ {
+  "name": "all errors alike, and 429 says when",
+  "label": "good",
+  "base": {
+   "README.md": "readme"
+  },
+  "cfg": {
+   "api": {
+    "error": [
+     "error.code",
+     "error.message"
+    ]
+   }
+  },
+  "files": {
+   "openapi.json": "{\n \"openapi\": \"3.1.0\",\n \"info\": {\n  \"title\": \"Shop\",\n  \"version\": \"1\"\n },\n \"paths\": {\n  \"/v1/items\": {\n   \"get\": {\n    \"operationId\": \"listItems\",\n    \"description\": \"The items\",\n    \"responses\": {\n     \"400\": {\n      \"description\": \"x\",\n      \"content\": {\n       \"application/json\": {\n        \"schema\": {\n         \"type\": \"object\",\n         \"properties\": {\n          \"error\": {\n           \"type\": \"object\",\n           \"properties\": {\n            \"code\": {\n             \"type\": \"string\"\n            },\n            \"message\": {\n             \"type\": \"string\"\n            }\n           }\n          }\n         }\n        }\n       }\n      }\n     },\n     \"429\": {\n      \"description\": \"x\",\n      \"content\": {\n       \"application/json\": {\n        \"schema\": {\n         \"type\": \"object\",\n         \"properties\": {\n          \"error\": {\n           \"type\": \"object\",\n           \"properties\": {\n            \"code\": {\n             \"type\": \"string\"\n            },\n            \"message\": {\n             \"type\": \"string\"\n            }\n           }\n          }\n         }\n        }\n       }\n      },\n      \"headers\": {\n       \"Retry-After\": {\n        \"schema\": {\n         \"type\": \"integer\"\n        }\n       }\n      }\n     }\n    }\n   }\n  }\n }\n}"
+  }
+ },
+ {
+  "name": "an API that was there keeps its errors",
+  "label": "good",
+  "base": {
+   "openapi.json": "{\n \"openapi\": \"3.1.0\",\n \"info\": {\n  \"title\": \"Shop\",\n  \"version\": \"1\"\n },\n \"paths\": {\n  \"/v1/items\": {\n   \"get\": {\n    \"operationId\": \"listItems\",\n    \"description\": \"The items\",\n    \"responses\": {\n     \"200\": {\n      \"description\": \"x\",\n      \"content\": {\n       \"application/json\": {\n        \"schema\": {\n         \"type\": \"object\",\n         \"properties\": {\n          \"items\": {\n           \"type\": \"array\",\n           \"items\": {\n            \"type\": \"object\"\n           }\n          },\n          \"next\": {\n           \"type\": \"string\"\n          }\n         }\n        }\n       }\n      }\n     },\n     \"400\": {\n      \"description\": \"x\",\n      \"content\": {\n       \"application/json\": {\n        \"schema\": {\n         \"type\": \"object\",\n         \"properties\": {\n          \"error\": {\n           \"type\": \"object\",\n           \"properties\": {\n            \"code\": {\n             \"type\": \"string\"\n            },\n            \"message\": {\n             \"type\": \"string\"\n            }\n           }\n          }\n         }\n        }\n       }\n      }\n     }\n    }\n   }\n  }\n }\n}"
+  },
+  "cfg": {
+   "api": {
+    "error": [
+     "error.code",
+     "error.message"
+    ]
+   }
+  },
+  "files": {
+   "openapi.json": "{\n \"openapi\": \"3.1.0\",\n \"info\": {\n  \"title\": \"Shop\",\n  \"version\": \"1\"\n },\n \"paths\": {\n  \"/v1/items\": {\n   \"get\": {\n    \"operationId\": \"listItems\",\n    \"description\": \"The items\",\n    \"responses\": {\n     \"400\": {\n      \"description\": \"x\",\n      \"content\": {\n       \"application/json\": {\n        \"schema\": {\n         \"type\": \"object\",\n         \"properties\": {\n          \"error\": {\n           \"type\": \"string\"\n          }\n         }\n        }\n       }\n      }\n     }\n    }\n   }\n  },\n  \"/v1/orders\": {\n   \"get\": {\n    \"operationId\": \"listItems\",\n    \"description\": \"The items\",\n    \"responses\": {\n     \"400\": {\n      \"description\": \"x\",\n      \"content\": {\n       \"application/json\": {\n        \"schema\": {\n         \"type\": \"object\",\n         \"properties\": {\n          \"error\": {\n           \"type\": \"string\"\n          }\n         }\n        }\n       }\n      }\n     }\n    }\n   }\n  }\n }\n}"
+  }
+ },
+ {
+  "name": "a code in the source, no hint",
+  "label": "good",
+  "files": {
+   "src/index.js": "export default { fetch(req) { const { pathname } = new URL(req.url); if (pathname === '/v1/items') return items(req); return Response.json({ error: { code: 'not_found' } }, { status: 404 }); } };\n"
+  }
+ },
+ {
+  "name": "a problem document",
+  "label": "good",
+  "files": {
+   "src/index.js": "export default { fetch(req) { const { pathname } = new URL(req.url); if (pathname === '/v1/items') return items(req); return Response.json({ error: 'no' }, { status: 404, headers: { 'content-type': 'application/problem+json' } }); } };\n"
+  }
+ }
+]

@@ -1,12 +1,5 @@
 [
  {
-  "name": "openapi operation has operationId, description and responses",
-  "label": "good",
-  "files": {
-   "openapi.json": "{\"openapi\":\"3.1.0\",\"info\":{\"title\":\"t\",\"version\":\"1\"},\"paths\":{\"/v1/pods\":{\"get\":{\"operationId\":\"listPods\",\"description\":\"List the caller's pods.\",\"responses\":{\"200\":{\"description\":\"ok\"}}}}}}"
-  }
- },
- {
   "name": "Organization JSON-LD has contactPoint and address",
   "label": "good",
   "files": {
@@ -28,34 +21,12 @@
   }
  },
  {
-  "name": "API errors carry code and hint",
-  "label": "good",
-  "files": {
-   "openapi.json": "{\"openapi\":\"3.1.0\",\"info\":{\"title\":\"t\",\"version\":\"1\"},\"paths\":{\"/v1/pods\":{\"get\":{\"operationId\":\"listPods\",\"description\":\"List pods.\",\"responses\":{\"200\":{\"description\":\"ok\"}}}}}}",
-   "src/api.js": "const notFound = () => json(404, { error: 'no such API route', code: 'not_found', hint: 'See /openapi.json for the route list.' });\nif (path === '/v1/pods' && request.method === 'GET') return listPods();\n"
-  }
- },
- {
   "name": "trust pages carry more than 500 characters",
   "label": "good",
   "files": {
    "about.md": "# About\n\nAcme is a small team building one tool. We started in 2024 because publishing a page took too long: a branch, a build, a deploy, and a server to babysit. Now one command publishes a folder, and the same command re-publishes it when the folder changes. The team is on GitHub, the source is MIT licensed, and every release is built in public. If something is broken, an issue reaches a person the same day. We do not take venture money, and we do not plan to sell the company or the data it holds. The product has one job and the team answers for it directly.\n",
    "contact.md": "# Contact\n\nWrite to hi@acme.dev or open an issue at https://github.com/acme/site/issues. For security reports use the private advisory form, never a public issue. We answer in English and Slovene within one working day. If you need an invoice, say so in the first message and include the company name and address. For anything about an account, sign in first so we can find it. Press questions go to the same address; we answer on the record unless you ask otherwise. We do not take sales calls, and there is no phone line: email reaches a person faster than a phone ever did.\n",
    "privacy.md": "# Privacy\n\nAcme stores the folder you publish and the time you published it, and nothing else. There is no account and no form. Visits are counted without cookies: the totals show which pages were read and which site sent the visitor. The site is served by a CDN that sees the visitor's IP address and browser details, as every CDN does. Links to other sites follow their own rules. Write to hi@acme.dev to ask what is stored about you or to have it removed. Deleting a published folder removes its files and its visit totals; backups are gone within thirty days. We never sell data, never run ads, and never share it with anyone except the CDN that delivers the page.\n"
-  }
- },
- {
-  "name": "openapi operation without operationId",
-  "label": "bad",
-  "files": {
-   "openapi.json": "{\"openapi\":\"3.1.0\",\"info\":{\"title\":\"t\",\"version\":\"1\"},\"paths\":{\"/v1/pods\":{\"get\":{\"description\":\"List pods.\",\"responses\":{\"200\":{\"description\":\"ok\"}}}}}}"
-  }
- },
- {
-  "name": "openapi operation without responses",
-  "label": "bad",
-  "files": {
-   "openapi.json": "{\"openapi\":\"3.1.0\",\"info\":{\"title\":\"t\",\"version\":\"1\"},\"paths\":{\"/v1/pods\":{\"get\":{\"operationId\":\"listPods\",\"description\":\"List pods.\"}}}}"
   }
  },
  {
@@ -80,83 +51,11 @@
   }
  },
  {
-  "name": "routes an API but ships no OpenAPI spec",
-  "label": "bad",
-  "files": {
-   "src/index.js": "if (path.startsWith('/v1/pods')) return podRoutes(request);\n"
-  }
- },
- {
-  "name": "API errors carry no code or hint",
-  "label": "bad",
-  "files": {
-   "openapi.json": "{\"openapi\":\"3.1.0\",\"info\":{\"title\":\"t\",\"version\":\"1\"},\"paths\":{\"/v1/pods\":{\"get\":{\"operationId\":\"listPods\",\"description\":\"List pods.\",\"responses\":{\"200\":{\"description\":\"ok\"}}}}}}",
-   "src/api.js": "if (path === '/v1/pods' && request.method === 'GET') return listPods();\nreturn json(404, { error: 'no such API route' });\n"
-  }
- },
- {
   "name": "about page is shorter than 500 characters",
   "label": "bad",
   "files": {
    "about.md": "# About\n\nAcme makes publishing a folder one command. That is all.\n",
    "privacy.md": "# Privacy\n\nAcme stores the folder you publish and the time you published it, and nothing else. There is no account and no form. Visits are counted without cookies: the totals show which pages were read and which site sent the visitor. The site is served by a CDN that sees the visitor's IP address and browser details, as every CDN does. Links to other sites follow their own rules. Write to hi@acme.dev to ask what is stored about you or to have it removed.\n"
-  }
- },
- {
-  "name": "a CLI holds the health path of a service it starts",
-  "label": "good",
-  "files": {
-   "cli/src/resource.ts": "// GET /v1/models works with every inference server.\nconst INFERENCE_HEALTH_PATH = \"/v1/models\";\nexport const spec = (o: Opts) => ({ health: o.health ?? INFERENCE_HEALTH_PATH });\n"
-  }
- },
- {
-  "name": "a page that calls an API but routes none",
-  "label": "good",
-  "files": {
-   "public/app.js": "const r = await fetch('/api/reports', { method: 'POST' });\nawait axios.post('/api/reports', body);\nconst s = await call('POST', '/v1/pods', { cpu: 2 });\n"
-  }
- },
- {
-  "name": "a dev proxy to an API elsewhere",
-  "label": "good",
-  "files": {
-   "vite.config.js": "export default { server: { proxy: { '/api/': 'http://localhost:3000' } } };\n"
-  }
- },
- {
-  "name": "a router call with no OpenAPI spec",
-  "label": "bad",
-  "files": {
-   "src/app.ts": "app.get(\"/api/products\", async (c) => c.json(await products()));\n"
-  }
- },
- {
-  "name": "a path constant compared with the request path",
-  "label": "bad",
-  "files": {
-   "src/index.ts": "const TRIAL_KEY_ROUTE = \"/v1/trial-key\";\nif (url.pathname === TRIAL_KEY_ROUTE) return trialKey(request);\n"
-  }
- },
- {
-  "name": "a path constant routed in another file",
-  "label": "bad",
-  "files": {
-   "src/paths.ts": "export const PODS = \"/v1/pods\";\n",
-   "src/index.ts": "import { PODS } from './paths';\nrouter.post(PODS, createPod);\n"
-  }
- },
- {
-  "name": "a route table",
-  "label": "bad",
-  "files": {
-   "src/app.ts": "const routes = {\n  \"/api/check\": async (url) => respond(await check(url)),\n};\n"
-  }
- },
- {
-  "name": "a switch on the request path",
-  "label": "bad",
-  "files": {
-   "src/index.js": "switch (path) {\n  case '/api/search': return search(q);\n}\n"
   }
  }
 ]

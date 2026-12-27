@@ -27,7 +27,7 @@ const SHIP = {
 };
 
 test("a literal and a constant lifetime each belong to their own cookie", () => {
-  assert.deepEqual(factsOf(SHIP).lifetimes, { "__Host-ship_session": ["7 days"], "__Host-ship_state": ["600 seconds"] });
+  assert.deepEqual(factsOf(SHIP).lifetimes, { "__Host-ship_session": ["7 days"], "__Host-ship_state": ["10 minutes"] });
 });
 
 test("command line flags and environment variables are not cookies", () => {
@@ -36,7 +36,7 @@ test("command line flags and environment variables are not cookies", () => {
 
 test("the page says the lifetime next to each cookie", () => {
   const page = render(factsOf(SHIP), { repo: "flisk-sh/ship", date: "2026-12-22" });
-  assert.match(page, /- `__Host-ship_session`: kept for 7 days\n- `__Host-ship_state`: kept for 600 seconds\n/);
+  assert.match(page, /- `__Host-ship_session`: kept for 7 days\n- `__Host-ship_state`: kept for 10 minutes\n/);
   assert.doesNotMatch(page, /--screenshot|BASE_URL/);
 });
 
@@ -48,7 +48,7 @@ test("changing the constant makes the page stale", () => {
 
 test("a helper that takes the name and the age is read call by call", () => {
   const src = "const COOKIE = 'fdr_s', STATE = 'fdr_state', DAYS = 14;\nconst cookie = (n, v, maxAge) => `${n}=${v}; " + ATTRS + "; Max-Age=${maxAge}`;\ncookie(COOKIE, encodeURIComponent(`${v}|${await mac(k, v)}`), DAYS * 86400);\ncookie(STATE, s, 600);\ncookie(STATE, '', 0);\n";
-  assert.deepEqual(factsOf({ "src/auth.js": src }).lifetimes, { fdr_s: ["14 days"], fdr_state: ["600 seconds"] });
+  assert.deepEqual(factsOf({ "src/auth.js": src }).lifetimes, { fdr_s: ["14 days"], fdr_state: ["10 minutes"] });
 });
 
 test("a default age and an age an importing file passes are both listed", () => {
@@ -92,7 +92,7 @@ test("a hostile file does not hide the lifetime of another cookie", () => {
 test("a cookie named like an object method is an ordinary cookie", () => {
   const facts = factsOf({ "src/a.js": "h('constructor=1; Path=/; Max-Age=60');\nh(`toString=1; Path=/; Max-Age=${env.X}`);\nh('__proto__=1; Path=/; Max-Age=1');\n" });
   const page = render(facts);
-  assert.match(page, /`constructor`: kept for 60 seconds/);
+  assert.match(page, /`constructor`: kept for 1 minute/);
   assert.match(page, /`toString`: GEL could not read how long it is kept/);
   assert.match(page, /`__proto__`: kept for 1 second\n/);
 });
@@ -103,7 +103,7 @@ test("an impossible lifetime is not published", () => {
 
 test("only name characters reach the page: no markup from the code that is read", () => {
   const page = render(factsOf({ "src/a.js": "cookies.set('x_y](http://evil.test)', 1); const COOKIE = 'a_b<img src=x>'; h('__Host-ok=1; Path=/; Max-Age=60');" }));
-  assert.match(page, /`__Host-ok`: kept for 60 seconds/);
+  assert.match(page, /`__Host-ok`: kept for 1 minute/);
   assert.doesNotMatch(page, /evil|<img/);
 });
 
@@ -111,11 +111,11 @@ test("only name characters reach the page: no markup from the code that is read"
 test("the cookies of the shared Flisk sign-in are named, each with its lifetime", () => {
   const shared = "//   const auth = fliskSession({ slug: 'fleet' });\nexport function fliskSession({ slug, days = 30, donePath = '/auth/done' }) {\n  return slug;\n}\n";
   const use = (call, more = {}) => { const f = factsOf({ "src/flisk-session.js": shared, "src/auth.js": call, ...more }); return [f.cookies, f.lifetimes]; };
-  const of = (name, days) => [[`__Host-flisk_${name}`, `__Host-flisk_${name}_state`], { [`__Host-flisk_${name}`]: [`${days} days`], [`__Host-flisk_${name}_state`]: ["600 seconds"] }];
+  const of = (name, days) => [[`__Host-flisk_${name}`, `__Host-flisk_${name}_state`], { [`__Host-flisk_${name}`]: [`${days} days`], [`__Host-flisk_${name}_state`]: ["10 minutes"] }];
   assert.deepEqual(use("export const auth = fliskSession({ slug: 'grow', days: 7, donePath: '/auth/done' });"), of("grow", 7));
   assert.deepEqual(use("const auth = fliskSession({\n  slug: 'account',\n});"), of("account", 30), "the default of the shared code");
   assert.deepEqual(use("import { DAYS } from './days.js';\nconst auth = fliskSession({ slug: 'traces', days: DAYS });", { "src/days.js": "export const DAYS = 14;" }), of("traces", 14));
   assert.deepEqual(use("// const auth = fliskSession({ slug: 'x' });"), [[], []], "a comment is not a call");
   // a length that can't be read is not guessed
-  assert.deepEqual(use("const auth = fliskSession({ slug: 'x', days: Number(env.DAYS) });")[1], { "__Host-flisk_x_state": ["600 seconds"] });
+  assert.deepEqual(use("const auth = fliskSession({ slug: 'x', days: Number(env.DAYS) });")[1], { "__Host-flisk_x_state": ["10 minutes"] });
 });

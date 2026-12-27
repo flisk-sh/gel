@@ -121,6 +121,83 @@
   "ok": true
  },
  {
+  "guard": "api-spec",
+  "cases": 17,
+  "good": 6,
+  "bad": 11,
+  "recall": 1,
+  "precision": 1,
+  "falseBlocks": 0,
+  "wrong": [],
+  "ok": true
+ },
+ {
+  "guard": "api-version",
+  "cases": 7,
+  "good": 5,
+  "bad": 2,
+  "recall": 1,
+  "precision": 1,
+  "falseBlocks": 0,
+  "wrong": [],
+  "ok": true
+ },
+ {
+  "guard": "api-key",
+  "cases": 7,
+  "good": 3,
+  "bad": 4,
+  "recall": 1,
+  "precision": 1,
+  "falseBlocks": 0,
+  "wrong": [],
+  "ok": true
+ },
+ {
+  "guard": "api-errors",
+  "cases": 9,
+  "good": 4,
+  "bad": 5,
+  "recall": 1,
+  "precision": 1,
+  "falseBlocks": 0,
+  "wrong": [],
+  "ok": true
+ },
+ {
+  "guard": "api-shape",
+  "cases": 7,
+  "good": 4,
+  "bad": 3,
+  "recall": 1,
+  "precision": 1,
+  "falseBlocks": 0,
+  "wrong": [],
+  "ok": true
+ },
+ {
+  "guard": "api-sunset",
+  "cases": 6,
+  "good": 3,
+  "bad": 3,
+  "recall": 1,
+  "precision": 1,
+  "falseBlocks": 0,
+  "wrong": [],
+  "ok": true
+ },
+ {
+  "guard": "api-routes",
+  "cases": 5,
+  "good": 3,
+  "bad": 2,
+  "recall": 1,
+  "precision": 1,
+  "falseBlocks": 0,
+  "wrong": [],
+  "ok": true
+ },
+ {
   "guard": "tests-with-change",
   "cases": 19,
   "good": 10,
@@ -265,9 +342,9 @@
  },
  {
   "guard": "agent-surface",
-  "cases": 22,
-  "good": 9,
-  "bad": 13,
+  "cases": 8,
+  "good": 4,
+  "bad": 4,
   "recall": 1,
   "precision": 1,
   "falseBlocks": 0,

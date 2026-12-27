@@ -1,0 +1,139 @@
+[
+ {
+  "name": "openapi operation has operationId, description and responses",
+  "label": "good",
+  "files": {
+   "openapi.json": "{\"openapi\":\"3.1.0\",\"info\":{\"title\":\"t\",\"version\":\"1\"},\"paths\":{\"/v1/pods\":{\"get\":{\"operationId\":\"listPods\",\"description\":\"List the caller's pods.\",\"responses\":{\"200\":{\"description\":\"ok\"}}}}}}"
+  }
+ },
+ {
+  "name": "openapi operation without operationId",
+  "label": "bad",
+  "files": {
+   "openapi.json": "{\"openapi\":\"3.1.0\",\"info\":{\"title\":\"t\",\"version\":\"1\"},\"paths\":{\"/v1/pods\":{\"get\":{\"description\":\"List pods.\",\"responses\":{\"200\":{\"description\":\"ok\"}}}}}}"
+  }
+ },
+ {
+  "name": "openapi operation without responses",
+  "label": "bad",
+  "files": {
+   "openapi.json": "{\"openapi\":\"3.1.0\",\"info\":{\"title\":\"t\",\"version\":\"1\"},\"paths\":{\"/v1/pods\":{\"get\":{\"operationId\":\"listPods\",\"description\":\"List pods.\"}}}}"
+  }
+ },
+ {
+  "name": "routes an API but ships no OpenAPI spec",
+  "label": "bad",
+  "files": {
+   "src/index.js": "if (path.startsWith('/v1/pods')) return podRoutes(request);\n"
+  }
+ },
+ {
+  "name": "a CLI holds the health path of a service it starts",
+  "label": "good",
+  "files": {
+   "cli/src/resource.ts": "// GET /v1/models works with every inference server.\nconst INFERENCE_HEALTH_PATH = \"/v1/models\";\nexport const spec = (o: Opts) => ({ health: o.health ?? INFERENCE_HEALTH_PATH });\n"
+  }
+ },
+ {
+  "name": "a page that calls an API but routes none",
+  "label": "good",
+  "files": {
+   "public/app.js": "const r = await fetch('/api/reports', { method: 'POST' });\nawait axios.post('/api/reports', body);\nconst s = await call('POST', '/v1/pods', { cpu: 2 });\n"
+  }
+ },
+ {
+  "name": "a dev proxy to an API elsewhere",
+  "label": "good",
+  "files": {
+   "vite.config.js": "export default { server: { proxy: { '/api/': 'http://localhost:3000' } } };\n"
+  }
+ },
+ {
+  "name": "a router call with no OpenAPI spec",
+  "label": "bad",
+  "files": {
+   "src/app.ts": "app.get(\"/api/products\", async (c) => c.json(await products()));\n"
+  }
+ },
+ {
+  "name": "a path constant compared with the request path",
+  "label": "bad",
+  "files": {
+   "src/index.ts": "const TRIAL_KEY_ROUTE = \"/v1/trial-key\";\nif (url.pathname === TRIAL_KEY_ROUTE) return trialKey(request);\n"
+  }
+ },
+ {
+  "name": "a path constant routed in another file",
+  "label": "bad",
+  "files": {
+   "src/paths.ts": "export const PODS = \"/v1/pods\";\n",
+   "src/index.ts": "import { PODS } from './paths';\nrouter.post(PODS, createPod);\n"
+  }
+ },
+ {
+  "name": "a route table",
+  "label": "bad",
+  "files": {
+   "src/app.ts": "const routes = {\n  \"/api/check\": async (url) => respond(await check(url)),\n};\n"
+  }
+ },
+ {
+  "name": "a switch on the request path",
+  "label": "bad",
+  "files": {
+   "src/index.js": "switch (path) {\n  case '/api/search': return search(q);\n}\n"
+  }
+ },
+ {
+  "name": "a Swagger file in YAML with no responses",
+  "label": "bad",
+  "files": {
+   "docs/swagger.yaml": "swagger: \"2.0\"\npaths:\n  /items:\n    get:\n      operationId: list\n      summary: List\n"
+  }
+ },
+ {
+  "name": "openapi.json is broken",
+  "label": "bad",
+  "files": {
+   "openapi.json": "{ \"openapi\": \"3.1.0\", "
+  }
+ },
+ {
+  "name": "a new file with another version than the house uses",
+  "label": "bad",
+  "base": {
+   "README.md": "readme"
+  },
+  "cfg": {
+   "api": {
+    "openapi": "3.1"
+   }
+  },
+  "files": {
+   "openapi.json": "{\n \"openapi\": \"3.0.3\",\n \"info\": {\n  \"title\": \"Shop\",\n  \"version\": \"1\"\n },\n \"paths\": {\n  \"/v1/items\": {\n   \"get\": {\n    \"operationId\": \"listItems\",\n    \"description\": \"The items\",\n    \"responses\": {\n     \"200\": {\n      \"description\": \"x\",\n      \"content\": {\n       \"application/json\": {\n        \"schema\": {\n         \"type\": \"object\",\n         \"properties\": {\n          \"items\": {\n           \"type\": \"array\",\n           \"items\": {\n            \"type\": \"object\"\n           }\n          },\n          \"next\": {\n           \"type\": \"string\"\n          }\n         }\n        }\n       }\n      }\n     },\n     \"400\": {\n      \"description\": \"x\",\n      \"content\": {\n       \"application/json\": {\n        \"schema\": {\n         \"type\": \"object\",\n         \"properties\": {\n          \"error\": {\n           \"type\": \"object\",\n           \"properties\": {\n            \"code\": {\n             \"type\": \"string\"\n            },\n            \"message\": {\n             \"type\": \"string\"\n            }\n           }\n          }\n         }\n        }\n       }\n      }\n     }\n    }\n   }\n  }\n }\n}"
+  }
+ },
+ {
+  "name": "an older version in a file that was there",
+  "label": "good",
+  "base": {
+   "openapi.json": "{\n \"openapi\": \"3.0.3\",\n \"info\": {\n  \"title\": \"Shop\",\n  \"version\": \"1\"\n },\n \"paths\": {\n  \"/v1/items\": {\n   \"get\": {\n    \"operationId\": \"listItems\",\n    \"description\": \"The items\",\n    \"responses\": {\n     \"200\": {\n      \"description\": \"x\",\n      \"content\": {\n       \"application/json\": {\n        \"schema\": {\n         \"type\": \"object\",\n         \"properties\": {\n          \"items\": {\n           \"type\": \"array\",\n           \"items\": {\n            \"type\": \"object\"\n           }\n          },\n          \"next\": {\n           \"type\": \"string\"\n          }\n         }\n        }\n       }\n      }\n     },\n     \"400\": {\n      \"description\": \"x\",\n      \"content\": {\n       \"application/json\": {\n        \"schema\": {\n         \"type\": \"object\",\n         \"properties\": {\n          \"error\": {\n           \"type\": \"object\",\n           \"properties\": {\n            \"code\": {\n             \"type\": \"string\"\n            },\n            \"message\": {\n             \"type\": \"string\"\n            }\n           }\n          }\n         }\n        }\n       }\n      }\n     }\n    },\n    \"summary\": \"x\"\n   }\n  }\n }\n}"
+  },
+  "cfg": {
+   "api": {
+    "openapi": "3.1"
+   }
+  },
+  "files": {
+   "openapi.json": "{\n \"openapi\": \"3.0.3\",\n \"info\": {\n  \"title\": \"Shop\",\n  \"version\": \"1\"\n },\n \"paths\": {\n  \"/v1/items\": {\n   \"get\": {\n    \"operationId\": \"listItems\",\n    \"description\": \"The items\",\n    \"responses\": {\n     \"200\": {\n      \"description\": \"x\",\n      \"content\": {\n       \"application/json\": {\n        \"schema\": {\n         \"type\": \"object\",\n         \"properties\": {\n          \"items\": {\n           \"type\": \"array\",\n           \"items\": {\n            \"type\": \"object\"\n           }\n          },\n          \"next\": {\n           \"type\": \"string\"\n          }\n         }\n        }\n       }\n      }\n     },\n     \"400\": {\n      \"description\": \"x\",\n      \"content\": {\n       \"application/json\": {\n        \"schema\": {\n         \"type\": \"object\",\n         \"properties\": {\n          \"error\": {\n           \"type\": \"object\",\n           \"properties\": {\n            \"code\": {\n             \"type\": \"string\"\n            },\n            \"message\": {\n             \"type\": \"string\"\n            }\n           }\n          }\n         }\n        }\n       }\n      }\n     }\n    }\n   }\n  }\n }\n}"
+  }
+ },
+ {
+  "name": "the description is made in code",
+  "label": "good",
+  "files": {
+   "src/index.js": "export default { fetch(req) { const { pathname } = new URL(req.url); if (pathname === '/v1/items') return items(req); return Response.json({ error: { code: 'not_found' } }, { status: 404 }); } };\n",
+   "src/openapi.js": "export const doc = { openapi: '3.1.0', paths: {} };\n"
+  }
+ }
+]

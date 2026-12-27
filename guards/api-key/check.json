@@ -1,0 +1,15 @@
+{
+  "name": "api-key",
+  "set": "core",
+  "guard": "api",
+  "level": "report",
+  "what": "A key or password that travels in the address of an API",
+  "rule": "an OpenAPI file has a security scheme `apiKey` in the query, or a query or path parameter that can only be a secret (`api_key`, `access_token`, `client_secret`, `password`; `key` and `token` alone are left alone). A house can ask for `Authorization: Bearer` in a new API (`\"api\": {\"key\": \"bearer\"}`)",
+  "kinds": [
+    "api"
+  ],
+  "because": {
+    "risk": "key",
+    "how": "an address is kept in server logs, browser history and the Referer header, so a key in it is read by people who should not have it"
+  }
+}

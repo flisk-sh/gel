@@ -2,11 +2,10 @@
   "name": "agent-surface",
   "set": "core",
   "guard": "agents",
-  "what": "The OpenAPI, JSON-LD, llms.txt or trust pages an agent reads are missing or hollow",
-  "rule": "the files an agent reads before it trusts or integrates with a site are missing or hollow, judged only where the site already publishes them: a published `openapi.json`/`swagger.json` whose operation has no `operationId`, no description/summary or no responses, or code that routes `/v1/`/`/api/` (a router call, a route table or a comparison with the request path, not a path string alone) with no spec and no llms.txt link; an Organization in JSON-LD without `contactPoint` (contactType + email) or an address (`PostalAddress`); an `llms.txt` over 200 characters with no \"When to use\" section; code that serves `text/markdown` but sets no `Vary: Accept` or has no Markdown 404 branch; API errors with no machine-readable `code` and `hint`; or `/about`, `/contact`/`/privacy` pages under 500 characters (and no `/about` when the others exist). Follows the Is Agentic readiness checks. Offline, whole tree",
+  "what": "The JSON-LD, llms.txt or trust pages an agent reads are missing or hollow",
+  "rule": "the files an agent reads before it trusts or integrates with a site are missing or hollow, judged only where the site already publishes them: an Organization in JSON-LD without `contactPoint` (contactType + email) or an address (`PostalAddress`); an `llms.txt` over 200 characters with no \"When to use\" section; code that serves `text/markdown` but sets no `Vary: Accept` or has no Markdown 404 branch; or `/about`, `/contact`/`/privacy` pages under 500 characters (and no `/about` when the others exist). Follows the Is Agentic readiness checks. Offline, whole tree",
   "kinds": [
     "site",
-    "api",
     "worker"
   ],
   "because": "before ADR 0082"

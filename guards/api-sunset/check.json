@@ -1,0 +1,17 @@
+{
+  "name": "api-sunset",
+  "set": "core",
+  "guard": "api",
+  "level": "report",
+  "what": "A deprecated call of an API that does not say when it ends",
+  "rule": "an operation in an OpenAPI file is `deprecated` and names no date in its description, no `x-` field with one and no `Sunset` header (RFC 8594). A house can ask for the headers (`\"api\": {\"sunset\": [\"Deprecation\", \"Sunset\"]}`)",
+  "kinds": [
+    "api"
+  ],
+  "because": {
+    "seen": [
+      "https://github.com/openai/openai-openapi/blob/62d7cac5fbb5ed2cc44ebe113812ed4b490a18a4/openapi.yaml",
+      "https://github.com/github/rest-api-description/blob/969698b2f8d0d511d3ed208a3868d0772d4f5df6/descriptions/api.github.com/api.github.com.json"
+    ]
+  }
+}

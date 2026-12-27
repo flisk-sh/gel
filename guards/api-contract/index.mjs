@@ -2,28 +2,10 @@
 // its version on the base branch (`readBase`), so it needs a pull request; on a push scan it passes.
 // It reports only changes that break a client already written against the old spec, and skips a spec it
 // cannot read rather than guess.
-import { parseYaml } from "../../lib/yaml-lite.mjs";
+import { METHODS, deref, lineOf, parseSpec as parse } from "../../lib/api-file.mjs";
 
 export const name = "api-contract";
-const METHODS = ["get", "put", "post", "delete", "patch", "options", "head", "trace"];
 const SPEC_EXT = /\.(json|ya?ml)$/i;
-const SPEC_HEAD = /^\s*["']?(openapi|swagger)["']?\s*:/m;
-
-function parse(file, text) {
-  if (text == null || !SPEC_HEAD.test(text)) return null;
-  try {
-    const doc = /\.json$/i.test(file) ? JSON.parse(text) : parseYaml(text);
-    return doc && typeof doc === "object" && doc.paths && typeof doc.paths === "object" ? doc : null;
-  } catch { return null; }
-}
-
-// Local $ref only (#/components/... or #/parameters/...); anything else stays as it is.
-function deref(doc, node) {
-  for (let n = 0; node && typeof node.$ref === "string" && node.$ref.startsWith("#/") && n < 10; n++) {
-    node = node.$ref.slice(2).split("/").reduce((o, k) => (o == null ? o : o[k.replace(/~1/g, "/").replace(/~0/g, "~")]), doc);
-  }
-  return node ?? {};
-}
 
 function params(doc, pathItem, op) {
   const out = new Map();
@@ -33,11 +15,6 @@ function params(doc, pathItem, op) {
   }
   return out;
 }
-
-const lineOf = (text, needle) => {
-  const at = (text ?? "").indexOf(needle);
-  return at < 0 ? 1 : text.slice(0, at).split("\n").length;
-};
 
 export function diffSpecs(base, head) {
   const breaks = [];
