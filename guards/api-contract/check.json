@@ -1,7 +1,10 @@
 {
   "name": "api-contract",
+  "set": "core",
+  "guard": "api",
   "kinds": [
     "api",
     "pull-request"
-  ]
+  ],
+  "because": "before ADR 0082"
 }

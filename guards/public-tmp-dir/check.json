@@ -1,6 +1,9 @@
 {
   "name": "public-tmp-dir",
+  "set": "core",
+  "guard": "code-safety",
   "kinds": [
     "any"
-  ]
+  ],
+  "because": "before ADR 0082"
 }

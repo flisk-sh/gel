@@ -1,6 +1,9 @@
 {
   "name": "grasp",
+  "set": "core",
+  "guard": "landing-page",
   "kinds": [
     "any"
-  ]
+  ],
+  "because": "before ADR 0082"
 }

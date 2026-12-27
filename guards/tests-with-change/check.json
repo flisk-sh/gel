@@ -1,6 +1,9 @@
 {
   "name": "tests-with-change",
+  "set": "core",
+  "guard": "tests",
   "kinds": [
     "pull-request"
-  ]
+  ],
+  "because": "before ADR 0082"
 }

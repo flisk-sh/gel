@@ -1,6 +1,9 @@
 {
   "name": "bidi-chars",
+  "set": "core",
+  "guard": "leftovers",
   "kinds": [
     "any"
-  ]
+  ],
+  "because": "before ADR 0082"
 }

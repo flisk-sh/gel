@@ -1,6 +1,9 @@
 {
   "name": "package-metadata",
+  "set": "core",
+  "guard": "repo-basics",
   "kinds": [
     "package"
-  ]
+  ],
+  "because": "before ADR 0082"
 }

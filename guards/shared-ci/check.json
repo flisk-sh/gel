@@ -1,6 +1,9 @@
 {
   "name": "shared-ci",
+  "set": "flisk",
+  "guard": "flisk-delivery",
   "kinds": [
     "workflows"
-  ]
+  ],
+  "because": "before ADR 0082"
 }

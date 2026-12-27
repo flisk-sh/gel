@@ -1,6 +1,9 @@
 {
   "name": "workflow-global-install",
+  "set": "core",
+  "guard": "installs",
   "kinds": [
     "workflows"
-  ]
+  ],
+  "because": "before ADR 0082"
 }

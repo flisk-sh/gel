@@ -1,6 +1,9 @@
 {
   "name": "conflict-markers",
+  "set": "core",
+  "guard": "leftovers",
   "kinds": [
     "any"
-  ]
+  ],
+  "because": "before ADR 0082"
 }

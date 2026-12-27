@@ -1,8 +1,11 @@
 {
   "name": "log-injection",
+  "set": "core",
+  "guard": "code-safety",
   "kinds": [
     "js",
     "workflows",
     "shell"
-  ]
+  ],
+  "because": "before ADR 0082"
 }

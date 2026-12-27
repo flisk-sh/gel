@@ -1,6 +1,9 @@
 {
   "name": "path-outside",
+  "set": "core",
+  "guard": "code-traps",
   "kinds": [
     "js"
-  ]
+  ],
+  "because": "before ADR 0082"
 }

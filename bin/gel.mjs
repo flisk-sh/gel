@@ -9,9 +9,10 @@ import { pickLane, lanePlan } from "../lib/lane.mjs";
 import { matchAny } from "../lib/glob.mjs";
 import { walk, readText } from "../lib/fs.mjs";
 import { NS_BRANCH, ENDOWMENT_BRANCH, northStarArgs, endowmentArgs, branchResult, fetchBranch, newerResult, publish as publishNorthStar } from "../lib/north-star-branch.mjs";
-import { GUARD_NAMES, WHOLE_TREE, cardOf, loadGuard } from "../lib/guards.mjs";
+import { CARDS, GUARD_NAMES, WHOLE_TREE, cardOf, loadGuard } from "../lib/guards.mjs";
 import { appliesTo, kindsOf } from "../lib/kinds.mjs";
 import { selftest } from "../lib/selftest.mjs";
+import { budget } from "../lib/budget.mjs";
 import { diffChanges, movedOnBase, baseReader, branchSubjects } from "../lib/diff.mjs";
 import { readRecords, metrics, metricsMarkdown } from "../lib/metrics.mjs";
 import { plan as promotePlan, apply as promoteApply, warnings as promoteWarnings, promoteMarkdown } from "../lib/promote.mjs";
@@ -208,7 +209,10 @@ async function main() {
       console.log(`${r.ok ? "ok  " : "FAIL"} ${r.guard.padEnd(20)} cases ${r.cases} (good ${r.good}, bad ${r.bad})  recall ${(r.recall * 100).toFixed(0)}%  precision ${(r.precision * 100).toFixed(0)}%  false blocks ${r.falseBlocks}`);
       for (const w of r.wrong) console.log(`       ${w}`);
     }
-    process.exit(rows.every((r) => r.ok) ? 0 : 1);
+    const { lines, problems } = budget(Object.values(CARDS));
+    for (const l of lines) console.log(`${problems.length ? "    " : "ok  "} ${l}`);
+    for (const p of problems) console.log(`FAIL ${p}`);
+    process.exit(rows.every((r) => r.ok) && !problems.length ? 0 : 1);
   }
   if (cmd === "verify" || cmd === "perf") {
     // gel verify | gel perf [--root .] [--base <sha>] [--ctx ctx.json] [--update-baseline]: run the project's own build, tests

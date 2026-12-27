@@ -1,7 +1,10 @@
 {
   "name": "third-party-hosts",
+  "set": "core",
+  "guard": "site",
   "kinds": [
     "site",
     "worker"
-  ]
+  ],
+  "because": "before ADR 0082"
 }

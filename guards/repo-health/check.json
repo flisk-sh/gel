@@ -1,6 +1,9 @@
 {
   "name": "repo-health",
+  "set": "core",
+  "guard": "repo-basics",
   "kinds": [
     "any"
-  ]
+  ],
+  "because": "before ADR 0082"
 }

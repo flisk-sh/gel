@@ -1,9 +1,12 @@
 {
   "name": "release-integrity",
+  "set": "core",
+  "guard": "release",
   "kinds": [
     "release"
   ],
   "settings": [
     "release_integrity"
-  ]
+  ],
+  "because": "before ADR 0082"
 }

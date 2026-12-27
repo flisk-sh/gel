@@ -1,6 +1,9 @@
 {
   "name": "unread-page",
+  "set": "core",
+  "guard": "code-traps",
   "kinds": [
     "js"
-  ]
+  ],
+  "because": "before ADR 0082"
 }

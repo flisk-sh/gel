@@ -1,6 +1,9 @@
 {
   "name": "env-example-parity",
+  "set": "core",
+  "guard": "repo-basics",
   "kinds": [
     "any"
-  ]
+  ],
+  "because": "before ADR 0082"
 }

@@ -1,5 +1,7 @@
 {
   "name": "north-star",
+  "set": "flisk",
+  "guard": "flisk-product",
   "kinds": [
     "any"
   ],
@@ -8,5 +10,6 @@
     "north_star_candidate",
     "status"
   ],
-  "optIn": true
+  "optIn": true,
+  "because": "before ADR 0082"
 }

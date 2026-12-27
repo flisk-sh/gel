@@ -1,6 +1,9 @@
 {
   "name": "vite-client-types",
+  "set": "core",
+  "guard": "code-traps",
   "kinds": [
     "package"
-  ]
+  ],
+  "because": "before ADR 0082"
 }

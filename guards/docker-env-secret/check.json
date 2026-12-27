@@ -1,6 +1,9 @@
 {
   "name": "docker-env-secret",
+  "set": "core",
+  "guard": "docker",
   "kinds": [
     "docker"
-  ]
+  ],
+  "because": "before ADR 0082"
 }

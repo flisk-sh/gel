@@ -1,6 +1,9 @@
 {
   "name": "deploy-delivered",
+  "set": "core",
+  "guard": "release",
   "kinds": [
     "release"
-  ]
+  ],
+  "because": "before ADR 0082"
 }

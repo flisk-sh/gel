@@ -1,7 +1,10 @@
 {
   "name": "agent-readiness",
+  "set": "core",
+  "guard": "agents",
   "kinds": [
     "site",
     "mcp"
-  ]
+  ],
+  "because": "before ADR 0082"
 }

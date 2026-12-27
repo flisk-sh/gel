@@ -1,7 +1,10 @@
 {
   "name": "sonar-patterns",
+  "set": "core",
+  "guard": "code-safety",
   "kinds": [
     "js",
     "shell"
-  ]
+  ],
+  "because": "before ADR 0082"
 }

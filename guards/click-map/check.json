@@ -1,10 +1,13 @@
 {
   "name": "click-map",
+  "set": "core",
+  "guard": "landing-page",
   "kinds": [
     "site"
   ],
   "settings": [
     "click_map"
   ],
-  "optIn": true
+  "optIn": true,
+  "because": "before ADR 0082"
 }

@@ -1,6 +1,9 @@
 {
   "name": "gitattributes-eol",
+  "set": "core",
+  "guard": "agents",
   "kinds": [
     "any"
-  ]
+  ],
+  "because": "before ADR 0082"
 }

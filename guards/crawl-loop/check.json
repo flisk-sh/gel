@@ -1,6 +1,9 @@
 {
   "name": "crawl-loop",
+  "set": "core",
+  "guard": "worker",
   "kinds": [
     "worker"
-  ]
+  ],
+  "because": "before ADR 0082"
 }

@@ -1,6 +1,9 @@
 {
   "name": "checks-green",
+  "set": "core",
+  "guard": "honest-pr",
   "kinds": [
     "pull-request"
-  ]
+  ],
+  "because": "before ADR 0082"
 }

@@ -1,6 +1,9 @@
 {
   "name": "redundant-npm-install",
+  "set": "core",
+  "guard": "installs",
   "kinds": [
     "release"
-  ]
+  ],
+  "because": "before ADR 0082"
 }

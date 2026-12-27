@@ -1,8 +1,11 @@
 {
   "name": "agent-surface",
+  "set": "core",
+  "guard": "agents",
   "kinds": [
     "site",
     "api",
     "worker"
-  ]
+  ],
+  "because": "before ADR 0082"
 }

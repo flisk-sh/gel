@@ -1,9 +1,12 @@
 {
   "name": "five-second-test",
+  "set": "core",
+  "guard": "landing-page",
   "kinds": [
     "site"
   ],
   "settings": [
     "five_second"
-  ]
+  ],
+  "because": "before ADR 0082"
 }

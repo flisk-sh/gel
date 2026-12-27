@@ -1,7 +1,10 @@
 {
   "name": "frozen-install",
+  "set": "core",
+  "guard": "installs",
   "kinds": [
     "workflows",
     "package"
-  ]
+  ],
+  "because": "before ADR 0082"
 }

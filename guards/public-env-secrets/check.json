@@ -1,6 +1,9 @@
 {
   "name": "public-env-secrets",
+  "set": "core",
+  "guard": "secrets",
   "kinds": [
     "any"
-  ]
+  ],
+  "because": "before ADR 0082"
 }

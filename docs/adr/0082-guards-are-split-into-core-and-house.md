@@ -1,6 +1,6 @@
 # 0082. Guards are split into Core, for everyone, and House, for one organisation
 
-Date: 2026-12-27. Status: accepted by the owner on 2026-12-27, with the recommended [choices](#choices). Built so far: step 1.
+Date: 2026-12-27. Status: accepted by the owner on 2026-12-27, with the recommended [choices](#choices). Built so far: steps 1 and 2.
 
 ## Context
 

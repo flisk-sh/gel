@@ -1,8 +1,11 @@
 {
   "name": "curl-https-only",
+  "set": "core",
+  "guard": "workflow-safety",
   "kinds": [
     "workflows",
     "shell",
     "docker"
-  ]
+  ],
+  "because": "before ADR 0082"
 }

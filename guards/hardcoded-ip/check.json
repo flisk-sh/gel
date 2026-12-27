@@ -1,6 +1,9 @@
 {
   "name": "hardcoded-ip",
+  "set": "core",
+  "guard": "code-safety",
   "kinds": [
     "any"
-  ]
+  ],
+  "because": "before ADR 0082"
 }

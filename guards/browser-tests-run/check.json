@@ -1,6 +1,9 @@
 {
   "name": "browser-tests-run",
+  "set": "core",
+  "guard": "tests",
   "kinds": [
     "js"
-  ]
+  ],
+  "because": "before ADR 0082"
 }
