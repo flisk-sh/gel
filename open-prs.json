@@ -1,6 +1,54 @@
 {
-  "at": "2026-12-27T03:59:05.807Z",
+  "at": "2026-12-27T05:56:57.182Z",
   "repos": [
+    {
+      "repo": "flisk-sh/awesome-mcp-servers",
+      "branch": "main",
+      "prs": [
+        {
+          "number": 11,
+          "title": "Add Peeve remote MCP server",
+          "kind": "contributor",
+          "author": "asveloper",
+          "branch": "add-peeve",
+          "base": "main",
+          "draft": false,
+          "labels": [],
+          "created": "2026-12-27",
+          "ageDays": 0,
+          "ageHours": 1,
+          "state": "unstable",
+          "failing": [],
+          "files": 1,
+          "additions": 9,
+          "deletions": 0,
+          "maintainerCanModify": true,
+          "major": false,
+          "asked": null
+        },
+        {
+          "number": 12,
+          "title": "Add LinkedCamp remote MCP server",
+          "kind": "contributor",
+          "author": "asveloper",
+          "branch": "add-linkedcamp",
+          "base": "main",
+          "draft": false,
+          "labels": [],
+          "created": "2026-12-27",
+          "ageDays": 0,
+          "ageHours": 1,
+          "state": "unstable",
+          "failing": [],
+          "files": 1,
+          "additions": 10,
+          "deletions": 0,
+          "maintainerCanModify": true,
+          "major": false,
+          "asked": null
+        }
+      ]
+    },
     {
       "repo": "flisk-sh/browser",
       "branch": "initial",
@@ -16,7 +64,7 @@
           "labels": [],
           "created": "2026-12-26",
           "ageDays": 0,
-          "ageHours": 5,
+          "ageHours": 7,
           "state": "unstable",
           "failing": [],
           "files": 2,
@@ -43,7 +91,7 @@
           "labels": [],
           "created": "2026-12-26",
           "ageDays": 0,
-          "ageHours": 9,
+          "ageHours": 11,
           "state": "clean",
           "failing": [],
           "files": 1,
