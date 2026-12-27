@@ -53,6 +53,10 @@ test("test files and fixtures do not make a kind", () => {
   assert.equal(look({ "test/fixtures/a.js": 'app.post("/mcp", h)' }).has("mcp"), false);
 });
 
+test("a file that cannot be read does not stop the run, and the guard keeps its pass", () => {
+  assert.equal(kindsOf({ files: ["package.json"], read: () => { throw new Error("odd"); } }).has("mcp"), true);
+});
+
 test("pull-request next to another kind asks for both", () => {
   const card = { name: "x", kinds: ["api", "pull-request"] };
   const spec = { "openapi.json": "{}" };
