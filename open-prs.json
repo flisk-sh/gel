@@ -1,113 +1,6 @@
 {
-  "at": "2026-12-27T01:05:43.621Z",
+  "at": "2026-12-27T03:59:05.807Z",
   "repos": [
-    {
-      "repo": "flisk-sh/platform",
-      "branch": "main",
-      "prs": [
-        {
-          "number": 85,
-          "title": "docs: name all 11 checks in llms.txt",
-          "kind": "contributor",
-          "author": "zaiduuxd",
-          "branch": "patch-1",
-          "base": "main",
-          "draft": false,
-          "labels": [],
-          "created": "2026-12-26",
-          "ageDays": 0,
-          "ageHours": 7,
-          "state": "blocked",
-          "failing": [],
-          "files": 1,
-          "additions": 1,
-          "deletions": 1,
-          "maintainerCanModify": true,
-          "major": false,
-          "asked": null
-        },
-        {
-          "number": 90,
-          "title": "docs: add support guide",
-          "kind": "contributor",
-          "author": "zaiduuxd",
-          "branch": "docs/support-guide",
-          "base": "main",
-          "draft": false,
-          "labels": [],
-          "created": "2026-12-26",
-          "ageDays": 0,
-          "ageHours": 3,
-          "state": "blocked",
-          "failing": [],
-          "files": 1,
-          "additions": 31,
-          "deletions": 0,
-          "maintainerCanModify": true,
-          "major": false,
-          "asked": null
-        }
-      ]
-    },
-    {
-      "repo": "flisk-sh/run-my-agents",
-      "branch": "main",
-      "prs": [
-        {
-          "number": 555,
-          "title": "feat(board): search and filter agents in the sidebar",
-          "kind": "own",
-          "author": "odykyi",
-          "branch": "claude/board-search",
-          "base": "main",
-          "draft": false,
-          "labels": [],
-          "created": "2026-12-26",
-          "ageDays": 0,
-          "ageHours": 5,
-          "state": "blocked",
-          "failing": [
-            "CI passed",
-            "Mac app compiles"
-          ],
-          "files": 5,
-          "additions": 157,
-          "deletions": 11,
-          "maintainerCanModify": false,
-          "major": false,
-          "asked": null
-        }
-      ]
-    },
-    {
-      "repo": "flisk-sh/login",
-      "branch": "main",
-      "prs": [
-        {
-          "number": 105,
-          "title": "feat: one list of the sites where a person signs in",
-          "kind": "own",
-          "author": "odykyi",
-          "branch": "claude/project-thread-n5k7d8",
-          "base": "main",
-          "draft": false,
-          "labels": [],
-          "created": "2026-12-26",
-          "ageDays": 0,
-          "ageHours": 5,
-          "state": "unstable",
-          "failing": [
-            "check"
-          ],
-          "files": 7,
-          "additions": 160,
-          "deletions": 8,
-          "maintainerCanModify": false,
-          "major": false,
-          "asked": null
-        }
-      ]
-    },
     {
       "repo": "flisk-sh/browser",
       "branch": "initial",
@@ -123,7 +16,7 @@
           "labels": [],
           "created": "2026-12-26",
           "ageDays": 0,
-          "ageHours": 3,
+          "ageHours": 5,
           "state": "unstable",
           "failing": [],
           "files": 2,
@@ -136,26 +29,26 @@
       ]
     },
     {
-      "repo": "flisk-sh/code",
+      "repo": "flisk-sh/platform",
       "branch": "main",
       "prs": [
         {
-          "number": 679,
-          "title": "docs: fix two contradictions in known-limits.md (#676)",
+          "number": 85,
+          "title": "docs: name all 11 checks in llms.txt",
           "kind": "contributor",
-          "author": "Song-d-s",
-          "branch": "docs/fix-known-limits-contradictions",
+          "author": "zaiduuxd",
+          "branch": "patch-1",
           "base": "main",
           "draft": false,
           "labels": [],
           "created": "2026-12-26",
           "ageDays": 0,
-          "ageHours": 7,
-          "state": "unstable",
+          "ageHours": 9,
+          "state": "clean",
           "failing": [],
           "files": 1,
-          "additions": 3,
-          "deletions": 3,
+          "additions": 1,
+          "deletions": 1,
           "maintainerCanModify": true,
           "major": false,
           "asked": null
