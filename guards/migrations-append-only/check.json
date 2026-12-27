@@ -8,5 +8,6 @@
     "database",
     "pull-request"
   ],
-  "because": "before ADR 0082"
+  "because": "before ADR 0082",
+  "keep": "data"
 }
