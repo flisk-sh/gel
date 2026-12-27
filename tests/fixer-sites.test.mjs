@@ -75,3 +75,9 @@ test("the Site watch hands over its sites and may write the issue", () => {
   assert.match(yml, /site-watch\.mjs [^\n]*--hosts live-hosts\.json/);
   assert.match(yml, /node scripts\/fixer-sites\.mjs live-hosts\.json \$ISSUE/);
 });
+
+test("the sites the first comparison found stay open to the fixer", () => {
+  const small = ["backtogreen", "badges", "brain", "cmd", "demo", "eol-check", "getcode", "link-preview", "mail-score", "mcps", "pin-check", "practice", "real-package", "roadmap", "template-launch", "trends", "websites"];
+  const sites = Object.fromEntries(small.map((s) => [`${s}.flisk.si`, "o/r"]));
+  assert.deepEqual(compare(sites, { leftOut: {} }).missing, []);
+});
