@@ -1,18 +1,6 @@
 {
-  "at": "2026-12-27T11:22:43.428Z",
+  "at": "2026-12-27T12:26:04.112Z",
   "red": [
-    {
-      "repo": "flisk-sh/learn",
-      "branch": "main",
-      "private": false,
-      "failing": [
-        "Trace group 78801d1f8a8583c4: learn /api error, 9 events, first 2026-12-26T22:26Z, last 2026-12-27T00:18Z, commit 34a9de0. The error text is in flisk-sh/.github-private, branch trace-notes, trace-notes.json; do not copy it into a public place.",
-        "Trace group 6288076bc7fdee9f: learn /api/badges error, 9 events, first 2026-12-26T21:46Z, last 2026-12-26T21:46Z, commit unknown. The error text is in flisk-sh/.github-private, branch trace-notes, trace-notes.json; do not copy it into a public place.",
-        "Trace group 5ab9ec07df56145c: learn /api/certificate error, 3 events, first 2026-12-26T19:22Z, last 2026-12-26T23:49Z, commit 34a9de0. The error text is in flisk-sh/.github-private, branch trace-notes, trace-notes.json; do not copy it into a public place.",
-        "Trace group 691558c3e36dd7b6: learn /api/exam/count error, 1 events, first 2026-12-26T20:41Z, last 2026-12-26T20:41Z, commit 34a9de0. The error text is in flisk-sh/.github-private, branch trace-notes, trace-notes.json; do not copy it into a public place.",
-        "Trace group 85893b39ccf22a87: learn /api/exam error, 1 events, first 2026-12-26T18:47Z, last 2026-12-26T18:47Z, commit unknown. The error text is in flisk-sh/.github-private, branch trace-notes, trace-notes.json; do not copy it into a public place."
-      ]
-    },
     {
       "repo": "flisk-sh/login",
       "branch": "main",
@@ -153,6 +141,18 @@
       "failing": [
         "Trace group 684069a7766c3ace: jobs /api error, 1 events, first 2026-12-26T19:29Z, last 2026-12-26T19:29Z, commit unknown. The error text is in flisk-sh/.github-private, branch trace-notes, trace-notes.json; do not copy it into a public place.",
         "Trace group a2e1107e8221ad92: jobs /api/count error, 1 events, first 2026-12-26T18:47Z, last 2026-12-26T18:47Z, commit unknown. The error text is in flisk-sh/.github-private, branch trace-notes, trace-notes.json; do not copy it into a public place."
+      ]
+    },
+    {
+      "repo": "flisk-sh/learn",
+      "branch": "main",
+      "private": false,
+      "failing": [
+        "Trace group 78801d1f8a8583c4: learn /api error, 9 events, first 2026-12-26T22:26Z, last 2026-12-27T00:18Z, commit 34a9de0. The error text is in flisk-sh/.github-private, branch trace-notes, trace-notes.json; do not copy it into a public place.",
+        "Trace group 6288076bc7fdee9f: learn /api/badges error, 9 events, first 2026-12-26T21:46Z, last 2026-12-26T21:46Z, commit unknown. The error text is in flisk-sh/.github-private, branch trace-notes, trace-notes.json; do not copy it into a public place.",
+        "Trace group 5ab9ec07df56145c: learn /api/certificate error, 3 events, first 2026-12-26T19:22Z, last 2026-12-26T23:49Z, commit 34a9de0. The error text is in flisk-sh/.github-private, branch trace-notes, trace-notes.json; do not copy it into a public place.",
+        "Trace group 691558c3e36dd7b6: learn /api/exam/count error, 1 events, first 2026-12-26T20:41Z, last 2026-12-26T20:41Z, commit 34a9de0. The error text is in flisk-sh/.github-private, branch trace-notes, trace-notes.json; do not copy it into a public place.",
+        "Trace group 85893b39ccf22a87: learn /api/exam error, 1 events, first 2026-12-26T18:47Z, last 2026-12-26T18:47Z, commit unknown. The error text is in flisk-sh/.github-private, branch trace-notes, trace-notes.json; do not copy it into a public place."
       ]
     }
   ],
