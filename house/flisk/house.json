@@ -10,6 +10,18 @@
       { "old": "mcp.flisk.sh", "new": "build.flisk.si/mcp", "why": "it keeps answering until the Claude directory listing moves" },
       { "old": "helpdock.flisk.sh", "new": "helpdock.flisk.si/mcp", "why": "clients that added it keep working" }
     ],
+    "site_menu": {
+      "words": { "Home": "websites", "Deploy": "ship", "Projects": "stack", "Example plan": "doc" },
+      "pictures": [
+        "awesome", "bot", "browser", "build-me-an-app", "business", "cfworker2browser", "chat", "checks", "cilytics",
+        "citable", "code", "command-comparer", "connectors", "control", "devex-roadmap", "doc", "download", "emoji", "example",
+        "fleet", "flisk-analytics", "flisk-browser", "flisk-cli", "flisk-export", "flisk-import", "flisk-inference",
+        "flisk-model", "flisk-tools", "fliskos", "founder", "games", "gardener", "gel", "grow", "helpdock", "host", "jobs",
+        "lab", "learn-ai", "library", "live-preview", "login", "maps", "package", "personal-demos", "platform", "plugin",
+        "put-my-page-online", "ranker", "readme-checker", "readme-diagram", "run-my-agents", "search", "ship", "skills",
+        "stack", "studio", "template", "traces", "translate", "trends", "videos", "voto", "websites"
+      ]
+    },
     "api": {
       "openapi": "3.1",
       "key": "bearer",
