@@ -1,4 +1,4 @@
-# 0095. MCP versions are read from the server's source
+# 0096. MCP versions are read from the server's source
 
 Date: 2026-12-27. Status: accepted as part of [ADR 0085](0085-a-value-that-several-repositories-share-is-checked-against-one-list.md).
 

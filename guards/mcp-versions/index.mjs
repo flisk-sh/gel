@@ -1,6 +1,6 @@
 export const name = "mcp-versions";
 
-// mcp-versions (ADR 0085, ADR 0095): which MCP protocol versions a server offers. Three findings, read from the source:
+// mcp-versions (ADR 0085, ADR 0096): which MCP protocol versions a server offers. Three findings, read from the source:
 //   1. initialize says the client's version back without checking it, so the server claims versions it does not speak.
 //      A stored probe says the same in "protocol.repeats".
 //   2. server/discover offers other versions than initialize answers.
