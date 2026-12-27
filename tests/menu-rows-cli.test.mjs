@@ -4,6 +4,7 @@ import { spawnSync } from "node:child_process";
 import { mkdirSync, mkdtempSync, rmSync, writeFileSync } from "node:fs";
 import { tmpdir } from "node:os";
 import { join } from "node:path";
+import { fileURLToPath } from "node:url";
 
 test("the report of a run says how many rows of a menu it could not read", () => {
   const dir = mkdtempSync(join(tmpdir(), "gel-menu-"));
@@ -14,7 +15,7 @@ test("the report of a run says how many rows of a menu it could not read", () =>
     spawnSync("git", ["init", "-q", dir]);
     spawnSync("git", ["-C", dir, "add", "-A"]);
     const env = { ...process.env, GITHUB_REPOSITORY: "flisk-sh/sample", GITHUB_STEP_SUMMARY: "", GITHUB_OUTPUT: "", GITHUB_ACTIONS: "" };
-    const { stdout } = spawnSync(process.execPath, [new URL("../bin/gel.mjs", import.meta.url).pathname, "run", "--root", dir], { encoding: "utf8", env });
+    const { stdout } = spawnSync(process.execPath, [fileURLToPath(new URL("../bin/gel.mjs", import.meta.url)), "run", "--root", dir], { encoding: "utf8", env });
     assert.match(stdout, /`menu-rows`: 1 menu row not read/);
   } finally { rmSync(dir, { recursive: true, force: true }); }
 });

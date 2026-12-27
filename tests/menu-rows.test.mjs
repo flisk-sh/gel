@@ -84,6 +84,11 @@ test("links that come from elsewhere are not called missing", () => {
   assert.deepEqual(judge({ "kit/KIT": "1", "portal.config.tsx": config("", ", links: [{label: 'Privacy', href: PRIVACY}]") }), []);
 });
 
+test("a link in a constant of the same file is read", () => {
+  const out = judge({ "kit/KIT": "1", "portal.config.tsx": `const SOURCE = 'https://github.com/x/y';\n${config("", ", links: [{label: 'GitHub', href: SOURCE}]")}` });
+  assert.match(out[0].message, /no link to Privacy .* and Terms/);
+});
+
 test("a site at the root does not answer for one in a folder", () => {
   const bad = config("{items: [{label: 'Home', to: '/', icon: A}]}");
   assert.deepEqual(judge({ "kit/KIT": "1", "portal.config.tsx": config(""), "apps/a/kit/KIT": "1", "apps/a/portal.config.tsx": bad }).map((f) => f.file), ["apps/a/portal.config.tsx"]);

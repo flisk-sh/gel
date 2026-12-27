@@ -1,5 +1,5 @@
 // No node imports here: this file also runs in a browser. `read(file)` returns file text or null.
-// menu-rows (ADR 0097): the rows of the side menu every portal shares. The menu itself is kit/ of flisk-sh/portal-template; what a site
+// menu-rows (ADR 0097, 0099): the rows of the side menu every portal shares. The menu itself is kit/ of flisk-sh/portal-template; what a site
 // puts in it is data in its source, and this reads that data. A name that is put together while the site runs is not guessed at: `readRows`
 // counts it, and the note says how many. What only a browser can see is the Menu watch's.
 // A signed-in cabinet that is not made from the template gets the menu from one script (flisk.si/assets/side.js): it says
@@ -13,34 +13,42 @@ export const LEGAL = [{ label: "Privacy", href: "https://flisk.si/privacy/" }, {
 const MAX_ROWS = 8, MAX_NAME = 24;
 
 const STAMP = /^(.*\/)?kit\/KIT$/;
-const SKIP = /(^|\/)(node_modules|dist|build|\.wrangler|\.gel-engine|kit|tests?|__tests__|examples?|fixtures)\/|\.(?:test|spec|d)\.[a-z]+$/;
+const SKIP = /(?:(?:^|\/)(?:node_modules|dist|build|\.wrangler|\.gel-engine|kit|tests?|__tests__|examples?|fixtures)\/)|(?:\.(?:test|spec|d)\.[a-z]+$)/;
 const SOURCE = /\.[jt]sx?$/;
 const MENU = /\bdefineThings\s*\(\s*\{|\bfunction useLive\b|\bconst useLive\b|\/kit\/(?:Menu|Finder)\.tsx/;
 const lineAt = (text, i) => text.slice(0, i).split("\n").length;
 
-// a slash after one of these starts a regular expression, not a division
-const BEFORE_REGEX = /(?:^|[=(,:[!&|?{};+\n]|\b(?:return|typeof|case))\s*$/;
+const REGEX = /^\/(?:\\.|\[(?:\\.|[^\]\\\n])*\]|[^/\\[\n])+\//;
+/** Does a slash after this code start a regular expression, and not a division? */
+const opensRegex = (before) => { const code = before.trimEnd(); return code === "" || "=(,:[!&|?{};+".includes(code.at(-1)) || /\b(?:return|typeof|case)$/.test(code); };
+
+/** What starts at `i` and is not code: { from, to, next }, the part to blank and where the code goes on. null when it is code. */
+function notCode(text, i) {
+  const c = text[i];
+  if (text.startsWith("//", i)) { const end = text.indexOf("\n", i), to = end < 0 ? text.length : end; return { from: i, to, next: to }; }
+  if (text.startsWith("/*", i)) { const end = text.indexOf("*/", i + 2), to = end < 0 ? text.length : end + 2; return { from: i, to, next: to }; }
+  if (c === "/" && opensRegex(text.slice(Math.max(0, i - 12), i))) {
+    const size = REGEX.exec(text.slice(i, i + 2000))?.[0].length;
+    return size ? { from: i + 1, to: i + size - 1, next: i + size } : null;
+  }
+  if (c !== "'" && c !== '"' && c !== "`") return null;
+  // an apostrophe in the words of a page is not a string: a quote that does not close on its line opens nothing
+  for (let j = i + 1; j < text.length; j += text[j] === "\\" ? 2 : 1) {
+    if (text[j] === c) return { from: i + 1, to: j, next: j + 1 };
+    if (c !== "`" && text[j] === "\n") return null;
+  }
+  return null;
+}
+
 /** The source with the inside of every string, regular expression and comment blanked, at the same length, so a bracket in a sentence is not a bracket. */
 export function mask(text) {
-  const out = text.split("");
-  const blank = (from, to) => { for (let i = from; i < to; i++) if (out[i] !== "\n") out[i] = " "; };
-  for (let i = 0; i < text.length; i++) {
-    const c = text[i];
-    if (c === "/" && text[i + 1] === "/") { const end = text.indexOf("\n", i); const to = end < 0 ? text.length : end; blank(i, to); i = to; continue; }
-    if (c === "/" && text[i + 1] === "*") { const end = text.indexOf("*/", i + 2); const to = end < 0 ? text.length : end + 2; blank(i, to); i = to - 1; continue; }
-    if (c === "/" && BEFORE_REGEX.test(text.slice(Math.max(0, i - 12), i))) {
-      const end = /^\/(?:\\.|\[(?:\\.|[^\]\\\n])*\]|[^/\\[\n])+\//.exec(text.slice(i, i + 2000))?.[0].length;
-      if (end) { blank(i + 1, i + end - 1); i += end - 1; continue; }
-    }
-    if (c !== "'" && c !== '"' && c !== "`") continue;
-    let j = i + 1;
-    // an apostrophe in the words of a page is not a string: a quote that does not close on its line opens nothing
-    while (j < text.length && text[j] !== c && !(c !== "`" && text[j] === "\n")) j += text[j] === "\\" ? 2 : 1;
-    if (text[j] !== c) continue;
-    blank(i + 1, j);
-    i = j;
+  let out = "", i = 0;
+  while (i < text.length) {
+    const skip = notCode(text, i);
+    out += skip ? text.slice(i, skip.from) + text.slice(skip.from, skip.to).replace(/[^\n]/g, " ") + text.slice(skip.to, skip.next) : text[i];
+    i = skip ? skip.next : i + 1;
   }
-  return out.join("");
+  return out;
 }
 
 const OPEN = "{[(", CLOSE = "}])";
@@ -82,6 +90,9 @@ export function fields(text, code, open) {
   return out;
 }
 
+/** The string a constant of the same file holds, or undefined. */
+const constant = (text, id) => (/^[A-Za-z_$][\w$]*$/.test(id) ? new RegExp(`\\bconst ${id.replaceAll("$", "\\$")} = (['"])([^'"\n]*)\\1`).exec(text)?.[2] : undefined);
+
 /** { base: "/p", parts: ["", "deploy"] } of a defineThings, as the addresses the kit makes from it. */
 function thingScreens(text, code) {
   const out = [];
@@ -112,7 +123,7 @@ export function readRows(text) {
     if (!f.label) continue;
     const row = { at: m.index, close, group: around(code, m.index), ...f };
     if (script && m.index > script.at && m.index < script.end) { rows.push({ ...row, isTop: true, isScript: true }); continue; }
-    if (f.href) { links.push(row); continue; }
+    if (f.href) { links.push({ ...row, href: { ...f.href, value: f.href.value ?? constant(text, f.href.text) } }); continue; }
     // search results (also made by a function: found("Plans")({ ... })), the choice of a thing, rows that do something and the button to
     // make something are not rows of the menu
     if (f.group || f.id || f.onClick || f.placeholder || !(f.to || f.part || f.items) || /\bcreate\s*:\s*$|\)\s*\(\s*$/.test(code.slice(0, m.index))) continue;
