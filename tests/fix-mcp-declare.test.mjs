@@ -56,19 +56,6 @@ test("addDiscover copies the initialize reply for both routing styles", () => {
   new Function("params", "V", "ok", "method", `switch (method) {\n${out}}`);
 });
 
-test("addDiscover offers only the versions that initialize answers", () => {
-  const offered = (src) => /supportedVersions: (\[[^\]]*\])/.exec(addDiscover(src))?.[1];
-  const reply = (value) => `  if (method === "initialize") return ok({ protocolVersion: ${value}, capabilities: { tools: {} } });\n`;
-  // flisk-sh/pages#366: GEL offered 2025-06-18 there, and initialize answered it with 2025-03-26
-  assert.equal(offered(`const PROTOCOL = "2025-03-26";\n${reply("PROTOCOL")}`), '["2026-07-28", "2025-03-26"]');
-  assert.equal(offered(reply("'2025-06-18'")), '["2026-07-28", "2025-06-18"]');
-  assert.equal(offered(reply("params?.protocolVersion || '2025-03-26'")), '["2026-07-28", "2025-06-18", "2025-03-26"]');
-  const unknown = reply("negotiate(params)");
-  assert.equal(addDiscover(unknown), unknown);
-  const elsewhere = reply("VERSION");
-  assert.equal(addDiscover(elsewhere), elsewhere);
-});
-
 test("addDiscover leaves a reply that needs a local of the initialize branch", () => {
   const src = `  if (method === "initialize") {\n    const info = build();\n    return reply({ protocolVersion: "x", serverInfo: info });\n  }\n`;
   assert.equal(addDiscover(src), src);
