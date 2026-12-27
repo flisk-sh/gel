@@ -1,12 +1,9 @@
 {
-  "at": "2026-12-27T18:57:43.483Z",
+  "at": "2026-12-27T19:02:19.833Z",
   "repos": {
     "flisk-sh/platform": [
       "Trace group 86791edba15dc5fc: platform /api/check unexpected, 49 events, first 2026-12-26T02:42Z, last 2026-12-27T18:45Z, commit d50cd4d. The error text is in flisk-sh/.github-private, branch trace-notes, trace-notes.json; do not copy it into a public place.",
       "Trace group 1d26c75f0d6b6964: platform /api/check unexpected, 45 events, first 2026-12-26T02:42Z, last 2026-12-27T18:30Z, commit d50cd4d. The error text is in flisk-sh/.github-private, branch trace-notes, trace-notes.json; do not copy it into a public place."
-    ],
-    "flisk-sh/voto": [
-      "Trace group d48b771cf921be31: voto /mcp error, 3 events, first 2026-12-25T12:49Z, last 2026-12-27T14:51Z, commit unknown. The error text is in flisk-sh/.github-private, branch trace-notes, trace-notes.json; do not copy it into a public place."
     ]
   },
   "groups": {
@@ -223,9 +220,12 @@
     "d48b771cf921be31": {
       "repo": "flisk-sh/voto",
       "since": "2026-12-25T22:57:29.607Z",
-      "listedAt": "2026-12-27T18:49:51.920Z",
       "last": "2026-12-27T14:51:02.569Z",
-      "status": "open"
+      "pr": "https://github.com/flisk-sh/voto/pull/50",
+      "mergedAt": "2026-12-27T18:59:40Z",
+      "status": "checking",
+      "until": "2026-12-30T23:02:26.366Z",
+      "how": "fixed"
     },
     "5ab9ec07df56145c": {
       "repo": "flisk-sh/learn",
@@ -503,7 +503,9 @@
       "since": "2026-12-24T18:52:10.459Z",
       "listedAt": "2026-12-27T04:16:12.791Z",
       "last": "2026-12-27T06:57:53.696Z",
-      "status": "open"
+      "status": "done",
+      "doneAt": "2026-12-27T19:02:19.833Z",
+      "how": "stopped after a merge"
     },
     "179fde39e370eb19": {
       "repo": "flisk-sh/platform",
@@ -713,12 +715,12 @@
   "score": {
     "fixed": 1,
     "reverted": 0,
-    "checking": 7,
+    "checking": 8,
     "fixing": 0,
-    "waiting": 4,
+    "waiting": 2,
     "came_back": 0,
     "looked": 2,
     "needs_owner": 0,
-    "stopped": 64
+    "stopped": 65
   }
 }
