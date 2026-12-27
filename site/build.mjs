@@ -6,6 +6,7 @@ import { dirname, join } from "node:path";
 import { GUARD_NAMES } from "../lib/guards.mjs";
 import { DEFAULT_BLOCK } from "../lib/config.mjs";
 import { ICONS, GROUPS } from "./guards-data.mjs";
+import { scorePage } from "./score.mjs";
 import { fileURLToPath } from "node:url";
 
 const here = dirname(fileURLToPath(import.meta.url));
@@ -254,7 +255,7 @@ footer .wrap{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
 <body>
 <a class="skip" href="#top">Skip to content</a>
 <script src="https://flisk.si/assets/bar.js" data-product="GEL" data-icon="gel" data-accent="#b49cff" data-siblings="Cilytics,Ranker" data-text="${NG} CI guards for AI-written pull requests." defer></script>
-<div class="subnav"><div class="wrap"><a href="#guards">Guards</a><a href="#bench">Bench</a><a href="#prs">Real PRs</a><a href="#eval">Eval</a><a href="#limits">Limits</a></div></div>
+<div class="subnav"><div class="wrap"><a href="#guards">Guards</a><a href="#bench">Bench</a><a href="#prs">Real PRs</a><a href="#eval">Eval</a><a href="#limits">Limits</a><a href="/score/">Fix score</a></div></div>
 <div class="ticker" aria-hidden="true"><div class="run">${ticker}<i>/</i>${ticker}<i>/</i></div></div>
 
 ${sprite}
@@ -431,3 +432,7 @@ document.querySelectorAll("[data-copy]").forEach(b=>b.onclick=async()=>{try{awai
 mkdirSync(join(here, "public"), { recursive: true });
 writeFileSync(join(here, "public", "index.html"), html);
 console.log(`site/public/index.html: ${html.length} bytes`);
+
+// /score/: how often the fixes were right the first time, from the snapshot in site/fix-score.json.
+mkdirSync(join(here, "public/score"), { recursive: true });
+writeFileSync(join(here, "public/score/index.html"), scorePage(read("site/fix-score.json")));
