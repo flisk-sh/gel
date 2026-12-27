@@ -4,7 +4,7 @@ Run tests with real Node (`node --version`; the `node` on PATH may be Bun): `npm
 
 ## A guard
 
-A new or stricter check is its own guard (ADR-0001). It needs a reason and room ([ADR 0082](adr/0082-guards-are-split-into-core-and-house.md), part 4): Core has at most 100 checks, a house 20, and `gel selftest` says how many are left.
+A new or stricter check is its own check in a guard, and it reports until a repository names it ([ADR 0089](adr/0089-a-guards-name-stands-for-its-checks.md)). It needs a reason and room ([ADR 0082](adr/0082-guards-are-split-into-core-and-house.md), part 4): Core has at most 100 checks, a house 20, and `gel selftest` says how many are left.
 
 Would a stranger thank us for the finding? Then it is Core, in `guards/<name>/`. Does it only make sense if you know Flisk? Then it is in `house/flisk/<name>/`. A generic check with a value of ours stays in Core and reads the value from `cfg`; ours is under `settings` in `house/flisk/house.json`.
 

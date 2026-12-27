@@ -107,6 +107,8 @@ Planted defects are ones the bench inserted itself, so "caught" measures recall 
 **Core** is for everyone. A **house** is what one organisation wants on top of it: its own checks, levels and values. The only one so far is Flisk's, and it runs in the repositories of `flisk-sh`. In
 any other repository its checks are off, unless `docs/gel.json` names one under `"guards"` or takes the whole house with `"house": "flisk"` ([ADR 0082](docs/adr/0082-guards-are-split-into-core-and-house.md), [ADR 0087](docs/adr/0087-how-a-repository-gets-its-house.md)).
 
+The name of a guard stands for its checks in `"guards"`, `"enforce"` and the CI inputs, so `{"guards": {"workflow-safety": "block"}}` is one line for seven of them; a check named next to it wins ([ADR 0089](docs/adr/0089-a-guards-name-stands-for-its-checks.md)).
+
 <!-- gel:guards -->
 **Core**: 20 guards with 90 checks
 
