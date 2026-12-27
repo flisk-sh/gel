@@ -21,16 +21,29 @@ const GLOBAL = /\s(?:-g|--global)\b/;
 const LOCKS = ["bun.lock", "bun.lockb", "package-lock.json", "npm-shrinkwrap.json", "yarn.lock", "pnpm-lock.yaml"];
 
 const EXACT = { npm: /^(?:@[\w.-]+\/)?[\w.-]+@\d+\.\d+\.\d+(?:[-+][\w.+-]+)?$/, pip: /^[\w.-]+(?:\[[\w,.-]+\])?==\d+(?:\.\w+)*$/ };
-const TAKES_VALUE = /^(?:--prefix|--cwd|--dir|--registry|--loglevel|--only-binary|--target|--python|--index-url)$/;
-/** Does this command install only packages named by exact version, and run none of their code? An option it does not know counts as a package, so it fails. */
+// Options that change neither what is installed nor whether its code runs. Any other option, `--requirement=r.txt` or
+// `--ignore-scripts=false`, makes the command count as unlocked.
+const HARMLESS = {
+  npm: /^(?:--ignore-scripts(?:=true)?|--no-save|--no-audit|--no-fund|--no-package-lock|--no-progress|--silent|--quiet|-[sqDE]|--save-dev|--save-exact|--(?:prefix|cwd|dir|loglevel)=.+)$/,
+  pip: /^(?:--only-binary=:all:|-q+|--quiet|-U|--upgrade|--user|--no-deps|--no-input|--no-cache-dir|--disable-pip-version-check|--break-system-packages|--target=.+)$/,
+};
+const TAKES_VALUE = { npm: /^--(?:prefix|cwd|dir|loglevel)$/, pip: /^--target$/ };
+const INERT = { npm: /^--ignore-scripts(?:=true)?$/, pip: /^--only-binary=:all:$/ };
+/** Does this command install only packages named by exact version, and run none of their code? */
 function exactAndInert(cmd) {
   const m = INSTALL.exec(cmd);
   const tool = /^pip/.test(m[0]) ? "pip" : "npm";
-  if (!(tool === "pip" ? /--only-binary[= ]:all:/ : /--ignore-scripts\b/).test(cmd)) return false;
-  const words = cmd.slice(m.index + m[0].length).trim().split(/\s+/).map((w) => w.replace(/^["']|["']$/g, ""));
-  const end = words.findIndex((w) => /^(?:\d?>|<|\|)/.test(w));
-  const named = (end < 0 ? words : words.slice(0, end)).filter((w, i, all) => w && (w === "-r" || w === "-e" || !w.startsWith("-")) && !TAKES_VALUE.test(all[i - 1] ?? ""));
-  return named.length > 0 && named.every((w) => EXACT[tool].test(w));
+  const words = cmd.slice(m.index + m[0].length).replace("--only-binary :all:", "--only-binary=:all:").trim().split(/\s+/).map((w) => w.replace(/^["']|["']$/g, ""));
+  let named = 0, inert = false;
+  for (let i = 0; i < words.length && words[i] !== "|"; i++) {
+    const w = words[i];
+    if (/^\d?>{1,2}$/.test(w) || TAKES_VALUE[tool].test(w)) i++; // the file or the value that follows
+    else if (/^\d?>{1,2}\S/.test(w)) continue; // `2>&1`, `>/dev/null`
+    else if (HARMLESS[tool].test(w)) inert ||= INERT[tool].test(w);
+    else if (EXACT[tool].test(w)) named++;
+    else return false;
+  }
+  return inert && named > 0;
 }
 
 /** The folder of the workspace root above `dir` that lists it as a member ("" is the repo's root), or null. */

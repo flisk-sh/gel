@@ -16,7 +16,7 @@ An install by name passes when both hold:
 - every package it names has one exact version: `name@1.2.3`, or `name==1.2.3` for pip. A range, a tag, `4.*` or a requirements file does not count
 - the install runs none of the packages' code: `--ignore-scripts`, or `--only-binary :all:` for pip
 
-An option the guard does not know counts as a package without a version, so the command fails rather than passes.
+The guard has a list of options that change neither. With any other option the command counts as unlocked, so it fails rather than passes.
 
 The fixer does not write a lockfile for a folder that has none. Whether one belongs there depends on the image that installs it: Flisk's examples get
 theirs from the Flisk release that builds with them, and a Dockerfile that copies only `package.json` ignores a new lockfile. The run log lists

@@ -34,3 +34,9 @@ test("a web address in a string is not a comment", () => {
   assert.equal(withoutComments("a /* b"), "a ");
   assert.equal(withoutComments("'it\\'s // x'"), "'it\\'s // x'");
 });
+
+test("a comment on a line that goes on is not part of the command", () => {
+  const [l] = commandLines("npm install \\\n  left-pad # --ignore-scripts \\\n  --quiet");
+  assert.match(l.whole, /left-pad/);
+  assert.doesNotMatch(l.whole, /--ignore-scripts|--quiet/);
+});
