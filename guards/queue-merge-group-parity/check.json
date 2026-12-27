@@ -1,0 +1,9 @@
+{
+  "name": "queue-merge-group-parity",
+  "kinds": [
+    "merge-queue"
+  ],
+  "settings": [
+    "queue"
+  ]
+}

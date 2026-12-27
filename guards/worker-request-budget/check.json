@@ -1,0 +1,9 @@
+{
+  "name": "worker-request-budget",
+  "kinds": [
+    "worker"
+  ],
+  "settings": [
+    "worker_budget"
+  ]
+}

@@ -1,0 +1,6 @@
+{
+  "name": "workflow-pipe-to-shell",
+  "kinds": [
+    "workflows"
+  ]
+}

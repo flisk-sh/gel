@@ -1,0 +1,9 @@
+{
+  "name": "release-integrity",
+  "kinds": [
+    "release"
+  ],
+  "settings": [
+    "release_integrity"
+  ]
+}

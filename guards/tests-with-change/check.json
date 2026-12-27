@@ -1,0 +1,6 @@
+{
+  "name": "tests-with-change",
+  "kinds": [
+    "pull-request"
+  ]
+}

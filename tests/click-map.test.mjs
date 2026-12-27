@@ -90,7 +90,7 @@ test("gel click-map writes the measurement, --merge keeps the other pages, exit 
 test("in block mode gel run fails on a page full of dead clicks and passes on a quiet one, also on an unrelated pull request", () => {
   const cfg = { mode: "block", guards: { "click-map": "block" }, status: "active", owner: "t", click_map: {} };
   const badRepo = repo(cfg, [toEntry(ANSWER, "saved.json")]);
-  const bad = gelRun(["run", "--root", badRepo]);
+  const bad = gelRun(["run", "--all", "--root", badRepo]);
   assert.notEqual(bad.status, 0);
   assert.match(bad.stdout, /docs\/click-map\.json click map: home on desktop: 20 of 28 clicks/);
 
@@ -100,7 +100,7 @@ test("in block mode gel run fails on a page full of dead clicks and passes on a 
   const base = git("rev-parse", "HEAD").stdout.trim();
   git("checkout", "-q", "-b", "change");
   writeFileSync(join(d, "notes.txt"), "hi\n"); git("add", "-A"); git("commit", "-qm", "c");
-  const res = gelRun(["run", "--root", d, "--base", base]);
+  const res = gelRun(["run", "--all", "--root", d, "--base", base]);
   assert.match(res.stdout, /\| click-map \| block \| pass \|/, res.stdout);
 });
 

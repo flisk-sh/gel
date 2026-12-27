@@ -1,0 +1,6 @@
+{
+  "name": "vite-client-types",
+  "kinds": [
+    "package"
+  ]
+}

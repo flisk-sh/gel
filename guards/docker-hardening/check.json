@@ -1,0 +1,6 @@
+{
+  "name": "docker-hardening",
+  "kinds": [
+    "docker"
+  ]
+}

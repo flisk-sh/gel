@@ -19,6 +19,13 @@ _Avoid_: autofix (the nightly run of the fixers)
 **Level**:
 What a finding does in a repo: **report** warns, **block** fails the check, off skips the guard.
 
+**Kind**:
+What a project has that a guard can look at, such as `docker` or `site`. A guard with none of its kinds in a repository **does not apply** there, which is not a pass.
+_Avoid_: type, category
+
+**Card**:
+The `check.json` next to a guard: its name and its kinds.
+
 **Baseline**:
 The number of findings a repo's file is allowed to keep, frozen so it can only go down.
 _Avoid_: allowlist, ignore

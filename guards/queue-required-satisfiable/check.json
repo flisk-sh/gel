@@ -1,0 +1,9 @@
+{
+  "name": "queue-required-satisfiable",
+  "kinds": [
+    "merge-queue"
+  ],
+  "settings": [
+    "queue"
+  ]
+}

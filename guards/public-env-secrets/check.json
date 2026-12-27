@@ -1,0 +1,6 @@
+{
+  "name": "public-env-secrets",
+  "kinds": [
+    "any"
+  ]
+}

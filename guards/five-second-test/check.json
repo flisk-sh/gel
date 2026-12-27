@@ -1,0 +1,9 @@
+{
+  "name": "five-second-test",
+  "kinds": [
+    "site"
+  ],
+  "settings": [
+    "five_second"
+  ]
+}

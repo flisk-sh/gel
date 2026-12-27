@@ -1,0 +1,6 @@
+{
+  "name": "risk-history",
+  "kinds": [
+    "pull-request"
+  ]
+}

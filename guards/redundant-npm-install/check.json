@@ -1,0 +1,6 @@
+{
+  "name": "redundant-npm-install",
+  "kinds": [
+    "release"
+  ]
+}

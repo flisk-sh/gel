@@ -1,0 +1,7 @@
+{
+  "name": "agent-readiness",
+  "kinds": [
+    "site",
+    "mcp"
+  ]
+}

@@ -1,0 +1,6 @@
+{
+  "name": "stale-lockfile",
+  "kinds": [
+    "package"
+  ]
+}

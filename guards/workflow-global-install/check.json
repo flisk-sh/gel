@@ -1,0 +1,6 @@
+{
+  "name": "workflow-global-install",
+  "kinds": [
+    "workflows"
+  ]
+}

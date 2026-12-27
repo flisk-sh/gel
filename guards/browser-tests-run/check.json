@@ -1,0 +1,6 @@
+{
+  "name": "browser-tests-run",
+  "kinds": [
+    "js"
+  ]
+}

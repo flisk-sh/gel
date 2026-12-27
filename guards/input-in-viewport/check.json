@@ -1,0 +1,9 @@
+{
+  "name": "input-in-viewport",
+  "kinds": [
+    "site"
+  ],
+  "settings": [
+    "input_in_viewport"
+  ]
+}

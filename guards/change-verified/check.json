@@ -1,0 +1,10 @@
+{
+  "name": "change-verified",
+  "kinds": [
+    "pull-request"
+  ],
+  "settings": [
+    "verify"
+  ],
+  "optIn": true
+}

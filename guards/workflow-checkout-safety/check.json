@@ -1,0 +1,6 @@
+{
+  "name": "workflow-checkout-safety",
+  "kinds": [
+    "workflows"
+  ]
+}
