@@ -24,3 +24,8 @@ test("host and inference are watched", () => {
   assert.ok(SERVICES.includes("host"));
   assert.equal(address("inference"), "https://inference.flisk.si/person-data?check=limit");
 });
+
+test("search is watched", () => {
+  assert.ok(SERVICES.includes("search"));
+  assert.equal(address("search"), "https://search.flisk.si/person-data?check=limit");
+});
