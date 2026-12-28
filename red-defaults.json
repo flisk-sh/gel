@@ -1,20 +1,21 @@
 {
-  "at": "2026-12-28T04:41:17.114Z",
+  "at": "2026-12-28T05:22:59.524Z",
   "red": [
-    {
-      "repo": "flisk-sh/flisk-example",
-      "branch": "master",
-      "private": false,
-      "failing": [
-        "🧪 Flisk end-to-end smoke test"
-      ]
-    },
     {
       "repo": "flisk-sh/flisk-service-definitions",
       "branch": "main",
       "private": false,
       "failing": [
         "SonarCloud Code Analysis"
+      ]
+    },
+    {
+      "repo": "flisk-sh/pages",
+      "branch": "main",
+      "private": false,
+      "failing": [
+        "Live site https://publish.flisk.si/: sends visitors to https://pages.flisk.si with 302, a temporary redirect: answer 301 or 308",
+        "Live site https://pages.flisk.si/: for search engines, its front page lacks: a <title> that names Flisk. Add them to the HTML the server sends. Where one page serves several addresses, give each its own canonical link, never one fixed tag"
       ]
     },
     {
@@ -64,15 +65,6 @@
   ],
   "waiting": [
     {
-      "repo": "flisk-sh/pages",
-      "branch": "main",
-      "private": false,
-      "failing": [
-        "Live site https://publish.flisk.si/: sends visitors to https://pages.flisk.si with 302, a temporary redirect: answer 301 or 308",
-        "Live site https://pages.flisk.si/: for search engines, its front page lacks: a <title> that names Flisk. Add them to the HTML the server sends. Where one page serves several addresses, give each its own canonical link, never one fixed tag"
-      ]
-    },
-    {
       "repo": "flisk-sh/cogito",
       "branch": "main",
       "private": false,
@@ -88,6 +80,22 @@
         "Live site https://partners.flisk.si/: needs a new sitemap.xml, and GEL cannot place it by rule (the wrangler file at the root serves partners.flisk.si, ads.flisk.si): serve /sitemap.xml with the pages that answer 200 and may be indexed, and name it in robots.txt",
         "Live site https://partners.flisk.si/: for search engines, its front page lacks: a canonical link to its own address, og:image. Add them to the HTML the server sends. Where one page serves several addresses, give each its own canonical link, never one fixed tag",
         "Live site https://partners.flisk.si/: for visitors, it lacks what our best sites have: a \"not found\" page (https://partners.flisk.si/gel-no-such-page answers 200: answer 404 there, and keep 200 for every real address, also the ones only the app's own router knows). Each repair brings its test"
+      ]
+    },
+    {
+      "repo": "flisk-sh/flisk-example",
+      "branch": "master",
+      "private": false,
+      "failing": [
+        "🧪 Flisk end-to-end smoke test"
+      ]
+    },
+    {
+      "repo": "flisk-sh/website",
+      "branch": "master",
+      "private": false,
+      "failing": [
+        "deploy / Deploy"
       ]
     },
     {
@@ -634,12 +642,10 @@
       "pr": "https://github.com/flisk-sh/demos/pull/63"
     },
     "flisk-sh/website": {
-      "since": "2026-12-25T19:41:31.752Z",
+      "since": "2026-12-28T05:22:59.524Z",
       "failing": [
-        "build"
-      ],
-      "fixedAt": "2026-12-26T01:28:40.291Z",
-      "pr": "https://github.com/flisk-sh/website/pull/399"
+        "deploy / Deploy"
+      ]
     },
     "flisk-sh/live-preview": {
       "since": "2026-12-23T13:23:23.539Z",
