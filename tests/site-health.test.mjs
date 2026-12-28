@@ -34,6 +34,14 @@ test("an old address of a product is not a product of its own", () => {
   assert.deepEqual(Object.keys(siteHealth({ visits, repoOf, repos: [], at }).sites), ["code.flisk.si", "maps.flisk.si", "os.flisk.si"]);
 });
 
+test("a site behind a bot check says so, when everything else is well", () => {
+  const seen = health({ state: "unknown", behind: true }, [repo("maps", 0, 0)]);
+  assert.deepEqual([seen.holds, seen.behind], [null, true]);
+  assert.equal(health({ state: "unknown", behind: true }, [repo("maps", 1, 0)]).behind, undefined);
+  assert.equal(health({ state: "unknown", behind: true }, []).behind, undefined);
+  assert.equal(health({ state: "unknown" }, [repo("maps", 0, 0)]).behind, undefined);
+});
+
 test("the last good day is kept through a bad one", () => {
   const before = { sites: { "maps.flisk.si": { held: day } } };
   assert.equal(health({}, [repo("maps", 1, 0)], before).held, day);
