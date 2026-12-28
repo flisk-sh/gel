@@ -6,12 +6,14 @@
 // with nobody adding it. --links N (default 2) also opens the first N pages each front page links to. --only a,b limits the
 // repositories. --previous <file> is the last result: a listed page it reported is looked at again. --sites <file> gets every live site with its pages,
 // { at, sites: [[front page, ...pages]] }, for the sitemaps of flisk.si and flisk.sh (lib/batch/every-site.mjs). --hosts <file> gets every live site with its repository,
-// for the list of sites the cloud fixer may open (lib/fixer-sites.mjs). It reads only: scripts/red-defaults.mjs hands the result to the fixers.
+// for the list of sites the cloud fixer may open (lib/fixer-sites.mjs). --health <file> says of every live site whether it holds up (lib/site-health.mjs); the file
+// that is there before the run keeps the last good day of each. It reads only: scripts/red-defaults.mjs hands the result to the fixers.
 import { execFile } from "node:child_process";
 import { readFileSync, writeFileSync } from "node:fs";
 import { promisify } from "node:util";
 import { bestGaps, NOWHERE, PHONE, sideways } from "../lib/best-sites.mjs";
 import { openTab, withChrome } from "../lib/cdp.mjs";
+import { CILYTICS, siteHealth } from "../lib/site-health.mjs";
 import { ghBin } from "../lib/org-pr.mjs";
 import { siteUrls } from "../lib/safe-deploy.mjs";
 import { checkSitemap, locsOf, isFlisk, placeFor, PLACE_FILES, reportedPages, sitePages } from "../lib/sitemap.mjs";
@@ -140,6 +142,21 @@ if (opt("sites")) {
   const live = lists.filter((l) => l.length);
   console.error(`\n${live.length} sites with ${live.flat().length} pages for the sitemaps of flisk.si and flisk.sh`);
   if (map.status === 200) writeFileSync(opt("sites"), JSON.stringify({ at: new Date().toISOString(), sites: live }));
+}
+
+// Whether each product holds up, for the levels (docs/adr/0104). Without Cilytics' numbers the file of the run before stays.
+if (opt("health") && !unread) {
+  let repoList = null, was = {};
+  try { repoList = JSON.parse((await get(CILYTICS)).text).repos; } catch { console.error("health  Cilytics did not answer: the last file stays"); }
+  try { was = JSON.parse(readFileSync(opt("health"), "utf8")); } catch { /* the first run */ }
+  const fronts = visits.filter((v) => sites.includes(v.url) && !templates.has(owner.get(new URL(v.url).host)) && !SIGN_IN.includes(new URL(v.url).host));
+  if (Array.isArray(repoList)) {
+    const health = siteHealth({ visits: fronts, repoOf: (h) => owner.get(h), repos: repoList, before: was, at: new Date().toISOString() });
+    writeFileSync(opt("health"), JSON.stringify(health, null, 1));
+    const all = Object.values(health.sites);
+    console.error(`health  ${all.filter((s) => s.holds).length} of ${all.length} live sites hold up`);
+    for (const [h, s] of Object.entries(health.sites)) if (!s.holds) console.error(`health  ${h}: ${s.why.join(", ") || "not measured"}`);
+  }
 }
 
 const count = (s) => visits.filter((v) => v.state === s).length;

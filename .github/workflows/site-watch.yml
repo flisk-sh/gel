@@ -1,5 +1,5 @@
 # Opens every live flisk-sh site in Chrome and publishes the broken ones as site-watch.json, and every site with its pages as
-# flisk-sites.json, on the `site-watch` branch.
+# flisk-sites.json, on the `site-watch` branch. site-health.json there says whether each product holds up, for its level (docs/adr/0104).
 # The hourly "Red default branches" job adds them to its list, so the cloud fixers open the fix in the right repository.
 # Reasons in docs/adr/0026. Kill switch: set the repository variable GEL_PAUSE to 1.
 name: Site watch
@@ -34,7 +34,8 @@ jobs:
           GEL_PAUSE: ${{ vars.GEL_PAUSE }}
         run: |
           gh api "repos/${{ github.repository }}/contents/site-watch.json?ref=site-watch" -H "Accept: application/vnd.github.raw" > previous.json 2>/dev/null || true
-          node scripts/site-watch.mjs --previous previous.json --sites flisk-sites.json --hosts live-hosts.json > site-watch.json
+          gh api "repos/${{ github.repository }}/contents/site-health.json?ref=site-watch" -H "Accept: application/vnd.github.raw" > site-health.json 2>/dev/null || true
+          node scripts/site-watch.mjs --previous previous.json --sites flisk-sites.json --hosts live-hosts.json --health site-health.json > site-watch.json
           { echo '```json'; cat site-watch.json; echo '```'; } >> "$GITHUB_STEP_SUMMARY"
       # Not red on purpose: a red main would send the fixer to repair a list that only the owner can change (docs/adr/0077)
       - name: Raise the alarm when the cloud fixer may not open a live site
@@ -63,3 +64,4 @@ jobs:
           }
           put site-watch.json
           if [ -s flisk-sites.json ]; then put flisk-sites.json; fi
+          if jq -e .sites site-health.json >/dev/null 2>&1; then put site-health.json; fi

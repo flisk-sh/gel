@@ -1,0 +1,37 @@
+import { test } from "node:test";
+import assert from "node:assert/strict";
+import { bestGaps } from "../lib/best-sites.mjs";
+import { lacks, siteHealth } from "../lib/site-health.mjs";
+import { seoGaps } from "../lib/site-watch.mjs";
+
+const at = "2026-12-28T06:00:00Z", day = "2026-12-27T06:00:00Z";
+const repo = (name, red, changeFailureRate) => ({ name, red, delivery: { changeFailureRate } });
+const health = (visit, repos, before) => siteHealth({ visits: [{ url: "https://maps.flisk.si/", state: "ok", problems: [], ...visit }], repoOf: () => "flisk-sh/maps", repos, before, at }).sites["maps.flisk.si"];
+
+test("a product holds up when its branch is green, few commits were red and its site works", () => {
+  assert.deepEqual(health({}, [repo("maps", 0, 10)]), { repo: "flisk-sh/maps", holds: true, why: [], held: at, lacks: [] });
+  assert.deepEqual(health({}, [repo("maps", 1, 24.2)]).why, ["the default branch is red", "24.2% of the commits in 30 days had a red run"]);
+  assert.equal(health({ state: "broken" }, [repo("maps", 0, 0)]).holds, false);
+});
+
+test("what was not measured is unknown, neither good nor bad", () => {
+  assert.equal(health({}, []).holds, null);
+  assert.equal(health({ state: "unknown" }, [repo("maps", 0, 0)]).holds, null);
+  assert.equal(health({ state: "skipped" }, [repo("maps", 0, 0)]), undefined);
+});
+
+test("the last good day is kept through a bad one", () => {
+  const before = { sites: { "maps.flisk.si": { held: day } } };
+  assert.equal(health({}, [repo("maps", 1, 0)], before).held, day);
+  assert.equal(health({}, [repo("maps", 0, 0)], before).held, at);
+  assert.equal(health({}, [repo("maps", 1, 0)]).held, null);
+});
+
+test("it names what the front page lacks, in the words of the two checks and without their advice", () => {
+  const html = (status, text) => ({ status, text, headers: { "content-type": "text/html" } });
+  const [best] = bestGaps({ host: "maps.flisk.si", home: html(200, "<p>few words"), nowhere: html(404, "Not found"), phone: { over: 9, what: "div" } });
+  const [seo] = seoGaps({ url: "https://maps.flisk.si/", state: "ok", seen: { url: "https://maps.flisk.si/", title: "Maps by Flisk", head: { canonical: "https://maps.flisk.si/", lang: "en" } } });
+  const own = { problems: [best, seo, { host: "flisk.si", text: "of another site" }, { host: "maps.flisk.si", text: "script error: x" }] };
+  assert.deepEqual(health(own, []).lacks, ["a way back from a wrong address", "a front page that fits a phone", "text in the HTML the server sends", "a meta description", "og:image"]);
+  assert.deepEqual(lacks("the page is empty"), []);
+});
