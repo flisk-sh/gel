@@ -19,7 +19,7 @@ test("a test that depends on the day is found, and one with a day of its own is 
   const git = (...a) => execFileSync("git", ["-C", path(dir, "shop"), "-c", "user.name=t", "-c", "user.email=t@example.com", "-c", "commit.gpgsign=false", ...a]);
   try {
     mkdirSync(path(dir, "shop/tests"), { recursive: true });
-    const soon = new Date(Date.now() + 20 * 86_400_000).toISOString();
+    const soon = new Date(Date.now() + (20 - Number(process.env.DAY_WATCH_DAYS ?? 0)) * 86_400_000).toISOString(); // from the real today, also when the watch runs this test
     writeFileSync(path(dir, "shop/package.json"), JSON.stringify(pkg("node --test tests/shop.test.mjs")));
     writeFileSync(path(dir, "shop/tests/shop.test.mjs"), `import assert from "node:assert/strict"; import { test } from "node:test"; import { execFile, execFileSync } from "node:child_process"; import { promisify } from "node:util"; import { statSync, utimesSync, writeFileSync } from "node:fs"; import { stat } from "node:fs/promises";
 test("a file it writes is new, and one it dates keeps its date", async () => { const f = "note.txt", old = Date.now() - 9 * 86_400_000; writeFileSync(f, "x"); near(statSync(f).mtimeMs); near((await stat(f)).mtime.getTime()); utimesSync(f, old / 1000, new Date(old)); near(statSync(f).mtimeMs + 9 * 86_400_000); });
