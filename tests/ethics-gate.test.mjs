@@ -59,3 +59,10 @@ test("the shared check: a block wins, GitHub is judged by account, web results k
   assert.deepEqual(["https://github.com/friend/x", "https://github.com/x/y", "https://a.good.org", "https://notgood.org", "https://bad.com"].map((u) => judge(u, rules)), ["trusted", "unknown", "trusted", "unknown", "blocked"]);
   assert.deepEqual(sift([{ url: "https://n.org" }, { url: "https://bad.com" }, { url: "https://good.org" }], rules).map((r) => r.url), ["https://good.org", "https://n.org"]);
 });
+
+test("a blocked GitHub account is found in every form of its address", () => {
+  const list = { version: 1, anybody: [], trusted: { domains: [], archive: [], github: [] }, blocked: { domains: [], archive: [], github: ["acme"] } };
+  const blocked = ["https://github.com/%61cme/x", "https://github.com/orgs/acme/repositories", "https://github.com/sponsors/acme", "https://api.github.com/repos/acme/x", "https://codeload.github.com/acme/x/zip/main", "https://media.githubusercontent.com/media/acme/x/main/a"];
+  for (const address of blocked) assert.equal(judge(address, list), "blocked", address);
+  for (const address of ["https://github.com/orgs/acme-two", "https://api.github.com/", "https://github.com/%"]) assert.equal(judge(address, list), "unknown", address);
+});
