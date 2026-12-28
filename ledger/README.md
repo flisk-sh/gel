@@ -1,5 +1,7 @@
 # The ledger
 
+**Switched off since 2026-12-28** ([ADR 0121](../docs/adr/0121-the-ledger-is-switched-off.md)). The rest of this page tells how it works when on.
+
 One durable record for each piece of work: who has it, what it waits for, and until when. When a deadline passes it repairs the work, or puts it in the owner's inbox. Why and how: [ADR 0053](../docs/adr/0053-a-ledger-knows-what-every-piece-of-work-waits-for.md). Live at https://gel.flisk.si/ledger, deployed by `.github/workflows/ledger-deploy.yml`.
 
 **To stop it:** `gh variable set GEL_LEDGER_PAUSE -R flisk-sh/gel --body 1`, or turn the workflow `Ledger` off. It then carries out nothing.
