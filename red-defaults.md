@@ -1,4 +1,4 @@
-# Red default branches (2026-12-27 23:22 UTC)
+# Red default branches (2026-12-28 00:23 UTC)
 
 65 fixed, 10 still red.
 
@@ -78,8 +78,8 @@
 |---|---|---|
 | flisk-sh/gel | selftest, deploy / Deploy | 2026-12-22 13:41 |
 | flisk-sh/flisk-service-definitions | SonarCloud Code Analysis | 2026-12-27 15:33 |
-| flisk-sh/code | SonarCloud Code Analysis, Live site https://getcode.flisk.si/: sends visitors to https://code.flisk.si with 302, a temporary redirect: answer 301 or 308 | 2026-12-27 15:33 |
-| flisk-sh/platform | Trace group 86791edba15dc5fc: platform /api/check unexpected, 49 events, first 2026-12-26T02:42Z, last 2026-12-27T18:45Z, commit d50cd4d. The error text is in flisk-sh/.github-private, branch trace-notes, trace-notes.json; do not copy it into a public place., Trace group 1d26c75f0d6b6964: platform /api/check unexpected, 45 events, first 2026-12-26T02:42Z, last 2026-12-27T18:30Z, commit d50cd4d. The error text is in flisk-sh/.github-private, branch trace-notes, trace-notes.json; do not copy it into a public place., Trace group e6f5877da1249e23: platform /api/check unexpected, 3 events, first 2026-12-27T21:48Z, last 2026-12-27T21:52Z, commit 5e8c03c. The error text is in flisk-sh/.github-private, branch trace-notes, trace-notes.json; do not copy it into a public place. | 2026-12-27 15:33 |
+| flisk-sh/code | Live site https://getcode.flisk.si/: sends visitors to https://code.flisk.si with 302, a temporary redirect: answer 301 or 308 | 2026-12-27 15:33 |
+| flisk-sh/platform | release-gate / Release gate, gel / GEL guards, Trace group 86791edba15dc5fc: platform /api/check unexpected, 49 events, first 2026-12-26T02:42Z, last 2026-12-27T18:45Z, commit d50cd4d. The error text is in flisk-sh/.github-private, branch trace-notes, trace-notes.json; do not copy it into a public place., Trace group 1d26c75f0d6b6964: platform /api/check unexpected, 45 events, first 2026-12-26T02:42Z, last 2026-12-27T18:30Z, commit d50cd4d. The error text is in flisk-sh/.github-private, branch trace-notes, trace-notes.json; do not copy it into a public place., Trace group e6f5877da1249e23: platform /api/check unexpected, 3 events, first 2026-12-27T21:48Z, last 2026-12-27T21:52Z, commit 5e8c03c. The error text is in flisk-sh/.github-private, branch trace-notes, trace-notes.json; do not copy it into a public place. | 2026-12-27 15:33 |
 | flisk-sh/cogito | deploy / Deploy, Live site https://cogito.flisk.si/: does not open: Chrome could not open https://cogito.flisk.si/: net::ERR_NAME_NOT_RESOLVED | 2026-12-27 22:26 |
 | flisk-sh/login | Trace group c334d0697ef37563: login /page error, 19 events, first 2026-12-26T18:47Z, last 2026-12-27T18:36Z, commit unknown. The error text is in flisk-sh/.github-private, branch trace-notes, trace-notes.json; do not copy it into a public place. | 2026-12-27 22:26 |
 | flisk-sh/search | Trace group 963028b531385557: search /mcp error, 1 events, first 2026-12-27T18:36Z, last 2026-12-27T18:36Z, commit unknown. The error text is in flisk-sh/.github-private, branch trace-notes, trace-notes.json; do not copy it into a public place. | 2026-12-27 22:26 |
