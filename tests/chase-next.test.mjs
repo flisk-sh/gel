@@ -20,6 +20,7 @@ test("there are five stages, and none asks for less than the one before it", () 
     last = all;
   }
   assert.ok(STAGES.every((r) => r.name && r.means));
+  assert.equal(STAGES.at(-1).needs.returning, 20); // without people who come back it is no product-market fit (docs/adr/0115)
 });
 
 test("what is in the way is named, and nothing about visitors", () => {
