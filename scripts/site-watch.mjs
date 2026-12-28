@@ -14,7 +14,7 @@ import { promisify } from "node:util";
 import { bestGaps, NOWHERE, PHONE, sideways } from "../lib/best-sites.mjs";
 import { openTab, withChrome } from "../lib/cdp.mjs";
 import { climb } from "../lib/stages.mjs";
-import { CILYTICS, siteHealth } from "../lib/site-health.mjs";
+import { CILYTICS, siteHealth, oldAddress } from "../lib/site-health.mjs";
 import { ghBin } from "../lib/org-pr.mjs";
 import { siteUrls } from "../lib/safe-deploy.mjs";
 import { checkSitemap, locsOf, isFlisk, placeFor, PLACE_FILES, reportedPages, sitePages } from "../lib/sitemap.mjs";
@@ -119,8 +119,9 @@ await pool(visits.filter((v) => v.state !== "broken" && sites.includes(v.url)), 
 });
 
 // What each front page lacks to be found (seoGaps). Only Flisk's own addresses, and none that shows nothing without an account.
+const hosts = new Set(visits.map((v) => new URL(v.url).host));
 for (const v of visits) {
-  if (!judged(v)) continue;
+  if (!judged(v) || oldAddress(v, hosts, (h) => owner.get(h))) continue; // an old address is not to be found (docs/adr/0116)
   const gaps = seoGaps(v);
   for (const g of gaps) console.error(`search  ${g.host}: ${g.text.split(". ")[0]}`); // the list itself is only in the run's summary
   v.problems.push(...gaps);

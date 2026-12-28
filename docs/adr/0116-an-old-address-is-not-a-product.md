@@ -11,3 +11,5 @@ The Site watch finds every live address, and each got a stage. Some are a second
 ## Consequences
 
 - A redirect to a product of another repository is not taken for a rename: that is more likely a fault.
+
+The Site watch also asks nothing of an old address for search engines: it is not the address people should find.
