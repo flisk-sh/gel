@@ -151,11 +151,11 @@ if (opt("health") && !unread) {
   try { was = JSON.parse(readFileSync(opt("health"), "utf8")); } catch { /* the first run */ }
   const fronts = visits.filter((v) => sites.includes(v.url) && !templates.has(owner.get(new URL(v.url).host)) && !SIGN_IN.includes(new URL(v.url).host));
   if (Array.isArray(repoList)) {
-    const ends = new Map(); // "ends" of docs/gel.json: until when the owner wants to try it (docs/adr/0109)
+    const configs = new Map(); // "ends" and "finished" of docs/gel.json (docs/adr/0109 and 0110)
     await Promise.all([...new Set(fronts.map((v) => owner.get(new URL(v.url).host)).filter(Boolean))].map(async (r) => {
-      try { ends.set(r, JSON.parse(await gh("api", `repos/${r}/contents/docs/gel.json`, "-H", "Accept: application/vnd.github.raw+json")).ends); } catch { /* no such file: 60 days */ }
+      try { configs.set(r, JSON.parse(await gh("api", `repos/${r}/contents/docs/gel.json`, "-H", "Accept: application/vnd.github.raw+json"))); } catch { /* no such file: 60 days, and nothing counted as finished */ }
     }));
-    const health = siteHealth({ visits: fronts, repoOf: (h) => owner.get(h), repos: repoList, before: was, at: new Date().toISOString(), asked: (r) => ends.get(r) });
+    const health = siteHealth({ visits: fronts, repoOf: (h) => owner.get(h), repos: repoList, before: was, at: new Date().toISOString(), config: (r) => configs.get(r) });
     writeFileSync(opt("health"), JSON.stringify(health, null, 1));
     const all = Object.values(health.sites);
     console.error(`health  ${all.filter((s) => s.holds).length} of ${all.length} live sites hold up`);
