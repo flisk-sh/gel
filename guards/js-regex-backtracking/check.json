@@ -7,5 +7,33 @@
   "kinds": [
     "js"
   ],
-  "because": "before ADR 0082"
+  "because": "before ADR 0082",
+  "replay": [
+    {
+      "fix": "https://github.com/flisk-sh/chat/pull/1176",
+      "before": "37f5d4a314443396044cf4b31630a43dcc069639",
+      "after": "c5899ed808dcc182fb71c3c2555917b4426556a3",
+      "files": [
+        "src/search.js",
+        "web/src/keep-lines.js"
+      ]
+    },
+    {
+      "fix": "https://github.com/flisk-sh/chat/pull/1179",
+      "before": "a2ce171f634b1bca1d6c1c460d030f1d72a81106",
+      "after": "a78a1b1a17d534dfcb0ac32ce0c0f42ef07bad0b",
+      "files": [
+        "src/review.js",
+        "src/trace.js"
+      ]
+    },
+    {
+      "fix": "https://github.com/flisk-sh/chat/pull/1182",
+      "before": "a7274a76e99d9616aa3d1b485fc391b045807f58",
+      "after": "2cb76681f60b9b703b47cec4e8212d5c94e556a7",
+      "files": [
+        "web/src/studio-commands.js"
+      ]
+    }
+  ]
 }

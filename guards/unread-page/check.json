@@ -7,5 +7,24 @@
   "kinds": [
     "js"
   ],
-  "because": "before ADR 0082"
+  "because": "before ADR 0082",
+  "replay": [
+    {
+      "fix": "https://github.com/flisk-sh/chat/pull/1221",
+      "before": "9866439f28de5a4bccbca40d505e0d8f0139be79",
+      "after": "91c1938f0c12242324d88738e0346d6d6f69670d",
+      "files": [
+        "src/connectors.js"
+      ]
+    },
+    {
+      "fix": "https://github.com/flisk-sh/flisk-cli/pull/1412",
+      "before": "86bcac0b03058ed94bcd08e648f31708d2c8d6cd",
+      "after": "50cdc3775d789fdb41e5010f32a9cfa5268a8f3d",
+      "files": [
+        "scripts/approve-fork-ci.mjs",
+        "scripts/wait-for-e2e-gates.mjs"
+      ]
+    }
+  ]
 }

@@ -12,6 +12,7 @@ import { NS_BRANCH, ENDOWMENT_BRANCH, northStarArgs, endowmentArgs, branchResult
 import { CARDS, GUARD_NAMES, WHOLE_TREE, cardOf, loadGuard } from "../lib/guards.mjs";
 import { appliesTo, kindsOf } from "../lib/kinds.mjs";
 import { selftest } from "../lib/selftest.mjs";
+import { replay } from "../lib/replay.mjs";
 import { budget } from "../lib/budget.mjs";
 import { diffChanges, movedOnBase, baseReader, branchSubjects } from "../lib/diff.mjs";
 import { readRecords, metrics, metricsMarkdown } from "../lib/metrics.mjs";
@@ -214,6 +215,13 @@ async function main() {
     for (const l of lines) console.log(`${problems.length ? "    " : "ok  "} ${l}`);
     for (const p of problems) console.log(`FAIL ${p}`);
     process.exit(rows.every((r) => r.ok) && !problems.length ? 0 : 1);
+  }
+  if (cmd === "replay") {
+    // gel replay [--json]: every check against the fixes on its card, before and after. It reads public repositories, so unlike selftest it needs the network.
+    const rows = await replay();
+    if (args.includes("--json")) await printJson(rows);
+    else for (const r of rows) console.log(`${r.ok ? "ok  " : "FAIL"} ${r.guard.padEnd(22)} ${r.fix}  ${r.ok ? `${r.before} before, ${r.after} after` : r.why}`);
+    process.exit(rows.every((r) => r.ok) ? 0 : 1);
   }
   if (cmd === "verify" || cmd === "perf") {
     // gel verify | gel perf [--root .] [--base <sha>] [--ctx ctx.json] [--update-baseline]: run the project's own build, tests
@@ -618,7 +626,7 @@ async function main() {
     process.exit(0);
   }
   if (cmd !== "run") {
-    const all = "usage: gel init [--root .] [--mode block|report] [--strict] [--force] [--dry-run] | gel queue-ready [--root .] [--repo o/n | --snapshot queue.json] [--json] | gel five-second (--url u | --file f) [--write f] | gel click-map (--url u | --file f) [--merge] [--write f] | gel endowment (--measure | --url u | --file f) [--owned-aged N --kept N] [--merge] [--write f] [--publish] | gel input-viewport (--url u | --file f) [--size WxH,..] [--write f] | gel worker-usage --account id [--day 1] [--tool-calls s=n,..] [--write f] | gel mcp-probe --url https://host/mcp [--write f] | gel north-star [--root .] [--measure] [--json] | gel brief [--root .] [--json] | gel llm-surface [--root .] [--write] [--json] | gel lane [--root .] [--base <sha>] [--min A|B|C] [--json] | gel verify [--root .] [--base <sha>] [--ctx ctx.json] | gel perf [--root .] [--ctx ctx.json] [--update-baseline] | gel run [--root .] [--base <sha>] [--ctx ctx.json] [--record gel-record.jsonl] [--all] | gel selftest [--json] | gel factory (<prs.json> | --repo o/n [--limit 100]) [--json] | gel promote <gel-record.jsonl ...> [--labels f] [--root .] [--write] [--json] | gel metrics <gel-record.jsonl ...> [--labels gel-labels.json] [--json] | gel eval [selftest|collect --repo o/n] [--only a,b] [--runs runs.json] [--baseline b.json] [--record f] [--strict] [--json] | gel meta <gel-record.jsonl ...> [--evals f] [--outcomes f] | gel meta selftest | gel fix install-ignore-scripts|frozen-install|docker-hardening|html-sanitization|vite-client-types|pinned-actions|sonar-patterns|crawl-trap|mcp-server [--root .] [--repo owner/name] [--max-files 15] [--json] | gel release-ctx --repo owner/name --tag v1.2.3 [--sha s] [--phase pre|post]";
+    const all = "usage: gel init [--root .] [--mode block|report] [--strict] [--force] [--dry-run] | gel queue-ready [--root .] [--repo o/n | --snapshot queue.json] [--json] | gel five-second (--url u | --file f) [--write f] | gel click-map (--url u | --file f) [--merge] [--write f] | gel endowment (--measure | --url u | --file f) [--owned-aged N --kept N] [--merge] [--write f] [--publish] | gel input-viewport (--url u | --file f) [--size WxH,..] [--write f] | gel worker-usage --account id [--day 1] [--tool-calls s=n,..] [--write f] | gel mcp-probe --url https://host/mcp [--write f] | gel north-star [--root .] [--measure] [--json] | gel brief [--root .] [--json] | gel llm-surface [--root .] [--write] [--json] | gel lane [--root .] [--base <sha>] [--min A|B|C] [--json] | gel verify [--root .] [--base <sha>] [--ctx ctx.json] | gel perf [--root .] [--ctx ctx.json] [--update-baseline] | gel run [--root .] [--base <sha>] [--ctx ctx.json] [--record gel-record.jsonl] [--all] | gel selftest [--json] | gel replay [--json] | gel factory (<prs.json> | --repo o/n [--limit 100]) [--json] | gel promote <gel-record.jsonl ...> [--labels f] [--root .] [--write] [--json] | gel metrics <gel-record.jsonl ...> [--labels gel-labels.json] [--json] | gel eval [selftest|collect --repo o/n] [--only a,b] [--runs runs.json] [--baseline b.json] [--record f] [--strict] [--json] | gel meta <gel-record.jsonl ...> [--evals f] [--outcomes f] | gel meta selftest | gel fix install-ignore-scripts|frozen-install|docker-hardening|html-sanitization|vite-client-types|pinned-actions|sonar-patterns|crawl-trap|mcp-server [--root .] [--repo owner/name] [--max-files 15] [--json] | gel release-ctx --repo owner/name --tag v1.2.3 [--sha s] [--phase pre|post]";
     const short = "GEL checks a repository for what AI agents and tired people ship by mistake.\n\n  gel run  [--root .]   check a folder; changes nothing\n  gel init [--root .]   add GEL to a repository, in report mode\n  gel help --all        every command\n\nGuide: https://github.com/flisk-sh/gel";
     console.log(args.includes("--all") ? all : short);
     process.exit(["help", "--help", "-h"].includes(cmd) ? 0 : 2);
