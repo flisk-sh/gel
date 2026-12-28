@@ -1,11 +1,13 @@
-# Red default branches (2026-12-28 22:21 UTC)
+# Red default branches (2026-12-28 23:04 UTC)
 
-67 fixed, 9 still red.
+69 fixed, 7 still red.
 
 ## Fixed
 
 | Repository | Was failing | Red since | Fixed | Pull request |
 |---|---|---|---|---|
+| flisk-sh/login | Trace group ffa427b49a8bad39: login /page error, 2 events, first 2026-12-28T12:46Z, last 2026-12-28T12:46Z, commit unknown. The error text is in flisk-sh/.github-private, branch trace-notes, trace-notes.json; do not copy it into a public place. | 2026-12-28 19:33 | 2026-12-28 23:04 | https://github.com/flisk-sh/login/pull/117 |
+| flisk-sh/search | Trace group 767b3bfe04acd802: search /mcp error, 1 events, first 2026-12-28T12:46Z, last 2026-12-28T12:46Z, commit unknown. The error text is in flisk-sh/.github-private, branch trace-notes, trace-notes.json; do not copy it into a public place. | 2026-12-27 22:26 | 2026-12-28 23:04 | https://github.com/flisk-sh/search/pull/189 |
 | flisk-sh/pages | publish / Deploy | 2026-12-27 23:22 | 2026-12-28 21:36 | https://github.com/flisk-sh/pages/pull/439 |
 | flisk-sh/ship | canary | 2026-12-28 15:26 | 2026-12-28 21:36 | https://github.com/flisk-sh/ship/pull/163 |
 | flisk-sh/platform | fresh | 2026-12-28 17:30 | 2026-12-28 21:36 | https://github.com/flisk-sh/platform/pull/128 |
@@ -79,13 +81,11 @@
 | Repository | Failing | Red since |
 |---|---|---|
 | flisk-sh/gel | selftest | 2026-12-22 13:41 |
-| flisk-sh/search | Trace group 767b3bfe04acd802: search /mcp error, 1 events, first 2026-12-28T12:46Z, last 2026-12-28T12:46Z, commit unknown. The error text is in flisk-sh/.github-private, branch trace-notes, trace-notes.json; do not copy it into a public place. | 2026-12-27 22:26 |
 | flisk-sh/flisk.si | Live sites with the menu of assets/side.js, all 3 of them, side menu: "API keys" is lit, and another page is open (wide, empty and 1 more), Live sites with the menu of assets/side.js, all 3 of them, side menu: there is no side menu (phone, empty) | 2026-12-28 06:25 |
 | flisk-sh/code | SonarCloud Code Analysis | 2026-12-28 14:24 |
 | flisk-sh/chat | models, measure / Measure north star | 2026-12-28 15:26 |
 | flisk-sh/jobs | test | 2026-12-28 17:30 |
 | flisk-sh/flisk-cli | PR bot (cancelled), Trace group 65a8198a2212ae4d: discord-bot /scheduled error, 1 events, first 2026-12-28T12:46Z, last 2026-12-28T12:46Z, commit unknown. The error text is in flisk-sh/.github-private, branch trace-notes, trace-notes.json; do not copy it into a public place. | 2026-12-28 19:33 |
-| flisk-sh/login | Trace group ffa427b49a8bad39: login /page error, 2 events, first 2026-12-28T12:46Z, last 2026-12-28T12:46Z, commit unknown. The error text is in flisk-sh/.github-private, branch trace-notes, trace-notes.json; do not copy it into a public place. | 2026-12-28 19:33 |
 | flisk-sh/partners | Live site https://partners.flisk.si/: needs a new sitemap.xml, and GEL cannot place it by rule (the wrangler file at the root serves partners.flisk.si, ads.flisk.si): serve /sitemap.xml with the pages that answer 200 and may be indexed, and name it in robots.txt | 2026-12-28 19:33 |
 ## Kinds of mistakes
 
