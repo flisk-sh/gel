@@ -1,5 +1,5 @@
 {
-  "at": "2026-12-27T21:53:33.221Z",
+  "at": "2026-12-28T01:06:17.791Z",
   "repos": [
     {
       "repo": "flisk-sh/browser",
@@ -16,7 +16,7 @@
           "labels": [],
           "created": "2026-12-27",
           "ageDays": 0,
-          "ageHours": 9,
+          "ageHours": 12,
           "state": "unstable",
           "failing": [
             "mac"
@@ -38,8 +38,8 @@
           "draft": false,
           "labels": [],
           "created": "2026-12-26",
-          "ageDays": 0,
-          "ageHours": 23,
+          "ageDays": 1,
+          "ageHours": 27,
           "state": "unstable",
           "failing": [],
           "files": 2,
@@ -66,13 +66,127 @@
           "labels": [],
           "created": "2026-12-27",
           "ageDays": 0,
-          "ageHours": 5,
+          "ageHours": 8,
+          "state": "unstable",
+          "failing": [],
+          "files": 2,
+          "additions": 20,
+          "deletions": 2,
+          "maintainerCanModify": true,
+          "major": false,
+          "asked": null
+        },
+        {
+          "number": 20,
+          "title": "Add Improvado MCP",
+          "kind": "contributor",
+          "author": "kommaks-i",
+          "branch": "MK-84-add-improvado-mcp",
+          "base": "main",
+          "draft": false,
+          "labels": [],
+          "created": "2026-12-28",
+          "ageDays": -1,
+          "ageHours": -1,
           "state": "unstable",
           "failing": [],
           "files": 1,
-          "additions": 17,
+          "additions": 9,
           "deletions": 0,
           "maintainerCanModify": true,
+          "major": false,
+          "asked": null
+        }
+      ]
+    },
+    {
+      "repo": "flisk-sh/flisk-tools",
+      "branch": "main",
+      "prs": [
+        {
+          "number": 188,
+          "title": "Add Pixmind Claw Skills (agent skill collection)",
+          "kind": "contributor",
+          "author": "maynardpixmind",
+          "branch": "maynardpixmind-patch-2",
+          "base": "main",
+          "draft": false,
+          "labels": [],
+          "created": "2026-12-28",
+          "ageDays": 0,
+          "ageHours": 0,
+          "state": "blocked",
+          "failing": [],
+          "files": 1,
+          "additions": 11,
+          "deletions": 0,
+          "maintainerCanModify": true,
+          "major": false,
+          "asked": null
+        }
+      ]
+    },
+    {
+      "repo": "flisk-sh/run-my-agents",
+      "branch": "main",
+      "prs": [
+        {
+          "number": 558,
+          "title": "build(deps-dev): Bump @biomejs/biome from 2.6.11 to 2.6.12",
+          "kind": "dependabot",
+          "author": "dependabot[bot]",
+          "branch": "dependabot/bun/biomejs/biome-2.6.12",
+          "base": "main",
+          "draft": false,
+          "labels": [
+            "dependencies",
+            "javascript"
+          ],
+          "created": "2026-12-27",
+          "ageDays": 0,
+          "ageHours": 3,
+          "state": "blocked",
+          "failing": [
+            "CI passed",
+            "Mac app compiles"
+          ],
+          "files": 3,
+          "additions": 15,
+          "deletions": 15,
+          "maintainerCanModify": false,
+          "major": false,
+          "asked": null
+        }
+      ]
+    },
+    {
+      "repo": "flisk-sh/chat",
+      "branch": "main",
+      "prs": [
+        {
+          "number": 1238,
+          "title": "chore(deps): Bump flisk-sh/.github/.github/workflows/contributor-merged.yml from fb4f6cae025128a7247a781c5d71ec189653e4d7 to 1e3ca5156f10c1fd287df2016a92d370ba9dc9ca",
+          "kind": "dependabot",
+          "author": "dependabot[bot]",
+          "branch": "dependabot/github_actions/flisk-sh/dot-github/dot-github/workflows/contributor-merged.yml-1e3ca5156f10c1fd287df2016a92d370ba9dc9ca",
+          "base": "main",
+          "draft": false,
+          "labels": [
+            "dependencies",
+            "area: ci",
+            "github_actions"
+          ],
+          "created": "2026-12-27",
+          "ageDays": 0,
+          "ageHours": 2,
+          "state": "blocked",
+          "failing": [
+            "test"
+          ],
+          "files": 1,
+          "additions": 1,
+          "deletions": 1,
+          "maintainerCanModify": false,
           "major": false,
           "asked": null
         }
