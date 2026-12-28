@@ -19,7 +19,9 @@ test("a test that depends on the day is found, and one with a day of its own is 
     mkdirSync(path(dir, "shop/tests"), { recursive: true });
     const soon = new Date(Date.now() + 20 * 86_400_000).toISOString();
     writeFileSync(path(dir, "shop/package.json"), JSON.stringify(pkg("node --test tests/shop.test.mjs")));
-    writeFileSync(path(dir, "shop/tests/shop.test.mjs"), `import assert from "node:assert/strict"; import { test } from "node:test";
+    writeFileSync(path(dir, "shop/tests/shop.test.mjs"), `import assert from "node:assert/strict"; import { test } from "node:test"; import { execFile, execFileSync } from "node:child_process"; import { promisify } from "node:util";
+const asks = ["-e", "console.log(Date.now())"], bare = { env: { PATH: process.env.PATH }, encoding: "utf8" }, near = (o) => assert.ok(Math.abs(Number(o) - Date.now()) < 60_000, o);
+test("a program it starts lives on the same day", async () => { near(execFileSync(process.execPath, asks, bare)); near(execFileSync(process.execPath, asks)); near((await promisify(execFile)(process.execPath, asks, bare)).stdout); });
 test("the offer is open", () => assert.ok(Date.now() < Date.parse("${soon}")));
 test("both ways to ask agree", () => { assert.ok(Math.abs(new Date().getTime() - Date.now()) < 1000); assert.ok(new Date() instanceof Date); assert.equal(new Date(0).getTime(), 0); assert.equal(typeof Date(), "string"); });
 test("a day of its own", (t) => { t.mock.timers.enable({ apis: ["Date"], now: 5000 }); assert.equal(Date.now(), 5000); });
