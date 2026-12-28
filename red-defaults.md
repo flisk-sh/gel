@@ -1,6 +1,6 @@
-# Red default branches (2026-12-28 05:22 UTC)
+# Red default branches (2026-12-28 06:25 UTC)
 
-65 fixed, 11 still red.
+64 fixed, 12 still red.
 
 ## Fixed
 
@@ -41,7 +41,6 @@
 | flisk-sh/ship | Live site https://ship.flisk.si/: needs a new sitemap.xml, and GEL cannot place it by rule (assets run_worker_first takes every path: the Worker would have to serve the file): serve /sitemap.xml with the pages that answer 200 and may be indexed, and name it in robots.txt | 2026-12-26 01:28 | 2026-12-26 19:24 | https://github.com/flisk-sh/ship/pull/138 |
 | flisk-sh/trends | gel / GEL guards | 2026-12-26 01:28 | 2026-12-26 18:23 | https://github.com/flisk-sh/trends/pull/8 |
 | flisk-sh/flisk-user-management | 🩺 Flisk doctor | 2026-12-26 13:29 | 2026-12-26 14:30 | https://github.com/flisk-sh/flisk-user-management/pull/60 |
-| flisk-sh/flisk.si | Live site https://trends.flisk.si/: the shared header shows no name on trends.flisk.si: add this site to _data/catalog.yml (an item, or bar.sites) with its name, icon and one sentence, see docs/adr/0003 | 2026-12-26 01:28 | 2026-12-26 13:29 | https://github.com/flisk-sh/flisk.si/pull/234 |
 | flisk-sh/gardener | Check | 2026-12-25 23:34 | 2026-12-26 13:29 | https://github.com/flisk-sh/gardener/pull/89 |
 | flisk-sh/flisk-skills | validate | 2026-12-26 00:24 | 2026-12-26 01:28 | https://github.com/flisk-sh/flisk-skills/pull/88 |
 | flisk-sh/videos | deploy / Deploy, Test | 2026-12-25 21:30 | 2026-12-26 00:24 | https://github.com/flisk-sh/videos/pull/79 |
@@ -87,3 +86,4 @@
 | flisk-sh/chat | Trace group f0b9f9545b4ad05b: chat /api/run unexpected, 1 events, first 2026-12-28T00:11Z, last 2026-12-28T00:11Z, commit 818109a. The error text is in flisk-sh/.github-private, branch trace-notes, trace-notes.json; do not copy it into a public place., Trace group 6c38d96dfec4e38a: chat /api/run unexpected, 1 events, first 2026-12-28T00:11Z, last 2026-12-28T00:11Z, commit 818109a. The error text is in flisk-sh/.github-private, branch trace-notes, trace-notes.json; do not copy it into a public place. | 2026-12-28 01:22 |
 | flisk-sh/flisk-example | 🧪 Flisk end-to-end smoke test | 2026-12-28 02:24 |
 | flisk-sh/website | deploy / Deploy | 2026-12-28 05:22 |
+| flisk-sh/flisk.si | Live sites with the menu of assets/side.js, all 3 of them, side menu: "API keys" is lit, and another page is open (wide, empty and 1 more), Live sites with the menu of assets/side.js, all 3 of them, side menu: there is no side menu (phone, empty) | 2026-12-28 06:25 |
