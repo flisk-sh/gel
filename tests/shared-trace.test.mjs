@@ -1,7 +1,7 @@
 // templates/shared/trace/trace.js: a Worker's problems go to Flisk Traces without a key (connectors ADR 0149).
 import { test } from "node:test";
 import assert from "node:assert/strict";
-import { cleanMessage, failed, placeOf, sendTrace, traced } from "../templates/shared/trace/trace.js";
+import { browserProblem, cleanMessage, failed, placeOf, sendTrace, traced } from "../templates/shared/trace/trace.js";
 
 const SHA = "0123456789abcdef0123456789abcdef01234567";
 function setup(report = async () => ({ ok: true })) {
@@ -76,4 +76,37 @@ test("without the binding nothing happens, and a broken Traces changes nothing",
     assert.equal((await traced(async () => new Response("", { status: 500 }))(req(), s.env, s.ctx)).status, 500);
     await s.done();
   });
+});
+
+test("errors of a browser are taken only when the app asks, from its own pages, and are never of the kind that reverts", async () => {
+  const s = setup(), page = async () => new Response("page", { status: 404 });
+  const post = (origin, body) => { const text = JSON.stringify(body); return new Request("https://learn.flisk.si/api/trace", { method: "POST", body: text, headers: { origin, "content-length": String(text.length) } }); };
+  const report = { name: "TypeError", message: 'x is not a function "my secret"', file: "https://learn.flisk.si/app.js?u=1", line: 3, col: 7, page: "/labs/jane" };
+  assert.equal((await traced(page)(post("https://learn.flisk.si", report), s.env, s.ctx)).status, 404, "off by default");
+  const h = traced(page, { browser: true });
+  assert.equal((await h(post("https://evil.example", report), s.env, s.ctx)).status, 204);
+  await s.done();
+  assert.deepEqual(s.rows, []);
+  await h(post("https://learn.flisk.si", report), s.env, s.ctx);
+  await s.done();
+  assert.deepEqual(s.rows, [{ route: "/labs", kind: "unexpected", why: "browser: TypeError", detail: "app.js:3:7", sha: SHA }]);
+  for (let i = 0; i < 20; i++) await h(post("https://learn.flisk.si", report), s.env, s.ctx);
+  await s.done();
+  assert.ok(s.rows.length <= 10, "capped in a minute");
+  const why = (message) => browserProblem(JSON.stringify({ ...report, message })).why;
+  assert.equal(why("Cannot read properties of undefined (reading 'x')"), "browser: TypeError: Cannot read properties of undefined (reading 'x')");
+  for (const typed of ["Cannot save draft: family trip plans", "'#jane doe' is not a valid selector", "rm -rf notes is not a function"]) assert.equal(why(typed), "browser: TypeError", typed);
+  assert.equal(browserProblem("nonsense"), null);
+  assert.equal(browserProblem(JSON.stringify({ ...report, page: "//[" })), null);
+  const script = await (await h(new Request("https://learn.flisk.si/api/trace.js"), s.env, s.ctx)).text();
+  assert.doesNotThrow(() => new Function(script));
+});
+
+test("a typed draft in an error message leaves neither the page nor the Worker", async () => {
+  const script = await (await traced(() => new Response("page"), { browser: true })(new Request("https://learn.flisk.si/api/trace.js"), {})).text();
+  const on = {}, sent = [];
+  new Function("addEventListener", "navigator", "location", script)((type, f) => (on[type] = f), { sendBeacon: (path, body) => sent.push(body) }, { origin: "https://learn.flisk.si", pathname: "/labs/a" });
+  for (const message of ["Cannot save draft: family trip plans", "x is not a function"]) on.error({ error: { name: "Error", message }, filename: "https://learn.flisk.si/app.js", lineno: 1, colno: 2 });
+  assert.deepEqual(sent.map((b) => JSON.parse(b).message), ["", "x is not a function"]);
+  assert.equal(browserProblem(sent[0]).why, "browser: Error");
 });
