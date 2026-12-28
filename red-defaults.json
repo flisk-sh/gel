@@ -1,5 +1,5 @@
 {
-  "at": "2026-12-28T21:36:54.834Z",
+  "at": "2026-12-28T22:21:51.283Z",
   "red": [
     {
       "repo": "flisk-sh/jobs",
@@ -155,6 +155,14 @@
       "keeps": "test the deploy expects the status the front page answers"
     },
     {
+      "kind": "fixed-cause-still-counted",
+      "fixes": 1,
+      "repos": [
+        "flisk-sh/gel"
+      ],
+      "keeps": "test \"a step that has not failed for a week is fixed\" in tests/pr-causes.test.mjs"
+    },
+    {
       "kind": "invisible-element-takes-space",
       "fixes": 1,
       "repos": [
@@ -185,6 +193,14 @@
         "flisk-sh/ranker"
       ],
       "keeps": "test test/ci-view.test.js"
+    },
+    {
+      "kind": "path-named-twice",
+      "fixes": 1,
+      "repos": [
+        "flisk-sh/flisk-tools"
+      ],
+      "keeps": "test services/app/web/tests/publish-form.test.ts"
     },
     {
       "kind": "title-without-brand",
