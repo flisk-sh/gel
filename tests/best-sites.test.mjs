@@ -22,6 +22,11 @@ test("a wrong address answers 404 and leads back", () => {
 test("the HTML says something before a script runs", () => {
   assert.match(text({ home: answer(200, '<head><title>Trends by Flisk</title></head><body><div id="root"></div><script>let a = "many words here"</script></body>') }), /\(0 words/);
   assert.equal(wordsOf("<!-- no --><style>a b</style><noscript>one two</noscript><p>три чотири&nbsp;p5</p>"), 5);
+  assert.equal(wordsOf("<header>one</header><SVG><text>no</text></SVG >two<script>never closed"), 2);
+  const start = performance.now();
+  wordsOf("<script".repeat(200_000));
+  wordsOf("<!--".repeat(200_000));
+  assert.ok(performance.now() - start < 2000);
 });
 
 test("what could not be read is not judged", () => {
