@@ -1,5 +1,5 @@
 {
-  "at": "2026-12-28T21:56:33.886Z",
+  "at": "2026-12-28T22:37:59.401Z",
   "repos": [
     {
       "repo": "flisk-sh/flisk-cli",
@@ -24,7 +24,7 @@
           ],
           "created": "2026-12-28",
           "ageDays": 0,
-          "ageHours": 6,
+          "ageHours": 7,
           "state": "blocked",
           "failing": [],
           "files": 7,
@@ -54,7 +54,7 @@
           ],
           "created": "2026-12-28",
           "ageDays": 0,
-          "ageHours": 2,
+          "ageHours": 3,
           "state": "blocked",
           "failing": [],
           "files": 11,
@@ -81,7 +81,7 @@
           "labels": [],
           "created": "2026-12-28",
           "ageDays": 0,
-          "ageHours": 5,
+          "ageHours": 6,
           "state": "blocked",
           "failing": [],
           "files": 1,
@@ -108,7 +108,7 @@
           "labels": [],
           "created": "2026-12-28",
           "ageDays": 0,
-          "ageHours": 6,
+          "ageHours": 7,
           "state": "blocked",
           "failing": [],
           "files": 1,
@@ -135,7 +135,7 @@
           "labels": [],
           "created": "2026-12-28",
           "ageDays": 0,
-          "ageHours": 6,
+          "ageHours": 7,
           "state": "blocked",
           "failing": [
             "CI passed",
@@ -146,6 +146,33 @@
           "additions": 5,
           "deletions": 0,
           "maintainerCanModify": false,
+          "major": false,
+          "asked": null
+        }
+      ]
+    },
+    {
+      "repo": "flisk-sh/awesome-mcp-servers",
+      "branch": "main",
+      "prs": [
+        {
+          "number": 36,
+          "title": "Add Grades.com",
+          "kind": "contributor",
+          "author": "mikemelen",
+          "branch": "add-grades",
+          "base": "main",
+          "draft": false,
+          "labels": [],
+          "created": "2026-12-28",
+          "ageDays": 0,
+          "ageHours": 0,
+          "state": "unstable",
+          "failing": [],
+          "files": 1,
+          "additions": 10,
+          "deletions": 0,
+          "maintainerCanModify": true,
           "major": false,
           "asked": null
         }
