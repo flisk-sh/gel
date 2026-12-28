@@ -4,6 +4,7 @@ import { bestGaps } from "../lib/best-sites.mjs";
 import { lacks, siteHealth } from "../lib/site-health.mjs";
 import { UNFINISHED } from "../lib/stages.mjs";
 import { seoGaps } from "../lib/site-watch.mjs";
+import { oldAddress } from "../lib/site-health.mjs";
 
 const at = "2026-12-28T06:00:00Z", day = "2026-12-27T06:00:00Z";
 const repo = (name, red, changeFailureRate) => ({ name, red, delivery: { changeFailureRate } });
@@ -56,4 +57,11 @@ test("it names what the front page lacks, in the words of the two checks and wit
   const own = { problems: [best, seo, { host: "flisk.si", text: "of another site" }, { host: "maps.flisk.si", text: "script error: x" }] };
   assert.deepEqual(health(own, []).lacks, ["a way back from a wrong address", "a front page that fits a phone", "text in the HTML the server sends", "a meta description", "og:image"]);
   assert.deepEqual(lacks("the page is empty"), []);
+});
+
+test("an old address is one that names another front page of the same repository", () => {
+  const seen = { url: "https://old.flisk.si/", head: { canonical: "https://new.flisk.si/" } };
+  const hosts = new Set(["old.flisk.si", "new.flisk.si"]);
+  assert.equal(oldAddress({ url: "https://old.flisk.si/", seen }, hosts, () => "flisk-sh/x"), true);
+  assert.equal(oldAddress({ url: "https://old.flisk.si/", seen }, hosts, (h) => `flisk-sh/${h}`), false);
 });
