@@ -20,6 +20,9 @@ try { sites = brokenSites(readFileSync(opt("sites") ?? "/dev/null", "utf8")); } 
 // Side menus with a fault (scripts/menu-watch.mjs, ADR 0097). That watch runs once a day, so its list is good for a day and a half.
 let menus = {};
 try { menus = brokenSites(readFileSync(opt("menus") ?? "/dev/null", "utf8"), Date.now(), 36 * 3_600_000); } catch { /* the watch has not run yet */ }
+// Tests that pass today and fail on a later day (scripts/day-watch.mjs, ADR 0113). Once a day too.
+let days = {};
+try { days = brokenSites(readFileSync(opt("days") ?? "/dev/null", "utf8"), Date.now(), 36 * 3_600_000); } catch { /* the watch has not run yet */ }
 // Error groups from Flisk Traces (scripts/trace-watch.mjs, ADR 0044): one line per group, facts only, never an error's text.
 let traced = {};
 try { traced = tracedRepos(readFileSync(opt("traces") ?? "/dev/null", "utf8")); } catch { /* the watch has not run yet, or has no access */ }
@@ -59,7 +62,7 @@ for (const r of repos.filter((x) => !only || only.includes(x.name))) {
     const unpaid = sonarBlocked(runs, { isPrivate: r.private });
     if (unpaid.length) sonar.push({ repo: `${org}/${r.name}`, checks: unpaid });
     if (stuck.length || running(runs, statuses)) held.add(`${org}/${r.name}`);
-    const failing = [...redRuns(runs, { isPrivate: r.private, statuses }), ...(sites[`${org}/${r.name}`] ?? []), ...(menus[`${org}/${r.name}`] ?? []), ...(traced[`${org}/${r.name}`] ?? []), ...(again[`${org}/${r.name}`] ?? [])];
+    const failing = [...redRuns(runs, { isPrivate: r.private, statuses }), ...(sites[`${org}/${r.name}`] ?? []), ...(menus[`${org}/${r.name}`] ?? []), ...(days[`${org}/${r.name}`] ?? []), ...(traced[`${org}/${r.name}`] ?? []), ...(again[`${org}/${r.name}`] ?? [])];
     if (!failing.length) continue;
     const open = api(`repos/${org}/${r.name}/pulls?state=open&per_page=100`).filter(isCiRepair);
     if (counted(failing).length) everRed.push({ repo: `${org}/${r.name}`, failing: counted(failing) });
