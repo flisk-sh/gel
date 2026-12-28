@@ -1,5 +1,5 @@
 {
-  "version": 1,
+  "version": 2,
   "decision": "https://github.com/flisk-sh/gel/blob/main/docs/adr/0079-the-rules-for-agents-are-one-policy-file.md",
   "roles": {
     "owner": "The person all work is for. Only the owner gives a yes or widens this policy.",
@@ -60,12 +60,12 @@
     {
       "id": "drafts-say-why",
       "rule": "A draft without that line counts as forgotten.",
-      "control": { "by": "ledger", "where": "ledger/page.mjs", "note": "Public repositories only." }
+      "control": { "by": "none", "note": "Nothing checks this since the ledger was switched off (ADR 0121)." }
     },
     {
       "id": "checks-end-before-merge",
       "rule": "Never merge before every check has ended.",
-      "control": { "by": "ledger", "where": "ledger/merges.mjs", "note": "Shown for each public repository after the merge. The required checks block it before." }
+      "control": { "by": "none", "note": "Nothing checks this since the ledger was switched off (ADR 0121). The required checks still block it in the repositories that have them." }
     },
     {
       "id": "policy-changes-are-the-owners",
