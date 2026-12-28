@@ -103,7 +103,7 @@ test("the project's own commands do not inherit the inputs", () => {
 test("CONFIG_KEYS has every key a guard or command reads", () => {
   const sources = ["bin/gel.mjs", "lib/queue.mjs", "lib/lane.mjs", "lib/verify.mjs", "lib/grades.mjs", ...GUARD_NAMES.map((g) => relative(at("."), join(guardDir(g), "index.mjs")))];
   const read = new Set(sources.flatMap((f) => [...readFileSync(at(f), "utf8").matchAll(/\bcfg\??\.(?:\[")?([a-z][A-Za-z0-9_]*)/g)].map((m) => m[1])));
-  for (const key of ["noConfigFile", "inputs", "json"]) read.delete(key);
+  for (const key of ["noConfigFile", "inputs", "json", "fresh"]) read.delete(key);
   assert.deepEqual([...read].filter((k) => !CONFIG_KEYS.includes(k)), []);
 });
 

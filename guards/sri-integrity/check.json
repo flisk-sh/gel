@@ -3,7 +3,7 @@
   "set": "core",
   "guard": "site",
   "what": "Script and style tags from other hosts with no integrity hash",
-  "rule": "mirrors SonarCloud **Web:S5725**. An `.html` file has a `<script src>` or `<link rel=\"stylesheet\">` with an absolute or `//host` address and no `integrity` attribute. Reports by default",
+  "rule": "mirrors SonarCloud **Web:S5725**. An `.html` file has a `<script src>` or `<link rel=\"stylesheet\">` with an absolute or `//host` address and no `integrity` attribute. Hosts in `own_hosts` are not counted. Reports by default",
   "kinds": [
     "site"
   ],
