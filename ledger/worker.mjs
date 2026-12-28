@@ -9,6 +9,7 @@ import { DurableObject } from "cloudflare:workers";
 import { ROWS_FOR_PAGE, RowBudget } from "./budget.mjs";
 import { Ledger } from "./engine.mjs";
 import { githubKeys, sender } from "./identity.mjs";
+import { isOff, offAnswer } from "./off.mjs";
 import { page } from "./page.mjs";
 import { receive } from "./signals.mjs";
 
@@ -42,6 +43,7 @@ export class LedgerObject extends DurableObject {
     else await this.ctx.storage.setAlarm(Math.max(next, now + 1000));
   }
   async alarm() {
+    if (isOff(this.env)) return; // an alarm that was set before the switch-off ends here
     if (this.rows.spent(Date.now())) return this.plan();
     this.ledger.tick(Date.now()); await this.nudge(); await this.plan();
   }
@@ -109,6 +111,7 @@ export default {
     const full = new URL(request.url).pathname;
     if (full !== BASE && !full.startsWith(`${BASE}/`)) return answer({ error: "not found" }, 404);
     const pathname = full.slice(BASE.length) || "/";
+    if (isOff(env)) return offAnswer(request.method, pathname);
     const object = env.LEDGER.get(env.LEDGER.idFromName("one"));
     if (request.method === "GET" && pathname === "/") {
       const html = await object.page();
