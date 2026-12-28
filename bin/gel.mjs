@@ -12,6 +12,7 @@ import { NS_BRANCH, ENDOWMENT_BRANCH, northStarArgs, endowmentArgs, branchResult
 import { CARDS, GUARD_NAMES, WHOLE_TREE, cardOf, loadGuard } from "../lib/guards.mjs";
 import { appliesTo, kindsOf } from "../lib/kinds.mjs";
 import { selftest } from "../lib/selftest.mjs";
+import { sizeLines, sizeOf } from "../lib/size.mjs";
 import { replay } from "../lib/replay.mjs";
 import { budget } from "../lib/budget.mjs";
 import { diffChanges, movedOnBase, baseReader, branchSubjects } from "../lib/diff.mjs";
@@ -672,6 +673,10 @@ async function main() {
     results.push({ guard: name, level: res.advisory && level === "block" ? "report" : level, pass: res.pass, findings: res.findings, ...(res.crashed ? { crashed: true } : {}), ...(res.unread && { unread: res.unread }), ...(res.pass && !appliesTo(cardOf(name), kinds, cfg) && { applies: false }) });
   }
   const blocked = results.filter((r) => !r.pass && r.level === "block");
+  // patch, minor or major, from the diff (ADR 0108): said in the report, it holds nothing back yet
+  let size = null;
+  try { size = sizeOf({ changes, readBase, read: (f) => readText(root, f), subjects: ctx.subjects, claim: ctx.claim, copies: cfg.size?.copies }); }
+  catch (e) { console.error(`gel: the size of this change could not be read: ${e.message}`); } // a line in a report must not stop the checks
   const record = {
     // what CI inputs changed: they can come from a repo or org variable, so no commit shows them
     ...(cfg.inputs && { inputs: cfg.inputs }),
@@ -681,6 +686,7 @@ async function main() {
     event: process.env.GITHUB_EVENT_NAME ?? null,
     lane, laneReason: reason,
     needsPerson: lane === "C",
+    ...(size && { size: size.size, sizeWhy: size.why.slice(0, 10) }),
     files: (changed ?? all).length,
     // the first findings travel with the record, so a person can label them real or false later (gel metrics)
     results: results.map((r) => ({ guard: r.guard, level: r.level, pass: r.pass, ...(r.applies === false && { applies: false }), findings: r.findings.length, top: r.findings.slice(0, 10).map((f) => ({ file: f.file, line: f.line, message: f.message })) })),
@@ -689,7 +695,7 @@ async function main() {
   };
   if (opt("record")) appendFileSync(opt("record"), JSON.stringify(record) + "\n");
 
-  const lines = [`## GEL  lane ${lane}`, `${reason}${lane === "C" ? ". Sensitive change." : ""}`, "", ...(cfg.inputs ? [...inputsReport(cfg.inputs), ""] : []), ...resultTable(results, { all: args.includes("--all") })];
+  const lines = [`## GEL  lane ${lane}`, `${reason}${lane === "C" ? ". Sensitive change." : ""}`, "", ...(size ? [...sizeLines(size), ""] : []), ...(cfg.inputs ? [...inputsReport(cfg.inputs), ""] : []), ...resultTable(results, { all: args.includes("--all") })];
   for (const r of results.filter((x) => !x.pass)) {
     lines.push("", `### ${r.guard}`);
     for (const f of collapse(r.findings).slice(0, 30)) lines.push(`- ${f.file}${f.line ? `:${f.line}` : ""} ${f.message}`);
