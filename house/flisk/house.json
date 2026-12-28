@@ -10,6 +10,7 @@
       { "old": "mcp.flisk.sh", "new": "build.flisk.si/mcp", "why": "it keeps answering until the Claude directory listing moves" },
       { "old": "helpdock.flisk.sh", "new": "helpdock.flisk.si/mcp", "why": "clients that added it keep working" }
     ],
+    "size": { "copies": ["kit/**", "*/kit/**"] },
     "site_menu": {
       "words": { "Home": "websites", "Deploy": "ship", "Projects": "stack", "Example plan": "doc" },
       "pictures": [
