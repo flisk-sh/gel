@@ -2,6 +2,8 @@
 
 ## Do not fix Dependabot alerts by hand
 
+A pull request that GEL calls major (sign-in, money, stored data, something taken away) gets the labels `hold` and `major` and waits for the owner ([ADR 0112](docs/adr/0112-a-major-change-waits-for-the-owner.md), `lib/major.mjs`). Never take `hold` off yourself: that is the owner's yes.
+
 The `Batch org changes` workflow fixes them in every flisk-sh repo, public and private, on the branch `gel/batch` (producer `dependabot-alerts`, `lib/batch/dependabot-alerts.mjs`, [ADR 0013](docs/adr/0013-dependabot-alerts-are-fixed-in-the-lockfile.md)). Do not open a PR of your own for an alert. To run it now:
 
 ```bash
