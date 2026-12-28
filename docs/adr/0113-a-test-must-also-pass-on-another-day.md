@@ -15,13 +15,12 @@ pull request can see it, because on that day the test is right.
 
 ## Decision
 
-**Every night the tests of every public repository run once as they are, and once with the clock 3, 45 and 400 days ahead.** `day-watch.yml`, `scripts/day-watch.mjs`, `lib/day-watch.mjs`.
+**Every night the tests of every public repository run once as they are, and once with the clock 3 and 45 days ahead.** `day-watch.yml`, `scripts/day-watch.mjs`, `lib/day-watch.mjs`.
 
 | Days ahead | Finds |
 | --- | --- |
 | 3 | what breaks next, with time to repair it |
-| 45 | "the last 30 days" over fixed data |
-| 400 | an end date, or a year written into a test |
+| 45 | "the last 30 days" over fixed data, and an end date that comes near |
 
 - **Only the clock moves.** A small file is loaded before the tests and changes what `Date` says. A test that sets its own clock keeps it, and that is the repair we ask for.
 - **Reported is what fails later and not today**, and only if it does so twice. What is red today has a check of its own.
@@ -32,12 +31,14 @@ pull request can see it, because on that day the test is right.
 ## Alternatives
 
 - **A guard that reads the tests for `new Date()`.** Neither fault had one: the date came from the product's code. It would report hundreds that are fine.
-- **Moving the clock in the CI of every pull request.** Four times the wait on every change, for a fault that has nothing to do with the change.
+- **Moving the clock in the CI of every pull request.** Three times the wait on every change, for a fault that has nothing to do with the change.
 - **`faketime`.** It moves the clock of git and of certificates too, so installs and requests fail for reasons of their own.
+- **400 days ahead as well.** The first run had it, and it named a test that `security.txt` has six months left. That test is right to fail one day: it is the reminder to renew the file.
+  Every night looks 45 days further, so nothing that is a fault is missed.
 
 ## Consequences
 
-- Every public test suite runs at least four times a night, on GitHub's free minutes for public repositories.
+- Every public test suite runs at least three times a night, on GitHub's free minutes for public repositories.
 - What does not ask `Date`, such as SQLite's own `date('now')` or a program that a test starts, still sees today. A test that mixes the two can fail here and never in life. The repair, a
   day of its own, is right for it as well.
 - Private repositories are not looked at.

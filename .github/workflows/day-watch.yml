@@ -1,4 +1,4 @@
-# Runs the tests of every public flisk-sh repository as if it were 3, 45 and 400 days later (scripts/day-watch.mjs), and publishes the tests
+# Runs the tests of every public flisk-sh repository as if it were 3 and 45 days later (scripts/day-watch.mjs), and publishes the tests
 # that fail only then as day-watch.json on the `day-watch` branch. The hourly "Red default branches" job adds them to its list, so the cloud
 # fixers repair a test before its day comes. Reasons in docs/adr/0113.
 # The look job runs the repositories' own code and has no token for it. The publish job has the token and runs only GEL's code.

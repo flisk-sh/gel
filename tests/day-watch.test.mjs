@@ -45,7 +45,7 @@ test("the failures of both runners are read, and a run that stopped halfway says
 });
 
 test("what fails today too is no matter of the day, and the first day it fails is named", () => {
-  assert.deepEqual(onlyLater(["red"], [[3, ["red"]], [45, ["a", "red"]], [400, ["a", "b"]]]), [{ days: 45, name: "a" }, { days: 400, name: "b" }]);
+  assert.deepEqual(onlyLater(["red"], [[3, ["red"]], [45, ["a", "b", "red"]]]), [{ days: 45, name: "a" }, { days: 45, name: "b" }]);
 });
 
 test("the list keeps to what the watch itself writes, and colours no repository red", () => {
