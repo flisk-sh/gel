@@ -9,7 +9,7 @@ const repo = (name, red, changeFailureRate) => ({ name, red, delivery: { changeF
 const health = (visit, repos, before) => siteHealth({ visits: [{ url: "https://maps.flisk.si/", state: "ok", problems: [], ...visit }], repoOf: () => "flisk-sh/maps", repos, before, at }).sites["maps.flisk.si"];
 
 test("a product holds up when its branch is green, few commits were red and its site works", () => {
-  assert.deepEqual(health({}, [repo("maps", 0, 10)]), { repo: "flisk-sh/maps", holds: true, why: [], held: at, ends: "2027-02-26", lacks: [] });
+  assert.deepEqual(health({}, [repo("maps", 0, 10)]), { repo: "flisk-sh/maps", holds: true, why: [], held: at, ends: "2027-02-26", finished: null, lacks: [] });
   assert.deepEqual(health({}, [repo("maps", 1, 24.2)]).why, ["the default branch is red", "24.2% of the commits in 30 days had a red run"]);
   assert.equal(health({ state: "broken" }, [repo("maps", 0, 0)]).holds, false);
 });
