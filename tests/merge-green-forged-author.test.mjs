@@ -23,7 +23,7 @@ else if (a[1] === "repos/o/app/activity?ref=refs%2Fheads%2F${encodeURIComponent(
 else if (a[1].includes("check-runs")) out({ total_count: 1, check_runs: [{ id: 1, name: "test", status: "completed", conclusion: "success", started_at: at }] });
 else if (a[1].includes("/status")) out({ statuses: [] });
 else if (a[1].includes("/actions/runs")) out({ workflow_runs: [] });
-else out({ default_branch: "main", private: false, login: "gel", id: 1 });
+else out({ data: { repository: { pullRequest: { reviewThreads: { pageInfo: { hasNextPage: false }, nodes: [] } } }, search: { pageInfo: { hasNextPage: false }, nodes: [] } }, default_branch: "main", private: false, login: "gel", id: 1 });
 `;
 
 const runWith = (pusher, branch) => {

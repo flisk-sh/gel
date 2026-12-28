@@ -10,6 +10,7 @@ import { budget, isPaused } from "../lib/brakes.mjs";
 import { CO_AUTHOR } from "../lib/credit.mjs";
 import { editsFlagged, fixable, groups, holdMerge, isAlertBranch, looksOurs, overview, refusal, refuse, rejectedFix, scannedClean, sharedSource, turnedDown } from "../lib/fix-alerts.mjs";
 import { pushesPath } from "../lib/merge-green.mjs";
+import { readOpen } from "../lib/reviews.mjs";
 import { readinessLines } from "../lib/pr-body.mjs";
 import { SANDBOXES } from "../lib/sandbox.mjs";
 
@@ -144,7 +145,7 @@ while (!dry && waiting.size) {
       const pr = json("pr", "view", url, "--json", FIELDS);
       pr.pushes = json("api", pushesPath(g.repo, pr.headRefName));
       const running = readWorkflowRuns((path) => json("api", path), g.repo, pr.headRefOid).some((r) => r.status !== "completed");
-      const hold = holdMerge(pr, { running, fixed: !running && confirmed(g, pr) });
+      const hold = holdMerge(pr, { running, fixed: !running && confirmed(g, pr) }) || (readOpen(gh, url) ? "a review comment is not resolved" : null);
       waiting.set(g, hold);
       if (hold) continue;
       gh("pr", "merge", url, "--squash", "--delete-branch", "--match-head-commit", pr.headRefOid);

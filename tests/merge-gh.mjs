@@ -28,6 +28,9 @@ else if (a[0] === "pr" && a[1] === "view") {
 } else if (path.includes("/update-branch")) {
   const p = s.prs.find((x) => path.includes("/pulls/" + x.n + "/"));
   p.behind = 0; p.updated = true; s.log.push("update " + p.n); save(); out({});
+} else if (a[1] === "graphql" && a.join(" ").includes("reviewThreads")) {
+  const p = s.prs.find((x) => a.includes("number=" + x.n));
+  out(p.unreadable ? { data: { repository: null } } : { data: { repository: { pullRequest: { reviewThreads: { pageInfo: { hasNextPage: false }, nodes: (p.threads ?? []).map((isResolved) => ({ isResolved })) } } } } });
 } else if (a[1] === "graphql") out({ data: { search: { pageInfo: { hasNextPage: false }, nodes: [] } } });
 else if (path.includes("/activity?")) { const n = decodeURIComponent(path).match(/claude\\/x(\\d+)/)[1]; out([{ activity_type: "branch_creation", after: "sha" + n, actor: { login: "odykyi" } }]); }
 else if (path.includes("/compare/")) out({ behind_by: bySha().behind });

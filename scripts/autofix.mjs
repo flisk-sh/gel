@@ -7,7 +7,7 @@
 // docs/gel.json. It runs on every repo that has the guard, even when the baseline hides the hits from Cilytics.
 // Brakes: GEL_PAUSE=1 stops the run (kill switch); --wip caps how many loop PRs may be open at once across the org.
 // GH_TOKEN must be able to push branches and open PRs in the target repos. Without it the run is a dry run.
-import { changesRequested } from "../lib/reviews.mjs";
+import { changesRequested, readOpen } from "../lib/reviews.mjs";
 import { declaredMcpRepos } from "../lib/nightly-coverage.mjs";
 import { BIOME_ARGS, biomeRuns } from "../lib/fix-format.mjs";
 import { blobAt, stageFix } from "../lib/fix-commit.mjs";
@@ -195,6 +195,7 @@ const mergeGreen = (url) => {
   if (runsGoing(url, v.headRefOid)) return false;
   // a branch somebody else pushed to is a person's to merge (docs/adr/0014)
   if (!pushedOnlyBy({ ...v, pushes: JSON.parse(sh("gh", ["api", pushesPath(repoOf(url), BRANCH)])) }, GEL_PUSHERS)) { log(`  not merged: ${UNPROVEN}`); return false; }
+  if (readOpen((...a) => sh("gh", a), url)) { log("  not merged: a review comment is not resolved"); return false; }
   sh("gh", ["pr", "merge", url, "--squash", "--delete-branch", "--match-head-commit", v.headRefOid]);
   return true;
 };

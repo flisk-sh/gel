@@ -6,6 +6,7 @@
 import { readCheckRuns, readWorkflowRuns } from "../lib/check-runs.mjs";
 import { verdict, requiredOnly, requiredChecks, newest, backlogStep, capped, readStatuses, retryDue, mayRerun, ORG_JOBS, cannotPass, needsFresh, freshStep, isFixPr, needsPushes, pushesPath, readReplaced, AGENT_AUTHOR, RETRY, RERUN, ORG_PREFIX, SINCE, BACKLOG, DEPENDABOT } from "../lib/merge-green.mjs";
 import { contributorVerdict, approvals, CONTRIBUTOR_EXCLUDED, CONTRIBUTORS_PER_RUN } from "../lib/merge-contributor.mjs";
+import { readOpen, COMMENTED } from "../lib/reviews.mjs";
 import { asks, HELD, isMajor, LABELS, sizeRuns } from "../lib/major.mjs";
 import { orgGh } from "../lib/org-pr.mjs";
 import { jobLog } from "../lib/nightly-coverage.mjs";
@@ -102,6 +103,11 @@ async function pass() {
       const required = requiredOnly(pr) ? requiredChecks(() => api(`repos/${repo}/rules/branches/${baseOf(repo)}`)) : [];
       const runs = await withoutImpossible(repo, checks.check_runs);
       let v = verdict({ pr, repo: name, base: baseOf(repo), runs, statuses, required, author });
+      // a merge with an open review comment buries it (docs/adr/0123). Read before it can take a turn below, or an update; what cannot be read is not merged
+      if (["merge", "update"].includes(v.verdict)) {
+        const open = readOpen(gh, url);
+        if (open) { v = COMMENTED(open); if (testing.get(repo) === url) testing.delete(repo); }
+      }
       const old = v.backlog;
       if (old) {
         const used = new Set([...mergedOld(), ...backlog.keys()]);
@@ -184,7 +190,7 @@ async function judgeFork(name, number) {
   const readStatus = () => api(`repos/${repo}/commits/${head}/status?per_page=100`);
   // unlike our own pull requests, unreadable statuses are not taken as none: this one fails and stays open
   const { statuses } = readStatuses(readStatus, process.env.STATUS_TOKEN && (() => withToken(process.env.STATUS_TOKEN, readStatus)));
-  return {
+  const v = {
     head,
     ...contributorVerdict({
       pr, repo: name, base, reviews, permissions, statuses,
@@ -195,6 +201,8 @@ async function judgeFork(name, number) {
       required: requiredChecks(() => api(`repos/${repo}/rules/branches/${base}`)),
     }),
   };
+  const open = v.verdict === "merge" ? readOpen(gh, `https://github.com/${repo}/pull/${number}`) : 0;
+  return open ? { ...v, ...COMMENTED(open) } : v;
 }
 
 async function contributorPass() {

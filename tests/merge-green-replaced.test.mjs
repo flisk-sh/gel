@@ -125,7 +125,7 @@ else if (a[1] === "repos/o/app/compare/main...two") out(${JSON.stringify({ total
 else if (a[1] === "repos/o/app/compare/theirs...two") out({ merge_base_commit: { sha: ${JSON.stringify(theirs)} } });
 else if (a[1].includes("check-runs")) out({ total_count: 1, check_runs: [{ id: 1, name: "test", status: "completed", conclusion: "success", started_at: ${JSON.stringify(at)} }] });
 else if (a[1].includes("/status")) out({ statuses: [] });
-else out({ default_branch: "main", private: false, login: "gel", id: 1, data: { search: { nodes: [], pageInfo: {} } } });
+else out({ default_branch: "main", private: false, login: "gel", id: 1, data: { repository: { pullRequest: { reviewThreads: { pageInfo: { hasNextPage: false }, nodes: [] } } }, search: { nodes: [], pageInfo: {} } } });
 `;
 const job = (when, theirs = "main0") => {
   const dir = mkdtempSync(join(tmpdir(), "merge-green-replaced-"));

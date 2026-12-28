@@ -131,7 +131,7 @@ if (a.includes("POST") || a[0] === "workflow" || (a[0] === "issue" && a[1] !== "
 } else if (a[0] === "issue") out(s.issue ? [{ number: 9, title: ${JSON.stringify(TITLE)}, url: "u" }] : []);
 else if (a[0] === "search") { if (s.noSearch) { console.error("HTTP 403"); process.exit(1); } out(a.includes("--created") ? [{ url: "https://github.com/o/a/pull/1", repository: { name: "a" } }] : []); }
 else if (a[0] === "pr") out({ url: a[2], state: "OPEN", createdAt: ago(200), isDraft: false, labels: [], isCrossRepository: false, headRefName: "claude/x", headRefOid: "abc", baseRefName: "main", reviewDecision: "", reviews: [], mergeable: "MERGEABLE", commits: [{ committedDate: ago(200), authors: [] }], author: { login: "odykyi" }, title: "t", body: "", files: [] });
-else if (a[1] === "graphql") out({ data: { search: { pageInfo: { hasNextPage: false }, nodes: [] } } });
+else if (a[1] === "graphql") out({ data: { repository: { pullRequest: { reviewThreads: { pageInfo: { hasNextPage: false }, nodes: [] } } }, search: { pageInfo: { hasNextPage: false }, nodes: [] } } });
 else if (path.includes("merge-green.yml/runs")) out({ workflow_runs: s.runs.map((r) => ({ ...r, created_at: ago(r.min), updated_at: ago(r.min) })) });
 else if (path.includes("heartbeat.yml/runs")) out({ workflow_runs: [{ id: 1, status: "waiting", created_at: ago(5) }] });
 else if (path.endsWith("/jobs")) out({ jobs: [{ created_at: ago(s.slot), started_at: ago(s.slot) }] });

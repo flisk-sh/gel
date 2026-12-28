@@ -5,11 +5,13 @@ import { land, stuck, repin, actionPin } from "../lib/safe-deploy-land.mjs";
 import { findDeploy } from "../lib/safe-deploy.mjs";
 import { handMade } from "../lib/org-pr.mjs";
 
-const fake = ({ mergeError, pusher = "flisk-gel[bot]" } = {}) => {
+const U = "https://github.com/o/r/pull/1";
+const fake = ({ mergeError, pusher = "flisk-gel[bot]", threads = [] } = {}) => {
   const calls = [];
   const gh = (...a) => {
     calls.push(a.join(" "));
     if (a[1] === "view") return JSON.stringify({ headRefName: "gel/safe-deploy", headRefOid: "h", mergeStateStatus: "UNSTABLE" });
+    if (a[1] === "graphql") return JSON.stringify({ data: { repository: { pullRequest: { reviewThreads: { pageInfo: { hasNextPage: false }, nodes: threads.map((isResolved) => ({ isResolved })) } } } } });
     if (a.includes("--squash") && mergeError) throw Object.assign(new Error("x"), { stderr: `${mergeError}\nmore` });
     return "";
   };
@@ -21,22 +23,22 @@ const fake = ({ mergeError, pusher = "flisk-gel[bot]" } = {}) => {
 test("a PR with any failing check is not merged, and armed auto-merge is turned off", () => {
   const f = fake();
   const green = (runs) => runs.every((r) => r.conclusion === "success");
-  assert.equal(land({ gh: f.gh, api: f.api, green, repo: "o/r", prUrl: "u" }).state, "waiting");
-  assert.ok(f.calls.includes("pr merge u --disable-auto"));
+  assert.equal(land({ gh: f.gh, api: f.api, green, repo: "o/r", prUrl: U }).state, "waiting");
+  assert.ok(f.calls.includes(`pr merge ${U} --disable-auto`));
   assert.ok(!f.calls.some((c) => c.includes("--squash")));
 });
 
 test("a green PR is merged, and a branch rule that refuses it is reported, not thrown", () => {
   const ok = fake();
-  assert.equal(land({ gh: ok.gh, api: ok.api, green: () => true, repo: "o/r", prUrl: "u" }).state, "merged");
-  assert.ok(ok.calls.includes("pr merge u --squash --delete-branch --match-head-commit h"), "only the commit whose checks were read");
+  assert.equal(land({ gh: ok.gh, api: ok.api, green: () => true, repo: "o/r", prUrl: U }).state, "merged");
+  assert.ok(ok.calls.includes(`pr merge ${U} --squash --delete-branch --match-head-commit h`), "only the commit whose checks were read");
   const no = fake({ mergeError: "policy prohibits the merge" });
-  assert.deepEqual(land({ gh: no.gh, api: no.api, green: () => true, repo: "o/r", prUrl: "u" }), { state: "held", why: "policy prohibits the merge" });
+  assert.deepEqual(land({ gh: no.gh, api: no.api, green: () => true, repo: "o/r", prUrl: U }), { state: "held", why: "policy prohibits the merge" });
 });
 
 test("a green PR somebody else pushed to is left to a person", () => {
   const f = fake({ pusher: "someone" });
-  const { state, why } = land({ gh: f.gh, api: f.api, green: () => true, repo: "o/r", prUrl: "u" });
+  const { state, why } = land({ gh: f.gh, api: f.api, green: () => true, repo: "o/r", prUrl: U });
   assert.equal(state, "held");
   assert.match(why, /push record/);
   assert.ok(!f.calls.some((c) => c.includes("--squash")));
@@ -45,7 +47,7 @@ test("a green PR somebody else pushed to is left to a person", () => {
 test("a green PR with a change request waits for its reviewer", () => {
   const f = fake();
   const gh = (...a) => (a[1] === "view" ? JSON.stringify({ headRefOid: "h", mergeStateStatus: "CLEAN", reviewDecision: "CHANGES_REQUESTED" }) : f.gh(...a));
-  assert.equal(land({ gh, api: f.api, green: (_runs, _state, pr) => pr.reviewDecision !== "CHANGES_REQUESTED", repo: "o/r", prUrl: "u" }).state, "waiting");
+  assert.equal(land({ gh, api: f.api, green: (_runs, _state, pr) => pr.reviewDecision !== "CHANGES_REQUESTED", repo: "o/r", prUrl: U }).state, "waiting");
 });
 
 test("a failed deploy, or one skipped by a red default branch, counts as stuck", () => {
@@ -94,4 +96,10 @@ test("a branch with a commit the job did not make is not overwritten", () => {
   assert.equal(handMade([own, commit("someone", "Merge branch 'main'")], "flisk-gel[bot]", "ci: t"), true);
   assert.equal(handMade([commit("someone", "ci: other")], "someone", "ci: t"), true, "the fallback token is a person's own");
   assert.equal(handMade([commit(null, "ci: t")], "flisk-gel[bot]", "ci: t"), true);
+});
+
+test("a green PR with an open review comment is not merged (docs/adr/0123)", () => {
+  const f = fake({ threads: [true, false] });
+  assert.deepEqual(land({ gh: f.gh, api: f.api, green: () => true, repo: "o/r", prUrl: U }), { state: "held", why: "a review comment is not resolved" });
+  assert.ok(!f.calls.some((c) => c.includes("--squash")));
 });
