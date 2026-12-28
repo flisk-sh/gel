@@ -13,7 +13,7 @@ The owner asked that whatever goes wrong for a person in our apps, above all whi
 ## Decision
 
 1. **A lab failure is reported with its cause** (flisk-sh/learn#239): a step that runs the Flisk CLI or a Flisk address counts like one that names its product, and a computer that does not answer says which call and which status. Nothing new about a person is recorded.
-2. **The shared reporter can take errors of the browser** (`templates/shared/trace/trace.js`), off until an app asks with `browser: true`: an error of the app's own script or a promise that nobody caught. A report is the type, the message only when all of it is one of the browser's own sentences around names from the code (any other can hold typed words, so it is left out), file and line, and the first part of the path. Same origin only, at most 10 a minute, kind `unexpected`, so it can never cause a revert.
+2. **The shared reporter can take errors of the browser** (`templates/shared/trace/trace.js`), off until an app asks with `browser: true`: an error of the app's own script or a promise that nobody caught. A report is the type, a fixed sentence that the message picks (no part of the message is kept, because even a name in the browser's own sentence can be a typed key), file and line, and the first part of the path. Same origin only, at most 10 a minute, kind `unexpected`, so it can never cause a revert.
 3. **An app turns it on only with the owner's yes and a sentence in its privacy text.**
 4. **Not recorded:** what a person typed, their answers or score in an exam, commands they typed in a lab. A wrong answer is the person's result, not our fault.
 
