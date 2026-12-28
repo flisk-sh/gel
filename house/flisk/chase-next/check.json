@@ -1,0 +1,17 @@
+{
+  "name": "chase-next",
+  "set": "flisk",
+  "guard": "flisk-product",
+  "what": "What a live product lacks for its next level",
+  "rule": "a live site of this repository, in the last `site-health.json` of Site watch, does not hold up, does not say when somebody is finished (`finished` in `docs/gel.json`), or lacks on its front page what our best sites have. The levels are hypothesis, experiment, silver, gold candidate and gold; visitors are private, so which level it is stands only in Flisk Analytics ([ADR 0114](adr/0114-every-product-chases-its-next-level.md))",
+  "kinds": [
+    "pull-request"
+  ],
+  "level": "report",
+  "because": {
+    "seen": [
+      "https://github.com/flisk-sh/website/pull/423",
+      "https://github.com/flisk-sh/games/pull/88"
+    ]
+  }
+}
