@@ -65,6 +65,7 @@
     "model-deprecation": "report",
     "html-a11y-basics": "report",
     "wrangler-observability": "report",
+    "error-log-keeps-message": "report",
     "debug-statements": "report",
     "env-example-parity": "report",
     "seo-meta": "report",

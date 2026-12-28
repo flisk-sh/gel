@@ -1,0 +1,38 @@
+{
+  "name": "error-log-keeps-message",
+  "set": "core",
+  "guard": "worker",
+  "what": "An error log in a Worker that can lose the error's message",
+  "rule": "in a Cloudflare Worker (a wrangler file at the root), `console.error('label', error)` with only a text label before the caught error: Cloudflare can keep the label and one line of the stack and drop the message, so neither a person nor the fixer can act on it. Put the name and message into the first string. Tests, `scripts/`, `bin/` and static files are skipped, as are lines with `gel-ignore`. Reads changed files on a pull request",
+  "kinds": [
+    "any"
+  ],
+  "because": {
+    "seen": [
+      "https://github.com/flisk-sh/bot/pull/132",
+      "https://github.com/flisk-sh/jobs/pull/139"
+    ]
+  },
+  "level": "report",
+  "replay": [
+    {
+      "fix": "https://github.com/flisk-sh/bot/pull/132",
+      "before": "e57c7fa4c0224cc045ee84b9dda1a30da7bab191",
+      "after": "09556583e7d9763ed7a734659d89e19811b5f991",
+      "files": [
+        "wrangler.toml",
+        "src/app.ts",
+        "src/file-store.ts"
+      ]
+    },
+    {
+      "fix": "https://github.com/flisk-sh/jobs/pull/139",
+      "before": "b339522c8a5b4ee039bfcd8f93cdd061b85d4a39",
+      "after": "6a2316ba1eed7bfaa6706395d1ff3c6982ce55d7",
+      "files": [
+        "wrangler.toml",
+        "src/app.ts"
+      ]
+    }
+  ]
+}
