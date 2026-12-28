@@ -42,9 +42,9 @@ try {
     Object.assign(ctx, await collectChecks(get, { repo, sha: pr.head.sha, ignore, queuedS, waitS: Number(process.env.GEL_WAIT_SECONDS ?? DEFAULT_WAIT_SECONDS) }));
     ctx.deployRuns = await collectDeployRuns(get, { repo, branch: ev.repository?.default_branch ?? pr.base.ref });
   }
-} catch (e) { console.error(`gel-ctx: ${e.message}`); }
+} catch (e) { console.error(`gel-ctx: ${String(e.message).replace(/[\r\n]+/g, " ")}`); }
 if (String(levels).startsWith("https://raw.githubusercontent.com/")) try {
   const res = await fetch(levels, { signal: AbortSignal.timeout(8000) });
   if (res.ok) ctx.levels = sitesOf(await res.json(), process.env.GITHUB_REPOSITORY);
-} catch (e) { console.error(`gel-ctx: levels: ${e.message}`); }
+} catch (e) { console.error(`gel-ctx: levels: ${String(e.message).replace(/[\r\n]+/g, " ")}`); }
 writeFileSync(out, JSON.stringify(ctx));
