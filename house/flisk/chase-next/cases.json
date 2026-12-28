@@ -1,0 +1,7 @@
+[
+ { "name": "a site that names no finished", "label": "bad", "cfg": {}, "ctx": { "claim": "feat: x", "stages": [{ "site": "maps.flisk.si", "chase": ["it does not say when somebody is finished (\"finished\" in docs/gel.json)"] }] }, "files": { "README.md": "x\n" } },
+ { "name": "a site that does not hold up", "label": "bad", "cfg": { "finished": { "what": "Found a place", "event": ["route"] } }, "ctx": { "claim": "feat: x", "stages": [{ "site": "maps.flisk.si", "chase": ["the default branch is red", "it does not say when somebody is finished (\"finished\" in docs/gel.json)"] }] }, "files": { "README.md": "x\n" } },
+ { "name": "this change names finished", "label": "good", "cfg": { "finished": { "what": "Found a place", "event": ["route"] } }, "ctx": { "claim": "feat: x", "stages": [{ "site": "maps.flisk.si", "chase": ["it does not say when somebody is finished (\"finished\" in docs/gel.json)"] }] }, "files": { "README.md": "x\n" } },
+ { "name": "nothing in the way that GEL can see", "label": "good", "cfg": {}, "ctx": { "claim": "feat: x", "stages": [{ "site": "maps.flisk.si", "chase": [] }] }, "files": { "README.md": "x\n" } },
+ { "name": "a repository without a live site", "label": "good", "cfg": {}, "files": { "README.md": "x\n" } }
+]

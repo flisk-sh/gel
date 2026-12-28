@@ -4,6 +4,7 @@
 import { readFileSync, writeFileSync, existsSync } from "node:fs";
 import { resolve, relative, isAbsolute, sep } from "node:path";
 import { collectChecks, collectDeployRuns, DEFAULT_WAIT_SECONDS } from "../lib/ctx-collect.mjs";
+import { sitesOf } from "../lib/stages.mjs";
 import { loadConfig, InputError } from "../lib/config.mjs";
 
 // The output path comes from the command line: keep it inside the working directory or the runner's temp directory.
@@ -21,8 +22,10 @@ const get = async (path) => {
 // docs/gel.json plus the CI inputs; a bad input stops here, before the wait for the other checks
 let ignore = [];
 let queuedS; // the default
+let stages; // where the house publishes what each live site lacks (docs/adr/0114)
 try {
-  const cfg = loadConfig(".").checks_green ?? {};
+  const all = loadConfig("."), cfg = all.checks_green ?? {};
+  stages = all.stages;
   ignore = cfg.ignore ?? [];
   if (cfg.allow_pending === false) queuedS = Infinity; // a pending check blocks here, so wait for it as long as the job may
 } catch (e) {
@@ -39,5 +42,9 @@ try {
     Object.assign(ctx, await collectChecks(get, { repo, sha: pr.head.sha, ignore, queuedS, waitS: Number(process.env.GEL_WAIT_SECONDS ?? DEFAULT_WAIT_SECONDS) }));
     ctx.deployRuns = await collectDeployRuns(get, { repo, branch: ev.repository?.default_branch ?? pr.base.ref });
   }
-} catch (e) { console.error(`gel-ctx: ${e.message}`); }
+} catch (e) { console.error(`gel-ctx: ${String(e.message).replace(/[\r\n]+/g, " ")}`); }
+if (String(stages).startsWith("https://raw.githubusercontent.com/")) try {
+  const res = await fetch(stages, { signal: AbortSignal.timeout(8000) });
+  if (res.ok) ctx.stages = sitesOf(await res.json(), process.env.GITHUB_REPOSITORY);
+} catch (e) { console.error(`gel-ctx: stages: ${String(e.message).replace(/[\r\n]+/g, " ")}`); }
 writeFileSync(out, JSON.stringify(ctx));
