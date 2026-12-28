@@ -124,7 +124,7 @@ ${sprite}
 
 <section class="alt"><div class="wrap"><h2 id="guards">${NG} guards. <em>${GROUPS.length} kinds of trouble.</em></h2>
 <div class="dir">${groups}</div>
-<p class="note">Guards marked <em class="blk">blocks</em> stop a merge from the first run. The others only report until you decide. Every rule in full: <a href="${REPO}/blob/main/docs/guards.md">docs/guards.md</a>.</p></div></section>
+<p class="note">Guards marked <em class="blk">blocks</em> stop a merge from the first run. Outside Flisk, only checks for leaks, open doors and broken things run; turn on the rest with <code>"preset": "all"</code>. Every rule in full: <a href="${REPO}/blob/main/docs/guards.md">docs/guards.md</a>.</p></div></section>
 
 <section><div class="wrap"><h2 id="prs">${C.flagged} of ${C.withChecks} said green <em>while a check was red.</em></h2>
 <div class="duo"><div><h3>What they said</h3><div class="field" role="img" aria-label="${C.withChecks} dots, one for each pull request. ${C.flagged} are coloured because a check was red, and ${C.flaggedMerged} of those were merged.">${dots}</div>

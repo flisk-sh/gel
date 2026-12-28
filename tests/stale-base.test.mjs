@@ -30,11 +30,11 @@ test("movedOnBase lists what the base changed after the branch forked, and gel r
     const base = git(dir, "rev-parse", "main");
     git(dir, "checkout", "-q", "feature");
     assert.deepEqual(movedOnBase(dir, base).sort(), [".github/workflows/ci.yml", "other.md"]);
-    const out = execFileSync(process.execPath, [fileURLToPath(new URL("../bin/gel.mjs", import.meta.url)), "run", "--root", dir, "--base", base], { cwd: dir, encoding: "utf8" });
+    const out = execFileSync(process.execPath, [fileURLToPath(new URL("../bin/gel.mjs", import.meta.url)), "run", "--root", dir, "--base", base], { cwd: dir, encoding: "utf8", env: { ...process.env, GEL_CONFIG: '{"preset":"all"}' } });
     assert.match(out, /stale-base/);
     assert.match(out, /after this branch forked/);
     git(dir, "merge", "-q", "main", "-m", "merge main");
-    const clean = execFileSync(process.execPath, [fileURLToPath(new URL("../bin/gel.mjs", import.meta.url)), "run", "--root", dir, "--base", base], { cwd: dir, encoding: "utf8" });
+    const clean = execFileSync(process.execPath, [fileURLToPath(new URL("../bin/gel.mjs", import.meta.url)), "run", "--root", dir, "--base", base], { cwd: dir, encoding: "utf8", env: { ...process.env, GEL_CONFIG: '{"preset":"all"}' } });
     assert.doesNotMatch(clean, /after this branch forked/);
   } finally { rmSync(dir, { recursive: true, force: true }); }
 });

@@ -48,10 +48,10 @@ test("block, report and off win over the file, config and mode report", () => {
 });
 
 test("the report names every changed guard and marks the lowered ones", () => {
-  const { inputs } = loadConfig(repo({ mode: "block" }), { GEL_OFF: "dead-links", GEL_CONFIG: '{"ignore":["a"]}' });
+  const { inputs } = loadConfig(repo({ preset: "all", mode: "block" }), { GEL_OFF: "dead-links", GEL_CONFIG: '{"ignore":["a"]}' });
   assert.deepEqual(inputs.changes, [{ guard: "dead-links", from: "block", to: "off", lowered: true }]);
   assert.deepEqual(inputsReport(inputs), ["CI inputs applied: off, config (ignore)", "", '    {"ignore":["a"]}', "", "- dead-links: block -> off (LOWERED)"]);
-  const raised = loadConfig(repo(null), { GEL_BLOCK: "grasp" }).inputs;
+  const raised = loadConfig(repo({ preset: "all" }), { GEL_BLOCK: "grasp" }).inputs;
   assert.deepEqual(raised.changes, [{ guard: "grasp", from: "report", to: "block", lowered: false }]);
 });
 
@@ -103,7 +103,7 @@ test("the project's own commands do not inherit the inputs", () => {
 test("CONFIG_KEYS has every key a guard or command reads", () => {
   const sources = ["bin/gel.mjs", "lib/queue.mjs", "lib/lane.mjs", "lib/verify.mjs", "lib/grades.mjs", ...GUARD_NAMES.map((g) => relative(at("."), join(guardDir(g), "index.mjs")))];
   const read = new Set(sources.flatMap((f) => [...readFileSync(at(f), "utf8").matchAll(/\bcfg\??\.(?:\[")?([a-z][A-Za-z0-9_]*)/g)].map((m) => m[1])));
-  for (const key of ["noConfigFile", "inputs", "json", "fresh"]) read.delete(key);
+  for (const key of ["noConfigFile", "inputs", "json", "fresh", "unchosen"]) read.delete(key);
   assert.deepEqual([...read].filter((k) => !CONFIG_KEYS.includes(k)), []);
 });
 

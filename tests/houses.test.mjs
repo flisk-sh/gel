@@ -7,7 +7,7 @@ import { tmpdir } from "node:os";
 import { join } from "node:path";
 import { CARDS, GUARD_NAMES, guardDir } from "../lib/guards.mjs";
 import { HOUSES, houseFor, houseOf, repoName } from "../lib/houses.mjs";
-import { CONFIG_KEYS, loadConfig } from "../lib/config.mjs";
+import { CONFIG_KEYS, loadConfig, STARTER } from "../lib/config.mjs";
 
 const OURS = { GITHUB_REPOSITORY: "flisk-sh/orders" }, THEIRS = { GITHUB_REPOSITORY: "acme/shop" };
 const repo = (cfg) => {
@@ -54,8 +54,11 @@ test("a stranger gets Core, and none of our values", () => {
   const cfg = loadConfig(repo(), THEIRS);
   assert.equal(cfg.house, null);
   for (const g of house) assert.equal(cfg.guards[g], "off", g);
-  assert.equal(cfg.guards["legal-pages"], "report");
-  assert.equal(cfg.guards["pinned-actions"], "report");
+  assert.equal(cfg.preset, "starter");
+  assert.equal(cfg.guards["legal-pages"], "off", "a matter of taste or process waits to be chosen");
+  assert.equal(cfg.guards["pinned-actions"], "off");
+  const every = loadConfig(repo({ preset: "all" }), THEIRS).guards;
+  assert.deepEqual([every["legal-pages"], every["pinned-actions"], every["shared-ci"]], ["report", "report", "off"]);
   assert.equal(cfg.guards["secret-scan"], "block");
   assert.equal(cfg.own_hosts, undefined);
   assert.equal(loadConfig(repo({ mode: "block" }), THEIRS).guards["shared-ci"], "off");
@@ -93,4 +96,14 @@ test("on a computer the owner comes from the origin of the checkout itself", () 
   mkdirSync(join(root, "packages"));
   assert.equal(repoName(join(root, "packages"), {}), "");
   assert.equal(repoName(root, THEIRS), "acme/shop");
+});
+
+test("outside a house only objective problems run, and naming a check or writing its settings turns it on", () => {
+  const on = (file) => Object.entries(loadConfig(repo(file), THEIRS).guards).filter(([, v]) => v !== "off").map(([g]) => g);
+  assert.deepEqual(on(undefined).sort(), [...STARTER].sort());
+  assert.ok(on({ guards: { "repo-health": "report" } }).includes("repo-health"));
+  assert.ok(on({ enforce: ["pinned-actions"] }).includes("pinned-actions"));
+  assert.ok(on({ perf_budget: {} }).includes("perf-budget"));
+  assert.ok(!on({ mode: "block" }).includes("repo-health"), "block mode alone chooses nothing more");
+  assert.throws(() => loadConfig(repo({ preset: "most" }), THEIRS), /"preset" must be/);
 });

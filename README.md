@@ -2,6 +2,8 @@
 
 GEL checks every pull request for what AI coding agents and tired people ship by mistake. It finds leaked keys, open workflow tokens, edited migrations, breaking API changes, and "all tests pass" claims beside a red check.
 
+It only speaks up about real problems: a leak, an open door or a broken thing. Rules about style and process stay off until you ask for them.
+
 It works on any repository, on GitHub or in a folder on your computer. It is free and open source, has no dependencies, and needs no account, server or AI model.
 
 ## Try it in one minute
@@ -32,7 +34,24 @@ Or add it as a step in a workflow you already have:
 - uses: flisk-sh/gel@v1
 ```
 
-With no `docs/gel.json` at all, everything only reports except four safety checks, which block: `secret-scan`, `conflict-markers`, `public-env-secrets` and `workflow-permissions`.
+## What runs out of the box
+
+| Check | Finds |
+| --- | --- |
+| `secret-scan` | keys and private keys in your files (blocks) |
+| `public-env-secrets` | a secret the bundler ships to the browser (blocks) |
+| `conflict-markers` | leftover Git conflict markers (blocks) |
+| `workflow-permissions` | a workflow with an open token (blocks) |
+| `workflow-checkout-safety` | a checkout that hands credentials to untrusted code |
+| `workflow-pipe-to-shell` | a download piped straight into a shell |
+| `docker-env-secret` | a secret baked into a Docker image |
+| `bidi-chars` | hidden characters that make code read differently |
+| `migrations-append-only` | an already merged database migration was edited |
+| `api-contract` | an API change that breaks existing clients |
+| `done-without-green` | a pull request that says all tests pass while one is red |
+| `house-rules` | your own rules, if you write them |
+
+Those marked "blocks" fail the check even before you configure anything. The rest report. Every other check is off until you name it under `"guards"`, write its settings in `docs/gel.json`, or set `"preset": "all"`.
 
 `@v1` is a moving tag, so you get new checks without a change on your side. A new check only reports until you ask for more. Pin a commit SHA to freeze the version.
 
@@ -47,7 +66,7 @@ Everything is optional and lives in `docs/gel.json`:
 ```json
 {
   "mode": "block",
-  "guards": { "dead-links": "report", "debug-statements": "off" },
+  "guards": { "pinned-actions": "block", "dead-links": "report" },
   "ignore": ["vendor/**"],
   "trusted_owners": ["your-org"]
 }
@@ -55,8 +74,10 @@ Everything is optional and lives in `docs/gel.json`:
 
 | You want to | Write |
 | --- | --- |
+| run every check | `"preset": "all"` |
+| add a check | `"guards": {"<check>": "report"}` |
 | stop one check from running | `"guards": {"<check>": "off"}` |
-| see a check without failing the build | `"guards": {"<check>": "report"}` |
+| see a check without failing the build | `"guards": {"<check>": "report"}` (the same line) |
 | make one check block while the rest report | `"enforce": ["<check>"]` |
 | set a whole group at once, such as all workflow checks | `"guards": {"workflow-safety": "block"}` ([ADR 0089](docs/adr/0089-a-guards-name-stands-for-its-checks.md)) |
 | skip files | `"ignore": ["vendor/**"]` |

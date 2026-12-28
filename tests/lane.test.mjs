@@ -2,7 +2,7 @@ import { test } from "node:test";
 import assert from "node:assert/strict";
 import { pickLane } from "../lib/lane.mjs";
 import { globToRegExp } from "../lib/glob.mjs";
-import { loadConfig, DEFAULT_BLOCK } from "../lib/config.mjs";
+import { loadConfig, DEFAULT_BLOCK, STARTER } from "../lib/config.mjs";
 import { houseOf } from "../lib/houses.mjs";
 
 test("docs and tests only is lane A", () => assert.equal(pickLane(["README.md", "docs/a.md", "src/a.test.ts"]).lane, "A"));
@@ -22,10 +22,10 @@ test("glob", () => {
   assert.ok(globToRegExp("**/*.md").test("c.md"));
   assert.ok(!globToRegExp("*.md").test("a/c.md"));
 });
-test("no config: only the default-block guards block", () => {
+test("no config outside a house: the starter set runs, and only the default-block guards block", () => {
   const cfg = loadConfig("/nonexistent", { GITHUB_REPOSITORY: "a/b" });
   assert.equal(cfg.mode, "report");
-  for (const [g, v] of Object.entries(cfg.guards)) assert.equal(v, DEFAULT_BLOCK.includes(g) ? "block" : houseOf(g) ? "off" : "report", g);
+  for (const [g, v] of Object.entries(cfg.guards)) assert.equal(v, !STARTER.includes(g) ? "off" : DEFAULT_BLOCK.includes(g) ? "block" : "report", g);
 });
 test("labels, guard cases and the bench baseline are lane C: the loop cannot grade itself", () => {
   for (const f of ["docs/gel-labels.json", "guards/secret-scan/cases.json", "docs/bench/baseline.json"]) assert.equal(pickLane([f]).lane, "C", f);

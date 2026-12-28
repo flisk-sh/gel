@@ -20,7 +20,7 @@ test("a file a fixer created outside the pull request is removed, not a crash", 
   const base = git("rev-parse", "HEAD");
   writeFileSync(join(root, "notes.md"), "hi\n");
   git("add", "-A"); git("commit", "-qm", "pr");
-  const out = execFileSync(process.execPath, [fileURLToPath(new URL("../scripts/fix-pr.mjs", import.meta.url)), "--base", base, "--repo", "o/r", "--branch", "main", "--dry-run"], { cwd: root, encoding: "utf8" });
+  const out = execFileSync(process.execPath, [fileURLToPath(new URL("../scripts/fix-pr.mjs", import.meta.url)), "--base", base, "--repo", "o/r", "--branch", "main", "--dry-run"], { cwd: root, encoding: "utf8", env: { ...process.env, GEL_CONFIG: '{"preset":"all"}' } });
   assert.match(out, /left alone src\/vite-env\.d\.ts/);
   assert.equal(existsSync(join(root, "src/vite-env.d.ts")), false);
   assert.equal(git("status", "--porcelain"), "");

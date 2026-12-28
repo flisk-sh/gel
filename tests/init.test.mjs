@@ -31,7 +31,7 @@ test("outside a house init only reports, and one word turns blocking on", () => 
   assert.match(r.stdout, /Nothing blocks/);
   assert.doesNotMatch(r.stdout, /^BLOCK/m);
   assert.equal(written(root).mode, "report");
-  assert.deepEqual(Object.keys(written(root).guards), NEEDS_DECLARATION.filter((g) => houseOf(g) === null), "no check of a house is named");
+  assert.deepEqual(written(root).guards, {}, "naming a check would switch it on");
   assert.doesNotMatch(r.stdout, /north-star/);
   const caller = readFileSync(join(root, ".github/workflows/gel.yml"), "utf8");
   assert.match(caller, /gel\.yml@v1\n {4}with: \{ gel_ref: v1 \}/);
@@ -53,12 +53,10 @@ test("init --mode block writes the caller and a config with every guard blocking
   const root = repo();
   const r = init(root, "--mode", "block");
   assert.ok(existsSync(join(root, ".github/workflows/gel.yml")));
-  const cfg = JSON.parse(readFileSync(join(root, "docs/gel.json"), "utf8"));
-  assert.equal(cfg.mode, "block");
-  for (const g of CORE) assert.equal(cfg.guards[g], NEEDS_DECLARATION.includes(g) ? "report" : "block", g);
-  assert.deepEqual(Object.keys(cfg.guards), CORE, "a stranger's file names no check of a house");
-  assert.equal(r.status, 1, "an unpinned action is a blocking finding, so init exits 1");
-  assert.match(r.stdout, /BLOCK {2}pinned-actions/);
+  assert.deepEqual(written(root), { mode: "block", guards: {} });
+  assert.equal(r.status, 1, "no permissions in the workflow is a blocking finding, so init exits 1");
+  assert.match(r.stdout, /BLOCK {2}workflow-permissions/);
+  assert.doesNotMatch(r.stdout, /pinned-actions/);
 });
 
 test("--strict blocks every guard, with no exception", () => {

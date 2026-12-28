@@ -79,7 +79,7 @@ async function scanTree(root) {
   const files = walk(root).filter((f) => !matchAny(cfg.ignore, f));
   const out = {};
   for (const name of GUARD_NAMES) {
-    if (cfg.guards[name] === "off") continue;
+    if (cfg.guards[name] === "off" && !(cmd === "fix" && args[1] === name && cfg.unchosen.includes(name))) continue;
     const res = await (await loadGuard(name)).run({ root, files, ctx: {}, cfg, changes: null, readBase: null });
     out[name] = { count: res.findings.length, findings: res.findings };
   }
@@ -708,6 +708,7 @@ async function main() {
   if (opt("record")) appendFileSync(opt("record"), JSON.stringify(record) + "\n");
 
   const lines = [`## GEL  lane ${lane}`, `${reason}${lane === "C" ? ". Sensitive change." : ""}`, "", ...(size ? [...sizeLines(size), ""] : []), ...(cfg.inputs ? [...inputsReport(cfg.inputs), ""] : []), ...resultTable(results, { all: args.includes("--all") })];
+  if (cfg.preset === "starter" && cfg.unchosen.length) lines.push("", `${cfg.unchosen.length} more checks are off: they are a matter of taste or process. Set "preset": "all" in docs/gel.json to run every check, or name the ones you want under "guards".`);
   for (const r of results.filter((x) => !x.pass)) {
     lines.push("", `### ${r.guard}`);
     for (const f of collapse(r.findings).slice(0, 30)) lines.push(`- ${f.file}${f.line ? `:${f.line}` : ""} ${f.message}`);
