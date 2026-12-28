@@ -1,24 +1,17 @@
 {
-  "at": "2026-12-28T12:51:16.192Z",
+  "at": "2026-12-28T19:00:24.771Z",
   "repos": {
-    "flisk-sh/bot": [
-      "Trace group fbf7bb6a4e2ca5cf: bot /agent-mail error, 5 events, first 2026-12-26T12:31Z, last 2026-12-28T10:22Z, commit unknown. The error text is in flisk-sh/.github-private, branch trace-notes, trace-notes.json; do not copy it into a public place."
+    "flisk-sh/flisk-cli": [
+      "Trace group 65a8198a2212ae4d: discord-bot /scheduled error, 1 events, first 2026-12-28T12:46Z, last 2026-12-28T12:46Z, commit unknown. The error text is in flisk-sh/.github-private, branch trace-notes, trace-notes.json; do not copy it into a public place."
+    ],
+    "flisk-sh/login": [
+      "Trace group ffa427b49a8bad39: login /page error, 2 events, first 2026-12-28T12:46Z, last 2026-12-28T12:46Z, commit unknown. The error text is in flisk-sh/.github-private, branch trace-notes, trace-notes.json; do not copy it into a public place."
     ],
     "flisk-sh/search": [
-      "Trace group 963028b531385557: search /mcp error, 120 events, first 2026-12-27T18:36Z, last 2026-12-28T10:19Z, commit unknown. The error text is in flisk-sh/.github-private, branch trace-notes, trace-notes.json; do not copy it into a public place.",
-      "Trace group 722261f878c8f693: search /api/search error, 1 events, first 2026-12-28T11:45Z, last 2026-12-28T11:45Z, commit unknown. The error text is in flisk-sh/.github-private, branch trace-notes, trace-notes.json; do not copy it into a public place."
+      "Trace group 767b3bfe04acd802: search /mcp error, 1 events, first 2026-12-28T12:46Z, last 2026-12-28T12:46Z, commit unknown. The error text is in flisk-sh/.github-private, branch trace-notes, trace-notes.json; do not copy it into a public place."
     ]
   },
   "groups": {
-    "a8cac6d7dcb307c8": {
-      "repo": "flisk-sh/bot",
-      "since": "2026-12-24T22:58:03.204Z",
-      "listedAt": "2026-12-24T22:58:03.204Z",
-      "last": "2026-12-25T18:25:08.788Z",
-      "status": "done",
-      "doneAt": "2026-12-26T06:53:17.385Z",
-      "how": "stopped after a merge"
-    },
     "d539537f222ef0d5": {
       "repo": "flisk-sh/flisk-inference",
       "since": "2026-12-24T18:52:10.459Z",
@@ -31,9 +24,12 @@
     "963028b531385557": {
       "repo": "flisk-sh/search",
       "since": "2026-12-27T22:18:24.494Z",
-      "listedAt": "2026-12-27T22:18:24.494Z",
       "last": "2026-12-28T10:19:19.210Z",
-      "status": "open"
+      "pr": "https://github.com/flisk-sh/search/pull/183",
+      "mergedAt": "2026-12-28T12:10:23Z",
+      "status": "checking",
+      "until": "2026-12-29T13:10:23.000Z",
+      "how": "fixed"
     },
     "d0f97ec07f46178f": {
       "repo": "flisk-sh/analytics",
@@ -62,14 +58,23 @@
       "doneAt": "2026-12-27T01:02:45.093Z",
       "how": "stopped after a merge"
     },
+    "c334d0697ef37563": {
+      "repo": "flisk-sh/login",
+      "since": "2026-12-26T21:51:23.911Z",
+      "listedAt": "2026-12-27T22:18:24.494Z",
+      "last": "2026-12-27T18:36:30.531Z",
+      "status": "done",
+      "doneAt": "2026-12-28T12:51:16.192Z",
+      "how": "stopped after a merge"
+    },
     "461c76bac2cad8b0": {
       "repo": "flisk-sh/flisk-inference",
       "since": "2026-12-25T06:02:43.083Z",
       "last": "2026-12-27T00:57:45.565Z",
       "pr": "https://github.com/flisk-sh/flisk-inference/pull/262",
       "mergedAt": "2026-12-27T12:29:09Z",
-      "status": "checking",
-      "until": "2026-12-28T13:29:09.000Z",
+      "status": "done",
+      "doneAt": "2026-12-28T19:00:24.771Z",
       "how": "fixed"
     },
     "c129e58d43ef8de9": {
@@ -93,7 +98,7 @@
     "86194a73237c8b17": {
       "repo": "flisk-sh/bot",
       "since": "2026-12-24T18:52:10.459Z",
-      "last": "2026-12-27T12:34:34.793Z",
+      "last": "2026-12-28T17:44:34.206Z",
       "status": "looked",
       "verdict": "outside",
       "lookedAt": "2026-12-27T18:45:56Z",
@@ -148,9 +153,12 @@
     "fbf7bb6a4e2ca5cf": {
       "repo": "flisk-sh/bot",
       "since": "2026-12-26T12:53:19.167Z",
-      "listedAt": "2026-12-28T12:51:16.192Z",
       "last": "2026-12-28T10:22:16.362Z",
-      "status": "open"
+      "pr": "https://github.com/flisk-sh/bot/pull/129",
+      "mergedAt": "2026-12-28T10:25:35Z",
+      "status": "checking",
+      "until": "2026-12-29T21:48:48.981Z",
+      "how": "fixed"
     },
     "d48b771cf921be31": {
       "repo": "flisk-sh/voto",
@@ -168,8 +176,8 @@
       "last": "2026-12-27T03:30:20.652Z",
       "pr": "https://github.com/flisk-sh/chat/pull/1230",
       "mergedAt": "2026-12-27T12:51:02Z",
-      "status": "checking",
-      "until": "2026-12-28T13:51:02.000Z",
+      "status": "done",
+      "doneAt": "2026-12-28T19:00:24.771Z",
       "how": "fixed"
     },
     "2fc4940fa2b179c6": {
@@ -218,14 +226,12 @@
       "doneAt": "2026-12-27T01:02:45.093Z",
       "how": "stopped after a merge"
     },
-    "2dd8eccdfd237a6d": {
-      "repo": "flisk-sh/translate",
-      "since": "2026-12-25T12:54:10.971Z",
-      "listedAt": "2026-12-25T12:54:10.971Z",
-      "last": "2026-12-25T18:25:08.788Z",
-      "status": "done",
-      "doneAt": "2026-12-26T06:53:17.385Z",
-      "how": "stopped after a merge"
+    "ffa427b49a8bad39": {
+      "repo": "flisk-sh/login",
+      "since": "2026-12-28T19:00:24.771Z",
+      "listedAt": "2026-12-28T19:00:24.771Z",
+      "last": "2026-12-28T12:46:16.817Z",
+      "status": "open"
     },
     "34ad42ad93db4e40": {
       "repo": "flisk-sh/voto",
@@ -273,21 +279,29 @@
       "doneAt": "2026-12-27T01:02:45.093Z",
       "how": "stopped after a merge"
     },
-    "7dc2e298945017c3": {
-      "repo": "flisk-sh/chat",
-      "since": "2026-12-25T22:57:29.607Z",
-      "listedAt": "2026-12-25T22:57:29.607Z",
-      "last": "2026-12-25T18:14:04.703Z",
-      "status": "done",
-      "doneAt": "2026-12-26T12:53:19.167Z",
-      "how": "stopped after a merge"
+    "65a8198a2212ae4d": {
+      "repo": "flisk-sh/flisk-cli",
+      "since": "2026-12-28T19:00:24.771Z",
+      "listedAt": "2026-12-28T19:00:24.771Z",
+      "last": "2026-12-28T12:46:16.817Z",
+      "status": "open"
+    },
+    "767b3bfe04acd802": {
+      "repo": "flisk-sh/search",
+      "since": "2026-12-28T19:00:24.771Z",
+      "listedAt": "2026-12-28T19:00:24.771Z",
+      "last": "2026-12-28T12:46:16.817Z",
+      "status": "open"
     },
     "722261f878c8f693": {
       "repo": "flisk-sh/search",
       "since": "2026-12-28T12:51:16.192Z",
-      "listedAt": "2026-12-28T12:51:16.192Z",
       "last": "2026-12-28T11:45:57.203Z",
-      "status": "open"
+      "pr": "https://github.com/flisk-sh/search/pull/183",
+      "mergedAt": "2026-12-28T12:10:23Z",
+      "status": "checking",
+      "until": "2027-01-04T13:10:23.000Z",
+      "how": "fixed"
     },
     "abbbe44b042cc710": {
       "repo": "flisk-sh/jobs",
@@ -446,8 +460,8 @@
       "last": "2026-12-27T14:56:51.192Z",
       "pr": "https://github.com/flisk-sh/platform/pull/101",
       "mergedAt": "2026-12-27T15:06:08Z",
-      "status": "checking",
-      "until": "2026-12-28T16:06:08.000Z",
+      "status": "done",
+      "doneAt": "2026-12-28T19:00:24.771Z",
       "how": "fixed"
     },
     "e6f5877da1249e23": {
@@ -466,8 +480,8 @@
       "last": "2026-12-27T01:45:26.582Z",
       "pr": "https://github.com/flisk-sh/chat/pull/1230",
       "mergedAt": "2026-12-27T12:51:02Z",
-      "status": "checking",
-      "until": "2026-12-28T13:51:02.000Z",
+      "status": "done",
+      "doneAt": "2026-12-28T19:00:24.771Z",
       "how": "fixed"
     },
     "8d63c870c1c59e9e": {
@@ -507,6 +521,33 @@
       "doneAt": "2026-12-27T13:20:49.312Z",
       "how": "stopped after a merge"
     },
+    "a8cac6d7dcb307c8": {
+      "repo": "flisk-sh/bot",
+      "since": "2026-12-24T22:58:03.204Z",
+      "listedAt": "2026-12-24T22:58:03.204Z",
+      "last": "2026-12-25T18:25:08.788Z",
+      "status": "done",
+      "doneAt": "2026-12-26T06:53:17.385Z",
+      "how": "stopped after a merge"
+    },
+    "2dd8eccdfd237a6d": {
+      "repo": "flisk-sh/translate",
+      "since": "2026-12-25T12:54:10.971Z",
+      "listedAt": "2026-12-25T12:54:10.971Z",
+      "last": "2026-12-25T18:25:08.788Z",
+      "status": "done",
+      "doneAt": "2026-12-26T06:53:17.385Z",
+      "how": "stopped after a merge"
+    },
+    "7dc2e298945017c3": {
+      "repo": "flisk-sh/chat",
+      "since": "2026-12-25T22:57:29.607Z",
+      "listedAt": "2026-12-25T22:57:29.607Z",
+      "last": "2026-12-25T18:14:04.703Z",
+      "status": "done",
+      "doneAt": "2026-12-26T12:53:19.167Z",
+      "how": "stopped after a merge"
+    },
     "7def73f4f9b92642": {
       "repo": "flisk-sh/flisk-inference",
       "since": "2026-12-25T00:51:57.846Z",
@@ -514,15 +555,6 @@
       "last": "2026-12-25T12:40:44.900Z",
       "status": "done",
       "doneAt": "2026-12-26T00:53:40.028Z",
-      "how": "stopped after a merge"
-    },
-    "c334d0697ef37563": {
-      "repo": "flisk-sh/login",
-      "since": "2026-12-26T21:51:23.911Z",
-      "listedAt": "2026-12-27T22:18:24.494Z",
-      "last": "2026-12-27T18:36:30.531Z",
-      "status": "done",
-      "doneAt": "2026-12-28T12:51:16.192Z",
       "how": "stopped after a merge"
     },
     "297ab742c1dd8b2b": {
@@ -831,9 +863,9 @@
     }
   },
   "score": {
-    "fixed": 2,
+    "fixed": 6,
     "reverted": 0,
-    "checking": 15,
+    "checking": 14,
     "fixing": 0,
     "waiting": 3,
     "came_back": 0,
