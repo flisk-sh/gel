@@ -1,5 +1,5 @@
 #!/usr/bin/env node
-// Checks that the default branches of flisk-sh/gel, secrets, .github, flisk-tools and chat still require their checks (lib/ruleset-watch.mjs).
+// Checks that the default branches of the flisk-sh repositories in WATCH still require their checks (lib/ruleset-watch.mjs).
 // Missing ones are put back when ADMIN_TOKEN can, and an issue in flisk-sh/gel says what happened. Dry run unless --apply.
 // Reads with GH_TOKEN, writes rulesets with ADMIN_TOKEN, writes the issue with ISSUES_TOKEN (the workflow's own token).
 import { execFileSync } from "node:child_process";
@@ -28,6 +28,7 @@ for (const { repo, checks, pins, bypass } of WATCH) {
       rulesets: admin ? () => api(admin, `repos/${full}/rulesets`).map((r) => api(admin, `repos/${full}/rulesets/${r.id}`)) : null,
       who: admin ? () => { const t = pickRuleset(api(admin, `repos/${full}/rulesets`).map((r) => api(admin, `repos/${full}/rulesets/${r.id}`))); return t ? culprit(api(admin, `repos/${full}/rulesets/${t.id}/history?per_page=30`), checks, (v) => api(admin, `repos/${full}/rulesets/${t.id}/history/${v}`)) : ""; } : null,
       put: (id, body) => run(admin, ["api", "-X", "PUT", `repos/${full}/rulesets/${id}`, "--input", "-"], JSON.stringify(body)),
+      create: (body) => run(admin, ["api", "-X", "POST", `repos/${full}/rulesets`, "--input", "-"], JSON.stringify(body)),
       raise: (t, b) => { if (apply) console.log(`issue ${raise(issues, home, t, b)}`); else console.log(`(dry run) issue: ${t}`); },
       close: (t, why) => { if (apply && resolve(issues, home, t, why)) console.log(`closed the issue for ${repo}`); },
     });
