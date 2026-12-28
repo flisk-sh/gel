@@ -27,7 +27,7 @@ function look(name, dir) {
   if (spawnSync(GIT, ["clone", "-q", "--depth", "1", `${opt("from") ?? `https://github.com/${ORG}`}/${name}`, dir], { env, timeout: RUN_MS }).status) return "not cloned";
   let pkg = null;
   try { pkg = JSON.parse(readFileSync(path(dir, "package.json"), "utf8")); } catch { /* a site without packages can have tests */ }
-  const cmd = command(pkg, CLOCK, sh(GIT, ["ls-files"]).stdout.split("\n"));
+  const cmd = command(pkg, CLOCK, sh(GIT, ["ls-files"]).stdout.split("\n"), (f) => { try { return readFileSync(path(dir, f), "utf8"); } catch { return ""; } });
   if (!cmd) return "no test command we know";
   if (["bun.lock", "bun.lockb", "package-lock.json"].some((f) => existsSync(path(dir, f))) && sh("bun", ["install", "--ignore-scripts"]).status) return "not installed";
   const end = Date.now() + REPO_MS;
