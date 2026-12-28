@@ -7,7 +7,7 @@ import { reportNewGuards } from "../lib/bump-pin.mjs";
 
 const cards = Object.values(CARDS);
 const seen = ["https://github.com/a/one/pull/1", "https://github.com/a/two/pull/2"];
-const fresh = (n, more = {}) => ({ name: `new-${n}`, set: "core", guard: "secrets", kinds: ["any"], level: "report", because: { seen }, ...more });
+const fresh = (n, more = {}) => ({ name: `new-${n}`, set: "core", guard: "secrets", kinds: ["any"], level: "report", because: { seen }, replay: [{}], ...more });
 
 test("the guards of today are within the budget", () => {
   assert.deepEqual(budget(cards).problems, []);
