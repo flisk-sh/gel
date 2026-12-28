@@ -1,6 +1,6 @@
 # 0102. A level is earned, and a mistake seen twice becomes a rule
 
-Date: 2026-12-27. Status: accepted by the owner on 2026-12-28, with the recommended [choices](#choices). It was merged as 0097, a number another decision had already taken. Built: step 5, by [ADR 0103](0103-what-the-best-sites-have-goes-on-the-fix-list.md). Builds on [ADR 0082](0082-guards-are-split-into-core-and-house.md), [0085](0085-a-value-that-several-repositories-share-is-checked-against-one-list.md) and [0086](0086-a-new-check-reports-until-somebody-asks-for-more.md).
+Date: 2026-12-27. Status: accepted by the owner on 2026-12-28, with the recommended [choices](#choices). It was merged as 0097, a number another decision had already taken. Built: step 5, by [ADR 0103](0103-what-the-best-sites-have-goes-on-the-fix-list.md), and step 1, by [ADR 0104](0104-gel-says-what-holds-up-and-analytics-works-out-the-level.md). Builds on [ADR 0082](0082-guards-are-split-into-core-and-house.md), [0085](0085-a-value-that-several-repositories-share-is-checked-against-one-list.md) and [0086](0086-a-new-check-reports-until-somebody-asks-for-more.md).
 
 ## In short
 
