@@ -1,6 +1,56 @@
 {
-  "at": "2026-12-28T06:53:34.745Z",
+  "at": "2026-12-28T10:08:29.974Z",
   "repos": [
+    {
+      "repo": "flisk-sh/browser",
+      "branch": "initial",
+      "prs": [
+        {
+          "number": 315,
+          "title": "fix(reader): preserve descriptive image Markdown",
+          "kind": "own",
+          "author": "Zabeeh-Ullah-Dev",
+          "branch": "fix/309-image-alt-markdown",
+          "base": "initial",
+          "draft": false,
+          "labels": [],
+          "created": "2026-12-27",
+          "ageDays": 0,
+          "ageHours": 21,
+          "state": "unstable",
+          "failing": [
+            "mac"
+          ],
+          "files": 3,
+          "additions": 44,
+          "deletions": 1,
+          "maintainerCanModify": false,
+          "major": false,
+          "asked": null
+        },
+        {
+          "number": 313,
+          "title": "fix(reader): keep code blocks fenced in Markdown",
+          "kind": "contributor",
+          "author": "ReeceHarding",
+          "branch": "fence-pre-blocks",
+          "base": "initial",
+          "draft": false,
+          "labels": [],
+          "created": "2026-12-26",
+          "ageDays": 1,
+          "ageHours": 36,
+          "state": "unstable",
+          "failing": [],
+          "files": 2,
+          "additions": 59,
+          "deletions": 2,
+          "maintainerCanModify": true,
+          "major": false,
+          "asked": null
+        }
+      ]
+    },
     {
       "repo": "flisk-sh/awesome-mcp-servers",
       "branch": "main",
@@ -16,7 +66,7 @@
           "labels": [],
           "created": "2026-12-27",
           "ageDays": 0,
-          "ageHours": 14,
+          "ageHours": 17,
           "state": "unstable",
           "failing": [],
           "files": 2,
@@ -37,7 +87,7 @@
           "labels": [],
           "created": "2026-12-28",
           "ageDays": 0,
-          "ageHours": 5,
+          "ageHours": 9,
           "state": "unstable",
           "failing": [],
           "files": 1,
@@ -58,7 +108,7 @@
           "labels": [],
           "created": "2026-12-28",
           "ageDays": 0,
-          "ageHours": 4,
+          "ageHours": 8,
           "state": "unstable",
           "failing": [],
           "files": 2,
@@ -85,72 +135,12 @@
           "labels": [],
           "created": "2026-12-28",
           "ageDays": 0,
-          "ageHours": 6,
+          "ageHours": 9,
           "state": "blocked",
           "failing": [],
           "files": 1,
           "additions": 11,
           "deletions": 0,
-          "maintainerCanModify": true,
-          "major": false,
-          "asked": null
-        }
-      ]
-    },
-    {
-      "repo": "flisk-sh/chat",
-      "branch": "main",
-      "prs": [
-        {
-          "number": 1238,
-          "title": "chore(deps): Bump flisk-sh/.github/.github/workflows/contributor-merged.yml from fb4f6cae025128a7247a781c5d71ec189653e4d7 to 1e3ca5156f10c1fd287df2016a92d370ba9dc9ca",
-          "kind": "dependabot",
-          "author": "dependabot[bot]",
-          "branch": "dependabot/github_actions/flisk-sh/dot-github/dot-github/workflows/contributor-merged.yml-1e3ca5156f10c1fd287df2016a92d370ba9dc9ca",
-          "base": "main",
-          "draft": false,
-          "labels": [
-            "dependencies",
-            "area: ci",
-            "github_actions"
-          ],
-          "created": "2026-12-27",
-          "ageDays": 0,
-          "ageHours": 8,
-          "state": "blocked",
-          "failing": [
-            "test"
-          ],
-          "files": 1,
-          "additions": 1,
-          "deletions": 1,
-          "maintainerCanModify": false,
-          "major": false,
-          "asked": null
-        }
-      ]
-    },
-    {
-      "repo": "flisk-sh/browser",
-      "branch": "initial",
-      "prs": [
-        {
-          "number": 313,
-          "title": "fix(reader): keep code blocks fenced in Markdown",
-          "kind": "contributor",
-          "author": "ReeceHarding",
-          "branch": "fence-pre-blocks",
-          "base": "initial",
-          "draft": false,
-          "labels": [],
-          "created": "2026-12-26",
-          "ageDays": 1,
-          "ageHours": 32,
-          "state": "unstable",
-          "failing": [],
-          "files": 2,
-          "additions": 59,
-          "deletions": 2,
           "maintainerCanModify": true,
           "major": false,
           "asked": null
