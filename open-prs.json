@@ -1,5 +1,5 @@
 {
-  "at": "2026-12-28T10:08:29.974Z",
+  "at": "2026-12-28T11:46:33.782Z",
   "repos": [
     {
       "repo": "flisk-sh/browser",
@@ -16,7 +16,7 @@
           "labels": [],
           "created": "2026-12-27",
           "ageDays": 0,
-          "ageHours": 21,
+          "ageHours": 23,
           "state": "unstable",
           "failing": [
             "mac"
@@ -39,7 +39,7 @@
           "labels": [],
           "created": "2026-12-26",
           "ageDays": 1,
-          "ageHours": 36,
+          "ageHours": 37,
           "state": "unstable",
           "failing": [],
           "files": 2,
@@ -66,7 +66,7 @@
           "labels": [],
           "created": "2026-12-27",
           "ageDays": 0,
-          "ageHours": 17,
+          "ageHours": 19,
           "state": "unstable",
           "failing": [],
           "files": 2,
@@ -87,7 +87,7 @@
           "labels": [],
           "created": "2026-12-28",
           "ageDays": 0,
-          "ageHours": 9,
+          "ageHours": 10,
           "state": "unstable",
           "failing": [],
           "files": 1,
@@ -108,13 +108,55 @@
           "labels": [],
           "created": "2026-12-28",
           "ageDays": 0,
-          "ageHours": 8,
+          "ageHours": 9,
           "state": "unstable",
           "failing": [],
           "files": 2,
           "additions": 12,
           "deletions": 2,
           "maintainerCanModify": true,
+          "major": false,
+          "asked": null
+        },
+        {
+          "number": 22,
+          "title": "Add Eventtia MCP server",
+          "kind": "contributor",
+          "author": "eventtia-tech",
+          "branch": "add-eventtia-mcp",
+          "base": "main",
+          "draft": false,
+          "labels": [],
+          "created": "2026-12-28",
+          "ageDays": 0,
+          "ageHours": 0,
+          "state": "unknown",
+          "failing": [],
+          "files": 1,
+          "additions": 10,
+          "deletions": 0,
+          "maintainerCanModify": true,
+          "major": false,
+          "asked": null
+        },
+        {
+          "number": 25,
+          "title": "Add Overdrive Lab Agent",
+          "kind": "contributor",
+          "author": "shifteddevlabs",
+          "branch": "codex/add-overdrive-lab-agent",
+          "base": "main",
+          "draft": false,
+          "labels": [],
+          "created": "2026-12-28",
+          "ageDays": 0,
+          "ageHours": 0,
+          "state": "unstable",
+          "failing": [],
+          "files": 1,
+          "additions": 8,
+          "deletions": 0,
+          "maintainerCanModify": false,
           "major": false,
           "asked": null
         }
@@ -135,7 +177,7 @@
           "labels": [],
           "created": "2026-12-28",
           "ageDays": 0,
-          "ageHours": 9,
+          "ageHours": 11,
           "state": "blocked",
           "failing": [],
           "files": 1,
@@ -143,6 +185,39 @@
           "deletions": 0,
           "maintainerCanModify": true,
           "major": false,
+          "asked": null
+        }
+      ]
+    },
+    {
+      "repo": "flisk-sh/studio",
+      "branch": "main",
+      "prs": [
+        {
+          "number": 100,
+          "title": "chore(deps): bump pdfjs-dist from 4.2.67 to 6.5.438",
+          "kind": "dependabot",
+          "author": "dependabot[bot]",
+          "branch": "dependabot/bun/pdfjs-dist-6.5.438",
+          "base": "main",
+          "draft": false,
+          "labels": [
+            "dependencies",
+            "javascript"
+          ],
+          "created": "2026-12-28",
+          "ageDays": 0,
+          "ageHours": 2,
+          "state": "blocked",
+          "failing": [
+            "gel / GEL guards",
+            "test"
+          ],
+          "files": 2,
+          "additions": 26,
+          "deletions": 120,
+          "maintainerCanModify": false,
+          "major": true,
           "asked": null
         }
       ]
