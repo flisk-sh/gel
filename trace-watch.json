@@ -1,16 +1,15 @@
 {
-  "at": "2026-12-27T22:18:24.494Z",
+  "at": "2026-12-28T01:03:33.469Z",
   "repos": {
+    "flisk-sh/chat": [
+      "Trace group f0b9f9545b4ad05b: chat /api/run unexpected, 1 events, first 2026-12-28T00:11Z, last 2026-12-28T00:11Z, commit 818109a. The error text is in flisk-sh/.github-private, branch trace-notes, trace-notes.json; do not copy it into a public place.",
+      "Trace group 6c38d96dfec4e38a: chat /api/run unexpected, 1 events, first 2026-12-28T00:11Z, last 2026-12-28T00:11Z, commit 818109a. The error text is in flisk-sh/.github-private, branch trace-notes, trace-notes.json; do not copy it into a public place."
+    ],
     "flisk-sh/login": [
       "Trace group c334d0697ef37563: login /page error, 19 events, first 2026-12-26T18:47Z, last 2026-12-27T18:36Z, commit unknown. The error text is in flisk-sh/.github-private, branch trace-notes, trace-notes.json; do not copy it into a public place."
     ],
-    "flisk-sh/platform": [
-      "Trace group 86791edba15dc5fc: platform /api/check unexpected, 49 events, first 2026-12-26T02:42Z, last 2026-12-27T18:45Z, commit d50cd4d. The error text is in flisk-sh/.github-private, branch trace-notes, trace-notes.json; do not copy it into a public place.",
-      "Trace group 1d26c75f0d6b6964: platform /api/check unexpected, 45 events, first 2026-12-26T02:42Z, last 2026-12-27T18:30Z, commit d50cd4d. The error text is in flisk-sh/.github-private, branch trace-notes, trace-notes.json; do not copy it into a public place.",
-      "Trace group e6f5877da1249e23: platform /api/check unexpected, 3 events, first 2026-12-27T21:48Z, last 2026-12-27T21:52Z, commit 5e8c03c. The error text is in flisk-sh/.github-private, branch trace-notes, trace-notes.json; do not copy it into a public place."
-    ],
     "flisk-sh/search": [
-      "Trace group 963028b531385557: search /mcp error, 1 events, first 2026-12-27T18:36Z, last 2026-12-27T18:36Z, commit unknown. The error text is in flisk-sh/.github-private, branch trace-notes, trace-notes.json; do not copy it into a public place."
+      "Trace group 963028b531385557: search /mcp error, 3 events, first 2026-12-27T18:36Z, last 2026-12-27T23:29Z, commit unknown. The error text is in flisk-sh/.github-private, branch trace-notes, trace-notes.json; do not copy it into a public place."
     ],
     "flisk-sh/voto": [
       "Trace group 34ad42ad93db4e40: voto /page error, 2 events, first 2026-12-27T18:36Z, last 2026-12-27T18:36Z, commit unknown. The error text is in flisk-sh/.github-private, branch trace-notes, trace-notes.json; do not copy it into a public place."
@@ -235,6 +234,13 @@
       "doneAt": "2026-12-26T13:06:40.631Z",
       "how": "stopped after a merge"
     },
+    "963028b531385557": {
+      "repo": "flisk-sh/search",
+      "since": "2026-12-27T22:18:24.494Z",
+      "listedAt": "2026-12-27T22:18:24.494Z",
+      "last": "2026-12-27T23:29:01.428Z",
+      "status": "open"
+    },
     "5ab9ec07df56145c": {
       "repo": "flisk-sh/learn",
       "since": "2026-12-26T21:51:23.911Z",
@@ -313,13 +319,6 @@
       "status": "done",
       "doneAt": "2026-12-26T12:53:19.167Z",
       "how": "stopped after a merge"
-    },
-    "963028b531385557": {
-      "repo": "flisk-sh/search",
-      "since": "2026-12-27T22:18:24.494Z",
-      "listedAt": "2026-12-27T22:18:24.494Z",
-      "last": "2026-12-27T18:36:30.531Z",
-      "status": "open"
     },
     "cf034a06ac6cf2cf": {
       "repo": "flisk-sh/chat",
@@ -416,16 +415,20 @@
     "86791edba15dc5fc": {
       "repo": "flisk-sh/platform",
       "since": "2026-12-26T05:55:08.698Z",
-      "listedAt": "2026-12-27T14:56:01.709Z",
       "last": "2026-12-27T18:45:24.250Z",
-      "status": "open"
+      "status": "looked",
+      "verdict": "repaired",
+      "lookedAt": "2026-12-27T23:17:01Z",
+      "before": 49
     },
     "1d26c75f0d6b6964": {
       "repo": "flisk-sh/platform",
       "since": "2026-12-26T05:55:08.698Z",
-      "listedAt": "2026-12-27T14:56:01.709Z",
       "last": "2026-12-27T18:30:05.606Z",
-      "status": "open"
+      "status": "looked",
+      "verdict": "repaired",
+      "lookedAt": "2026-12-27T23:17:01Z",
+      "before": 45
     },
     "7ec3588a77a19126": {
       "repo": "flisk-sh/platform",
@@ -435,6 +438,16 @@
       "mergedAt": "2026-12-27T15:06:08Z",
       "status": "checking",
       "until": "2026-12-28T16:06:08.000Z",
+      "how": "fixed"
+    },
+    "e6f5877da1249e23": {
+      "repo": "flisk-sh/platform",
+      "since": "2026-12-27T22:18:24.494Z",
+      "last": "2026-12-27T23:24:51.989Z",
+      "pr": "https://github.com/flisk-sh/platform/pull/115",
+      "mergedAt": "2026-12-27T23:27:56Z",
+      "status": "checking",
+      "until": "2026-12-29T00:27:56.000Z",
       "how": "fixed"
     },
     "e969264cbf22b838": {
@@ -447,13 +460,6 @@
       "until": "2026-12-28T13:51:02.000Z",
       "how": "fixed"
     },
-    "e6f5877da1249e23": {
-      "repo": "flisk-sh/platform",
-      "since": "2026-12-27T22:18:24.494Z",
-      "listedAt": "2026-12-27T22:18:24.494Z",
-      "last": "2026-12-27T21:52:05.945Z",
-      "status": "open"
-    },
     "8d63c870c1c59e9e": {
       "repo": "flisk-sh/chat",
       "since": "2026-12-26T12:53:19.167Z",
@@ -462,6 +468,20 @@
       "status": "done",
       "doneAt": "2026-12-27T01:02:45.093Z",
       "how": "stopped after a merge"
+    },
+    "f0b9f9545b4ad05b": {
+      "repo": "flisk-sh/chat",
+      "since": "2026-12-28T01:03:33.469Z",
+      "listedAt": "2026-12-28T01:03:33.469Z",
+      "last": "2026-12-28T00:11:18.243Z",
+      "status": "open"
+    },
+    "6c38d96dfec4e38a": {
+      "repo": "flisk-sh/chat",
+      "since": "2026-12-28T01:03:33.469Z",
+      "listedAt": "2026-12-28T01:03:33.469Z",
+      "last": "2026-12-28T00:11:17.780Z",
+      "status": "open"
     },
     "96a860dfbec46ecd": {
       "repo": "flisk-sh/chat",
@@ -744,11 +764,11 @@
   "score": {
     "fixed": 1,
     "reverted": 0,
-    "checking": 8,
+    "checking": 9,
     "fixing": 0,
-    "waiting": 6,
+    "waiting": 5,
     "came_back": 0,
-    "looked": 2,
+    "looked": 4,
     "needs_owner": 0,
     "stopped": 64
   }
