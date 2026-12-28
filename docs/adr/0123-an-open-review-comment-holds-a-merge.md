@@ -8,7 +8,9 @@ The merge job looked at a review that requests changes, and not at single commen
 
 ## Decision
 
-- Just before a merge the job reads the review comments. While one is not resolved it doesn't merge, and its log says how many.
+- Before a merge the job reads the review comments. While one is not resolved it doesn't merge, and its log says how many. It reads them before a pull request takes the turn to be tested on today's main, and for a fork again right before the merge.
+- The other GEL jobs that merge ask the same: the autofix job, the alert fixer and the safe-deploy rollout (`readOpen` in `lib/reviews.mjs`).
+- A revert doesn't wait. `trace-watch` and `mcp-verify` open one because the live site just broke, and it brings back what was already reviewed.
 - Every comment counts, also from a bot or a stranger: the bots found the four mistakes.
 - When the comments can't be read, or there are more than 100, it doesn't merge.
 - This also holds for pull requests of GEL, of Dependabot and from forks.
