@@ -1,4 +1,4 @@
-# Open issues (2026-12-27 21:53 UTC)
+# Open issues (2026-12-28 01:05 UTC)
 
 447 open issues in 99 repositories; 194 are in the queues below (at most 20 each).
 
@@ -17,11 +17,11 @@
 | flisk-sh/releases | 6 | 5 | 0 | 0 |
 | flisk-sh/flisk-inference | 6 | 3 | 0 | 0 |
 | flisk-sh/fleet | 6 | 5 | 0 | 0 |
+| flisk-sh/gel | 6 | 5 | 0 | 0 |
 | flisk-sh/browser | 6 | 6 | 0 | 0 |
 | flisk-sh/flisk-erp-system | 5 | 4 | 0 | 0 |
 | flisk-sh/flisk-skills | 5 | 4 | 0 | 0 |
 | flisk-sh/flisk-person-crud-example | 5 | 4 | 0 | 0 |
-| flisk-sh/gel | 5 | 4 | 0 | 0 |
 | flisk-sh/platform | 5 | 5 | 0 | 0 |
 | flisk-sh/create-microservices | 4 | 1 | 0 | 0 |
 | flisk-sh/search | 4 | 1 | 0 | 0 |
@@ -49,7 +49,6 @@
 | flisk-sh/analytics | 2 | 1 | 0 | 0 |
 | flisk-sh/learn | 2 | 1 | 0 | 0 |
 | flisk-sh/login | 2 | 2 | 0 | 0 |
-| flisk-sh/partners | 2 | 1 | 0 | 0 |
 | flisk-sh/translate | 2 | 1 | 0 | 0 |
 | flisk-sh/flisk-user-management | 1 | 0 | 0 | 0 |
 | flisk-sh/flisk-labs | 1 | 0 | 0 | 0 |
@@ -91,6 +90,7 @@
 | flisk-sh/cogito | 1 | 0 | 0 | 0 |
 | flisk-sh/studio | 1 | 0 | 0 | 0 |
 | flisk-sh/sdd | 1 | 0 | 0 | 0 |
+| flisk-sh/partners | 1 | 0 | 0 | 0 |
 | flisk-sh/games | 1 | 0 | 0 | 0 |
 | flisk-sh/searx | 1 | 0 | 0 | 0 |
 | flisk-sh/library | 1 | 0 | 0 | 0 |
