@@ -4,8 +4,9 @@
 // only a pull request of those repositories keeps it.
 // The rules are lib/merge-green.mjs. Why a job and not `gh pr merge --auto`: docs/adr/0006. Pin bumps: docs/adr/0014.
 import { readCheckRuns, readWorkflowRuns } from "../lib/check-runs.mjs";
-import { verdict, requiredOnly, requiredChecks, newest, backlogStep, capped, readStatuses, retryDue, mayRerun, cannotPass, needsFresh, freshStep, isFixPr, needsPushes, pushesPath, readReplaced, AGENT_AUTHOR, RETRY, RERUN, ORG_PREFIX, SINCE, BACKLOG, DEPENDABOT } from "../lib/merge-green.mjs";
+import { verdict, requiredOnly, requiredChecks, newest, backlogStep, capped, readStatuses, retryDue, mayRerun, ORG_JOBS, cannotPass, needsFresh, freshStep, isFixPr, needsPushes, pushesPath, readReplaced, AGENT_AUTHOR, RETRY, RERUN, ORG_PREFIX, SINCE, BACKLOG, DEPENDABOT } from "../lib/merge-green.mjs";
 import { contributorVerdict, approvals, CONTRIBUTOR_EXCLUDED, CONTRIBUTORS_PER_RUN } from "../lib/merge-contributor.mjs";
+import { asks, HELD, isMajor, LABELS, sizeRuns } from "../lib/major.mjs";
 import { orgGh } from "../lib/org-pr.mjs";
 import { jobLog } from "../lib/nightly-coverage.mjs";
 import { chance } from "../ledger/chance.mjs";
@@ -121,6 +122,12 @@ async function pass() {
         v = capped(v, { bot: fix, repo, bumped: landed, max: MAX_BUMPS, what: "autofix merge" });
         // a job that waits on another has no check yet: the pull request looks green while its workflow still runs (gel#303)
         if (v.verdict === "merge" && readWorkflowRuns(api, repo, pr.headRefOid).some((r) => r.status !== "completed")) v = { verdict: "wait", why: "a workflow is still running" };
+      }
+      // a major change waits for the owner (docs/adr/0112). Read last, so only a pull request that would merge now costs these calls
+      if (asks(v, { pr, own: bot || fix || ORG_JOBS.includes(pr.headRefName) }) && sizeRuns(newest(runs)).some((r) => isMajor(api(`repos/${repo}/check-runs/${r.id}/annotations?per_page=100`)))) {
+        v = HELD;
+        // without the labels it still waits; they put it on the morning list and give the owner a way to say yes
+        if (apply) try { post(`repos/${repo}/issues/${url.split("/").pop()}/labels`, { labels: LABELS }); } catch (e) { console.log(`note  ${url} cannot be labelled: ${firstLine(e)}`); }
       }
       console.log(`${v.verdict.padEnd(5)} ${url} ${v.why}`);
       if (old && v.verdict !== "hold") backlog.set(url, repo);

@@ -9,6 +9,7 @@ import { pickLane, lanePlan } from "../lib/lane.mjs";
 import { matchAny } from "../lib/glob.mjs";
 import { walk, readText } from "../lib/fs.mjs";
 import { NS_BRANCH, ENDOWMENT_BRANCH, northStarArgs, endowmentArgs, branchResult, fetchBranch, newerResult, publish as publishNorthStar } from "../lib/north-star-branch.mjs";
+import { sizeNote } from "../lib/major.mjs";
 import { HOUSES } from "../lib/houses.mjs";
 import { freshFindings, newProblems } from "../lib/fresh.mjs";
 import { CARDS, GUARD_NAMES, WHOLE_TREE, cardOf, loadGuard } from "../lib/guards.mjs";
@@ -718,6 +719,7 @@ async function main() {
   console.log(md);
   if (process.env.GITHUB_STEP_SUMMARY) appendFileSync(process.env.GITHUB_STEP_SUMMARY, md + "\n");
   if (process.env.GITHUB_OUTPUT) appendFileSync(process.env.GITHUB_OUTPUT, `lane=${lane}\n`);
+  if (process.env.GITHUB_ACTIONS && size) console.log(sizeNote(size)); // first: GitHub keeps ten notes of a step
   if (process.env.GITHUB_ACTIONS) for (const r of results.filter((x) => !x.pass)) for (const f of collapse(r.findings).slice(0, 20)) console.log(`::${r.level === "block" ? "error" : "warning"} file=${f.file},line=${f.line || 1}::${r.guard}: ${f.message}`);
   process.exit(blocked.length ? 1 : 0);
 }
