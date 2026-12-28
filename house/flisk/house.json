@@ -4,7 +4,7 @@
   "block": ["legal-pages", "pinned-actions", "shared-ci", "site-chrome"],
   "new": [],
   "settings": {
-    "levels": "https://raw.githubusercontent.com/flisk-sh/gel/site-watch/site-health.json",
+    "stages": "https://raw.githubusercontent.com/flisk-sh/gel/site-watch/site-health.json",
     "own_hosts": ["flisk.si", "flisk.sh"],
     "worker_date_floor": "2026-11-01",
     "mcp_versions": ["2026-07-28", "2025-06-18", "2025-03-26", "2024-11-05"],

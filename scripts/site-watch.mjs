@@ -13,7 +13,7 @@ import { readFileSync, writeFileSync } from "node:fs";
 import { promisify } from "node:util";
 import { bestGaps, NOWHERE, PHONE, sideways } from "../lib/best-sites.mjs";
 import { openTab, withChrome } from "../lib/cdp.mjs";
-import { climb } from "../lib/ladder.mjs";
+import { climb } from "../lib/stages.mjs";
 import { CILYTICS, siteHealth } from "../lib/site-health.mjs";
 import { ghBin } from "../lib/org-pr.mjs";
 import { siteUrls } from "../lib/safe-deploy.mjs";
@@ -162,7 +162,7 @@ if (opt("health") && !unread) {
     const health = siteHealth({ visits: fronts, repoOf: (h) => owner.get(h), repos: repoList, before: was, at: new Date().toISOString(), config: (r) => configs.get(r) });
     writeFileSync(opt("health"), JSON.stringify(health, null, 1));
     const all = Object.values(health.sites);
-    for (const v of fronts.filter((f) => countedSites.has(new URL(f.url).host))) { // not in the file above: it is about the level, not about the page
+    for (const v of fronts.filter((f) => countedSites.has(new URL(f.url).host))) { // not in the file above: it is about the stage, not about the page
       const { host } = new URL(v.url);
       if (health.sites[host]) v.problems.push(...climb(host, health.sites[host]));
     }

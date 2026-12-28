@@ -2,7 +2,7 @@ import { test } from "node:test";
 import assert from "node:assert/strict";
 import { bestGaps } from "../lib/best-sites.mjs";
 import { lacks, siteHealth } from "../lib/site-health.mjs";
-import { UNFINISHED } from "../lib/ladder.mjs";
+import { UNFINISHED } from "../lib/stages.mjs";
 import { seoGaps } from "../lib/site-watch.mjs";
 
 const at = "2026-12-28T06:00:00Z", day = "2026-12-27T06:00:00Z";

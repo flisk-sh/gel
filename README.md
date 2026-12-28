@@ -141,7 +141,7 @@ The action and the reusable workflow take the same optional inputs, so you can s
 | --- | --- |
 | Flisk: delivery | `shared-ci` A flisk-sh deploy or release that skips the shared CI<br>`shared-files` A file shared between repos was pasted or edited by hand and drifted from its source<br>`mistake-kept` A fix that does not say what keeps its mistake away |
 | Flisk: site | `next-cta` No single, marked next action<br>`shared-legal-pages` A Flisk site with its own privacy, terms, about or contact page<br>`menu-rows` Side menus with a wrong or missing row, picture or page<br>`site-chrome` A Flisk page without the shared header<br>`privacy-page` A Worker with no privacy page, or a stale one |
-| Flisk: product | `status-declared` No declared status and owner, or an active repo gone quiet<br>`north-star` The one headline metric is missing, stale or not met<br>`product-brief` What, who, why, how, where, when: unanswered or without a number<br>`ice-score` An ICE table whose scores or math do not hold up<br>`endowment` A logged-out visitor gets nothing of their own, or it is gone on return<br>`chase-next` What a live product lacks for its next level |
+| Flisk: product | `status-declared` No declared status and owner, or an active repo gone quiet<br>`north-star` The one headline metric is missing, stale or not met<br>`product-brief` What, who, why, how, where, when: unanswered or without a number<br>`ice-score` An ICE table whose scores or math do not hold up<br>`endowment` A logged-out visitor gets nothing of their own, or it is gone on return<br>`chase-next` What a live product lacks for its next stage |
 
 </details>
 <!-- /gel:guards -->
