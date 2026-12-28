@@ -1,11 +1,12 @@
-# Red default branches (2026-12-28 04:27 UTC)
+# Red default branches (2026-12-28 04:41 UTC)
 
-65 fixed, 11 still red.
+66 fixed, 10 still red.
 
 ## Fixed
 
 | Repository | Was failing | Red since | Fixed | Pull request |
 |---|---|---|---|---|
+| flisk-sh/code | Live site https://getcode.flisk.si/: sends visitors to https://code.flisk.si with 302, a temporary redirect: answer 301 or 308 | 2026-12-27 15:33 | 2026-12-28 04:41 | https://github.com/flisk-sh/code/pull/705 |
 | flisk-sh/platform | publish | 2026-12-27 15:33 | 2026-12-28 03:25 | https://github.com/flisk-sh/platform/pull/121 |
 | flisk-sh/compose-index | deploy / Deploy | 2026-12-27 19:14 | 2026-12-27 23:22 | https://github.com/flisk-sh/compose-index/pull/2 |
 | flisk-sh/homebrew-tap | test (macos-latest) (cancelled) | 2026-12-27 15:33 | 2026-12-27 20:22 | https://github.com/flisk-sh/homebrew-tap/pull/49 |
@@ -78,12 +79,11 @@
 |---|---|---|
 | flisk-sh/gel | selftest | 2026-12-22 13:41 |
 | flisk-sh/flisk-service-definitions | SonarCloud Code Analysis | 2026-12-27 15:33 |
-| flisk-sh/code | Live site https://getcode.flisk.si/: sends visitors to https://code.flisk.si with 302, a temporary redirect: answer 301 or 308 | 2026-12-27 15:33 |
 | flisk-sh/cogito | Live site https://cogito.flisk.si/: the front page has no Flisk header: add the script https://flisk.si/assets/bar.js to it, or write gel:no-site-chrome and the reason in the page | 2026-12-27 22:26 |
 | flisk-sh/login | Trace group c334d0697ef37563: login /page error, 19 events, first 2026-12-26T18:47Z, last 2026-12-27T18:36Z, commit unknown. The error text is in flisk-sh/.github-private, branch trace-notes, trace-notes.json; do not copy it into a public place. | 2026-12-27 22:26 |
 | flisk-sh/search | Trace group 963028b531385557: search /mcp error, 3 events, first 2026-12-27T18:36Z, last 2026-12-27T23:29Z, commit unknown. The error text is in flisk-sh/.github-private, branch trace-notes, trace-notes.json; do not copy it into a public place. | 2026-12-27 22:26 |
 | flisk-sh/voto | Trace group 34ad42ad93db4e40: voto /page error, 2 events, first 2026-12-27T18:36Z, last 2026-12-27T18:36Z, commit unknown. The error text is in flisk-sh/.github-private, branch trace-notes, trace-notes.json; do not copy it into a public place. | 2026-12-27 22:26 |
 | flisk-sh/pages | Live site https://publish.flisk.si/: sends visitors to https://pages.flisk.si with 302, a temporary redirect: answer 301 or 308 | 2026-12-27 23:22 |
-| flisk-sh/partners | Live site https://partners.flisk.si/: needs a new sitemap.xml, and GEL cannot place it by rule (the wrangler file at the root serves partners.flisk.si, ads.flisk.si): serve /sitemap.xml with the pages that answer 200 and may be indexed, and name it in robots.txt, Live site https://ads.flisk.si/: sends visitors to https://partners.flisk.si with 302, a temporary redirect: answer 301 or 308 | 2026-12-27 23:22 |
+| flisk-sh/partners | Live site https://partners.flisk.si/: needs a new sitemap.xml, and GEL cannot place it by rule (the wrangler file at the root serves partners.flisk.si, ads.flisk.si): serve /sitemap.xml with the pages that answer 200 and may be indexed, and name it in robots.txt | 2026-12-27 23:22 |
 | flisk-sh/chat | Trace group f0b9f9545b4ad05b: chat /api/run unexpected, 1 events, first 2026-12-28T00:11Z, last 2026-12-28T00:11Z, commit 818109a. The error text is in flisk-sh/.github-private, branch trace-notes, trace-notes.json; do not copy it into a public place., Trace group 6c38d96dfec4e38a: chat /api/run unexpected, 1 events, first 2026-12-28T00:11Z, last 2026-12-28T00:11Z, commit 818109a. The error text is in flisk-sh/.github-private, branch trace-notes, trace-notes.json; do not copy it into a public place. | 2026-12-28 01:22 |
 | flisk-sh/flisk-example | 🧪 Flisk end-to-end smoke test | 2026-12-28 02:24 |
