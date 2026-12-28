@@ -1,33 +1,6 @@
 {
-  "at": "2026-12-28T19:02:10.195Z",
+  "at": "2026-12-28T21:56:33.886Z",
   "repos": [
-    {
-      "repo": "flisk-sh/flisk-tools",
-      "branch": "main",
-      "prs": [
-        {
-          "number": 195,
-          "title": "Add Health Vietnam listing",
-          "kind": "contributor",
-          "author": "pluginmd",
-          "branch": "feat/add-health-vietnam",
-          "base": "main",
-          "draft": false,
-          "labels": [],
-          "created": "2026-12-28",
-          "ageDays": 0,
-          "ageHours": 3,
-          "state": "blocked",
-          "failing": [],
-          "files": 1,
-          "additions": 29,
-          "deletions": 0,
-          "maintainerCanModify": true,
-          "major": false,
-          "asked": null
-        }
-      ]
-    },
     {
       "repo": "flisk-sh/flisk-cli",
       "branch": "main",
@@ -51,12 +24,69 @@
           ],
           "created": "2026-12-28",
           "ageDays": 0,
-          "ageHours": 4,
+          "ageHours": 6,
           "state": "blocked",
           "failing": [],
           "files": 7,
           "additions": 103,
           "deletions": 15,
+          "maintainerCanModify": true,
+          "major": false,
+          "asked": null
+        },
+        {
+          "number": 1489,
+          "title": "fix(create): report all failed service installs and retry paths",
+          "kind": "contributor",
+          "author": "CodedStars-hub",
+          "branch": "fix/create-multi-install-failures-1431",
+          "base": "main",
+          "draft": false,
+          "labels": [
+            "documentation",
+            "release-input",
+            "area: cli",
+            "area: tests",
+            "tech: typescript",
+            "tech: bun",
+            "tech: javascript",
+            "tech: vitest"
+          ],
+          "created": "2026-12-28",
+          "ageDays": 0,
+          "ageHours": 2,
+          "state": "blocked",
+          "failing": [],
+          "files": 11,
+          "additions": 310,
+          "deletions": 23,
+          "maintainerCanModify": true,
+          "major": false,
+          "asked": null
+        }
+      ]
+    },
+    {
+      "repo": "flisk-sh/flisk-tools",
+      "branch": "main",
+      "prs": [
+        {
+          "number": 195,
+          "title": "Add Health Vietnam listing",
+          "kind": "contributor",
+          "author": "pluginmd",
+          "branch": "feat/add-health-vietnam",
+          "base": "main",
+          "draft": false,
+          "labels": [],
+          "created": "2026-12-28",
+          "ageDays": 0,
+          "ageHours": 5,
+          "state": "blocked",
+          "failing": [],
+          "files": 1,
+          "additions": 29,
+          "deletions": 0,
           "maintainerCanModify": true,
           "major": false,
           "asked": null
@@ -78,7 +108,7 @@
           "labels": [],
           "created": "2026-12-28",
           "ageDays": 0,
-          "ageHours": 3,
+          "ageHours": 6,
           "state": "blocked",
           "failing": [],
           "files": 1,
@@ -105,7 +135,7 @@
           "labels": [],
           "created": "2026-12-28",
           "ageDays": 0,
-          "ageHours": 3,
+          "ageHours": 6,
           "state": "blocked",
           "failing": [
             "CI passed",
@@ -116,33 +146,6 @@
           "additions": 5,
           "deletions": 0,
           "maintainerCanModify": false,
-          "major": false,
-          "asked": null
-        }
-      ]
-    },
-    {
-      "repo": "flisk-sh/awesome-mcp-servers",
-      "branch": "main",
-      "prs": [
-        {
-          "number": 31,
-          "title": "Add Adspy",
-          "kind": "contributor",
-          "author": "gaultier-1337",
-          "branch": "add-adspy-20261228",
-          "base": "main",
-          "draft": false,
-          "labels": [],
-          "created": "2026-12-28",
-          "ageDays": 0,
-          "ageHours": 1,
-          "state": "unstable",
-          "failing": [],
-          "files": 1,
-          "additions": 9,
-          "deletions": 0,
-          "maintainerCanModify": true,
           "major": false,
           "asked": null
         }
