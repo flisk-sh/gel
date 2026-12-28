@@ -5,6 +5,8 @@ import { orgGh } from "../lib/org-pr.mjs";
 import { body, isEmpty, sections, TITLE } from "../lib/needs-you.mjs";
 import { retry } from "../lib/open-issues.mjs";
 import { raise, resolve } from "../lib/stuck.mjs";
+import { judgePulls, NOBODY } from "../lib/ethics-gate.mjs";
+import { isRules } from "../templates/shared/ethics/ethics.js";
 
 const g = orgGh(process.argv.slice(2).filter((a) => a !== "--apply"), () => Infinity);
 const { opt, org } = g;
@@ -34,8 +36,28 @@ const labelled = repos.flatMap((r) => all(r.nameWithOwner, r.issues));
 const issues = [...new Map([...labelled, ...own.map((n) => plain(home, n))].map((i) => [i.url, i])).values()];
 console.error(`${repos.length} repositories, ${prs.length} open pull requests, ${labelled.length} labelled issues, ${own.length} open issues in ${home}`);
 const s = sections({ prs, issues, home });
-const text = body(s, { at });
+// What the ethics gate would say about pull requests from outside (ADR 0119). A fault here must not cost the owner the morning list.
+const rest = (path) => JSON.parse(gh("api", path));
+const readRules = () => {
+  try { const r = JSON.parse(Buffer.from(rest(`repos/${org}/connectors/contents/ethics/rules.json`).content, "base64").toString()); if (isRules(r)) return r; } catch { /* below */ }
+  console.error("the trust list could not be read: nobody is trusted");
+  return NOBODY;
+};
+const judged = [];
+const outside = prs.filter((p) => p.fork && !p.draft);
+if (outside.length) {
+  const read = outside.flatMap((pr) => {
+    try {
+      const p = rest(`repos/${pr.repo}/pulls/${pr.number}`);
+      return [{ pr, repo: pr.repo, author: p.user?.login ?? "", title: p.title, body: p.body ?? "", files: rest(`repos/${pr.repo}/pulls/${pr.number}/files?per_page=100`), changed: p.changed_files }];
+    } catch { console.error(`${pr.url} could not be read, so it is not judged`); return []; }
+  });
+  judged.push(...judgePulls(read, readRules()));
+}
+const text = body(s, { at, judged });
 console.log(text);
+// the signs, for somebody at a terminal: the log of a public repository's workflow is public too
+if (process.argv.includes("--why") && !process.env.CI) for (const j of judged) console.log(`${j.answer.padEnd(8)} ${j.pr.url} ${j.why.join("; ")}`);
 if (process.argv.includes("--apply")) {
   const write = (a) => g.gh(...a);
   if (isEmpty(s)) console.log(resolve(write, home, TITLE, "Nothing waits for you.") ? "closed" : "nothing to write");
