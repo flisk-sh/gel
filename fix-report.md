@@ -1,35 +1,35 @@
 # What GEL's fixers did
 
-Pull requests of the last 30 days. Written 2026-12-28T08:54:06.829Z by `scripts/fix-report.mjs`.
+Pull requests of the last 30 days. Written 2026-12-28T14:37:55.362Z by `scripts/fix-report.mjs`.
 
-**583 of 602 fixes merged (97%), 16 closed without merging, 3 open, 1 reverted.**
+**591 of 607 fixes merged (97%), 16 closed without merging, 0 open, 1 reverted.**
 
-**556 of the 599 finished ones were right the first time (93%).** The others were closed, undone, or merged after a reviewer asked for a change, somebody else added a commit or GEL built them again.
+**564 of the 607 finished ones were right the first time (93%).** The others were closed, undone, or merged after a reviewer asked for a change, somebody else added a commit or GEL built them again.
 
 | Fixer | Findings left | In 7 days | Repos | Proposed | Merged | First try | Closed | Open | Reverted | Stuck |
 |---|---|---|---|---|---|---|---|---|---|---|
 | `directory-policy` | 1146 | - | 9 | 10 | 10 | 80% | 0 | 0 | 0 | 0 |
 | `docker-hardening` | 754 | - | 18 | 34 | 33 | 97% | 1 | 0 | 0 | 0 |
 | `package-metadata` | 424 | - | 56 | 42 | 42 | 100% | 0 | 0 | 0 | 0 |
-| `html-sanitization` | 178 | - | 34 | 29 | 28 | 86% | 1 | 0 | 1 | 0 |
-| `sonar-patterns` | 114 | - | 21 | 47 | 47 | 98% | 0 | 0 | 0 | 0 |
-| `curl-https-only` | 40 | - | 13 | 22 | 22 | 95% | 0 | 0 | 0 | 0 |
+| `html-sanitization` | 185 | - | 37 | 29 | 28 | 86% | 1 | 0 | 1 | 0 |
+| `sonar-patterns` | 116 | - | 21 | 47 | 47 | 98% | 0 | 0 | 0 | 0 |
+| `curl-https-only` | 41 | - | 14 | 22 | 22 | 95% | 0 | 0 | 0 | 0 |
 | `third-party-hosts` | 39 | - | 9 | 0 | 0 | - | 0 | 0 | 0 | 0 |
 | `frozen-install` | 18 | - | 7 | 7 | 4 | 43% | 3 | 0 | 0 | 0 |
+| `shared-files` | 13 | - | 9 | 0 | 0 | - | 0 | 0 | 0 | 0 |
 | `dependabot-config` | 10 | - | 3 | 69 | 69 | 100% | 0 | 0 | 0 | 0 |
-| `shared-files` | 10 | - | 8 | 0 | 0 | - | 0 | 0 | 0 | 0 |
 | `shell-install-scripts` | 7 | - | 1 | 21 | 21 | 100% | 0 | 0 | 0 | 0 |
-| `privacy-page` | 5 | - | 5 | 93 | 83 | 89% | 7 | 3 | 0 | 0 |
 | `file-url-path` | 2 | - | 2 | 14 | 13 | 64% | 1 | 0 | 0 | 0 |
 | `wrangler-observability` | 2 | - | 2 | 31 | 30 | 97% | 1 | 0 | 0 | 0 |
 | `install-ignore-scripts` | 1 | - | 1 | 40 | 39 | 90% | 1 | 0 | 0 | 0 |
-| `security-txt-expiry` | 1 | - | 1 | 1 | 1 | 100% | 0 | 0 | 0 | 0 |
+| `privacy-page` | 1 | - | 1 | 96 | 89 | 90% | 7 | 0 | 0 | 0 |
 | `crawl-loop` | 0 | - | 0 | 1 | 0 | 0% | 1 | 0 | 0 | 0 |
 | `crawl-trap` | 0 | - | 0 | 3 | 3 | 67% | 0 | 0 | 0 | 0 |
-| `mcp-server` | 0 | - | 0 | 23 | 23 | 91% | 0 | 0 | 0 | 0 |
+| `mcp-server` | 0 | - | 0 | 24 | 24 | 92% | 0 | 0 | 0 | 0 |
 | `path-outside` | 0 | - | 0 | 3 | 3 | 67% | 0 | 0 | 0 | 0 |
 | `pinned-actions` | 0 | - | 0 | 37 | 37 | 92% | 0 | 0 | 0 | 0 |
 | `redundant-npm-install` | 0 | - | 0 | 2 | 2 | 50% | 0 | 0 | 0 | 0 |
+| `security-txt-expiry` | 0 | - | 0 | 2 | 2 | 100% | 0 | 0 | 0 | 0 |
 | `stale-lockfile` | 0 | - | 0 | 1 | 1 | 100% | 0 | 0 | 0 | 0 |
 | `vite-client-types` | 0 | - | 0 | 4 | 4 | 100% | 0 | 0 | 0 | 0 |
 | `workflow-checkout-safety` | 0 | - | 0 | 1 | 1 | 0% | 0 | 0 | 0 | 0 |
