@@ -1,6 +1,6 @@
-# 0097. A level is earned, and a mistake seen twice becomes a rule
+# 0102. A level is earned, and a mistake seen twice becomes a rule
 
-Date: 2026-12-27. Status: proposed. Nothing here is built. Builds on [ADR 0082](0082-guards-are-split-into-core-and-house.md), [0085](0085-a-value-that-several-repositories-share-is-checked-against-one-list.md) and [0086](0086-a-new-check-reports-until-somebody-asks-for-more.md).
+Date: 2026-12-27. Status: accepted by the owner on 2026-12-28, with the recommended [choices](#choices). It was merged as 0097, a number another decision had already taken. Built: step 5, by [ADR 0103](0103-what-the-best-sites-have-goes-on-the-fix-list.md). Builds on [ADR 0082](0082-guards-are-split-into-core-and-house.md), [0085](0085-a-value-that-several-repositories-share-is-checked-against-one-list.md) and [0086](0086-a-new-check-reports-until-somebody-asks-for-more.md).
 
 ## In short
 
@@ -26,7 +26,7 @@ So "test it" is done. The test holds one case in one repository, and the kind of
 
 ### GEL already shows both ways it can go
 
-![Two mistakes: one became a rule, one only had a warning](0097-two-mistakes.svg)
+![Two mistakes: one became a rule, one only had a warning](0102-two-mistakes.svg)
 
 - [`unread-page`](../../guards/unread-page/check.json) came from one review comment. 17 hours later it had led to [chat#1221](https://github.com/flisk-sh/chat/pull/1221) and [flisk-cli#1412](https://github.com/flisk-sh/flisk-cli/pull/1412). Run on the code before those fixes it reports 1 and 3 places, and on the code after them none.
 - `js-regex-backtracking` has existed since 2026-12-19. On 2026-12-24 and 25 five pull requests in chat fixed slow texts by hand (#1176, #1177, #1178, #1179, #1182). In four of them the rule had findings that the fix removed. It only warned.
@@ -43,7 +43,7 @@ So "test it" is done. The test holds one case in one repository, and the kind of
 
 ### 1. Levels
 
-![The levels and what moves a product between them](0097-levels.svg)
+![The levels and what moves a product between them](0102-levels.svg)
 
 | Level | In plain words | GEL needs to see |
 | --- | --- | --- |
@@ -62,7 +62,7 @@ So "test it" is done. The test holds one case in one repository, and the kind of
 
 ### 2. The size of a change decides the gates
 
-![Patch, minor and major, and the gates of each](0097-gates.svg)
+![Patch, minor and major, and the gates of each](0102-gates.svg)
 
 | Size | GEL sees it by | Gates on top of "always" | Goes live |
 | --- | --- | --- | --- |
@@ -79,7 +79,7 @@ So "test it" is done. The test holds one case in one repository, and the kind of
 
 ### 3. A mistake seen twice becomes a rule
 
-![Before: a finding ends as one fix. After: it ends as a rule](0097-loop.svg)
+![Before: a finding ends as one fix. After: it ends as a rule](0102-loop.svg)
 
 A fix says in its pull request what keeps the mistake away:
 
@@ -112,7 +112,7 @@ Each product names one event in `docs/gel.json`: a page went live, a course was 
 
 ### 5. What GEL does alone
 
-![What exists and what is new](0097-parts.svg)
+![What exists and what is new](0102-parts.svg)
 
 | GEL does it alone | A model writes, GEL checks | The owner decides |
 | --- | --- | --- |

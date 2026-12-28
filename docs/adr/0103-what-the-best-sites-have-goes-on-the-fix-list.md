@@ -1,6 +1,6 @@
 # 0103. What the best sites have goes on the fix list
 
-Date: 2026-12-28. Status: accepted. The owner asked to find what the top products have and the others lack, and to have GEL add it by itself. Builds on [ADR 0026](0026-gel-opens-every-live-site-in-a-browser.md) and [ADR 0101](0101-what-a-search-engine-misses-goes-on-the-fix-list.md).
+Date: 2026-12-28. Status: accepted. The owner asked to find what the top products have and the others lack, and to have GEL add it by itself. Builds on [ADR 0026](0026-gel-opens-every-live-site-in-a-browser.md), [ADR 0102](0102-a-level-is-earned-and-a-mistake-seen-twice-becomes-a-rule.md) (its step 5) and [ADR 0101](0101-what-a-search-engine-misses-goes-on-the-fix-list.md).
 
 ## Context
 
@@ -27,6 +27,8 @@ The `Site watch` looks at three more things on the front page of each Flisk site
 
 What is missing is one "Live site" line a site, "for visitors, it lacks what our best sites have". The cloud fixer repairs it with a test. These lines share the place of the search tags, after what is broken, and a site with both gets both repaired at once.
 
+**The rule from now on, in the owner's words: promote things from gold to what is not gold.** When a product rises to the top, it is compared with the rest again. Each difference that passes the three questions above gets an ADR and a check here; the others go in the table below with the reason.
+
 They are not guards, so they use nothing of the limit of 100 checks ([ADR 0082](0082-guards-are-split-into-core-and-house.md)), and they cannot turn a pull request red.
 
 ## Not a check, and why
@@ -37,6 +39,10 @@ They are not guards, so they use nothing of the limit of 100 checks ([ADR 0082](
 | Number of pages | A rule would fill sites with pages nobody asked for |
 | Languages | Each one is a promise to keep up; the owner chooses |
 | Visits are counted | About 10 products load no counter. The [privacy page](https://flisk.si/privacy) says of some that they run no analytics, so a fixer may not add it: the owner decides |
+
+## First run
+
+On all live sites on 2026-12-28, report only: 24 of the front pages lack something. 17 have a wrong address with no way back, 5 answer 200 to one, 8 send almost no text (6 sites lack two of these), and none moves sideways on a phone. The three top products lack nothing.
 
 ## Consequences
 
