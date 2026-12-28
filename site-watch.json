@@ -1,13 +1,31 @@
 {
-  "at": "2026-12-28T07:21:36.710Z",
+  "at": "2026-12-28T10:55:13.513Z",
   "checked": 142,
   "repos": {
     "flisk-sh/gel": [
       "Live site https://gel.flisk.si/: for search engines, its front page lacks: a <title> that names Flisk. Add them to the HTML the server sends. Where one page serves several addresses, give each its own canonical link, never one fixed tag",
       "Live site https://gel.flisk.si/: for visitors, it lacks what our best sites have: a way back from a wrong address (https://gel.flisk.si/gel-no-such-page shows a bare message: answer 404 with a page that has the shared header and a link to the front page). Each repair brings its test"
     ],
+    "flisk-sh/studio": [
+      "Live site https://studio.flisk.si/: for search engines, its front page lacks: a <title> that names Flisk, og:image. Add them to the HTML the server sends. Where one page serves several addresses, give each its own canonical link, never one fixed tag",
+      "Live site https://studio.flisk.si/: for visitors, it lacks what our best sites have: a way back from a wrong address (https://studio.flisk.si/gel-no-such-page shows a bare message: answer 404 with a page that has the shared header and a link to the front page); text in the HTML the server sends (15 words, and at least 50 are needed: say what the site is for and link its main pages, so that who reads without scripts sees more than an empty page). Each repair brings its test"
+    ],
+    "flisk-sh/maps": [
+      "Live site https://maps.flisk.si/: for search engines, its front page lacks: og:image. Add them to the HTML the server sends. Where one page serves several addresses, give each its own canonical link, never one fixed tag",
+      "Live site https://maps.flisk.si/: for visitors, it lacks what our best sites have: a way back from a wrong address (https://maps.flisk.si/gel-no-such-page shows a bare message: answer 404 with a page that has the shared header and a link to the front page); text in the HTML the server sends (20 words, and at least 50 are needed: say what the site is for and link its main pages, so that who reads without scripts sees more than an empty page). Each repair brings its test"
+    ],
+    "flisk-sh/host": [
+      "Live site https://host.flisk.si/: for search engines, its front page lacks: a <title> that names Flisk. Add them to the HTML the server sends. Where one page serves several addresses, give each its own canonical link, never one fixed tag"
+    ],
+    "flisk-sh/games": [
+      "Live site https://games.flisk.si/: for search engines, its front page lacks: a <title> that names Flisk, og:image. Add them to the HTML the server sends. Where one page serves several addresses, give each its own canonical link, never one fixed tag",
+      "Live site https://games.flisk.si/: for visitors, it lacks what our best sites have: a \"not found\" page (https://games.flisk.si/gel-no-such-page answers 200: answer 404 there, and keep 200 for every real address, also the ones only the app's own router knows); text in the HTML the server sends (20 words, and at least 50 are needed: say what the site is for and link its main pages, so that who reads without scripts sees more than an empty page). Each repair brings its test"
+    ],
     "flisk-sh/gardener": [
       "Live site https://gardener.flisk.si/: for search engines, its front page lacks: a <title> that names Flisk. Add them to the HTML the server sends. Where one page serves several addresses, give each its own canonical link, never one fixed tag"
+    ],
+    "flisk-sh/founder": [
+      "Live site https://founder.flisk.si/: for search engines, its front page lacks: a <title> that names Flisk, og:image. Add them to the HTML the server sends. Where one page serves several addresses, give each its own canonical link, never one fixed tag"
     ],
     "flisk-sh/flisk-cli": [
       "Live site https://build.flisk.si/: for search engines, its front page lacks: og:image. Add them to the HTML the server sends. Where one page serves several addresses, give each its own canonical link, never one fixed tag",
@@ -15,95 +33,25 @@
       "Live site https://mcp.flisk.sh/: for search engines, its front page lacks: a canonical link to its own address, og:image. Add them to the HTML the server sends. Where one page serves several addresses, give each its own canonical link, never one fixed tag",
       "Live site https://mcp.flisk.sh/: for visitors, it lacks what our best sites have: a way back from a wrong address (https://mcp.flisk.sh/gel-no-such-page shows a bare message: answer 404 with a page that has the shared header and a link to the front page). Each repair brings its test"
     ],
-    "flisk-sh/fleet": [
-      "Live site https://fleet.flisk.si/: for search engines, its front page lacks: a <title> that names Flisk. Add them to the HTML the server sends. Where one page serves several addresses, give each its own canonical link, never one fixed tag"
-    ],
-    "flisk-sh/connectors": [
-      "Live site https://connectors.flisk.si/: for search engines, its front page lacks: og:image. Add them to the HTML the server sends. Where one page serves several addresses, give each its own canonical link, never one fixed tag",
-      "Live site https://connectors.flisk.si/: for visitors, it lacks what our best sites have: a way back from a wrong address (https://connectors.flisk.si/gel-no-such-page shows a bare message: answer 404 with a page that has the shared header and a link to the front page). Each repair brings its test"
-    ],
-    "flisk-sh/traces": [
-      "Live site https://traces.flisk.si/: for search engines, its front page lacks: a meta description, og:image. Add them to the HTML the server sends. Where one page serves several addresses, give each its own canonical link, never one fixed tag",
-      "Live site https://traces.flisk.si/: for visitors, it lacks what our best sites have: a way back from a wrong address (https://traces.flisk.si/gel-no-such-page shows a bare message: answer 404 with a page that has the shared header and a link to the front page). Each repair brings its test"
-    ],
-    "flisk-sh/pages": [
-      "Live site https://publish.flisk.si/: sends visitors to https://pages.flisk.si with 302, a temporary redirect: answer 301 or 308",
-      "Live site https://pages.flisk.si/: for search engines, its front page lacks: a <title> that names Flisk. Add them to the HTML the server sends. Where one page serves several addresses, give each its own canonical link, never one fixed tag"
-    ],
-    "flisk-sh/websites": [
-      "Live site https://websites.flisk.si/: for search engines, its front page lacks: a <title> that names Flisk, og:image. Add them to the HTML the server sends. Where one page serves several addresses, give each its own canonical link, never one fixed tag"
-    ],
-    "flisk-sh/games": [
-      "Live site https://games.flisk.si/: for search engines, its front page lacks: a <title> that names Flisk, og:image. Add them to the HTML the server sends. Where one page serves several addresses, give each its own canonical link, never one fixed tag",
-      "Live site https://games.flisk.si/: for visitors, it lacks what our best sites have: a \"not found\" page (https://games.flisk.si/gel-no-such-page answers 200: answer 404 there, and keep 200 for every real address, also the ones only the app's own router knows); text in the HTML the server sends (20 words, and at least 50 are needed: say what the site is for and link its main pages, so that who reads without scripts sees more than an empty page). Each repair brings its test"
-    ],
-    "flisk-sh/bot": [
-      "Live site https://bot.flisk.si/: for search engines, its front page lacks: og:image. Add them to the HTML the server sends. Where one page serves several addresses, give each its own canonical link, never one fixed tag",
-      "Live site https://bot.flisk.si/: for visitors, it lacks what our best sites have: a way back from a wrong address (https://bot.flisk.si/gel-no-such-page shows a bare message: answer 404 with a page that has the shared header and a link to the front page). Each repair brings its test"
-    ],
-    "flisk-sh/ranker": [
-      "Live site https://ranker.flisk.si/: for search engines, its front page lacks: a <title> that names Flisk. Add them to the HTML the server sends. Where one page serves several addresses, give each its own canonical link, never one fixed tag"
-    ],
-    "flisk-sh/chat": [
-      "Live site https://chat.flisk.si/: for visitors, it lacks what our best sites have: text in the HTML the server sends (13 words, and at least 50 are needed: say what the site is for and link its main pages, so that who reads without scripts sees more than an empty page). Each repair brings its test"
-    ],
-    "flisk-sh/ship": [
-      "Live site https://ship.flisk.si/: for search engines, its front page lacks: a <title> that names Flisk. Add them to the HTML the server sends. Where one page serves several addresses, give each its own canonical link, never one fixed tag",
-      "Live site https://ship.flisk.si/: for visitors, it lacks what our best sites have: text in the HTML the server sends (34 words, and at least 50 are needed: say what the site is for and link its main pages, so that who reads without scripts sees more than an empty page). Each repair brings its test"
-    ],
-    "flisk-sh/platform": [
-      "Live site https://platform.flisk.si/: for search engines, its front page lacks: a canonical link to its own address. Add them to the HTML the server sends. Where one page serves several addresses, give each its own canonical link, never one fixed tag",
-      "Live site https://platform.flisk.si/: for visitors, it lacks what our best sites have: a \"not found\" page (https://platform.flisk.si/gel-no-such-page answers 200: answer 404 there, and keep 200 for every real address, also the ones only the app's own router knows); text in the HTML the server sends (28 words, and at least 50 are needed: say what the site is for and link its main pages, so that who reads without scripts sees more than an empty page). Each repair brings its test"
-    ],
-    "flisk-sh/business": [
-      "Live site https://business.flisk.si/: for visitors, it lacks what our best sites have: a \"not found\" page (https://business.flisk.si/gel-no-such-page answers 200: answer 404 there, and keep 200 for every real address, also the ones only the app's own router knows); text in the HTML the server sends (31 words, and at least 50 are needed: say what the site is for and link its main pages, so that who reads without scripts sees more than an empty page). Each repair brings its test"
-    ],
-    "flisk-sh/partners": [
-      "Live site https://partners.flisk.si/: needs a new sitemap.xml, and GEL cannot place it by rule (the wrangler file at the root serves partners.flisk.si, ads.flisk.si): serve /sitemap.xml with the pages that answer 200 and may be indexed, and name it in robots.txt",
-      "Live site https://partners.flisk.si/: for search engines, its front page lacks: a canonical link to its own address, og:image. Add them to the HTML the server sends. Where one page serves several addresses, give each its own canonical link, never one fixed tag",
-      "Live site https://partners.flisk.si/: for visitors, it lacks what our best sites have: a \"not found\" page (https://partners.flisk.si/gel-no-such-page answers 200: answer 404 there, and keep 200 for every real address, also the ones only the app's own router knows). Each repair brings its test"
-    ],
     "flisk-sh/trends": [
       "Live site https://trends.flisk.si/: for search engines, its front page lacks: a canonical link to its own address, og:image. Add them to the HTML the server sends. Where one page serves several addresses, give each its own canonical link, never one fixed tag",
       "Live site https://trends.flisk.si/: for visitors, it lacks what our best sites have: a \"not found\" page (https://trends.flisk.si/gel-no-such-page answers 200: answer 404 there, and keep 200 for every real address, also the ones only the app's own router knows); text in the HTML the server sends (20 words, and at least 50 are needed: say what the site is for and link its main pages, so that who reads without scripts sees more than an empty page). Each repair brings its test"
     ],
-    "flisk-sh/founder": [
-      "Live site https://founder.flisk.si/: for search engines, its front page lacks: a <title> that names Flisk, og:image. Add them to the HTML the server sends. Where one page serves several addresses, give each its own canonical link, never one fixed tag"
+    "flisk-sh/run-my-agents": [
+      "Live site https://run-my-agents.flisk.si/: for search engines, its front page lacks: a <title> that names Flisk. Add them to the HTML the server sends. Where one page serves several addresses, give each its own canonical link, never one fixed tag"
     ],
-    "flisk-sh/host": [
-      "Live site https://host.flisk.si/: for search engines, its front page lacks: a <title> that names Flisk. Add them to the HTML the server sends. Where one page serves several addresses, give each its own canonical link, never one fixed tag"
+    "flisk-sh/analytics": [
+      "Live site https://analytics.flisk.si/: for its next stage, it does not say when somebody is finished (\"finished\" in docs/gel.json). Name what a visitor came for as docs/adr/0110 of flisk-sh/gel says: a button or link that is there already, or a page where the thing itself happens. Only when there is none, give the button a data-flisk-event name. A test checks that the name is on the page"
     ],
-    "flisk-sh/voto": [
-      "Live site https://voto.flisk.si/: for search engines, its front page lacks: a <title> that names Flisk, og:image. Add them to the HTML the server sends. Where one page serves several addresses, give each its own canonical link, never one fixed tag"
-    ],
-    "flisk-sh/cogito": [
-      "Live site https://cogito.flisk.si/: the front page has no Flisk header: add the script https://flisk.si/assets/bar.js to it, or write gel:no-site-chrome and the reason in the page"
-    ],
-    "flisk-sh/link-preview": [
-      "Live site https://link-preview.flisk.si/: for search engines, its front page lacks: a <title> that names Flisk. Add them to the HTML the server sends. Where one page serves several addresses, give each its own canonical link, never one fixed tag",
-      "Live site https://link-preview.flisk.si/: for visitors, it lacks what our best sites have: a way back from a wrong address (https://link-preview.flisk.si/gel-no-such-page shows a bare message: answer 404 with a page that has the shared header and a link to the front page). Each repair brings its test"
-    ],
-    "flisk-sh/translate": [
-      "Live site https://translate.flisk.si/: for search engines, its front page lacks: og:image. Add them to the HTML the server sends. Where one page serves several addresses, give each its own canonical link, never one fixed tag",
-      "Live site https://translate.flisk.si/: for visitors, it lacks what our best sites have: a way back from a wrong address (https://translate.flisk.si/gel-no-such-page shows a bare message: answer 404 with a page that has the shared header and a link to the front page). Each repair brings its test"
-    ],
-    "flisk-sh/brain": [
-      "Live site https://brain.flisk.si/: for search engines, its front page lacks: a <title> that names Flisk, og:image. Add them to the HTML the server sends. Where one page serves several addresses, give each its own canonical link, never one fixed tag",
-      "Live site https://brain.flisk.si/: for visitors, it lacks what our best sites have: a way back from a wrong address (https://brain.flisk.si/gel-no-such-page shows a bare message: answer 404 with a page that has the shared header and a link to the front page). Each repair brings its test"
-    ],
-    "flisk-sh/maps": [
-      "Live site https://maps.flisk.si/: for search engines, its front page lacks: og:image. Add them to the HTML the server sends. Where one page serves several addresses, give each its own canonical link, never one fixed tag",
-      "Live site https://maps.flisk.si/: for visitors, it lacks what our best sites have: a way back from a wrong address (https://maps.flisk.si/gel-no-such-page shows a bare message: answer 404 with a page that has the shared header and a link to the front page); text in the HTML the server sends (20 words, and at least 50 are needed: say what the site is for and link its main pages, so that who reads without scripts sees more than an empty page). Each repair brings its test"
+    "flisk-sh/pages": [
+      "Live site https://publish.flisk.si/: sends visitors to https://pages.flisk.si with 302, a temporary redirect: answer 301 or 308",
+      "Live site https://pages.flisk.si/: for search engines, its front page lacks: a <title> that names Flisk. Add them to the HTML the server sends. Where one page serves several addresses, give each its own canonical link, never one fixed tag"
     ],
     "flisk-sh/citable": [
       "Live site https://citable.flisk.si/: for search engines, its front page lacks: a <title> that names Flisk. Add them to the HTML the server sends. Where one page serves several addresses, give each its own canonical link, never one fixed tag"
     ],
     "flisk-sh/readme-score": [
       "Live site https://readme.flisk.si/: for search engines, its front page lacks: a <title> that names Flisk. Add them to the HTML the server sends. Where one page serves several addresses, give each its own canonical link, never one fixed tag"
-    ],
-    "flisk-sh/pin-check": [
-      "Live site https://pin-check.flisk.si/: for search engines, its front page lacks: a <title> that names Flisk, og:image. Add them to the HTML the server sends. Where one page serves several addresses, give each its own canonical link, never one fixed tag",
-      "Live site https://pin-check.flisk.si/: for visitors, it lacks what our best sites have: a way back from a wrong address (https://pin-check.flisk.si/gel-no-such-page shows a bare message: answer 404 with a page that has the shared header and a link to the front page). Each repair brings its test"
     ],
     "flisk-sh/eol-check": [
       "Live site https://eol-check.flisk.si/: for search engines, its front page lacks: a <title> that names Flisk, og:image. Add them to the HTML the server sends. Where one page serves several addresses, give each its own canonical link, never one fixed tag",
@@ -117,12 +65,60 @@
       "Live site https://mail-score.flisk.si/: for search engines, its front page lacks: a <title> that names Flisk. Add them to the HTML the server sends. Where one page serves several addresses, give each its own canonical link, never one fixed tag",
       "Live site https://mail-score.flisk.si/: for visitors, it lacks what our best sites have: a way back from a wrong address (https://mail-score.flisk.si/gel-no-such-page shows a bare message: answer 404 with a page that has the shared header and a link to the front page). Each repair brings its test"
     ],
-    "flisk-sh/run-my-agents": [
-      "Live site https://run-my-agents.flisk.si/: for search engines, its front page lacks: a <title> that names Flisk. Add them to the HTML the server sends. Where one page serves several addresses, give each its own canonical link, never one fixed tag"
+    "flisk-sh/fleet": [
+      "Live site https://fleet.flisk.si/: for search engines, its front page lacks: a <title> that names Flisk. Add them to the HTML the server sends. Where one page serves several addresses, give each its own canonical link, never one fixed tag"
     ],
-    "flisk-sh/studio": [
-      "Live site https://studio.flisk.si/: for search engines, its front page lacks: a <title> that names Flisk, og:image. Add them to the HTML the server sends. Where one page serves several addresses, give each its own canonical link, never one fixed tag",
-      "Live site https://studio.flisk.si/: for visitors, it lacks what our best sites have: a way back from a wrong address (https://studio.flisk.si/gel-no-such-page shows a bare message: answer 404 with a page that has the shared header and a link to the front page); text in the HTML the server sends (15 words, and at least 50 are needed: say what the site is for and link its main pages, so that who reads without scripts sees more than an empty page). Each repair brings its test"
+    "flisk-sh/connectors": [
+      "Live site https://connectors.flisk.si/: for search engines, its front page lacks: og:image. Add them to the HTML the server sends. Where one page serves several addresses, give each its own canonical link, never one fixed tag",
+      "Live site https://connectors.flisk.si/: for visitors, it lacks what our best sites have: a way back from a wrong address (https://connectors.flisk.si/gel-no-such-page shows a bare message: answer 404 with a page that has the shared header and a link to the front page). Each repair brings its test"
+    ],
+    "flisk-sh/link-preview": [
+      "Live site https://link-preview.flisk.si/: for search engines, its front page lacks: a <title> that names Flisk. Add them to the HTML the server sends. Where one page serves several addresses, give each its own canonical link, never one fixed tag",
+      "Live site https://link-preview.flisk.si/: for visitors, it lacks what our best sites have: a way back from a wrong address (https://link-preview.flisk.si/gel-no-such-page shows a bare message: answer 404 with a page that has the shared header and a link to the front page). Each repair brings its test"
+    ],
+    "flisk-sh/chat": [
+      "Live site https://chat.flisk.si/: for visitors, it lacks what our best sites have: text in the HTML the server sends (13 words, and at least 50 are needed: say what the site is for and link its main pages, so that who reads without scripts sees more than an empty page). Each repair brings its test"
+    ],
+    "flisk-sh/platform": [
+      "Live site https://platform.flisk.si/: for search engines, its front page lacks: a canonical link to its own address. Add them to the HTML the server sends. Where one page serves several addresses, give each its own canonical link, never one fixed tag",
+      "Live site https://platform.flisk.si/: for visitors, it lacks what our best sites have: a \"not found\" page (https://platform.flisk.si/gel-no-such-page answers 200: answer 404 there, and keep 200 for every real address, also the ones only the app's own router knows); text in the HTML the server sends (28 words, and at least 50 are needed: say what the site is for and link its main pages, so that who reads without scripts sees more than an empty page). Each repair brings its test",
+      "Live site https://platform.flisk.si/: for its next stage, it does not say when somebody is finished (\"finished\" in docs/gel.json). Name what a visitor came for as docs/adr/0110 of flisk-sh/gel says: a button or link that is there already, or a page where the thing itself happens. Only when there is none, give the button a data-flisk-event name. A test checks that the name is on the page"
+    ],
+    "flisk-sh/business": [
+      "Live site https://business.flisk.si/: for visitors, it lacks what our best sites have: a \"not found\" page (https://business.flisk.si/gel-no-such-page answers 200: answer 404 there, and keep 200 for every real address, also the ones only the app's own router knows); text in the HTML the server sends (31 words, and at least 50 are needed: say what the site is for and link its main pages, so that who reads without scripts sees more than an empty page). Each repair brings its test",
+      "Live site https://business.flisk.si/: for its next stage, it does not say when somebody is finished (\"finished\" in docs/gel.json). Name what a visitor came for as docs/adr/0110 of flisk-sh/gel says: a button or link that is there already, or a page where the thing itself happens. Only when there is none, give the button a data-flisk-event name. A test checks that the name is on the page"
+    ],
+    "flisk-sh/traces": [
+      "Live site https://traces.flisk.si/: for search engines, its front page lacks: a meta description, og:image. Add them to the HTML the server sends. Where one page serves several addresses, give each its own canonical link, never one fixed tag",
+      "Live site https://traces.flisk.si/: for visitors, it lacks what our best sites have: a way back from a wrong address (https://traces.flisk.si/gel-no-such-page shows a bare message: answer 404 with a page that has the shared header and a link to the front page). Each repair brings its test"
+    ],
+    "flisk-sh/websites": [
+      "Live site https://websites.flisk.si/: for search engines, its front page lacks: a <title> that names Flisk, og:image. Add them to the HTML the server sends. Where one page serves several addresses, give each its own canonical link, never one fixed tag"
+    ],
+    "flisk-sh/bot": [
+      "Live site https://bot.flisk.si/: for search engines, its front page lacks: og:image. Add them to the HTML the server sends. Where one page serves several addresses, give each its own canonical link, never one fixed tag",
+      "Live site https://bot.flisk.si/: for visitors, it lacks what our best sites have: a way back from a wrong address (https://bot.flisk.si/gel-no-such-page shows a bare message: answer 404 with a page that has the shared header and a link to the front page). Each repair brings its test"
+    ],
+    "flisk-sh/ship": [
+      "Live site https://ship.flisk.si/: for search engines, its front page lacks: a <title> that names Flisk. Add them to the HTML the server sends. Where one page serves several addresses, give each its own canonical link, never one fixed tag",
+      "Live site https://ship.flisk.si/: for visitors, it lacks what our best sites have: text in the HTML the server sends (34 words, and at least 50 are needed: say what the site is for and link its main pages, so that who reads without scripts sees more than an empty page). Each repair brings its test"
+    ],
+    "flisk-sh/voto": [
+      "Live site https://voto.flisk.si/: for search engines, its front page lacks: a <title> that names Flisk, og:image. Add them to the HTML the server sends. Where one page serves several addresses, give each its own canonical link, never one fixed tag"
+    ],
+    "flisk-sh/cogito": [
+      "Live site https://cogito.flisk.si/: the front page has no Flisk header: add the script https://flisk.si/assets/bar.js to it, or write gel:no-site-chrome and the reason in the page"
+    ],
+    "flisk-sh/translate": [
+      "Live site https://translate.flisk.si/: for search engines, its front page lacks: og:image. Add them to the HTML the server sends. Where one page serves several addresses, give each its own canonical link, never one fixed tag",
+      "Live site https://translate.flisk.si/: for visitors, it lacks what our best sites have: a way back from a wrong address (https://translate.flisk.si/gel-no-such-page shows a bare message: answer 404 with a page that has the shared header and a link to the front page). Each repair brings its test"
+    ],
+    "flisk-sh/brain": [
+      "Live site https://brain.flisk.si/: for search engines, its front page lacks: a <title> that names Flisk, og:image. Add them to the HTML the server sends. Where one page serves several addresses, give each its own canonical link, never one fixed tag",
+      "Live site https://brain.flisk.si/: for visitors, it lacks what our best sites have: a way back from a wrong address (https://brain.flisk.si/gel-no-such-page shows a bare message: answer 404 with a page that has the shared header and a link to the front page). Each repair brings its test"
+    ],
+    "flisk-sh/awesome-mcp-servers": [
+      "Live site https://mcps.flisk.si/: for its next stage, it does not say when somebody is finished (\"finished\" in docs/gel.json). Name what a visitor came for as docs/adr/0110 of flisk-sh/gel says: a button or link that is there already, or a page where the thing itself happens. Only when there is none, give the button a data-flisk-event name. A test checks that the name is on the page"
     ],
     "flisk-sh/readme-diagram": [
       "Live site https://diagram.flisk.si/: for search engines, its front page lacks: a <title> that names Flisk. Add them to the HTML the server sends. Where one page serves several addresses, give each its own canonical link, never one fixed tag",
