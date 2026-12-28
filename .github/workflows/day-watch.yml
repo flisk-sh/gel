@@ -1,0 +1,87 @@
+# Runs the tests of every public flisk-sh repository as if it were 3 and 45 days later (scripts/day-watch.mjs), and publishes the tests
+# that fail only then as day-watch.json on the `day-watch` branch. The hourly "Red default branches" job adds them to its list, so the cloud
+# fixers repair a test before its day comes. Reasons in docs/adr/0113.
+# The look job runs the repositories' own code and has no token for it. The publish job has the token and runs only GEL's code.
+# Kill switch: set the repository variable GEL_PAUSE to 1.
+name: Day watch
+on:
+  schedule:
+    - cron: "20 3 * * *"
+  pull_request: # a change to the watch proves itself, and publishes nothing
+    paths: [.github/workflows/day-watch.yml, scripts/day-watch.mjs, lib/day-watch.mjs, lib/day-watch-clock.mjs]
+  workflow_dispatch:
+    inputs:
+      dry_run:
+        description: Report only, publish nothing
+        type: boolean
+        default: false
+permissions:
+  contents: read
+concurrency:
+  group: day-watch-${{ github.ref }}
+  cancel-in-progress: ${{ github.event_name == 'pull_request' }}
+jobs:
+  look:
+    if: vars.GEL_PAUSE != '1'
+    runs-on: ubuntu-latest
+    timeout-minutes: 40
+    permissions:
+      contents: read
+    strategy:
+      fail-fast: false
+      matrix:
+        shard: [1, 2, 3, 4, 5, 6]
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: oven-sh/setup-bun@0c5077e51419868618aeaa5fe8019c62421857d6 # v2.2.0
+      - name: List the public repositories
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: node scripts/day-watch.mjs list > repos.txt
+      - name: Run their tests on other days
+        env:
+          SHARD: ${{ matrix.shard }}/6
+        run: |
+          mkdir -p result
+          node scripts/day-watch.mjs look --repos repos.txt --shard "$SHARD" --out "result/${SHARD%/*}.json"
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: day-watch-${{ matrix.shard }}
+          path: result
+          if-no-files-found: error
+          retention-days: 3
+  publish:
+    needs: look
+    if: ${{ !cancelled() && vars.GEL_PAUSE != '1' }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    permissions:
+      contents: write # the day-watch branch
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8
+        with:
+          pattern: day-watch-*
+          path: ${{ runner.temp }}/days
+          merge-multiple: true
+      - name: Put the results together
+        run: |
+          node scripts/day-watch.mjs join "$RUNNER_TEMP/days" > day-watch.json
+          { echo '```json'; cat day-watch.json; echo '```'; } >> "$GITHUB_STEP_SUMMARY"
+          cat day-watch.json
+      - name: Publish on the day-watch branch
+        if: ${{ github.event_name != 'pull_request' && !inputs.dry_run }}
+        env:
+          GH_TOKEN: ${{ github.token }}
+          REPO: ${{ github.repository }}
+        run: |
+          set -euo pipefail
+          if ! gh api "repos/$REPO/git/ref/heads/day-watch" >/dev/null 2>&1; then
+            gh api "repos/$REPO/git/refs" -f ref=refs/heads/day-watch -f sha="$GITHUB_SHA" >/dev/null
+          fi
+          cur=$(gh api "repos/$REPO/contents?ref=day-watch" --jq '.[] | select(.name == "day-watch.json") | .sha')
+          gh api -X PUT "repos/$REPO/contents/day-watch.json" -f message="chore: tests on other days" -f content="$(base64 -w0 day-watch.json)" -f branch=day-watch ${cur:+-f sha="$cur"} >/dev/null
