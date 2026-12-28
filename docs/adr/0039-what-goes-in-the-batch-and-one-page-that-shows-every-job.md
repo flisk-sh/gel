@@ -35,6 +35,7 @@ what the product does:
 | `sync-retry` | three tries in `scripts/sync-service-jwt.mjs` where a workflow runs it with `--check`, so one 503 from GitHub no longer turns a pull request red (added 2026-12-26) |
 | `portal-kit` | the shared folder `kit/` of flisk-sh/portal-template in every portal (added 2026-12-27, [ADR 8 there](https://github.com/flisk-sh/portal-template/blob/main/docs/adr/0008-gel-brings-the-kit-to-every-portal.md)) |
 | `menu` | the rows of the side menu that have one right answer, with their test, in the first two sites (added 2026-12-27, [ADR 0100](0100-a-menu-row-is-repaired-only-where-one-answer-is-right.md)) |
+| `game-list` | the list of games in the README of flisk-sh/awesome-browser-games, from its catalog (added 2026-12-28, [ADR 3 there](https://github.com/flisk-sh/awesome-browser-games/blob/main/docs/adr/0003-the-readme-is-an-awesome-list-written-from-the-catalog.md)) |
 
 A change **gets a pull request of its own** when it can fail for a reason of that repository, or a person has to read it:
 
