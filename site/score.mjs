@@ -38,7 +38,7 @@ export function scorePage(report) {
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>GEL's fix score</title>
+<title>Flisk GEL: how often a fix is right</title>
 <meta name="description" content="${right} of ${done} finished GEL fixes were right the first time. Every rule is listed, weakest first.">
 <link rel="canonical" href="https://gel.flisk.si/score/">
 <meta property="og:type" content="website">
