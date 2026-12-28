@@ -12,7 +12,9 @@ import { counted } from "../lib/red-defaults.mjs";
 const script = fileURLToPath(new URL("../scripts/day-watch.mjs", import.meta.url));
 const pkg = (t) => ({ scripts: { test: t } });
 
-test("a test that depends on the day is found, and one with a day of its own is not", () => {
+// The watch runs on Ubuntu only (.github/workflows/day-watch.yml) and looks for git where Linux and macOS keep it. The other tests here run everywhere.
+const unixOnly = process.platform === "win32" && "the day watch runs on Linux and macOS only";
+test("a test that depends on the day is found, and one with a day of its own is not", { skip: unixOnly }, () => {
   const dir = mkdtempSync(path(tmpdir(), "day-watch-test-"));
   const git = (...a) => execFileSync("git", ["-C", path(dir, "shop"), "-c", "user.name=t", "-c", "user.email=t@example.com", "-c", "commit.gpgsign=false", ...a]);
   try {

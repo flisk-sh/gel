@@ -1,5 +1,6 @@
 #!/usr/bin/env node
 // Runs the tests of the public repositories of flisk-sh as if it were a later day (docs/adr/0113). Rules in lib/day-watch.mjs.
+// Runs on Linux and macOS; the nightly run is on Ubuntu.
 //   list                                   the repositories to look at, one name on a line. Needs GH_TOKEN
 //   look --repos <file> --shard 1/4 --out <file>   runs their code, so it gets no token: { "<name>": [{ days, name }] }
 //   join <directory>                       the results of all shards as one list for scripts/red-defaults.mjs
@@ -15,6 +16,7 @@ const [what, ...argv] = process.argv.slice(2);
 const opt = (k) => { const i = argv.indexOf(`--${k}`); return i >= 0 ? argv[i + 1] : undefined; };
 const ORG = opt("org") ?? "flisk-sh";
 const GIT = ["/usr/bin/git", "/usr/local/bin/git", "/opt/homebrew/bin/git"].find((p) => existsSync(p));
+if (what === "look" && !GIT) { console.error("look runs on Linux and macOS, and found no git there"); process.exit(1); }
 const RUN_MS = 120_000, REPO_MS = 8 * 60_000;
 const CLOCK = fileURLToPath(new URL("../lib/day-watch-clock.mjs", import.meta.url));
 

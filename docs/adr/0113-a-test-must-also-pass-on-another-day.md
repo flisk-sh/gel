@@ -43,3 +43,4 @@ pull request can see it, because on that day the test is right.
   day of its own, is right for it as well.
 - **A program that a test starts, and the dates of files, move along with the clock.** They did not in the first look at all 93 repositories: three of its five findings were tests that saw two days at once, and no fault of the product.
 - Private repositories are not looked at.
+- `scripts/day-watch.mjs look` runs on Linux and macOS, not on Windows. Its integration test is left out there; the rules in `lib/day-watch.mjs` are tested everywhere.
