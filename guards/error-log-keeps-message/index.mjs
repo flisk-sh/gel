@@ -8,7 +8,7 @@ export const name = "error-log-keeps-message";
 
 const WORKER = ["wrangler.toml", "wrangler.json", "wrangler.jsonc"];
 const SOURCE = /\.([cm]?[jt]s|jsx|tsx)$/;
-const NOT_SERVER = /(^|\/)(tests?|__tests__|fixtures?|e2e|bench|evals?|scripts?|bin|public|site|node_modules|vendor|dist|build)\/|\.(test|spec)\.[a-z]+$/;
+const NOT_SERVER = /(?:(^|\/)(tests?|__tests__|fixtures?|e2e|bench|evals?|scripts?|bin|public|site|node_modules|vendor|dist|build)\/)|(?:\.(test|spec)\.[a-z]+$)/;
 // A label in quotes (no ${} in it, so it holds nothing of the error), then only the caught error.
 const BARE = /\bconsole\.error\(\s*(?:'[^']*'|"[^"]*"|`[^`$]*`)\s*,\s*(?:e|err|error|ex|cause)\s*\)/;
 
