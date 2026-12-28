@@ -1,5 +1,5 @@
 {
-  "at": "2026-12-28T10:07:19.212Z",
+  "at": "2026-12-28T11:45:35.621Z",
   "repos": [
     {
       "repo": "flisk-sh/chat",
@@ -3345,6 +3345,23 @@
           "priority": 5,
           "author": "nikb12e",
           "created": "2026-12-24"
+        }
+      ]
+    },
+    {
+      "repo": "flisk-sh/awesome-mcp-servers",
+      "branch": "main",
+      "open": 1,
+      "taken": 0,
+      "hunts": [],
+      "queue": [
+        {
+          "number": 23,
+          "title": "Add AI Christmas (aichristmas.io) — family/pet Christmas portraits from separate photos",
+          "labels": [],
+          "priority": 5,
+          "author": "officalbali",
+          "created": "2026-12-28"
         }
       ]
     }
