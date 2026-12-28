@@ -107,3 +107,10 @@ test("outside a house only objective problems run, and naming a check or writing
   assert.ok(!on({ mode: "block" }).includes("repo-health"), "block mode alone chooses nothing more");
   assert.throws(() => loadConfig(repo({ preset: "most" }), THEIRS), /"preset" must be/);
 });
+
+test("a check an input chose, on or off, is no longer counted as one nobody chose", () => {
+  const cfg = loadConfig(repo(), { ...THEIRS, GEL_BLOCK: "repo-health", GEL_OFF: "dead-links" });
+  assert.equal(cfg.guards["repo-health"], "block");
+  assert.ok(!cfg.unchosen.includes("repo-health") && !cfg.unchosen.includes("dead-links"));
+  assert.ok(cfg.unchosen.includes("pinned-actions"));
+});
