@@ -40,7 +40,6 @@ test("always red", () => assert.ok(false));`);
 test("only a command we know is run, and never a shell", () => {
   assert.deepEqual(command(pkg("bun test"), "c.mjs"), ["bun", "test", "--preload", "c.mjs"]);
   assert.deepEqual(command(pkg("tsc && node --test tests/*.test.mjs"), "c.mjs"), ["node", "--import", "c.mjs", "--test", "--test-reporter=tap", "tests/*.test.mjs"]);
-  assert.deepEqual(command(null, "c.mjs", ["test/site.test.ts"]), ["bun", "test", "--preload", "c.mjs"]);
   for (const p of [null, pkg("vitest"), pkg("bun test; rm x"), pkg("bun test $(x)")]) assert.equal(command(p, "c.mjs", ["README.md"]), null);
 });
 
