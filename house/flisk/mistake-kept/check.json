@@ -1,0 +1,17 @@
+{
+  "name": "mistake-kept",
+  "set": "flisk",
+  "guard": "flisk-delivery",
+  "what": "A fix that does not say what keeps its mistake away",
+  "rule": "a pull request is a fix (a commit subject starts with `fix` or `hotfix`) and changes product code, and its description lacks a line `Mistake: <kind-with-dashes>` or a line `Keeps: <step>`. The steps, from weak to strong: `test`, `test of its kind`, `rule <GEL check>`, `fixer <name>`, `shared <file>`. A draft and GEL's own branches pass ([ADR 0105](adr/0105-a-fix-says-what-keeps-its-mistake-away.md))",
+  "kinds": [
+    "pull-request"
+  ],
+  "level": "report",
+  "because": {
+    "seen": [
+      "https://github.com/flisk-sh/chat/pull/1221",
+      "https://github.com/flisk-sh/flisk-cli/pull/1412"
+    ]
+  }
+}

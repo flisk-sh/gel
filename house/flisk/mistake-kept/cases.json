@@ -1,0 +1,10 @@
+[
+ { "name": "a fix that says nothing", "label": "bad", "ctx": { "claim": "fix(list): show all projects\n\nThe list stopped at 100.", "subjects": ["fix(list): show all projects"] }, "base": { "src/list.js": "a\n" }, "files": { "src/list.js": "b\n" } },
+ { "name": "a rule without its name", "label": "bad", "ctx": { "claim": "fix: list\n\nMistake: list-read-one-page\nKeeps: rule", "subjects": ["fix: list"] }, "base": { "src/list.js": "a\n" }, "files": { "src/list.js": "b\n" } },
+ { "name": "a kind that is a sentence", "label": "bad", "ctx": { "claim": "fix: list\n\nMistake: the list was wrong\nKeeps: test", "subjects": ["fix: list"] }, "base": { "src/list.js": "a\n" }, "files": { "src/list.js": "b\n" } },
+ { "name": "both lines", "label": "good", "ctx": { "claim": "fix: list\n\nMistake: list-read-one-page\nKeeps: rule unread-page", "subjects": ["fix: list"] }, "base": { "src/list.js": "a\n" }, "files": { "src/list.js": "b\n" } },
+ { "name": "both lines in bold and code", "label": "good", "ctx": { "claim": "fix: list\n\n**Mistake:** `list-read-one-page`\n**Keeps:** test of its kind", "subjects": ["fix: list"] }, "base": { "src/list.js": "a\n" }, "files": { "src/list.js": "b\n" } },
+ { "name": "a feature", "label": "good", "ctx": { "claim": "feat: export", "subjects": ["feat: export"] }, "base": { "src/list.js": "a\n" }, "files": { "src/list.js": "b\n" } },
+ { "name": "a fix of a document", "label": "good", "ctx": { "claim": "fix: typo", "subjects": ["fix: typo"] }, "base": { "README.md": "a\n" }, "files": { "README.md": "b\n" } },
+ { "name": "a draft", "label": "good", "ctx": { "claim": "fix: list", "draft": true, "subjects": ["fix: list"] }, "base": { "src/list.js": "a\n" }, "files": { "src/list.js": "b\n" } }
+]

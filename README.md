@@ -135,11 +135,11 @@ The action and the reusable workflow take the same optional inputs, so you can s
 | Agents | `gitattributes-eol` Line-ending rules that break the plugin directory<br>`agent-readiness` llms.txt promises an MCP server the site does not describe<br>`agent-surface` The JSON-LD, llms.txt or trust pages an agent reads are missing or hollow<br>`mcp-server` MCP servers that directories cannot verify<br>`directory-policy` Plugin text the Claude plugin directory would hold back<br>`mcp-address` MCP servers published under a retired or second address<br>`mcp-versions` MCP servers that offer the wrong protocol versions |
 | AI | `model-deprecation` A hardcoded model id a provider is retiring<br>`llm-surface` Every prompt and outside text that reaches a model, tracked |
 
-<details><summary>House: Flisk: 3 guards with 12 checks, only for Flisk's own repositories</summary>
+<details><summary>House: Flisk: 3 guards with 13 checks, only for Flisk's own repositories</summary>
 
 | Guard | Finds |
 | --- | --- |
-| Flisk: delivery | `shared-ci` A flisk-sh deploy or release that skips the shared CI<br>`shared-files` A file shared between repos was pasted or edited by hand and drifted from its source |
+| Flisk: delivery | `shared-ci` A flisk-sh deploy or release that skips the shared CI<br>`shared-files` A file shared between repos was pasted or edited by hand and drifted from its source<br>`mistake-kept` A fix that does not say what keeps its mistake away |
 | Flisk: site | `next-cta` No single, marked next action<br>`shared-legal-pages` A Flisk site with its own privacy, terms, about or contact page<br>`menu-rows` Side menus with a wrong or missing row, picture or page<br>`site-chrome` A Flisk page without the shared header<br>`privacy-page` A Worker with no privacy page, or a stale one |
 | Flisk: product | `status-declared` No declared status and owner, or an active repo gone quiet<br>`north-star` The one headline metric is missing, stale or not met<br>`product-brief` What, who, why, how, where, when: unanswered or without a number<br>`ice-score` An ICE table whose scores or math do not hold up<br>`endowment` A logged-out visitor gets nothing of their own, or it is gone on return |
 
