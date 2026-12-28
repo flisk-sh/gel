@@ -26,7 +26,7 @@ pull request can see it, because on that day the test is right.
 - **Reported is what fails later and not today**, and only if it does so twice. What is red today has a check of its own.
 - **The result goes on the fix list**, as Site watch's and Menu watch's do, so the cloud fixer opens the pull request. It does not make a repository red, and it takes no level away.
 - **The code of the repositories runs in a job without a token that can write.** Another job reads its result, checks each line again and publishes it.
-- **It blocks nothing.** Tests run with `bun test` or `node --test`; any other command is left out, and the log says so.
+- **It blocks nothing.** Tests run with `bun test` or `node --test`, as the repository's script says or, without one, as its test files import. Any other runner is left out, and the log says so.
 
 ## Alternatives
 
@@ -41,6 +41,6 @@ pull request can see it, because on that day the test is right.
 - Every public test suite runs at least three times a night, on GitHub's free minutes for public repositories.
 - What does not ask `Date`, such as SQLite's own `date('now')`, still sees today. A test that mixes the two can fail here and never in life. The repair, a
   day of its own, is right for it as well.
-- **A program that a test starts, and the dates of files, move along with the clock.** They did not in the first look at all 93 repositories: three of its five findings were tests that saw two days at once, and no fault of the product.
+- **A program that a test starts, and the dates of files, move along with the clock.** They did not in the first look: three of its five findings were tests that saw two days at once, and no fault of the product.
 - Private repositories are not looked at.
 - `scripts/day-watch.mjs look` runs on Linux and macOS, not on Windows. Its integration test is left out there; the rules in `lib/day-watch.mjs` are tested everywhere.
