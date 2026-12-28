@@ -1,12 +1,12 @@
 {
-  "at": "2026-12-28T12:36:13.637Z",
+  "at": "2026-12-28T13:29:38.954Z",
   "red": [
     {
-      "repo": "flisk-sh/fliskos",
+      "repo": "flisk-sh/cogito",
       "branch": "main",
       "private": false,
       "failing": [
-        "Mac app (cancelled)"
+        "Live site https://cogito.flisk.si/: the front page has no Flisk header: add the script https://flisk.si/assets/bar.js to it, or write gel:no-site-chrome and the reason in the page"
       ]
     },
     {
@@ -18,11 +18,13 @@
       ]
     },
     {
-      "repo": "flisk-sh/ranker",
+      "repo": "flisk-sh/bot",
       "branch": "main",
       "private": false,
       "failing": [
-        "Trace group abc3df1e50b1a683: ranker /api/submit error, 1 events, first 2026-12-28T00:58Z, last 2026-12-28T00:58Z, commit unknown. The error text is in flisk-sh/.github-private, branch trace-notes, trace-notes.json; do not copy it into a public place. Our own code threw it."
+        "Live site https://bot.flisk.si/: for search engines, its front page lacks: og:image. Add them to the HTML the server sends. Where one page serves several addresses, give each its own canonical link, never one fixed tag",
+        "Live site https://bot.flisk.si/: for visitors, it lacks what our best sites have: a way back from a wrong address (https://bot.flisk.si/gel-no-such-page shows a bare message: answer 404 with a page that has the shared header and a link to the front page). Each repair brings its test",
+        "Trace group fbf7bb6a4e2ca5cf: bot /agent-mail error, 5 events, first 2026-12-26T12:31Z, last 2026-12-28T10:22Z, commit unknown. The error text is in flisk-sh/.github-private, branch trace-notes, trace-notes.json; do not copy it into a public place."
       ]
     },
     {
@@ -35,48 +37,12 @@
       ]
     },
     {
-      "repo": "flisk-sh/bot",
-      "branch": "main",
-      "private": false,
-      "failing": [
-        "Live site https://bot.flisk.si/: for search engines, its front page lacks: og:image. Add them to the HTML the server sends. Where one page serves several addresses, give each its own canonical link, never one fixed tag",
-        "Live site https://bot.flisk.si/: for visitors, it lacks what our best sites have: a way back from a wrong address (https://bot.flisk.si/gel-no-such-page shows a bare message: answer 404 with a page that has the shared header and a link to the front page). Each repair brings its test",
-        "Trace group 1e39d87b0e765527: bot /api/send error, 1 events, first 2026-12-28T00:58Z, last 2026-12-28T00:58Z, commit unknown. The error text is in flisk-sh/.github-private, branch trace-notes, trace-notes.json; do not copy it into a public place.",
-        "Trace group 5e7301b70f06e1cd: bot /page error, 1 events, first 2026-12-28T00:58Z, last 2026-12-28T00:58Z, commit unknown. The error text is in flisk-sh/.github-private, branch trace-notes, trace-notes.json; do not copy it into a public place."
-      ]
-    },
-    {
       "repo": "flisk-sh/search",
       "branch": "main",
       "private": false,
       "failing": [
-        "Trace group 963028b531385557: search /mcp error, 4 events, first 2026-12-27T18:36Z, last 2026-12-28T00:58Z, commit unknown. The error text is in flisk-sh/.github-private, branch trace-notes, trace-notes.json; do not copy it into a public place."
-      ]
-    },
-    {
-      "repo": "flisk-sh/voto",
-      "branch": "main",
-      "private": false,
-      "failing": [
-        "Live site https://voto.flisk.si/: for search engines, its front page lacks: a <title> that names Flisk, og:image. Add them to the HTML the server sends. Where one page serves several addresses, give each its own canonical link, never one fixed tag",
-        "Trace group 34ad42ad93db4e40: voto /page error, 2 events, first 2026-12-27T18:36Z, last 2026-12-27T18:36Z, commit unknown. The error text is in flisk-sh/.github-private, branch trace-notes, trace-notes.json; do not copy it into a public place."
-      ]
-    },
-    {
-      "repo": "flisk-sh/jobs",
-      "branch": "main",
-      "private": false,
-      "failing": [
-        "Trace group abbbe44b042cc710: jobs /mcp error, 1 events, first 2026-12-28T04:25Z, last 2026-12-28T04:25Z, commit unknown. The error text is in flisk-sh/.github-private, branch trace-notes, trace-notes.json; do not copy it into a public place.",
-        "Trace group 615f86e97fd00aab: jobs /mcp error, 1 events, first 2026-12-28T00:58Z, last 2026-12-28T00:58Z, commit unknown. The error text is in flisk-sh/.github-private, branch trace-notes, trace-notes.json; do not copy it into a public place."
-      ]
-    },
-    {
-      "repo": "flisk-sh/login",
-      "branch": "main",
-      "private": false,
-      "failing": [
-        "Trace group c334d0697ef37563: login /page error, 19 events, first 2026-12-26T18:47Z, last 2026-12-27T18:36Z, commit unknown. The error text is in flisk-sh/.github-private, branch trace-notes, trace-notes.json; do not copy it into a public place."
+        "Trace group 963028b531385557: search /mcp error, 120 events, first 2026-12-27T18:36Z, last 2026-12-28T10:19Z, commit unknown. The error text is in flisk-sh/.github-private, branch trace-notes, trace-notes.json; do not copy it into a public place.",
+        "Trace group 722261f878c8f693: search /api/search error, 1 events, first 2026-12-28T11:45Z, last 2026-12-28T11:45Z, commit unknown. The error text is in flisk-sh/.github-private, branch trace-notes, trace-notes.json; do not copy it into a public place."
       ]
     }
   ],
@@ -105,14 +71,6 @@
       "failing": [
         "Live sites with the menu of assets/side.js, all 3 of them, side menu: \"API keys\" is lit, and another page is open (wide, empty and 1 more)",
         "Live sites with the menu of assets/side.js, all 3 of them, side menu: there is no side menu (phone, empty)"
-      ]
-    },
-    {
-      "repo": "flisk-sh/cogito",
-      "branch": "main",
-      "private": false,
-      "failing": [
-        "Live site https://cogito.flisk.si/: the front page has no Flisk header: add the script https://flisk.si/assets/bar.js to it, or write gel:no-site-chrome and the reason in the page"
       ]
     },
     {
@@ -322,15 +280,6 @@
       ]
     },
     {
-      "repo": "flisk-sh/games",
-      "branch": "main",
-      "private": false,
-      "failing": [
-        "Live site https://games.flisk.si/: for search engines, its front page lacks: a <title> that names Flisk, og:image. Add them to the HTML the server sends. Where one page serves several addresses, give each its own canonical link, never one fixed tag",
-        "Live site https://games.flisk.si/: for visitors, it lacks what our best sites have: a \"not found\" page (https://games.flisk.si/gel-no-such-page answers 200: answer 404 there, and keep 200 for every real address, also the ones only the app's own router knows); text in the HTML the server sends (20 words, and at least 50 are needed: say what the site is for and link its main pages, so that who reads without scripts sees more than an empty page). Each repair brings its test"
-      ]
-    },
-    {
       "repo": "flisk-sh/maps",
       "branch": "main",
       "private": false,
@@ -346,6 +295,14 @@
       "failing": [
         "Live site https://translate.flisk.si/: for search engines, its front page lacks: og:image. Add them to the HTML the server sends. Where one page serves several addresses, give each its own canonical link, never one fixed tag",
         "Live site https://translate.flisk.si/: for visitors, it lacks what our best sites have: a way back from a wrong address (https://translate.flisk.si/gel-no-such-page shows a bare message: answer 404 with a page that has the shared header and a link to the front page). Each repair brings its test"
+      ]
+    },
+    {
+      "repo": "flisk-sh/voto",
+      "branch": "main",
+      "private": false,
+      "failing": [
+        "Live site https://voto.flisk.si/: for search engines, its front page lacks: a <title> that names Flisk, og:image. Add them to the HTML the server sends. Where one page serves several addresses, give each its own canonical link, never one fixed tag"
       ]
     },
     {
@@ -425,6 +382,14 @@
       "keeps": "test test/pages.test.js"
     },
     {
+      "kind": "checked-from-another-machine-than-the-one-that-runs-it",
+      "fixes": 1,
+      "repos": [
+        "flisk-sh/flisk-tools"
+      ],
+      "keeps": "test services/app/web/tests/trends.test.ts"
+    },
+    {
       "kind": "dropped-connection-not-retried",
       "fixes": 1,
       "repos": [
@@ -479,7 +444,9 @@
       "since": "2026-12-28T12:36:13.637Z",
       "failing": [
         "Mac app (cancelled)"
-      ]
+      ],
+      "fixedAt": "2026-12-28T13:29:38.954Z",
+      "pr": "https://github.com/flisk-sh/fliskos/pull/272"
     },
     "flisk-sh/flisk-service-definitions": {
       "since": "2026-12-27T15:33:03.742Z",
@@ -550,8 +517,7 @@
     "flisk-sh/bot": {
       "since": "2026-12-28T07:32:54.243Z",
       "failing": [
-        "Trace group 1e39d87b0e765527: bot /api/send error, 1 events, first 2026-12-28T00:58Z, last 2026-12-28T00:58Z, commit unknown. The error text is in flisk-sh/.github-private, branch trace-notes, trace-notes.json; do not copy it into a public place.",
-        "Trace group 5e7301b70f06e1cd: bot /page error, 1 events, first 2026-12-28T00:58Z, last 2026-12-28T00:58Z, commit unknown. The error text is in flisk-sh/.github-private, branch trace-notes, trace-notes.json; do not copy it into a public place."
+        "Trace group fbf7bb6a4e2ca5cf: bot /agent-mail error, 5 events, first 2026-12-26T12:31Z, last 2026-12-28T10:22Z, commit unknown. The error text is in flisk-sh/.github-private, branch trace-notes, trace-notes.json; do not copy it into a public place."
       ]
     },
     "flisk-sh/failedci2claude": {
@@ -777,7 +743,9 @@
       "since": "2026-12-27T22:26:50.412Z",
       "failing": [
         "Trace group c334d0697ef37563: login /page error, 19 events, first 2026-12-26T18:47Z, last 2026-12-27T18:36Z, commit unknown. The error text is in flisk-sh/.github-private, branch trace-notes, trace-notes.json; do not copy it into a public place."
-      ]
+      ],
+      "fixedAt": "2026-12-28T13:29:38.954Z",
+      "pr": "https://github.com/flisk-sh/login/pull/116"
     },
     "flisk-sh/control": {
       "since": "2026-12-23T01:35:44.075Z",
@@ -942,14 +910,17 @@
     "flisk-sh/search": {
       "since": "2026-12-27T22:26:50.412Z",
       "failing": [
-        "Trace group 963028b531385557: search /mcp error, 4 events, first 2026-12-27T18:36Z, last 2026-12-28T00:58Z, commit unknown. The error text is in flisk-sh/.github-private, branch trace-notes, trace-notes.json; do not copy it into a public place."
+        "Trace group 963028b531385557: search /mcp error, 120 events, first 2026-12-27T18:36Z, last 2026-12-28T10:19Z, commit unknown. The error text is in flisk-sh/.github-private, branch trace-notes, trace-notes.json; do not copy it into a public place.",
+        "Trace group 722261f878c8f693: search /api/search error, 1 events, first 2026-12-28T11:45Z, last 2026-12-28T11:45Z, commit unknown. The error text is in flisk-sh/.github-private, branch trace-notes, trace-notes.json; do not copy it into a public place."
       ]
     },
     "flisk-sh/voto": {
       "since": "2026-12-27T22:26:50.412Z",
       "failing": [
         "Trace group 34ad42ad93db4e40: voto /page error, 2 events, first 2026-12-27T18:36Z, last 2026-12-27T18:36Z, commit unknown. The error text is in flisk-sh/.github-private, branch trace-notes, trace-notes.json; do not copy it into a public place."
-      ]
+      ],
+      "fixedAt": "2026-12-28T13:29:38.954Z",
+      "pr": "https://github.com/flisk-sh/voto/pull/55"
     },
     "flisk-sh/flisk-skills": {
       "since": "2026-12-26T00:24:45.090Z",
@@ -995,7 +966,9 @@
       "since": "2026-12-28T07:32:54.243Z",
       "failing": [
         "Trace group abc3df1e50b1a683: ranker /api/submit error, 1 events, first 2026-12-28T00:58Z, last 2026-12-28T00:58Z, commit unknown. The error text is in flisk-sh/.github-private, branch trace-notes, trace-notes.json; do not copy it into a public place. Our own code threw it."
-      ]
+      ],
+      "fixedAt": "2026-12-28T13:29:38.954Z",
+      "pr": "https://github.com/flisk-sh/ranker/pull/202"
     },
     "flisk-sh/citable": {
       "since": "2026-12-26T19:24:49.041Z",
@@ -1010,7 +983,9 @@
       "failing": [
         "Trace group abbbe44b042cc710: jobs /mcp error, 1 events, first 2026-12-28T04:25Z, last 2026-12-28T04:25Z, commit unknown. The error text is in flisk-sh/.github-private, branch trace-notes, trace-notes.json; do not copy it into a public place.",
         "Trace group 615f86e97fd00aab: jobs /mcp error, 1 events, first 2026-12-28T00:58Z, last 2026-12-28T00:58Z, commit unknown. The error text is in flisk-sh/.github-private, branch trace-notes, trace-notes.json; do not copy it into a public place."
-      ]
+      ],
+      "fixedAt": "2026-12-28T13:29:38.954Z",
+      "pr": "https://github.com/flisk-sh/jobs/pull/141"
     },
     "flisk-sh/link-preview": {
       "since": "2026-12-26T22:30:58.285Z",
