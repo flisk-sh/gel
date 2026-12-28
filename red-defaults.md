@@ -1,11 +1,12 @@
-# Red default branches (2026-12-28 15:26 UTC)
+# Red default branches (2026-12-28 16:28 UTC)
 
-64 fixed, 12 still red.
+65 fixed, 11 still red.
 
 ## Fixed
 
 | Repository | Was failing | Red since | Fixed | Pull request |
 |---|---|---|---|---|
+| flisk-sh/flisk-service-definitions | SonarCloud Code Analysis | 2026-12-27 15:33 | 2026-12-28 16:28 | https://github.com/flisk-sh/flisk-service-definitions/pull/52 |
 | flisk-sh/fliskos | Mac app (cancelled) | 2026-12-28 12:36 | 2026-12-28 13:29 | https://github.com/flisk-sh/fliskos/pull/272 |
 | flisk-sh/login | Trace group c334d0697ef37563: login /page error, 19 events, first 2026-12-26T18:47Z, last 2026-12-27T18:36Z, commit unknown. The error text is in flisk-sh/.github-private, branch trace-notes, trace-notes.json; do not copy it into a public place. | 2026-12-27 22:26 | 2026-12-28 13:29 | https://github.com/flisk-sh/login/pull/116 |
 | flisk-sh/voto | Trace group 34ad42ad93db4e40: voto /page error, 2 events, first 2026-12-27T18:36Z, last 2026-12-27T18:36Z, commit unknown. The error text is in flisk-sh/.github-private, branch trace-notes, trace-notes.json; do not copy it into a public place. | 2026-12-27 22:26 | 2026-12-28 13:29 | https://github.com/flisk-sh/voto/pull/55 |
@@ -76,7 +77,6 @@
 | Repository | Failing | Red since |
 |---|---|---|
 | flisk-sh/gel | selftest | 2026-12-22 13:41 |
-| flisk-sh/flisk-service-definitions | SonarCloud Code Analysis | 2026-12-27 15:33 |
 | flisk-sh/cogito | Live site https://cogito.flisk.si/: the front page has no Flisk header: add the script https://flisk.si/assets/bar.js to it, or write gel:no-site-chrome and the reason in the page | 2026-12-27 22:26 |
 | flisk-sh/search | Trace group 963028b531385557: search /mcp error, 120 events, first 2026-12-27T18:36Z, last 2026-12-28T10:19Z, commit unknown. The error text is in flisk-sh/.github-private, branch trace-notes, trace-notes.json; do not copy it into a public place., Trace group 722261f878c8f693: search /api/search error, 1 events, first 2026-12-28T11:45Z, last 2026-12-28T11:45Z, commit unknown. The error text is in flisk-sh/.github-private, branch trace-notes, trace-notes.json; do not copy it into a public place. | 2026-12-27 22:26 |
 | flisk-sh/pages | Live site https://publish.flisk.si/: sends visitors to https://pages.flisk.si with 302, a temporary redirect: answer 301 or 308 | 2026-12-27 23:22 |
