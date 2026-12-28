@@ -1,0 +1,59 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1100 560" width="1100" height="560" font-family="Inter, Helvetica, Arial, sans-serif" role="img" aria-label="What GEL has today and the four parts this decision adds: change size, lasting-check record, replay and level page.">
+<defs><marker id="an" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#5b6472"/></marker><marker id="ar" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#c2412d"/></marker><marker id="ag" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#2f855a"/></marker><marker id="ab" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#2f64b3"/></marker></defs>
+<rect width="1100" height="560" fill="#ffffff"/>
+<text x="30" y="34" font-size="14" fill="#5b6472" font-weight="400" text-anchor="start">Grey exists today. Blue is new.</text>
+<text x="150" y="72" font-size="14" fill="#1f2937" font-weight="700" text-anchor="middle">Who finds</text>
+<text x="550" y="72" font-size="14" fill="#1f2937" font-weight="700" text-anchor="middle">GEL, on rules, without a model</text>
+<text x="950" y="72" font-size="14" fill="#1f2937" font-weight="700" text-anchor="middle">What comes out</text>
+<rect x="30" y="90" width="240" height="70" rx="8" fill="#f3f5f7" stroke="#9aa3af" stroke-width="1.6"/>
+<text x="150.0" y="121.0" font-size="15" fill="#1f2937" font-weight="600" text-anchor="middle">Agents and reviewers</text>
+<text x="150.0" y="140.0" font-size="13" fill="#5b6472" font-weight="400" text-anchor="middle">Mara, Zeno, code review</text>
+<rect x="30" y="185" width="240" height="70" rx="8" fill="#f3f5f7" stroke="#9aa3af" stroke-width="1.6"/>
+<text x="150.0" y="216.0" font-size="15" fill="#1f2937" font-weight="600" text-anchor="middle">Visitors</text>
+<text x="150.0" y="235.0" font-size="13" fill="#5b6472" font-weight="400" text-anchor="middle">Flisk Analytics</text>
+<rect x="30" y="280" width="240" height="70" rx="8" fill="#f3f5f7" stroke="#9aa3af" stroke-width="1.6"/>
+<text x="150.0" y="311.0" font-size="15" fill="#1f2937" font-weight="600" text-anchor="middle">Errors</text>
+<text x="150.0" y="330.0" font-size="13" fill="#5b6472" font-weight="400" text-anchor="middle">Flisk Traces</text>
+<rect x="30" y="375" width="240" height="70" rx="8" fill="#f3f5f7" stroke="#9aa3af" stroke-width="1.6"/>
+<text x="150.0" y="406.0" font-size="15" fill="#1f2937" font-weight="600" text-anchor="middle">Live pages</text>
+<text x="150.0" y="425.0" font-size="13" fill="#5b6472" font-weight="400" text-anchor="middle">Site watch, 6 hours</text>
+<rect x="400" y="90" width="300" height="70" rx="8" fill="#f3f5f7" stroke="#9aa3af" stroke-width="1.6"/>
+<text x="550.0" y="121.0" font-size="15" fill="#1f2937" font-weight="600" text-anchor="middle">Checks and fixers</text>
+<text x="550.0" y="140.0" font-size="13" fill="#5b6472" font-weight="400" text-anchor="middle">about 90 checks on every pull request</text>
+<rect x="400" y="185" width="300" height="70" rx="8" fill="#e8f0fb" stroke="#2f64b3" stroke-width="1.6"/>
+<text x="550.0" y="216.0" font-size="15" fill="#1f2937" font-weight="600" text-anchor="middle">Size of the change</text>
+<text x="550.0" y="235.0" font-size="13" fill="#5b6472" font-weight="400" text-anchor="middle">patch, minor or major, from the diff</text>
+<rect x="400" y="280" width="300" height="70" rx="8" fill="#e8f0fb" stroke="#2f64b3" stroke-width="1.6"/>
+<text x="550.0" y="311.0" font-size="15" fill="#1f2937" font-weight="600" text-anchor="middle">Record of kinds</text>
+<text x="550.0" y="330.0" font-size="13" fill="#5b6472" font-weight="400" text-anchor="middle">which mistake, where, how often</text>
+<rect x="400" y="375" width="300" height="70" rx="8" fill="#e8f0fb" stroke="#2f64b3" stroke-width="1.6"/>
+<text x="550.0" y="406.0" font-size="15" fill="#1f2937" font-weight="600" text-anchor="middle">Replay</text>
+<text x="550.0" y="425.0" font-size="13" fill="#5b6472" font-weight="400" text-anchor="middle">a rule must find the old mistake</text>
+<rect x="830" y="90" width="240" height="70" rx="8" fill="#f3f5f7" stroke="#9aa3af" stroke-width="1.6"/>
+<text x="950.0" y="121.0" font-size="15" fill="#1f2937" font-weight="600" text-anchor="middle">Merge job</text>
+<text x="950.0" y="140.0" font-size="13" fill="#5b6472" font-weight="400" text-anchor="middle">merges, or waits for you</text>
+<rect x="830" y="280" width="240" height="70" rx="8" fill="#f3f5f7" stroke="#9aa3af" stroke-width="1.6"/>
+<text x="950.0" y="311.0" font-size="15" fill="#1f2937" font-weight="600" text-anchor="middle">Fixer task</text>
+<text x="950.0" y="330.0" font-size="13" fill="#5b6472" font-weight="400" text-anchor="middle">a model writes the fix or rule</text>
+<rect x="830" y="375" width="240" height="70" rx="8" fill="#e8f0fb" stroke="#2f64b3" stroke-width="1.6"/>
+<text x="950.0" y="406.0" font-size="15" fill="#1f2937" font-weight="600" text-anchor="middle">Level page</text>
+<text x="950.0" y="425.0" font-size="13" fill="#5b6472" font-weight="400" text-anchor="middle">gold to retire, every night</text>
+<line x1="270" y1="125" x2="330" y2="125" stroke="#5b6472" stroke-width="1.8"/><line x1="270" y1="220" x2="330" y2="220" stroke="#5b6472" stroke-width="1.8"/><line x1="270" y1="410" x2="330" y2="410" stroke="#5b6472" stroke-width="1.8"/><line x1="330" y1="125" x2="330" y2="410" stroke="#5b6472" stroke-width="1.8"/>
+<polyline points="270,315 398,315" fill="none" stroke="#5b6472" stroke-width="1.8" marker-end="url(#an)"/>
+<text x="300" y="82" font-size="13" fill="#5b6472" font-weight="500" text-anchor="middle">findings</text>
+<polyline points="700,125 828,125" fill="none" stroke="#5b6472" stroke-width="1.8" marker-end="url(#an)"/>
+<text x="764" y="117" font-size="13" fill="#5b6472" font-weight="500" text-anchor="middle">pass or fail</text>
+<polyline points="700,220 765,220 765,145 828,145" fill="none" stroke="#2f64b3" stroke-width="1.8" marker-end="url(#ab)"/>
+<text x="772" y="190" font-size="13" fill="#2f64b3" font-weight="500" text-anchor="start">which gates</text>
+<polyline points="700,305 828,305" fill="none" stroke="#2f64b3" stroke-width="1.8" marker-end="url(#ab)"/>
+<text x="764" y="297" font-size="13" fill="#2f64b3" font-weight="500" text-anchor="middle">seen twice</text>
+<polyline points="870,350 870,362 765,362 765,400 702,400" fill="none" stroke="#5b6472" stroke-width="1.8" marker-end="url(#an)"/>
+<text x="792" y="355" font-size="13" fill="#5b6472" font-weight="500" text-anchor="middle">new rule</text>
+<polyline points="400,410 365,410 365,125 398,125" fill="none" stroke="#2f855a" stroke-width="1.8" marker-end="url(#ag)"/>
+<text x="372" y="270" font-size="13" fill="#2f855a" font-weight="500" text-anchor="start">proven</text>
+<rect x="400" y="475" width="300" height="60" rx="8" fill="#f3f5f7" stroke="#9aa3af" stroke-width="1.6"/>
+<text x="550.0" y="501.0" font-size="15" fill="#1f2937" font-weight="600" text-anchor="middle">Counts of use and health</text>
+<text x="550.0" y="520.0" font-size="13" fill="#5b6472" font-weight="400" text-anchor="middle">Analytics, Cilytics</text>
+<polyline points="700,505 950,505 950,447" fill="none" stroke="#5b6472" stroke-width="1.8" marker-end="url(#an)"/>
+<text x="825" y="497" font-size="13" fill="#5b6472" font-weight="500" text-anchor="middle">numbers only</text>
+</svg>
