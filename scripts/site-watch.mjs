@@ -10,11 +10,12 @@
 import { execFile } from "node:child_process";
 import { readFileSync, writeFileSync } from "node:fs";
 import { promisify } from "node:util";
-import { withChrome } from "../lib/cdp.mjs";
+import { bestGaps, NOWHERE, PHONE, sideways } from "../lib/best-sites.mjs";
+import { openTab, withChrome } from "../lib/cdp.mjs";
 import { ghBin } from "../lib/org-pr.mjs";
 import { siteUrls } from "../lib/safe-deploy.mjs";
 import { checkSitemap, locsOf, isFlisk, placeFor, PLACE_FILES, reportedPages, sitePages } from "../lib/sitemap.mjs";
-import { byRepo, CHROME_ARGS, ownersOf, seoGaps, visit } from "../lib/site-watch.mjs";
+import { BLOCK, byRepo, CHROME_ARGS, ownersOf, seoGaps, visit } from "../lib/site-watch.mjs";
 
 const argv = process.argv.slice(2);
 const opt = (k) => { const i = argv.indexOf(`--${k}`); return i >= 0 ? argv[i + 1] : undefined; };
@@ -58,7 +59,12 @@ console.error(`${sites.length} live sites in ${repos.length} repositories`);
 if (opt("hosts") && !unread) writeFileSync(opt("hosts"), JSON.stringify({ at: new Date().toISOString(), hosts: Object.fromEntries(owner) }));
 
 const ours = (h) => owner.has(h);
+const SIGN_IN = ["login.flisk.si", "account.flisk.si", "app.flisk.si"]; // nothing to find there without an account
 const templates = new Set(repos.filter((r) => r.isTemplate).map((r) => `${org}/${r.name}`));
+// A front page of ours that a stranger may use, and that showed itself (docs/adr/0101 and 0103).
+const judged = (v) => { const { host, pathname } = new URL(v.url); return sites.includes(v.url) && pathname === "/" && isFlisk(host) && !SIGN_IN.includes(host) && !templates.has(owner.get(host)); };
+const shown = (v) => v.state === "ok" && v.seen?.url && new URL(v.seen.url).host === new URL(v.url).host;
+const phones = new Map();
 const visits = await withChrome(async (browser) => {
   const open = async (u) => {
     const v = { url: u, ...(await visit(browser, u, ours)) };
@@ -71,13 +77,19 @@ const visits = await withChrome(async (browser) => {
   };
   const fronts = await pool(sites, 8, open);
   const inner = fronts.filter((v) => v.state === "ok").flatMap((v) => (v.seen?.links ?? []).slice(0, links));
+  await pool(fronts.filter((v) => judged(v) && shown(v)), 8, async (v) => {
+    let tab;
+    try { tab = await openTab(browser, v.url, { ...PHONE, block: BLOCK }); phones.set(v.url, await tab.evaluate(sideways, PHONE.width)); }
+    catch (e) { console.error(`phone   ${v.url} not looked at: ${e.message.split("\n")[0]}`); } // not proof that the site is wrong
+    finally { await tab?.close().catch(() => {}); }
+  });
   return [...fronts, ...(await pool(inner, 8, open))];
 }, { limitMs: 15 * 60_000, args: CHROME_ARGS });
 
 // Sitemaps. A bot check that stops Chrome often lets a plain request pass, and checkSitemap leaves alone what it cannot read. A missing one is a file the batch adds; where no rule can place it, it joins the fix list.
 const get = async (u) => {
   try {
-    const r = await fetch(u, { signal: AbortSignal.timeout(20_000), headers: { "user-agent": "flisk-gel-site-watch" } });
+    const r = await fetch(u, { signal: AbortSignal.timeout(20_000), headers: { "user-agent": "flisk-gel-site-watch", accept: "text/html,*/*;q=0.8" } });
     return { status: r.status, headers: Object.fromEntries(r.headers), text: await r.text(), url: r.url };
   } catch { return { status: 0, headers: {}, text: "", url: u }; }
 };
@@ -103,16 +115,22 @@ await pool(visits.filter((v) => v.state !== "broken" && sites.includes(v.url)), 
   } catch (e) { console.error(`sitemap ${host} not checked: ${String(e.stderr ?? e.message).split("\n")[0]}`); } // one repository GitHub does not answer for must not lose the run
 });
 
-const SIGN_IN = ["login.flisk.si", "account.flisk.si", "app.flisk.si"]; // nothing to find there without an account
-
 // What each front page lacks to be found (seoGaps). Only Flisk's own addresses, and none that shows nothing without an account.
 for (const v of visits) {
-  const { host, pathname } = new URL(v.url);
-  if (!sites.includes(v.url) || pathname !== "/" || !isFlisk(host) || SIGN_IN.includes(host) || templates.has(owner.get(host))) continue;
+  if (!judged(v)) continue;
   const gaps = seoGaps(v);
   for (const g of gaps) console.error(`search  ${g.host}: ${g.text.split(". ")[0]}`); // the list itself is only in the run's summary
   v.problems.push(...gaps);
 }
+
+// What our best sites have for a visitor and this one lacks (lib/best-sites.mjs, ADR 0103).
+await pool(visits.filter((v) => judged(v) && shown(v)), 8, async (v) => {
+  const { host } = new URL(v.url);
+  const [home, nowhere] = await Promise.all([get(v.url), get(v.url + NOWHERE)]);
+  const gaps = bestGaps({ host, home, nowhere, phone: phones.get(v.url) });
+  for (const g of gaps) console.error(`best    ${g.host}: ${g.text}`);
+  v.problems.push(...gaps);
+});
 
 // Every live site with its pages. What cannot be read now keeps what flisk.si lists for it, so a bad minute takes no site out.
 if (opt("sites")) {

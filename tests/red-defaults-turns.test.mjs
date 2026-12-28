@@ -1,6 +1,7 @@
 // Every entry of the fix list gets its turn (docs/adr/0048, point 9). On 2026-12-24 the fixer never reached the bug a course reported.
 import { test } from "node:test";
 import assert from "node:assert/strict";
+import { BEST } from "../lib/best-sites.mjs";
 import { counted, inTurn, besideRepair } from "../lib/red-defaults.mjs";
 
 const check = (repo) => ({ repo, failing: ["ci"] });
@@ -63,6 +64,8 @@ test("what a search engine misses takes its turn after what is broken, and canno
   // missing search tags alone do not make a repository red in the report
   assert.deepEqual(counted([line, "CI passed"]), ["CI passed"]);
   assert.deepEqual(counted([line]), []);
+  // what a visitor misses waits with it, in the same place
+  assert.deepEqual(counted([line, `Live site https://s.flisk.si/: ${BEST}: a way back.`]), []);
   // a repository with a Trace group as well keeps the Trace group's place
   const traced = entry("traced", line, "Trace group 0123456789abcdef: x");
   assert.equal(inTurn([traced, ...[1, 2, 3, 4, 5].map(broken)], at).red.at(-1).repo, "traced");
