@@ -1,6 +1,6 @@
 import { test } from "node:test";
 import assert from "node:assert/strict";
-import { brokenSites, byRepo, judge, ownersOf, visit } from "../lib/site-watch.mjs";
+import { brokenSites, byRepo, judge, ownersOf, seoGaps, visit } from "../lib/site-watch.mjs";
 import { siteUrl, siteUrls } from "../lib/safe-deploy.mjs";
 
 const URL_ = "https://games.flisk.si/";
@@ -138,4 +138,19 @@ test("a shared host belongs to the repository that serves it, not to the first o
     { repo: "o/studio", urls: [], cname: [], homepage: "https://studio.flisk.si/" },
   ]);
   assert.deepEqual([...owner], [["games.flisk.si", "o/games"], ["flisk.si", "o/flisk.si"], ["studio.flisk.si", "o/studio"]]);
+});
+
+test("a front page that works is told what a search engine misses", () => {
+  const url = "https://voto.flisk.si/";
+  const head = { description: "", image: "", canonical: "", lang: "en", noindex: false };
+  const look = (over = {}, more = {}) => ({ url, state: "ok", seen: { url, title: "Voto", head: { ...head, ...over } }, ...more });
+  const [gap] = seoGaps(look());
+  assert.equal(gap.host, "voto.flisk.si");
+  assert.match(byRepo([{ url, problems: [gap] }], () => "flisk-sh/voto")["flisk-sh/voto"][0], /^Live site https:\/\/voto\.flisk\.si\/: for search engines, its front page lacks: a <title> that names Flisk, a meta description, a canonical link to its own address, og:image\. /);
+  const full = { description: "d", image: "i.png", canonical: "https://voto.flisk.si" };
+  assert.deepEqual(seoGaps({ url, state: "ok", seen: { url: `${url}?a=1`, title: "Voto by Flisk", head: { ...head, ...full } } }), []);
+  assert.match(seoGaps(look({ ...full, canonical: "https://flisk.si/" }))[0].text, /lacks: a <title> that names Flisk, a canonical link to its own address\. /);
+  assert.deepEqual(seoGaps(look({ noindex: true })), []);
+  assert.deepEqual(seoGaps(look({}, { state: "unknown" })), []);
+  assert.deepEqual(seoGaps({ url, state: "ok", seen: { url: "https://login.flisk.si/", title: "Sign in", head } }), []);
 });
