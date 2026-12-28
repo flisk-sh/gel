@@ -1,0 +1,40 @@
+{
+  "name": "program-access",
+  "set": "flisk",
+  "guard": "flisk-product",
+  "what": "A site a person can use and a program can't",
+  "rule": "a Worker repo whose root `wrangler` config gives it a custom domain under one of our hosts (`own_hosts`), with no OpenAPI file, no source file that makes or serves one and no `llms.txt` that links one, and no reason in `docs/gel.json`: `\"api\": {\"none\": \"why\"}` ([ADR 0118](adr/0118-a-program-can-use-what-a-person-can.md))",
+  "kinds": [
+    "worker"
+  ],
+  "level": "report",
+  "because": {
+    "seen": [
+      "https://github.com/flisk-sh/partners/blob/2296b0c7caa51fe1596a36e560d465c1d51a162b/worker/index.js",
+      "https://github.com/flisk-sh/account/blob/dfe85781487ad085647bdea86ee4f23471a632ea/src/index.js"
+    ]
+  },
+  "replay": [
+    {
+      "fix": "https://github.com/flisk-sh/websites/pull/18",
+      "before": "24434d80d6eebf6f197aa186f16a2f827c74db19",
+      "after": "d4bb162868c3d5cbc08ad3dac75614aded082971",
+      "files": [
+        "wrangler.toml",
+        "scripts/build.ts",
+        "src/openapi.json"
+      ]
+    },
+    {
+      "fix": "https://github.com/flisk-sh/library/pull/59",
+      "before": "6c922811195150e963c2cf43f5a7ab5950a59321",
+      "after": "385d9db1af315998096cc6a653ef791a046d4d7b",
+      "files": [
+        "wrangler.toml",
+        "src/index.js",
+        "public/llms.txt",
+        "public/openapi.json"
+      ]
+    }
+  ]
+}
