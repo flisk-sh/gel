@@ -13,6 +13,7 @@ import { readFileSync, writeFileSync } from "node:fs";
 import { promisify } from "node:util";
 import { bestGaps, NOWHERE, PHONE, sideways } from "../lib/best-sites.mjs";
 import { openTab, withChrome } from "../lib/cdp.mjs";
+import { climb } from "../lib/stages.mjs";
 import { CILYTICS, siteHealth } from "../lib/site-health.mjs";
 import { ghBin } from "../lib/org-pr.mjs";
 import { siteUrls } from "../lib/safe-deploy.mjs";
@@ -125,10 +126,13 @@ for (const v of visits) {
   v.problems.push(...gaps);
 }
 
+const COUNTED = /analytics\.flisk\.si\/a\.js/; // the tag of Flisk Analytics. Who counts nobody cannot count who finished (docs/adr/0103)
+const countedSites = new Set();
 // What our best sites have for a visitor and this one lacks (lib/best-sites.mjs, ADR 0103).
 await pool(visits.filter((v) => judged(v) && shown(v)), 8, async (v) => {
   const { host } = new URL(v.url);
   const [home, nowhere] = await Promise.all([get(v.url), get(v.url + NOWHERE)]);
+  if (COUNTED.test(home.text)) countedSites.add(host);
   const gaps = bestGaps({ host, home, nowhere, phone: phones.get(v.url) });
   for (const g of gaps) console.error(`best    ${g.host}: ${g.text}`);
   v.problems.push(...gaps);
@@ -158,6 +162,10 @@ if (opt("health") && !unread) {
     const health = siteHealth({ visits: fronts, repoOf: (h) => owner.get(h), repos: repoList, before: was, at: new Date().toISOString(), config: (r) => configs.get(r) });
     writeFileSync(opt("health"), JSON.stringify(health, null, 1));
     const all = Object.values(health.sites);
+    for (const v of fronts.filter((f) => countedSites.has(new URL(f.url).host))) { // not in the file above: it is about the stage, not about the page
+      const { host } = new URL(v.url);
+      if (health.sites[host]) v.problems.push(...climb(host, health.sites[host]));
+    }
     console.error(`health  ${all.filter((s) => s.holds).length} of ${all.length} live sites hold up`);
     for (const [h, s] of Object.entries(health.sites)) if (!s.holds) console.error(`health  ${h}: ${s.why.join(", ") || "not measured"}`);
   }

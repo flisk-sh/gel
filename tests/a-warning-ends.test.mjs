@@ -10,6 +10,7 @@ import { GUARD_NAMES, WHOLE_TREE, loadGuard } from "../lib/guards.mjs";
 import { HOUSES } from "../lib/houses.mjs";
 import { counted, inTurn } from "../lib/red-defaults.mjs";
 import { caseDiff } from "../lib/diff.mjs";
+import { fileURLToPath } from "node:url";
 
 const TAIL = 'export const a = (s) => s.replace(/-+$/, "");\n';
 const guard = await loadGuard("js-regex-backtracking");
@@ -88,7 +89,7 @@ test("gel run blocks the new finding and says how many old ones stay", () => {
     const git = (...a) => execFileSync("git", ["-c", "user.name=t", "-c", "user.email=t@example.com", ...a], { cwd: root, encoding: "utf8" });
     const put = (f, text) => { mkdirSync(dirname(join(root, f)), { recursive: true }); writeFileSync(join(root, f), text); };
     // a copy of GEL whose house names the check: the real list only takes a judged one
-    const here = new URL("..", import.meta.url).pathname;
+    const here = fileURLToPath(new URL("..", import.meta.url));
     for (const d of ["bin", "lib", "guards", "house", "docs", "evals", "board", "package.json"]) execFileSync("cp", ["-R", join(here, d), gelRoot]);
     const house = join(gelRoot, "house/flisk/house.json");
     writeFileSync(house, JSON.stringify({ ...JSON.parse(readFileSync(house, "utf8")), new: ["js-regex-backtracking"] }));
