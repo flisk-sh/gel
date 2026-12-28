@@ -1,21 +1,20 @@
 {
-  "at": "2026-12-28T04:27:17.279Z",
+  "at": "2026-12-28T04:41:17.114Z",
   "red": [
     {
-      "repo": "flisk-sh/pages",
-      "branch": "main",
+      "repo": "flisk-sh/flisk-example",
+      "branch": "master",
       "private": false,
       "failing": [
-        "Live site https://publish.flisk.si/: sends visitors to https://pages.flisk.si with 302, a temporary redirect: answer 301 or 308",
-        "Live site https://pages.flisk.si/: for search engines, its front page lacks: a <title> that names Flisk. Add them to the HTML the server sends. Where one page serves several addresses, give each its own canonical link, never one fixed tag"
+        "🧪 Flisk end-to-end smoke test"
       ]
     },
     {
-      "repo": "flisk-sh/cogito",
+      "repo": "flisk-sh/flisk-service-definitions",
       "branch": "main",
       "private": false,
       "failing": [
-        "Live site https://cogito.flisk.si/: the front page has no Flisk header: add the script https://flisk.si/assets/bar.js to it, or write gel:no-site-chrome and the reason in the page"
+        "SonarCloud Code Analysis"
       ]
     },
     {
@@ -65,38 +64,30 @@
   ],
   "waiting": [
     {
+      "repo": "flisk-sh/pages",
+      "branch": "main",
+      "private": false,
+      "failing": [
+        "Live site https://publish.flisk.si/: sends visitors to https://pages.flisk.si with 302, a temporary redirect: answer 301 or 308",
+        "Live site https://pages.flisk.si/: for search engines, its front page lacks: a <title> that names Flisk. Add them to the HTML the server sends. Where one page serves several addresses, give each its own canonical link, never one fixed tag"
+      ]
+    },
+    {
+      "repo": "flisk-sh/cogito",
+      "branch": "main",
+      "private": false,
+      "failing": [
+        "Live site https://cogito.flisk.si/: the front page has no Flisk header: add the script https://flisk.si/assets/bar.js to it, or write gel:no-site-chrome and the reason in the page"
+      ]
+    },
+    {
       "repo": "flisk-sh/partners",
       "branch": "main",
       "private": false,
       "failing": [
         "Live site https://partners.flisk.si/: needs a new sitemap.xml, and GEL cannot place it by rule (the wrangler file at the root serves partners.flisk.si, ads.flisk.si): serve /sitemap.xml with the pages that answer 200 and may be indexed, and name it in robots.txt",
         "Live site https://partners.flisk.si/: for search engines, its front page lacks: a canonical link to its own address, og:image. Add them to the HTML the server sends. Where one page serves several addresses, give each its own canonical link, never one fixed tag",
-        "Live site https://partners.flisk.si/: for visitors, it lacks what our best sites have: a \"not found\" page (https://partners.flisk.si/gel-no-such-page answers 200: answer 404 there, and keep 200 for every real address, also the ones only the app's own router knows). Each repair brings its test",
-        "Live site https://ads.flisk.si/: sends visitors to https://partners.flisk.si with 302, a temporary redirect: answer 301 or 308"
-      ]
-    },
-    {
-      "repo": "flisk-sh/code",
-      "branch": "main",
-      "private": false,
-      "failing": [
-        "Live site https://getcode.flisk.si/: sends visitors to https://code.flisk.si with 302, a temporary redirect: answer 301 or 308"
-      ]
-    },
-    {
-      "repo": "flisk-sh/flisk-example",
-      "branch": "master",
-      "private": false,
-      "failing": [
-        "🧪 Flisk end-to-end smoke test"
-      ]
-    },
-    {
-      "repo": "flisk-sh/flisk-service-definitions",
-      "branch": "main",
-      "private": false,
-      "failing": [
-        "SonarCloud Code Analysis"
+        "Live site https://partners.flisk.si/: for visitors, it lacks what our best sites have: a \"not found\" page (https://partners.flisk.si/gel-no-such-page answers 200: answer 404 there, and keep 200 for every real address, also the ones only the app's own router knows). Each repair brings its test"
       ]
     },
     {
@@ -221,7 +212,8 @@
       "private": false,
       "failing": [
         "Live site https://gel.flisk.si/: for search engines, its front page lacks: a <title> that names Flisk. Add them to the HTML the server sends. Where one page serves several addresses, give each its own canonical link, never one fixed tag",
-        "Live site https://gel.flisk.si/: for visitors, it lacks what our best sites have: a way back from a wrong address (https://gel.flisk.si/gel-no-such-page shows a bare message: answer 404 with a page that has the shared header and a link to the front page). Each repair brings its test"
+        "Live site https://gel.flisk.si/: for visitors, it lacks what our best sites have: a way back from a wrong address (https://gel.flisk.si/gel-no-such-page shows a bare message: answer 404 with a page that has the shared header and a link to the front page). Each repair brings its test",
+        "Warnings to judge: docker-hardening, 526 open in 18 repositories. Read the code at each of these places and decide whether you would change it because of the warning: flisk-sh/flisk-import e2e/corpus/custom-dockerfile/svc/docker/Dockerfile.prod:1, flisk-sh/vercel-store services/store/storefront-web/Dockerfile:16, flisk-sh/flisk-saas-starter services/app/dashboard-app/.autogenerated/Dockerfile.app.autogenerated:53, flisk-sh/flisk-import e2e/corpus/node-api-build/api/Dockerfile:1, flisk-sh/flisk-erp-system services/analytics/business-intelligence-api/.autogenerated/Dockerfile.app.autogenerated:69, flisk-sh/flisk-restaurant-example services/guest/reservation-api/.autogenerated/Dockerfile.app.autogenerated:55, flisk-sh/flisk-erp-system services/analytics/bi-dashboard-app/.autogenerated/Dockerfile.app.autogenerated:53, flisk-sh/flisk-template-launch services/app/web/Dockerfile:13, flisk-sh/flisk-erp-system services/analytics/analytics-portal-api/.autogenerated/Dockerfile.app.autogenerated:95, flisk-sh/flisk-cli tests/e2e/fixtures/byo-no-curl/Dockerfile:2. Write each into docs/gel-labels.json as {\"guard\": \"docker-hardening\", \"repo\", \"file\", \"line\", \"verdict\": \"real\" or \"false\", \"why\"}. Who wrote the check does not judge it. A wrong one also becomes a good case of the check, and the check is made narrower. With 95% right of 5 or more, add the check to \"new\" in house/flisk/house.json (docs/adr/0111)"
       ]
     },
     {
@@ -532,7 +524,9 @@
       "since": "2026-12-27T15:33:03.742Z",
       "failing": [
         "Live site https://getcode.flisk.si/: sends visitors to https://code.flisk.si with 302, a temporary redirect: answer 301 or 308"
-      ]
+      ],
+      "fixedAt": "2026-12-28T04:41:17.114Z",
+      "pr": "https://github.com/flisk-sh/code/pull/705"
     },
     "flisk-sh/fleet": {
       "since": "2026-12-26T22:30:58.285Z",
@@ -985,8 +979,7 @@
     "flisk-sh/partners": {
       "since": "2026-12-27T23:22:17.364Z",
       "failing": [
-        "Live site https://partners.flisk.si/: needs a new sitemap.xml, and GEL cannot place it by rule (the wrangler file at the root serves partners.flisk.si, ads.flisk.si): serve /sitemap.xml with the pages that answer 200 and may be indexed, and name it in robots.txt",
-        "Live site https://ads.flisk.si/: sends visitors to https://partners.flisk.si with 302, a temporary redirect: answer 301 or 308"
+        "Live site https://partners.flisk.si/: needs a new sitemap.xml, and GEL cannot place it by rule (the wrangler file at the root serves partners.flisk.si, ads.flisk.si): serve /sitemap.xml with the pages that answer 200 and may be indexed, and name it in robots.txt"
       ]
     },
     "flisk-sh/flisk-example": {
