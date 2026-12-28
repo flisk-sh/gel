@@ -1,5 +1,5 @@
 {
-  "at": "2026-12-28T12:52:53.237Z",
+  "at": "2026-12-28T15:57:05.847Z",
   "repos": [
     {
       "repo": "flisk-sh/chat",
@@ -413,7 +413,7 @@
       "queue": [
         {
           "number": 711,
-          "title": "Decide how the size budget makes room for roadmap work",
+          "title": "Decide where the code of the plugin store lives",
           "labels": [
             "needs-decision",
             "priority: P2",
@@ -2175,99 +2175,6 @@
       ]
     },
     {
-      "repo": "flisk-sh/browser",
-      "branch": "initial",
-      "open": 6,
-      "taken": 0,
-      "hunts": [],
-      "queue": [
-        {
-          "number": 306,
-          "title": "Reader: numbered lists lose their numbers in Markdown",
-          "labels": [
-            "bug",
-            "good first issue",
-            "help wanted",
-            "difficulty: easy",
-            "tech: bun"
-          ],
-          "priority": 5,
-          "author": "odykyi",
-          "created": "2026-12-26"
-        },
-        {
-          "number": 307,
-          "title": "Reader: code blocks lose their fences in Markdown",
-          "labels": [
-            "bug",
-            "good first issue",
-            "help wanted",
-            "difficulty: easy",
-            "tech: bun"
-          ],
-          "priority": 5,
-          "author": "odykyi",
-          "created": "2026-12-26"
-        },
-        {
-          "number": 308,
-          "title": "Reader: &mdash;, &hellip;, &euro; and numeric entities stay undecoded in Markdown",
-          "labels": [
-            "bug",
-            "good first issue",
-            "help wanted",
-            "difficulty: easy",
-            "tech: bun"
-          ],
-          "priority": 5,
-          "author": "odykyi",
-          "created": "2026-12-26"
-        },
-        {
-          "number": 309,
-          "title": "Reader: the alt text of images is dropped from Markdown",
-          "labels": [
-            "enhancement",
-            "good first issue",
-            "help wanted",
-            "difficulty: easy",
-            "tech: bun"
-          ],
-          "priority": 5,
-          "author": "odykyi",
-          "created": "2026-12-26"
-        },
-        {
-          "number": 310,
-          "title": "Reader: definition lists and <summary> are glued to the next text in Markdown",
-          "labels": [
-            "bug",
-            "good first issue",
-            "help wanted",
-            "difficulty: easy",
-            "tech: bun"
-          ],
-          "priority": 5,
-          "author": "odykyi",
-          "created": "2026-12-26"
-        },
-        {
-          "number": 311,
-          "title": "Spanish: translate the 255 interface strings that still show in English",
-          "labels": [
-            "enhancement",
-            "good first issue",
-            "help wanted",
-            "difficulty: easy",
-            "area: ux"
-          ],
-          "priority": 5,
-          "author": "odykyi",
-          "created": "2026-12-26"
-        }
-      ]
-    },
-    {
       "repo": "flisk-sh/releases",
       "branch": "main",
       "open": 6,
@@ -2412,32 +2319,6 @@
       "hunts": [],
       "queue": [
         {
-          "number": 1,
-          "title": "chore(repo): flisk-sh/gel has no GitHub topics, so it cannot be found in search",
-          "labels": [
-            "documentation",
-            "enhancement",
-            "good first issue",
-            "help wanted",
-            "github-actions",
-            "ci-cd",
-            "yaml",
-            "shell",
-            "developer-experience",
-            "difficulty: easy",
-            "priority: P3",
-            "automation",
-            "consistency",
-            "chore",
-            "hygiene",
-            "discoverability",
-            "seo"
-          ],
-          "priority": 3,
-          "author": "odykyi",
-          "created": "2026-11-16"
-        },
-        {
           "number": 209,
           "title": "directory: Flisk App Builder (flisk-sh/flisk-cli)",
           "labels": [
@@ -2472,6 +2353,14 @@
           "priority": 5,
           "author": "github-actions[bot]",
           "created": "2026-12-27"
+        },
+        {
+          "number": 827,
+          "title": "GEL autofix stuck: nightly missed mcp-server in flisk-sh/partners",
+          "labels": [],
+          "priority": 5,
+          "author": "github-actions[bot]",
+          "created": "2026-12-28"
         }
       ]
     },
@@ -2582,97 +2471,6 @@
           "priority": 5,
           "author": "odykyi",
           "created": "2026-12-06"
-        }
-      ]
-    },
-    {
-      "repo": "flisk-sh/flisk-erp-system",
-      "branch": "master",
-      "open": 5,
-      "taken": 0,
-      "hunts": [],
-      "queue": [
-        {
-          "number": 15,
-          "title": "fix(deps): root package pins @flisk-sh/flisk 1.4.5, far behind the current 1.4.65",
-          "labels": [
-            "bug",
-            "good first issue",
-            "help wanted",
-            "difficulty: easy",
-            "quality",
-            "developer-experience",
-            "dx",
-            "onboarding",
-            "priority: P2",
-            "dependencies",
-            "flisk-cli",
-            "version-drift",
-            "ci",
-            "docs",
-            "maintenance",
-            "chore",
-            "first-run",
-            "area: cli"
-          ],
-          "priority": 2,
-          "author": "odykyi",
-          "created": "2026-11-15"
-        },
-        {
-          "number": 6,
-          "title": "docs: say whether this repo is an ERP product or a demo",
-          "labels": [
-            "help wanted",
-            "difficulty: medium",
-            "hacktoberfest",
-            "area: docs"
-          ],
-          "priority": 5,
-          "author": "kburym",
-          "created": "2026-10-11"
-        },
-        {
-          "number": 10,
-          "title": "chore: add .editorconfig matching the existing files",
-          "labels": [
-            "good first issue",
-            "help wanted",
-            "difficulty: easy",
-            "hacktoberfest",
-            "area: community"
-          ],
-          "priority": 5,
-          "author": "kburym",
-          "created": "2026-10-11"
-        },
-        {
-          "number": 14,
-          "title": "perf(ci): 'Free port 5432' step purges Postgres with apt and takes 5-31 s per job (<1 s with the fixed template)",
-          "labels": [
-            "enhancement",
-            "good first issue",
-            "help wanted",
-            "difficulty: easy",
-            "hacktoberfest",
-            "area: ci",
-            "performance",
-            "yaml",
-            "tech: github-actions",
-            "tech: postgres",
-            "area: infrastructure",
-            "rank: 8 kyu",
-            "latency",
-            "quality",
-            "benchmark",
-            "developer-experience",
-            "configuration",
-            "ci-cd",
-            "dx"
-          ],
-          "priority": 5,
-          "author": "odykyi",
-          "created": "2026-11-14"
         }
       ]
     },
@@ -2845,6 +2643,119 @@
       ]
     },
     {
+      "repo": "flisk-sh/flisk-erp-system",
+      "branch": "master",
+      "open": 4,
+      "taken": 0,
+      "hunts": [],
+      "queue": [
+        {
+          "number": 15,
+          "title": "fix(deps): root package pins @flisk-sh/flisk 1.4.5, far behind the current 1.4.65",
+          "labels": [
+            "bug",
+            "good first issue",
+            "help wanted",
+            "difficulty: easy",
+            "quality",
+            "developer-experience",
+            "dx",
+            "onboarding",
+            "priority: P2",
+            "dependencies",
+            "flisk-cli",
+            "version-drift",
+            "ci",
+            "docs",
+            "maintenance",
+            "chore",
+            "first-run",
+            "area: cli"
+          ],
+          "priority": 2,
+          "author": "odykyi",
+          "created": "2026-11-15"
+        },
+        {
+          "number": 6,
+          "title": "docs: say whether this repo is an ERP product or a demo",
+          "labels": [
+            "help wanted",
+            "difficulty: medium",
+            "hacktoberfest",
+            "area: docs"
+          ],
+          "priority": 5,
+          "author": "kburym",
+          "created": "2026-10-11"
+        },
+        {
+          "number": 14,
+          "title": "perf(ci): 'Free port 5432' step purges Postgres with apt and takes 5-31 s per job (<1 s with the fixed template)",
+          "labels": [
+            "enhancement",
+            "good first issue",
+            "help wanted",
+            "difficulty: easy",
+            "hacktoberfest",
+            "area: ci",
+            "performance",
+            "yaml",
+            "tech: github-actions",
+            "tech: postgres",
+            "area: infrastructure",
+            "rank: 8 kyu",
+            "latency",
+            "quality",
+            "benchmark",
+            "developer-experience",
+            "configuration",
+            "ci-cd",
+            "dx"
+          ],
+          "priority": 5,
+          "author": "odykyi",
+          "created": "2026-11-14"
+        }
+      ]
+    },
+    {
+      "repo": "flisk-sh/ship",
+      "branch": "main",
+      "open": 4,
+      "taken": 0,
+      "hunts": [],
+      "queue": [
+        {
+          "number": 19,
+          "title": "Redeploy control and non-Jekyll site storage",
+          "labels": [],
+          "priority": 5,
+          "author": "odykyi",
+          "created": "2026-12-06"
+        },
+        {
+          "number": 30,
+          "title": "Help wanted: try the Sevalla deploy target on a real Sevalla account",
+          "labels": [
+            "help wanted",
+            "sevalla"
+          ],
+          "priority": 5,
+          "author": "odykyi",
+          "created": "2026-12-11"
+        },
+        {
+          "number": 165,
+          "title": "Canary failed: ship is not working from the outside",
+          "labels": [],
+          "priority": 5,
+          "author": "github-actions[bot]",
+          "created": "2026-12-28"
+        }
+      ]
+    },
+    {
       "repo": "flisk-sh/connectors",
       "branch": "main",
       "open": 3,
@@ -2962,34 +2873,6 @@
           "priority": 5,
           "author": "kburym",
           "created": "2026-10-11"
-        }
-      ]
-    },
-    {
-      "repo": "flisk-sh/ship",
-      "branch": "main",
-      "open": 3,
-      "taken": 0,
-      "hunts": [],
-      "queue": [
-        {
-          "number": 19,
-          "title": "Redeploy control and non-Jekyll site storage",
-          "labels": [],
-          "priority": 5,
-          "author": "odykyi",
-          "created": "2026-12-06"
-        },
-        {
-          "number": 30,
-          "title": "Help wanted: try the Sevalla deploy target on a real Sevalla account",
-          "labels": [
-            "help wanted",
-            "sevalla"
-          ],
-          "priority": 5,
-          "author": "odykyi",
-          "created": "2026-12-11"
         }
       ]
     },
