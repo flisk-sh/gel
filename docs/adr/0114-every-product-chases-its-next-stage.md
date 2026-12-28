@@ -24,8 +24,8 @@ The owner uses one chart of all products: people on one axis, days with a visito
 | **Traction** | near gold | People use it every week | 25 people in each of 4 weeks |
 | **Product-market fit** | gold | They also finish what they came for | somebody finished in each of those 4 weeks |
 
-- **The names are those of product managers**, so investors and new people know them. How far a product is, is its *product stage*, a part of the [*product lifecycle*](https://www.productplan.com/glossary/product-lifecycle); all products together are the *product portfolio*; what has to be true to leave a stage are its [*exit criteria*](https://statsig.com/blog/measure-product-success-for-different-stages). The lifecycle in the glossaries starts at the launch, and most of our products are before traction. So the first stages come from product discovery, and growth, maturity and decline are left out until a product gets there.
-- **Product-market fit is a big word.** Investors expect many people who come back. No product is in that stage today, and before one is, it should also ask for people who come back. That is the next decision.
+- **The names are those of product managers**, so investors and new people know them. How far a product is, is its *product stage*, a part of the [*product lifecycle*](https://www.productplan.com/glossary/product-lifecycle); all products together are the *product portfolio*; what has to be true to leave a stage are its [*exit criteria*](https://statsig.com/blog/measure-product-success-for-different-stages). The lifecycle in the glossaries starts at the launch, and a young product needs names for the time before traction. So the first stages come from product discovery, and growth, maturity and decline are left out until a product gets there.
+- **Product-market fit is a big word.** Investors expect many people who come back. So it should also ask for people who come back. That is the next decision.
 - A product whose visitors nobody counts is in discovery.
 - "It holds up", the fall after two weeks and the last day of a try stay as they are (ADR 0102, 0104, 0109). Discovery and validation both have a last day.
 - **One product, one next thing.** The page and the data name the next stage and what is missing for that one only.
@@ -46,7 +46,7 @@ The chart on `analytics.flisk.si/stages` has no other source than that answer. S
 ### 4. The check `chase-next`
 
 - **On every pull request** of a repository with a live site it says what is still in the way: "maps.flisk.si chases its next stage. Still in the way: …". It only reports.
-- **On the list of the cloud fixer**, after everything that is broken, stands each site that counts visitors and doesn't say when somebody is finished ([ADR 0110](0110-a-product-says-when-somebody-is-finished.md)). Without that no product becomes gold. What the front page lacks is on that list already ([ADR 0103](0103-what-the-best-sites-have-goes-on-the-fix-list.md)).
+- **On the list of the cloud fixer**, after everything that is broken, stands each site that counts visitors and doesn't say when somebody is finished ([ADR 0110](0110-a-product-says-when-somebody-is-finished.md)). Without that no product reaches product-market fit. What the front page lacks is on that list already ([ADR 0103](0103-what-the-best-sites-have-goes-on-the-fix-list.md)).
 
 The check does not say "you need 7 more people". GEL is public, and so are the logs of its runs.
 
