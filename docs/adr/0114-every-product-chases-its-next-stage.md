@@ -22,10 +22,10 @@ The owner uses one chart of all products: people on one axis, days with a visito
 | **Validation** | experiment | A few people try it. We learn if it helps them | 5 people in 30 days |
 | **Introduction** | silver | It works, and some people use it | 10 people in 30 days, on 8 different days, and it holds up |
 | **Traction** | near gold | People use it every week | 25 people in each of 4 weeks |
-| **Product-market fit** | gold | They also finish what they came for | somebody finished in each of those 4 weeks |
+| **Product-market fit** | gold | They also finish what they came for | somebody finished in each of those 4 weeks, and 20% of the people come back |
 
 - **The names are those of product managers**, so investors and new people know them. How far a product is, is its *product stage*, a part of the [*product lifecycle*](https://www.productplan.com/glossary/product-lifecycle); all products together are the *product portfolio*; what has to be true to leave a stage are its [*exit criteria*](https://statsig.com/blog/measure-product-success-for-different-stages). The lifecycle in the glossaries starts at the launch, and a young product needs names for the time before traction. So the first stages come from product discovery, and growth, maturity and decline are left out until a product gets there.
-- **Product-market fit is a big word.** Investors expect many people who come back. So it should also ask for people who come back. That is the next decision.
+- **Product-market fit is a big word.** Investors expect many people who come back. So it also asks for people who come back ([ADR 0115](0115-product-market-fit-asks-who-comes-back.md)).
 - A product whose visitors nobody counts is in discovery.
 - "It holds up", the fall after two weeks and the last day of a try stay as they are (ADR 0102, 0104, 0109). Discovery and validation both have a last day.
 - **One product, one next thing.** The page and the data name the next stage and what is missing for that one only.

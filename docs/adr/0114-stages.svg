@@ -27,11 +27,11 @@
 <text x="767.0" y="222" font-size="13" fill="#4b5563" font-weight="400" text-anchor="middle">people use it</text>
 <text x="767.0" y="240" font-size="13" fill="#4b5563" font-weight="400" text-anchor="middle">every week</text>
 <polyline points="767.0,174 767.0,152 896,152" fill="none" stroke="#5b6472" stroke-width="1.8" marker-end="url(#a)"/>
-<text x="761.0" y="124" font-size="13" fill="#1f2937" font-weight="500" text-anchor="middle">somebody finished in</text>
-<text x="761.0" y="142" font-size="13" fill="#1f2937" font-weight="500" text-anchor="middle">each of the 4 weeks</text>
+<text x="761.0" y="124" font-size="13" fill="#1f2937" font-weight="500" text-anchor="middle">somebody finishes each</text>
+<text x="761.0" y="142" font-size="13" fill="#1f2937" font-weight="500" text-anchor="middle">week, 20% come back</text>
 <rect x="898" y="112" width="172" height="86" rx="8" fill="#f7e3a1" stroke="#8a6300" stroke-width="1.6"/>
 <text x="984.0" y="138" font-size="15" fill="#1f2937" font-weight="600" text-anchor="middle">Product-market fit</text>
-<text x="984.0" y="160" font-size="13" fill="#4b5563" font-weight="400" text-anchor="middle">and they finish what</text>
-<text x="984.0" y="178" font-size="13" fill="#4b5563" font-weight="400" text-anchor="middle">they came for</text>
+<text x="984.0" y="160" font-size="13" fill="#4b5563" font-weight="400" text-anchor="middle">they finish what they</text>
+<text x="984.0" y="178" font-size="13" fill="#4b5563" font-weight="400" text-anchor="middle">came for, and return</text>
 <text x="1068" y="452" font-size="13" fill="#5b6472" font-weight="400" text-anchor="end">Under its line for two weeks: back to the stage it still meets</text>
 </svg>
