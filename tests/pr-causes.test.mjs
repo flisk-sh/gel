@@ -13,8 +13,8 @@ test("a step counts once per pull request, and a job that only passes a failure 
     { pr: "c:z", failed: [] },
   ]);
   assert.deepEqual(rows, [
-    { name: "lint > biome", prs: 2, runs: 3, alone: 2, seconds: 5 },
-    { name: "dco > sign-off", prs: 1, runs: 1, alone: 0, seconds: 1 },
+    { name: "lint > biome", prs: 2, runs: 3, alone: 2, seconds: 5, last: "" },
+    { name: "dco > sign-off", prs: 1, runs: 1, alone: 0, seconds: 1, last: "" },
   ]);
 });
 
@@ -39,6 +39,21 @@ test("advice needs 3 pull requests and a quick step, and never names GEL's own b
   assert.deepEqual(list.map((a) => a.name), ["C.md", "lint > biome"]);
   assert.match(issueTitle("o/r", list[0]), /^Repeated PR failure in o\/r: C\.md$/);
   assert.match(issueBody(list[1], { days: 14, at: "2026-12-23T00:00:00Z" }), /Do not remove or weaken the CI check/);
+});
+
+test("a step that has not failed for a week is fixed: it stays in the table and is no advice (issue 833)", () => {
+  const steps = stepCauses([
+    { pr: "a", at: "2026-12-26T08:06:34Z", failed: [f("pack", "dist")] },
+    { pr: "b", at: "2026-12-24T14:31:29Z", failed: [f("pack", "dist")] },
+    { pr: "c", at: "2026-12-23T09:19:58Z", failed: [f("pack", "dist")] },
+  ]);
+  assert.equal(steps[0].last, "2026-12-26T08:06:34Z");
+  assert.equal(advice({ steps }, "2026-12-28T17:00:00Z").length, 1);
+  assert.equal(advice({ steps }, "2027-01-02T08:00:00Z").length, 1, "still within seven days");
+  assert.equal(advice({ steps }, "2027-01-04T06:00:00Z").length, 0);
+  const md = markdown([{ repo: "o/r", steps, conflicts: [] }], { at: "2027-01-04T06:00:00Z", days: 14 });
+  assert.match(md, /pack > dist \| 3/);
+  assert.doesNotMatch(md, /Fix at the source/);
 });
 
 test("the table leaves out a repo with nothing to say, and says what it could not read", () => {

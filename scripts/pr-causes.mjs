@@ -8,7 +8,7 @@ import { tmpdir } from "node:os";
 import { join } from "node:path";
 import { promisify } from "node:util";
 import { ghBin, orgGh } from "../lib/org-pr.mjs";
-import { advice, conflictCauses, issueBody, issueTitle, markdown, MIN_PRS, stepCauses } from "../lib/pr-causes.mjs";
+import { advice, conflictCauses, issueBody, issueTitle, markdown, MIN_PRS, QUIET_DAYS, stepCauses } from "../lib/pr-causes.mjs";
 import { raise, resolve } from "../lib/stuck.mjs";
 
 const argv = process.argv.slice(2);
@@ -45,7 +45,7 @@ async function failedRuns(repo) {
   }
   return pool(list.slice(0, maxRuns), async (r) => {
     const { jobs } = await api(`repos/${repo}/actions/runs/${r.id}/jobs?per_page=100`);
-    return { pr: `${r.head_repository?.owner?.login ?? "?"}:${r.head_branch}`, failed: jobs.flatMap((j) => (j.steps ?? []).filter((s) => s.conclusion === "failure").map((s) => ({ job: j.name, step: s.name, jobStart: Date.parse(j.started_at), jobEnd: Date.parse(j.completed_at), seconds: seconds(s) }))) };
+    return { pr: `${r.head_repository?.owner?.login ?? "?"}:${r.head_branch}`, at: r.run_started_at ?? r.created_at, failed: jobs.flatMap((j) => (j.steps ?? []).filter((s) => s.conclusion === "failure").map((s) => ({ job: j.name, step: s.name, jobStart: Date.parse(j.started_at), jobEnd: Date.parse(j.completed_at), seconds: seconds(s) }))) };
   });
 }
 
@@ -77,7 +77,7 @@ for (const repo of repos) {
   try { result.push({ repo, steps: stepCauses(await failedRuns(repo)), conflicts: conflictCauses(conflicts(repo)) }); read.add(repo); }
   catch (e) { partial.push(`${repo}: ${firstLine(e)}`); }
 }
-result.sort((a, b) => advice(b).length - advice(a).length || (a.repo < b.repo ? -1 : 1));
+result.sort((a, b) => advice(b, at).length - advice(a, at).length || (a.repo < b.repo ? -1 : 1));
 const md = markdown(result, { at, days, partial });
 writeFileSync(join(opt("out") ?? ".", "pr-causes.md"), md);
 writeFileSync(join(opt("out") ?? ".", "pr-causes.json"), `${JSON.stringify({ at, days, repos: result, partial }, null, 2)}\n`);
@@ -91,7 +91,7 @@ if (argv.includes("--issues")) {
   const open = JSON.parse(issues(["issue", "list", "-R", home, "--state", "open", "--search", '"Repeated PR failure in" in:title', "--limit", "100", "--json", "title"]));
   const known = new Set(open.map((i) => i.title));
   let left = Number(opt("max-issues") ?? 3); // new ones per run, the most pull requests first: a flood is read by nobody
-  for (const { repo, a } of result.flatMap((r) => advice(r).map((a) => ({ repo: r.repo, a }))).sort((x, y) => y.a.prs - x.a.prs)) {
+  for (const { repo, a } of result.flatMap((r) => advice(r, at).map((a) => ({ repo: r.repo, a }))).sort((x, y) => y.a.prs - x.a.prs)) {
     const title = issueTitle(repo, a);
     wanted.add(title);
     if (!known.has(title) && left-- <= 0) { console.log(`later ${title}`); continue; }
@@ -99,6 +99,6 @@ if (argv.includes("--issues")) {
   }
   for (const { title } of open) {
     const repo = title.match(/^Repeated PR failure in (\S+): /)?.[1];
-    if (repo && read.has(repo) && !wanted.has(title) && resolve(issues, home, title, `Fewer than ${MIN_PRS} pull requests have this cause now.`)) console.log(`closed ${title}`);
+    if (repo && read.has(repo) && !wanted.has(title) && resolve(issues, home, title, `Fewer than ${MIN_PRS} pull requests have this cause now, or it has not failed for ${QUIET_DAYS} days.`)) console.log(`closed ${title}`);
   }
 }

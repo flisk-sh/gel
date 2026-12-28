@@ -17,7 +17,8 @@ one, for weeks. The repair for forks is not possible: GEL does not write to othe
 - 3 or more pull requests with one cause are a problem of the repository, not of the people. A conflicting file then gets one
   file per change; a step that takes 60 seconds or less then also runs before the push.
 - The job writes a table and, for such a cause, an issue in this repository. At most 3 new issues a week, the largest first. It
-  closes an issue when the cause is gone. The change itself is a normal pull request, made by a person or an agent.
+  closes an issue when the cause is gone. A step that has not failed for 7 days counts as gone (added 2026-12-28, issue 833: a step
+  fixed on 2026-12-24 was still raised on 2026-12-28 for its older failures). The change itself is a normal pull request, made by a person or an agent.
 - The CI check always stays. A local hook can be skipped, and commits made on github.com never pass one.
 
 ## Alternatives
