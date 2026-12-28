@@ -5,6 +5,7 @@ import { readFileSync } from "node:fs";
 import { readCheckRuns } from "../lib/check-runs.mjs";
 import { redRuns, isCiRepair, billingBlocked, sonarBlocked, running, inTurn, besideRepair, counted, updateHistory, reportMarkdown } from "../lib/red-defaults.mjs";
 import { newest } from "../lib/merge-green.mjs";
+import { DAYS, fixesOf, kinds, kindsMarkdown, repeats } from "../lib/mistakes.mjs";
 import { orgGh } from "../lib/org-pr.mjs";
 import { brokenSites } from "../lib/site-watch.mjs";
 import { tracedRepos } from "../lib/trace-watch.mjs";
@@ -20,6 +21,20 @@ try { menus = brokenSites(readFileSync(opt("menus") ?? "/dev/null", "utf8"), Dat
 // Error groups from Flisk Traces (scripts/trace-watch.mjs, ADR 0044): one line per group, facts only, never an error's text.
 let traced = {};
 try { traced = tracedRepos(readFileSync(opt("traces") ?? "/dev/null", "utf8")); } catch { /* the watch has not run yet, or has no access */ }
+// Kinds of mistakes that came back (lib/mistakes.mjs, ADR 0106), from what merged fixes say about themselves. Public repositories only: this list is public.
+let fixes = [];
+try {
+  const since = new Date(Date.now() - DAYS * 86_400_000).toISOString().slice(0, 10);
+  const q = encodeURIComponent(`org:${org} is:pr is:merged is:public "Mistake:" "Keeps:" in:body merged:>=${since}`);
+  const found = [];
+  for (let page = 1; page <= 10; page++) { // GitHub's search gives 1000 at most, the newest first here
+    const { items } = api(`search/issues?q=${q}&sort=created&order=desc&per_page=100&page=${page}`);
+    found.push(...items);
+    if (items.length < 100) break;
+  }
+  fixes = fixesOf(found);
+} catch (e) { console.error(`skip the kinds of mistakes: ${firstLine(e)}`); }
+const again = repeats(fixes, `${org}/gel`);
 const red = [];
 const everRed = [];
 const blocked = [];
@@ -36,7 +51,7 @@ for (const r of repos.filter((x) => !only || only.includes(x.name))) {
     const unpaid = sonarBlocked(runs, { isPrivate: r.private });
     if (unpaid.length) sonar.push({ repo: `${org}/${r.name}`, checks: unpaid });
     if (stuck.length || running(runs, statuses)) held.add(`${org}/${r.name}`);
-    const failing = [...redRuns(runs, { isPrivate: r.private, statuses }), ...(sites[`${org}/${r.name}`] ?? []), ...(menus[`${org}/${r.name}`] ?? []), ...(traced[`${org}/${r.name}`] ?? [])];
+    const failing = [...redRuns(runs, { isPrivate: r.private, statuses }), ...(sites[`${org}/${r.name}`] ?? []), ...(menus[`${org}/${r.name}`] ?? []), ...(traced[`${org}/${r.name}`] ?? []), ...(again[`${org}/${r.name}`] ?? [])];
     if (!failing.length) continue;
     const open = api(`repos/${org}/${r.name}/pulls?state=open&per_page=100`).filter(isCiRepair);
     if (counted(failing).length) everRed.push({ repo: `${org}/${r.name}`, failing: counted(failing) });
@@ -50,5 +65,5 @@ try { before = JSON.parse(readFileSync(opt("previous") ?? "/dev/null", "utf8")).
 // a repository that was only skipped for an open fix PR is still red; the fix PR that merged is the one to name
 const mergedFix = (repo) => { try { return api(`search/issues?q=${encodeURIComponent(`repo:${repo} is:pr is:merged head:claude/ fix(ci)`)}&sort=updated&per_page=1`).items?.[0]?.html_url; } catch { return undefined; } };
 const history = updateHistory(before, everRed, at, mergedFix, held);
-if (opt("report")) (await import("node:fs")).writeFileSync(opt("report"), reportMarkdown(history, at, blocked, sonar));
-console.log(JSON.stringify({ at, ...inTurn(red, at), blocked, sonar, history }, null, 2));
+if (opt("report")) (await import("node:fs")).writeFileSync(opt("report"), `${reportMarkdown(history, at, blocked, sonar)}${kindsMarkdown(kinds(fixes))}`);
+console.log(JSON.stringify({ at, ...inTurn(red, at), blocked, sonar, kinds: kinds(fixes), history }, null, 2));
