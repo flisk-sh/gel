@@ -66,3 +66,9 @@ test("a blocked GitHub account is found in every form of its address", () => {
   for (const address of blocked) assert.equal(judge(address, list), "blocked", address);
   for (const address of ["https://github.com/orgs/acme-two", "https://api.github.com/", "https://github.com/%"]) assert.equal(judge(address, list), "unknown", address);
 });
+
+test("an archive or file-service copy of a blocked place is blocked, and is never trusted", () => {
+  const list = { version: 1, anybody: [], trusted: { domains: ["good.org"], archive: [], github: [] }, blocked: { domains: ["bad.com"], archive: [], github: ["acme"] } };
+  for (const address of ["https://web.archive.org/web/2024/https://bad.com/x", "https://cdn.jsdelivr.net/gh/acme/x@1/a.js"]) assert.equal(judge(address, list), "blocked", address);
+  assert.equal(judge("https://web.archive.org/web/2024/https://good.org/", list), "unknown");
+});
