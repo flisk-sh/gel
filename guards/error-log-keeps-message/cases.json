@@ -1,0 +1,81 @@
+[
+ {
+  "name": "message in the first string",
+  "label": "good",
+  "files": {
+   "wrangler.toml": "name = 'x'\n",
+   "src/app.js": "console.error(`[x] ${e?.name}: ${e?.message}`, e?.stack);\n"
+  }
+ },
+ {
+  "name": "not a Worker",
+  "label": "good",
+  "files": {
+   "src/app.js": "console.error('x failed', e);\n"
+  }
+ },
+ {
+  "name": "in a test",
+  "label": "good",
+  "files": {
+   "wrangler.toml": "name = 'x'\n",
+   "test/app.test.js": "console.error('x', e);\n"
+  }
+ },
+ {
+  "name": "in a build script",
+  "label": "good",
+  "files": {
+   "wrangler.toml": "name = 'x'\n",
+   "scripts/a.mjs": "console.error('x', error);\n"
+  }
+ },
+ {
+  "name": "in a comment",
+  "label": "good",
+  "files": {
+   "wrangler.toml": "name = 'x'\n",
+   "src/app.js": "run(); // console.error('x', e)\n"
+  }
+ },
+ {
+  "name": "gel-ignore on the line",
+  "label": "good",
+  "files": {
+   "wrangler.toml": "name = 'x'\n",
+   "src/app.js": "console.error('x', e); // gel-ignore\n"
+  }
+ },
+ {
+  "name": "a count after the label",
+  "label": "good",
+  "files": {
+   "wrangler.toml": "name = 'x'\n",
+   "src/app.js": "console.error('bad entries', bad);\n"
+  }
+ },
+ {
+  "name": "a label and the caught error",
+  "label": "bad",
+  "files": {
+   "wrangler.toml": "name = 'x'\n",
+   "src/app.ts": "console.error('[x] request failed:', error);\n"
+  }
+ },
+ {
+  "name": "a short name for the error",
+  "label": "bad",
+  "files": {
+   "wrangler.jsonc": "{}\n",
+   "src/app.js": "} catch (e) { console.error(\"[jobs]\", e);\n"
+  }
+ },
+ {
+  "name": "a template label without the error",
+  "label": "bad",
+  "files": {
+   "wrangler.toml": "name = 'x'\n",
+   "worker/index.js": "console.error(`failed`, err);\n"
+  }
+ }
+]
