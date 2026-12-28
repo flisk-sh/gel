@@ -13,7 +13,7 @@ import { copyOf } from "../lib/shared-files.mjs";
 
 const text = readFileSync(new URL(`../${POLICY}`, import.meta.url), "utf8"), policy = JSON.parse(text);
 /** Every version and the hash of its text. A new text is a new version: add a line, never change one. */
-const VERSIONS = { 1: "ab7c9f85" };
+const VERSIONS = { 1: "ab7c9f85", 2: "6ef60028" };
 
 const changed = (edit) => { const p = structuredClone(policy); edit(p); return problems(JSON.stringify(p)); };
 
@@ -51,7 +51,9 @@ test("a schema keyword the checker does not know stops it", () => {
 });
 
 test("the ledger's page names exactly the rules that the policy says it checks", () => {
-  assert.deepEqual(policy.rules.filter((r) => r.control.by === "ledger").map((r) => r.id), CHECKED);
+  // switched off (docs/adr/0121): the code of its page is kept, and no rule may name it as its control
+  const off = /^OFF = "1"$/m.test(readFileSync(new URL("../ledger/wrangler.toml", import.meta.url), "utf8"));
+  assert.deepEqual(policy.rules.filter((r) => r.control.by === "ledger").map((r) => r.id), off ? [] : CHECKED);
   assert.ok(LINK.endsWith(`/${POLICY}`));
   const html = page(new Ledger(nodeStore()), Date.parse("2026-12-27T12:00:00Z"));
   for (const id of CHECKED) assert.ok(html.includes(`>${id}</a>`), id);
