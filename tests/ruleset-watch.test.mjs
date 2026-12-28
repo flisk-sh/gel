@@ -148,7 +148,7 @@ function chatHarness({ checks = ["gel / GEL guards"], actors = [admins[0], key, 
 test("chat requires test, from GitHub Actions, and only deploy keys may skip it: one save brings it there, the next run changes nothing", () => {
   const h = chatHarness();
   assert.equal(watchOne(h.deps), "restored");
-  assert.deepEqual(h.now().rules[0].parameters.required_status_checks, [{ context: "gel / GEL guards" }, { context: "test", integration_id: 15368 }]);
+  assert.deepEqual(h.now().rules[0].parameters.required_status_checks, [{ context: "gel / GEL guards" }, { context: "test", integration_id: 15368 }, { context: "CI passed", integration_id: 15368 }]);
   assert.deepEqual(h.now().bypass_actors, [key]);
   assert.match(h.log.raised[0][1], /Taken off its bypass list: OrganizationAdmin, Repository admin\. Nothing else/);
   assert.equal(watchOne(h.deps), "ok");
@@ -177,4 +177,30 @@ test("a bypass list that cannot be saved, read or changed (dry run) is an alarm;
 test("a repository without `bypass` keeps its bypass list as it is", () => {
   assert.deepEqual(extraBypass({ bypass_actors: admins }, undefined), []);
   assert.deepEqual(withChecks({ ...ruleset([]), bypass_actors: admins }, GEL).bypass_actors, admins);
+});
+
+test("a repository with no ruleset gets one that requires its checks and lets nobody skip it; the next run changes nothing", () => {
+  const code = WATCH.find((w) => w.repo === "code");
+  let now = [];
+  const log = { made: [], raised: [], closed: [] };
+  const deps = {
+    ...code, read: () => now.flatMap((r) => r.rules), rulesets: () => now, put: () => assert.fail("nothing to change"),
+    create: (body) => { log.made.push(body); now = [{ id: 9, ...body }]; },
+    raise: (t, b) => log.raised.push([t, b]), close: (t, why) => log.closed.push([t, why]),
+  };
+  assert.equal(watchOne({ ...deps, apply: false }), "alarm");
+  assert.equal(log.made.length, 0, "a dry run makes nothing");
+  assert.equal(watchOne(deps), "restored");
+  assert.deepEqual(log.made[0].rules[0].parameters.required_status_checks, [{ context: "CI passed", integration_id: 15368 }]);
+  assert.deepEqual(log.made[0].bypass_actors, []);
+  assert.deepEqual([log.made[0].target, log.made[0].enforcement], ["branch", "active"]);
+  assert.match(log.raised.at(-1)[1], /one was made that requires them/);
+  assert.equal(watchOne(deps), "ok");
+  assert.equal(log.made.length, 1);
+});
+
+test("a ruleset that is made but does not take ends in an alarm", () => {
+  const h = harness({ rules: [], rulesets: [] });
+  assert.equal(watchOne({ ...h.deps, create: () => {} }), "alarm");
+  assert.match(h.log.raised[0][1], /still not required/);
 });
