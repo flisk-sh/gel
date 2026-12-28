@@ -1,6 +1,6 @@
-# Open issues (2026-12-28 10:07 UTC)
+# Open issues (2026-12-28 11:45 UTC)
 
-450 open issues in 99 repositories; 194 are in the queues below (at most 20 each).
+451 open issues in 100 repositories; 195 are in the queues below (at most 20 each).
 
 | Repository | Open | In queue | Taken by an open PR | Hunts to close |
 |---|---|---|---|---|
@@ -103,3 +103,4 @@
 | flisk-sh/real-package | 1 | 0 | 0 | 0 |
 | flisk-sh/pin-check | 1 | 0 | 0 | 0 |
 | flisk-sh/websites | 1 | 1 | 0 | 0 |
+| flisk-sh/awesome-mcp-servers | 1 | 1 | 0 | 0 |
