@@ -1,20 +1,21 @@
 {
-  "at": "2026-12-28T03:29:02.602Z",
+  "at": "2026-12-28T03:45:09.286Z",
   "red": [
     {
-      "repo": "flisk-sh/flisk-example",
-      "branch": "master",
-      "private": false,
-      "failing": [
-        "🧪 Flisk end-to-end smoke test"
-      ]
-    },
-    {
-      "repo": "flisk-sh/flisk-service-definitions",
+      "repo": "flisk-sh/pages",
       "branch": "main",
       "private": false,
       "failing": [
-        "SonarCloud Code Analysis"
+        "Live site https://publish.flisk.si/: sends visitors to https://pages.flisk.si with 302, a temporary redirect: answer 301 or 308",
+        "Live site https://pages.flisk.si/: for search engines, its front page lacks: a <title> that names Flisk. Add them to the HTML the server sends. Where one page serves several addresses, give each its own canonical link, never one fixed tag"
+      ]
+    },
+    {
+      "repo": "flisk-sh/cogito",
+      "branch": "main",
+      "private": false,
+      "failing": [
+        "Live site https://cogito.flisk.si/: the front page has no Flisk header: add the script https://flisk.si/assets/bar.js to it, or write gel:no-site-chrome and the reason in the page"
       ]
     },
     {
@@ -64,20 +65,38 @@
   ],
   "waiting": [
     {
-      "repo": "flisk-sh/pages",
+      "repo": "flisk-sh/partners",
       "branch": "main",
       "private": false,
       "failing": [
-        "Live site https://publish.flisk.si/: sends visitors to https://pages.flisk.si with 302, a temporary redirect: answer 301 or 308",
-        "Live site https://pages.flisk.si/: for search engines, its front page lacks: a <title> that names Flisk. Add them to the HTML the server sends. Where one page serves several addresses, give each its own canonical link, never one fixed tag"
+        "Live site https://partners.flisk.si/: needs a new sitemap.xml, and GEL cannot place it by rule (the wrangler file at the root serves partners.flisk.si, ads.flisk.si): serve /sitemap.xml with the pages that answer 200 and may be indexed, and name it in robots.txt",
+        "Live site https://partners.flisk.si/: for search engines, its front page lacks: a canonical link to its own address, og:image. Add them to the HTML the server sends. Where one page serves several addresses, give each its own canonical link, never one fixed tag",
+        "Live site https://partners.flisk.si/: for visitors, it lacks what our best sites have: a \"not found\" page (https://partners.flisk.si/gel-no-such-page answers 200: answer 404 there, and keep 200 for every real address, also the ones only the app's own router knows). Each repair brings its test",
+        "Live site https://ads.flisk.si/: sends visitors to https://partners.flisk.si with 302, a temporary redirect: answer 301 or 308"
       ]
     },
     {
-      "repo": "flisk-sh/cogito",
+      "repo": "flisk-sh/code",
       "branch": "main",
       "private": false,
       "failing": [
-        "Live site https://cogito.flisk.si/: the front page has no Flisk header: add the script https://flisk.si/assets/bar.js to it, or write gel:no-site-chrome and the reason in the page"
+        "Live site https://getcode.flisk.si/: sends visitors to https://code.flisk.si with 302, a temporary redirect: answer 301 or 308"
+      ]
+    },
+    {
+      "repo": "flisk-sh/flisk-example",
+      "branch": "master",
+      "private": false,
+      "failing": [
+        "🧪 Flisk end-to-end smoke test"
+      ]
+    },
+    {
+      "repo": "flisk-sh/flisk-service-definitions",
+      "branch": "main",
+      "private": false,
+      "failing": [
+        "SonarCloud Code Analysis"
       ]
     },
     {
@@ -376,6 +395,7 @@
   ],
   "blocked": [],
   "sonar": [],
+  "kinds": [],
   "history": {
     "flisk-sh/flisk-cli-extensions": {
       "since": "2026-12-20T22:15:43.582Z",
