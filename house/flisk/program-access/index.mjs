@@ -2,7 +2,7 @@
 // program-access: a site of ours that a person can use, a program can use too (flisk-sh/.github docs/PRODUCT.md, "A program can use
 // it too"). A Worker with its own address has an OpenAPI description, in a file or made in code, or docs/gel.json says why not:
 // "api": { "none": "Runs only in your browser." }. It asks for no particular route, so a site whose calls only its own pages can make
-// is found too. ADR 0118.
+// is found too. ADR 0119.
 import { isBuild, isTest, sources, specFiles } from "../../../lib/api-file.mjs";
 
 export const name = "program-access";

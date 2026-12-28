@@ -3,7 +3,7 @@
   "set": "flisk",
   "guard": "flisk-product",
   "what": "A site a person can use and a program can't",
-  "rule": "a Worker repo whose root `wrangler` config gives it a custom domain under one of our hosts (`own_hosts`), with no OpenAPI file, no source file that makes or serves one and no `llms.txt` that links one, and no reason in `docs/gel.json`: `\"api\": {\"none\": \"why\"}` ([ADR 0118](adr/0118-a-program-can-use-what-a-person-can.md))",
+  "rule": "a Worker repo whose root `wrangler` config gives it a custom domain under one of our hosts (`own_hosts`), with no OpenAPI file, no source file that makes or serves one and no `llms.txt` that links one, and no reason in `docs/gel.json`: `\"api\": {\"none\": \"why\"}` ([ADR 0119](adr/0119-a-program-can-use-what-a-person-can.md))",
   "kinds": [
     "worker"
   ],
