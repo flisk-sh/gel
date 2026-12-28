@@ -1,21 +1,21 @@
 {
-  "at": "2026-12-28T20:34:58.062Z",
+  "at": "2026-12-28T21:36:54.834Z",
   "red": [
     {
-      "repo": "flisk-sh/platform",
+      "repo": "flisk-sh/jobs",
       "branch": "main",
       "private": false,
       "failing": [
-        "fresh",
-        "Live site https://platform.flisk.si/: for its next stage, it does not say when somebody is finished (\"finished\" in docs/gel.json). Name what a visitor came for as docs/adr/0110 of flisk-sh/gel says: a button or link that is there already, or a page where the thing itself happens. Only when there is none, give the button a data-flisk-event name. A test checks that the name is on the page"
+        "test"
       ]
     },
     {
-      "repo": "flisk-sh/pages",
+      "repo": "flisk-sh/flisk-cli",
       "branch": "main",
       "private": false,
       "failing": [
-        "publish / Deploy"
+        "PR bot (cancelled)",
+        "Trace group 65a8198a2212ae4d: discord-bot /scheduled error, 1 events, first 2026-12-28T12:46Z, last 2026-12-28T12:46Z, commit unknown. The error text is in flisk-sh/.github-private, branch trace-notes, trace-notes.json; do not copy it into a public place."
       ]
     },
     {
@@ -27,13 +27,11 @@
       ]
     },
     {
-      "repo": "flisk-sh/cogito",
+      "repo": "flisk-sh/awesome-mcp-servers",
       "branch": "main",
       "private": false,
       "failing": [
-        "Live site https://cogito.flisk.si/: for search engines, its front page lacks: a <title> that names Flisk, a meta description, a canonical link to its own address, og:image. Add them to the HTML the server sends. Where one page serves several addresses, give each its own canonical link, never one fixed tag",
-        "Live site https://cogito.flisk.si/: for visitors, it lacks what our best sites have: a way back from a wrong address (https://cogito.flisk.si/gel-no-such-page shows a bare message: answer 404 with a page that has the shared header and a link to the front page); text in the HTML the server sends (23 words, and at least 50 are needed: say what the site is for and link its main pages, so that who reads without scripts sees more than an empty page). Each repair brings its test",
-        "Live site https://cogito.flisk.si/: for its next stage, it does not say when somebody is finished (\"finished\" in docs/gel.json). Name what a visitor came for as docs/adr/0110 of flisk-sh/gel says: a button or link that is there already, or a page where the thing itself happens. Only when there is none, give the button a data-flisk-event name. A test checks that the name is on the page"
+        "Live site https://mcps.flisk.si/: for its next stage, it does not say when somebody is finished (\"finished\" in docs/gel.json). Name what a visitor came for as docs/adr/0110 of flisk-sh/gel says: a button or link that is there already, or a page where the thing itself happens. Only when there is none, give the button a data-flisk-event name. A test checks that the name is on the page"
       ]
     },
     {
@@ -46,6 +44,22 @@
     }
   ],
   "waiting": [
+    {
+      "repo": "flisk-sh/partners",
+      "branch": "main",
+      "private": false,
+      "failing": [
+        "Live site https://partners.flisk.si/: needs a new sitemap.xml, and GEL cannot place it by rule (the wrangler file at the root serves partners.flisk.si, ads.flisk.si): serve /sitemap.xml with the pages that answer 200 and may be indexed, and name it in robots.txt"
+      ]
+    },
+    {
+      "repo": "flisk-sh/code",
+      "branch": "main",
+      "private": false,
+      "failing": [
+        "SonarCloud Code Analysis"
+      ]
+    },
     {
       "repo": "flisk-sh/flisk.si",
       "branch": "main",
@@ -66,69 +80,47 @@
       ]
     },
     {
-      "repo": "flisk-sh/jobs",
-      "branch": "main",
-      "private": false,
-      "failing": [
-        "test"
-      ]
-    },
-    {
-      "repo": "flisk-sh/flisk-cli",
-      "branch": "main",
-      "private": false,
-      "failing": [
-        "Dependabot",
-        "PR bot (cancelled)",
-        "Trace group 65a8198a2212ae4d: discord-bot /scheduled error, 1 events, first 2026-12-28T12:46Z, last 2026-12-28T12:46Z, commit unknown. The error text is in flisk-sh/.github-private, branch trace-notes, trace-notes.json; do not copy it into a public place."
-      ]
-    },
-    {
-      "repo": "flisk-sh/partners",
-      "branch": "main",
-      "private": false,
-      "failing": [
-        "Live site https://partners.flisk.si/: needs a new sitemap.xml, and GEL cannot place it by rule (the wrangler file at the root serves partners.flisk.si, ads.flisk.si): serve /sitemap.xml with the pages that answer 200 and may be indexed, and name it in robots.txt"
-      ]
-    },
-    {
-      "repo": "flisk-sh/ship",
-      "branch": "main",
-      "private": false,
-      "failing": [
-        "canary"
-      ]
-    },
-    {
-      "repo": "flisk-sh/code",
-      "branch": "main",
-      "private": false,
-      "failing": [
-        "SonarCloud Code Analysis"
-      ]
-    },
-    {
-      "repo": "flisk-sh/awesome-mcp-servers",
-      "branch": "main",
-      "private": false,
-      "failing": [
-        "Live site https://mcps.flisk.si/: for its next stage, it does not say when somebody is finished (\"finished\" in docs/gel.json). Name what a visitor came for as docs/adr/0110 of flisk-sh/gel says: a button or link that is there already, or a page where the thing itself happens. Only when there is none, give the button a data-flisk-event name. A test checks that the name is on the page"
-      ]
-    },
-    {
       "repo": "flisk-sh/gel",
       "branch": "main",
       "private": false,
       "failing": [
         "A test fails on another day: \"a test that depends on the day is found, and one with a day of its own is not\" passes today and fails with the clock 3 days ahead. Give the test a day of its own, or make its dates relative to now. If it watches something that runs out, such as security.txt, renew that and leave the test.",
         "Mistake seen again: unknown-address-without-page, fixed 2 times in 2 repositories (https://github.com/flisk-sh/partners/pull/85, https://github.com/flisk-sh/pin-check/pull/52). Read those fixes. Add a check that finds the code from before each of them and nothing after it, at the level report, or widen the check that should have found it. The pull request is a fix with the lines \"Mistake: unknown-address-without-page\" and \"Keeps: rule <the check>\"",
+        "Mistake seen again: dropped-connection-not-retried, fixed 2 times in 2 repositories (https://github.com/flisk-sh/badges/pull/65, https://github.com/flisk-sh/search/pull/189). Read those fixes. Add a check that finds the code from before each of them and nothing after it, at the level report, or widen the check that should have found it. The pull request is a fix with the lines \"Mistake: dropped-connection-not-retried\" and \"Keeps: rule <the check>\"",
         "Warnings to judge: docker-hardening, 754 open in 18 repositories. Read the code at each of these places and decide whether you would change it because of the warning: flisk-sh/flisk-import e2e/corpus/custom-dockerfile/svc/docker/Dockerfile.prod:1, flisk-sh/vercel-store services/store/storefront-web/Dockerfile:16, flisk-sh/flisk-import e2e/corpus/node-api-build/api/Dockerfile:1, flisk-sh/flisk-restaurant-example services/guest/reservation-api/.autogenerated/Dockerfile.app.autogenerated:56, flisk-sh/flisk-erp-system services/analytics/business-intelligence-api/.autogenerated/Dockerfile.app.autogenerated:70, flisk-sh/flisk-saas-starter services/app/dashboard-app/.autogenerated/Dockerfile.app.autogenerated:54, flisk-sh/flisk-template-launch services/app/web/Dockerfile:13, flisk-sh/flisk-cli tests/e2e/fixtures/byo-no-curl/Dockerfile:2, flisk-sh/flisk-erp-system services/analytics/analytics-portal-api/.autogenerated/Dockerfile.app.autogenerated:96, flisk-sh/flisk-erp-system services/analytics/bi-dashboard-app/.autogenerated/Dockerfile.app.autogenerated:54. Write each into docs/gel-labels.json as {\"guard\": \"docker-hardening\", \"repo\", \"file\", \"line\", \"verdict\": \"real\" or \"false\", \"why\"}. Who wrote the check does not judge it. A wrong one also becomes a good case of the check, and the check is made narrower. With 95% right of 5 or more, add the check to \"new\" in house/flisk/house.json (docs/adr/0111)"
+      ]
+    },
+    {
+      "repo": "flisk-sh/cogito",
+      "branch": "main",
+      "private": false,
+      "failing": [
+        "Live site https://cogito.flisk.si/: for search engines, its front page lacks: a <title> that names Flisk, a meta description, a canonical link to its own address, og:image. Add them to the HTML the server sends. Where one page serves several addresses, give each its own canonical link, never one fixed tag",
+        "Live site https://cogito.flisk.si/: for visitors, it lacks what our best sites have: a way back from a wrong address (https://cogito.flisk.si/gel-no-such-page shows a bare message: answer 404 with a page that has the shared header and a link to the front page); text in the HTML the server sends (23 words, and at least 50 are needed: say what the site is for and link its main pages, so that who reads without scripts sees more than an empty page). Each repair brings its test",
+        "Live site https://cogito.flisk.si/: for its next stage, it does not say when somebody is finished (\"finished\" in docs/gel.json). Name what a visitor came for as docs/adr/0110 of flisk-sh/gel says: a button or link that is there already, or a page where the thing itself happens. Only when there is none, give the button a data-flisk-event name. A test checks that the name is on the page"
+      ]
+    },
+    {
+      "repo": "flisk-sh/platform",
+      "branch": "main",
+      "private": false,
+      "failing": [
+        "Live site https://platform.flisk.si/: for its next stage, it does not say when somebody is finished (\"finished\" in docs/gel.json). Name what a visitor came for as docs/adr/0110 of flisk-sh/gel says: a button or link that is there already, or a page where the thing itself happens. Only when there is none, give the button a data-flisk-event name. A test checks that the name is on the page"
       ]
     }
   ],
   "blocked": [],
   "sonar": [],
   "kinds": [
+    {
+      "kind": "dropped-connection-not-retried",
+      "fixes": 2,
+      "repos": [
+        "flisk-sh/badges",
+        "flisk-sh/search"
+      ],
+      "keeps": "test withRetry asks again when the connection drops"
+    },
     {
       "kind": "unknown-address-without-page",
       "fixes": 2,
@@ -147,12 +139,20 @@
       "keeps": "test services/app/web/tests/trends.test.ts"
     },
     {
-      "kind": "dropped-connection-not-retried",
+      "kind": "copy-of-a-live-description-went-stale",
       "fixes": 1,
       "repos": [
-        "flisk-sh/badges"
+        "flisk-sh/platform"
       ],
-      "keeps": "test withRetry asks again when the connection drops"
+      "keeps": "test fresh"
+    },
+    {
+      "kind": "deploy-check-behind-the-worker",
+      "fixes": 1,
+      "repos": [
+        "flisk-sh/pages"
+      ],
+      "keeps": "test the deploy expects the status the front page answers"
     },
     {
       "kind": "invisible-element-takes-space",
@@ -161,6 +161,22 @@
         "flisk-sh/flisk.si"
       ],
       "keeps": "test scripts/bar-live-test.mjs at 320 px"
+    },
+    {
+      "kind": "known-site-left-off-the-list",
+      "fixes": 1,
+      "repos": [
+        "flisk-sh/login"
+      ],
+      "keeps": "test a sign-in from the sign-in page of code.flisk.si is not logged"
+    },
+    {
+      "kind": "page-lacks-what-a-search-engine-reads",
+      "fixes": 1,
+      "repos": [
+        "flisk-sh/cogito"
+      ],
+      "keeps": "test says what it is to a search engine"
     },
     {
       "kind": "partial-answer-treated-as-whole",
@@ -225,7 +241,9 @@
       "since": "2026-12-27T23:22:17.364Z",
       "failing": [
         "publish / Deploy"
-      ]
+      ],
+      "fixedAt": "2026-12-28T21:36:54.834Z",
+      "pr": "https://github.com/flisk-sh/pages/pull/439"
     },
     "flisk-sh/flisk-marketplaces": {
       "since": "2026-12-20T22:15:43.582Z",
@@ -387,7 +405,6 @@
     "flisk-sh/flisk-cli": {
       "since": "2026-12-28T19:33:14.402Z",
       "failing": [
-        "Dependabot",
         "PR bot (cancelled)",
         "Trace group 65a8198a2212ae4d: discord-bot /scheduled error, 1 events, first 2026-12-28T12:46Z, last 2026-12-28T12:46Z, commit unknown. The error text is in flisk-sh/.github-private, branch trace-notes, trace-notes.json; do not copy it into a public place."
       ]
@@ -613,7 +630,9 @@
       "since": "2026-12-28T15:26:39.968Z",
       "failing": [
         "canary"
-      ]
+      ],
+      "fixedAt": "2026-12-28T21:36:54.834Z",
+      "pr": "https://github.com/flisk-sh/ship/pull/163"
     },
     "flisk-sh/flisk-template-analog": {
       "since": "2026-12-24T23:23:04.562Z",
@@ -643,7 +662,9 @@
       "since": "2026-12-28T17:30:07.035Z",
       "failing": [
         "fresh"
-      ]
+      ],
+      "fixedAt": "2026-12-28T21:36:54.834Z",
+      "pr": "https://github.com/flisk-sh/platform/pull/128"
     },
     "flisk-sh/flisk-export": {
       "since": "2026-12-25T20:29:39.154Z",
