@@ -1,23 +1,21 @@
 {
-  "at": "2026-12-28T14:24:17.374Z",
+  "at": "2026-12-28T15:26:39.968Z",
   "red": [
     {
-      "repo": "flisk-sh/flisk-service-definitions",
+      "repo": "flisk-sh/chat",
       "branch": "main",
       "private": false,
       "failing": [
-        "SonarCloud Code Analysis"
+        "measure / Measure north star",
+        "Live site https://chat.flisk.si/: for visitors, it lacks what our best sites have: text in the HTML the server sends (13 words, and at least 50 are needed: say what the site is for and link its main pages, so that who reads without scripts sees more than an empty page). Each repair brings its test"
       ]
     },
     {
-      "repo": "flisk-sh/pages",
+      "repo": "flisk-sh/cogito",
       "branch": "main",
       "private": false,
       "failing": [
-        "codeql / Analyze (javascript-typescript) (cancelled)",
-        "codeql / Analyze (actions) (cancelled)",
-        "Live site https://publish.flisk.si/: sends visitors to https://pages.flisk.si with 302, a temporary redirect: answer 301 or 308",
-        "Live site https://pages.flisk.si/: for search engines, its front page lacks: a <title> that names Flisk. Add them to the HTML the server sends. Where one page serves several addresses, give each its own canonical link, never one fixed tag"
+        "Live site https://cogito.flisk.si/: the front page has no Flisk header: add the script https://flisk.si/assets/bar.js to it, or write gel:no-site-chrome and the reason in the page"
       ]
     },
     {
@@ -31,12 +29,12 @@
       ]
     },
     {
-      "repo": "flisk-sh/business",
+      "repo": "flisk-sh/trends",
       "branch": "main",
       "private": false,
       "failing": [
-        "Live site https://business.flisk.si/: for visitors, it lacks what our best sites have: a \"not found\" page (https://business.flisk.si/gel-no-such-page answers 200: answer 404 there, and keep 200 for every real address, also the ones only the app's own router knows); text in the HTML the server sends (31 words, and at least 50 are needed: say what the site is for and link its main pages, so that who reads without scripts sees more than an empty page). Each repair brings its test",
-        "Live site https://business.flisk.si/: for its next stage, it does not say when somebody is finished (\"finished\" in docs/gel.json). Name what a visitor came for as docs/adr/0110 of flisk-sh/gel says: a button or link that is there already, or a page where the thing itself happens. Only when there is none, give the button a data-flisk-event name. A test checks that the name is on the page"
+        "Live site https://trends.flisk.si/: for search engines, its front page lacks: a canonical link to its own address, og:image. Add them to the HTML the server sends. Where one page serves several addresses, give each its own canonical link, never one fixed tag",
+        "Live site https://trends.flisk.si/: for visitors, it lacks what our best sites have: a \"not found\" page (https://trends.flisk.si/gel-no-such-page answers 200: answer 404 there, and keep 200 for every real address, also the ones only the app's own router knows); text in the HTML the server sends (20 words, and at least 50 are needed: say what the site is for and link its main pages, so that who reads without scripts sees more than an empty page). Each repair brings its test"
       ]
     },
     {
@@ -50,6 +48,41 @@
     }
   ],
   "waiting": [
+    {
+      "repo": "flisk-sh/ship",
+      "branch": "main",
+      "private": false,
+      "failing": [
+        "canary",
+        "Live site https://ship.flisk.si/: for search engines, its front page lacks: a <title> that names Flisk. Add them to the HTML the server sends. Where one page serves several addresses, give each its own canonical link, never one fixed tag",
+        "Live site https://ship.flisk.si/: for visitors, it lacks what our best sites have: text in the HTML the server sends (34 words, and at least 50 are needed: say what the site is for and link its main pages, so that who reads without scripts sees more than an empty page). Each repair brings its test"
+      ]
+    },
+    {
+      "repo": "flisk-sh/code",
+      "branch": "main",
+      "private": false,
+      "failing": [
+        "SonarCloud Code Analysis"
+      ]
+    },
+    {
+      "repo": "flisk-sh/website",
+      "branch": "master",
+      "private": false,
+      "failing": [
+        "sync"
+      ]
+    },
+    {
+      "repo": "flisk-sh/pages",
+      "branch": "main",
+      "private": false,
+      "failing": [
+        "Live site https://publish.flisk.si/: sends visitors to https://pages.flisk.si with 302, a temporary redirect: answer 301 or 308",
+        "Live site https://pages.flisk.si/: for search engines, its front page lacks: a <title> that names Flisk. Add them to the HTML the server sends. Where one page serves several addresses, give each its own canonical link, never one fixed tag"
+      ]
+    },
     {
       "repo": "flisk-sh/homebrew-tap",
       "branch": "main",
@@ -65,31 +98,6 @@
       "failing": [
         "Live sites with the menu of assets/side.js, all 3 of them, side menu: \"API keys\" is lit, and another page is open (wide, empty and 1 more)",
         "Live sites with the menu of assets/side.js, all 3 of them, side menu: there is no side menu (phone, empty)"
-      ]
-    },
-    {
-      "repo": "flisk-sh/cogito",
-      "branch": "main",
-      "private": false,
-      "failing": [
-        "Live site https://cogito.flisk.si/: the front page has no Flisk header: add the script https://flisk.si/assets/bar.js to it, or write gel:no-site-chrome and the reason in the page"
-      ]
-    },
-    {
-      "repo": "flisk-sh/code",
-      "branch": "main",
-      "private": false,
-      "failing": [
-        "SonarCloud Code Analysis"
-      ]
-    },
-    {
-      "repo": "flisk-sh/trends",
-      "branch": "main",
-      "private": false,
-      "failing": [
-        "Live site https://trends.flisk.si/: for search engines, its front page lacks: a canonical link to its own address, og:image. Add them to the HTML the server sends. Where one page serves several addresses, give each its own canonical link, never one fixed tag",
-        "Live site https://trends.flisk.si/: for visitors, it lacks what our best sites have: a \"not found\" page (https://trends.flisk.si/gel-no-such-page answers 200: answer 404 there, and keep 200 for every real address, also the ones only the app's own router knows); text in the HTML the server sends (20 words, and at least 50 are needed: say what the site is for and link its main pages, so that who reads without scripts sees more than an empty page). Each repair brings its test"
       ]
     },
     {
@@ -164,14 +172,6 @@
       "private": false,
       "failing": [
         "Live site https://fleet.flisk.si/: for search engines, its front page lacks: a <title> that names Flisk. Add them to the HTML the server sends. Where one page serves several addresses, give each its own canonical link, never one fixed tag"
-      ]
-    },
-    {
-      "repo": "flisk-sh/chat",
-      "branch": "main",
-      "private": false,
-      "failing": [
-        "Live site https://chat.flisk.si/: for visitors, it lacks what our best sites have: text in the HTML the server sends (13 words, and at least 50 are needed: say what the site is for and link its main pages, so that who reads without scripts sees more than an empty page). Each repair brings its test"
       ]
     },
     {
@@ -313,15 +313,6 @@
       "private": false,
       "failing": [
         "Live site https://voto.flisk.si/: for search engines, its front page lacks: a <title> that names Flisk, og:image. Add them to the HTML the server sends. Where one page serves several addresses, give each its own canonical link, never one fixed tag"
-      ]
-    },
-    {
-      "repo": "flisk-sh/ship",
-      "branch": "main",
-      "private": false,
-      "failing": [
-        "Live site https://ship.flisk.si/: for search engines, its front page lacks: a <title> that names Flisk. Add them to the HTML the server sends. Where one page serves several addresses, give each its own canonical link, never one fixed tag",
-        "Live site https://ship.flisk.si/: for visitors, it lacks what our best sites have: text in the HTML the server sends (34 words, and at least 50 are needed: say what the site is for and link its main pages, so that who reads without scripts sees more than an empty page). Each repair brings its test"
       ]
     },
     {
@@ -475,8 +466,6 @@
     "flisk-sh/pages": {
       "since": "2026-12-27T23:22:17.364Z",
       "failing": [
-        "codeql / Analyze (javascript-typescript) (cancelled)",
-        "codeql / Analyze (actions) (cancelled)",
         "Live site https://publish.flisk.si/: sends visitors to https://pages.flisk.si with 302, a temporary redirect: answer 301 or 308"
       ]
     },
@@ -586,13 +575,10 @@
       "pr": "https://github.com/flisk-sh/secrets/pull/149"
     },
     "flisk-sh/chat": {
-      "since": "2026-12-28T01:22:20.018Z",
+      "since": "2026-12-28T15:26:39.968Z",
       "failing": [
-        "Trace group f0b9f9545b4ad05b: chat /api/run unexpected, 1 events, first 2026-12-28T00:11Z, last 2026-12-28T00:11Z, commit 818109a. The error text is in flisk-sh/.github-private, branch trace-notes, trace-notes.json; do not copy it into a public place.",
-        "Trace group 6c38d96dfec4e38a: chat /api/run unexpected, 1 events, first 2026-12-28T00:11Z, last 2026-12-28T00:11Z, commit 818109a. The error text is in flisk-sh/.github-private, branch trace-notes, trace-notes.json; do not copy it into a public place."
-      ],
-      "fixedAt": "2026-12-28T07:32:54.243Z",
-      "pr": "https://github.com/flisk-sh/chat/pull/1248"
+        "measure / Measure north star"
+      ]
     },
     "flisk-sh/md2html": {
       "since": "2026-12-21T01:08:46.531Z",
@@ -675,12 +661,10 @@
       "pr": "https://github.com/flisk-sh/demos/pull/63"
     },
     "flisk-sh/website": {
-      "since": "2026-12-28T05:22:59.524Z",
+      "since": "2026-12-28T15:26:39.968Z",
       "failing": [
-        "deploy / Deploy"
-      ],
-      "fixedAt": "2026-12-28T12:22:51.012Z",
-      "pr": "https://github.com/flisk-sh/website/pull/424"
+        "sync"
+      ]
     },
     "flisk-sh/live-preview": {
       "since": "2026-12-23T13:23:23.539Z",
@@ -862,12 +846,10 @@
       "pr": "https://github.com/flisk-sh/translate/pull/62"
     },
     "flisk-sh/ship": {
-      "since": "2026-12-26T01:28:40.291Z",
+      "since": "2026-12-28T15:26:39.968Z",
       "failing": [
-        "Live site https://ship.flisk.si/: needs a new sitemap.xml, and GEL cannot place it by rule (assets run_worker_first takes every path: the Worker would have to serve the file): serve /sitemap.xml with the pages that answer 200 and may be indexed, and name it in robots.txt"
-      ],
-      "fixedAt": "2026-12-26T19:24:49.041Z",
-      "pr": "https://github.com/flisk-sh/ship/pull/138"
+        "canary"
+      ]
     },
     "flisk-sh/flisk-template-analog": {
       "since": "2026-12-24T23:23:04.562Z",
