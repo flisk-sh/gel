@@ -1,12 +1,12 @@
 {
-  "at": "2026-12-28T12:22:51.012Z",
+  "at": "2026-12-28T12:36:13.637Z",
   "red": [
     {
-      "repo": "flisk-sh/cogito",
+      "repo": "flisk-sh/fliskos",
       "branch": "main",
       "private": false,
       "failing": [
-        "Live site https://cogito.flisk.si/: the front page has no Flisk header: add the script https://flisk.si/assets/bar.js to it, or write gel:no-site-chrome and the reason in the page"
+        "Mac app (cancelled)"
       ]
     },
     {
@@ -105,6 +105,14 @@
       "failing": [
         "Live sites with the menu of assets/side.js, all 3 of them, side menu: \"API keys\" is lit, and another page is open (wide, empty and 1 more)",
         "Live sites with the menu of assets/side.js, all 3 of them, side menu: there is no side menu (phone, empty)"
+      ]
+    },
+    {
+      "repo": "flisk-sh/cogito",
+      "branch": "main",
+      "private": false,
+      "failing": [
+        "Live site https://cogito.flisk.si/: the front page has no Flisk header: add the script https://flisk.si/assets/bar.js to it, or write gel:no-site-chrome and the reason in the page"
       ]
     },
     {
@@ -425,6 +433,14 @@
       "keeps": "test withRetry asks again when the connection drops"
     },
     {
+      "kind": "invisible-element-takes-space",
+      "fixes": 1,
+      "repos": [
+        "flisk-sh/flisk.si"
+      ],
+      "keeps": "test scripts/bar-live-test.mjs at 320 px"
+    },
+    {
       "kind": "partial-answer-treated-as-whole",
       "fixes": 1,
       "repos": [
@@ -460,12 +476,10 @@
       "pr": "https://github.com/flisk-sh/flisk-ecommerce-example/pull/82"
     },
     "flisk-sh/fliskos": {
-      "since": "2026-12-25T12:23:50.518Z",
+      "since": "2026-12-28T12:36:13.637Z",
       "failing": [
         "Mac app (cancelled)"
-      ],
-      "fixedAt": "2026-12-25T14:23:07.950Z",
-      "pr": "https://github.com/flisk-sh/fliskos/pull/264"
+      ]
     },
     "flisk-sh/flisk-service-definitions": {
       "since": "2026-12-27T15:33:03.742Z",
