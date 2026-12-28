@@ -1,6 +1,6 @@
-# Red default branches (2026-12-28 12:22 UTC)
+# Red default branches (2026-12-28 12:36 UTC)
 
-64 fixed, 12 still red.
+63 fixed, 13 still red.
 
 ## Fixed
 
@@ -46,7 +46,6 @@
 | flisk-sh/videos | deploy / Deploy, Test | 2026-12-25 21:30 | 2026-12-26 00:24 | https://github.com/flisk-sh/videos/pull/79 |
 | flisk-sh/flisk-export | publish | 2026-12-25 20:29 | 2026-12-26 00:24 | https://github.com/flisk-sh/flisk-export/pull/109 |
 | flisk-sh/releases | notify | 2026-12-25 00:17 | 2026-12-25 16:25 | https://github.com/flisk-sh/releases/pull/46 |
-| flisk-sh/fliskos | Mac app (cancelled) | 2026-12-25 12:23 | 2026-12-25 14:23 | https://github.com/flisk-sh/fliskos/pull/264 |
 | flisk-sh/secrets | rotate | 2026-12-25 02:24 | 2026-12-25 09:34 | https://github.com/flisk-sh/secrets/pull/149 |
 | flisk-sh/browser | mac (cancelled) | 2026-12-24 22:16 | 2026-12-25 09:34 | https://github.com/flisk-sh/browser/pull/305 |
 | flisk-sh/flisk-template-analog | Dependabot | 2026-12-24 23:23 | 2026-12-25 00:17 | https://github.com/flisk-sh/flisk-template-analog/pull/49 |
@@ -87,6 +86,7 @@
 | flisk-sh/ranker | Trace group abc3df1e50b1a683: ranker /api/submit error, 1 events, first 2026-12-28T00:58Z, last 2026-12-28T00:58Z, commit unknown. The error text is in flisk-sh/.github-private, branch trace-notes, trace-notes.json; do not copy it into a public place. Our own code threw it. | 2026-12-28 07:32 |
 | flisk-sh/jobs | Trace group abbbe44b042cc710: jobs /mcp error, 1 events, first 2026-12-28T04:25Z, last 2026-12-28T04:25Z, commit unknown. The error text is in flisk-sh/.github-private, branch trace-notes, trace-notes.json; do not copy it into a public place., Trace group 615f86e97fd00aab: jobs /mcp error, 1 events, first 2026-12-28T00:58Z, last 2026-12-28T00:58Z, commit unknown. The error text is in flisk-sh/.github-private, branch trace-notes, trace-notes.json; do not copy it into a public place. | 2026-12-28 07:32 |
 | flisk-sh/homebrew-tap | test (macos-latest) (cancelled) | 2026-12-28 11:25 |
+| flisk-sh/fliskos | Mac app (cancelled) | 2026-12-28 12:36 |
 ## Kinds of mistakes
 
 What the merged fixes of the last 90 days say about themselves ([why](https://github.com/flisk-sh/gel/blob/main/docs/adr/0106-a-mistake-seen-twice-goes-on-the-fix-list.md)).
@@ -95,5 +95,6 @@ What the merged fixes of the last 90 days say about themselves ([why](https://gi
 |---|---|---|---|
 | unknown-address-without-page | 2 | flisk-sh/partners, flisk-sh/pin-check | test test/pages.test.js |
 | dropped-connection-not-retried | 1 | flisk-sh/badges | test withRetry asks again when the connection drops |
+| invisible-element-takes-space | 1 | flisk-sh/flisk.si | test scripts/bar-live-test.mjs at 320 px |
 | partial-answer-treated-as-whole | 1 | flisk-sh/ranker | test test/ci-view.test.js |
 | title-without-brand | 1 | flisk-sh/ranker | test test/home-title.test.js |
