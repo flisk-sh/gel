@@ -1,6 +1,6 @@
 # What GEL's fixers did
 
-Pull requests of the last 30 days. Written 2026-12-28T20:32:38.508Z by `scripts/fix-report.mjs`.
+Pull requests of the last 30 days. Written 2026-12-28T23:33:26.500Z by `scripts/fix-report.mjs`.
 
 **592 of 609 fixes merged (97%), 16 closed without merging, 1 open, 1 reverted.**
 
@@ -11,13 +11,13 @@ Pull requests of the last 30 days. Written 2026-12-28T20:32:38.508Z by `scripts/
 | `directory-policy` | 1146 | - | 9 | 10 | 10 | 80% | 0 | 0 | 0 | 0 |
 | `docker-hardening` | 754 | - | 18 | 34 | 33 | 97% | 1 | 0 | 0 | 0 |
 | `package-metadata` | 424 | - | 56 | 42 | 42 | 100% | 0 | 0 | 0 | 0 |
-| `html-sanitization` | 164 | - | 36 | 29 | 28 | 86% | 1 | 0 | 1 | 0 |
-| `sonar-patterns` | 106 | - | 20 | 47 | 47 | 98% | 0 | 0 | 0 | 0 |
+| `html-sanitization` | 186 | - | 38 | 29 | 28 | 86% | 1 | 0 | 1 | 0 |
+| `sonar-patterns` | 116 | - | 21 | 47 | 47 | 98% | 0 | 0 | 0 | 0 |
 | `curl-https-only` | 40 | - | 13 | 23 | 23 | 96% | 0 | 0 | 0 | 0 |
-| `third-party-hosts` | 39 | - | 9 | 0 | 0 | - | 0 | 0 | 0 | 0 |
+| `third-party-hosts` | 40 | - | 10 | 0 | 0 | - | 0 | 0 | 0 | 0 |
 | `frozen-install` | 18 | - | 6 | 7 | 4 | 43% | 3 | 0 | 0 | 0 |
 | `dependabot-config` | 10 | - | 3 | 69 | 69 | 100% | 0 | 0 | 0 | 0 |
-| `shared-files` | 10 | - | 7 | 0 | 0 | - | 0 | 0 | 0 | 0 |
+| `shared-files` | 8 | - | 6 | 0 | 0 | - | 0 | 0 | 0 | 0 |
 | `shell-install-scripts` | 7 | - | 1 | 21 | 21 | 100% | 0 | 0 | 0 | 0 |
 | `file-url-path` | 2 | - | 2 | 14 | 13 | 64% | 1 | 0 | 0 | 0 |
 | `wrangler-observability` | 2 | - | 2 | 32 | 30 | 97% | 1 | 1 | 0 | 0 |
