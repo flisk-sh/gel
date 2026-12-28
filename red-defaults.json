@@ -1,20 +1,23 @@
 {
-  "at": "2026-12-28T13:29:38.954Z",
+  "at": "2026-12-28T14:24:17.374Z",
   "red": [
-    {
-      "repo": "flisk-sh/cogito",
-      "branch": "main",
-      "private": false,
-      "failing": [
-        "Live site https://cogito.flisk.si/: the front page has no Flisk header: add the script https://flisk.si/assets/bar.js to it, or write gel:no-site-chrome and the reason in the page"
-      ]
-    },
     {
       "repo": "flisk-sh/flisk-service-definitions",
       "branch": "main",
       "private": false,
       "failing": [
         "SonarCloud Code Analysis"
+      ]
+    },
+    {
+      "repo": "flisk-sh/pages",
+      "branch": "main",
+      "private": false,
+      "failing": [
+        "codeql / Analyze (javascript-typescript) (cancelled)",
+        "codeql / Analyze (actions) (cancelled)",
+        "Live site https://publish.flisk.si/: sends visitors to https://pages.flisk.si with 302, a temporary redirect: answer 301 or 308",
+        "Live site https://pages.flisk.si/: for search engines, its front page lacks: a <title> that names Flisk. Add them to the HTML the server sends. Where one page serves several addresses, give each its own canonical link, never one fixed tag"
       ]
     },
     {
@@ -48,15 +51,6 @@
   ],
   "waiting": [
     {
-      "repo": "flisk-sh/pages",
-      "branch": "main",
-      "private": false,
-      "failing": [
-        "Live site https://publish.flisk.si/: sends visitors to https://pages.flisk.si with 302, a temporary redirect: answer 301 or 308",
-        "Live site https://pages.flisk.si/: for search engines, its front page lacks: a <title> that names Flisk. Add them to the HTML the server sends. Where one page serves several addresses, give each its own canonical link, never one fixed tag"
-      ]
-    },
-    {
       "repo": "flisk-sh/homebrew-tap",
       "branch": "main",
       "private": false,
@@ -71,6 +65,22 @@
       "failing": [
         "Live sites with the menu of assets/side.js, all 3 of them, side menu: \"API keys\" is lit, and another page is open (wide, empty and 1 more)",
         "Live sites with the menu of assets/side.js, all 3 of them, side menu: there is no side menu (phone, empty)"
+      ]
+    },
+    {
+      "repo": "flisk-sh/cogito",
+      "branch": "main",
+      "private": false,
+      "failing": [
+        "Live site https://cogito.flisk.si/: the front page has no Flisk header: add the script https://flisk.si/assets/bar.js to it, or write gel:no-site-chrome and the reason in the page"
+      ]
+    },
+    {
+      "repo": "flisk-sh/code",
+      "branch": "main",
+      "private": false,
+      "failing": [
+        "SonarCloud Code Analysis"
       ]
     },
     {
@@ -465,6 +475,8 @@
     "flisk-sh/pages": {
       "since": "2026-12-27T23:22:17.364Z",
       "failing": [
+        "codeql / Analyze (javascript-typescript) (cancelled)",
+        "codeql / Analyze (actions) (cancelled)",
         "Live site https://publish.flisk.si/: sends visitors to https://pages.flisk.si with 302, a temporary redirect: answer 301 or 308"
       ]
     },
@@ -552,12 +564,10 @@
       "pr": "https://github.com/flisk-sh/videos/pull/79"
     },
     "flisk-sh/code": {
-      "since": "2026-12-27T15:33:03.742Z",
+      "since": "2026-12-28T14:24:17.374Z",
       "failing": [
-        "Live site https://getcode.flisk.si/: sends visitors to https://code.flisk.si with 302, a temporary redirect: answer 301 or 308"
-      ],
-      "fixedAt": "2026-12-28T04:41:17.114Z",
-      "pr": "https://github.com/flisk-sh/code/pull/705"
+        "SonarCloud Code Analysis"
+      ]
     },
     "flisk-sh/fleet": {
       "since": "2026-12-26T22:30:58.285Z",
