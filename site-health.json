@@ -1,0 +1,592 @@
+{
+ "at": "2026-12-28T03:16:14.978Z",
+ "sites": {
+  "build.flisk.si": {
+   "repo": "flisk-sh/flisk-cli",
+   "holds": true,
+   "why": [],
+   "held": "2026-12-28T03:16:14.978Z",
+   "lacks": [
+    "og:image",
+    "a way back from a wrong address"
+   ]
+  },
+  "mcp.flisk.sh": {
+   "repo": "flisk-sh/flisk-cli",
+   "holds": true,
+   "why": [],
+   "held": "2026-12-28T03:16:14.978Z",
+   "lacks": [
+    "a canonical link to its own address",
+    "og:image",
+    "a way back from a wrong address"
+   ]
+  },
+  "gel.flisk.si": {
+   "repo": "flisk-sh/gel",
+   "holds": false,
+   "why": [
+    "the default branch is red",
+    "50% of the commits in 30 days had a red run"
+   ],
+   "held": null,
+   "lacks": [
+    "a <title> that names Flisk",
+    "a way back from a wrong address"
+   ]
+  },
+  "grow.flisk.si": {
+   "repo": "flisk-sh/grow",
+   "holds": true,
+   "why": [],
+   "held": "2026-12-28T03:16:14.978Z",
+   "lacks": []
+  },
+  "fleet.flisk.si": {
+   "repo": "flisk-sh/fleet",
+   "holds": true,
+   "why": [],
+   "held": "2026-12-28T03:16:14.978Z",
+   "lacks": [
+    "a <title> that names Flisk"
+   ]
+  },
+  "learn.flisk.si": {
+   "repo": "flisk-sh/learn",
+   "holds": true,
+   "why": [],
+   "held": "2026-12-28T03:16:14.978Z",
+   "lacks": []
+  },
+  "bot.flisk.si": {
+   "repo": "flisk-sh/bot",
+   "holds": true,
+   "why": [],
+   "held": "2026-12-28T03:16:14.978Z",
+   "lacks": [
+    "og:image",
+    "a way back from a wrong address"
+   ]
+  },
+  "voto.flisk.si": {
+   "repo": "flisk-sh/voto",
+   "holds": true,
+   "why": [],
+   "held": "2026-12-28T03:16:14.978Z",
+   "lacks": [
+    "a <title> that names Flisk",
+    "og:image"
+   ]
+  },
+  "partners.flisk.si": {
+   "repo": "flisk-sh/partners",
+   "holds": true,
+   "why": [],
+   "held": "2026-12-28T03:16:14.978Z",
+   "lacks": [
+    "a canonical link to its own address",
+    "og:image",
+    "a \"not found\" page"
+   ]
+  },
+  "ads.flisk.si": {
+   "repo": "flisk-sh/partners",
+   "holds": false,
+   "why": [
+    "the live site has a fault"
+   ],
+   "held": null,
+   "lacks": []
+  },
+  "getcode.flisk.si": {
+   "repo": "flisk-sh/code",
+   "holds": false,
+   "why": [
+    "the live site has a fault",
+    "12% of the commits in 30 days had a red run"
+   ],
+   "held": null,
+   "lacks": []
+  },
+  "websites.flisk.si": {
+   "repo": "flisk-sh/websites",
+   "holds": true,
+   "why": [],
+   "held": "2026-12-28T03:16:14.978Z",
+   "lacks": [
+    "a <title> that names Flisk",
+    "og:image"
+   ]
+  },
+  "ship.flisk.si": {
+   "repo": "flisk-sh/ship",
+   "holds": true,
+   "why": [],
+   "held": "2026-12-28T03:16:14.978Z",
+   "lacks": [
+    "a <title> that names Flisk",
+    "text in the HTML the server sends"
+   ]
+  },
+  "cogito.flisk.si": {
+   "repo": "flisk-sh/cogito",
+   "holds": false,
+   "why": [
+    "the live site has a fault",
+    "18.2% of the commits in 30 days had a red run"
+   ],
+   "held": null,
+   "lacks": []
+  },
+  "chat.flisk.si": {
+   "repo": "flisk-sh/chat",
+   "holds": false,
+   "why": [
+    "the default branch is red",
+    "22.7% of the commits in 30 days had a red run"
+   ],
+   "held": null,
+   "lacks": [
+    "text in the HTML the server sends"
+   ]
+  },
+  "platform.flisk.si": {
+   "repo": "flisk-sh/platform",
+   "holds": false,
+   "why": [
+    "the default branch is red"
+   ],
+   "held": null,
+   "lacks": [
+    "a canonical link to its own address",
+    "a \"not found\" page",
+    "text in the HTML the server sends"
+   ]
+  },
+  "videos.flisk.si": {
+   "repo": "flisk-sh/videos",
+   "holds": true,
+   "why": [],
+   "held": "2026-12-28T03:16:14.978Z",
+   "lacks": []
+  },
+  "link-preview.flisk.si": {
+   "repo": "flisk-sh/link-preview",
+   "holds": true,
+   "why": [],
+   "held": "2026-12-28T03:16:14.978Z",
+   "lacks": [
+    "a <title> that names Flisk",
+    "a way back from a wrong address"
+   ]
+  },
+  "analytics.flisk.si": {
+   "repo": "flisk-sh/analytics",
+   "holds": true,
+   "why": [],
+   "held": "2026-12-28T03:16:14.978Z",
+   "lacks": []
+  },
+  "host.flisk.si": {
+   "repo": "flisk-sh/host",
+   "holds": true,
+   "why": [],
+   "held": "2026-12-28T03:16:14.978Z",
+   "lacks": [
+    "a <title> that names Flisk"
+   ]
+  },
+  "tools.flisk.si": {
+   "repo": "flisk-sh/flisk-tools",
+   "holds": null,
+   "why": [],
+   "held": null,
+   "lacks": []
+  },
+  "jobs.flisk.si": {
+   "repo": "flisk-sh/jobs",
+   "holds": true,
+   "why": [],
+   "held": "2026-12-28T03:16:14.978Z",
+   "lacks": []
+  },
+  "translate.flisk.si": {
+   "repo": "flisk-sh/translate",
+   "holds": true,
+   "why": [],
+   "held": "2026-12-28T03:16:14.978Z",
+   "lacks": [
+    "og:image",
+    "a way back from a wrong address"
+   ]
+  },
+  "trends.flisk.si": {
+   "repo": "flisk-sh/trends",
+   "holds": false,
+   "why": [
+    "26.3% of the commits in 30 days had a red run"
+   ],
+   "held": null,
+   "lacks": [
+    "a canonical link to its own address",
+    "og:image",
+    "a \"not found\" page",
+    "text in the HTML the server sends"
+   ]
+  },
+  "traces.flisk.si": {
+   "repo": "flisk-sh/traces",
+   "holds": true,
+   "why": [],
+   "held": "2026-12-28T03:16:14.978Z",
+   "lacks": [
+    "a meta description",
+    "og:image",
+    "a way back from a wrong address"
+   ]
+  },
+  "ranker.flisk.si": {
+   "repo": "flisk-sh/ranker",
+   "holds": true,
+   "why": [],
+   "held": "2026-12-28T03:16:14.978Z",
+   "lacks": [
+    "a <title> that names Flisk"
+   ]
+  },
+  "connectors.flisk.si": {
+   "repo": "flisk-sh/connectors",
+   "holds": true,
+   "why": [],
+   "held": "2026-12-28T03:16:14.978Z",
+   "lacks": [
+    "og:image",
+    "a way back from a wrong address"
+   ]
+  },
+  "brain.flisk.si": {
+   "repo": "flisk-sh/brain",
+   "holds": true,
+   "why": [],
+   "held": "2026-12-28T03:16:14.978Z",
+   "lacks": [
+    "a <title> that names Flisk",
+    "og:image",
+    "a way back from a wrong address"
+   ]
+  },
+  "library.flisk.si": {
+   "repo": "flisk-sh/library",
+   "holds": null,
+   "why": [],
+   "held": null,
+   "lacks": []
+  },
+  "maps.flisk.si": {
+   "repo": "flisk-sh/maps",
+   "holds": true,
+   "why": [],
+   "held": "2026-12-28T03:16:14.978Z",
+   "lacks": [
+    "og:image",
+    "a way back from a wrong address",
+    "text in the HTML the server sends"
+   ]
+  },
+  "citable.flisk.si": {
+   "repo": "flisk-sh/citable",
+   "holds": true,
+   "why": [],
+   "held": "2026-12-28T03:16:14.978Z",
+   "lacks": [
+    "a <title> that names Flisk"
+   ]
+  },
+  "readme.flisk.si": {
+   "repo": "flisk-sh/readme-score",
+   "holds": true,
+   "why": [],
+   "held": "2026-12-28T03:16:14.978Z",
+   "lacks": [
+    "a <title> that names Flisk"
+   ]
+  },
+  "business.flisk.si": {
+   "repo": "flisk-sh/business",
+   "holds": true,
+   "why": [],
+   "held": "2026-12-28T03:16:14.978Z",
+   "lacks": [
+    "a \"not found\" page",
+    "text in the HTML the server sends"
+   ]
+  },
+  "founder.flisk.si": {
+   "repo": "flisk-sh/founder",
+   "holds": true,
+   "why": [],
+   "held": "2026-12-28T03:16:14.978Z",
+   "lacks": [
+    "a <title> that names Flisk",
+    "og:image"
+   ]
+  },
+  "games.flisk.si": {
+   "repo": "flisk-sh/games",
+   "holds": true,
+   "why": [],
+   "held": "2026-12-28T03:16:14.978Z",
+   "lacks": [
+    "a <title> that names Flisk",
+    "og:image",
+    "a \"not found\" page",
+    "text in the HTML the server sends"
+   ]
+  },
+  "gardener.flisk.si": {
+   "repo": "flisk-sh/gardener",
+   "holds": true,
+   "why": [],
+   "held": "2026-12-28T03:16:14.978Z",
+   "lacks": [
+    "a <title> that names Flisk"
+   ]
+  },
+  "pin-check.flisk.si": {
+   "repo": "flisk-sh/pin-check",
+   "holds": true,
+   "why": [],
+   "held": "2026-12-28T03:16:14.978Z",
+   "lacks": [
+    "a <title> that names Flisk",
+    "og:image",
+    "a way back from a wrong address"
+   ]
+  },
+  "eol-check.flisk.si": {
+   "repo": "flisk-sh/eol-check",
+   "holds": true,
+   "why": [],
+   "held": "2026-12-28T03:16:14.978Z",
+   "lacks": [
+    "a <title> that names Flisk",
+    "og:image",
+    "a way back from a wrong address"
+   ]
+  },
+  "real-package.flisk.si": {
+   "repo": "flisk-sh/real-package",
+   "holds": true,
+   "why": [],
+   "held": "2026-12-28T03:16:14.978Z",
+   "lacks": [
+    "a <title> that names Flisk",
+    "a way back from a wrong address"
+   ]
+  },
+  "mail-score.flisk.si": {
+   "repo": "flisk-sh/mail-score",
+   "holds": true,
+   "why": [],
+   "held": "2026-12-28T03:16:14.978Z",
+   "lacks": [
+    "a <title> that names Flisk",
+    "a way back from a wrong address"
+   ]
+  },
+  "run-my-agents.flisk.si": {
+   "repo": "flisk-sh/run-my-agents",
+   "holds": true,
+   "why": [],
+   "held": "2026-12-28T03:16:14.978Z",
+   "lacks": [
+    "a <title> that names Flisk"
+   ]
+  },
+  "publish.flisk.si": {
+   "repo": "flisk-sh/pages",
+   "holds": false,
+   "why": [
+    "the live site has a fault"
+   ],
+   "held": null,
+   "lacks": []
+  },
+  "control.flisk.si": {
+   "repo": "flisk-sh/control",
+   "holds": false,
+   "why": [
+    "24.4% of the commits in 30 days had a red run"
+   ],
+   "held": null,
+   "lacks": []
+  },
+  "mcps.flisk.si": {
+   "repo": "flisk-sh/awesome-mcp-servers",
+   "holds": true,
+   "why": [],
+   "held": "2026-12-28T03:16:14.978Z",
+   "lacks": []
+  },
+  "compose.flisk.si": {
+   "repo": "flisk-sh/compose-index",
+   "holds": false,
+   "why": [
+    "75% of the commits in 30 days had a red run"
+   ],
+   "held": null,
+   "lacks": []
+  },
+  "browser.flisk.si": {
+   "repo": "flisk-sh/browser",
+   "holds": false,
+   "why": [
+    "21.3% of the commits in 30 days had a red run"
+   ],
+   "held": null,
+   "lacks": []
+  },
+  "studio.flisk.si": {
+   "repo": "flisk-sh/studio",
+   "holds": true,
+   "why": [],
+   "held": "2026-12-28T03:16:14.978Z",
+   "lacks": [
+    "a <title> that names Flisk",
+    "og:image",
+    "a way back from a wrong address",
+    "text in the HTML the server sends"
+   ]
+  },
+  "diagram.flisk.si": {
+   "repo": "flisk-sh/readme-diagram",
+   "holds": true,
+   "why": [],
+   "held": "2026-12-28T03:16:14.978Z",
+   "lacks": [
+    "a <title> that names Flisk",
+    "a way back from a wrong address"
+   ]
+  },
+  "os.flisk.si": {
+   "repo": "flisk-sh/fliskos",
+   "holds": false,
+   "why": [
+    "the default branch is red",
+    "36% of the commits in 30 days had a red run"
+   ],
+   "held": null,
+   "lacks": []
+  },
+  "practice.flisk.si": {
+   "repo": "flisk-sh/flisk-labs",
+   "holds": true,
+   "why": [],
+   "held": "2026-12-28T03:16:14.978Z",
+   "lacks": []
+  },
+  "flisk.sh": {
+   "repo": "flisk-sh/website",
+   "holds": true,
+   "why": [],
+   "held": "2026-12-28T03:16:14.978Z",
+   "lacks": []
+  },
+  "roadmap.flisk.si": {
+   "repo": "flisk-sh/roadmap",
+   "holds": true,
+   "why": [],
+   "held": "2026-12-28T03:16:14.978Z",
+   "lacks": [
+    "a <title> that names Flisk"
+   ]
+  },
+  "flisk.si": {
+   "repo": "flisk-sh/flisk.si",
+   "holds": true,
+   "why": [],
+   "held": "2026-12-28T03:16:14.978Z",
+   "lacks": []
+  },
+  "backtogreen.flisk.si": {
+   "repo": "flisk-sh/failedci2claude",
+   "holds": true,
+   "why": [],
+   "held": "2026-12-28T03:16:14.978Z",
+   "lacks": [
+    "a <title> that names Flisk"
+   ]
+  },
+  "cmd.flisk.si": {
+   "repo": "flisk-sh/command-comparer",
+   "holds": true,
+   "why": [],
+   "held": "2026-12-28T03:16:14.978Z",
+   "lacks": []
+  },
+  "skills.flisk.si": {
+   "repo": "flisk-sh/skill-news",
+   "holds": true,
+   "why": [],
+   "held": "2026-12-28T03:16:14.978Z",
+   "lacks": [
+    "a <title> that names Flisk"
+   ]
+  },
+  "inference.flisk.si": {
+   "repo": "flisk-sh/flisk-inference",
+   "holds": true,
+   "why": [],
+   "held": "2026-12-28T03:16:14.978Z",
+   "lacks": []
+  },
+  "code.flisk.si": {
+   "repo": "flisk-sh/code",
+   "holds": false,
+   "why": [
+    "12% of the commits in 30 days had a red run"
+   ],
+   "held": null,
+   "lacks": []
+  },
+  "badges.flisk.si": {
+   "repo": "flisk-sh/badges",
+   "holds": false,
+   "why": [
+    "16.7% of the commits in 30 days had a red run"
+   ],
+   "held": null,
+   "lacks": [
+    "og:image"
+   ]
+  },
+  "cilytics.flisk.si": {
+   "repo": "flisk-sh/cilytics",
+   "holds": true,
+   "why": [],
+   "held": "2026-12-28T03:16:14.978Z",
+   "lacks": [
+    "a <title> that names Flisk"
+   ]
+  },
+  "demo.flisk.si": {
+   "repo": "flisk-sh/demos",
+   "holds": true,
+   "why": [],
+   "held": "2026-12-28T03:16:14.978Z",
+   "lacks": [
+    "a <title> that names Flisk",
+    "a way back from a wrong address"
+   ]
+  },
+  "pages.flisk.si": {
+   "repo": "flisk-sh/pages",
+   "holds": true,
+   "why": [],
+   "held": "2026-12-28T03:16:14.978Z",
+   "lacks": [
+    "a <title> that names Flisk"
+   ]
+  }
+ }
+}
