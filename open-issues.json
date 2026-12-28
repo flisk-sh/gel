@@ -1,5 +1,5 @@
 {
-  "at": "2026-12-28T19:01:40.157Z",
+  "at": "2026-12-28T21:56:00.019Z",
   "repos": [
     {
       "repo": "flisk-sh/chat",
@@ -2079,7 +2079,7 @@
       "repo": "flisk-sh/gel",
       "branch": "main",
       "open": 9,
-      "taken": 0,
+      "taken": 1,
       "hunts": [],
       "queue": [
         {
@@ -2137,14 +2137,6 @@
         {
           "number": 832,
           "title": "Repeated PR failure in flisk-sh/flisk-cli: 🧰 Repo script checks > Shell, static and Node script checks",
-          "labels": [],
-          "priority": 5,
-          "author": "github-actions[bot]",
-          "created": "2026-12-28"
-        },
-        {
-          "number": 833,
-          "title": "Repeated PR failure in flisk-sh/flisk-cli: 📦 Pack CLI and published package smoke test > Check committed cli/dist is up to date",
           "labels": [],
           "priority": 5,
           "author": "github-actions[bot]",
