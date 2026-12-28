@@ -14,6 +14,7 @@ import { orgGh } from "../lib/org-pr.mjs";
 const [what, ...argv] = process.argv.slice(2);
 const opt = (k) => { const i = argv.indexOf(`--${k}`); return i >= 0 ? argv[i + 1] : undefined; };
 const ORG = opt("org") ?? "flisk-sh";
+const GIT = ["/usr/bin/git", "/usr/local/bin/git", "/opt/homebrew/bin/git"].find((p) => existsSync(p));
 const RUN_MS = 120_000, REPO_MS = 8 * 60_000;
 const CLOCK = fileURLToPath(new URL("../lib/day-watch-clock.mjs", import.meta.url));
 
@@ -21,10 +22,10 @@ const CLOCK = fileURLToPath(new URL("../lib/day-watch-clock.mjs", import.meta.ur
 function look(name, dir) {
   const env = { PATH: process.env.PATH, HOME: process.env.HOME, NO_COLOR: "1", CI: "true" };
   const sh = (cmd, args, more = {}) => spawnSync(cmd, args, { cwd: dir, env: { ...env, ...more }, encoding: "utf8", timeout: RUN_MS, killSignal: "SIGKILL", maxBuffer: 1 << 27 });
-  if (spawnSync("git", ["clone", "-q", "--depth", "1", `${opt("from") ?? `https://github.com/${ORG}`}/${name}`, dir], { env, timeout: RUN_MS }).status) return "not cloned";
+  if (spawnSync(GIT, ["clone", "-q", "--depth", "1", `${opt("from") ?? `https://github.com/${ORG}`}/${name}`, dir], { env, timeout: RUN_MS }).status) return "not cloned";
   let pkg = null;
   try { pkg = JSON.parse(readFileSync(path(dir, "package.json"), "utf8")); } catch { /* a site without packages can have tests */ }
-  const cmd = command(pkg, CLOCK, sh("git", ["ls-files"]).stdout.split("\n"));
+  const cmd = command(pkg, CLOCK, sh(GIT, ["ls-files"]).stdout.split("\n"));
   if (!cmd) return "no test command we know";
   if (["bun.lock", "bun.lockb", "package-lock.json"].some((f) => existsSync(path(dir, f))) && sh("bun", ["install", "--ignore-scripts"]).status) return "not installed";
   const end = Date.now() + REPO_MS;
