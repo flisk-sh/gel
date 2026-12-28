@@ -1,11 +1,14 @@
-# Red default branches (2026-12-28 20:34 UTC)
+# Red default branches (2026-12-28 21:36 UTC)
 
-64 fixed, 12 still red.
+67 fixed, 9 still red.
 
 ## Fixed
 
 | Repository | Was failing | Red since | Fixed | Pull request |
 |---|---|---|---|---|
+| flisk-sh/pages | publish / Deploy | 2026-12-27 23:22 | 2026-12-28 21:36 | https://github.com/flisk-sh/pages/pull/439 |
+| flisk-sh/ship | canary | 2026-12-28 15:26 | 2026-12-28 21:36 | https://github.com/flisk-sh/ship/pull/163 |
+| flisk-sh/platform | fresh | 2026-12-28 17:30 | 2026-12-28 21:36 | https://github.com/flisk-sh/platform/pull/128 |
 | flisk-sh/bot | Trace group fbf7bb6a4e2ca5cf: bot /agent-mail error, 5 events, first 2026-12-26T12:31Z, last 2026-12-28T10:22Z, commit unknown. The error text is in flisk-sh/.github-private, branch trace-notes, trace-notes.json; do not copy it into a public place. | 2026-12-28 07:32 | 2026-12-28 19:33 | https://github.com/flisk-sh/bot/pull/132 |
 | flisk-sh/cogito | Live site https://cogito.flisk.si/: the front page has no Flisk header: add the script https://flisk.si/assets/bar.js to it, or write gel:no-site-chrome and the reason in the page | 2026-12-27 22:26 | 2026-12-28 19:33 | https://github.com/flisk-sh/cogito/pull/42 |
 | flisk-sh/website | sync | 2026-12-28 15:26 | 2026-12-28 19:33 | https://github.com/flisk-sh/website/pull/424 |
@@ -77,14 +80,11 @@
 |---|---|---|
 | flisk-sh/gel | selftest | 2026-12-22 13:41 |
 | flisk-sh/search | Trace group 767b3bfe04acd802: search /mcp error, 1 events, first 2026-12-28T12:46Z, last 2026-12-28T12:46Z, commit unknown. The error text is in flisk-sh/.github-private, branch trace-notes, trace-notes.json; do not copy it into a public place. | 2026-12-27 22:26 |
-| flisk-sh/pages | publish / Deploy | 2026-12-27 23:22 |
 | flisk-sh/flisk.si | Live sites with the menu of assets/side.js, all 3 of them, side menu: "API keys" is lit, and another page is open (wide, empty and 1 more), Live sites with the menu of assets/side.js, all 3 of them, side menu: there is no side menu (phone, empty) | 2026-12-28 06:25 |
 | flisk-sh/code | SonarCloud Code Analysis | 2026-12-28 14:24 |
 | flisk-sh/chat | models, measure / Measure north star | 2026-12-28 15:26 |
-| flisk-sh/ship | canary | 2026-12-28 15:26 |
-| flisk-sh/platform | fresh | 2026-12-28 17:30 |
 | flisk-sh/jobs | test | 2026-12-28 17:30 |
-| flisk-sh/flisk-cli | Dependabot, PR bot (cancelled), Trace group 65a8198a2212ae4d: discord-bot /scheduled error, 1 events, first 2026-12-28T12:46Z, last 2026-12-28T12:46Z, commit unknown. The error text is in flisk-sh/.github-private, branch trace-notes, trace-notes.json; do not copy it into a public place. | 2026-12-28 19:33 |
+| flisk-sh/flisk-cli | PR bot (cancelled), Trace group 65a8198a2212ae4d: discord-bot /scheduled error, 1 events, first 2026-12-28T12:46Z, last 2026-12-28T12:46Z, commit unknown. The error text is in flisk-sh/.github-private, branch trace-notes, trace-notes.json; do not copy it into a public place. | 2026-12-28 19:33 |
 | flisk-sh/login | Trace group ffa427b49a8bad39: login /page error, 2 events, first 2026-12-28T12:46Z, last 2026-12-28T12:46Z, commit unknown. The error text is in flisk-sh/.github-private, branch trace-notes, trace-notes.json; do not copy it into a public place. | 2026-12-28 19:33 |
 | flisk-sh/partners | Live site https://partners.flisk.si/: needs a new sitemap.xml, and GEL cannot place it by rule (the wrangler file at the root serves partners.flisk.si, ads.flisk.si): serve /sitemap.xml with the pages that answer 200 and may be indexed, and name it in robots.txt | 2026-12-28 19:33 |
 ## Kinds of mistakes
@@ -93,9 +93,13 @@ What the merged fixes of the last 90 days say about themselves ([why](https://gi
 
 | Kind | Fixes | Repositories | Kept away by |
 |---|---|---|---|
+| dropped-connection-not-retried | 2 | flisk-sh/badges, flisk-sh/search | test withRetry asks again when the connection drops |
 | unknown-address-without-page | 2 | flisk-sh/partners, flisk-sh/pin-check | test test/pages.test.js |
 | checked-from-another-machine-than-the-one-that-runs-it | 1 | flisk-sh/flisk-tools | test services/app/web/tests/trends.test.ts |
-| dropped-connection-not-retried | 1 | flisk-sh/badges | test withRetry asks again when the connection drops |
+| copy-of-a-live-description-went-stale | 1 | flisk-sh/platform | test fresh |
+| deploy-check-behind-the-worker | 1 | flisk-sh/pages | test the deploy expects the status the front page answers |
 | invisible-element-takes-space | 1 | flisk-sh/flisk.si | test scripts/bar-live-test.mjs at 320 px |
+| known-site-left-off-the-list | 1 | flisk-sh/login | test a sign-in from the sign-in page of code.flisk.si is not logged |
+| page-lacks-what-a-search-engine-reads | 1 | flisk-sh/cogito | test says what it is to a search engine |
 | partial-answer-treated-as-whole | 1 | flisk-sh/ranker | test test/ci-view.test.js |
 | title-without-brand | 1 | flisk-sh/ranker | test test/home-title.test.js |
