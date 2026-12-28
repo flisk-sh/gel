@@ -1,0 +1,159 @@
+[
+ {
+  "name": "calls that only its own pages can make, and no description",
+  "label": "bad",
+  "files": {
+   "wrangler.toml": "routes = [{ pattern = \"x.flisk.si\", custom_domain = true }]\n",
+   "worker/index.js": "if (url.pathname === \"/api/sites\") return add(request);\n"
+  },
+  "cfg": {
+   "own_hosts": [
+    "flisk.si",
+    "flisk.sh"
+   ]
+  }
+ },
+ {
+  "name": "a site with no calls at all and no reason",
+  "label": "bad",
+  "files": {
+   "wrangler.toml": "routes = [{ pattern = \"x.flisk.si\", custom_domain = true }]\n",
+   "src/index.js": "export default { fetch: () => new Response('<h1>hi</h1>') };\n"
+  },
+  "cfg": {
+   "own_hosts": [
+    "flisk.si",
+    "flisk.sh"
+   ]
+  }
+ },
+ {
+  "name": "JSON config, and a description only a test reads",
+  "label": "bad",
+  "files": {
+   "wrangler.jsonc": "{ \"routes\": [{ \"pattern\": \"x.flisk.sh\", \"custom_domain\": true }] }\n",
+   "test/api.test.js": "fetch('/openapi.json')\n"
+  },
+  "cfg": {
+   "own_hosts": [
+    "flisk.si",
+    "flisk.sh"
+   ]
+  }
+ },
+ {
+  "name": "custom_domain written before the address",
+  "label": "bad",
+  "files": {
+   "wrangler.jsonc": "{ \"routes\": [{ \"custom_domain\": true, \"pattern\": \"x.flisk.si\" }] }\n",
+   "src/index.js": "export default {};\n"
+  },
+  "cfg": {
+   "own_hosts": [
+    "flisk.si",
+    "flisk.sh"
+   ]
+  }
+ },
+ {
+  "name": "a [[routes]] table with its keys on their own lines",
+  "label": "bad",
+  "files": {
+   "wrangler.toml": "[[routes]]\ncustom_domain = true\npattern = \"x.flisk.si\"\n\n[vars]\nA = \"1\"\n",
+   "src/index.js": "export default {};\n"
+  },
+  "cfg": {
+   "own_hosts": [
+    "flisk.si",
+    "flisk.sh"
+   ]
+  }
+ },
+ {
+  "name": "a description in a file",
+  "label": "good",
+  "files": {
+   "wrangler.toml": "routes = [{ pattern = \"x.flisk.si\", custom_domain = true }]\n",
+   "public/openapi.json": "{}\n"
+  },
+  "cfg": {
+   "own_hosts": [
+    "flisk.si",
+    "flisk.sh"
+   ]
+  }
+ },
+ {
+  "name": "a description made in code",
+  "label": "good",
+  "files": {
+   "wrangler.toml": "routes = [{ pattern = \"x.flisk.si\", custom_domain = true }]\n",
+   "src/spec.ts": "export const spec = { openapi: '3.1.0', paths: {} };\n"
+  },
+  "cfg": {
+   "own_hosts": [
+    "flisk.si",
+    "flisk.sh"
+   ]
+  }
+ },
+ {
+  "name": "llms.txt links the description",
+  "label": "good",
+  "files": {
+   "wrangler.toml": "routes = [{ pattern = \"x.flisk.si\", custom_domain = true }]\n",
+   "public/llms.txt": "API: https://x.flisk.si/openapi.json\n"
+  },
+  "cfg": {
+   "own_hosts": [
+    "flisk.si",
+    "flisk.sh"
+   ]
+  }
+ },
+ {
+  "name": "says why there is none",
+  "label": "good",
+  "files": {
+   "wrangler.toml": "routes = [{ pattern = \"x.flisk.si\", custom_domain = true }]\n",
+   "src/index.js": "if (url.pathname === \"/api/sites\") return add(request);\n"
+  },
+  "cfg": {
+   "own_hosts": [
+    "flisk.si",
+    "flisk.sh"
+   ],
+   "api": {
+    "none": "Runs only in your browser."
+   }
+  }
+ },
+ {
+  "name": "an address that is not ours",
+  "label": "good",
+  "files": {
+   "wrangler.toml": "routes = [{ pattern = \"example.org\", custom_domain = true }]\n",
+   "src/index.js": "if (url.pathname === \"/api/sites\") return add(request);\n"
+  },
+  "cfg": {
+   "own_hosts": [
+    "flisk.si",
+    "flisk.sh"
+   ]
+  }
+ },
+ {
+  "name": "a Worker with no address of its own",
+  "label": "good",
+  "files": {
+   "wrangler.toml": "name = \"job\"\n",
+   "src/index.js": "if (url.pathname === \"/api/sites\") return add(request);\n"
+  },
+  "cfg": {
+   "own_hosts": [
+    "flisk.si",
+    "flisk.sh"
+   ]
+  }
+ }
+]
