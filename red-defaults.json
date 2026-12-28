@@ -1,77 +1,6 @@
 {
-  "at": "2026-12-28T05:22:59.524Z",
+  "at": "2026-12-28T06:25:09.060Z",
   "red": [
-    {
-      "repo": "flisk-sh/flisk-service-definitions",
-      "branch": "main",
-      "private": false,
-      "failing": [
-        "SonarCloud Code Analysis"
-      ]
-    },
-    {
-      "repo": "flisk-sh/pages",
-      "branch": "main",
-      "private": false,
-      "failing": [
-        "Live site https://publish.flisk.si/: sends visitors to https://pages.flisk.si with 302, a temporary redirect: answer 301 or 308",
-        "Live site https://pages.flisk.si/: for search engines, its front page lacks: a <title> that names Flisk. Add them to the HTML the server sends. Where one page serves several addresses, give each its own canonical link, never one fixed tag"
-      ]
-    },
-    {
-      "repo": "flisk-sh/chat",
-      "branch": "main",
-      "private": false,
-      "failing": [
-        "Live site https://chat.flisk.si/: for visitors, it lacks what our best sites have: text in the HTML the server sends (13 words, and at least 50 are needed: say what the site is for and link its main pages, so that who reads without scripts sees more than an empty page). Each repair brings its test",
-        "Trace group f0b9f9545b4ad05b: chat /api/run unexpected, 1 events, first 2026-12-28T00:11Z, last 2026-12-28T00:11Z, commit 818109a. The error text is in flisk-sh/.github-private, branch trace-notes, trace-notes.json; do not copy it into a public place.",
-        "Trace group 6c38d96dfec4e38a: chat /api/run unexpected, 1 events, first 2026-12-28T00:11Z, last 2026-12-28T00:11Z, commit 818109a. The error text is in flisk-sh/.github-private, branch trace-notes, trace-notes.json; do not copy it into a public place."
-      ]
-    },
-    {
-      "repo": "flisk-sh/pin-check",
-      "branch": "main",
-      "private": false,
-      "failing": [
-        "Live site https://pin-check.flisk.si/: for search engines, its front page lacks: a <title> that names Flisk, og:image. Add them to the HTML the server sends. Where one page serves several addresses, give each its own canonical link, never one fixed tag",
-        "Live site https://pin-check.flisk.si/: for visitors, it lacks what our best sites have: a way back from a wrong address (https://pin-check.flisk.si/gel-no-such-page shows a bare message: answer 404 with a page that has the shared header and a link to the front page). Each repair brings its test"
-      ]
-    },
-    {
-      "repo": "flisk-sh/login",
-      "branch": "main",
-      "private": false,
-      "failing": [
-        "Trace group c334d0697ef37563: login /page error, 19 events, first 2026-12-26T18:47Z, last 2026-12-27T18:36Z, commit unknown. The error text is in flisk-sh/.github-private, branch trace-notes, trace-notes.json; do not copy it into a public place."
-      ]
-    },
-    {
-      "repo": "flisk-sh/search",
-      "branch": "main",
-      "private": false,
-      "failing": [
-        "Trace group 963028b531385557: search /mcp error, 3 events, first 2026-12-27T18:36Z, last 2026-12-27T23:29Z, commit unknown. The error text is in flisk-sh/.github-private, branch trace-notes, trace-notes.json; do not copy it into a public place."
-      ]
-    },
-    {
-      "repo": "flisk-sh/voto",
-      "branch": "main",
-      "private": false,
-      "failing": [
-        "Live site https://voto.flisk.si/: for search engines, its front page lacks: a <title> that names Flisk, og:image. Add them to the HTML the server sends. Where one page serves several addresses, give each its own canonical link, never one fixed tag",
-        "Trace group 34ad42ad93db4e40: voto /page error, 2 events, first 2026-12-27T18:36Z, last 2026-12-27T18:36Z, commit unknown. The error text is in flisk-sh/.github-private, branch trace-notes, trace-notes.json; do not copy it into a public place."
-      ]
-    }
-  ],
-  "waiting": [
-    {
-      "repo": "flisk-sh/cogito",
-      "branch": "main",
-      "private": false,
-      "failing": [
-        "Live site https://cogito.flisk.si/: the front page has no Flisk header: add the script https://flisk.si/assets/bar.js to it, or write gel:no-site-chrome and the reason in the page"
-      ]
-    },
     {
       "repo": "flisk-sh/partners",
       "branch": "main",
@@ -91,11 +20,11 @@
       ]
     },
     {
-      "repo": "flisk-sh/website",
-      "branch": "master",
+      "repo": "flisk-sh/login",
+      "branch": "main",
       "private": false,
       "failing": [
-        "deploy / Deploy"
+        "Trace group c334d0697ef37563: login /page error, 19 events, first 2026-12-26T18:47Z, last 2026-12-27T18:36Z, commit unknown. The error text is in flisk-sh/.github-private, branch trace-notes, trace-notes.json; do not copy it into a public place."
       ]
     },
     {
@@ -104,6 +33,77 @@
       "private": false,
       "failing": [
         "Live site https://websites.flisk.si/: for search engines, its front page lacks: a <title> that names Flisk, og:image. Add them to the HTML the server sends. Where one page serves several addresses, give each its own canonical link, never one fixed tag"
+      ]
+    },
+    {
+      "repo": "flisk-sh/search",
+      "branch": "main",
+      "private": false,
+      "failing": [
+        "Trace group 963028b531385557: search /mcp error, 3 events, first 2026-12-27T18:36Z, last 2026-12-27T23:29Z, commit unknown. The error text is in flisk-sh/.github-private, branch trace-notes, trace-notes.json; do not copy it into a public place."
+      ]
+    },
+    {
+      "repo": "flisk-sh/voto",
+      "branch": "main",
+      "private": false,
+      "failing": [
+        "Live site https://voto.flisk.si/: for search engines, its front page lacks: a <title> that names Flisk, og:image. Add them to the HTML the server sends. Where one page serves several addresses, give each its own canonical link, never one fixed tag",
+        "Trace group 34ad42ad93db4e40: voto /page error, 2 events, first 2026-12-27T18:36Z, last 2026-12-27T18:36Z, commit unknown. The error text is in flisk-sh/.github-private, branch trace-notes, trace-notes.json; do not copy it into a public place."
+      ]
+    },
+    {
+      "repo": "flisk-sh/chat",
+      "branch": "main",
+      "private": false,
+      "failing": [
+        "Live site https://chat.flisk.si/: for visitors, it lacks what our best sites have: text in the HTML the server sends (13 words, and at least 50 are needed: say what the site is for and link its main pages, so that who reads without scripts sees more than an empty page). Each repair brings its test",
+        "Trace group f0b9f9545b4ad05b: chat /api/run unexpected, 1 events, first 2026-12-28T00:11Z, last 2026-12-28T00:11Z, commit 818109a. The error text is in flisk-sh/.github-private, branch trace-notes, trace-notes.json; do not copy it into a public place.",
+        "Trace group 6c38d96dfec4e38a: chat /api/run unexpected, 1 events, first 2026-12-28T00:11Z, last 2026-12-28T00:11Z, commit 818109a. The error text is in flisk-sh/.github-private, branch trace-notes, trace-notes.json; do not copy it into a public place."
+      ]
+    }
+  ],
+  "waiting": [
+    {
+      "repo": "flisk-sh/website",
+      "branch": "master",
+      "private": false,
+      "failing": [
+        "deploy / Deploy"
+      ]
+    },
+    {
+      "repo": "flisk-sh/flisk-service-definitions",
+      "branch": "main",
+      "private": false,
+      "failing": [
+        "SonarCloud Code Analysis"
+      ]
+    },
+    {
+      "repo": "flisk-sh/pages",
+      "branch": "main",
+      "private": false,
+      "failing": [
+        "Live site https://publish.flisk.si/: sends visitors to https://pages.flisk.si with 302, a temporary redirect: answer 301 or 308",
+        "Live site https://pages.flisk.si/: for search engines, its front page lacks: a <title> that names Flisk. Add them to the HTML the server sends. Where one page serves several addresses, give each its own canonical link, never one fixed tag"
+      ]
+    },
+    {
+      "repo": "flisk-sh/flisk.si",
+      "branch": "main",
+      "private": false,
+      "failing": [
+        "Live sites with the menu of assets/side.js, all 3 of them, side menu: \"API keys\" is lit, and another page is open (wide, empty and 1 more)",
+        "Live sites with the menu of assets/side.js, all 3 of them, side menu: there is no side menu (phone, empty)"
+      ]
+    },
+    {
+      "repo": "flisk-sh/cogito",
+      "branch": "main",
+      "private": false,
+      "failing": [
+        "Live site https://cogito.flisk.si/: the front page has no Flisk header: add the script https://flisk.si/assets/bar.js to it, or write gel:no-site-chrome and the reason in the page"
       ]
     },
     {
@@ -390,6 +390,15 @@
       "failing": [
         "Live site https://real-package.flisk.si/: for search engines, its front page lacks: a <title> that names Flisk. Add them to the HTML the server sends. Where one page serves several addresses, give each its own canonical link, never one fixed tag",
         "Live site https://real-package.flisk.si/: for visitors, it lacks what our best sites have: a way back from a wrong address (https://real-package.flisk.si/gel-no-such-page shows a bare message: answer 404 with a page that has the shared header and a link to the front page). Each repair brings its test"
+      ]
+    },
+    {
+      "repo": "flisk-sh/pin-check",
+      "branch": "main",
+      "private": false,
+      "failing": [
+        "Live site https://pin-check.flisk.si/: for search engines, its front page lacks: a <title> that names Flisk, og:image. Add them to the HTML the server sends. Where one page serves several addresses, give each its own canonical link, never one fixed tag",
+        "Live site https://pin-check.flisk.si/: for visitors, it lacks what our best sites have: a way back from a wrong address (https://pin-check.flisk.si/gel-no-such-page shows a bare message: answer 404 with a page that has the shared header and a link to the front page). Each repair brings its test"
       ]
     }
   ],
@@ -802,12 +811,11 @@
       "pr": "https://github.com/flisk-sh/skill-news/pull/43"
     },
     "flisk-sh/flisk.si": {
-      "since": "2026-12-26T01:28:40.291Z",
+      "since": "2026-12-28T06:25:09.060Z",
       "failing": [
-        "Live site https://trends.flisk.si/: the shared header shows no name on trends.flisk.si: add this site to _data/catalog.yml (an item, or bar.sites) with its name, icon and one sentence, see docs/adr/0003"
-      ],
-      "fixedAt": "2026-12-26T13:29:32.474Z",
-      "pr": "https://github.com/flisk-sh/flisk.si/pull/234"
+        "Live sites with the menu of assets/side.js, all 3 of them, side menu: \"API keys\" is lit, and another page is open (wide, empty and 1 more)",
+        "Live sites with the menu of assets/side.js, all 3 of them, side menu: there is no side menu (phone, empty)"
+      ]
     },
     "flisk-sh/flisk-inference": {
       "since": "2026-12-24T19:24:09.746Z",
