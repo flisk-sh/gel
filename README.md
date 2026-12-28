@@ -36,6 +36,10 @@ With no `docs/gel.json` at all, everything only reports except four safety check
 
 `@v1` is a moving tag, so you get new checks without a change on your side. A new check only reports until you ask for more. Pin a commit SHA to freeze the version.
 
+## Keep dependencies moving
+
+Ten more lines merge the Dependabot pull requests that are green and small: [docs/dependabot-merge.md](docs/dependabot-merge.md).
+
 ## Make it yours
 
 Everything is optional and lives in `docs/gel.json`:

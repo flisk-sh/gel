@@ -38,7 +38,7 @@
   "files": {
    "id": [
     "-----BEGIN ",
-    "RSA PRIVATE KEY-----\nabc"
+    "RSA PRIVATE KEY-----\nMIIEowIBAAKCAQEAq7Lx2Vm9Tp4Wn8Kc3Hy6Bx1Fs5Dg0Jk8Zq\n"
    ]
   }
  },
@@ -146,6 +146,53 @@
    ]
   }
  },
- {"name": "a real key after a sample one on the same line", "label": "bad", "files": {"src/a.js": ["const k = ['AKIA", "IOSFODNN7EXAMPLE', 'AKIA", "QZ7RTPLMNVKXWDJH'];\n"]}},
- {"name": "a long class name that starts with sk-", "label": "good", "files": {"src/a.css": ".sk-loading-spinner-container-wrapper-large { color: red }\n"}}
+ {
+  "name": "a real key after a sample one on the same line",
+  "label": "bad",
+  "files": {
+   "src/a.js": [
+    "const k = ['AKIA",
+    "IOSFODNN7EXAMPLE', 'AKIA",
+    "QZ7RTPLMNVKXWDJH'];\n"
+   ]
+  }
+ },
+ {
+  "name": "a long class name that starts with sk-",
+  "label": "good",
+  "files": {
+   "src/a.css": ".sk-loading-spinner-container-wrapper-large { color: red }\n"
+  }
+ },
+ {
+  "name": "encrypted private key with armor headers",
+  "label": "bad",
+  "files": {
+   "server.pem": [
+    "-----BEGIN ",
+    "RSA PRIVATE KEY-----\nProc-Type: 4,ENCRYPTED\nDEK-Info: AES-128-CBC,00\n\nMIIEowIBAAKCAQEAq7Lx2Vm9Tp4Wn8Kc3Hy6Bx1Fs5Dg0Jk8Zq\n"
+   ]
+  }
+ },
+ {
+  "name": "private key on one line in an env file",
+  "label": "bad",
+  "files": {
+   ".env": [
+    "KEY=\"-----BEGIN ",
+    "PRIVATE KEY-----\\nMIIEowIBAAKCAQEAq7Lx2Vm9Tp4Wn8Kc3Hy6Bx1Fs5Dg0Jk8Zq\\n\""
+   ]
+  }
+ },
+ {
+  "name": "key header without a key",
+  "label": "good",
+  "files": {
+   "src/parse.rs": [
+    "let v = \"-----BEGIN ",
+    "PRIVATE KEY-----\\n-----END PRIVATE KEY-----\";\nlet w = [\n  \"-----BEGIN ",
+    "OPENSSH PRIVATE KEY-----\",\n];\n"
+   ]
+  }
+ }
 ]
