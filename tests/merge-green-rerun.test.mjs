@@ -30,7 +30,7 @@ function run({ pr = {}, log = DOWNLOAD, attempt = 1, statuses = {}, apply = true
       ["^search .*--created >=", [{ url: URL1, repository: { name: "app" } }]],
       ["^search ", []],
       ["^pr view", view],
-      ["graphql", { data: { search: { pageInfo: { hasNextPage: false }, nodes: [] } } }],
+      ["graphql", { data: { repository: { pullRequest: { reviewThreads: { pageInfo: { hasNextPage: false }, nodes: [] } } }, search: { pageInfo: { hasNextPage: false }, nodes: [] } } }],
       ["/activity\\?", [{ activity_type: "branch_creation", after: "sha1", actor: { login: "odykyi" } }]],
       ["-X (POST|PATCH) ", { sha: "made" }],
       ["commits/sha1/check-runs", { total_count: 1, check_runs: [failed] }],

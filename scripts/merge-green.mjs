@@ -6,6 +6,7 @@
 import { readCheckRuns, readWorkflowRuns } from "../lib/check-runs.mjs";
 import { verdict, requiredOnly, requiredChecks, newest, backlogStep, capped, readStatuses, retryDue, mayRerun, ORG_JOBS, cannotPass, needsFresh, freshStep, isFixPr, needsPushes, pushesPath, readReplaced, AGENT_AUTHOR, RETRY, RERUN, ORG_PREFIX, SINCE, BACKLOG, DEPENDABOT } from "../lib/merge-green.mjs";
 import { contributorVerdict, approvals, CONTRIBUTOR_EXCLUDED, CONTRIBUTORS_PER_RUN } from "../lib/merge-contributor.mjs";
+import { THREADS, openComments, COMMENTED } from "../lib/reviews.mjs";
 import { asks, HELD, isMajor, LABELS, sizeRuns } from "../lib/major.mjs";
 import { orgGh } from "../lib/org-pr.mjs";
 import { jobLog } from "../lib/nightly-coverage.mjs";
@@ -129,6 +130,11 @@ async function pass() {
         // without the labels it still waits; they put it on the morning list and give the owner a way to say yes
         if (apply) try { post(`repos/${repo}/issues/${url.split("/").pop()}/labels`, { labels: LABELS }); } catch (e) { console.log(`note  ${url} cannot be labelled: ${firstLine(e)}`); }
       }
+      // a merge with an open review comment buries it (docs/adr/0123). Read last too; what cannot be read is not merged
+      if (v.verdict === "merge") {
+        const open = openOn(name, url.split("/").pop());
+        if (open) { v = COMMENTED(open); if (testing.get(repo) === url) testing.delete(repo); }
+      }
       console.log(`${v.verdict.padEnd(5)} ${url} ${v.why}`);
       if (old && v.verdict !== "hold") backlog.set(url, repo);
       if (old && apply && v.verdict === "update") { post(`repos/${repo}/pulls/${url.split("/").pop()}/update-branch`, { expected_head_sha: pr.headRefOid }, "PUT"); stay(); }
@@ -169,6 +175,7 @@ function approvedForks() {
   } while (after);
   return found;
 }
+const openOn = (name, number) => openComments(JSON.parse(gh("api", "graphql", "-f", `query=${THREADS}`, "-f", `owner=${org}`, "-f", `name=${name}`, "-F", `number=${number}`)));
 const all = (path) => JSON.parse(gh("api", "--paginate", "--slurp", path)).flat();
 
 // Everything the verdict on one fork pull request rests on, read fresh.
@@ -207,6 +214,8 @@ async function contributorPass() {
     if ((only && !only.includes(name)) || CONTRIBUTOR_EXCLUDED.includes(name)) continue;
     try {
       let v = await judgeFork(name, number);
+      const open = v.verdict === "merge" ? openOn(name, number) : 0;
+      if (open) Object.assign(v, COMMENTED(open));
       if (v.verdict === "merge") {
         const red = redBase(repo);
         if (merged.has(repo) || merged.size >= CONTRIBUTORS_PER_RUN) Object.assign(v, { verdict: "hold", why: "its repository or this run already had its contributor merge" });
