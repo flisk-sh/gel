@@ -1,4 +1,4 @@
-# Red default branches (2026-12-28 17:30 UTC)
+# Red default branches (2026-12-28 18:31 UTC)
 
 63 fixed, 13 still red.
 
@@ -6,6 +6,7 @@
 
 | Repository | Was failing | Red since | Fixed | Pull request |
 |---|---|---|---|---|
+| flisk-sh/homebrew-tap | test (macos-latest) (cancelled) | 2026-12-28 11:25 | 2026-12-28 18:31 | https://github.com/flisk-sh/homebrew-tap/pull/49 |
 | flisk-sh/flisk-service-definitions | SonarCloud Code Analysis | 2026-12-27 15:33 | 2026-12-28 16:28 | https://github.com/flisk-sh/flisk-service-definitions/pull/52 |
 | flisk-sh/fliskos | Mac app (cancelled) | 2026-12-28 12:36 | 2026-12-28 13:29 | https://github.com/flisk-sh/fliskos/pull/272 |
 | flisk-sh/login | Trace group c334d0697ef37563: login /page error, 19 events, first 2026-12-26T18:47Z, last 2026-12-27T18:36Z, commit unknown. The error text is in flisk-sh/.github-private, branch trace-notes, trace-notes.json; do not copy it into a public place. | 2026-12-27 22:26 | 2026-12-28 13:29 | https://github.com/flisk-sh/login/pull/116 |
@@ -31,7 +32,6 @@
 | flisk-sh/flisk-saas-starter | 🚀 Flisk end-to-end smoke test (pinned) | 2026-12-26 14:30 | 2026-12-27 03:26 | https://github.com/flisk-sh/flisk-saas-starter/pull/137 |
 | flisk-sh/vercel-store | codeql / Analyze (javascript-typescript) (cancelled) | 2026-12-26 23:32 | 2026-12-27 03:26 | https://github.com/flisk-sh/vercel-store/pull/40 |
 | flisk-sh/badges | build | 2026-12-26 22:30 | 2026-12-27 02:27 | https://github.com/flisk-sh/badges/pull/62 |
-| flisk-sh/analytics | Trace group c5df8ca5f020ed48: analytics /api/trends error, 40 events, first 2026-12-26T05:50Z, last 2026-12-26T05:50Z, commit unknown. The error text is in flisk-sh/.github-private, branch trace-notes, trace-notes.json; do not copy it into a public place. | 2026-12-26 06:36 | 2026-12-27 01:35 | https://github.com/flisk-sh/analytics/pull/286 |
 | flisk-sh/sdd | smoke-install (macos-latest) (cancelled) | 2026-12-26 13:29 | 2026-12-26 20:27 | https://github.com/flisk-sh/sdd/pull/14 |
 | flisk-sh/skill-news | Live site https://skills.flisk.si/: needs a new sitemap.xml, and GEL cannot place it by rule (no wrangler file at the root): serve /sitemap.xml with the pages that answer 200 and may be indexed, and name it in robots.txt | 2026-12-26 01:28 | 2026-12-26 20:27 | https://github.com/flisk-sh/skill-news/pull/43 |
 | flisk-sh/cilytics | Live site https://cilytics.flisk.si/: needs a new sitemap.xml, and GEL cannot place it by rule (no wrangler file at the root): serve /sitemap.xml with the pages that answer 200 and may be indexed, and name it in robots.txt | 2026-12-26 01:28 | 2026-12-26 20:27 | https://github.com/flisk-sh/cilytics/pull/105 |
@@ -80,13 +80,13 @@
 | flisk-sh/pages | publish / Deploy, Live site https://publish.flisk.si/: sends visitors to https://pages.flisk.si with 302, a temporary redirect: answer 301 or 308 | 2026-12-27 23:22 |
 | flisk-sh/flisk.si | Live sites with the menu of assets/side.js, all 3 of them, side menu: "API keys" is lit, and another page is open (wide, empty and 1 more), Live sites with the menu of assets/side.js, all 3 of them, side menu: there is no side menu (phone, empty) | 2026-12-28 06:25 |
 | flisk-sh/bot | Trace group fbf7bb6a4e2ca5cf: bot /agent-mail error, 5 events, first 2026-12-26T12:31Z, last 2026-12-28T10:22Z, commit unknown. The error text is in flisk-sh/.github-private, branch trace-notes, trace-notes.json; do not copy it into a public place. | 2026-12-28 07:32 |
-| flisk-sh/homebrew-tap | test (macos-latest) (cancelled) | 2026-12-28 11:25 |
 | flisk-sh/code | SonarCloud Code Analysis | 2026-12-28 14:24 |
 | flisk-sh/chat | models, measure / Measure north star | 2026-12-28 15:26 |
 | flisk-sh/website | sync | 2026-12-28 15:26 |
 | flisk-sh/ship | canary | 2026-12-28 15:26 |
 | flisk-sh/platform | fresh | 2026-12-28 17:30 |
 | flisk-sh/jobs | test | 2026-12-28 17:30 |
+| flisk-sh/analytics | measure | 2026-12-28 18:31 |
 ## Kinds of mistakes
 
 What the merged fixes of the last 90 days say about themselves ([why](https://github.com/flisk-sh/gel/blob/main/docs/adr/0106-a-mistake-seen-twice-goes-on-the-fix-list.md)).
