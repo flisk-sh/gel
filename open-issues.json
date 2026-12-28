@@ -1,5 +1,5 @@
 {
-  "at": "2026-12-28T11:45:35.621Z",
+  "at": "2026-12-28T12:52:53.237Z",
   "repos": [
     {
       "repo": "flisk-sh/chat",
@@ -401,6 +401,289 @@
           "priority": 3,
           "author": "odykyi",
           "created": "2026-11-24"
+        }
+      ]
+    },
+    {
+      "repo": "flisk-sh/code",
+      "branch": "main",
+      "open": 71,
+      "taken": 0,
+      "hunts": [],
+      "queue": [
+        {
+          "number": 711,
+          "title": "Decide how the size budget makes room for roadmap work",
+          "labels": [
+            "needs-decision",
+            "priority: P2",
+            "area: adr",
+            "area: budget",
+            "difficulty: medium",
+            "governance"
+          ],
+          "priority": 2,
+          "author": "odykyi",
+          "created": "2026-12-28"
+        },
+        {
+          "number": 712,
+          "title": "Show replies while the model is writing them",
+          "labels": [
+            "enhancement",
+            "help wanted",
+            "priority: P2",
+            "difficulty: medium",
+            "area: web-ui",
+            "area: core"
+          ],
+          "priority": 2,
+          "author": "odykyi",
+          "created": "2026-12-28"
+        },
+        {
+          "number": 713,
+          "title": "Summarise older messages in long tasks instead of dropping them",
+          "labels": [
+            "enhancement",
+            "help wanted",
+            "priority: P2",
+            "difficulty: hard",
+            "area: core"
+          ],
+          "priority": 2,
+          "author": "odykyi",
+          "created": "2026-12-28"
+        },
+        {
+          "number": 723,
+          "title": "Decide how a phone reaches Flisk Code safely",
+          "labels": [
+            "needs-decision",
+            "priority: P2",
+            "area: adr",
+            "roadmap: phone",
+            "difficulty: hard",
+            "security"
+          ],
+          "priority": 2,
+          "author": "odykyi",
+          "created": "2026-12-28"
+        },
+        {
+          "number": 729,
+          "title": "Decide how cloud sessions work",
+          "labels": [
+            "needs-decision",
+            "priority: P2",
+            "area: adr",
+            "roadmap: cloud",
+            "difficulty: hard",
+            "security"
+          ],
+          "priority": 2,
+          "author": "odykyi",
+          "created": "2026-12-28"
+        },
+        {
+          "number": 732,
+          "title": "Define what a store entry and a check result look like",
+          "labels": [
+            "help wanted",
+            "needs-decision",
+            "priority: P2",
+            "area: adr",
+            "difficulty: medium",
+            "roadmap: store"
+          ],
+          "priority": 2,
+          "author": "odykyi",
+          "created": "2026-12-28"
+        },
+        {
+          "number": 268,
+          "title": "Factory: GET /api/factory returns every run ever made, refreshed every 3 s, with no limit or retention",
+          "labels": [
+            "bug",
+            "dogfood",
+            "has-repro",
+            "priority: P3"
+          ],
+          "priority": 3,
+          "author": "odykyi",
+          "created": "2026-12-15"
+        },
+        {
+          "number": 316,
+          "title": "Usage and Factory limits are tokens only: no cost, no per-run or per-task breakdown, and the 50M-token run cap cannot be lowered",
+          "labels": [
+            "enhancement",
+            "dogfood",
+            "priority: P3"
+          ],
+          "priority": 3,
+          "author": "odykyi",
+          "created": "2026-12-16"
+        },
+        {
+          "number": 204,
+          "title": "UI bugs in the Mac app: 22 from one click-through",
+          "labels": [
+            "bug",
+            "area: web-ui"
+          ],
+          "priority": 5,
+          "author": "odykyi",
+          "created": "2026-12-12"
+        },
+        {
+          "number": 208,
+          "title": "Feature requests: limits that running tasks hit (long work, rate limits, folders, MCP)",
+          "labels": [
+            "enhancement"
+          ],
+          "priority": 5,
+          "author": "odykyi",
+          "created": "2026-12-12"
+        },
+        {
+          "number": 220,
+          "title": "Score each task and show it where it went wrong",
+          "labels": [],
+          "priority": 5,
+          "author": "odykyi",
+          "created": "2026-12-13"
+        },
+        {
+          "number": 709,
+          "title": "Write CONTRIBUTING.md: from a fresh clone to a merged pull request",
+          "labels": [
+            "documentation",
+            "good first issue",
+            "help wanted",
+            "area: docs",
+            "quality: dx",
+            "difficulty: easy"
+          ],
+          "priority": 5,
+          "author": "odykyi",
+          "created": "2026-12-28"
+        },
+        {
+          "number": 710,
+          "title": "Add issue forms and a pull request template",
+          "labels": [
+            "good first issue",
+            "help wanted",
+            "quality: dx",
+            "difficulty: easy",
+            "governance"
+          ],
+          "priority": 5,
+          "author": "odykyi",
+          "created": "2026-12-28"
+        },
+        {
+          "number": 714,
+          "title": "Try Flisk Code inside WSL2 and report what breaks",
+          "labels": [
+            "good first issue",
+            "help wanted",
+            "first-run",
+            "needs-test",
+            "difficulty: easy",
+            "roadmap: windows"
+          ],
+          "priority": 5,
+          "author": "odykyi",
+          "created": "2026-12-28"
+        },
+        {
+          "number": 715,
+          "title": "Write the \"Install on Windows with WSL2\" guide",
+          "labels": [
+            "documentation",
+            "good first issue",
+            "help wanted",
+            "area: docs",
+            "first-run",
+            "difficulty: easy",
+            "roadmap: windows"
+          ],
+          "priority": 5,
+          "author": "odykyi",
+          "created": "2026-12-28"
+        },
+        {
+          "number": 716,
+          "title": "Open the browser and folders automatically on Windows and in WSL",
+          "labels": [
+            "good first issue",
+            "help wanted",
+            "small-fix",
+            "area: launcher",
+            "difficulty: easy",
+            "roadmap: windows",
+            "area: server"
+          ],
+          "priority": 5,
+          "author": "odykyi",
+          "created": "2026-12-28"
+        },
+        {
+          "number": 717,
+          "title": "Run the tests on Windows in CI, reporting only at first",
+          "labels": [
+            "help wanted",
+            "area: ci",
+            "needs-test",
+            "difficulty: medium",
+            "roadmap: windows"
+          ],
+          "priority": 5,
+          "author": "odykyi",
+          "created": "2026-12-28"
+        },
+        {
+          "number": 718,
+          "title": "Stop a command and everything it started on Windows",
+          "labels": [
+            "help wanted",
+            "roadmap: windows",
+            "difficulty: hard",
+            "area: core",
+            "area: server"
+          ],
+          "priority": 5,
+          "author": "odykyi",
+          "created": "2026-12-28"
+        },
+        {
+          "number": 719,
+          "title": "Make the terminal panel work on Windows",
+          "labels": [
+            "help wanted",
+            "difficulty: medium",
+            "roadmap: windows",
+            "area: server"
+          ],
+          "priority": 5,
+          "author": "odykyi",
+          "created": "2026-12-28"
+        },
+        {
+          "number": 720,
+          "title": "Store keys safely on Windows",
+          "labels": [
+            "help wanted",
+            "difficulty: medium",
+            "roadmap: windows",
+            "area: core",
+            "security"
+          ],
+          "priority": 5,
+          "author": "odykyi",
+          "created": "2026-12-28"
         }
       ]
     },
@@ -1981,69 +2264,6 @@
           "priority": 5,
           "author": "odykyi",
           "created": "2026-12-26"
-        }
-      ]
-    },
-    {
-      "repo": "flisk-sh/code",
-      "branch": "main",
-      "open": 35,
-      "taken": 0,
-      "hunts": [],
-      "queue": [
-        {
-          "number": 268,
-          "title": "Factory: GET /api/factory returns every run ever made, refreshed every 3 s, with no limit or retention",
-          "labels": [
-            "bug",
-            "dogfood",
-            "has-repro",
-            "priority: P3"
-          ],
-          "priority": 3,
-          "author": "odykyi",
-          "created": "2026-12-15"
-        },
-        {
-          "number": 316,
-          "title": "Usage and Factory limits are tokens only: no cost, no per-run or per-task breakdown, and the 50M-token run cap cannot be lowered",
-          "labels": [
-            "enhancement",
-            "dogfood",
-            "priority: P3"
-          ],
-          "priority": 3,
-          "author": "odykyi",
-          "created": "2026-12-16"
-        },
-        {
-          "number": 204,
-          "title": "UI bugs in the Mac app: 22 from one click-through",
-          "labels": [
-            "bug",
-            "area: web-ui"
-          ],
-          "priority": 5,
-          "author": "odykyi",
-          "created": "2026-12-12"
-        },
-        {
-          "number": 208,
-          "title": "Feature requests: limits that running tasks hit (long work, rate limits, folders, MCP)",
-          "labels": [
-            "enhancement"
-          ],
-          "priority": 5,
-          "author": "odykyi",
-          "created": "2026-12-12"
-        },
-        {
-          "number": 220,
-          "title": "Score each task and show it where it went wrong",
-          "labels": [],
-          "priority": 5,
-          "author": "odykyi",
-          "created": "2026-12-13"
         }
       ]
     },
