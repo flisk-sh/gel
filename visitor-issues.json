@@ -1,8 +1,20 @@
 {
-  "at": "2026-12-28T17:30:13.151Z",
+  "at": "2026-12-28T18:31:20.459Z",
   "fixer": {
     "last": "2026-12-28T15:20:53Z",
     "late": false
   },
-  "issues": []
+  "issues": [
+    {
+      "id": "88f4874fd214",
+      "repo": "flisk-sh/website",
+      "site": "flisk.sh",
+      "code": "button_goes_nowhere",
+      "what": "nav_start_free",
+      "path": "/docs/quickstart/",
+      "last": "2026-12-19T00:00:00Z",
+      "status": "looked",
+      "verdict": "works"
+    }
+  ]
 }
