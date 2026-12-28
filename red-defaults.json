@@ -1,6 +1,14 @@
 {
-  "at": "2026-12-27T23:22:17.364Z",
+  "at": "2026-12-28T00:23:29.892Z",
   "red": [
+    {
+      "repo": "flisk-sh/flisk-service-definitions",
+      "branch": "main",
+      "private": false,
+      "failing": [
+        "SonarCloud Code Analysis"
+      ]
+    },
     {
       "repo": "flisk-sh/pages",
       "branch": "main",
@@ -19,33 +27,6 @@
       ]
     },
     {
-      "repo": "flisk-sh/partners",
-      "branch": "main",
-      "private": false,
-      "failing": [
-        "Live site https://partners.flisk.si/: needs a new sitemap.xml, and GEL cannot place it by rule (the wrangler file at the root serves partners.flisk.si, ads.flisk.si): serve /sitemap.xml with the pages that answer 200 and may be indexed, and name it in robots.txt",
-        "Live site https://ads.flisk.si/: sends visitors to https://partners.flisk.si with 302, a temporary redirect: answer 301 or 308"
-      ]
-    },
-    {
-      "repo": "flisk-sh/platform",
-      "branch": "main",
-      "private": false,
-      "failing": [
-        "Trace group 86791edba15dc5fc: platform /api/check unexpected, 49 events, first 2026-12-26T02:42Z, last 2026-12-27T18:45Z, commit d50cd4d. The error text is in flisk-sh/.github-private, branch trace-notes, trace-notes.json; do not copy it into a public place.",
-        "Trace group 1d26c75f0d6b6964: platform /api/check unexpected, 45 events, first 2026-12-26T02:42Z, last 2026-12-27T18:30Z, commit d50cd4d. The error text is in flisk-sh/.github-private, branch trace-notes, trace-notes.json; do not copy it into a public place.",
-        "Trace group e6f5877da1249e23: platform /api/check unexpected, 3 events, first 2026-12-27T21:48Z, last 2026-12-27T21:52Z, commit 5e8c03c. The error text is in flisk-sh/.github-private, branch trace-notes, trace-notes.json; do not copy it into a public place."
-      ]
-    },
-    {
-      "repo": "flisk-sh/login",
-      "branch": "main",
-      "private": false,
-      "failing": [
-        "Trace group c334d0697ef37563: login /page error, 19 events, first 2026-12-26T18:47Z, last 2026-12-27T18:36Z, commit unknown. The error text is in flisk-sh/.github-private, branch trace-notes, trace-notes.json; do not copy it into a public place."
-      ]
-    },
-    {
       "repo": "flisk-sh/search",
       "branch": "main",
       "private": false,
@@ -60,15 +41,44 @@
       "failing": [
         "Trace group 34ad42ad93db4e40: voto /page error, 2 events, first 2026-12-27T18:36Z, last 2026-12-27T18:36Z, commit unknown. The error text is in flisk-sh/.github-private, branch trace-notes, trace-notes.json; do not copy it into a public place."
       ]
+    },
+    {
+      "repo": "flisk-sh/login",
+      "branch": "main",
+      "private": false,
+      "failing": [
+        "Trace group c334d0697ef37563: login /page error, 19 events, first 2026-12-26T18:47Z, last 2026-12-27T18:36Z, commit unknown. The error text is in flisk-sh/.github-private, branch trace-notes, trace-notes.json; do not copy it into a public place."
+      ]
     }
   ],
   "waiting": [
     {
-      "repo": "flisk-sh/flisk-service-definitions",
+      "repo": "flisk-sh/partners",
       "branch": "main",
       "private": false,
       "failing": [
-        "SonarCloud Code Analysis"
+        "Live site https://partners.flisk.si/: needs a new sitemap.xml, and GEL cannot place it by rule (the wrangler file at the root serves partners.flisk.si, ads.flisk.si): serve /sitemap.xml with the pages that answer 200 and may be indexed, and name it in robots.txt",
+        "Live site https://ads.flisk.si/: sends visitors to https://partners.flisk.si with 302, a temporary redirect: answer 301 or 308"
+      ]
+    },
+    {
+      "repo": "flisk-sh/code",
+      "branch": "main",
+      "private": false,
+      "failing": [
+        "Live site https://getcode.flisk.si/: sends visitors to https://code.flisk.si with 302, a temporary redirect: answer 301 or 308"
+      ]
+    },
+    {
+      "repo": "flisk-sh/platform",
+      "branch": "main",
+      "private": false,
+      "failing": [
+        "release-gate / Release gate",
+        "gel / GEL guards",
+        "Trace group 86791edba15dc5fc: platform /api/check unexpected, 49 events, first 2026-12-26T02:42Z, last 2026-12-27T18:45Z, commit d50cd4d. The error text is in flisk-sh/.github-private, branch trace-notes, trace-notes.json; do not copy it into a public place.",
+        "Trace group 1d26c75f0d6b6964: platform /api/check unexpected, 45 events, first 2026-12-26T02:42Z, last 2026-12-27T18:30Z, commit d50cd4d. The error text is in flisk-sh/.github-private, branch trace-notes, trace-notes.json; do not copy it into a public place.",
+        "Trace group e6f5877da1249e23: platform /api/check unexpected, 3 events, first 2026-12-27T21:48Z, last 2026-12-27T21:52Z, commit 5e8c03c. The error text is in flisk-sh/.github-private, branch trace-notes, trace-notes.json; do not copy it into a public place."
       ]
     }
   ],
@@ -211,7 +221,6 @@
     "flisk-sh/code": {
       "since": "2026-12-27T15:33:03.742Z",
       "failing": [
-        "SonarCloud Code Analysis",
         "Live site https://getcode.flisk.si/: sends visitors to https://code.flisk.si with 302, a temporary redirect: answer 301 or 308"
       ]
     },
@@ -545,6 +554,8 @@
     "flisk-sh/platform": {
       "since": "2026-12-27T15:33:03.742Z",
       "failing": [
+        "release-gate / Release gate",
+        "gel / GEL guards",
         "Trace group 86791edba15dc5fc: platform /api/check unexpected, 49 events, first 2026-12-26T02:42Z, last 2026-12-27T18:45Z, commit d50cd4d. The error text is in flisk-sh/.github-private, branch trace-notes, trace-notes.json; do not copy it into a public place.",
         "Trace group 1d26c75f0d6b6964: platform /api/check unexpected, 45 events, first 2026-12-26T02:42Z, last 2026-12-27T18:30Z, commit d50cd4d. The error text is in flisk-sh/.github-private, branch trace-notes, trace-notes.json; do not copy it into a public place.",
         "Trace group e6f5877da1249e23: platform /api/check unexpected, 3 events, first 2026-12-27T21:48Z, last 2026-12-27T21:52Z, commit 5e8c03c. The error text is in flisk-sh/.github-private, branch trace-notes, trace-notes.json; do not copy it into a public place."
