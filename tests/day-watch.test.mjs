@@ -1,0 +1,57 @@
+// 2026-12-28: two tests of videos passed on 27 December and failed on the 28th, so every pull request there was red with no change to blame (docs/adr/0113).
+import assert from "node:assert/strict";
+import { execFileSync } from "node:child_process";
+import { mkdirSync, mkdtempSync, readFileSync, rmSync, writeFileSync } from "node:fs";
+import { tmpdir } from "node:os";
+import { join as path } from "node:path";
+import { test } from "node:test";
+import { fileURLToPath } from "node:url";
+import { command, DAYS, failed, join, onlyLater, TITLE } from "../lib/day-watch.mjs";
+import { counted } from "../lib/red-defaults.mjs";
+
+const script = fileURLToPath(new URL("../scripts/day-watch.mjs", import.meta.url));
+const pkg = (t) => ({ scripts: { test: t } });
+
+test("a test that depends on the day is found, and one with a day of its own is not", () => {
+  const dir = mkdtempSync(path(tmpdir(), "day-watch-test-"));
+  const git = (...a) => execFileSync("git", ["-C", path(dir, "shop"), "-c", "user.name=t", "-c", "user.email=t@example.com", "-c", "commit.gpgsign=false", ...a]);
+  try {
+    mkdirSync(path(dir, "shop/tests"), { recursive: true });
+    const soon = new Date(Date.now() + 20 * 86_400_000).toISOString();
+    writeFileSync(path(dir, "shop/package.json"), JSON.stringify(pkg("node --test tests/shop.test.mjs")));
+    writeFileSync(path(dir, "shop/tests/shop.test.mjs"), `import assert from "node:assert/strict"; import { test } from "node:test";
+test("the offer is open", () => assert.ok(Date.now() < Date.parse("${soon}")));
+test("both ways to ask agree", () => { assert.ok(Math.abs(new Date().getTime() - Date.now()) < 1000); assert.ok(new Date() instanceof Date); assert.equal(new Date(0).getTime(), 0); assert.equal(typeof Date(), "string"); });
+test("a day of its own", (t) => { t.mock.timers.enable({ apis: ["Date"], now: 5000 }); assert.equal(Date.now(), 5000); });
+test("always red", () => assert.ok(false));`);
+    execFileSync("git", ["init", "-q", path(dir, "shop")]); git("add", "-A"); git("commit", "-qm", "x");
+    writeFileSync(path(dir, "repos"), "shop\n../x\n");
+    execFileSync(process.execPath, [script, "look", "--repos", path(dir, "repos"), "--from", dir, "--out", path(dir, "out.json")], { env: { ...process.env, NODE_TEST_CONTEXT: "" } });
+    assert.deepEqual(JSON.parse(readFileSync(path(dir, "out.json"), "utf8")), { shop: [{ days: 45, name: "the offer is open" }] });
+  } finally { rmSync(dir, { recursive: true, force: true }); }
+});
+
+test("only a command we know is run, and never a shell", () => {
+  assert.deepEqual(command(pkg("bun test"), "c.mjs"), ["bun", "test", "--preload", "c.mjs"]);
+  assert.deepEqual(command(pkg("tsc && node --test tests/*.test.mjs"), "c.mjs"), ["node", "--import", "c.mjs", "--test", "--test-reporter=tap", "tests/*.test.mjs"]);
+  assert.deepEqual(command(null, "c.mjs", ["test/site.test.ts"]), ["bun", "test", "--preload", "c.mjs"]);
+  for (const p of [null, pkg("vitest"), pkg("bun test; rm x"), pkg("bun test $(x)")]) assert.equal(command(p, "c.mjs", ["README.md"]), null);
+});
+
+test("the failures of both runners are read, and a run that stopped halfway says nothing", () => {
+  assert.deepEqual(failed("(pass) a\n(fail) page > b [1.20ms]\n(fail) c [2s]\n\n 1 pass\n 2 fail\n"), ["page > b", "c"]);
+  assert.deepEqual(failed("ok 1 - a\n    not ok 1 - inner\nnot ok 2 - b\n# pass 1\n# fail 1\n"), ["b"]);
+  assert.equal(failed("(fail) b\nerror: killed"), null);
+});
+
+test("what fails today too is no matter of the day, and the first day it fails is named", () => {
+  assert.deepEqual(onlyLater(["red"], [[3, ["red"]], [45, ["a", "red"]], [400, ["a", "b"]]]), [{ days: 45, name: "a" }, { days: 400, name: "b" }]);
+});
+
+test("the list keeps to what the watch itself writes, and colours no repository red", () => {
+  const list = join([{ shop: [{ days: 45, name: "a\n::error::`x`" }], ok: [] }, { "../x": [{ days: 3, name: "y" }], odd: [{ days: 4, name: "y" }, { days: 3 }, null] }, null], "o", "now");
+  assert.equal(list.looked, 3);
+  assert.deepEqual(Object.keys(list.repos), ["o/shop"]);
+  assert.ok(list.repos["o/shop"][0].startsWith(`${TITLE}"a ::error:: x" passes today and fails with the clock ${DAYS[1]} days ahead.`), list.repos["o/shop"][0]);
+  assert.deepEqual(counted(list.repos["o/shop"]), []);
+});
