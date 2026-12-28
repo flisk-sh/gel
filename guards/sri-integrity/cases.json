@@ -47,5 +47,29 @@
   "files": {
    "index.html": "<script>var a = 1;</script>\n"
   }
+ },
+ {
+  "name": "our own host",
+  "label": "good",
+  "cfg": {
+   "own_hosts": [
+    "acme.dev"
+   ]
+  },
+  "files": {
+   "index.html": "<script src=\"https://acme.dev/bar.js\"></script><script src=\"https://cdn.acme.dev/a.js\"></script>\n"
+  }
+ },
+ {
+  "name": "a host that ends like ours",
+  "label": "bad",
+  "cfg": {
+   "own_hosts": [
+    "acme.dev"
+   ]
+  },
+  "files": {
+   "index.html": "<script src=\"https://notacme.dev/a.js\"></script>\n"
+  }
  }
 ]

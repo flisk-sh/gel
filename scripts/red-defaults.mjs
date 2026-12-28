@@ -4,6 +4,8 @@
 import { readFileSync } from "node:fs";
 import { readCheckRuns } from "../lib/check-runs.mjs";
 import { redRuns, isCiRepair, billingBlocked, sonarBlocked, running, inTurn, besideRepair, counted, updateHistory, reportMarkdown } from "../lib/red-defaults.mjs";
+import { GUARD_NAMES, WHOLE_TREE } from "../lib/guards.mjs";
+import { judgeLine, toJudge } from "../lib/to-judge.mjs";
 import { newest } from "../lib/merge-green.mjs";
 import { DAYS, fixesOf, kinds, kindsMarkdown, repeats } from "../lib/mistakes.mjs";
 import { orgGh } from "../lib/org-pr.mjs";
@@ -35,6 +37,12 @@ try {
   fixes = fixesOf(found);
 } catch (e) { console.error(`skip the kinds of mistakes: ${firstLine(e)}`); }
 const again = repeats(fixes, `${org}/gel`);
+// The warnings nobody judged yet (lib/to-judge.mjs, ADR 0111). Cilytics shows public repositories only.
+try {
+  const data = await (await fetch(process.env.CILYTICS_URL ?? "https://cilytics.flisk.si/data.json", { signal: AbortSignal.timeout(30_000) })).json();
+  const line = judgeLine(toJudge(data, JSON.parse(readFileSync(new URL("../docs/gel-labels.json", import.meta.url), "utf8")), GUARD_NAMES, WHOLE_TREE), org);
+  if (line) (again[`${org}/gel`] ??= []).push(line);
+} catch (e) { console.error(`skip the warnings to judge: ${firstLine(e)}`); }
 const red = [];
 const everRed = [];
 const blocked = [];

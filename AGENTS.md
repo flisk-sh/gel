@@ -158,7 +158,7 @@ gh workflow run "Regenerate Flisk Dockerfiles" -R flisk-sh/gel -f dry_run=true  
 
 ## Default levels
 
-With no `mode` in `docs/gel.json`, `secret-scan`, `conflict-markers`, `public-env-secrets` and `workflow-permissions` block everywhere (`DEFAULT_BLOCK` in `lib/config.mjs`), and `legal-pages`, `pinned-actions`, `shared-ci` and `site-chrome` in our own repositories (`house/flisk/house.json`). Every other guard reports. A repo opts out per guard with `"report"` or `"off"`.
+With no `mode` in `docs/gel.json`, `secret-scan`, `conflict-markers`, `public-env-secrets` and `workflow-permissions` block everywhere (`DEFAULT_BLOCK` in `lib/config.mjs`), and `legal-pages`, `pinned-actions`, `shared-ci` and `site-chrome` in our own repositories (`house/flisk/house.json`). Every other guard reports. A repo opts out per guard with `"report"` or `"off"`. A check in `"new"` of a house (`house/<name>/house.json`) warns about what is there and blocks what a pull request adds (`lib/fresh.mjs`, [ADR 0111](docs/adr/0111-a-warning-ends-in-block-or-out.md)); it gets there with five judged findings in `docs/gel-labels.json`, 95% right.
 
 ## Adding a guard
 

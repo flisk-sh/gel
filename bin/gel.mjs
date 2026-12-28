@@ -9,6 +9,8 @@ import { pickLane, lanePlan } from "../lib/lane.mjs";
 import { matchAny } from "../lib/glob.mjs";
 import { walk, readText } from "../lib/fs.mjs";
 import { NS_BRANCH, ENDOWMENT_BRANCH, northStarArgs, endowmentArgs, branchResult, fetchBranch, newerResult, publish as publishNorthStar } from "../lib/north-star-branch.mjs";
+import { HOUSES } from "../lib/houses.mjs";
+import { freshFindings, newProblems } from "../lib/fresh.mjs";
 import { CARDS, GUARD_NAMES, WHOLE_TREE, cardOf, loadGuard } from "../lib/guards.mjs";
 import { appliesTo, kindsOf } from "../lib/kinds.mjs";
 import { selftest } from "../lib/selftest.mjs";
@@ -213,6 +215,8 @@ async function main() {
       for (const w of r.wrong) console.log(`       ${w}`);
     }
     const { lines, problems } = budget(Object.values(CARDS));
+    const labels = JSON.parse(readFileSync(new URL("../docs/gel-labels.json", import.meta.url), "utf8"));
+    for (const h of Object.values(HOUSES)) problems.push(...newProblems(h.new, labels, WHOLE_TREE, GUARD_NAMES));
     for (const l of lines) console.log(`${problems.length ? "    " : "ok  "} ${l}`);
     for (const p of problems) console.log(`FAIL ${p}`);
     process.exit(rows.every((r) => r.ok) && !problems.length ? 0 : 1);
@@ -672,6 +676,13 @@ async function main() {
     // a guard can turn one finding into a warning (risk-history, when the pull request has a test)
     results.push({ guard: name, level: res.advisory && level === "block" ? "report" : level, pass: res.pass, findings: res.findings, ...(res.crashed ? { crashed: true } : {}), ...(res.unread && { unread: res.unread }), ...(res.pass && !appliesTo(cardOf(name), kinds, cfg) && { applies: false }) });
   }
+  // a check the house names in "new" blocks what this change adds, and only warns about the rest (ADR 0111)
+  for (const r of results.filter((x) => !x.pass && !x.crashed && x.level === "report" && cfg.fresh.includes(x.guard))) {
+    try {
+      const fresh = await freshFindings(await loadGuard(r.guard), { root, files: scope, ctx, cfg, changes, readBase, read: (f) => readText(root, f) });
+      if (fresh?.length) Object.assign(r, { level: "block", findings: fresh, old: Math.max(0, r.findings.length - fresh.length) });
+    } catch (e) { console.error(`gel: what is new for ${r.guard} could not be read: ${e.message}`); }
+  }
   const blocked = results.filter((r) => !r.pass && r.level === "block");
   // patch, minor or major, from the diff (ADR 0108): said in the report, it holds nothing back yet
   let size = null;
@@ -700,6 +711,7 @@ async function main() {
     lines.push("", `### ${r.guard}`);
     for (const f of collapse(r.findings).slice(0, 30)) lines.push(`- ${f.file}${f.line ? `:${f.line}` : ""} ${f.message}`);
   }
+  for (const r of results.filter((x) => x.old !== undefined)) lines.push("", `\`${r.guard}\` blocks what this change adds. ${r.old} older finding(s) in these files stay a warning.`);
   // what a guard could not read is said next to what it found: silence would look like a pass
   for (const r of results.filter((x) => x.unread)) lines.push("", `\`${r.guard}\`: ${r.unread}`);
   const md = lines.join("\n");
