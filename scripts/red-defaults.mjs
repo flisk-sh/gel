@@ -3,7 +3,7 @@
 // The cloud task "fix red default branches" reads it. The red checks of a repository with an open CI repair pull request are left out (isCiRepair).
 import { readFileSync } from "node:fs";
 import { readCheckRuns } from "../lib/check-runs.mjs";
-import { redRuns, isCiRepair, billingBlocked, sonarBlocked, running, inTurn, besideRepair, updateHistory, reportMarkdown } from "../lib/red-defaults.mjs";
+import { redRuns, isCiRepair, billingBlocked, sonarBlocked, running, inTurn, besideRepair, counted, updateHistory, reportMarkdown } from "../lib/red-defaults.mjs";
 import { newest } from "../lib/merge-green.mjs";
 import { orgGh } from "../lib/org-pr.mjs";
 import { brokenSites } from "../lib/site-watch.mjs";
@@ -39,7 +39,7 @@ for (const r of repos.filter((x) => !only || only.includes(x.name))) {
     const failing = [...redRuns(runs, { isPrivate: r.private, statuses }), ...(sites[`${org}/${r.name}`] ?? []), ...(menus[`${org}/${r.name}`] ?? []), ...(traced[`${org}/${r.name}`] ?? [])];
     if (!failing.length) continue;
     const open = api(`repos/${org}/${r.name}/pulls?state=open&per_page=100`).filter(isCiRepair);
-    everRed.push({ repo: `${org}/${r.name}`, failing });
+    if (counted(failing).length) everRed.push({ repo: `${org}/${r.name}`, failing: counted(failing) });
     const left = open.length ? besideRepair(failing) : failing;
     if (left.length) red.push({ repo: `${org}/${r.name}`, branch: r.branch, private: r.private, failing: left });
   } catch (e) { held.add(`${org}/${r.name}`); console.error(`skip ${r.name} ${firstLine(e)}`); }

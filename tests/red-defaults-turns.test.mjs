@@ -1,7 +1,7 @@
 // Every entry of the fix list gets its turn (docs/adr/0048, point 9). On 2026-12-24 the fixer never reached the bug a course reported.
 import { test } from "node:test";
 import assert from "node:assert/strict";
-import { inTurn, besideRepair } from "../lib/red-defaults.mjs";
+import { counted, inTurn, besideRepair } from "../lib/red-defaults.mjs";
 
 const check = (repo) => ({ repo, failing: ["ci"] });
 const trace = (repo, app = "chat") => ({ repo, failing: [`Trace group 0123456789abcdef: ${app} /x error, 1 events.${app === "course" ? " Translate: step translate failed, a learner says. The lab's command is in flisk-sh/learn, content/labs." : ""}`.replace(": course ", ": learn ")] });
@@ -46,4 +46,24 @@ test("red checks come first, then a course report, then another Trace group; not
 test("an open CI repair holds back the red checks of its repository, not its Trace groups", () => {
   assert.deepEqual(besideRepair(["ci", ...trace("x").failing]), trace("x").failing);
   assert.deepEqual(besideRepair(["ci"]), []);
+});
+
+test("what a search engine misses takes its turn after what is broken, and cannot be starved", () => {
+  const entry = (repo, ...failing) => ({ repo, failing });
+  const line = "Live site https://s.flisk.si/: for search engines, its front page lacks: og:image.";
+  const unfound = (n) => entry(`seo${n}`, line);
+  const broken = (n) => entry(`red${n}`, "CI passed");
+  const at = "2026-12-28T00:00:00Z";
+  const many = inTurn([unfound(1), unfound(2), unfound(3), ...[1, 2, 3, 4, 5].map(broken)], at);
+  assert.equal(many.red.length, 4);
+  assert.deepEqual(many.red.map((r) => r.repo.slice(0, 3)), ["red", "red", "red", "seo"]);
+  const quiet = inTurn([broken(1), unfound(1), unfound(2), unfound(3), unfound(4), unfound(5)], at);
+  assert.deepEqual(quiet.red.map((r) => r.repo.slice(0, 3)), ["red", "seo", "seo", "seo"]);
+  assert.equal(quiet.waiting.length, 2);
+  // missing search tags alone do not make a repository red in the report
+  assert.deepEqual(counted([line, "CI passed"]), ["CI passed"]);
+  assert.deepEqual(counted([line]), []);
+  // a repository with a Trace group as well keeps the Trace group's place
+  const traced = entry("traced", line, "Trace group 0123456789abcdef: x");
+  assert.equal(inTurn([traced, ...[1, 2, 3, 4, 5].map(broken)], at).red.at(-1).repo, "traced");
 });

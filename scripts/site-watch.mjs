@@ -13,8 +13,8 @@ import { promisify } from "node:util";
 import { withChrome } from "../lib/cdp.mjs";
 import { ghBin } from "../lib/org-pr.mjs";
 import { siteUrls } from "../lib/safe-deploy.mjs";
-import { checkSitemap, locsOf, placeFor, PLACE_FILES, reportedPages, sitePages } from "../lib/sitemap.mjs";
-import { byRepo, CHROME_ARGS, ownersOf, visit } from "../lib/site-watch.mjs";
+import { checkSitemap, locsOf, isFlisk, placeFor, PLACE_FILES, reportedPages, sitePages } from "../lib/sitemap.mjs";
+import { byRepo, CHROME_ARGS, ownersOf, seoGaps, visit } from "../lib/site-watch.mjs";
 
 const argv = process.argv.slice(2);
 const opt = (k) => { const i = argv.indexOf(`--${k}`); return i >= 0 ? argv[i + 1] : undefined; };
@@ -103,8 +103,16 @@ await pool(visits.filter((v) => v.state !== "broken" && sites.includes(v.url)), 
   } catch (e) { console.error(`sitemap ${host} not checked: ${String(e.stderr ?? e.message).split("\n")[0]}`); } // one repository GitHub does not answer for must not lose the run
 });
 
-// Every live site with its pages. What cannot be read now keeps what flisk.si lists for it, so a bad minute takes no site out.
 const SIGN_IN = ["login.flisk.si", "account.flisk.si", "app.flisk.si"]; // nothing to find there without an account
+
+// What each front page lacks to be found (seoGaps). Only Flisk's own addresses, and none that shows nothing without an account.
+for (const v of visits) {
+  const { host, pathname } = new URL(v.url);
+  if (!sites.includes(v.url) || pathname !== "/" || !isFlisk(host) || SIGN_IN.includes(host) || templates.has(owner.get(host))) continue;
+  v.problems.push(...seoGaps(v));
+}
+
+// Every live site with its pages. What cannot be read now keeps what flisk.si lists for it, so a bad minute takes no site out.
 if (opt("sites")) {
   const map = await get("https://flisk.si/sitemap.xml");
   const listed = map.status === 200 ? locsOf(map.text) : [];

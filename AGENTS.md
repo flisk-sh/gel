@@ -273,6 +273,10 @@ The cloud fixer opens only the hosts in the network setting of its environment o
 - Never add a host to `REACH` before the owner allowed it there. It opens nothing and hides the gap.
 - Whoever changes the setting changes the list with it.
 
+## Do not add a site's search tags one by one
+
+The `Site watch` reads what each front page gives a search engine after its scripts ran (`seoGaps` in `lib/site-watch.mjs`, [ADR 0101](docs/adr/0101-what-a-search-engine-misses-goes-on-the-fix-list.md)): a title that names Flisk, a description, a canonical link to its own address, `<html lang>` and `og:image`. What is missing is a "Live site" line on the fix list, and the cloud fixer adds it. These lines take their turn after what is broken. A page that is not meant to be found says `noindex`.
+
 ## Do not write or repair a site's sitemap by hand
 
 The `Site watch` also reads the live sitemap of every site (`lib/sitemap.mjs`, [ADR 0066](docs/adr/0066-gel-checks-every-live-sitemap-and-writes-the-missing-ones.md)). It finds addresses of other hosts (except on flisk.si and flisk.sh), files, doubles and dead or `noindex` pages; those go on the same fix list. A site with no sitemap gets one from the `sitemap` producer of `Batch org changes` (`lib/batch/sitemap.mjs`): the pages its front page links to that answer 200 and may be indexed, a `Sitemap:` line in robots.txt, and a test.
