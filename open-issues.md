@@ -1,6 +1,6 @@
-# Open issues (2026-12-28 15:57 UTC)
+# Open issues (2026-12-28 19:01 UTC)
 
-481 open issues in 99 repositories; 204 are in the queues below (at most 20 each).
+485 open issues in 99 repositories; 208 are in the queues below (at most 20 each).
 
 | Repository | Open | In queue | Taken by an open PR | Hunts to close |
 |---|---|---|---|---|
@@ -13,11 +13,11 @@
 | flisk-sh/flisk-sh.github.io | 11 | 10 | 0 | 0 |
 | flisk-sh/host | 10 | 8 | 0 | 0 |
 | flisk-sh/grow | 9 | 4 | 0 | 0 |
+| flisk-sh/gel | 9 | 8 | 0 | 0 |
 | flisk-sh/website | 8 | 7 | 0 | 0 |
 | flisk-sh/releases | 6 | 5 | 0 | 0 |
 | flisk-sh/flisk-inference | 6 | 3 | 0 | 0 |
 | flisk-sh/fleet | 6 | 5 | 0 | 0 |
-| flisk-sh/gel | 6 | 5 | 0 | 0 |
 | flisk-sh/flisk-skills | 5 | 4 | 0 | 0 |
 | flisk-sh/flisk-person-crud-example | 5 | 4 | 0 | 0 |
 | flisk-sh/platform | 5 | 5 | 0 | 0 |
@@ -49,6 +49,7 @@
 | flisk-sh/learn | 2 | 1 | 0 | 0 |
 | flisk-sh/login | 2 | 2 | 0 | 0 |
 | flisk-sh/translate | 2 | 1 | 0 | 0 |
+| flisk-sh/awesome-mcp-servers | 2 | 2 | 0 | 0 |
 | flisk-sh/flisk-user-management | 1 | 0 | 0 | 0 |
 | flisk-sh/flisk-labs | 1 | 0 | 0 | 0 |
 | flisk-sh/flisk-service-definitions | 1 | 0 | 0 | 0 |
@@ -102,4 +103,3 @@
 | flisk-sh/real-package | 1 | 0 | 0 | 0 |
 | flisk-sh/pin-check | 1 | 0 | 0 | 0 |
 | flisk-sh/websites | 1 | 1 | 0 | 0 |
-| flisk-sh/awesome-mcp-servers | 1 | 1 | 0 | 0 |
