@@ -1,5 +1,5 @@
 {
-  "at": "2026-12-28T01:18:44.351Z",
+  "at": "2026-12-28T03:56:54.755Z",
   "repos": [
     {
       "repo": "flisk-sh/browser",
@@ -16,7 +16,7 @@
           "labels": [],
           "created": "2026-12-27",
           "ageDays": 0,
-          "ageHours": 12,
+          "ageHours": 15,
           "state": "unstable",
           "failing": [
             "mac"
@@ -39,7 +39,7 @@
           "labels": [],
           "created": "2026-12-26",
           "ageDays": 1,
-          "ageHours": 27,
+          "ageHours": 29,
           "state": "unstable",
           "failing": [],
           "files": 2,
@@ -66,7 +66,7 @@
           "labels": [],
           "created": "2026-12-27",
           "ageDays": 0,
-          "ageHours": 9,
+          "ageHours": 11,
           "state": "unstable",
           "failing": [],
           "files": 2,
@@ -87,7 +87,28 @@
           "labels": [],
           "created": "2026-12-28",
           "ageDays": 0,
-          "ageHours": 0,
+          "ageHours": 2,
+          "state": "unstable",
+          "failing": [],
+          "files": 1,
+          "additions": 9,
+          "deletions": 0,
+          "maintainerCanModify": true,
+          "major": false,
+          "asked": null
+        },
+        {
+          "number": 21,
+          "title": "Add MartLLM remote MCP server",
+          "kind": "contributor",
+          "author": "al-global-tech",
+          "branch": "add-martllm",
+          "base": "main",
+          "draft": false,
+          "labels": [],
+          "created": "2026-12-28",
+          "ageDays": 0,
+          "ageHours": 1,
           "state": "unstable",
           "failing": [],
           "files": 1,
@@ -114,7 +135,7 @@
           "labels": [],
           "created": "2026-12-28",
           "ageDays": 0,
-          "ageHours": 0,
+          "ageHours": 3,
           "state": "blocked",
           "failing": [],
           "files": 1,
@@ -144,7 +165,7 @@
           ],
           "created": "2026-12-27",
           "ageDays": 0,
-          "ageHours": 3,
+          "ageHours": 6,
           "state": "blocked",
           "failing": [
             "CI passed",
@@ -178,7 +199,7 @@
           ],
           "created": "2026-12-27",
           "ageDays": 0,
-          "ageHours": 2,
+          "ageHours": 5,
           "state": "blocked",
           "failing": [
             "test"
