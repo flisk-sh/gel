@@ -16,6 +16,11 @@ const PLACEHOLDER = /1234567890|0123456789|abcdefghij|example|xxxxxx|your[_-]|pl
 // Sample TLS keys shipped with examples, and tests kept in a t/ folder (celery, Perl).
 const SAMPLE = /(^|\/)(examples?|samples?)\/.*\.(pem|key|crt)$|(^|\/)t\/(unit|integration|functional)\//;
 
+// A key is its header and then base64. A header alone is what parsers, test strings and help text hold.
+const KEY_BODY = /[A-Za-z0-9+/]{40,}/;
+// armor headers (Proc-Type, Version) may stand between the two, so look a few lines down
+const hasKeyBody = (lines, i, from) => KEY_BODY.test([lines[i].slice(from), ...lines.slice(i + 1, i + 8)].join("\n").replace(/\\[rn]/g, "\n"));
+
 // ctx.files: files to scan (the changed files, or all of them).
 export function run({ root, files }) {
   const findings = [];
@@ -24,8 +29,12 @@ export function run({ root, files }) {
     if (/\.(lock|svg|png|jpg|gif|ico|woff2?)$/.test(f)) continue;
     const text = readText(root, f);
     if (text === null) continue;
-    text.split("\n").forEach((line, i) => {
-      for (const [label, re] of RULES) { if ([...line.matchAll(new RegExp(re, "g"))].some((m) => !PLACEHOLDER.test(m[0]))) findings.push({ file: f, line: i + 1, message: `${label} (rotate it, then remove it)` }); }
+    const lines = text.split("\n");
+    lines.forEach((line, i) => {
+      for (const [label, re] of RULES) {
+        const real = (m) => !PLACEHOLDER.test(m[0]) && (label !== "Private key" || hasKeyBody(lines, i, m.index + m[0].length));
+        if ([...line.matchAll(new RegExp(re, "g"))].some(real)) findings.push({ file: f, line: i + 1, message: `${label} (rotate it, then remove it)` });
+      }
     });
   }
   return { pass: findings.length === 0, findings };

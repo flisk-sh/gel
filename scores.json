@@ -1,9 +1,9 @@
 [
  {
   "guard": "secret-scan",
-  "cases": 17,
-  "good": 10,
-  "bad": 7,
+  "cases": 20,
+  "good": 11,
+  "bad": 9,
   "recall": 1,
   "precision": 1,
   "falseBlocks": 0,

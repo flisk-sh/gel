@@ -1,0 +1,56 @@
+# Squash-merges the calling repository's Dependabot pull requests whose checks all passed. For any repository:
+# docs/dependabot-merge.md has the ten-line caller. A person still merges major versions, updates that do not say how big
+# they are, changes to workflow files and anything a person committed to. No GEL code or secret is used, only the caller's
+# own GITHUB_TOKEN.
+name: Merge green Dependabot updates
+
+on:
+  workflow_call:
+    inputs:
+      dry_run:
+        description: List what would merge and merge nothing
+        type: boolean
+        default: false
+
+permissions: {}
+
+concurrency:
+  group: dependabot-merge-${{ github.repository }}
+  cancel-in-progress: false
+
+jobs:
+  merge:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    permissions:
+      contents: write
+      pull-requests: write
+      checks: read
+    steps:
+      - env:
+          GH_TOKEN: ${{ github.token }}
+          REPO: ${{ github.repository }}
+          DRY_RUN: ${{ inputs.dry_run }}
+        run: |
+          gh api "repos/$REPO/pulls?state=open&per_page=100" --jq '
+            .[] | select(.user.login == "dependabot[bot]" and (.draft | not) and .head.repo.full_name == env.REPO)
+            | select(.base.ref == .base.repo.default_branch)
+            | select(.head.ref | startswith("dependabot/github_actions/") | not)
+            | "\(.number) \(.head.sha)"' |
+          while read -r number sha; do
+            # every commit is Dependabot's, and each listed dependency is a patch or minor update
+            authors=$(gh api "repos/$REPO/pulls/$number/commits" --jq '[.[].author.login] | unique | join(",")')
+            [ "$authors" = "dependabot[bot]" ] || continue
+            message=$(gh api "repos/$REPO/commits/$sha" --jq .commit.message)
+            names=$(grep -c '^- dependency-name:' <<<"$message" || true)
+            small=$(grep -cE '^  update-type: version-update:semver-(patch|minor)$' <<<"$message" || true)
+            [ "$names" -gt 0 ] && [ "$names" -eq "$small" ] || continue
+            # at least one check passed, and none failed or is still running
+            green=$(gh api "repos/$REPO/commits/$sha/check-runs?per_page=100" --jq '
+              .total_count <= 100
+              and ([.check_runs[] | select(.conclusion == "success")] | length > 0)
+              and ([.check_runs[] | select(.conclusion != "success" and .conclusion != "skipped" and .conclusion != "neutral")] | length == 0)')
+            [ "$green" = "true" ] || continue
+            if [ "$DRY_RUN" = "true" ]; then echo "would merge #$number"; continue; fi
+            gh pr merge "$number" --repo "$REPO" --squash --match-head-commit "$sha" || echo "::warning::#$number was not merged"
+          done
