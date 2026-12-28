@@ -1,6 +1,33 @@
 {
-  "at": "2026-12-28T15:57:38.475Z",
+  "at": "2026-12-28T19:02:10.195Z",
   "repos": [
+    {
+      "repo": "flisk-sh/flisk-tools",
+      "branch": "main",
+      "prs": [
+        {
+          "number": 195,
+          "title": "Add Health Vietnam listing",
+          "kind": "contributor",
+          "author": "pluginmd",
+          "branch": "feat/add-health-vietnam",
+          "base": "main",
+          "draft": false,
+          "labels": [],
+          "created": "2026-12-28",
+          "ageDays": 0,
+          "ageHours": 3,
+          "state": "blocked",
+          "failing": [],
+          "files": 1,
+          "additions": 29,
+          "deletions": 0,
+          "maintainerCanModify": true,
+          "major": false,
+          "asked": null
+        }
+      ]
+    },
     {
       "repo": "flisk-sh/flisk-cli",
       "branch": "main",
@@ -14,6 +41,7 @@
           "base": "main",
           "draft": false,
           "labels": [
+            "documentation",
             "release-input",
             "area: cli",
             "area: tests",
@@ -23,12 +51,12 @@
           ],
           "created": "2026-12-28",
           "ageDays": 0,
-          "ageHours": 0,
+          "ageHours": 4,
           "state": "blocked",
           "failing": [],
-          "files": 5,
-          "additions": 96,
-          "deletions": 11,
+          "files": 7,
+          "additions": 103,
+          "deletions": 15,
           "maintainerCanModify": true,
           "major": false,
           "asked": null
@@ -50,11 +78,69 @@
           "labels": [],
           "created": "2026-12-28",
           "ageDays": 0,
-          "ageHours": 0,
+          "ageHours": 3,
           "state": "blocked",
           "failing": [],
           "files": 1,
           "additions": 65,
+          "deletions": 0,
+          "maintainerCanModify": true,
+          "major": false,
+          "asked": null
+        }
+      ]
+    },
+    {
+      "repo": "flisk-sh/code",
+      "branch": "main",
+      "prs": [
+        {
+          "number": 750,
+          "title": "chore(worker): keep error and console logs (GEL)",
+          "kind": "gel",
+          "author": "flisk-gel[bot]",
+          "branch": "gel/fix-wrangler-observability",
+          "base": "main",
+          "draft": false,
+          "labels": [],
+          "created": "2026-12-28",
+          "ageDays": 0,
+          "ageHours": 3,
+          "state": "blocked",
+          "failing": [
+            "CI passed",
+            "mac",
+            "gel / GEL guards"
+          ],
+          "files": 1,
+          "additions": 5,
+          "deletions": 0,
+          "maintainerCanModify": false,
+          "major": false,
+          "asked": null
+        }
+      ]
+    },
+    {
+      "repo": "flisk-sh/awesome-mcp-servers",
+      "branch": "main",
+      "prs": [
+        {
+          "number": 31,
+          "title": "Add Adspy",
+          "kind": "contributor",
+          "author": "gaultier-1337",
+          "branch": "add-adspy-20261228",
+          "base": "main",
+          "draft": false,
+          "labels": [],
+          "created": "2026-12-28",
+          "ageDays": 0,
+          "ageHours": 1,
+          "state": "unstable",
+          "failing": [],
+          "files": 1,
+          "additions": 9,
           "deletions": 0,
           "maintainerCanModify": true,
           "major": false,
