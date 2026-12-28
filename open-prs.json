@@ -1,112 +1,63 @@
 {
-  "at": "2026-12-28T12:53:59.451Z",
+  "at": "2026-12-28T15:57:38.475Z",
   "repos": [
     {
-      "repo": "flisk-sh/browser",
-      "branch": "initial",
-      "prs": [
-        {
-          "number": 313,
-          "title": "fix(reader): keep code blocks fenced in Markdown",
-          "kind": "contributor",
-          "author": "ReeceHarding",
-          "branch": "fence-pre-blocks",
-          "base": "initial",
-          "draft": false,
-          "labels": [],
-          "created": "2026-12-26",
-          "ageDays": 1,
-          "ageHours": 38,
-          "state": "blocked",
-          "failing": [],
-          "files": 2,
-          "additions": 59,
-          "deletions": 2,
-          "maintainerCanModify": true,
-          "major": false,
-          "asked": null
-        },
-        {
-          "number": 315,
-          "title": "fix(reader): preserve descriptive image Markdown",
-          "kind": "own",
-          "author": "Zabeeh-Ullah-Dev",
-          "branch": "fix/309-image-alt-markdown",
-          "base": "initial",
-          "draft": false,
-          "labels": [],
-          "created": "2026-12-27",
-          "ageDays": 1,
-          "ageHours": 24,
-          "state": "blocked",
-          "failing": [],
-          "files": 3,
-          "additions": 44,
-          "deletions": 1,
-          "maintainerCanModify": false,
-          "major": false,
-          "asked": null
-        }
-      ]
-    },
-    {
-      "repo": "flisk-sh/flisk-tools",
+      "repo": "flisk-sh/flisk-cli",
       "branch": "main",
       "prs": [
         {
-          "number": 188,
-          "title": "Add Pixmind Claw Skills (agent skill collection)",
+          "number": 1486,
+          "title": "fix(cli): handle UTF-8 BOM configs and validate waitSeconds",
           "kind": "contributor",
-          "author": "maynardpixmind",
-          "branch": "maynardpixmind-patch-2",
-          "base": "main",
-          "draft": false,
-          "labels": [],
-          "created": "2026-12-28",
-          "ageDays": 0,
-          "ageHours": 12,
-          "state": "blocked",
-          "failing": [
-            "Web"
-          ],
-          "files": 1,
-          "additions": 11,
-          "deletions": 0,
-          "maintainerCanModify": true,
-          "major": false,
-          "asked": null
-        }
-      ]
-    },
-    {
-      "repo": "flisk-sh/studio",
-      "branch": "main",
-      "prs": [
-        {
-          "number": 100,
-          "title": "chore(deps): bump pdfjs-dist from 4.2.67 to 6.5.438",
-          "kind": "dependabot",
-          "author": "dependabot[bot]",
-          "branch": "dependabot/bun/pdfjs-dist-6.5.438",
+          "author": "Fr0styBox",
+          "branch": "main",
           "base": "main",
           "draft": false,
           "labels": [
-            "dependencies",
-            "javascript"
+            "release-input",
+            "area: cli",
+            "area: tests",
+            "tech: typescript",
+            "tech: bun",
+            "tech: vitest"
           ],
           "created": "2026-12-28",
           "ageDays": 0,
-          "ageHours": 3,
+          "ageHours": 0,
           "state": "blocked",
-          "failing": [
-            "gel / GEL guards",
-            "test"
-          ],
-          "files": 2,
-          "additions": 26,
-          "deletions": 120,
-          "maintainerCanModify": false,
-          "major": true,
+          "failing": [],
+          "files": 5,
+          "additions": 96,
+          "deletions": 11,
+          "maintainerCanModify": true,
+          "major": false,
+          "asked": null
+        }
+      ]
+    },
+    {
+      "repo": "flisk-sh/awesome-browser-games",
+      "branch": "main",
+      "prs": [
+        {
+          "number": 96,
+          "title": "Add four ports of old Java phone games",
+          "kind": "contributor",
+          "author": "xianliflc",
+          "branch": "add-java-port-games",
+          "base": "main",
+          "draft": false,
+          "labels": [],
+          "created": "2026-12-28",
+          "ageDays": 0,
+          "ageHours": 0,
+          "state": "blocked",
+          "failing": [],
+          "files": 1,
+          "additions": 65,
+          "deletions": 0,
+          "maintainerCanModify": true,
+          "major": false,
           "asked": null
         }
       ]
