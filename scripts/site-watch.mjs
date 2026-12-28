@@ -109,7 +109,9 @@ const SIGN_IN = ["login.flisk.si", "account.flisk.si", "app.flisk.si"]; // nothi
 for (const v of visits) {
   const { host, pathname } = new URL(v.url);
   if (!sites.includes(v.url) || pathname !== "/" || !isFlisk(host) || SIGN_IN.includes(host) || templates.has(owner.get(host))) continue;
-  v.problems.push(...seoGaps(v));
+  const gaps = seoGaps(v);
+  for (const g of gaps) console.error(`search  ${g.host}: ${g.text.split(". ")[0]}`); // the list itself is only in the run's summary
+  v.problems.push(...gaps);
 }
 
 // Every live site with its pages. What cannot be read now keeps what flisk.si lists for it, so a bad minute takes no site out.
