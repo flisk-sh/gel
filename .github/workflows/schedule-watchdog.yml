@@ -3,7 +3,7 @@
 # (scripts/schedule-watchdog.mjs). It runs on its own schedule and after every CI run, because a push or pull request
 # event fires even when schedules do not. The heartbeat starts it too, every 15 minutes (docs/adr/0031).
 # Its second job watches the merge job: a run that hangs, a heartbeat that stopped, a green pull request nobody takes
-# (scripts/merge-health.mjs, docs/adr/0052), the ledger, and the claude.ai cloud tasks (scripts/cloud-tasks.mjs, docs/adr/0069). Kill switch: set the repository variable GEL_PAUSE to 1.
+# (scripts/merge-health.mjs, docs/adr/0052) and the claude.ai cloud tasks (scripts/cloud-tasks.mjs, docs/adr/0069). Kill switch: set the repository variable GEL_PAUSE to 1.
 name: Schedule watchdog
 on:
   schedule:
@@ -59,12 +59,6 @@ jobs:
           GH_TOKEN: ${{ github.token }} # reads public repositories only, so the public issue can name no private one
           APPLY: ${{ !inputs.dry_run && '--apply' || '' }}
         run: node scripts/merge-health.mjs $APPLY
-      - name: Raise the alarm when the ledger is silent or has something for the owner
-        if: always() && vars.GEL_LEDGER_PAUSE != '1'
-        env:
-          GH_TOKEN: ${{ github.token }}
-          APPLY: ${{ !inputs.dry_run && '--apply' || '' }}
-        run: node scripts/ledger-health.mjs $APPLY
       - name: Raise the alarm when a claude.ai cloud task missed its runs
         if: always()
         env:
