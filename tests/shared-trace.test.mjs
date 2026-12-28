@@ -94,8 +94,9 @@ test("errors of a browser are taken only when the app asks, from its own pages, 
   await s.done();
   assert.ok(s.rows.length <= 10, "capped in a minute");
   const why = (message) => browserProblem(JSON.stringify({ ...report, message })).why;
-  assert.equal(why("Cannot read properties of undefined (reading 'x')"), "browser: TypeError: Cannot read properties of undefined (reading 'x')");
-  for (const typed of ["Cannot save draft: family trip plans", "'#jane doe' is not a valid selector", "rm -rf notes is not a function"]) assert.equal(why(typed), "browser: TypeError", typed);
+  assert.equal(why("Cannot read properties of undefined (reading 'privateDraft42')"), "browser: TypeError: read of a missing value");
+  for (const typed of ["Cannot save draft: family trip plans", "'#jane doe' is not a valid selector"]) assert.equal(why(typed), "browser: TypeError", typed);
+  assert.equal(browserProblem(JSON.stringify({ ...report, name: "PrivateDraftError", message: "rm -rf notes is not a function" })).why, "browser: Error: is not a function");
   assert.equal(browserProblem("nonsense"), null);
   assert.equal(browserProblem(JSON.stringify({ ...report, page: "//[" })), null);
   const script = await (await h(new Request("https://learn.flisk.si/api/trace.js"), s.env, s.ctx)).text();
@@ -106,7 +107,8 @@ test("a typed draft in an error message leaves neither the page nor the Worker",
   const script = await (await traced(() => new Response("page"), { browser: true })(new Request("https://learn.flisk.si/api/trace.js"), {})).text();
   const on = {}, sent = [];
   new Function("addEventListener", "navigator", "location", script)((type, f) => (on[type] = f), { sendBeacon: (path, body) => sent.push(body) }, { origin: "https://learn.flisk.si", pathname: "/labs/a" });
-  for (const message of ["Cannot save draft: family trip plans", "x is not a function"]) on.error({ error: { name: "Error", message }, filename: "https://learn.flisk.si/app.js", lineno: 1, colno: 2 });
-  assert.deepEqual(sent.map((b) => JSON.parse(b).message), ["", "x is not a function"]);
-  assert.equal(browserProblem(sent[0]).why, "browser: Error");
+  for (const message of ["Cannot save draft: family trip plans", "Cannot read properties of undefined (reading 'privateDraft42')"]) on.error({ error: { name: "Error", message }, filename: "https://learn.flisk.si/app.js", lineno: 1, colno: 2 });
+  assert.deepEqual(sent.map((b) => JSON.parse(b).message), ["", "read of a missing value"]);
+  assert.deepEqual(sent.map((b) => browserProblem(b).why), ["browser: Error", "browser: Error: read of a missing value"]);
+  assert.doesNotMatch(sent.join(), /privateDraft42|family trip/);
 });
