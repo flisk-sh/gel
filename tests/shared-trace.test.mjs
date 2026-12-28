@@ -112,3 +112,10 @@ test("a typed draft in an error message leaves neither the page nor the Worker",
   assert.deepEqual(sent.map((b) => browserProblem(b).why), ["browser: Error", "browser: Error: read of a missing value"]);
   assert.doesNotMatch(sent.join(), /privateDraft42|family trip/);
 });
+
+test("an app with its own reporter takes only the browser's part", async () => {
+  const { fromBrowser } = await import("../templates/shared/trace/trace.js");
+  assert.equal(await fromBrowser(new Request("https://app.example/api/other"), {}), null);
+  const script = await fromBrowser(new Request("https://app.example/api/trace.js"), {});
+  assert.match(await script.text(), /sendBeacon\('\/api\/trace'/);
+});
