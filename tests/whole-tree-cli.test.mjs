@@ -24,7 +24,7 @@ test("a PR that touches one file does not report files that exist elsewhere in t
     const base = git("rev-parse", "HEAD").trim();
     git("checkout", "-q", "-b", "change"); put("notes.txt", "hi\n"); git("add", "-A"); git("commit", "-q", "-m", "c");
     const rec = join(root, "..", `gel-record-${Date.now()}.jsonl`);
-    execFileSync("node", [gel, "run", "--root", root, "--base", base, "--record", rec], { encoding: "utf8" });
+    execFileSync("node", [gel, "run", "--root", root, "--base", base, "--record", rec], { encoding: "utf8", env: { ...process.env, GEL_CONFIG: '{"preset":"all"}' } });
     const res = JSON.parse(readFileSync(rec, "utf8").trim().split("\n").pop());
     rmSync(rec, { force: true });
     const by = Object.fromEntries((res.results ?? []).map((r) => [r.guard, r]));

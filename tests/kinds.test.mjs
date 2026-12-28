@@ -96,7 +96,7 @@ test("gel run writes 'applies: false' to the record, and a finding always counts
   put("README.md", "# t\n");
   put("Dockerfile", "FROM alpine:3.20\nENV API_KEY=abc\n");
   const record = join(root, "record.jsonl");
-  const env = { ...process.env, GITHUB_STEP_SUMMARY: "", GITHUB_OUTPUT: "", GITHUB_ACTIONS: "" };
+  const env = { ...process.env, GITHUB_STEP_SUMMARY: "", GITHUB_OUTPUT: "", GITHUB_ACTIONS: "", GEL_CONFIG: '{"preset":"all"}' };
   const out = execFileSync(process.execPath, [GEL, "run", "--root", root, "--record", record], { encoding: "utf8", env });
   const by = Object.fromEntries(JSON.parse(readFileSync(record, "utf8")).results.map((r) => [r.guard, r]));
   assert.equal(by["docker-env-secret"].pass, false);

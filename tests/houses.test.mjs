@@ -54,8 +54,11 @@ test("a stranger gets Core, and none of our values", () => {
   const cfg = loadConfig(repo(), THEIRS);
   assert.equal(cfg.house, null);
   for (const g of house) assert.equal(cfg.guards[g], "off", g);
-  assert.equal(cfg.guards["legal-pages"], "report");
-  assert.equal(cfg.guards["pinned-actions"], "report");
+  assert.equal(cfg.preset, "starter");
+  assert.equal(cfg.guards["legal-pages"], "off", "a matter of taste or process waits to be chosen");
+  assert.equal(cfg.guards["pinned-actions"], "off");
+  const every = loadConfig(repo({ preset: "all" }), THEIRS).guards;
+  assert.deepEqual([every["legal-pages"], every["pinned-actions"], every["shared-ci"]], ["report", "report", "off"]);
   assert.equal(cfg.guards["secret-scan"], "block");
   assert.equal(cfg.own_hosts, undefined);
   assert.equal(loadConfig(repo({ mode: "block" }), THEIRS).guards["shared-ci"], "off");
