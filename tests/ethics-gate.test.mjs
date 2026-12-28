@@ -1,4 +1,4 @@
-// The ethics gate for pull requests from outside (docs/adr/0119).
+// The ethics gate for pull requests from outside (docs/adr/0120).
 import { test } from "node:test";
 import assert from "node:assert/strict";
 import { addedLinks, judgePull, judgePulls, NOBODY, ownLink, silentRemovals } from "../lib/ethics-gate.mjs";

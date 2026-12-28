@@ -36,7 +36,7 @@ const labelled = repos.flatMap((r) => all(r.nameWithOwner, r.issues));
 const issues = [...new Map([...labelled, ...own.map((n) => plain(home, n))].map((i) => [i.url, i])).values()];
 console.error(`${repos.length} repositories, ${prs.length} open pull requests, ${labelled.length} labelled issues, ${own.length} open issues in ${home}`);
 const s = sections({ prs, issues, home });
-// What the ethics gate would say about pull requests from outside (ADR 0119). A fault here must not cost the owner the morning list.
+// What the ethics gate would say about pull requests from outside (ADR 0120). A fault here must not cost the owner the morning list.
 const rest = (path) => JSON.parse(gh("api", path));
 const readRules = () => {
   try { const r = JSON.parse(Buffer.from(rest(`repos/${org}/connectors/contents/ethics/rules.json`).content, "base64").toString()); if (isRules(r)) return r; } catch { /* below */ }
