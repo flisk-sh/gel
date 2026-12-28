@@ -16,7 +16,7 @@ const IN_CODE = /openapi\.(?:json|ya?ml)|\bopenapi["']?\s*:\s*["']3\./i;
 // route is what stands between braces, or one [[routes]] table.
 function ownAddress(text, hosts) {
   const live = text.split("\n").filter((l) => !/^\s*(?:#|\/\/)/.test(l)).join("\n");
-  for (const route of live.split(/[{}]|^\s*\[/m)) {
+  for (const route of live.split(/[{}]|^[ \t]*\[/m)) {
     if (!/\bcustom_domain["']?\s*[=:]\s*true\b/i.test(route)) continue;
     const host = /\bpattern["']?\s*[=:]\s*["']([a-z0-9.-]+)["']/i.exec(route)?.[1].toLowerCase();
     if (host && hosts.some((h) => host === h || host.endsWith(`.${h}`))) return host;
