@@ -108,7 +108,11 @@ export function browserProblem(text, { routes = [] } = {}) {
   return { route, kind: 'unexpected', why: kind ? `browser: ${name}: ${kind}` : `browser: ${name}`, detail: at };
 }
 
-async function fromBrowser(request, env, ctx, routes) {
+/**
+ * The browser's part alone, for an app that reports its server's problems itself: the answer for /api/trace(.js), else null.
+ * @param {string[]} [routes] fixed paths to report in full
+ */
+export async function fromBrowser(request, env, ctx, routes = []) {
   const url = new URL(request.url);
   if (request.method === 'GET' && url.pathname === `${BROWSER_PATH}.js`) return new Response(BROWSER_SCRIPT, { headers: { 'content-type': 'text/javascript; charset=utf-8', 'cache-control': 'public, max-age=3600', 'x-content-type-options': 'nosniff' } });
   if (request.method !== 'POST' || url.pathname !== BROWSER_PATH) return null;
