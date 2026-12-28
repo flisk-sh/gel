@@ -21,6 +21,19 @@ test("what was not measured is unknown, neither good nor bad", () => {
   assert.equal(health({ state: "skipped" }, [repo("maps", 0, 0)]), undefined);
 });
 
+test("an old address of a product is not a product of its own", () => {
+  const front = (host, seen) => ({ url: `https://${host}/`, state: "ok", problems: [], seen });
+  const visits = [
+    front("code.flisk.si", { url: "https://code.flisk.si/", head: { canonical: "https://code.flisk.si/" } }),
+    front("getcode.flisk.si", { url: "https://code.flisk.si/" }),
+    front("mcp.flisk.sh", { url: "https://mcp.flisk.sh/", head: { canonical: "https://code.flisk.si/" } }),
+    front("maps.flisk.si", { url: "https://code.flisk.si/" }), // of another repository: a fault of its own, not an old name
+    front("os.flisk.si", { url: "https://os.flisk.si/", head: { canonical: "https://flisk.si/os" } }),
+  ];
+  const repoOf = (h) => (["maps.flisk.si", "os.flisk.si"].includes(h) ? `flisk-sh/${h.split(".")[0]}` : "flisk-sh/code");
+  assert.deepEqual(Object.keys(siteHealth({ visits, repoOf, repos: [], at }).sites), ["code.flisk.si", "maps.flisk.si", "os.flisk.si"]);
+});
+
 test("the last good day is kept through a bad one", () => {
   const before = { sites: { "maps.flisk.si": { held: day } } };
   assert.equal(health({}, [repo("maps", 1, 0)], before).held, day);
