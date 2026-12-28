@@ -1,4 +1,4 @@
-# Red default branches (2026-12-28 10:24 UTC)
+# Red default branches (2026-12-28 11:25 UTC)
 
 63 fixed, 13 still red.
 
@@ -6,12 +6,12 @@
 
 | Repository | Was failing | Red since | Fixed | Pull request |
 |---|---|---|---|---|
+| flisk-sh/partners | Live site https://partners.flisk.si/: needs a new sitemap.xml, and GEL cannot place it by rule (the wrangler file at the root serves partners.flisk.si, ads.flisk.si): serve /sitemap.xml with the pages that answer 200 and may be indexed, and name it in robots.txt | 2026-12-27 23:22 | 2026-12-28 11:25 | https://github.com/flisk-sh/partners/pull/85 |
 | flisk-sh/flisk-example | 🧪 Flisk end-to-end smoke test | 2026-12-28 02:24 | 2026-12-28 09:36 | https://github.com/flisk-sh/flisk-example/pull/89 |
 | flisk-sh/chat | Trace group f0b9f9545b4ad05b: chat /api/run unexpected, 1 events, first 2026-12-28T00:11Z, last 2026-12-28T00:11Z, commit 818109a. The error text is in flisk-sh/.github-private, branch trace-notes, trace-notes.json; do not copy it into a public place., Trace group 6c38d96dfec4e38a: chat /api/run unexpected, 1 events, first 2026-12-28T00:11Z, last 2026-12-28T00:11Z, commit 818109a. The error text is in flisk-sh/.github-private, branch trace-notes, trace-notes.json; do not copy it into a public place. | 2026-12-28 01:22 | 2026-12-28 07:32 | https://github.com/flisk-sh/chat/pull/1248 |
 | flisk-sh/code | Live site https://getcode.flisk.si/: sends visitors to https://code.flisk.si with 302, a temporary redirect: answer 301 or 308 | 2026-12-27 15:33 | 2026-12-28 04:41 | https://github.com/flisk-sh/code/pull/705 |
 | flisk-sh/platform | publish | 2026-12-27 15:33 | 2026-12-28 03:25 | https://github.com/flisk-sh/platform/pull/121 |
 | flisk-sh/compose-index | deploy / Deploy | 2026-12-27 19:14 | 2026-12-27 23:22 | https://github.com/flisk-sh/compose-index/pull/2 |
-| flisk-sh/homebrew-tap | test (macos-latest) (cancelled) | 2026-12-27 15:33 | 2026-12-27 20:22 | https://github.com/flisk-sh/homebrew-tap/pull/49 |
 | flisk-sh/demos | SonarCloud Code Analysis (cancelled) | 2026-12-27 17:36 | 2026-12-27 20:22 | https://github.com/flisk-sh/demos/pull/63 |
 | flisk-sh/flisk-inference | Trace group d539537f222ef0d5: inference /v<n>/chat/completions error, 139 events, first 2026-12-22T21:37Z, last 2026-12-27T03:09Z, commit unknown. The error text is in flisk-sh/.github-private, branch trace-notes, trace-notes.json; do not copy it into a public place. | 2026-12-24 19:24 | 2026-12-27 19:14 | https://github.com/flisk-sh/flisk-inference/pull/266 |
 | flisk-sh/ads | partner-path | 2026-12-27 17:36 | 2026-12-27 19:14 | https://github.com/flisk-sh/ads/pull/72 |
@@ -81,12 +81,12 @@
 | flisk-sh/search | Trace group 963028b531385557: search /mcp error, 4 events, first 2026-12-27T18:36Z, last 2026-12-28T00:58Z, commit unknown. The error text is in flisk-sh/.github-private, branch trace-notes, trace-notes.json; do not copy it into a public place. | 2026-12-27 22:26 |
 | flisk-sh/voto | Trace group 34ad42ad93db4e40: voto /page error, 2 events, first 2026-12-27T18:36Z, last 2026-12-27T18:36Z, commit unknown. The error text is in flisk-sh/.github-private, branch trace-notes, trace-notes.json; do not copy it into a public place. | 2026-12-27 22:26 |
 | flisk-sh/pages | Live site https://publish.flisk.si/: sends visitors to https://pages.flisk.si with 302, a temporary redirect: answer 301 or 308 | 2026-12-27 23:22 |
-| flisk-sh/partners | Live site https://partners.flisk.si/: needs a new sitemap.xml, and GEL cannot place it by rule (the wrangler file at the root serves partners.flisk.si, ads.flisk.si): serve /sitemap.xml with the pages that answer 200 and may be indexed, and name it in robots.txt | 2026-12-27 23:22 |
 | flisk-sh/website | deploy / Deploy | 2026-12-28 05:22 |
 | flisk-sh/flisk.si | Live sites with the menu of assets/side.js, all 3 of them, side menu: "API keys" is lit, and another page is open (wide, empty and 1 more), Live sites with the menu of assets/side.js, all 3 of them, side menu: there is no side menu (phone, empty) | 2026-12-28 06:25 |
 | flisk-sh/bot | Trace group 1e39d87b0e765527: bot /api/send error, 1 events, first 2026-12-28T00:58Z, last 2026-12-28T00:58Z, commit unknown. The error text is in flisk-sh/.github-private, branch trace-notes, trace-notes.json; do not copy it into a public place., Trace group 5e7301b70f06e1cd: bot /page error, 1 events, first 2026-12-28T00:58Z, last 2026-12-28T00:58Z, commit unknown. The error text is in flisk-sh/.github-private, branch trace-notes, trace-notes.json; do not copy it into a public place. | 2026-12-28 07:32 |
 | flisk-sh/ranker | Trace group abc3df1e50b1a683: ranker /api/submit error, 1 events, first 2026-12-28T00:58Z, last 2026-12-28T00:58Z, commit unknown. The error text is in flisk-sh/.github-private, branch trace-notes, trace-notes.json; do not copy it into a public place. Our own code threw it. | 2026-12-28 07:32 |
 | flisk-sh/jobs | Trace group abbbe44b042cc710: jobs /mcp error, 1 events, first 2026-12-28T04:25Z, last 2026-12-28T04:25Z, commit unknown. The error text is in flisk-sh/.github-private, branch trace-notes, trace-notes.json; do not copy it into a public place., Trace group 615f86e97fd00aab: jobs /mcp error, 1 events, first 2026-12-28T00:58Z, last 2026-12-28T00:58Z, commit unknown. The error text is in flisk-sh/.github-private, branch trace-notes, trace-notes.json; do not copy it into a public place. | 2026-12-28 07:32 |
+| flisk-sh/homebrew-tap | test (macos-latest) (cancelled) | 2026-12-28 11:25 |
 ## Kinds of mistakes
 
 What the merged fixes of the last 90 days say about themselves ([why](https://github.com/flisk-sh/gel/blob/main/docs/adr/0106-a-mistake-seen-twice-goes-on-the-fix-list.md)).
