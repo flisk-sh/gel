@@ -1,5 +1,5 @@
 {
-  "at": "2026-12-28T06:25:09.060Z",
+  "at": "2026-12-28T07:32:54.243Z",
   "red": [
     {
       "repo": "flisk-sh/partners",
@@ -20,6 +20,24 @@
       ]
     },
     {
+      "repo": "flisk-sh/ranker",
+      "branch": "main",
+      "private": false,
+      "failing": [
+        "Live site https://ranker.flisk.si/: for search engines, its front page lacks: a <title> that names Flisk. Add them to the HTML the server sends. Where one page serves several addresses, give each its own canonical link, never one fixed tag",
+        "Trace group abc3df1e50b1a683: ranker /api/submit error, 1 events, first 2026-12-28T00:58Z, last 2026-12-28T00:58Z, commit unknown. The error text is in flisk-sh/.github-private, branch trace-notes, trace-notes.json; do not copy it into a public place. Our own code threw it."
+      ]
+    },
+    {
+      "repo": "flisk-sh/pin-check",
+      "branch": "main",
+      "private": false,
+      "failing": [
+        "Live site https://pin-check.flisk.si/: for search engines, its front page lacks: a <title> that names Flisk, og:image. Add them to the HTML the server sends. Where one page serves several addresses, give each its own canonical link, never one fixed tag",
+        "Live site https://pin-check.flisk.si/: for visitors, it lacks what our best sites have: a way back from a wrong address (https://pin-check.flisk.si/gel-no-such-page shows a bare message: answer 404 with a page that has the shared header and a link to the front page). Each repair brings its test"
+      ]
+    },
+    {
       "repo": "flisk-sh/login",
       "branch": "main",
       "private": false,
@@ -28,11 +46,14 @@
       ]
     },
     {
-      "repo": "flisk-sh/websites",
+      "repo": "flisk-sh/bot",
       "branch": "main",
       "private": false,
       "failing": [
-        "Live site https://websites.flisk.si/: for search engines, its front page lacks: a <title> that names Flisk, og:image. Add them to the HTML the server sends. Where one page serves several addresses, give each its own canonical link, never one fixed tag"
+        "Live site https://bot.flisk.si/: for search engines, its front page lacks: og:image. Add them to the HTML the server sends. Where one page serves several addresses, give each its own canonical link, never one fixed tag",
+        "Live site https://bot.flisk.si/: for visitors, it lacks what our best sites have: a way back from a wrong address (https://bot.flisk.si/gel-no-such-page shows a bare message: answer 404 with a page that has the shared header and a link to the front page). Each repair brings its test",
+        "Trace group 1e39d87b0e765527: bot /api/send error, 1 events, first 2026-12-28T00:58Z, last 2026-12-28T00:58Z, commit unknown. The error text is in flisk-sh/.github-private, branch trace-notes, trace-notes.json; do not copy it into a public place.",
+        "Trace group 5e7301b70f06e1cd: bot /page error, 1 events, first 2026-12-28T00:58Z, last 2026-12-28T00:58Z, commit unknown. The error text is in flisk-sh/.github-private, branch trace-notes, trace-notes.json; do not copy it into a public place."
       ]
     },
     {
@@ -40,7 +61,7 @@
       "branch": "main",
       "private": false,
       "failing": [
-        "Trace group 963028b531385557: search /mcp error, 3 events, first 2026-12-27T18:36Z, last 2026-12-27T23:29Z, commit unknown. The error text is in flisk-sh/.github-private, branch trace-notes, trace-notes.json; do not copy it into a public place."
+        "Trace group 963028b531385557: search /mcp error, 4 events, first 2026-12-27T18:36Z, last 2026-12-28T00:58Z, commit unknown. The error text is in flisk-sh/.github-private, branch trace-notes, trace-notes.json; do not copy it into a public place."
       ]
     },
     {
@@ -53,13 +74,12 @@
       ]
     },
     {
-      "repo": "flisk-sh/chat",
+      "repo": "flisk-sh/jobs",
       "branch": "main",
       "private": false,
       "failing": [
-        "Live site https://chat.flisk.si/: for visitors, it lacks what our best sites have: text in the HTML the server sends (13 words, and at least 50 are needed: say what the site is for and link its main pages, so that who reads without scripts sees more than an empty page). Each repair brings its test",
-        "Trace group f0b9f9545b4ad05b: chat /api/run unexpected, 1 events, first 2026-12-28T00:11Z, last 2026-12-28T00:11Z, commit 818109a. The error text is in flisk-sh/.github-private, branch trace-notes, trace-notes.json; do not copy it into a public place.",
-        "Trace group 6c38d96dfec4e38a: chat /api/run unexpected, 1 events, first 2026-12-28T00:11Z, last 2026-12-28T00:11Z, commit 818109a. The error text is in flisk-sh/.github-private, branch trace-notes, trace-notes.json; do not copy it into a public place."
+        "Trace group abbbe44b042cc710: jobs /mcp error, 1 events, first 2026-12-28T04:25Z, last 2026-12-28T04:25Z, commit unknown. The error text is in flisk-sh/.github-private, branch trace-notes, trace-notes.json; do not copy it into a public place.",
+        "Trace group 615f86e97fd00aab: jobs /mcp error, 1 events, first 2026-12-28T00:58Z, last 2026-12-28T00:58Z, commit unknown. The error text is in flisk-sh/.github-private, branch trace-notes, trace-notes.json; do not copy it into a public place."
       ]
     }
   ],
@@ -104,6 +124,14 @@
       "private": false,
       "failing": [
         "Live site https://cogito.flisk.si/: the front page has no Flisk header: add the script https://flisk.si/assets/bar.js to it, or write gel:no-site-chrome and the reason in the page"
+      ]
+    },
+    {
+      "repo": "flisk-sh/websites",
+      "branch": "main",
+      "private": false,
+      "failing": [
+        "Live site https://websites.flisk.si/: for search engines, its front page lacks: a <title> that names Flisk, og:image. Add them to the HTML the server sends. Where one page serves several addresses, give each its own canonical link, never one fixed tag"
       ]
     },
     {
@@ -199,19 +227,19 @@
       ]
     },
     {
+      "repo": "flisk-sh/chat",
+      "branch": "main",
+      "private": false,
+      "failing": [
+        "Live site https://chat.flisk.si/: for visitors, it lacks what our best sites have: text in the HTML the server sends (13 words, and at least 50 are needed: say what the site is for and link its main pages, so that who reads without scripts sees more than an empty page). Each repair brings its test"
+      ]
+    },
+    {
       "repo": "flisk-sh/host",
       "branch": "main",
       "private": false,
       "failing": [
         "Live site https://host.flisk.si/: for search engines, its front page lacks: a <title> that names Flisk. Add them to the HTML the server sends. Where one page serves several addresses, give each its own canonical link, never one fixed tag"
-      ]
-    },
-    {
-      "repo": "flisk-sh/ranker",
-      "branch": "main",
-      "private": false,
-      "failing": [
-        "Live site https://ranker.flisk.si/: for search engines, its front page lacks: a <title> that names Flisk. Add them to the HTML the server sends. Where one page serves several addresses, give each its own canonical link, never one fixed tag"
       ]
     },
     {
@@ -221,7 +249,7 @@
       "failing": [
         "Live site https://gel.flisk.si/: for search engines, its front page lacks: a <title> that names Flisk. Add them to the HTML the server sends. Where one page serves several addresses, give each its own canonical link, never one fixed tag",
         "Live site https://gel.flisk.si/: for visitors, it lacks what our best sites have: a way back from a wrong address (https://gel.flisk.si/gel-no-such-page shows a bare message: answer 404 with a page that has the shared header and a link to the front page). Each repair brings its test",
-        "Warnings to judge: docker-hardening, 526 open in 18 repositories. Read the code at each of these places and decide whether you would change it because of the warning: flisk-sh/flisk-import e2e/corpus/custom-dockerfile/svc/docker/Dockerfile.prod:1, flisk-sh/vercel-store services/store/storefront-web/Dockerfile:16, flisk-sh/flisk-saas-starter services/app/dashboard-app/.autogenerated/Dockerfile.app.autogenerated:53, flisk-sh/flisk-import e2e/corpus/node-api-build/api/Dockerfile:1, flisk-sh/flisk-erp-system services/analytics/business-intelligence-api/.autogenerated/Dockerfile.app.autogenerated:69, flisk-sh/flisk-restaurant-example services/guest/reservation-api/.autogenerated/Dockerfile.app.autogenerated:55, flisk-sh/flisk-erp-system services/analytics/bi-dashboard-app/.autogenerated/Dockerfile.app.autogenerated:53, flisk-sh/flisk-template-launch services/app/web/Dockerfile:13, flisk-sh/flisk-erp-system services/analytics/analytics-portal-api/.autogenerated/Dockerfile.app.autogenerated:95, flisk-sh/flisk-cli tests/e2e/fixtures/byo-no-curl/Dockerfile:2. Write each into docs/gel-labels.json as {\"guard\": \"docker-hardening\", \"repo\", \"file\", \"line\", \"verdict\": \"real\" or \"false\", \"why\"}. Who wrote the check does not judge it. A wrong one also becomes a good case of the check, and the check is made narrower. With 95% right of 5 or more, add the check to \"new\" in house/flisk/house.json (docs/adr/0111)"
+        "Warnings to judge: docker-hardening, 754 open in 18 repositories. Read the code at each of these places and decide whether you would change it because of the warning: flisk-sh/flisk-import e2e/corpus/custom-dockerfile/svc/docker/Dockerfile.prod:1, flisk-sh/vercel-store services/store/storefront-web/Dockerfile:16, flisk-sh/flisk-import e2e/corpus/node-api-build/api/Dockerfile:1, flisk-sh/flisk-restaurant-example services/guest/reservation-api/.autogenerated/Dockerfile.app.autogenerated:56, flisk-sh/flisk-erp-system services/analytics/business-intelligence-api/.autogenerated/Dockerfile.app.autogenerated:70, flisk-sh/flisk-saas-starter services/app/dashboard-app/.autogenerated/Dockerfile.app.autogenerated:54, flisk-sh/flisk-template-launch services/app/web/Dockerfile:13, flisk-sh/flisk-cli tests/e2e/fixtures/byo-no-curl/Dockerfile:2, flisk-sh/flisk-erp-system services/analytics/analytics-portal-api/.autogenerated/Dockerfile.app.autogenerated:96, flisk-sh/flisk-erp-system services/analytics/bi-dashboard-app/.autogenerated/Dockerfile.app.autogenerated:54. Write each into docs/gel-labels.json as {\"guard\": \"docker-hardening\", \"repo\", \"file\", \"line\", \"verdict\": \"real\" or \"false\", \"why\"}. Who wrote the check does not judge it. A wrong one also becomes a good case of the check, and the check is made narrower. With 95% right of 5 or more, add the check to \"new\" in house/flisk/house.json (docs/adr/0111)"
       ]
     },
     {
@@ -230,15 +258,6 @@
       "private": false,
       "failing": [
         "Live site https://cilytics.flisk.si/: for search engines, its front page lacks: a <title> that names Flisk. Add them to the HTML the server sends. Where one page serves several addresses, give each its own canonical link, never one fixed tag"
-      ]
-    },
-    {
-      "repo": "flisk-sh/bot",
-      "branch": "main",
-      "private": false,
-      "failing": [
-        "Live site https://bot.flisk.si/: for search engines, its front page lacks: og:image. Add them to the HTML the server sends. Where one page serves several addresses, give each its own canonical link, never one fixed tag",
-        "Live site https://bot.flisk.si/: for visitors, it lacks what our best sites have: a way back from a wrong address (https://bot.flisk.si/gel-no-such-page shows a bare message: answer 404 with a page that has the shared header and a link to the front page). Each repair brings its test"
       ]
     },
     {
@@ -391,15 +410,6 @@
         "Live site https://real-package.flisk.si/: for search engines, its front page lacks: a <title> that names Flisk. Add them to the HTML the server sends. Where one page serves several addresses, give each its own canonical link, never one fixed tag",
         "Live site https://real-package.flisk.si/: for visitors, it lacks what our best sites have: a way back from a wrong address (https://real-package.flisk.si/gel-no-such-page shows a bare message: answer 404 with a page that has the shared header and a link to the front page). Each repair brings its test"
       ]
-    },
-    {
-      "repo": "flisk-sh/pin-check",
-      "branch": "main",
-      "private": false,
-      "failing": [
-        "Live site https://pin-check.flisk.si/: for search engines, its front page lacks: a <title> that names Flisk, og:image. Add them to the HTML the server sends. Where one page serves several addresses, give each its own canonical link, never one fixed tag",
-        "Live site https://pin-check.flisk.si/: for visitors, it lacks what our best sites have: a way back from a wrong address (https://pin-check.flisk.si/gel-no-such-page shows a bare message: answer 404 with a page that has the shared header and a link to the front page). Each repair brings its test"
-      ]
     }
   ],
   "blocked": [],
@@ -498,13 +508,11 @@
       ]
     },
     "flisk-sh/bot": {
-      "since": "2026-12-24T23:23:04.562Z",
+      "since": "2026-12-28T07:32:54.243Z",
       "failing": [
-        "Trace group 86194a73237c8b17: bot /bluesky error, 12 events, first 2026-12-17T11:11Z, last 2026-12-27T12:34Z, commit unknown. The error text is in flisk-sh/.github-private, branch trace-notes, trace-notes.json; do not copy it into a public place.",
-        "Trace group 963251bb5d76270c: bot /bluesky error, 9 events, first 2026-12-14T20:08Z, last 2026-12-27T06:58Z, commit unknown. The error text is in flisk-sh/.github-private, branch trace-notes, trace-notes.json; do not copy it into a public place."
-      ],
-      "fixedAt": "2026-12-27T19:14:31.303Z",
-      "pr": "https://github.com/flisk-sh/bot/pull/125"
+        "Trace group 1e39d87b0e765527: bot /api/send error, 1 events, first 2026-12-28T00:58Z, last 2026-12-28T00:58Z, commit unknown. The error text is in flisk-sh/.github-private, branch trace-notes, trace-notes.json; do not copy it into a public place.",
+        "Trace group 5e7301b70f06e1cd: bot /page error, 1 events, first 2026-12-28T00:58Z, last 2026-12-28T00:58Z, commit unknown. The error text is in flisk-sh/.github-private, branch trace-notes, trace-notes.json; do not copy it into a public place."
+      ]
     },
     "flisk-sh/failedci2claude": {
       "since": "2026-12-20T22:15:43.582Z",
@@ -566,7 +574,9 @@
       "failing": [
         "Trace group f0b9f9545b4ad05b: chat /api/run unexpected, 1 events, first 2026-12-28T00:11Z, last 2026-12-28T00:11Z, commit 818109a. The error text is in flisk-sh/.github-private, branch trace-notes, trace-notes.json; do not copy it into a public place.",
         "Trace group 6c38d96dfec4e38a: chat /api/run unexpected, 1 events, first 2026-12-28T00:11Z, last 2026-12-28T00:11Z, commit 818109a. The error text is in flisk-sh/.github-private, branch trace-notes, trace-notes.json; do not copy it into a public place."
-      ]
+      ],
+      "fixedAt": "2026-12-28T07:32:54.243Z",
+      "pr": "https://github.com/flisk-sh/chat/pull/1248"
     },
     "flisk-sh/md2html": {
       "since": "2026-12-21T01:08:46.531Z",
@@ -892,7 +902,7 @@
     "flisk-sh/search": {
       "since": "2026-12-27T22:26:50.412Z",
       "failing": [
-        "Trace group 963028b531385557: search /mcp error, 3 events, first 2026-12-27T18:36Z, last 2026-12-27T23:29Z, commit unknown. The error text is in flisk-sh/.github-private, branch trace-notes, trace-notes.json; do not copy it into a public place."
+        "Trace group 963028b531385557: search /mcp error, 4 events, first 2026-12-27T18:36Z, last 2026-12-28T00:58Z, commit unknown. The error text is in flisk-sh/.github-private, branch trace-notes, trace-notes.json; do not copy it into a public place."
       ]
     },
     "flisk-sh/voto": {
@@ -942,12 +952,10 @@
       "pr": "https://github.com/flisk-sh/flisk-saas-starter/pull/137"
     },
     "flisk-sh/ranker": {
-      "since": "2026-12-26T17:31:29.172Z",
+      "since": "2026-12-28T07:32:54.243Z",
       "failing": [
-        "Trace group 63fcb5016ed1de98: ranker /api error, 6 events, first 2026-12-26T16:23Z, last 2026-12-26T16:23Z, commit unknown. The error text is in flisk-sh/.github-private, branch trace-notes, trace-notes.json; do not copy it into a public place."
-      ],
-      "fixedAt": "2026-12-27T07:32:34.669Z",
-      "pr": "https://github.com/flisk-sh/ranker/pull/186"
+        "Trace group abc3df1e50b1a683: ranker /api/submit error, 1 events, first 2026-12-28T00:58Z, last 2026-12-28T00:58Z, commit unknown. The error text is in flisk-sh/.github-private, branch trace-notes, trace-notes.json; do not copy it into a public place. Our own code threw it."
+      ]
     },
     "flisk-sh/citable": {
       "since": "2026-12-26T19:24:49.041Z",
@@ -958,13 +966,11 @@
       "pr": "https://github.com/flisk-sh/citable/pull/180"
     },
     "flisk-sh/jobs": {
-      "since": "2026-12-26T22:30:58.285Z",
+      "since": "2026-12-28T07:32:54.243Z",
       "failing": [
-        "Trace group 684069a7766c3ace: jobs /api error, 1 events, first 2026-12-26T19:29Z, last 2026-12-26T19:29Z, commit unknown. The error text is in flisk-sh/.github-private, branch trace-notes, trace-notes.json; do not copy it into a public place.",
-        "Trace group a2e1107e8221ad92: jobs /api/count error, 1 events, first 2026-12-26T18:47Z, last 2026-12-26T18:47Z, commit unknown. The error text is in flisk-sh/.github-private, branch trace-notes, trace-notes.json; do not copy it into a public place."
-      ],
-      "fixedAt": "2026-12-27T13:26:52.533Z",
-      "pr": "https://github.com/flisk-sh/jobs/pull/129"
+        "Trace group abbbe44b042cc710: jobs /mcp error, 1 events, first 2026-12-28T04:25Z, last 2026-12-28T04:25Z, commit unknown. The error text is in flisk-sh/.github-private, branch trace-notes, trace-notes.json; do not copy it into a public place.",
+        "Trace group 615f86e97fd00aab: jobs /mcp error, 1 events, first 2026-12-28T00:58Z, last 2026-12-28T00:58Z, commit unknown. The error text is in flisk-sh/.github-private, branch trace-notes, trace-notes.json; do not copy it into a public place."
+      ]
     },
     "flisk-sh/link-preview": {
       "since": "2026-12-26T22:30:58.285Z",
