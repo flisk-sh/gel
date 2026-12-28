@@ -1,4 +1,4 @@
-# 0119. Pull requests from outside pass the ethics gate
+# 0120. Pull requests from outside pass the ethics gate
 
 Date: 2026-12-28. Status: accepted, as step 2 of [connectors ADR 0174](https://github.com/flisk-sh/connectors/blob/main/docs/adr/0174-an-ethics-gate-for-everything-that-comes-in.md), which the owner accepted that day.
 
