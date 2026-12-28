@@ -40,6 +40,6 @@ pull request can see it, because on that day the test is right.
 
 - Every public test suite runs at least three times a night, on GitHub's free minutes for public repositories.
 - What does not ask `Date`, such as SQLite's own `date('now')`, still sees today. A test that mixes the two can fail here and never in life. The repair, a
-- A program that a test starts does move along, when it is Node or Bun: the first night named a test of Jobs that failed only because the program it started stayed on today.
   day of its own, is right for it as well.
+- **A program that a test starts, and the dates of files, move along with the clock.** They did not in the first look at all 93 repositories: three of its five findings were tests that saw two days at once, and no fault of the product.
 - Private repositories are not looked at.
