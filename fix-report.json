@@ -1,5 +1,5 @@
 {
-  "at": "2026-12-28T20:32:38.508Z",
+  "at": "2026-12-28T23:33:26.500Z",
   "days": 30,
   "fixers": [
     {
@@ -17,8 +17,8 @@
     },
     {
       "fixer": "sonar-patterns",
-      "repos": 20,
-      "findings": 106,
+      "repos": 21,
+      "findings": 116,
       "change": null,
       "proposed": 47,
       "merged": 47,
@@ -69,8 +69,8 @@
     },
     {
       "fixer": "shared-files",
-      "repos": 7,
-      "findings": 10,
+      "repos": 6,
+      "findings": 8,
       "change": null,
       "proposed": 0,
       "merged": 0,
@@ -95,8 +95,8 @@
     },
     {
       "fixer": "third-party-hosts",
-      "repos": 9,
-      "findings": 39,
+      "repos": 10,
+      "findings": 40,
       "change": null,
       "proposed": 0,
       "merged": 0,
@@ -212,8 +212,8 @@
     },
     {
       "fixer": "html-sanitization",
-      "repos": 36,
-      "findings": 164,
+      "repos": 38,
+      "findings": 186,
       "change": null,
       "proposed": 29,
       "merged": 28,
@@ -541,13 +541,13 @@
       "day": "2026-12-28",
       "findings": {
         "pinned-actions": 0,
-        "sonar-patterns": 106,
+        "sonar-patterns": 116,
         "crawl-trap": 0,
         "directory-policy": 1146,
         "workflow-checkout-safety": 0,
-        "shared-files": 10,
+        "shared-files": 8,
         "privacy-page": 1,
-        "third-party-hosts": 39,
+        "third-party-hosts": 40,
         "workflow-job-permissions": 0,
         "install-ignore-scripts": 1,
         "frozen-install": 18,
@@ -556,7 +556,7 @@
         "docker-hardening": 754,
         "curl-https-only": 40,
         "shell-install-scripts": 7,
-        "html-sanitization": 164,
+        "html-sanitization": 186,
         "vite-client-types": 0,
         "dependabot-config": 10,
         "package-metadata": 424,
