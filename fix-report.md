@@ -1,29 +1,28 @@
 # What GEL's fixers did
 
-Pull requests of the last 30 days. Written 2026-12-27T23:20:47.115Z by `scripts/fix-report.mjs`.
+Pull requests of the last 30 days. Written 2026-12-28T02:37:38.634Z by `scripts/fix-report.mjs`.
 
-**579 of 598 fixes merged (97%), 16 closed without merging, 3 open, 1 reverted.**
+**582 of 601 fixes merged (97%), 16 closed without merging, 3 open, 1 reverted.**
 
-**552 of the 595 finished ones were right the first time (93%).** The others were closed, undone, or merged after a reviewer asked for a change, somebody else added a commit or GEL built them again.
+**555 of the 598 finished ones were right the first time (93%).** The others were closed, undone, or merged after a reviewer asked for a change, somebody else added a commit or GEL built them again.
 
 | Fixer | Findings left | In 7 days | Repos | Proposed | Merged | First try | Closed | Open | Reverted | Stuck |
 |---|---|---|---|---|---|---|---|---|---|---|
 | `directory-policy` | 1146 | - | 9 | 10 | 10 | 80% | 0 | 0 | 0 | 0 |
 | `docker-hardening` | 526 | - | 18 | 34 | 33 | 97% | 1 | 0 | 0 | 0 |
 | `package-metadata` | 424 | - | 56 | 42 | 42 | 100% | 0 | 0 | 0 | 0 |
-| `html-sanitization` | 174 | - | 33 | 29 | 28 | 86% | 1 | 0 | 1 | 0 |
-| `sonar-patterns` | 111 | - | 21 | 46 | 46 | 98% | 0 | 0 | 0 | 0 |
+| `html-sanitization` | 177 | - | 33 | 29 | 28 | 86% | 1 | 0 | 1 | 0 |
+| `sonar-patterns` | 114 | - | 21 | 47 | 47 | 98% | 0 | 0 | 0 | 0 |
 | `curl-https-only` | 40 | - | 13 | 22 | 22 | 95% | 0 | 0 | 0 | 0 |
 | `third-party-hosts` | 39 | - | 9 | 0 | 0 | - | 0 | 0 | 0 | 0 |
 | `frozen-install` | 19 | - | 8 | 7 | 4 | 43% | 3 | 0 | 0 | 0 |
 | `dependabot-config` | 10 | - | 3 | 69 | 69 | 100% | 0 | 0 | 0 | 0 |
 | `shell-install-scripts` | 7 | - | 1 | 21 | 21 | 100% | 0 | 0 | 0 | 0 |
-| `privacy-page` | 4 | - | 4 | 91 | 82 | 89% | 7 | 2 | 0 | 0 |
+| `privacy-page` | 4 | - | 4 | 93 | 83 | 89% | 7 | 3 | 0 | 0 |
 | `file-url-path` | 2 | - | 2 | 13 | 12 | 62% | 1 | 0 | 0 | 0 |
+| `wrangler-observability` | 2 | - | 2 | 31 | 30 | 97% | 1 | 0 | 0 | 0 |
 | `install-ignore-scripts` | 1 | - | 1 | 40 | 39 | 90% | 1 | 0 | 0 | 0 |
 | `shared-files` | 1 | - | 1 | 0 | 0 | - | 0 | 0 | 0 | 0 |
-| `vite-client-types` | 1 | - | 1 | 4 | 3 | 100% | 0 | 1 | 0 | 0 |
-| `wrangler-observability` | 1 | - | 1 | 31 | 30 | 97% | 1 | 0 | 0 | 0 |
 | `crawl-loop` | 0 | - | 0 | 1 | 0 | 0% | 1 | 0 | 0 | 0 |
 | `crawl-trap` | 0 | - | 0 | 3 | 3 | 67% | 0 | 0 | 0 | 0 |
 | `mcp-server` | 0 | - | 0 | 23 | 23 | 91% | 0 | 0 | 0 | 0 |
@@ -32,6 +31,7 @@ Pull requests of the last 30 days. Written 2026-12-27T23:20:47.115Z by `scripts/
 | `redundant-npm-install` | 0 | - | 0 | 2 | 2 | 50% | 0 | 0 | 0 | 0 |
 | `security-txt-expiry` | 0 | - | 0 | 1 | 1 | 100% | 0 | 0 | 0 | 0 |
 | `stale-lockfile` | 0 | - | 0 | 1 | 1 | 100% | 0 | 0 | 0 | 0 |
+| `vite-client-types` | 0 | - | 0 | 4 | 4 | 100% | 0 | 0 | 0 | 0 |
 | `workflow-checkout-safety` | 0 | - | 0 | 1 | 1 | 0% | 0 | 0 | 0 | 0 |
 | `workflow-global-install` | 0 | - | 0 | 16 | 16 | 100% | 0 | 0 | 0 | 0 |
 | `workflow-job-permissions` | 0 | - | 0 | 17 | 17 | 100% | 0 | 0 | 0 | 0 |
