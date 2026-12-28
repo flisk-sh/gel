@@ -1,0 +1,39 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1100 420" width="1100" height="420" font-family="Inter, Helvetica, Arial, sans-serif" role="img" aria-label="A product moves between experiment, silver and gold on evidence. An experiment whose end date passes is proposed for retirement.">
+<defs><marker id="an" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#5b6472"/></marker><marker id="ar" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#c2412d"/></marker><marker id="ag" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#2f855a"/></marker><marker id="ab" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#2f64b3"/></marker></defs>
+<rect width="1100" height="420" fill="#ffffff"/>
+<rect x="30" y="130" width="230" height="120" rx="8" fill="#e8f0fb" stroke="#2f64b3" stroke-width="1.6"/>
+<text x="145.0" y="168.0" font-size="15" fill="#1f2937" font-weight="600" text-anchor="middle">Experiment</text>
+<text x="145.0" y="187.0" font-size="13" fill="#5b6472" font-weight="400" text-anchor="middle">we are trying it</text>
+<text x="145.0" y="205.0" font-size="13" fill="#5b6472" font-weight="400" text-anchor="middle">has an end date,</text>
+<text x="145.0" y="223.0" font-size="13" fill="#5b6472" font-weight="400" text-anchor="middle">60 days at most</text>
+<rect x="420" y="130" width="230" height="120" rx="8" fill="#f3f5f7" stroke="#9aa3af" stroke-width="1.6"/>
+<text x="535.0" y="177.0" font-size="15" fill="#1f2937" font-weight="600" text-anchor="middle">Silver</text>
+<text x="535.0" y="196.0" font-size="13" fill="#5b6472" font-weight="400" text-anchor="middle">it works, and some</text>
+<text x="535.0" y="214.0" font-size="13" fill="#5b6472" font-weight="400" text-anchor="middle">people use it</text>
+<rect x="810" y="130" width="250" height="120" rx="8" fill="#fff6dc" stroke="#b7860b" stroke-width="1.6"/>
+<text x="935.0" y="168.0" font-size="15" fill="#1f2937" font-weight="600" text-anchor="middle">Gold</text>
+<text x="935.0" y="187.0" font-size="13" fill="#5b6472" font-weight="400" text-anchor="middle">people use it every week,</text>
+<text x="935.0" y="205.0" font-size="13" fill="#5b6472" font-weight="400" text-anchor="middle">finish what they came for,</text>
+<text x="935.0" y="223.0" font-size="13" fill="#5b6472" font-weight="400" text-anchor="middle">and it holds up</text>
+<polyline points="260,165 418,165" fill="none" stroke="#2f855a" stroke-width="1.8" marker-end="url(#ag)"/>
+<text x="339" y="125" font-size="13" fill="#2f855a" font-weight="500" text-anchor="middle">10 people in 30 days,</text>
+<text x="339" y="143" font-size="13" fill="#2f855a" font-weight="500" text-anchor="middle">on 8 days, holds up</text>
+<polyline points="650,165 808,165" fill="none" stroke="#2f855a" stroke-width="1.8" marker-end="url(#ag)"/>
+<text x="729" y="107" font-size="13" fill="#2f855a" font-weight="500" text-anchor="middle">25 people a week,</text>
+<text x="729" y="125" font-size="13" fill="#2f855a" font-weight="500" text-anchor="middle">4 weeks in a row,</text>
+<text x="729" y="143" font-size="13" fill="#2f855a" font-weight="500" text-anchor="middle">jobs finished, holds up</text>
+<polyline points="808,215 652,215" fill="none" stroke="#c2412d" stroke-width="1.8" marker-end="url(#ar)"/>
+<text x="730" y="238" font-size="13" fill="#c2412d" font-weight="500" text-anchor="middle">two weeks below</text>
+<polyline points="418,215 262,215" fill="none" stroke="#c2412d" stroke-width="1.8" marker-end="url(#ar)"/>
+<text x="340" y="238" font-size="13" fill="#c2412d" font-weight="500" text-anchor="middle">two weeks below</text>
+<rect x="30" y="320" width="230" height="70" rx="8" fill="#fdecea" stroke="#c2412d" stroke-width="1.6"/>
+<text x="145.0" y="351.0" font-size="15" fill="#1f2937" font-weight="600" text-anchor="middle">Retire</text>
+<text x="145.0" y="370.0" font-size="13" fill="#5b6472" font-weight="400" text-anchor="middle">GEL asks, you decide</text>
+<polyline points="145,250 145,318" fill="none" stroke="#c2412d" stroke-width="1.8" marker-end="url(#ar)"/>
+<text x="155" y="290" font-size="13" fill="#c2412d" font-weight="500" text-anchor="start">end date passed</text>
+<rect x="420" y="320" width="640" height="70" rx="8" fill="#f3f5f7" stroke="#9aa3af" stroke-width="1.6" stroke-dasharray="6 4"/>
+<text x="740.0" y="351.0" font-size="15" fill="#1f2937" font-weight="600" text-anchor="middle">Part</text>
+<text x="740.0" y="370.0" font-size="13" fill="#5b6472" font-weight="400" text-anchor="middle">a library, template, example or internal tool: not counted as a product, only has to hold up</text>
+<text x="30" y="40" font-size="18" fill="#1f2937" font-weight="700" text-anchor="start">A level is earned, not declared</text>
+<text x="30" y="66" font-size="14" fill="#5b6472" font-weight="400" text-anchor="start">GEL works it out every night. What it cannot measure counts as not proven.</text>
+</svg>

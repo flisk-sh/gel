@@ -1,0 +1,60 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1100 600" width="1100" height="600" font-family="Inter, Helvetica, Arial, sans-serif" role="img" aria-label="GEL reads the size of a change from the diff. Patch, minor and major each add gates. Safety and the lasting check hold for all.">
+<defs><marker id="an" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#5b6472"/></marker><marker id="ar" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#c2412d"/></marker><marker id="ag" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#2f855a"/></marker><marker id="ab" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#2f64b3"/></marker></defs>
+<rect width="1100" height="600" fill="#ffffff"/>
+<rect x="30" y="40" width="220" height="80" rx="8" fill="#f3f5f7" stroke="#9aa3af" stroke-width="1.6"/>
+<text x="140.0" y="76.0" font-size="15" fill="#1f2937" font-weight="600" text-anchor="middle">Pull request</text>
+<text x="140.0" y="95.0" font-size="13" fill="#5b6472" font-weight="400" text-anchor="middle">the diff, not the title</text>
+<rect x="330" y="40" width="300" height="80" rx="8" fill="#e8f0fb" stroke="#2f64b3" stroke-width="1.6"/>
+<text x="480.0" y="67.0" font-size="15" fill="#1f2937" font-weight="600" text-anchor="middle">GEL reads the size</text>
+<text x="480.0" y="86.0" font-size="13" fill="#5b6472" font-weight="400" text-anchor="middle">the author may raise it,</text>
+<text x="480.0" y="104.0" font-size="13" fill="#5b6472" font-weight="400" text-anchor="middle">never lower it</text>
+<polyline points="250,80 328,80" fill="none" stroke="#5b6472" stroke-width="1.8" marker-end="url(#an)"/>
+<rect x="710" y="40" width="360" height="80" rx="8" fill="#fff6dc" stroke="#b7860b" stroke-width="1.6"/>
+<text x="890.0" y="67.0" font-size="15" fill="#1f2937" font-weight="600" text-anchor="middle">Always, for every size</text>
+<text x="890.0" y="86.0" font-size="13" fill="#5b6472" font-weight="400" text-anchor="middle">no leaked key · tests pass · a fix says</text>
+<text x="890.0" y="104.0" font-size="13" fill="#5b6472" font-weight="400" text-anchor="middle">what keeps it from coming back</text>
+<polyline points="630,80 708,80" fill="none" stroke="#5b6472" stroke-width="1.8" marker-end="url(#an)"/>
+<rect x="30" y="190" width="320" height="100" rx="8" fill="#e8f5ec" stroke="#2f855a" stroke-width="1.6"/>
+<text x="190.0" y="227.0" font-size="15" fill="#1f2937" font-weight="600" text-anchor="middle">Patch</text>
+<text x="190.0" y="246.0" font-size="13" fill="#5b6472" font-weight="400" text-anchor="middle">a fix, a text, a style</text>
+<text x="190.0" y="264.0" font-size="13" fill="#5b6472" font-weight="400" text-anchor="middle">nothing new to use</text>
+<rect x="30" y="320" width="320" height="150" rx="8" fill="#fff" stroke="#2f855a" stroke-width="1.6"/>
+<text x="46" y="346" font-size="13" fill="#5b6472" font-weight="600" text-anchor="start">Gates added</text>
+<text x="46" y="370" font-size="14" fill="#1f2937" font-weight="400" text-anchor="start">• Nothing more</text>
+<polyline points="190,290 190,318" fill="none" stroke="#5b6472" stroke-width="1.8" marker-end="url(#an)"/>
+<polyline points="190,470 190,510" fill="none" stroke="#5b6472" stroke-width="1.8" marker-end="url(#an)"/>
+<rect x="30" y="512" width="320" height="60" rx="8" fill="#e8f5ec" stroke="#2f855a" stroke-width="1.6"/>
+<text x="190.0" y="547.0" font-size="15" fill="#1f2937" font-weight="600" text-anchor="middle">Goes live by itself</text>
+<rect x="390" y="190" width="320" height="100" rx="8" fill="#e8f0fb" stroke="#2f64b3" stroke-width="1.6"/>
+<text x="550.0" y="227.0" font-size="15" fill="#1f2937" font-weight="600" text-anchor="middle">Minor</text>
+<text x="550.0" y="246.0" font-size="13" fill="#5b6472" font-weight="400" text-anchor="middle">a new page, command,</text>
+<text x="550.0" y="264.0" font-size="13" fill="#5b6472" font-weight="400" text-anchor="middle">button or dependency</text>
+<rect x="390" y="320" width="320" height="150" rx="8" fill="#fff" stroke="#2f64b3" stroke-width="1.6"/>
+<text x="406" y="346" font-size="13" fill="#5b6472" font-weight="600" text-anchor="start">Gates added</text>
+<text x="406" y="370" font-size="14" fill="#1f2937" font-weight="400" text-anchor="start">• Opened on a phone and a desktop</text>
+<text x="406" y="391" font-size="14" fill="#1f2937" font-weight="400" text-anchor="start">• Each new button pressed</text>
+<text x="406" y="412" font-size="14" fill="#1f2937" font-weight="400" text-anchor="start">• Review at &quot;high&quot;</text>
+<text x="406" y="433" font-size="14" fill="#1f2937" font-weight="400" text-anchor="start">• Gold: Mara or Zeno uses it first</text>
+<polyline points="550,290 550,318" fill="none" stroke="#5b6472" stroke-width="1.8" marker-end="url(#an)"/>
+<polyline points="550,470 550,510" fill="none" stroke="#5b6472" stroke-width="1.8" marker-end="url(#an)"/>
+<rect x="390" y="512" width="320" height="60" rx="8" fill="#e8f5ec" stroke="#2f855a" stroke-width="1.6"/>
+<text x="550.0" y="547.0" font-size="15" fill="#1f2937" font-weight="600" text-anchor="middle">Goes live by itself</text>
+<rect x="750" y="190" width="320" height="100" rx="8" fill="#fdecea" stroke="#c2412d" stroke-width="1.6"/>
+<text x="910.0" y="218.0" font-size="15" fill="#1f2937" font-weight="600" text-anchor="middle">Major</text>
+<text x="910.0" y="237.0" font-size="13" fill="#5b6472" font-weight="400" text-anchor="middle">sign-in, money, personal data,</text>
+<text x="910.0" y="255.0" font-size="13" fill="#5b6472" font-weight="400" text-anchor="middle">a deleted table, a removed</text>
+<text x="910.0" y="273.0" font-size="13" fill="#5b6472" font-weight="400" text-anchor="middle">address or command</text>
+<rect x="750" y="320" width="320" height="150" rx="8" fill="#fff" stroke="#c2412d" stroke-width="1.6"/>
+<text x="766" y="346" font-size="13" fill="#5b6472" font-weight="600" text-anchor="start">Gates added</text>
+<text x="766" y="370" font-size="14" fill="#1f2937" font-weight="400" text-anchor="start">• Everything of a minor</text>
+<text x="766" y="391" font-size="14" fill="#1f2937" font-weight="400" text-anchor="start">• You try it yourself</text>
+<text x="766" y="412" font-size="14" fill="#1f2937" font-weight="400" text-anchor="start">• The way back is tried first</text>
+<text x="766" y="433" font-size="14" fill="#1f2937" font-weight="400" text-anchor="start">• A note for people who use it</text>
+<polyline points="910,290 910,318" fill="none" stroke="#5b6472" stroke-width="1.8" marker-end="url(#an)"/>
+<polyline points="910,470 910,510" fill="none" stroke="#5b6472" stroke-width="1.8" marker-end="url(#an)"/>
+<rect x="750" y="512" width="320" height="60" rx="8" fill="#fdecea" stroke="#c2412d" stroke-width="1.6"/>
+<text x="910.0" y="547.0" font-size="15" fill="#1f2937" font-weight="600" text-anchor="middle">Waits for your yes</text>
+<polyline points="480,120 480,155 190,155 190,188" fill="none" stroke="#5b6472" stroke-width="1.8" marker-end="url(#an)"/>
+<polyline points="480,120 480,155 550,155 550,188" fill="none" stroke="#5b6472" stroke-width="1.8" marker-end="url(#an)"/>
+<polyline points="480,120 480,155 910,155 910,188" fill="none" stroke="#5b6472" stroke-width="1.8" marker-end="url(#an)"/>
+</svg>

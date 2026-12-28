@@ -1,0 +1,42 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1100 430" width="1100" height="430" font-family="Inter, Helvetica, Arial, sans-serif" role="img" aria-label="Two real mistakes in December 2026: one became a rule and was gone in 17 hours, the other had a rule that only warned and was fixed by hand five times.">
+<defs><marker id="an" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#5b6472"/></marker><marker id="ar" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#c2412d"/></marker><marker id="ag" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#2f855a"/></marker><marker id="ab" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#2f64b3"/></marker></defs>
+<rect width="1100" height="430" fill="#ffffff"/>
+<text x="30" y="48" font-size="17" fill="#1f2937" font-weight="700" text-anchor="start">&quot;Reads only the first 100 checks&quot;: found once, became a rule</text>
+<line x1="60" y1="110" x2="1040" y2="110" stroke="#2f855a" stroke-width="3"/>
+<circle cx="130" cy="110" r="8" fill="#2f855a"/>
+<text x="130" y="90" font-size="13" fill="#5b6472" font-weight="500" text-anchor="middle">26 Dec, before 01:50</text>
+<text x="130" y="140" font-size="14" fill="#1f2937" font-weight="600" text-anchor="middle">A review finds it in GEL</text>
+<text x="130" y="159" font-size="13" fill="#5b6472" font-weight="400" text-anchor="middle">gel#679</text>
+<circle cx="430" cy="110" r="8" fill="#2f855a"/>
+<text x="430" y="90" font-size="13" fill="#5b6472" font-weight="500" text-anchor="middle">26 Dec, 01:50</text>
+<text x="430" y="140" font-size="14" fill="#1f2937" font-weight="600" text-anchor="middle">GEL gets a rule</text>
+<text x="430" y="159" font-size="13" fill="#5b6472" font-weight="400" text-anchor="middle">unread-page</text>
+<circle cx="730" cy="110" r="8" fill="#2f855a"/>
+<text x="730" y="90" font-size="13" fill="#5b6472" font-weight="500" text-anchor="middle">26 Dec, 18:47</text>
+<text x="730" y="140" font-size="14" fill="#1f2937" font-weight="600" text-anchor="middle">The rule finds it in Chat</text>
+<text x="730" y="159" font-size="13" fill="#5b6472" font-weight="400" text-anchor="middle">chat#1221</text>
+<circle cx="960" cy="110" r="8" fill="#2f855a"/>
+<text x="960" y="90" font-size="13" fill="#5b6472" font-weight="500" text-anchor="middle">26 Dec, 18:48</text>
+<text x="960" y="140" font-size="14" fill="#1f2937" font-weight="600" text-anchor="middle">and in the CLI, 3 places</text>
+<text x="960" y="159" font-size="13" fill="#5b6472" font-weight="400" text-anchor="middle">flisk-cli#1412</text>
+<text x="30" y="194" font-size="14" fill="#2f855a" font-weight="600" text-anchor="start">17 hours from rule to fixed in two more repositories. It was found once.</text>
+<text x="30" y="258" font-size="17" fill="#1f2937" font-weight="700" text-anchor="start">&quot;A text built to be slow freezes the app&quot;: there was a rule, but it only warned</text>
+<line x1="60" y1="320" x2="1040" y2="320" stroke="#c2412d" stroke-width="3"/>
+<circle cx="130" cy="320" r="8" fill="#c2412d"/>
+<text x="130" y="300" font-size="13" fill="#5b6472" font-weight="500" text-anchor="middle">19 Dec</text>
+<text x="130" y="350" font-size="14" fill="#1f2937" font-weight="600" text-anchor="middle">GEL gets a rule</text>
+<text x="130" y="369" font-size="13" fill="#5b6472" font-weight="400" text-anchor="middle">it only reports</text>
+<circle cx="430" cy="320" r="8" fill="#c2412d"/>
+<text x="430" y="300" font-size="13" fill="#5b6472" font-weight="500" text-anchor="middle">24 and 25 Dec</text>
+<text x="430" y="350" font-size="14" fill="#1f2937" font-weight="600" text-anchor="middle">Chat fixes it by hand</text>
+<text x="430" y="369" font-size="13" fill="#5b6472" font-weight="400" text-anchor="middle">five pull requests</text>
+<circle cx="730" cy="320" r="8" fill="#c2412d"/>
+<text x="730" y="300" font-size="13" fill="#5b6472" font-weight="500" text-anchor="middle">27 Dec</text>
+<text x="730" y="350" font-size="14" fill="#1f2937" font-weight="600" text-anchor="middle">Warnings still open in Chat</text>
+<text x="730" y="369" font-size="13" fill="#5b6472" font-weight="400" text-anchor="middle">51</text>
+<circle cx="960" cy="320" r="8" fill="#c2412d"/>
+<text x="960" y="300" font-size="13" fill="#5b6472" font-weight="500" text-anchor="middle">27 Dec</text>
+<text x="960" y="350" font-size="14" fill="#1f2937" font-weight="600" text-anchor="middle">Open in all repositories</text>
+<text x="960" y="369" font-size="13" fill="#5b6472" font-weight="400" text-anchor="middle">241, in 31</text>
+<text x="30" y="404" font-size="14" fill="#c2412d" font-weight="600" text-anchor="start">The rule pointed at the right code in four of the five. Nobody had to act on it.</text>
+</svg>
