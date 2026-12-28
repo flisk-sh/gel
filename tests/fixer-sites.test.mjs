@@ -81,3 +81,8 @@ test("the sites the first comparison found stay open to the fixer", () => {
   const sites = Object.fromEntries(small.map((s) => [`${s}.flisk.si`, "o/r"]));
   assert.deepEqual(compare(sites, { leftOut: {} }).missing, []);
 });
+
+test("a site the owner allowed is not reported as one the fixer cannot open", () => {
+  const allowed = { "cogito.flisk.si": "flisk-sh/cogito", "compose.flisk.si": "flisk-sh/compose-index", "partners.flisk.si": "flisk-sh/partners" };
+  assert.deepEqual(compare(allowed).missing, []);
+});
