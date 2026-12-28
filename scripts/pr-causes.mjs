@@ -45,7 +45,7 @@ async function failedRuns(repo) {
   }
   return pool(list.slice(0, maxRuns), async (r) => {
     const { jobs } = await api(`repos/${repo}/actions/runs/${r.id}/jobs?per_page=100`);
-    return { pr: `${r.head_repository?.owner?.login ?? "?"}:${r.head_branch}`, at: r.run_started_at ?? r.created_at, failed: jobs.flatMap((j) => (j.steps ?? []).filter((s) => s.conclusion === "failure").map((s) => ({ job: j.name, step: s.name, jobStart: Date.parse(j.started_at), jobEnd: Date.parse(j.completed_at), seconds: seconds(s) }))) };
+    return { pr: `${r.head_repository?.owner?.login ?? "?"}:${r.head_branch}`, failed: jobs.flatMap((j) => (j.steps ?? []).filter((s) => s.conclusion === "failure").map((s) => ({ job: j.name, step: s.name, jobStart: Date.parse(j.started_at), jobEnd: Date.parse(j.completed_at), seconds: seconds(s) }))) };
   });
 }
 

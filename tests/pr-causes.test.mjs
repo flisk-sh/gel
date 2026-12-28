@@ -13,8 +13,8 @@ test("a step counts once per pull request, and a job that only passes a failure 
     { pr: "c:z", failed: [] },
   ]);
   assert.deepEqual(rows, [
-    { name: "lint > biome", prs: 2, runs: 3, alone: 2, seconds: 5, last: "" },
-    { name: "dco > sign-off", prs: 1, runs: 1, alone: 0, seconds: 1, last: "" },
+    { name: "lint > biome", prs: 2, runs: 3, alone: 2, seconds: 5, last: 10 },
+    { name: "dco > sign-off", prs: 1, runs: 1, alone: 0, seconds: 1, last: 10 },
   ]);
 });
 
@@ -43,11 +43,12 @@ test("advice needs 3 pull requests and a quick step, and never names GEL's own b
 
 test("a step that has not failed for a week is fixed: it stays in the table and is no advice (issue 833)", () => {
   const steps = stepCauses([
-    { pr: "a", at: "2026-12-26T08:06:34Z", failed: [f("pack", "dist")] },
-    { pr: "b", at: "2026-12-24T14:31:29Z", failed: [f("pack", "dist")] },
-    { pr: "c", at: "2026-12-23T09:19:58Z", failed: [f("pack", "dist")] },
+    { pr: "a", failed: [f("pack", "dist", Date.parse("2026-12-26T08:06:34Z") - 60_000, Date.parse("2026-12-26T08:06:34Z"))] },
+    { pr: "b", failed: [f("pack", "dist", Date.parse("2026-12-24T14:31:29Z") - 60_000, Date.parse("2026-12-24T14:31:29Z"))] },
+    { pr: "c", failed: [f("pack", "dist", Date.parse("2026-12-23T09:19:58Z") - 60_000, Date.parse("2026-12-23T09:19:58Z"))] },
   ]);
-  assert.equal(steps[0].last, "2026-12-26T08:06:34Z");
+  assert.equal(steps[0].last, Date.parse("2026-12-26T08:06:34Z"), "the end of the failed job");
+  assert.equal(advice({ steps }, "2027-01-02T08:06:00Z").length, 1, "its run began a week ago, it failed after that");
   assert.equal(advice({ steps }, "2026-12-28T17:00:00Z").length, 1);
   assert.equal(advice({ steps }, "2027-01-02T08:00:00Z").length, 1, "still within seven days");
   assert.equal(advice({ steps }, "2027-01-04T06:00:00Z").length, 0);
