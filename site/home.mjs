@@ -88,7 +88,7 @@ export function homePage({ guardNames, blocks, bench, first, triage, ci, northSt
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>GEL: CI guards for AI pull requests</title>
+<title>Flisk GEL: CI guards for AI pull requests</title>
 <meta name="description" content="${description}">
 <link rel="canonical" href="https://gel.flisk.si/">
 <meta property="og:title" content="GEL: your agent said all tests pass">
