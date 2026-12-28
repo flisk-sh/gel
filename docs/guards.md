@@ -13,7 +13,7 @@ A key that leaked, or is about to. Core.
 
 | Check | Fails when | For | |
 | --- | --- | --- | --- |
-| `secret-scan` | an AWS, GitHub, Anthropic, OpenAI, Stripe live or Slack key, or a private key block, is in a file (test files, sample TLS keys and doc placeholders are skipped) | any | blocks by default |
+| `secret-scan` | an AWS, GitHub, Anthropic, OpenAI, Stripe live or Slack key, or a private key block (the header with a key under it), is in a file (test files, sample TLS keys and doc placeholders are skipped) | any | blocks by default |
 | `public-env-secrets` | a variable that a bundler copies into the browser (`VITE_`, `NEXT_PUBLIC_`, `REACT_APP_`, `NUXT_PUBLIC_`, `EXPO_PUBLIC_`, `PUBLIC_`) is named like a secret: `SECRET`, `PRIVATE`, `PASSWORD`, `SERVICE_ROLE`, or an OpenAI, Anthropic, Stripe, Resend, AWS, GitHub and similar `KEY` or `TOKEN`. A git-ignored `.env` does not help: the value is in the JavaScript every visitor downloads. Publishable, anon, site and client-id names, `_URL` and `_LENGTH` settings, test files and markdown are skipped. Fix: call the vendor from a server or edge function, keep the key in a server-only variable, and rotate any key that was ever deployed | any | blocks by default |
 
 ## Honest pull requests
