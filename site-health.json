@@ -1,123 +1,375 @@
 {
- "at": "2026-12-28T07:21:36.708Z",
+ "at": "2026-12-28T10:55:13.510Z",
+ "stages": [
+  {
+   "key": "discovery",
+   "name": "Discovery",
+   "means": "We look for the people who need it. Almost nobody has tried it yet.",
+   "needs": {}
+  },
+  {
+   "key": "validation",
+   "name": "Validation",
+   "means": "A few people try it. We learn if it helps them.",
+   "needs": {
+    "people": 5
+   }
+  },
+  {
+   "key": "introduction",
+   "name": "Introduction",
+   "means": "It works, and some people use it.",
+   "needs": {
+    "people": 10,
+    "days": 8,
+    "holds": true
+   }
+  },
+  {
+   "key": "traction",
+   "name": "Traction",
+   "means": "People use it every week. It still has to show that they finish what they came for.",
+   "needs": {
+    "week": 25,
+    "weeks": 4,
+    "holds": true
+   }
+  },
+  {
+   "key": "fit",
+   "name": "Product-market fit",
+   "means": "People use it every week, finish what they came for, and it holds up.",
+   "needs": {
+    "finished": true,
+    "weeks": 4,
+    "holds": true
+   }
+  }
+ ],
  "sites": {
   "gel.flisk.si": {
    "repo": "flisk-sh/gel",
    "holds": true,
    "why": [],
-   "held": "2026-12-28T07:21:36.708Z",
+   "held": "2026-12-28T10:55:13.510Z",
    "ends": "2027-02-26",
    "finished": null,
    "lacks": [
     "a <title> that names Flisk",
     "a way back from a wrong address"
+   ],
+   "chase": [
+    "it does not say when somebody is finished (\"finished\" in docs/gel.json)",
+    "its front page lacks a <title> that names Flisk",
+    "its front page lacks a way back from a wrong address"
    ]
   },
-  "gardener.flisk.si": {
-   "repo": "flisk-sh/gardener",
+  "studio.flisk.si": {
+   "repo": "flisk-sh/studio",
    "holds": true,
    "why": [],
-   "held": "2026-12-28T07:21:36.708Z",
+   "held": "2026-12-28T10:55:13.510Z",
+   "ends": "2027-02-26",
+   "finished": null,
+   "lacks": [
+    "a <title> that names Flisk",
+    "og:image",
+    "a way back from a wrong address",
+    "text in the HTML the server sends"
+   ],
+   "chase": [
+    "it does not say when somebody is finished (\"finished\" in docs/gel.json)",
+    "its front page lacks a <title> that names Flisk",
+    "its front page lacks og:image",
+    "its front page lacks a way back from a wrong address",
+    "its front page lacks text in the HTML the server sends"
+   ]
+  },
+  "pin-check.flisk.si": {
+   "repo": "flisk-sh/pin-check",
+   "holds": true,
+   "why": [],
+   "held": "2026-12-28T10:55:13.510Z",
+   "ends": "2027-02-26",
+   "finished": null,
+   "lacks": [],
+   "chase": [
+    "it does not say when somebody is finished (\"finished\" in docs/gel.json)"
+   ]
+  },
+  "ranker.flisk.si": {
+   "repo": "flisk-sh/ranker",
+   "holds": true,
+   "why": [],
+   "held": "2026-12-28T10:55:13.510Z",
+   "ends": "2027-02-26",
+   "finished": {
+    "what": "Opened a product on GitHub",
+    "event": [],
+    "click": [
+     "github.com/*"
+    ]
+   },
+   "lacks": [],
+   "chase": []
+  },
+  "partners.flisk.si": {
+   "repo": "flisk-sh/partners",
+   "holds": true,
+   "why": [],
+   "held": "2026-12-28T10:55:13.510Z",
+   "ends": "2027-02-26",
+   "finished": null,
+   "lacks": [],
+   "chase": [
+    "it does not say when somebody is finished (\"finished\" in docs/gel.json)"
+   ]
+  },
+  "ads.flisk.si": {
+   "repo": "flisk-sh/partners",
+   "holds": true,
+   "why": [],
+   "held": "2026-12-28T10:55:13.510Z",
+   "ends": "2027-02-26",
+   "finished": null,
+   "lacks": [],
+   "chase": [
+    "it does not say when somebody is finished (\"finished\" in docs/gel.json)"
+   ]
+  },
+  "maps.flisk.si": {
+   "repo": "flisk-sh/maps",
+   "holds": true,
+   "why": [],
+   "held": "2026-12-28T10:55:13.510Z",
+   "ends": "2027-02-26",
+   "finished": null,
+   "lacks": [
+    "og:image",
+    "a way back from a wrong address",
+    "text in the HTML the server sends"
+   ],
+   "chase": [
+    "it does not say when somebody is finished (\"finished\" in docs/gel.json)",
+    "its front page lacks og:image",
+    "its front page lacks a way back from a wrong address",
+    "its front page lacks text in the HTML the server sends"
+   ]
+  },
+  "host.flisk.si": {
+   "repo": "flisk-sh/host",
+   "holds": true,
+   "why": [],
+   "held": "2026-12-28T10:55:13.510Z",
    "ends": "2027-02-26",
    "finished": null,
    "lacks": [
     "a <title> that names Flisk"
+   ],
+   "chase": [
+    "it does not say when somebody is finished (\"finished\" in docs/gel.json)",
+    "its front page lacks a <title> that names Flisk"
    ]
   },
   "grow.flisk.si": {
    "repo": "flisk-sh/grow",
    "holds": true,
    "why": [],
-   "held": "2026-12-28T07:21:36.708Z",
+   "held": "2026-12-28T10:55:13.510Z",
    "ends": "2027-02-26",
    "finished": null,
-   "lacks": []
+   "lacks": [],
+   "chase": [
+    "it does not say when somebody is finished (\"finished\" in docs/gel.json)"
+   ]
   },
-  "learn.flisk.si": {
-   "repo": "flisk-sh/learn",
+  "jobs.flisk.si": {
+   "repo": "flisk-sh/jobs",
    "holds": true,
    "why": [],
-   "held": "2026-12-28T07:21:36.708Z",
+   "held": "2026-12-28T10:55:13.510Z",
    "ends": "2027-02-26",
    "finished": null,
-   "lacks": []
+   "lacks": [],
+   "chase": [
+    "it does not say when somebody is finished (\"finished\" in docs/gel.json)"
+   ]
+  },
+  "os.flisk.si": {
+   "repo": "flisk-sh/fliskos",
+   "holds": false,
+   "why": [
+    "the default branch is red",
+    "37.5% of the commits in 30 days had a red run"
+   ],
+   "held": null,
+   "ends": "2027-02-26",
+   "finished": null,
+   "lacks": [],
+   "chase": [
+    "the default branch is red",
+    "37.5% of the commits in 30 days had a red run",
+    "it does not say when somebody is finished (\"finished\" in docs/gel.json)"
+   ]
+  },
+  "games.flisk.si": {
+   "repo": "flisk-sh/games",
+   "holds": true,
+   "why": [],
+   "held": "2026-12-28T10:55:13.510Z",
+   "ends": "2027-02-26",
+   "finished": {
+    "what": "Opened a game to play it",
+    "event": [],
+    "click": [],
+    "page": [
+     "/play/*"
+    ]
+   },
+   "lacks": [
+    "a <title> that names Flisk",
+    "og:image",
+    "a \"not found\" page",
+    "text in the HTML the server sends"
+   ],
+   "chase": [
+    "its front page lacks a <title> that names Flisk",
+    "its front page lacks og:image",
+    "its front page lacks a \"not found\" page",
+    "its front page lacks text in the HTML the server sends"
+   ]
+  },
+  "gardener.flisk.si": {
+   "repo": "flisk-sh/gardener",
+   "holds": true,
+   "why": [],
+   "held": "2026-12-28T10:55:13.510Z",
+   "ends": "2027-02-26",
+   "finished": null,
+   "lacks": [
+    "a <title> that names Flisk"
+   ],
+   "chase": [
+    "it does not say when somebody is finished (\"finished\" in docs/gel.json)",
+    "its front page lacks a <title> that names Flisk"
+   ]
+  },
+  "tools.flisk.si": {
+   "repo": "flisk-sh/flisk-tools",
+   "holds": null,
+   "why": [],
+   "held": null,
+   "ends": "2027-02-26",
+   "finished": null,
+   "lacks": [],
+   "chase": [
+    "nothing says yet if it holds up",
+    "it does not say when somebody is finished (\"finished\" in docs/gel.json)"
+   ]
+  },
+  "founder.flisk.si": {
+   "repo": "flisk-sh/founder",
+   "holds": true,
+   "why": [],
+   "held": "2026-12-28T10:55:13.510Z",
+   "ends": "2027-02-26",
+   "finished": null,
+   "lacks": [
+    "a <title> that names Flisk",
+    "og:image"
+   ],
+   "chase": [
+    "it does not say when somebody is finished (\"finished\" in docs/gel.json)",
+    "its front page lacks a <title> that names Flisk",
+    "its front page lacks og:image"
+   ]
   },
   "build.flisk.si": {
    "repo": "flisk-sh/flisk-cli",
    "holds": true,
    "why": [],
-   "held": "2026-12-28T07:21:36.708Z",
+   "held": "2026-12-28T10:55:13.510Z",
    "ends": "2027-02-26",
    "finished": null,
    "lacks": [
     "og:image",
     "a way back from a wrong address"
+   ],
+   "chase": [
+    "it does not say when somebody is finished (\"finished\" in docs/gel.json)",
+    "its front page lacks og:image",
+    "its front page lacks a way back from a wrong address"
    ]
   },
   "mcp.flisk.sh": {
    "repo": "flisk-sh/flisk-cli",
    "holds": true,
    "why": [],
-   "held": "2026-12-28T07:21:36.708Z",
+   "held": "2026-12-28T10:55:13.510Z",
    "ends": "2027-02-26",
    "finished": null,
    "lacks": [
     "a canonical link to its own address",
     "og:image",
     "a way back from a wrong address"
+   ],
+   "chase": [
+    "it does not say when somebody is finished (\"finished\" in docs/gel.json)",
+    "its front page lacks a canonical link to its own address",
+    "its front page lacks og:image",
+    "its front page lacks a way back from a wrong address"
    ]
   },
-  "fleet.flisk.si": {
-   "repo": "flisk-sh/fleet",
+  "trends.flisk.si": {
+   "repo": "flisk-sh/trends",
+   "holds": false,
+   "why": [
+    "23.8% of the commits in 30 days had a red run"
+   ],
+   "held": null,
+   "ends": "2027-02-26",
+   "finished": null,
+   "lacks": [
+    "a canonical link to its own address",
+    "og:image",
+    "a \"not found\" page",
+    "text in the HTML the server sends"
+   ],
+   "chase": [
+    "23.8% of the commits in 30 days had a red run",
+    "it does not say when somebody is finished (\"finished\" in docs/gel.json)",
+    "its front page lacks a canonical link to its own address",
+    "its front page lacks og:image",
+    "its front page lacks a \"not found\" page",
+    "its front page lacks text in the HTML the server sends"
+   ]
+  },
+  "run-my-agents.flisk.si": {
+   "repo": "flisk-sh/run-my-agents",
    "holds": true,
    "why": [],
-   "held": "2026-12-28T07:21:36.708Z",
+   "held": "2026-12-28T10:55:13.510Z",
    "ends": "2027-02-26",
-   "finished": {
-    "what": "Took a key, or the line that sets up their agent",
-    "event": [
-     "key_copied",
-     "agent_line_copied"
-    ],
-    "click": []
-   },
+   "finished": null,
    "lacks": [
     "a <title> that names Flisk"
-   ]
-  },
-  "connectors.flisk.si": {
-   "repo": "flisk-sh/connectors",
-   "holds": true,
-   "why": [],
-   "held": "2026-12-28T07:21:36.708Z",
-   "ends": "2027-02-26",
-   "finished": null,
-   "lacks": [
-    "og:image",
-    "a way back from a wrong address"
-   ]
-  },
-  "traces.flisk.si": {
-   "repo": "flisk-sh/traces",
-   "holds": true,
-   "why": [],
-   "held": "2026-12-28T07:21:36.708Z",
-   "ends": "2027-02-26",
-   "finished": null,
-   "lacks": [
-    "a meta description",
-    "og:image",
-    "a way back from a wrong address"
+   ],
+   "chase": [
+    "it does not say when somebody is finished (\"finished\" in docs/gel.json)",
+    "its front page lacks a <title> that names Flisk"
    ]
   },
   "analytics.flisk.si": {
    "repo": "flisk-sh/analytics",
    "holds": true,
    "why": [],
-   "held": "2026-12-28T07:21:36.708Z",
+   "held": "2026-12-28T10:55:13.510Z",
    "ends": "2027-02-26",
    "finished": null,
-   "lacks": []
+   "lacks": [],
+   "chase": [
+    "it does not say when somebody is finished (\"finished\" in docs/gel.json)"
+   ]
   },
   "publish.flisk.si": {
    "repo": "flisk-sh/pages",
@@ -135,13 +387,239 @@
      "/@*"
     ]
    },
-   "lacks": []
+   "lacks": [],
+   "chase": [
+    "the live site has a fault"
+   ]
+  },
+  "citable.flisk.si": {
+   "repo": "flisk-sh/citable",
+   "holds": true,
+   "why": [],
+   "held": "2026-12-28T10:55:13.510Z",
+   "ends": "2027-02-26",
+   "finished": null,
+   "lacks": [
+    "a <title> that names Flisk"
+   ],
+   "chase": [
+    "it does not say when somebody is finished (\"finished\" in docs/gel.json)",
+    "its front page lacks a <title> that names Flisk"
+   ]
+  },
+  "readme.flisk.si": {
+   "repo": "flisk-sh/readme-score",
+   "holds": true,
+   "why": [],
+   "held": "2026-12-28T10:55:13.510Z",
+   "ends": "2027-02-26",
+   "finished": null,
+   "lacks": [
+    "a <title> that names Flisk"
+   ],
+   "chase": [
+    "it does not say when somebody is finished (\"finished\" in docs/gel.json)",
+    "its front page lacks a <title> that names Flisk"
+   ]
+  },
+  "eol-check.flisk.si": {
+   "repo": "flisk-sh/eol-check",
+   "holds": true,
+   "why": [],
+   "held": "2026-12-28T10:55:13.510Z",
+   "ends": "2027-02-26",
+   "finished": null,
+   "lacks": [
+    "a <title> that names Flisk",
+    "og:image",
+    "a way back from a wrong address"
+   ],
+   "chase": [
+    "it does not say when somebody is finished (\"finished\" in docs/gel.json)",
+    "its front page lacks a <title> that names Flisk",
+    "its front page lacks og:image",
+    "its front page lacks a way back from a wrong address"
+   ]
+  },
+  "real-package.flisk.si": {
+   "repo": "flisk-sh/real-package",
+   "holds": true,
+   "why": [],
+   "held": "2026-12-28T10:55:13.510Z",
+   "ends": "2027-02-26",
+   "finished": null,
+   "lacks": [
+    "a <title> that names Flisk",
+    "a way back from a wrong address"
+   ],
+   "chase": [
+    "it does not say when somebody is finished (\"finished\" in docs/gel.json)",
+    "its front page lacks a <title> that names Flisk",
+    "its front page lacks a way back from a wrong address"
+   ]
+  },
+  "mail-score.flisk.si": {
+   "repo": "flisk-sh/mail-score",
+   "holds": true,
+   "why": [],
+   "held": "2026-12-28T10:55:13.510Z",
+   "ends": "2027-02-26",
+   "finished": null,
+   "lacks": [
+    "a <title> that names Flisk",
+    "a way back from a wrong address"
+   ],
+   "chase": [
+    "it does not say when somebody is finished (\"finished\" in docs/gel.json)",
+    "its front page lacks a <title> that names Flisk",
+    "its front page lacks a way back from a wrong address"
+   ]
+  },
+  "fleet.flisk.si": {
+   "repo": "flisk-sh/fleet",
+   "holds": true,
+   "why": [],
+   "held": "2026-12-28T10:55:13.510Z",
+   "ends": "2027-02-26",
+   "finished": {
+    "what": "Took a key, or the line that sets up their agent",
+    "event": [
+     "key_copied",
+     "agent_line_copied"
+    ],
+    "click": []
+   },
+   "lacks": [
+    "a <title> that names Flisk"
+   ],
+   "chase": [
+    "its front page lacks a <title> that names Flisk"
+   ]
+  },
+  "connectors.flisk.si": {
+   "repo": "flisk-sh/connectors",
+   "holds": true,
+   "why": [],
+   "held": "2026-12-28T10:55:13.510Z",
+   "ends": "2027-02-26",
+   "finished": null,
+   "lacks": [
+    "og:image",
+    "a way back from a wrong address"
+   ],
+   "chase": [
+    "it does not say when somebody is finished (\"finished\" in docs/gel.json)",
+    "its front page lacks og:image",
+    "its front page lacks a way back from a wrong address"
+   ]
+  },
+  "link-preview.flisk.si": {
+   "repo": "flisk-sh/link-preview",
+   "holds": true,
+   "why": [],
+   "held": "2026-12-28T10:55:13.510Z",
+   "ends": "2027-02-26",
+   "finished": null,
+   "lacks": [
+    "a <title> that names Flisk",
+    "a way back from a wrong address"
+   ],
+   "chase": [
+    "it does not say when somebody is finished (\"finished\" in docs/gel.json)",
+    "its front page lacks a <title> that names Flisk",
+    "its front page lacks a way back from a wrong address"
+   ]
+  },
+  "chat.flisk.si": {
+   "repo": "flisk-sh/chat",
+   "holds": false,
+   "why": [
+    "13% of the commits in 30 days had a red run"
+   ],
+   "held": null,
+   "ends": "2027-02-26",
+   "finished": null,
+   "lacks": [
+    "text in the HTML the server sends"
+   ],
+   "chase": [
+    "13% of the commits in 30 days had a red run",
+    "it does not say when somebody is finished (\"finished\" in docs/gel.json)",
+    "its front page lacks text in the HTML the server sends"
+   ]
+  },
+  "platform.flisk.si": {
+   "repo": "flisk-sh/platform",
+   "holds": true,
+   "why": [],
+   "held": "2026-12-28T10:55:13.510Z",
+   "ends": "2027-02-26",
+   "finished": null,
+   "lacks": [
+    "a canonical link to its own address",
+    "a \"not found\" page",
+    "text in the HTML the server sends"
+   ],
+   "chase": [
+    "it does not say when somebody is finished (\"finished\" in docs/gel.json)",
+    "its front page lacks a canonical link to its own address",
+    "its front page lacks a \"not found\" page",
+    "its front page lacks text in the HTML the server sends"
+   ]
+  },
+  "business.flisk.si": {
+   "repo": "flisk-sh/business",
+   "holds": true,
+   "why": [],
+   "held": "2026-12-28T10:55:13.510Z",
+   "ends": "2027-02-26",
+   "finished": null,
+   "lacks": [
+    "a \"not found\" page",
+    "text in the HTML the server sends"
+   ],
+   "chase": [
+    "it does not say when somebody is finished (\"finished\" in docs/gel.json)",
+    "its front page lacks a \"not found\" page",
+    "its front page lacks text in the HTML the server sends"
+   ]
+  },
+  "learn.flisk.si": {
+   "repo": "flisk-sh/learn",
+   "holds": true,
+   "why": [],
+   "held": "2026-12-28T10:55:13.510Z",
+   "ends": "2027-02-26",
+   "finished": null,
+   "lacks": [],
+   "chase": [
+    "it does not say when somebody is finished (\"finished\" in docs/gel.json)"
+   ]
+  },
+  "traces.flisk.si": {
+   "repo": "flisk-sh/traces",
+   "holds": true,
+   "why": [],
+   "held": "2026-12-28T10:55:13.510Z",
+   "ends": "2027-02-26",
+   "finished": null,
+   "lacks": [
+    "a meta description",
+    "og:image",
+    "a way back from a wrong address"
+   ],
+   "chase": [
+    "it does not say when somebody is finished (\"finished\" in docs/gel.json)",
+    "its front page lacks a meta description",
+    "its front page lacks og:image",
+    "its front page lacks a way back from a wrong address"
+   ]
   },
   "videos.flisk.si": {
    "repo": "flisk-sh/videos",
    "holds": true,
    "why": [],
-   "held": "2026-12-28T07:21:36.708Z",
+   "held": "2026-12-28T10:55:13.510Z",
    "ends": "2027-02-26",
    "finished": {
     "what": "Played a video",
@@ -150,13 +628,14 @@
     ],
     "click": []
    },
-   "lacks": []
+   "lacks": [],
+   "chase": []
   },
   "websites.flisk.si": {
    "repo": "flisk-sh/websites",
    "holds": true,
    "why": [],
-   "held": "2026-12-28T07:21:36.708Z",
+   "held": "2026-12-28T10:55:13.510Z",
    "ends": "2027-02-26",
    "finished": {
     "what": "Opened a site from the list",
@@ -169,116 +648,44 @@
    "lacks": [
     "a <title> that names Flisk",
     "og:image"
-   ]
-  },
-  "games.flisk.si": {
-   "repo": "flisk-sh/games",
-   "holds": true,
-   "why": [],
-   "held": "2026-12-28T07:21:36.708Z",
-   "ends": "2027-02-26",
-   "finished": {
-    "what": "Opened a game to play it",
-    "event": [],
-    "click": [],
-    "page": [
-     "/play/*"
-    ]
-   },
-   "lacks": [
-    "a <title> that names Flisk",
-    "og:image",
-    "a \"not found\" page",
-    "text in the HTML the server sends"
+   ],
+   "chase": [
+    "its front page lacks a <title> that names Flisk",
+    "its front page lacks og:image"
    ]
   },
   "bot.flisk.si": {
    "repo": "flisk-sh/bot",
    "holds": true,
    "why": [],
-   "held": "2026-12-28T07:21:36.708Z",
+   "held": "2026-12-28T10:55:13.510Z",
    "ends": "2027-02-26",
    "finished": null,
    "lacks": [
     "og:image",
     "a way back from a wrong address"
-   ]
-  },
-  "jobs.flisk.si": {
-   "repo": "flisk-sh/jobs",
-   "holds": true,
-   "why": [],
-   "held": "2026-12-28T07:21:36.708Z",
-   "ends": "2027-02-26",
-   "finished": null,
-   "lacks": []
-  },
-  "ranker.flisk.si": {
-   "repo": "flisk-sh/ranker",
-   "holds": true,
-   "why": [],
-   "held": "2026-12-28T07:21:36.708Z",
-   "ends": "2027-02-26",
-   "finished": {
-    "what": "Opened a product on GitHub",
-    "event": [],
-    "click": [
-     "github.com/*"
-    ]
-   },
-   "lacks": [
-    "a <title> that names Flisk"
-   ]
-  },
-  "chat.flisk.si": {
-   "repo": "flisk-sh/chat",
-   "holds": false,
-   "why": [
-    "the default branch is red",
-    "18.2% of the commits in 30 days had a red run"
    ],
-   "held": null,
-   "ends": "2027-02-26",
-   "finished": null,
-   "lacks": [
-    "text in the HTML the server sends"
+   "chase": [
+    "it does not say when somebody is finished (\"finished\" in docs/gel.json)",
+    "its front page lacks og:image",
+    "its front page lacks a way back from a wrong address"
    ]
   },
   "ship.flisk.si": {
    "repo": "flisk-sh/ship",
    "holds": true,
    "why": [],
-   "held": "2026-12-28T07:21:36.708Z",
+   "held": "2026-12-28T10:55:13.510Z",
    "ends": "2027-02-26",
    "finished": null,
    "lacks": [
     "a <title> that names Flisk",
     "text in the HTML the server sends"
-   ]
-  },
-  "platform.flisk.si": {
-   "repo": "flisk-sh/platform",
-   "holds": true,
-   "why": [],
-   "held": "2026-12-28T07:21:36.708Z",
-   "ends": "2027-02-26",
-   "finished": null,
-   "lacks": [
-    "a canonical link to its own address",
-    "a \"not found\" page",
-    "text in the HTML the server sends"
-   ]
-  },
-  "business.flisk.si": {
-   "repo": "flisk-sh/business",
-   "holds": true,
-   "why": [],
-   "held": "2026-12-28T07:21:36.708Z",
-   "ends": "2027-02-26",
-   "finished": null,
-   "lacks": [
-    "a \"not found\" page",
-    "text in the HTML the server sends"
+   ],
+   "chase": [
+    "it does not say when somebody is finished (\"finished\" in docs/gel.json)",
+    "its front page lacks a <title> that names Flisk",
+    "its front page lacks text in the HTML the server sends"
    ]
   },
   "getcode.flisk.si": {
@@ -290,79 +697,27 @@
    "held": null,
    "ends": "2027-02-26",
    "finished": null,
-   "lacks": []
-  },
-  "partners.flisk.si": {
-   "repo": "flisk-sh/partners",
-   "holds": true,
-   "why": [],
-   "held": "2026-12-28T07:21:36.708Z",
-   "ends": "2027-02-26",
-   "finished": null,
-   "lacks": [
-    "a canonical link to its own address",
-    "og:image",
-    "a \"not found\" page"
-   ]
-  },
-  "ads.flisk.si": {
-   "repo": "flisk-sh/partners",
-   "holds": true,
-   "why": [],
-   "held": "2026-12-28T07:21:36.708Z",
-   "ends": "2027-02-26",
-   "finished": null,
-   "lacks": []
-  },
-  "trends.flisk.si": {
-   "repo": "flisk-sh/trends",
-   "holds": false,
-   "why": [
-    "25% of the commits in 30 days had a red run"
-   ],
-   "held": null,
-   "ends": "2027-02-26",
-   "finished": null,
-   "lacks": [
-    "a canonical link to its own address",
-    "og:image",
-    "a \"not found\" page",
-    "text in the HTML the server sends"
-   ]
-  },
-  "founder.flisk.si": {
-   "repo": "flisk-sh/founder",
-   "holds": true,
-   "why": [],
-   "held": "2026-12-28T07:21:36.708Z",
-   "ends": "2027-02-26",
-   "finished": null,
-   "lacks": [
-    "a <title> that names Flisk",
-    "og:image"
-   ]
-  },
-  "host.flisk.si": {
-   "repo": "flisk-sh/host",
-   "holds": true,
-   "why": [],
-   "held": "2026-12-28T07:21:36.708Z",
-   "ends": "2027-02-26",
-   "finished": null,
-   "lacks": [
-    "a <title> that names Flisk"
+   "lacks": [],
+   "chase": [
+    "12% of the commits in 30 days had a red run",
+    "it does not say when somebody is finished (\"finished\" in docs/gel.json)"
    ]
   },
   "voto.flisk.si": {
    "repo": "flisk-sh/voto",
    "holds": true,
    "why": [],
-   "held": "2026-12-28T07:21:36.708Z",
+   "held": "2026-12-28T10:55:13.510Z",
    "ends": "2027-02-26",
    "finished": null,
    "lacks": [
     "a <title> that names Flisk",
     "og:image"
+   ],
+   "chase": [
+    "it does not say when somebody is finished (\"finished\" in docs/gel.json)",
+    "its front page lacks a <title> that names Flisk",
+    "its front page lacks og:image"
    ]
   },
   "cogito.flisk.si": {
@@ -375,52 +730,47 @@
    "held": null,
    "ends": "2027-02-26",
    "finished": null,
-   "lacks": []
-  },
-  "link-preview.flisk.si": {
-   "repo": "flisk-sh/link-preview",
-   "holds": true,
-   "why": [],
-   "held": "2026-12-28T07:21:36.708Z",
-   "ends": "2027-02-26",
-   "finished": null,
-   "lacks": [
-    "a <title> that names Flisk",
-    "a way back from a wrong address"
+   "lacks": [],
+   "chase": [
+    "the live site has a fault",
+    "18.2% of the commits in 30 days had a red run",
+    "it does not say when somebody is finished (\"finished\" in docs/gel.json)"
    ]
-  },
-  "tools.flisk.si": {
-   "repo": "flisk-sh/flisk-tools",
-   "holds": null,
-   "why": [],
-   "held": null,
-   "ends": "2027-02-26",
-   "finished": null,
-   "lacks": []
   },
   "translate.flisk.si": {
    "repo": "flisk-sh/translate",
    "holds": true,
    "why": [],
-   "held": "2026-12-28T07:21:36.708Z",
+   "held": "2026-12-28T10:55:13.510Z",
    "ends": "2027-02-26",
    "finished": null,
    "lacks": [
     "og:image",
     "a way back from a wrong address"
+   ],
+   "chase": [
+    "it does not say when somebody is finished (\"finished\" in docs/gel.json)",
+    "its front page lacks og:image",
+    "its front page lacks a way back from a wrong address"
    ]
   },
   "brain.flisk.si": {
    "repo": "flisk-sh/brain",
    "holds": true,
    "why": [],
-   "held": "2026-12-28T07:21:36.708Z",
+   "held": "2026-12-28T10:55:13.510Z",
    "ends": "2027-02-26",
    "finished": null,
    "lacks": [
     "a <title> that names Flisk",
     "og:image",
     "a way back from a wrong address"
+   ],
+   "chase": [
+    "it does not say when somebody is finished (\"finished\" in docs/gel.json)",
+    "its front page lacks a <title> that names Flisk",
+    "its front page lacks og:image",
+    "its front page lacks a way back from a wrong address"
    ]
   },
   "library.flisk.si": {
@@ -430,102 +780,10 @@
    "held": null,
    "ends": "2027-02-26",
    "finished": null,
-   "lacks": []
-  },
-  "maps.flisk.si": {
-   "repo": "flisk-sh/maps",
-   "holds": true,
-   "why": [],
-   "held": "2026-12-28T07:21:36.708Z",
-   "ends": "2027-02-26",
-   "finished": null,
-   "lacks": [
-    "og:image",
-    "a way back from a wrong address",
-    "text in the HTML the server sends"
-   ]
-  },
-  "citable.flisk.si": {
-   "repo": "flisk-sh/citable",
-   "holds": true,
-   "why": [],
-   "held": "2026-12-28T07:21:36.708Z",
-   "ends": "2027-02-26",
-   "finished": null,
-   "lacks": [
-    "a <title> that names Flisk"
-   ]
-  },
-  "readme.flisk.si": {
-   "repo": "flisk-sh/readme-score",
-   "holds": true,
-   "why": [],
-   "held": "2026-12-28T07:21:36.708Z",
-   "ends": "2027-02-26",
-   "finished": null,
-   "lacks": [
-    "a <title> that names Flisk"
-   ]
-  },
-  "pin-check.flisk.si": {
-   "repo": "flisk-sh/pin-check",
-   "holds": true,
-   "why": [],
-   "held": "2026-12-28T07:21:36.708Z",
-   "ends": "2027-02-26",
-   "finished": null,
-   "lacks": [
-    "a <title> that names Flisk",
-    "og:image",
-    "a way back from a wrong address"
-   ]
-  },
-  "eol-check.flisk.si": {
-   "repo": "flisk-sh/eol-check",
-   "holds": true,
-   "why": [],
-   "held": "2026-12-28T07:21:36.708Z",
-   "ends": "2027-02-26",
-   "finished": null,
-   "lacks": [
-    "a <title> that names Flisk",
-    "og:image",
-    "a way back from a wrong address"
-   ]
-  },
-  "real-package.flisk.si": {
-   "repo": "flisk-sh/real-package",
-   "holds": true,
-   "why": [],
-   "held": "2026-12-28T07:21:36.708Z",
-   "ends": "2027-02-26",
-   "finished": null,
-   "lacks": [
-    "a <title> that names Flisk",
-    "a way back from a wrong address"
-   ]
-  },
-  "mail-score.flisk.si": {
-   "repo": "flisk-sh/mail-score",
-   "holds": true,
-   "why": [],
-   "held": "2026-12-28T07:21:36.708Z",
-   "ends": "2027-02-26",
-   "finished": null,
-   "lacks": [
-    "a <title> that names Flisk",
-    "a way back from a wrong address"
-   ]
-  },
-  "run-my-agents.flisk.si": {
-   "repo": "flisk-sh/run-my-agents",
-   "holds": true,
-   "why": [],
-   "held": "2026-12-28T07:21:36.708Z",
-   "ends": "2027-02-26",
-   "finished": null,
-   "lacks": [
-    "a <title> that names Flisk"
+   "lacks": [],
+   "chase": [
+    "nothing says yet if it holds up",
+    "it does not say when somebody is finished (\"finished\" in docs/gel.json)"
    ]
   },
   "control.flisk.si": {
@@ -537,16 +795,23 @@
    "held": null,
    "ends": "2027-02-26",
    "finished": null,
-   "lacks": []
+   "lacks": [],
+   "chase": [
+    "24.4% of the commits in 30 days had a red run",
+    "it does not say when somebody is finished (\"finished\" in docs/gel.json)"
+   ]
   },
   "mcps.flisk.si": {
    "repo": "flisk-sh/awesome-mcp-servers",
    "holds": true,
    "why": [],
-   "held": "2026-12-28T07:21:36.708Z",
+   "held": "2026-12-28T10:55:13.510Z",
    "ends": "2027-02-26",
    "finished": null,
-   "lacks": []
+   "lacks": [],
+   "chase": [
+    "it does not say when somebody is finished (\"finished\" in docs/gel.json)"
+   ]
   },
   "compose.flisk.si": {
    "repo": "flisk-sh/compose-index",
@@ -557,7 +822,11 @@
    "held": null,
    "ends": "2027-02-26",
    "finished": null,
-   "lacks": []
+   "lacks": [],
+   "chase": [
+    "75% of the commits in 30 days had a red run",
+    "it does not say when somebody is finished (\"finished\" in docs/gel.json)"
+   ]
   },
   "browser.flisk.si": {
    "repo": "flisk-sh/browser",
@@ -568,51 +837,53 @@
    "held": null,
    "ends": "2027-02-26",
    "finished": null,
-   "lacks": []
-  },
-  "studio.flisk.si": {
-   "repo": "flisk-sh/studio",
-   "holds": true,
-   "why": [],
-   "held": "2026-12-28T07:21:36.708Z",
-   "ends": "2027-02-26",
-   "finished": null,
-   "lacks": [
-    "a <title> that names Flisk",
-    "og:image",
-    "a way back from a wrong address",
-    "text in the HTML the server sends"
+   "lacks": [],
+   "chase": [
+    "21.3% of the commits in 30 days had a red run",
+    "it does not say when somebody is finished (\"finished\" in docs/gel.json)"
    ]
   },
   "diagram.flisk.si": {
    "repo": "flisk-sh/readme-diagram",
    "holds": true,
    "why": [],
-   "held": "2026-12-28T07:21:36.708Z",
+   "held": "2026-12-28T10:55:13.510Z",
    "ends": "2027-02-26",
    "finished": null,
    "lacks": [
     "a <title> that names Flisk",
     "a way back from a wrong address"
+   ],
+   "chase": [
+    "it does not say when somebody is finished (\"finished\" in docs/gel.json)",
+    "its front page lacks a <title> that names Flisk",
+    "its front page lacks a way back from a wrong address"
    ]
   },
-  "os.flisk.si": {
-   "repo": "flisk-sh/fliskos",
-   "holds": false,
-   "why": [
-    "the default branch is red",
-    "36% of the commits in 30 days had a red run"
-   ],
-   "held": null,
+  "flisk.si": {
+   "repo": "flisk-sh/flisk.si",
+   "holds": true,
+   "why": [],
+   "held": "2026-12-28T10:55:13.510Z",
    "ends": "2027-02-26",
-   "finished": null,
-   "lacks": []
+   "finished": {
+    "what": "Asked something or went on to one of our products",
+    "event": [
+     "ask_*"
+    ],
+    "click": [
+     "*.flisk.si*",
+     "flisk.sh*"
+    ]
+   },
+   "lacks": [],
+   "chase": []
   },
   "roadmap.flisk.si": {
    "repo": "flisk-sh/roadmap",
    "holds": true,
    "why": [],
-   "held": "2026-12-28T07:21:36.708Z",
+   "held": "2026-12-28T10:55:13.510Z",
    "ends": "2027-02-26",
    "finished": {
     "what": "Opened a tool or a skill they found",
@@ -623,6 +894,9 @@
    },
    "lacks": [
     "a <title> that names Flisk"
+   ],
+   "chase": [
+    "its front page lacks a <title> that names Flisk"
    ]
   },
   "flisk.sh": {
@@ -643,86 +917,70 @@
     ],
     "click": []
    },
-   "lacks": []
-  },
-  "flisk.si": {
-   "repo": "flisk-sh/flisk.si",
-   "holds": true,
-   "why": [],
-   "held": "2026-12-28T07:21:36.708Z",
-   "ends": "2027-02-26",
-   "finished": {
-    "what": "Asked something or went on to one of our products",
-    "event": [
-     "ask_*"
-    ],
-    "click": [
-     "*.flisk.si*",
-     "flisk.sh*"
-    ]
-   },
-   "lacks": []
+   "lacks": [],
+   "chase": [
+    "the default branch is red"
+   ]
   },
   "practice.flisk.si": {
    "repo": "flisk-sh/flisk-labs",
    "holds": true,
    "why": [],
-   "held": "2026-12-28T07:21:36.708Z",
+   "held": "2026-12-28T10:55:13.510Z",
    "ends": "2027-02-26",
    "finished": null,
-   "lacks": []
+   "lacks": [],
+   "chase": [
+    "it does not say when somebody is finished (\"finished\" in docs/gel.json)"
+   ]
   },
   "backtogreen.flisk.si": {
    "repo": "flisk-sh/failedci2claude",
    "holds": true,
    "why": [],
-   "held": "2026-12-28T07:21:36.708Z",
+   "held": "2026-12-28T10:55:13.510Z",
    "ends": "2027-02-26",
    "finished": null,
    "lacks": [
     "a <title> that names Flisk"
+   ],
+   "chase": [
+    "it does not say when somebody is finished (\"finished\" in docs/gel.json)",
+    "its front page lacks a <title> that names Flisk"
    ]
   },
   "cmd.flisk.si": {
    "repo": "flisk-sh/command-comparer",
    "holds": true,
    "why": [],
-   "held": "2026-12-28T07:21:36.708Z",
+   "held": "2026-12-28T10:55:13.510Z",
    "ends": "2027-02-26",
    "finished": null,
-   "lacks": []
+   "lacks": [],
+   "chase": [
+    "it does not say when somebody is finished (\"finished\" in docs/gel.json)"
+   ]
   },
   "skills.flisk.si": {
    "repo": "flisk-sh/skill-news",
    "holds": true,
    "why": [],
-   "held": "2026-12-28T07:21:36.708Z",
+   "held": "2026-12-28T10:55:13.510Z",
    "ends": "2027-02-26",
    "finished": null,
    "lacks": [
     "a <title> that names Flisk"
+   ],
+   "chase": [
+    "it does not say when somebody is finished (\"finished\" in docs/gel.json)",
+    "its front page lacks a <title> that names Flisk"
    ]
-  },
-  "inference.flisk.si": {
-   "repo": "flisk-sh/flisk-inference",
-   "holds": true,
-   "why": [],
-   "held": "2026-12-28T07:21:36.708Z",
-   "ends": "2027-02-26",
-   "finished": {
-    "what": "Made an API key",
-    "event": [
-     "key_created"
-    ],
-    "click": []
-   },
-   "lacks": []
   },
   "pages.flisk.si": {
    "repo": "flisk-sh/pages",
    "holds": true,
    "why": [],
-   "held": "2026-12-28T07:21:36.708Z",
+   "held": "2026-12-28T10:55:13.510Z",
    "ends": "2027-02-26",
    "finished": {
     "what": "Opened a published page",
@@ -734,7 +992,26 @@
    },
    "lacks": [
     "a <title> that names Flisk"
+   ],
+   "chase": [
+    "its front page lacks a <title> that names Flisk"
    ]
+  },
+  "inference.flisk.si": {
+   "repo": "flisk-sh/flisk-inference",
+   "holds": true,
+   "why": [],
+   "held": "2026-12-28T10:55:13.510Z",
+   "ends": "2027-02-26",
+   "finished": {
+    "what": "Made an API key",
+    "event": [
+     "key_created"
+    ],
+    "click": []
+   },
+   "lacks": [],
+   "chase": []
   },
   "code.flisk.si": {
    "repo": "flisk-sh/code",
@@ -745,7 +1022,11 @@
    "held": null,
    "ends": "2027-02-26",
    "finished": null,
-   "lacks": []
+   "lacks": [],
+   "chase": [
+    "12% of the commits in 30 days had a red run",
+    "it does not say when somebody is finished (\"finished\" in docs/gel.json)"
+   ]
   },
   "badges.flisk.si": {
    "repo": "flisk-sh/badges",
@@ -758,29 +1039,43 @@
    "finished": null,
    "lacks": [
     "og:image"
+   ],
+   "chase": [
+    "16.7% of the commits in 30 days had a red run",
+    "it does not say when somebody is finished (\"finished\" in docs/gel.json)",
+    "its front page lacks og:image"
    ]
   },
   "cilytics.flisk.si": {
    "repo": "flisk-sh/cilytics",
    "holds": true,
    "why": [],
-   "held": "2026-12-28T07:21:36.708Z",
+   "held": "2026-12-28T10:55:13.510Z",
    "ends": "2027-02-26",
    "finished": null,
    "lacks": [
     "a <title> that names Flisk"
+   ],
+   "chase": [
+    "it does not say when somebody is finished (\"finished\" in docs/gel.json)",
+    "its front page lacks a <title> that names Flisk"
    ]
   },
   "demo.flisk.si": {
    "repo": "flisk-sh/demos",
    "holds": true,
    "why": [],
-   "held": "2026-12-28T07:21:36.708Z",
+   "held": "2026-12-28T10:55:13.510Z",
    "ends": "2027-02-26",
    "finished": null,
    "lacks": [
     "a <title> that names Flisk",
     "a way back from a wrong address"
+   ],
+   "chase": [
+    "it does not say when somebody is finished (\"finished\" in docs/gel.json)",
+    "its front page lacks a <title> that names Flisk",
+    "its front page lacks a way back from a wrong address"
    ]
   }
  }
