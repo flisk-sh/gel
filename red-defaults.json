@@ -1,6 +1,15 @@
 {
-  "at": "2026-12-28T10:24:06.316Z",
+  "at": "2026-12-28T11:25:27.242Z",
   "red": [
+    {
+      "repo": "flisk-sh/flisk.si",
+      "branch": "main",
+      "private": false,
+      "failing": [
+        "Live sites with the menu of assets/side.js, all 3 of them, side menu: \"API keys\" is lit, and another page is open (wide, empty and 1 more)",
+        "Live sites with the menu of assets/side.js, all 3 of them, side menu: there is no side menu (phone, empty)"
+      ]
+    },
     {
       "repo": "flisk-sh/cogito",
       "branch": "main",
@@ -10,31 +19,21 @@
       ]
     },
     {
-      "repo": "flisk-sh/partners",
-      "branch": "main",
-      "private": false,
-      "failing": [
-        "Live site https://partners.flisk.si/: needs a new sitemap.xml, and GEL cannot place it by rule (the wrangler file at the root serves partners.flisk.si, ads.flisk.si): serve /sitemap.xml with the pages that answer 200 and may be indexed, and name it in robots.txt",
-        "Live site https://partners.flisk.si/: for search engines, its front page lacks: a canonical link to its own address, og:image. Add them to the HTML the server sends. Where one page serves several addresses, give each its own canonical link, never one fixed tag",
-        "Live site https://partners.flisk.si/: for visitors, it lacks what our best sites have: a \"not found\" page (https://partners.flisk.si/gel-no-such-page answers 200: answer 404 there, and keep 200 for every real address, also the ones only the app's own router knows). Each repair brings its test"
-      ]
-    },
-    {
       "repo": "flisk-sh/ranker",
       "branch": "main",
       "private": false,
       "failing": [
-        "Live site https://ranker.flisk.si/: for search engines, its front page lacks: a <title> that names Flisk. Add them to the HTML the server sends. Where one page serves several addresses, give each its own canonical link, never one fixed tag",
         "Trace group abc3df1e50b1a683: ranker /api/submit error, 1 events, first 2026-12-28T00:58Z, last 2026-12-28T00:58Z, commit unknown. The error text is in flisk-sh/.github-private, branch trace-notes, trace-notes.json; do not copy it into a public place. Our own code threw it."
       ]
     },
     {
-      "repo": "flisk-sh/pin-check",
+      "repo": "flisk-sh/platform",
       "branch": "main",
       "private": false,
       "failing": [
-        "Live site https://pin-check.flisk.si/: for search engines, its front page lacks: a <title> that names Flisk, og:image. Add them to the HTML the server sends. Where one page serves several addresses, give each its own canonical link, never one fixed tag",
-        "Live site https://pin-check.flisk.si/: for visitors, it lacks what our best sites have: a way back from a wrong address (https://pin-check.flisk.si/gel-no-such-page shows a bare message: answer 404 with a page that has the shared header and a link to the front page). Each repair brings its test"
+        "Live site https://platform.flisk.si/: for search engines, its front page lacks: a canonical link to its own address. Add them to the HTML the server sends. Where one page serves several addresses, give each its own canonical link, never one fixed tag",
+        "Live site https://platform.flisk.si/: for visitors, it lacks what our best sites have: a \"not found\" page (https://platform.flisk.si/gel-no-such-page answers 200: answer 404 there, and keep 200 for every real address, also the ones only the app's own router knows); text in the HTML the server sends (28 words, and at least 50 are needed: say what the site is for and link its main pages, so that who reads without scripts sees more than an empty page). Each repair brings its test",
+        "Live site https://platform.flisk.si/: for its next stage, it does not say when somebody is finished (\"finished\" in docs/gel.json). Name what a visitor came for as docs/adr/0110 of flisk-sh/gel says: a button or link that is there already, or a page where the thing itself happens. Only when there is none, give the button a data-flisk-event name. A test checks that the name is on the page"
       ]
     },
     {
@@ -110,29 +109,11 @@
       ]
     },
     {
-      "repo": "flisk-sh/flisk.si",
+      "repo": "flisk-sh/homebrew-tap",
       "branch": "main",
       "private": false,
       "failing": [
-        "Live sites with the menu of assets/side.js, all 3 of them, side menu: \"API keys\" is lit, and another page is open (wide, empty and 1 more)",
-        "Live sites with the menu of assets/side.js, all 3 of them, side menu: there is no side menu (phone, empty)"
-      ]
-    },
-    {
-      "repo": "flisk-sh/websites",
-      "branch": "main",
-      "private": false,
-      "failing": [
-        "Live site https://websites.flisk.si/: for search engines, its front page lacks: a <title> that names Flisk, og:image. Add them to the HTML the server sends. Where one page serves several addresses, give each its own canonical link, never one fixed tag"
-      ]
-    },
-    {
-      "repo": "flisk-sh/platform",
-      "branch": "main",
-      "private": false,
-      "failing": [
-        "Live site https://platform.flisk.si/: for search engines, its front page lacks: a canonical link to its own address. Add them to the HTML the server sends. Where one page serves several addresses, give each its own canonical link, never one fixed tag",
-        "Live site https://platform.flisk.si/: for visitors, it lacks what our best sites have: a \"not found\" page (https://platform.flisk.si/gel-no-such-page answers 200: answer 404 there, and keep 200 for every real address, also the ones only the app's own router knows); text in the HTML the server sends (28 words, and at least 50 are needed: say what the site is for and link its main pages, so that who reads without scripts sees more than an empty page). Each repair brings its test"
+        "test (macos-latest) (cancelled)"
       ]
     },
     {
@@ -140,7 +121,8 @@
       "branch": "main",
       "private": false,
       "failing": [
-        "Live site https://business.flisk.si/: for visitors, it lacks what our best sites have: a \"not found\" page (https://business.flisk.si/gel-no-such-page answers 200: answer 404 there, and keep 200 for every real address, also the ones only the app's own router knows); text in the HTML the server sends (31 words, and at least 50 are needed: say what the site is for and link its main pages, so that who reads without scripts sees more than an empty page). Each repair brings its test"
+        "Live site https://business.flisk.si/: for visitors, it lacks what our best sites have: a \"not found\" page (https://business.flisk.si/gel-no-such-page answers 200: answer 404 there, and keep 200 for every real address, also the ones only the app's own router knows); text in the HTML the server sends (31 words, and at least 50 are needed: say what the site is for and link its main pages, so that who reads without scripts sees more than an empty page). Each repair brings its test",
+        "Live site https://business.flisk.si/: for its next stage, it does not say when somebody is finished (\"finished\" in docs/gel.json). Name what a visitor came for as docs/adr/0110 of flisk-sh/gel says: a button or link that is there already, or a page where the thing itself happens. Only when there is none, give the button a data-flisk-event name. A test checks that the name is on the page"
       ]
     },
     {
@@ -150,6 +132,14 @@
       "failing": [
         "Live site https://trends.flisk.si/: for search engines, its front page lacks: a canonical link to its own address, og:image. Add them to the HTML the server sends. Where one page serves several addresses, give each its own canonical link, never one fixed tag",
         "Live site https://trends.flisk.si/: for visitors, it lacks what our best sites have: a \"not found\" page (https://trends.flisk.si/gel-no-such-page answers 200: answer 404 there, and keep 200 for every real address, also the ones only the app's own router knows); text in the HTML the server sends (20 words, and at least 50 are needed: say what the site is for and link its main pages, so that who reads without scripts sees more than an empty page). Each repair brings its test"
+      ]
+    },
+    {
+      "repo": "flisk-sh/awesome-mcp-servers",
+      "branch": "main",
+      "private": false,
+      "failing": [
+        "Live site https://mcps.flisk.si/: for its next stage, it does not say when somebody is finished (\"finished\" in docs/gel.json). Name what a visitor came for as docs/adr/0110 of flisk-sh/gel says: a button or link that is there already, or a page where the thing itself happens. Only when there is none, give the button a data-flisk-event name. A test checks that the name is on the page"
       ]
     },
     {
@@ -232,6 +222,14 @@
       "private": false,
       "failing": [
         "Live site https://host.flisk.si/: for search engines, its front page lacks: a <title> that names Flisk. Add them to the HTML the server sends. Where one page serves several addresses, give each its own canonical link, never one fixed tag"
+      ]
+    },
+    {
+      "repo": "flisk-sh/analytics",
+      "branch": "main",
+      "private": false,
+      "failing": [
+        "Live site https://analytics.flisk.si/: for its next stage, it does not say when somebody is finished (\"finished\" in docs/gel.json). Name what a visitor came for as docs/adr/0110 of flisk-sh/gel says: a button or link that is there already, or a page where the thing itself happens. Only when there is none, give the button a data-flisk-event name. A test checks that the name is on the page"
       ]
     },
     {
@@ -402,6 +400,14 @@
       "failing": [
         "Live site https://real-package.flisk.si/: for search engines, its front page lacks: a <title> that names Flisk. Add them to the HTML the server sends. Where one page serves several addresses, give each its own canonical link, never one fixed tag",
         "Live site https://real-package.flisk.si/: for visitors, it lacks what our best sites have: a way back from a wrong address (https://real-package.flisk.si/gel-no-such-page shows a bare message: answer 404 with a page that has the shared header and a link to the front page). Each repair brings its test"
+      ]
+    },
+    {
+      "repo": "flisk-sh/websites",
+      "branch": "main",
+      "private": false,
+      "failing": [
+        "Live site https://websites.flisk.si/: for search engines, its front page lacks: a <title> that names Flisk, og:image. Add them to the HTML the server sends. Where one page serves several addresses, give each its own canonical link, never one fixed tag"
       ]
     }
   ],
@@ -648,12 +654,10 @@
       "pr": "https://github.com/flisk-sh/releases/pull/46"
     },
     "flisk-sh/homebrew-tap": {
-      "since": "2026-12-27T15:33:03.742Z",
+      "since": "2026-12-28T11:25:27.242Z",
       "failing": [
         "test (macos-latest) (cancelled)"
-      ],
-      "fixedAt": "2026-12-27T20:22:51.263Z",
-      "pr": "https://github.com/flisk-sh/homebrew-tap/pull/49"
+      ]
     },
     "flisk-sh/scoop-bucket": {
       "since": "2026-12-21T20:42:07.846Z",
@@ -1011,7 +1015,9 @@
       "since": "2026-12-27T23:22:17.364Z",
       "failing": [
         "Live site https://partners.flisk.si/: needs a new sitemap.xml, and GEL cannot place it by rule (the wrangler file at the root serves partners.flisk.si, ads.flisk.si): serve /sitemap.xml with the pages that answer 200 and may be indexed, and name it in robots.txt"
-      ]
+      ],
+      "fixedAt": "2026-12-28T11:25:27.242Z",
+      "pr": "https://github.com/flisk-sh/partners/pull/85"
     },
     "flisk-sh/flisk-example": {
       "since": "2026-12-28T02:24:00.492Z",
