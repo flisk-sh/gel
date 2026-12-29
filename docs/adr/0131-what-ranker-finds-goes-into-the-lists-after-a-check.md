@@ -1,0 +1,47 @@
+# 0131. What Ranker finds goes into the awesome lists by itself, after a check
+
+Date: 2026-12-29. Status: proposed. The owner asked for "a proper mechanism of auto merge" for new things Ranker sees. Nothing here is built yet.
+
+## Context
+
+Ranker notices new repositories by itself. The awesome lists only take stars from it and hide what it blocked; a new entry is added by hand. In Ranker's catalog of 2026-12-29 (3049 repositories), 132 recommended agent repositories are not in the agents list, 43 of them gaining 100 stars a week or more. Sorting by Ranker's kind alone is not good enough: apps that are no agents, and a hacking tool, sit among the candidates.
+
+## Decision
+
+```
+Ranker catalog.json
+        |
+        v
+[1] find      daily job in gel, per list: the kinds it takes, state "recommended",
+        |     not listed, not declined, most stars this week first, at most 3 a day
+        v
+[2] facts     no model: not a fork or archived, has a licence, a commit in 6 months
+        v
+[3] judge     Claude reads the README against the list's "What we accept"
+        |
+        +-- yes    --> branch gel/found      --> pull request --> checks --> merge job --> live
+        +-- unsure --> branch gel/found-ask  --> draft, "Waits for: the owner"
+        +-- no     --> nothing is added; the reason is kept, so it is not asked again
+```
+
+- **One pull request per list, not per entry.** `gel/found` is rebuilt from the default branch on every run, like `gel/batch`, and holds what passed. It carries the new `docs/<list>/*.json` files and the rebuilt README, and says why each one passed.
+- **The merge job merges it.** `gel/found` joins `ORG_JOBS`: only GEL's accounts may have pushed, every check must pass, and a draft or the `hold` label keeps it open ([ADR 0006](0006-a-scheduled-job-merges-green-agent-pull-requests.md), [ADR 0014](0014-the-merge-job-also-merges-gels-own-org-pull-requests.md)). `gel/found-ask` does not join.
+- **A README is a stranger's text.** The model gets no tools and no secrets, and answers in a fixed shape. The job checks that shape: a short name, one sentence with no links, and `site` and `repo` taken from Ranker's catalog, never from the README. The list's own code runs without the model key.
+- **Saying no lasts.** Removing an entry, or closing the draft, puts the repository in the list's `docs/declined.json`. It is never proposed again.
+- **A failed judge adds nothing.** No key, an error or an answer in the wrong shape means the repository waits for the next run.
+- **Which lists.** A list turns it on in its `kind.mjs`, with the Ranker kinds it takes. Agents and apps first. Skills and developer tools after they use `listing-template`. MCP servers and games not until the owner says so.
+- **Start dry.** For the first week the job opens only drafts. The owner reads them, then the drafts are switched off.
+
+## Alternatives
+
+- **Add all that Ranker recommends.** No model and no delay, but the candidates above show what would get in.
+- **A person merges every entry.** Safe, and the lists fall behind, which is the problem today.
+- **A job in each list repository.** Every list would need the model key, and a fix would be made several times.
+
+## Consequences
+
+- A wrong entry can be live before anyone looks. Removing it is one deleted file.
+- What an agent can touch (`touches`) is written from its README, so it can be wrong where the README is.
+- Each candidate costs one model call, at most 3 per list per day.
+- Pull requests by people outside are handled as before.
+- This does not change whose `claude/*` pull requests merge by themselves.
