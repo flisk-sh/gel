@@ -1,14 +1,11 @@
 {
-  "at": "2026-12-29T06:52:08.966Z",
+  "at": "2026-12-29T07:10:44.970Z",
   "repos": {
     "flisk-sh/chat": [
       "Trace group 3d2e68afbb775816: chat / unexpected, 6 events, first 2026-12-29T00:22Z, last 2026-12-29T00:23Z, commit e32b2f4. The error text is in flisk-sh/.github-private, branch trace-notes, trace-notes.json; do not copy it into a public place. Our own code threw it.",
       "Trace group 211251aab1097000: chat /reviews unexpected, 4 events, first 2026-12-29T00:22Z, last 2026-12-29T00:22Z, commit e32b2f4. The error text is in flisk-sh/.github-private, branch trace-notes, trace-notes.json; do not copy it into a public place. Our own code threw it.",
       "Trace group 876ad34940ed1d87: chat /api/run unexpected, 1 events, first 2026-12-29T00:14Z, last 2026-12-29T00:14Z, commit e32b2f4. The error text is in flisk-sh/.github-private, branch trace-notes, trace-notes.json; do not copy it into a public place.",
       "Trace group 165f1c3eef676242: chat /api/run unexpected, 1 events, first 2026-12-29T00:12Z, last 2026-12-29T00:12Z, commit e32b2f4. The error text is in flisk-sh/.github-private, branch trace-notes, trace-notes.json; do not copy it into a public place."
-    ],
-    "flisk-sh/flisk-cli": [
-      "Trace group 65a8198a2212ae4d: discord-bot /scheduled error, 1 events, first 2026-12-28T12:46Z, last 2026-12-28T12:46Z, commit unknown. The error text is in flisk-sh/.github-private, branch trace-notes, trace-notes.json; do not copy it into a public place."
     ],
     "flisk-sh/learn": [
       "Trace group d08ec986b653b450: learn / unexpected, 1 events, first 2026-12-28T22:32Z, last 2026-12-28T22:32Z, commit 340cec8. The error text is in flisk-sh/.github-private, branch trace-notes, trace-notes.json; do not copy it into a public place. Our own code threw it."
@@ -230,13 +227,6 @@
       "status": "done",
       "doneAt": "2026-12-27T01:02:45.093Z",
       "how": "stopped after a merge"
-    },
-    "65a8198a2212ae4d": {
-      "repo": "flisk-sh/flisk-cli",
-      "since": "2026-12-28T19:00:24.771Z",
-      "listedAt": "2026-12-28T19:00:24.771Z",
-      "last": "2026-12-28T12:46:16.817Z",
-      "status": "open"
     },
     "767b3bfe04acd802": {
       "repo": "flisk-sh/search",
@@ -500,6 +490,15 @@
       "last": "2026-12-26T23:30:44.527Z",
       "status": "done",
       "doneAt": "2026-12-27T13:20:49.312Z",
+      "how": "stopped after a merge"
+    },
+    "65a8198a2212ae4d": {
+      "repo": "flisk-sh/flisk-cli",
+      "since": "2026-12-28T19:00:24.771Z",
+      "listedAt": "2026-12-28T19:00:24.771Z",
+      "last": "2026-12-28T12:46:16.817Z",
+      "status": "done",
+      "doneAt": "2026-12-29T07:10:44.970Z",
       "how": "stopped after a merge"
     },
     "d0f97ec07f46178f": {
@@ -911,10 +910,10 @@
     "reverted": 0,
     "checking": 14,
     "fixing": 0,
-    "waiting": 6,
+    "waiting": 5,
     "came_back": 0,
     "looked": 6,
     "needs_owner": 0,
-    "stopped": 64
+    "stopped": 65
   }
 }
