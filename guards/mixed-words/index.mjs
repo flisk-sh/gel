@@ -16,7 +16,7 @@ const COMMENT = /^\s*(?:\/\/|\/?\*|#|--|<!--)/;
 const PER_NAME = 3; // places shown for one name in one file
 
 /** Pure: "createOrgId", "org_id" and "Create org" as lower-case words. */
-export const split = (s) => s.replace(/([a-z\d])([A-Z])/g, "$1 $2").replace(/([A-Z]+)([A-Z][a-z])/g, "$1 $2").toLowerCase().split(/[^\p{L}\d]+/u).filter(Boolean);
+export const split = (s) => s.replace(/([a-z\d])([A-Z])/g, "$1 $2").replace(/([A-Z])(?=[A-Z][a-z])/g, "$1 ").toLowerCase().split(/[^\p{L}\d]+/u).filter(Boolean);
 const plural = (w) => /[^s]s$/.test(w) && w.length > 3;
 const one = (w) => (plural(w) ? w.replace(/ies$/, "y").replace(/s$/, "") : w);
 const forms = (word) => split(word).map(one).join(" ");
