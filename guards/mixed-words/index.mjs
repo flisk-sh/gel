@@ -39,15 +39,16 @@ function* namesOn(line) {
 /** Pure: a name as { text, parts, raw, style }. Two names are only alike in one style: `org_id` beside `teamId` is mostly somebody else's API. */
 const nameOf = (text, raw) => ({ text, raw, parts: raw.map(one), style: /\s/.test(text) ? "text" : /[a-z]/.test(text) ? (text.includes("_") ? "snake" : "camel") : "upper" });
 
-/** Pure: what is left of a name without `word`, with its style and number, or null when the word is not in it. */
+/** Pure: what is left of a name without `word`, with its style and number, or null when the word is not in it.
+ * Only the last word of a phrase has a plural: `logsOn` is not "log on". */
 function without({ parts, raw, style }, word) {
   const w = word.split(" ");
   for (let i = 0; i + w.length <= parts.length; i++) {
-    if (w.every((x, k) => parts[i + k] === x)) return [style, ...parts.slice(0, i), plural(raw[i + w.length - 1]) ? "<many>" : "<one>", ...parts.slice(i + w.length)].join(" ");
+    if (w.every((x, k) => (k === w.length - 1 ? parts : raw)[i + k] === x)) return [style, ...parts.slice(0, i), plural(raw[i + w.length - 1]) ? "<many>" : "<one>", ...parts.slice(i + w.length)].join(" ");
   }
   return null;
 }
-/** Words that say nothing about a thing: `typeOf` beside `kindOf` is no pair. */
+/** Words that say nothing about a thing: `typeOf` beside `kindOf` is no pair. A name that is the word and nothing else is one: "Log out" beside "Sign out". */
 const EMPTY = /^\w+(?: (?:<one>|<many>|of|is|has|to|in|by|for|the|a|an|my|on))+$/;
 
 const escaped = (s) => s.replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
@@ -75,7 +76,7 @@ export function uses(terms, sources) {
         if (good !== null) { if (!r.seen.has(good)) r.seen.set(good, n.text); continue; }
         for (const w of r.bad) {
           const rest = without(n, w);
-          if (rest !== null && !EMPTY.test(rest) && !allowed(r, n)) { r.found.push({ file, line: i + 1, text: n.text, rest }); break; }
+          if (rest !== null && !(rest.split(" ").length > 2 && EMPTY.test(rest)) && !allowed(r, n)) { r.found.push({ file, line: i + 1, text: n.text, rest }); break; }
         }
       }
       for (const e of r.exact) {
