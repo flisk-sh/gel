@@ -1,5 +1,5 @@
 {
-  "at": "2026-12-29T21:53:12.168Z",
+  "at": "2026-12-29T23:47:04.009Z",
   "repos": [
     {
       "repo": "flisk-sh/chat",
@@ -407,7 +407,7 @@
     {
       "repo": "flisk-sh/code",
       "branch": "main",
-      "open": 71,
+      "open": 70,
       "taken": 0,
       "hunts": [],
       "queue": [
@@ -555,21 +555,6 @@
           "created": "2026-12-13"
         },
         {
-          "number": 709,
-          "title": "Write CONTRIBUTING.md: from a fresh clone to a merged pull request",
-          "labels": [
-            "documentation",
-            "good first issue",
-            "help wanted",
-            "area: docs",
-            "quality: dx",
-            "difficulty: easy"
-          ],
-          "priority": 5,
-          "author": "odykyi",
-          "created": "2026-12-28"
-        },
-        {
           "number": 710,
           "title": "Add issue forms and a pull request template",
           "labels": [
@@ -678,6 +663,20 @@
             "help wanted",
             "difficulty: medium",
             "roadmap: windows",
+            "area: core",
+            "security"
+          ],
+          "priority": 5,
+          "author": "odykyi",
+          "created": "2026-12-28"
+        },
+        {
+          "number": 721,
+          "title": "Apply the command safety rules to PowerShell and cmd",
+          "labels": [
+            "help wanted",
+            "roadmap: windows",
+            "difficulty: hard",
             "area: core",
             "security"
           ],
@@ -2416,75 +2415,6 @@
       ]
     },
     {
-      "repo": "flisk-sh/platform",
-      "branch": "main",
-      "open": 5,
-      "taken": 0,
-      "hunts": [],
-      "queue": [
-        {
-          "number": 79,
-          "title": "Explain a failed deploy: packages that need different versions (npm ERESOLVE)",
-          "labels": [
-            "enhancement",
-            "good first issue",
-            "help wanted"
-          ],
-          "priority": 5,
-          "author": "odykyi",
-          "created": "2026-12-26"
-        },
-        {
-          "number": 80,
-          "title": "Explain a failed deploy: a TypeScript error",
-          "labels": [
-            "enhancement",
-            "good first issue",
-            "help wanted"
-          ],
-          "priority": 5,
-          "author": "odykyi",
-          "created": "2026-12-26"
-        },
-        {
-          "number": 81,
-          "title": "Explain a failed deploy: a package that is not on npm (E404)",
-          "labels": [
-            "enhancement",
-            "good first issue",
-            "help wanted"
-          ],
-          "priority": 5,
-          "author": "odykyi",
-          "created": "2026-12-26"
-        },
-        {
-          "number": 83,
-          "title": "SDK: add check.pins, check.versions and check.mail",
-          "labels": [
-            "enhancement",
-            "good first issue",
-            "help wanted"
-          ],
-          "priority": 5,
-          "author": "odykyi",
-          "created": "2026-12-26"
-        },
-        {
-          "number": 84,
-          "title": "Site check: a page title shows &mdash; or &eacute; instead of the character",
-          "labels": [
-            "bug",
-            "good first issue",
-            "help wanted"
-          ],
-          "priority": 5,
-          "author": "odykyi",
-          "created": "2026-12-26"
-        }
-      ]
-    },
-    {
       "repo": "flisk-sh/grow",
       "branch": "main",
       "open": 9,
@@ -2652,6 +2582,63 @@
           "priority": 5,
           "author": "kburym",
           "created": "2026-10-11"
+        }
+      ]
+    },
+    {
+      "repo": "flisk-sh/platform",
+      "branch": "main",
+      "open": 4,
+      "taken": 0,
+      "hunts": [],
+      "queue": [
+        {
+          "number": 80,
+          "title": "Explain a failed deploy: a TypeScript error",
+          "labels": [
+            "enhancement",
+            "good first issue",
+            "help wanted"
+          ],
+          "priority": 5,
+          "author": "odykyi",
+          "created": "2026-12-26"
+        },
+        {
+          "number": 81,
+          "title": "Explain a failed deploy: a package that is not on npm (E404)",
+          "labels": [
+            "enhancement",
+            "good first issue",
+            "help wanted"
+          ],
+          "priority": 5,
+          "author": "odykyi",
+          "created": "2026-12-26"
+        },
+        {
+          "number": 83,
+          "title": "SDK: add check.pins, check.versions and check.mail",
+          "labels": [
+            "enhancement",
+            "good first issue",
+            "help wanted"
+          ],
+          "priority": 5,
+          "author": "odykyi",
+          "created": "2026-12-26"
+        },
+        {
+          "number": 84,
+          "title": "Site check: a page title shows &mdash; or &eacute; instead of the character",
+          "labels": [
+            "bug",
+            "good first issue",
+            "help wanted"
+          ],
+          "priority": 5,
+          "author": "odykyi",
+          "created": "2026-12-26"
         }
       ]
     },
