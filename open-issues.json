@@ -1,5 +1,5 @@
 {
-  "at": "2026-12-29T16:47:06.520Z",
+  "at": "2026-12-29T17:24:02.810Z",
   "repos": [
     {
       "repo": "flisk-sh/chat",
@@ -1749,91 +1749,6 @@
       ]
     },
     {
-      "repo": "flisk-sh/gel",
-      "branch": "main",
-      "open": 10,
-      "taken": 0,
-      "hunts": [],
-      "queue": [
-        {
-          "number": 209,
-          "title": "directory: Flisk App Builder (flisk-sh/flisk-cli)",
-          "labels": [
-            "directory-finding"
-          ],
-          "priority": 5,
-          "author": "github-actions[bot]",
-          "created": "2026-12-19"
-        },
-        {
-          "number": 210,
-          "title": "directory: AI Agent Jobs Board (flisk-sh/jobs)",
-          "labels": [
-            "directory-finding"
-          ],
-          "priority": 5,
-          "author": "github-actions[bot]",
-          "created": "2026-12-19"
-        },
-        {
-          "number": 226,
-          "title": "GEL misses these SonarCloud rules",
-          "labels": [],
-          "priority": 5,
-          "author": "github-actions[bot]",
-          "created": "2026-12-20"
-        },
-        {
-          "number": 776,
-          "title": "GEL loop: the fixer cannot open a live site",
-          "labels": [],
-          "priority": 5,
-          "author": "github-actions[bot]",
-          "created": "2026-12-27"
-        },
-        {
-          "number": 831,
-          "title": "Repeated PR failure in flisk-sh/chat: test > Unit tests (the bigger-app test starts the generated services with node)",
-          "labels": [],
-          "priority": 5,
-          "author": "github-actions[bot]",
-          "created": "2026-12-28"
-        },
-        {
-          "number": 832,
-          "title": "Repeated PR failure in flisk-sh/flisk-cli: 🧰 Repo script checks > Shell, static and Node script checks",
-          "labels": [],
-          "priority": 5,
-          "author": "github-actions[bot]",
-          "created": "2026-12-28"
-        },
-        {
-          "number": 845,
-          "title": "GEL loop stopped: cloud task unstick-prs",
-          "labels": [],
-          "priority": 5,
-          "author": "github-actions[bot]",
-          "created": "2026-12-29"
-        },
-        {
-          "number": 847,
-          "title": "GEL loop stopped: cloud task fix-red-main",
-          "labels": [],
-          "priority": 5,
-          "author": "github-actions[bot]",
-          "created": "2026-12-29"
-        },
-        {
-          "number": 848,
-          "title": "GEL merge job is stuck",
-          "labels": [],
-          "priority": 5,
-          "author": "github-actions[bot]",
-          "created": "2026-12-29"
-        }
-      ]
-    },
-    {
       "repo": "flisk-sh/fliskos",
       "branch": "main",
       "open": 12,
@@ -2184,6 +2099,83 @@
           "priority": 5,
           "author": "odykyi",
           "created": "2026-12-11"
+        }
+      ]
+    },
+    {
+      "repo": "flisk-sh/gel",
+      "branch": "main",
+      "open": 9,
+      "taken": 0,
+      "hunts": [],
+      "queue": [
+        {
+          "number": 209,
+          "title": "directory: Flisk App Builder (flisk-sh/flisk-cli)",
+          "labels": [
+            "directory-finding"
+          ],
+          "priority": 5,
+          "author": "github-actions[bot]",
+          "created": "2026-12-19"
+        },
+        {
+          "number": 210,
+          "title": "directory: AI Agent Jobs Board (flisk-sh/jobs)",
+          "labels": [
+            "directory-finding"
+          ],
+          "priority": 5,
+          "author": "github-actions[bot]",
+          "created": "2026-12-19"
+        },
+        {
+          "number": 226,
+          "title": "GEL misses these SonarCloud rules",
+          "labels": [],
+          "priority": 5,
+          "author": "github-actions[bot]",
+          "created": "2026-12-20"
+        },
+        {
+          "number": 776,
+          "title": "GEL loop: the fixer cannot open a live site",
+          "labels": [],
+          "priority": 5,
+          "author": "github-actions[bot]",
+          "created": "2026-12-27"
+        },
+        {
+          "number": 831,
+          "title": "Repeated PR failure in flisk-sh/chat: test > Unit tests (the bigger-app test starts the generated services with node)",
+          "labels": [],
+          "priority": 5,
+          "author": "github-actions[bot]",
+          "created": "2026-12-28"
+        },
+        {
+          "number": 832,
+          "title": "Repeated PR failure in flisk-sh/flisk-cli: 🧰 Repo script checks > Shell, static and Node script checks",
+          "labels": [],
+          "priority": 5,
+          "author": "github-actions[bot]",
+          "created": "2026-12-28"
+        },
+        {
+          "number": 845,
+          "title": "GEL loop stopped: cloud task unstick-prs",
+          "labels": [],
+          "priority": 5,
+          "author": "github-actions[bot]",
+          "created": "2026-12-29"
+        },
+        {
+          "number": 847,
+          "title": "GEL loop stopped: cloud task fix-red-main",
+          "labels": [],
+          "priority": 5,
+          "author": "github-actions[bot]",
+          "created": "2026-12-29"
         }
       ]
     },
