@@ -1,5 +1,5 @@
 {
-  "at": "2026-12-29T18:34:52.422Z",
+  "at": "2026-12-29T19:36:33.070Z",
   "red": [
     {
       "repo": "flisk-sh/gardener",
@@ -73,14 +73,6 @@
       "private": false,
       "failing": [
         "deploy / Deploy"
-      ]
-    },
-    {
-      "repo": "flisk-sh/flisk-cli",
-      "branch": "main",
-      "private": false,
-      "failing": [
-        "PR bot (cancelled)"
       ]
     },
     {
