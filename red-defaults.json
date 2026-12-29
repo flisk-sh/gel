@@ -1,21 +1,23 @@
 {
-  "at": "2026-12-29T21:08:40.470Z",
+  "at": "2026-12-29T21:45:45.980Z",
+  "guide": "Red checks and lines that start with \"Workflow\". How to repair it: docs/red-checks.md of flisk-sh/gel",
   "red": [
-    {
-      "repo": "flisk-sh/flisk-cli",
-      "branch": "main",
-      "private": false,
-      "failing": [
-        "Workflow \"npm_and_yarn in /examples/byo/nitro for node-forge\" failed in its newest run, on an older commit, so the checks of the newest one can be green: job Dependabot, step Run Dependabot, https://github.com/flisk-sh/flisk-cli/actions/runs/52366631630",
-        "Workflow \"🔀 PR CI Checks\" failed in its newest run, on an older commit, so the checks of the newest one can be green: https://github.com/flisk-sh/flisk-cli/actions/runs/52322407602"
-      ]
-    },
     {
       "repo": "flisk-sh/founder",
       "branch": "main",
       "private": false,
       "failing": [
-        "Workflow \"npm_and_yarn in /web\" failed in its newest run, on an older commit, so the checks of the newest one can be green: job Dependabot, step Run Dependabot, https://github.com/flisk-sh/founder/actions/runs/51942614438"
+        "Workflow \"npm_and_yarn in /web\" failed in its newest run, on an older commit, so the checks of the newest one can be green: job Dependabot, step Run Dependabot, https://github.com/flisk-sh/founder/actions/runs/51942614438. How to repair it: docs/red-checks.md of flisk-sh/gel"
+      ]
+    },
+    {
+      "repo": "flisk-sh/partners",
+      "branch": "main",
+      "private": false,
+      "failing": [
+        "Live site https://partners.flisk.si/: needs a new sitemap.xml, and GEL cannot place it by rule (the wrangler file at the root serves partners.flisk.si, ads.flisk.si): serve /sitemap.xml with the pages that answer 200 and may be indexed, and name it in robots.txt",
+        "Live site https://partners.flisk.si/ side menu: the words do not start in one line: 48 px, but 53 px at \"Search or jump to Ctrl K\" (wide, signed out and 3 more)",
+        "Live site https://partners.flisk.si/ side menu: sticks out of the menu: \"sample\" (folded, twelve projects)"
       ]
     },
     {
@@ -38,30 +40,11 @@
   ],
   "waiting": [
     {
-      "repo": "flisk-sh/partners",
-      "branch": "main",
-      "private": false,
-      "failing": [
-        "Live site https://partners.flisk.si/: needs a new sitemap.xml, and GEL cannot place it by rule (the wrangler file at the root serves partners.flisk.si, ads.flisk.si): serve /sitemap.xml with the pages that answer 200 and may be indexed, and name it in robots.txt",
-        "Live site https://partners.flisk.si/ side menu: the words do not start in one line: 48 px, but 53 px at \"Search or jump to Ctrl K\" (wide, signed out and 3 more)",
-        "Live site https://partners.flisk.si/ side menu: sticks out of the menu: \"sample\" (folded, twelve projects)"
-      ]
-    },
-    {
-      "repo": "flisk-sh/connectors",
-      "branch": "main",
-      "private": false,
-      "failing": [
-        "deploy / Deploy",
-        "test"
-      ]
-    },
-    {
       "repo": "flisk-sh/ship",
       "branch": "main",
       "private": false,
       "failing": [
-        "Workflow \"npm_and_yarn in /.\" failed in its newest run, on an older commit, so the checks of the newest one can be green: job Dependabot, step Run Dependabot, https://github.com/flisk-sh/ship/actions/runs/51895002060"
+        "Workflow \"npm_and_yarn in /.\" failed in its newest run, on an older commit, so the checks of the newest one can be green: job Dependabot, step Run Dependabot, https://github.com/flisk-sh/ship/actions/runs/51895002060. How to repair it: docs/red-checks.md of flisk-sh/gel"
       ]
     },
     {
@@ -70,14 +53,6 @@
       "private": false,
       "failing": [
         "SonarCloud Code Analysis"
-      ]
-    },
-    {
-      "repo": "flisk-sh/secrets",
-      "branch": "main",
-      "private": false,
-      "failing": [
-        "rotate"
       ]
     },
     {
@@ -101,7 +76,7 @@
       "branch": "main",
       "private": false,
       "failing": [
-        "Workflow \"self-test\" failed in its newest run, on an older commit, so the checks of the newest one can be green: job first-run, step Run ./, https://github.com/flisk-sh/live-preview/actions/runs/52605354574"
+        "Workflow \"self-test\" failed in its newest run, on an older commit, so the checks of the newest one can be green: job first-run, step Run ./, https://github.com/flisk-sh/live-preview/actions/runs/52605354574. How to repair it: docs/red-checks.md of flisk-sh/gel"
       ]
     },
     {
@@ -128,6 +103,15 @@
       "private": false,
       "failing": [
         "smoke-install (macos-latest) (cancelled)"
+      ]
+    },
+    {
+      "repo": "flisk-sh/flisk-cli",
+      "branch": "main",
+      "private": false,
+      "failing": [
+        "Workflow \"npm_and_yarn in /examples/byo/nitro for node-forge\" failed in its newest run, on an older commit, so the checks of the newest one can be green: job Dependabot, step Run Dependabot, https://github.com/flisk-sh/flisk-cli/actions/runs/52366631630. How to repair it: docs/red-checks.md of flisk-sh/gel",
+        "Workflow \"🔀 PR CI Checks\" failed in its newest run, on an older commit, so the checks of the newest one can be green: https://github.com/flisk-sh/flisk-cli/actions/runs/52322407602. How to repair it: docs/red-checks.md of flisk-sh/gel"
       ]
     },
     {
@@ -381,7 +365,9 @@
       "failing": [
         "deploy / Deploy",
         "test"
-      ]
+      ],
+      "fixedAt": "2026-12-29T21:45:45.980Z",
+      "pr": "https://github.com/flisk-sh/connectors/pull/488"
     },
     "flisk-sh/videos": {
       "since": "2026-12-29T17:33:14.671Z",
@@ -409,7 +395,9 @@
       "since": "2026-12-29T21:08:40.470Z",
       "failing": [
         "rotate"
-      ]
+      ],
+      "fixedAt": "2026-12-29T21:45:45.980Z",
+      "pr": "https://github.com/flisk-sh/secrets/pull/174"
     },
     "flisk-sh/chat": {
       "since": "2026-12-29T01:28:04.183Z",
@@ -433,7 +421,7 @@
     "flisk-sh/founder": {
       "since": "2026-12-29T21:08:40.470Z",
       "failing": [
-        "Workflow \"npm_and_yarn in /web\" failed in its newest run, on an older commit, so the checks of the newest one can be green: job Dependabot, step Run Dependabot, https://github.com/flisk-sh/founder/actions/runs/51942614438"
+        "Workflow \"npm_and_yarn in /web\" failed in its newest run, on an older commit, so the checks of the newest one can be green: job Dependabot, step Run Dependabot, https://github.com/flisk-sh/founder/actions/runs/51942614438. How to repair it: docs/red-checks.md of flisk-sh/gel"
       ]
     },
     "flisk-sh/studio": {
@@ -464,8 +452,8 @@
     "flisk-sh/flisk-cli": {
       "since": "2026-12-29T21:08:40.470Z",
       "failing": [
-        "Workflow \"npm_and_yarn in /examples/byo/nitro for node-forge\" failed in its newest run, on an older commit, so the checks of the newest one can be green: job Dependabot, step Run Dependabot, https://github.com/flisk-sh/flisk-cli/actions/runs/52366631630",
-        "Workflow \"🔀 PR CI Checks\" failed in its newest run, on an older commit, so the checks of the newest one can be green: https://github.com/flisk-sh/flisk-cli/actions/runs/52322407602"
+        "Workflow \"npm_and_yarn in /examples/byo/nitro for node-forge\" failed in its newest run, on an older commit, so the checks of the newest one can be green: job Dependabot, step Run Dependabot, https://github.com/flisk-sh/flisk-cli/actions/runs/52366631630. How to repair it: docs/red-checks.md of flisk-sh/gel",
+        "Workflow \"🔀 PR CI Checks\" failed in its newest run, on an older commit, so the checks of the newest one can be green: https://github.com/flisk-sh/flisk-cli/actions/runs/52322407602. How to repair it: docs/red-checks.md of flisk-sh/gel"
       ]
     },
     "flisk-sh/releases": {
@@ -511,7 +499,7 @@
     "flisk-sh/live-preview": {
       "since": "2026-12-29T17:33:14.671Z",
       "failing": [
-        "Workflow \"self-test\" failed in its newest run, on an older commit, so the checks of the newest one can be green: job first-run, step Run ./, https://github.com/flisk-sh/live-preview/actions/runs/52605354574"
+        "Workflow \"self-test\" failed in its newest run, on an older commit, so the checks of the newest one can be green: job first-run, step Run ./, https://github.com/flisk-sh/live-preview/actions/runs/52605354574. How to repair it: docs/red-checks.md of flisk-sh/gel"
       ]
     },
     "flisk-sh/maps": {
@@ -679,7 +667,7 @@
     "flisk-sh/ship": {
       "since": "2026-12-29T21:08:40.470Z",
       "failing": [
-        "Workflow \"npm_and_yarn in /.\" failed in its newest run, on an older commit, so the checks of the newest one can be green: job Dependabot, step Run Dependabot, https://github.com/flisk-sh/ship/actions/runs/51895002060"
+        "Workflow \"npm_and_yarn in /.\" failed in its newest run, on an older commit, so the checks of the newest one can be green: job Dependabot, step Run Dependabot, https://github.com/flisk-sh/ship/actions/runs/51895002060. How to repair it: docs/red-checks.md of flisk-sh/gel"
       ]
     },
     "flisk-sh/flisk-template-analog": {
