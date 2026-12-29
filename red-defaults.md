@@ -1,6 +1,6 @@
-# Red default branches (2026-12-29 07:37 UTC)
+# Red default branches (2026-12-29 08:24 UTC)
 
-68 fixed, 8 still red.
+67 fixed, 9 still red.
 
 ## Fixed
 
@@ -46,7 +46,6 @@
 | flisk-sh/grow | Trace group 4931206835756e21: grow /api error, 10 events, first 2026-12-17T22:32Z, last 2026-12-26T01:51Z, commit unknown. The error text is in flisk-sh/.github-private, branch trace-notes, trace-notes.json; do not copy it into a public place. | 2026-12-26 06:36 | 2026-12-26 19:24 | https://github.com/flisk-sh/grow/pull/288 |
 | flisk-sh/trends | gel / GEL guards | 2026-12-26 01:28 | 2026-12-26 18:23 | https://github.com/flisk-sh/trends/pull/8 |
 | flisk-sh/flisk-user-management | 🩺 Flisk doctor | 2026-12-26 13:29 | 2026-12-26 14:30 | https://github.com/flisk-sh/flisk-user-management/pull/60 |
-| flisk-sh/gardener | Check | 2026-12-25 23:34 | 2026-12-26 13:29 | https://github.com/flisk-sh/gardener/pull/89 |
 | flisk-sh/flisk-skills | validate | 2026-12-26 00:24 | 2026-12-26 01:28 | https://github.com/flisk-sh/flisk-skills/pull/88 |
 | flisk-sh/videos | deploy / Deploy, Test | 2026-12-25 21:30 | 2026-12-26 00:24 | https://github.com/flisk-sh/videos/pull/79 |
 | flisk-sh/flisk-export | publish | 2026-12-25 20:29 | 2026-12-26 00:24 | https://github.com/flisk-sh/flisk-export/pull/109 |
@@ -87,6 +86,7 @@
 | flisk-sh/learn | Trace group d08ec986b653b450: learn / unexpected, 1 events, first 2026-12-28T22:32Z, last 2026-12-28T22:32Z, commit 340cec8. The error text is in flisk-sh/.github-private, branch trace-notes, trace-notes.json; do not copy it into a public place. Our own code threw it. | 2026-12-29 01:28 |
 | flisk-sh/voto | No new migration waits for a person | 2026-12-29 01:28 |
 | flisk-sh/cogito | deploy / Deploy | 2026-12-29 02:53 |
+| flisk-sh/gardener | deploy / Deploy | 2026-12-29 08:24 |
 ## Kinds of mistakes
 
 What the merged fixes of the last 90 days say about themselves ([why](https://github.com/flisk-sh/gel/blob/main/docs/adr/0106-a-mistake-seen-twice-goes-on-the-fix-list.md)).
