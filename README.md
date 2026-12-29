@@ -131,7 +131,7 @@ The action and the reusable workflow take the same optional inputs, so you can s
 ## What it checks
 
 <!-- gel:guards -->
-**Core**: 20 guards with 95 checks
+**Core**: 20 guards with 96 checks
 
 | Guard | Finds |
 | --- | --- |
@@ -144,7 +144,7 @@ The action and the reusable workflow take the same optional inputs, so you can s
 | Migrations | `migrations-append-only` A migration already on main was edited, renamed or deleted |
 | API | `api-contract` An OpenAPI change that breaks an existing client<br>`api-spec` An API with no OpenAPI file, or one that leaves out what a program needs<br>`api-version` A new API whose addresses carry no version<br>`api-key` A key or password that travels in the address of an API<br>`api-errors` Errors that look different from call to call, or don't say when to come back<br>`api-shape` A new API that mixes two styles of names, or answers with a bare list<br>`api-sunset` A deprecated call of an API that does not say when it ends<br>`api-routes` An API description that no test compares with the routes |
 | Decisions | `adr-required` A sensitive path changed with no decision record |
-| Repo basics | `dead-links` Links to files that are not in the repo<br>`repo-health` No LICENSE, SECURITY, CONTRIBUTING or CODEOWNERS<br>`dependabot-config` An ecosystem in use that Dependabot does not cover<br>`package-metadata` A package.json without license, engines, description or repository<br>`env-example-parity` Code reads a variable the .env.example does not list<br>`security-txt-expiry` A security contact that is about to expire<br>`house-rules` A rule of your own house is not kept |
+| Repo basics | `dead-links` Links to files that are not in the repo<br>`repo-health` No LICENSE, SECURITY, CONTRIBUTING or CODEOWNERS<br>`dependabot-config` An ecosystem in use that Dependabot does not cover<br>`package-metadata` A package.json without license, engines, description or repository<br>`env-example-parity` Code reads a variable the .env.example does not list<br>`security-txt-expiry` A security contact that is about to expire<br>`house-rules` A rule of your own house is not kept<br>`mixed-words` One thing with two names, such as teamId and orgId |
 | Docker | `docker-hardening` Dockerfiles that run install scripts, copy everything or run as root<br>`docker-env-secret` Secrets set with ENV or ARG in a Dockerfile<br>`docker-pip-binary` pip install in a Dockerfile that can run setup scripts |
 | Code safety | `sonar-patterns` Bash tests and regexes that SonarCloud flags<br>`log-injection` Log calls that print unchecked outside input<br>`os-command-path` Commands that PATH picks, by bare name<br>`js-regex-backtracking` Slow backtracking regexes in JavaScript files<br>`html-sanitization` Tag filters and URL checks that are easy to get around<br>`hardcoded-ip` IP addresses written into the code<br>`cleartext-url` Unencrypted HTTP URLs in code and workflows<br>`insecure-random` Predictable random numbers where a secret may be needed<br>`public-tmp-dir` Fixed paths in the shared temp directory |
 | Code traps | `vite-client-types` Vite TypeScript apps with no vite/client types<br>`file-url-path` File paths that break in a folder with a space<br>`path-outside` Path checks that refuse names like ..assets<br>`unread-page` Check lists read only one page long |

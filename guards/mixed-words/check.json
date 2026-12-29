@@ -1,0 +1,48 @@
+{
+  "name": "mixed-words",
+  "set": "core",
+  "guard": "repo-basics",
+  "level": "report",
+  "what": "One thing with two names, such as teamId and orgId",
+  "rule": "the glossary says which word to use: `**Team**:` with `_Avoid_: organization, tenant` under it, in `GLOSSARY.md` or `docs/GLOSSARY.md`, and in the glossary all repositories share (`\"glossary\"`, an address on raw.githubusercontent.com, which wins). A finding is a name that is there twice, once with each word and in the same style: `teamId` and `orgId`, \"Create team\" and \"Create organization\". The avoided word alone is no finding, because GitHub has organizations too. An avoided word in backticks is found without a pair; one that ends in `_`, such as `org_`, only as the start of an id. Left alone: what `_Except_:` names, an avoided word with a note in brackets, tests, comments, migrations, decision records and lines with `NOSONAR`. A pull request is told only of names it adds; a whole repository is only ever warned, also under \"block\". No fixer: a rename can break a client ([ADR 0128](adr/0128-one-thing-has-one-word.md))",
+  "kinds": [
+    "glossary"
+  ],
+  "settings": [
+    "glossary"
+  ],
+  "because": {
+    "seen": [
+      "https://github.com/Infisical/infisical/commit/6689fd52ca321aedbedc63c6e011fa714aa7e43c",
+      "https://github.com/dubinc/dub/commit/16027d07a7a2c2eda66692184486d6ec2910231a"
+    ]
+  },
+  "replay": [
+    {
+      "fix": "https://github.com/Infisical/infisical/commit/6689fd52ca321aedbedc63c6e011fa714aa7e43c",
+      "before": "649028bbe83a1e877222621b168e7c1a178e344d",
+      "after": "6689fd52ca321aedbedc63c6e011fa714aa7e43c",
+      "files": [
+        "frontend/src/pages/infra-manager/InfraOverviewPage/InfraOverviewPage.tsx",
+        "frontend/src/pages/v4/data/infra-manager/contract.ts",
+        "frontend/src/pages/v4/data/infra-manager/demo.ts",
+        "frontend/src/pages/v4/data/infra-manager/live.ts"
+      ],
+      "ctx": {
+        "glossary": "**Project**:\n_Avoid_: workspace"
+      }
+    },
+    {
+      "fix": "https://github.com/dubinc/dub/commit/16027d07a7a2c2eda66692184486d6ec2910231a",
+      "before": "d5925f046cd848c167256ea47299fa0d0afd4964",
+      "after": "16027d07a7a2c2eda66692184486d6ec2910231a",
+      "files": [
+        "apps/web/app/app.dub.co/(dashboard)/[slug]/settings/page-client.tsx",
+        "apps/web/ui/projects/project-id.tsx"
+      ],
+      "ctx": {
+        "glossary": "**Workspace**:\n_Avoid_: project"
+      }
+    }
+  ]
+}

@@ -22,10 +22,12 @@ const get = async (path) => {
 // docs/gel.json plus the CI inputs; a bad input stops here, before the wait for the other checks
 let ignore = [];
 let queuedS; // the default
+let glossary; // the words all repositories of the house share (docs/adr/0128)
 let stages; // where the house publishes what each live site lacks (docs/adr/0114)
 try {
   const all = loadConfig("."), cfg = all.checks_green ?? {};
   stages = all.stages;
+  glossary = all.glossary;
   ignore = cfg.ignore ?? [];
   if (cfg.allow_pending === false) queuedS = Infinity; // a pending check blocks here, so wait for it as long as the job may
 } catch (e) {
@@ -47,4 +49,9 @@ if (String(stages).startsWith("https://raw.githubusercontent.com/")) try {
   const res = await fetch(stages, { signal: AbortSignal.timeout(8000) });
   if (res.ok) ctx.stages = sitesOf(await res.json(), process.env.GITHUB_REPOSITORY);
 } catch (e) { console.error(`gel-ctx: stages: ${String(e.message).replace(/[\r\n]+/g, " ")}`); }
+if (String(glossary).startsWith("https://raw.githubusercontent.com/")) try {
+  const res = await fetch(glossary, { signal: AbortSignal.timeout(8000) });
+  if (res.ok) ctx.glossary = (await res.text()).slice(0, 200_000);
+  else console.error(`gel-ctx: glossary: answered ${res.status}, so only the words of this repository are checked`);
+} catch (e) { console.error(`gel-ctx: glossary: ${String(e.message).replace(/[\r\n]+/g, " ")}`); }
 writeFileSync(out, JSON.stringify(ctx));

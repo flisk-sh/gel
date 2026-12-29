@@ -7,6 +7,7 @@ Checks that run on a repository's files and pull requests, and the fixes for wha
 **Guard**:
 One named check that passes or returns findings.
 _Avoid_: rule, linter (a "rule" here means a SonarCloud or CodeQL rule)
+_Except_: loadRules
 
 **Finding**:
 One problem a guard reports, at a file and line.
