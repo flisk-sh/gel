@@ -25,7 +25,7 @@ Ranker catalog.json
 ```
 
 - **One pull request per list, not per entry.** `gel/found` is rebuilt from the default branch on every run, like `gel/batch`, and holds what passed. It carries the new `docs/<list>/*.json` files and the rebuilt README, and says why each one passed.
-- **The merge job merges it.** `gel/found` joins `ORG_JOBS`: only GEL's accounts may have pushed, every check must pass, and a draft or the `hold` label keeps it open ([ADR 0006](0006-a-scheduled-job-merges-green-agent-pull-requests.md), [ADR 0014](0014-the-merge-job-also-merges-gels-own-org-pull-requests.md)). `gel/found-ask` does not join.
+- **The merge job merges it.** `gel/found` joins `ORG_JOBS`: only GEL's accounts may have pushed, every check must pass, and a draft or the `hold` label keeps it open ([ADR 0006](0006-a-job-merges-green-agent-pull-requests.md), [ADR 0014](0014-pin-bumps-merge-on-the-required-check-alone.md)). `gel/found-ask` does not join.
 - **A README is a stranger's text.** The model gets no tools and no secrets, and answers in a fixed shape. The job checks that shape: a short name, one sentence with no links, and `site` and `repo` taken from Ranker's catalog, never from the README. The list's own code runs without the model key.
 - **Saying no lasts.** Removing an entry, or closing the draft, puts the repository in the list's `docs/declined.json`. It is never proposed again.
 - **A failed judge adds nothing.** No key, an error or an answer in the wrong shape means the repository waits for the next run.
