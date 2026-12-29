@@ -5,7 +5,7 @@ import { spawnSync } from "node:child_process";
 import { join } from "node:path";
 import { tmpdir } from "node:os";
 import { fileURLToPath } from "node:url";
-import { aboutPlan, firstSentence, licencePlan, linkPlan, siteOf, topic, topicsFrom } from "../lib/open-source.mjs";
+import { aboutPlan, firstSentence, isLive, licencePlan, linkPlan, siteOf, topic, topicsFrom } from "../lib/open-source.mjs";
 
 const licence = readFileSync(new URL("../LICENSE", import.meta.url), "utf8");
 const real = JSON.parse(readFileSync(new URL("../house/flisk/topics.json", import.meta.url), "utf8"));
@@ -79,6 +79,15 @@ test("the site's link goes in both places, after a text that stays as it is", ()
   assert.deepEqual(linkPlan({ site, homepage: site, description: "Put https://x.flisk.si/ in front of any address." }), {});
   assert.deepEqual(linkPlan({ site, homepage: site, description: "a".repeat(345) }), {}, "GitHub takes 350 characters");
   assert.deepEqual(linkPlan({ site: null, homepage: "", description: "Shows x." }), {});
+});
+
+test("a bot check in front of a site we know is a site, and anywhere else it proves nothing", () => {
+  // dry run 52611309680 took 19 live sites for dead ones: Cloudflare gives GitHub's runners a bot check
+  const check = { status: 403, mitigated: true };
+  assert.equal(isLive("https://videos.flisk.si", check), true);
+  assert.equal(isLive("https://nobody-knows.flisk.si", check), false);
+  assert.equal(isLive("https://nobody-knows.flisk.si", { status: 200 }), true);
+  for (const status of [0, 404, 500, 522]) assert.equal(isLive("https://videos.flisk.si", { status }), false, String(status));
 });
 
 /** Runs the job against a gh that keeps a log, and returns that log and what the job printed. */

@@ -9,7 +9,7 @@
 //   the merge job lands it. Where nothing says it, the PR carries "hold": taking the label off is the owner's yes, and a PR
 //   that was closed is a no, so it is not opened again.
 import { readFileSync } from "node:fs";
-import { aboutPlan, licencePlan, linkPlan, siteOf } from "../lib/open-source.mjs";
+import { aboutPlan, isLive, licencePlan, linkPlan, siteOf } from "../lib/open-source.mjs";
 import { parseMax } from "../lib/bump-pin.mjs";
 import { orgGh, makeSettle, heldByHand } from "../lib/org-pr.mjs";
 import { HOLD_LABEL } from "../lib/merge-green.mjs";
@@ -25,10 +25,15 @@ const bodyFor = (files, ask) => `This public repository has no licence file, so 
 
 const tally = { about: 0, pr: 0, have: 0, no: 0, left: 0, done: 0, capped: 0, waiting: 0, fail: 0 };
 const settle = makeSettle({ gh, tally });
-const answers = async (url) => { try { return (await fetch(url, { signal: AbortSignal.timeout(20_000) })).ok; } catch { return false; } };
+const ask = async (url) => {
+  try { const r = await fetch(url, { signal: AbortSignal.timeout(20_000), headers: { "user-agent": "flisk-gel-open-source" } }); return { status: r.status, mitigated: r.headers.has("cf-mitigated") }; }
+  catch { return { status: 0 }; }
+};
 const list = (repo, dir, ref) => { try { return api(`repos/${repo}/contents/${dir}?ref=${ref}`).filter((f) => f.type !== "dir").map((f) => f.name); } catch (e) { if (notFound(e)) return []; throw e; } };
 
 const repos = JSON.parse(gh("repo", "list", org, "--limit", "400", "--no-archived", "--source", "--visibility", "public", "--json", "name,defaultBranchRef,description,homepageUrl,repositoryTopics,licenseInfo"))
+  // the list can name a repo twice when one changes while it is read
+  .filter((r, i, all) => all.findIndex((x) => x.name === r.name) === i)
   .filter((r) => r.defaultBranchRef?.name && (!only || only.includes(r.name)));
 let touched = 0;
 
@@ -51,8 +56,9 @@ for (const r of repos) {
     const site = siteOf({ name: r.name, homepage: r.homepageUrl, wrangler: r.homepageUrl ? null : file("wrangler.toml"), known });
     const links = linkPlan({ site, homepage: r.homepageUrl, description: about.description ?? r.description });
     if (Object.keys(links).length) {
-      if (await answers(site)) Object.assign(about, links);
-      else console.log(`note  ${repo} ${site} does not answer, so it is not linked`);
+      const answer = await ask(site);
+      if (isLive(site, answer)) Object.assign(about, links);
+      else console.log(`note  ${repo} ${site} answers ${answer.status || "nothing"}, so it is not linked`);
     }
     const words = [about.topics && `topics ${about.topics.join(", ")}`, about.description && `description ${JSON.stringify(about.description)}`, about.homepage && `website ${about.homepage}`].filter(Boolean).join("; ");
     if (words) {

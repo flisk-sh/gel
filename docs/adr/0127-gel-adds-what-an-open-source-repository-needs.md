@@ -18,7 +18,7 @@ shows on them, from the organisation's `.github` repository. The licences were a
   No model writes them.
 - **The link of a repository's own site** goes in two places: the Website field where that is empty, and after a description that has
   no such link. The text before it stays. The site is the one in the Website field, else the custom domain in the Wrangler config, and
-  it has to answer. `flisk.si` and `flisk.sh` are the Website of many templates and the site of none, so they are not added there.
+  it has to answer. A bot check counts as an answer for a host in `lib/fixer-sites.mjs`, the list of live sites. `flisk.si` and `flisk.sh` are the Website of many templates and the site of none, so they are not added there.
   `"site"` in `house/flisk/topics.json` names another site, or `null` to leave the links alone.
 - **A missing licence** is a pull request on `gel/licence` with the text of GEL's own LICENSE. Where `package.json` already names that
   licence, the merge job lands it. Where nothing names a licence, it carries `hold` and waits for the owner. A closed one is a no and
