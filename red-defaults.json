@@ -1,5 +1,5 @@
 {
-  "at": "2026-12-29T06:35:55.478Z",
+  "at": "2026-12-29T07:37:35.957Z",
   "red": [
     {
       "repo": "flisk-sh/flisk.si",
@@ -61,15 +61,6 @@
       "private": false,
       "failing": [
         "deploy / Deploy"
-      ]
-    },
-    {
-      "repo": "flisk-sh/flisk-cli",
-      "branch": "main",
-      "private": false,
-      "failing": [
-        "PR bot (cancelled)",
-        "Trace group 65a8198a2212ae4d: discord-bot /scheduled error, 1 events, first 2026-12-28T12:46Z, last 2026-12-28T12:46Z, commit unknown. The error text is in flisk-sh/.github-private, branch trace-notes, trace-notes.json; do not copy it into a public place."
       ]
     },
     {
@@ -424,7 +415,9 @@
       "failing": [
         "PR bot (cancelled)",
         "Trace group 65a8198a2212ae4d: discord-bot /scheduled error, 1 events, first 2026-12-28T12:46Z, last 2026-12-28T12:46Z, commit unknown. The error text is in flisk-sh/.github-private, branch trace-notes, trace-notes.json; do not copy it into a public place."
-      ]
+      ],
+      "fixedAt": "2026-12-29T07:37:35.957Z",
+      "pr": "https://github.com/flisk-sh/flisk-cli/pull/1505"
     },
     "flisk-sh/releases": {
       "since": "2026-12-25T00:17:00.304Z",
