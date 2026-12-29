@@ -1,5 +1,5 @@
 {
-  "at": "2026-12-29T01:28:04.183Z",
+  "at": "2026-12-29T02:53:19.144Z",
   "red": [
     {
       "repo": "flisk-sh/voto",
@@ -69,6 +69,7 @@
       "branch": "main",
       "private": false,
       "failing": [
+        "Dependabot",
         "selftest",
         "A test fails on another day: \"a test that depends on the day is found, and one with a day of its own is not\" passes today and fails with the clock 3 days ahead. Give the test a day of its own, or make its dates relative to now. If it watches something that runs out, such as security.txt, renew that and leave the test.",
         "Mistake seen again: unknown-address-without-page, fixed 2 times in 2 repositories (https://github.com/flisk-sh/partners/pull/85, https://github.com/flisk-sh/pin-check/pull/52). Read those fixes. Add a check that finds the code from before each of them and nothing after it, at the level report, or widen the check that should have found it. The pull request is a fix with the lines \"Mistake: unknown-address-without-page\" and \"Keeps: rule <the check>\"",
@@ -78,11 +79,11 @@
       ]
     },
     {
-      "repo": "flisk-sh/cilytics",
+      "repo": "flisk-sh/cogito",
       "branch": "main",
       "private": false,
       "failing": [
-        "health / Deploy health"
+        "deploy / Deploy"
       ]
     },
     {
@@ -298,6 +299,7 @@
     "flisk-sh/gel": {
       "since": "2026-12-22T13:41:34.751Z",
       "failing": [
+        "Dependabot",
         "selftest"
       ]
     },
@@ -318,12 +320,10 @@
       "pr": "https://github.com/flisk-sh/failedci2claude/pull/30"
     },
     "flisk-sh/cogito": {
-      "since": "2026-12-27T22:26:50.412Z",
+      "since": "2026-12-29T02:53:19.144Z",
       "failing": [
-        "Live site https://cogito.flisk.si/: the front page has no Flisk header: add the script https://flisk.si/assets/bar.js to it, or write gel:no-site-chrome and the reason in the page"
-      ],
-      "fixedAt": "2026-12-28T19:33:14.402Z",
-      "pr": "https://github.com/flisk-sh/cogito/pull/42"
+        "deploy / Deploy"
+      ]
     },
     "flisk-sh/connectors": {
       "since": "2026-12-26T01:28:40.291Z",
@@ -715,7 +715,9 @@
       "since": "2026-12-29T01:28:04.183Z",
       "failing": [
         "health / Deploy health"
-      ]
+      ],
+      "fixedAt": "2026-12-29T02:53:19.144Z",
+      "pr": "https://github.com/flisk-sh/cilytics/pull/110"
     },
     "flisk-sh/trends": {
       "since": "2026-12-26T01:28:40.291Z",
