@@ -6,7 +6,7 @@ export function run({ cfg, ctx }) {
   const findings = [];
   for (const { site, chase } of ctx?.stages ?? []) {
     // this change may be the one that names it
-    const left = chase.filter((c) => !(cfg?.finished && c.includes('"finished" in docs/gel.json')));
+    const left = chase.filter((c) => !["finished", "next"].some((k) => cfg?.[k] && c.includes(`"${k}" in docs/gel.json`)));
     if (left.length) findings.push({ file: "docs/gel.json", line: 0, message: `${site} chases its next stage. Still in the way: ${left.join("; ")}` });
   }
   return { pass: findings.length === 0, findings };
