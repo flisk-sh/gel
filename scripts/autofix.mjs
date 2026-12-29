@@ -28,8 +28,7 @@ import { redBecauseOfBase } from "../lib/inherited-red.mjs";
 import { readinessLines } from "../lib/pr-body.mjs";
 import { dockerLeaveOut } from "../lib/fix-codescan.mjs";
 import { keepProvenInstalls } from "../lib/docker-install.mjs";
-import { HOUSES } from "../lib/houses.mjs";
-import { parseGlossary, readShared } from "../lib/glossary.mjs";
+import { reposWithWords } from "../lib/fix-mixed-words.mjs";
 import { alertRepos } from "../lib/alert-repos.mjs";
 import { reposWithoutLogs } from "../lib/fix-worker-logs.mjs";
 import { FIXERS, FIXER_NAMES, ALERT_RULES, isFixer, mcpNotSelfMerging, waitsOn } from "../lib/fixers.mjs";
@@ -84,15 +83,6 @@ function workersWithoutLogs() {
   return reposWithoutLogs(hits, (repo, path) => sh("gh", ["api", "-H", "accept: application/vnd.github.raw+json", `repos/${repo}/contents/${path}`]), (m) => log(`::warning::${m}`));
 }
 
-// mixed-words: the repositories where code search finds a phrase the shared glossary lists under _Fix_. Cilytics reads no shared glossary.
-async function reposWithWords() {
-  const terms = parseGlossary(await readShared(HOUSES.flisk.glossary, (why) => log(`::warning::glossary: ${why}`)));
-  const { repos } = await (await fetch(DATA)).json();
-  const ours = new Set(repos.filter((r) => !r.archived && !r.fork && !SKIP.has(r.name)).map((r) => `${r.org}/${r.name}`));
-  const hits = terms.flatMap((t) => t.fix ?? []).flatMap((w) => JSON.parse(sh("gh", ["api", `search/code?q=${encodeURIComponent(`"${w}" org:flisk-sh`)}&per_page=100`])).items.map((i) => i.repository.full_name));
-  return [...new Set(hits)].filter((r) => ours.has(r));
-}
-
 // The fixers for code-scanning alerts (lib/fix-codescan.mjs), with what their PR says it does.
 const CODESCAN = {
   "dependabot-config": { title: () => "ci: let Dependabot follow every ecosystem this repo uses (GEL)", what: "Writes `.github/dependabot.yml`, or adds the entries it lacked, from the manifests and lockfiles in this repo (dependabot-config guard). Each new entry is monthly, opens one grouped pull request at a time and leaves major versions out, so it does not flood the repo; GEL's own pins stay with GEL. An entry a person wrote is never changed. Revert this commit to undo it." },
@@ -124,7 +114,11 @@ const readAlerts = () => sh("gh", ["api", "--paginate", "orgs/flisk-sh/code-scan
 async function candidates() {
   if (opt("repo")) return [opt("repo")];
   if (FIXER === "wrangler-observability") return workersWithoutLogs().filter((r) => !SKIP.has(r.split("/")[1]));
-  if (FIXER === "mixed-words") return reposWithWords();
+  if (FIXER === "mixed-words") {
+    const { repos } = await (await fetch(DATA)).json();
+    const search = (q) => JSON.parse(sh("gh", ["api", "--paginate", "--slurp", `search/code?q=${encodeURIComponent(q)}&per_page=100`])).flatMap((page) => page.items);
+    return reposWithWords({ repos, search, skip: SKIP, warn: (m) => log(`::warning::${m}`) });
+  }
   if (CODESCAN[FIXER]) {
     const d = await (await fetch(DATA)).json();
     const shown = d.repos.filter((r) => !r.archived && !r.fork && r.gel?.guards?.some((g) => g.guard === FIXER && g.findings > 0)).map((r) => `${d.org}/${r.name}`);
