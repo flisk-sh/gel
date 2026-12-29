@@ -25,3 +25,8 @@ Count how many who finished take the step. The bounce rate stays "one page view"
 - **Several suggestions.** More to choose from, and each gets fewer clicks. One product, one next thing.
 - **A check of the page for a button.** GEL cannot tell from outside what comes after finishing, because the result often appears only after somebody used the page.
 - **Block a pull request.** Most products do not name the step yet.
+
+## Consequences
+
+- Every live product that names `finished` hears on its next pull request that it names no `next`, until it does.
+- Flisk Analytics sees one more line under what a product still lacks.
