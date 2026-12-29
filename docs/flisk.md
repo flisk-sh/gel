@@ -34,6 +34,8 @@ A push to the default branch, the weekly run and a manual run have no diff to ju
 
 **Deploys prove new tokens**: the `Ensure deploy event` workflow runs daily. It makes every deploy workflow that reads `CLOUDFLARE_API_TOKEN` also run on `repository_dispatch` `deploy-token-rotated`, which flisk-sh/secrets sends after it stores a new token. One self-merging PR per repo on `gel/deploy-event`. Dry run: `node scripts/deploy-event.mjs [--only a,b]`.
 
+**Open source basics**: the `Open source basics` workflow runs daily over every public repo, with or without GEL ([ADR 0127](adr/0127-gel-adds-what-an-open-source-repository-needs.md)). It writes topics and a description where GitHub has none, from [`house/flisk/topics.json`](../house/flisk/topics.json) or the repo's own files, and puts the link of the repo's own site in the Website field and after the description. A missing licence is one PR per repo on `gel/licence`: it merges by itself where `package.json` already says MIT, and otherwise carries `hold` until the owner takes the label off. Dry run: `node scripts/open-source.mjs [--only a,b]`.
+
 **Reviewers on every PR**: the `Ensure reviewers CODEOWNERS` workflow runs daily. It makes `@flisk-sh/reviewers` a code owner in every public repo that runs GEL, so GitHub asks that team to review each new PR. It opens one PR per repo on `gel/codeowners`, with auto-merge on, and skips repos where the team has no write access. To run it by hand: `node scripts/codeowners.mjs [--only a,b] [--team @org/team] [--apply]`.
 
 ## Distribution (dry run)

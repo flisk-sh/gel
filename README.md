@@ -131,14 +131,14 @@ The action and the reusable workflow take the same optional inputs, so you can s
 ## What it checks
 
 <!-- gel:guards -->
-**Core**: 20 guards with 94 checks
+**Core**: 20 guards with 95 checks
 
 | Guard | Finds |
 | --- | --- |
 | Secrets | `secret-scan` AWS, GitHub, Anthropic, OpenAI, Stripe, Slack keys and private key blocks<br>`public-env-secrets` A secret-named variable the bundler ships to the browser |
 | Honest pull requests | `done-without-green` The PR says all checks pass while one is red<br>`said-untested` The pull request says itself that it was not tried<br>`stale-base` The branch predates a change to CI or scoring on main<br>`checks-green` Another check on the last commit is red or misconfigured |
 | Workflow safety | `pinned-actions` Another org's action used by tag instead of a commit SHA<br>`workflow-permissions` No token scope, write-all, or a fork's code under pull_request_target<br>`workflow-timeouts` Jobs with no timeout-minutes, so a hang runs six hours<br>`curl-https-only` curl calls that do not force HTTPS<br>`workflow-checkout-safety` Checkouts that keep credentials or fetch the PR head in a risky trigger<br>`workflow-job-permissions` Write scopes granted to the whole workflow<br>`workflow-pipe-to-shell` curl piped into a shell in a workflow |
-| Installs | `frozen-install` Installs that can drift from the lockfile<br>`stale-lockfile` A bun.lock behind its package.json<br>`install-ignore-scripts` Package installs in CI that still run lifecycle scripts<br>`workflow-global-install` Global installs in CI with scripts on or no fixed version<br>`redundant-npm-install` A release job that installs an npm its Node already ships<br>`shell-install-scripts` Shell scripts that install packages with lifecycle scripts on |
+| Installs | `frozen-install` Installs that can drift from the lockfile<br>`stale-lockfile` A bun.lock behind its package.json<br>`dependabot-lockfile` Dependabot told to use npm where the lockfile is Bun's<br>`install-ignore-scripts` Package installs in CI that still run lifecycle scripts<br>`workflow-global-install` Global installs in CI with scripts on or no fixed version<br>`redundant-npm-install` A release job that installs an npm its Node already ships<br>`shell-install-scripts` Shell scripts that install packages with lifecycle scripts on |
 | Leftovers | `conflict-markers` Git conflict markers left in a file<br>`bidi-chars` Hidden direction characters that make code read differently<br>`debug-statements` A debugger, dump or print left in shipped code |
 | Tests | `tests-with-change` Product code changed and no test did<br>`browser-tests-run` Browser tests that no pull request runs<br>`change-verified` The project's own install, build and test did not pass<br>`perf-budget` A named benchmark got worse than its budget<br>`risk-history` A touched file with a history of trouble<br>`repeat-fix` A repeat fix on a file that adds no new test |
 | Migrations | `migrations-append-only` A migration already on main was edited, renamed or deleted |

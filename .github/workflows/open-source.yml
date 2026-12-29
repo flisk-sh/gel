@@ -1,0 +1,50 @@
+# Daily: give every public flisk-sh repo what it needs to be found and used: a LICENSE, topics, a description, the site link (docs/adr/0127).
+# Topics, descriptions and links are written directly, only where they are missing. A licence is a PR on gel/licence; where nothing in the
+# repo says MIT yet it is labelled hold and waits for the owner. See scripts/open-source.mjs.
+# Writes with the flisk-gel App token: topics and descriptions need its Administration right, which the personal token lacks.
+# Kill switch: set the repository variable GEL_PAUSE to 1.
+name: Open source basics
+on:
+  schedule:
+    - cron: "53 6 * * *"
+  workflow_dispatch:
+    inputs:
+      only:
+        description: Repo names, comma separated (empty for every public repo)
+        default: ""
+      max:
+        description: Most repos to change in one run ("all" for no cap)
+        default: "25"
+      dry_run:
+        description: Report only, change nothing
+        type: boolean
+        default: false
+permissions:
+  contents: read
+concurrency:
+  group: open-source
+  cancel-in-progress: false
+jobs:
+  open-source:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - name: GEL token
+        id: token
+        uses: ./.github/actions/gel-token
+        with:
+          app-id: ${{ secrets.GEL_APP_ID }}
+          private-key: ${{ secrets.GEL_APP_PRIVATE_KEY }}
+          fallback: ${{ secrets.GEL_AUTOFIX_GITHUB_TOKEN }}
+      - name: Add what is missing
+        env:
+          GH_TOKEN: ${{ steps.token.outputs.token }}
+          GEL_BOT_LOGIN: ${{ steps.token.outputs.bot-login }}
+          GEL_PAUSE: ${{ vars.GEL_PAUSE }}
+          ONLY: ${{ inputs.only }}
+          MAX: ${{ inputs.max }}
+          APPLY: ${{ !inputs.dry_run && '--apply' || '' }}
+        run: node scripts/open-source.mjs ${ONLY:+--only "$ONLY"} ${MAX:+--max "$MAX"} $APPLY

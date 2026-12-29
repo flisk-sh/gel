@@ -65,6 +65,19 @@ gh workflow run "Ensure reviewers CODEOWNERS" -R flisk-sh/gel -f dry_run=true   
 gh workflow run "Ensure reviewers CODEOWNERS" -R flisk-sh/gel -f only=fleet     # some repos
 ```
 
+## Do not add a licence, topics or a description by hand
+
+The `Open source basics` workflow (`.github/workflows/open-source.yml`, `scripts/open-source.mjs`, rules in `lib/open-source.mjs`) runs daily over every public, non-archived flisk-sh repo that is no fork, with or without GEL ([ADR 0127](docs/adr/0127-gel-adds-what-an-open-source-repository-needs.md)).
+
+- Topics and a description are written only where GitHub has none, from `house/flisk/topics.json` first, then the repo's own files. To choose better ones, set them on GitHub or add the repo to that file.
+- The link of a repo's own site goes in the Website field and at the end of the description, where it is missing and the site answers. `"site"` in the same file names another address, or `null` for none.
+- A missing licence is one PR on `gel/licence`. Where `package.json` already says MIT the merge job lands it. Otherwise it carries `hold`: only the owner takes that label off, never an agent. A closed PR is a no and stays closed.
+- Do not copy CONTRIBUTING, SECURITY or a code of conduct into a repo. GitHub shows the ones in flisk-sh/.github.
+
+```bash
+gh workflow run "Open source basics" -R flisk-sh/gel -f dry_run=true   # report only
+```
+
 ## Do not add a deploy workflow by hand
 
 The `Ensure deploy workflow` workflow (`.github/workflows/deploy-workflow.yml`, `scripts/deploy-workflow.mjs`, rules in `lib/deploy-workflow.mjs`) runs daily. Every public Worker repository without a deploy gets a caller of flisk-sh/.github `deploy-worker.yml` in a self-merging PR, at most 5 a run; flisk-sh/secrets then supplies the token.
@@ -225,7 +238,7 @@ The same `Open issues` run (`scripts/open-prs.mjs`, `lib/open-prs.mjs`) also wri
 
 ## Do not check or repair red default branches by hand
 
-The `Red default branches` workflow (hourly; `scripts/red-defaults.mjs`, `lib/red-defaults.mjs`) lists every repository whose default branch GitHub shows red (failed, timed out or cancelled check runs, failed commit statuses) on the `red-defaults` branch, and the cloud task "Flisk: fix red default branches" (every 6 hours) opens the fixes. A cloud task that misses two runs in a row raises an issue here, "GEL loop stopped" (`lib/cloud-tasks.mjs`, [ADR 0069](docs/adr/0069-a-cloud-task-that-misses-two-runs-is-a-fault.md)). A repository whose checks are still running is not counted as fixed. A repository is left to an open pull request only when that one repairs its CI (a `claude/` branch titled `fix(ci)` or named `…-fix-main…`); an ordinary bug fix does not hold it back. `red-defaults.md` there also names what no code change can clear: jobs GitHub does not start because of billing, and SonarCloud on private repositories. The order changes with every run of the fixer (`inTurn`), so an entry it cannot fix does not starve the others: red checks first, then Trace groups. While there is a course report, one of the four places of a run is kept for it, and one for another Trace group while there is one; the red checks for which there is no place are under `waiting` until a later run. A kind of mistake that merged fixes name twice (`Mistake:` in the description, `lib/mistakes.mjs`, [ADR 0106](docs/adr/0106-a-mistake-seen-twice-goes-on-the-fix-list.md)) is on the list too, as `Mistake seen again:`, and takes its turn with what sites lack.
+The `Red default branches` workflow (hourly; `scripts/red-defaults.mjs`, `lib/red-defaults.mjs`) lists every repository whose default branch GitHub shows red (failed, timed out or cancelled check runs, failed commit statuses), or that has a workflow whose newest run failed on an older commit (`lib/red-workflows.mjs`, [ADR 0126](docs/adr/0126-gel-repairs-what-was-repaired-by-hand.md); how the fixer repairs each kind is in [docs/red-checks.md](docs/red-checks.md), which only a person merges a change to), on the `red-defaults` branch, and the cloud task "Flisk: fix red default branches" (every 6 hours) opens the fixes. A cloud task that misses two runs in a row raises an issue here, "GEL loop stopped" (`lib/cloud-tasks.mjs`, [ADR 0069](docs/adr/0069-a-cloud-task-that-misses-two-runs-is-a-fault.md)). A repository whose checks are still running is not counted as fixed. A repository is left to an open pull request only when that one repairs its CI (a `claude/` branch titled `fix(ci)` or named `…-fix-main…`); an ordinary bug fix does not hold it back. `red-defaults.md` there also names what no code change can clear: jobs GitHub does not start because of billing, and SonarCloud on private repositories. The order changes with every run of the fixer (`inTurn`), so an entry it cannot fix does not starve the others: red checks first, then Trace groups. While there is a course report, one of the four places of a run is kept for it, and one for another Trace group while there is one; the red checks for which there is no place are under `waiting` until a later run. A kind of mistake that merged fixes name twice (`Mistake:` in the description, `lib/mistakes.mjs`, [ADR 0106](docs/adr/0106-a-mistake-seen-twice-goes-on-the-fix-list.md)) is on the list too, as `Mistake seen again:`, and takes its turn with what sites lack.
 
 ## Do not write the principles block by hand
 
@@ -350,6 +363,7 @@ The `Many deletions watch` workflow (`.github/workflows/person-deletes-watch.yml
 These hold for every Flisk repository. This repository's own documents win where they differ.
 
 - Before you change what a person sees, or decide what to build: [product principles](https://github.com/flisk-sh/.github/blob/main/docs/PRODUCT.md) and [design principles](https://github.com/flisk-sh/.github/blob/main/docs/DESIGN.md).
+- Before you add or change what a person can do on a product: [a program can do it too](https://github.com/flisk-sh/.github/blob/main/docs/PRODUCT.md#a-program-can-use-it-too), with an API and its OpenAPI description, a part in the Flisk SDK and an MCP server, or a written reason why not.
 - Before you add or judge a security measure: the [threat model](https://github.com/flisk-sh/.github/blob/main/docs/SECURITY.md). It says what we accept, too.
 - Before you open a pull request: run `/code-review` on the change and check the result in the running product ([why](https://github.com/flisk-sh/.github/blob/main/docs/adr/0009-claude-reviews-and-the-merge-job-approves.md)).
 - A pull request that fixes a bug names the kind of mistake and what keeps it away, each on a line of its own in its description: `Mistake: list-read-one-page` and `Keeps: rule unread-page`. The second time a kind is seen, a test of one case is not enough ([why](https://github.com/flisk-sh/gel/blob/main/docs/adr/0105-a-fix-says-what-keeps-its-mistake-away.md)).

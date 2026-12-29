@@ -1,0 +1,28 @@
+{
+  "name": "dependabot-lockfile",
+  "set": "core",
+  "guard": "installs",
+  "what": "Dependabot told to use npm where the lockfile is Bun's",
+  "rule": "an `npm` entry of `.github/dependabot.yml` names a folder whose only lockfile is `bun.lock`. Dependabot's npm updater cannot write that file, so its runs fail, or it raises package.json alone and every frozen install stops. A folder that also has an npm, yarn or pnpm lockfile, one with no lockfile, and a folder with a `*` are left alone. The nightly autofix changes the one word to `bun` and keeps the rest of the entry; it leaves an entry that also reads folders without a bun.lock, or a folder that a `bun` entry reads already, for a person",
+  "level": "report",
+  "kinds": [
+    "any"
+  ],
+  "because": {
+    "seen": [
+      "https://github.com/flisk-sh/host/pull/221",
+      "https://github.com/flisk-sh/chat/pull/1258"
+    ]
+  },
+  "replay": [
+    {
+      "fix": "https://github.com/flisk-sh/fleet/pull/331",
+      "before": "e24980c57bb7054ab9a16dca0472562cc409270c",
+      "after": "0f09769a92fb31c7a2a1401ff198194404db6db4",
+      "files": [
+        ".github/dependabot.yml",
+        "bun.lock"
+      ]
+    }
+  ]
+}

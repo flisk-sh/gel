@@ -1,0 +1,9 @@
+[
+ {"name": "npm entry beside a bun.lock (fleet#331)", "label": "bad", "files": {"package.json": "{}", "bun.lock": "{}", ".github/dependabot.yml": "version: 2\nupdates:\n  - package-ecosystem: \"npm\"\n    directory: \"/\"\n"}},
+ {"name": "npm entry for a folder with a bun.lock", "label": "bad", "files": {"web/bun.lock": "{}", ".github/dependabot.yml": "version: 2\nupdates:\n  - package-ecosystem: bun\n    directory: /\n  - package-ecosystem: npm\n    directory: /web\n"}},
+ {"name": "one of several folders is Bun's", "label": "bad", "files": {"a/bun.lock": "{}", "b/package-lock.json": "{}", ".github/dependabot.yml": "version: 2\nupdates:\n  - package-ecosystem: npm\n    directories: [\"/a\", \"/b\"]\n"}},
+ {"name": "bun entry", "label": "good", "files": {"bun.lock": "{}", ".github/dependabot.yml": "version: 2\nupdates:\n  - package-ecosystem: bun\n    directory: /\n"}},
+ {"name": "npm lockfile beside the bun.lock", "label": "good", "files": {"bun.lock": "{}", "package-lock.json": "{}", ".github/dependabot.yml": "version: 2\nupdates:\n  - package-ecosystem: npm\n    directory: /\n"}},
+ {"name": "npm project", "label": "good", "files": {"package-lock.json": "{}", ".github/dependabot.yml": "version: 2\nupdates:\n  - package-ecosystem: npm\n    directory: /\n"}},
+ {"name": "no lockfile at all", "label": "good", "files": {"package.json": "{}", ".github/dependabot.yml": "version: 2\nupdates:\n  - package-ecosystem: npm\n    directory: /\n"}}
+]

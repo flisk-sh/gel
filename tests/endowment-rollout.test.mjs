@@ -41,7 +41,7 @@ const plan = (change, pilot = chat) => planPilot(pilot, world(change));
 const ready = () => ({ [CONFIG]: chatCfg, [GEL_CI]: gelYml });
 
 test("each pilot says what a visitor gets: a visit, a count, or both", () => {
-  assert.deepEqual(pilots.map((p) => [p.repo.split("/")[1], Boolean(p.endowment.url), p.endowment.unit]), [["chat", true, "saved chats"], ["grow", true, undefined], ["founder", true, undefined], ["pages", false, "pages by visitors"], ["link-preview", false, "MCP tool calls"], ["maps", false, "MCP tool calls"], ["search", false, "MCP tool calls"], ["fleet", false, "MCP tool calls"], ["analytics", false, "MCP tool calls"], ["jobs", false, "MCP tool calls"], ["citable", false, "MCP tool calls"], ["readme-score", false, "MCP tool calls"], ["run-my-agents", false, "MCP tool calls"], ["flisk-tools", false, "MCP tool calls"]]);
+  assert.deepEqual(pilots.map((p) => [p.repo.split("/")[1], Boolean(p.endowment.url), p.endowment.unit]), [["chat", true, "saved chats"], ["grow", true, undefined], ["founder", true, undefined], ["pages", false, "pages by visitors"], ["link-preview", false, "MCP tool calls"], ["maps", false, "MCP tool calls"], ["search", false, "MCP tool calls"], ["fleet", false, "MCP tool calls"], ["analytics", false, "MCP tool calls"], ["jobs", false, "MCP tool calls"], ["citable", false, "MCP tool calls"], ["readme-score", false, "MCP tool calls"], ["run-my-agents", false, "MCP tool calls"], ["awesome-claude-skills", false, "MCP tool calls"]]);
 });
 
 test("link-preview is counted through a public link, with no secret", () => {
