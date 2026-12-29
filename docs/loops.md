@@ -113,6 +113,8 @@ The config fixers (`lib/fix-config.mjs`, [ADR 0024](adr/0024-config-gaps-are-fix
 
 `stale-lockfile` (branch `gel/fix-stale-lockfile`, same matrix, auto-merged, not run on pull requests because Bun asks the registry) lets Bun write a `bun.lock` again that is behind its package.json. Nothing is installed and package.json is never changed. A lockfile is put back when Bun fails, when it would still differ, when its format version would change, or when a folder with its own lockfile uses packages of this repository ([ADR 0071](adr/0071-a-stale-lockfile-is-written-again-by-bun.md)).
 
+`dependabot-lockfile` (branch `gel/fix-dependabot-lockfile`, same matrix, auto-merged, not run on pull requests) turns an `npm` entry of `.github/dependabot.yml` into `bun` where the only lockfile is `bun.lock`. It is the one word that `dependabot-config` leaves alone. An entry that also reads other folders, or a folder that a `bun` entry reads already, is left for a person ([ADR 0126](adr/0126-gel-repairs-what-was-repaired-by-hand.md)).
+
 `security-txt-expiry` (branch `gel/fix-security-txt-expiry`, same matrix, **not** auto-merged, not run on pull requests) writes a new `Expires:` date, the first day of a month and less than a year ahead. A person merges it after a look at the contact ([ADR 0072](adr/0072-a-person-renews-the-security-contact.md)).
 
 **A new rule starts in two repositories.** Until a fixer's pull requests merged as GEL opened them in two repositories, `scripts/autofix.mjs` keeps at most two of them open ([ADR 0075](adr/0075-a-new-rule-is-tried-in-two-repositories-first.md)). The run's log says which fixer is on trial.
