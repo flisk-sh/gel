@@ -57,5 +57,21 @@
       "public/index.html": "<!doctype html><title>x</title><script src=\"https://flisk.si/assets/bar.js\" defer></script>",
       "public/new/index.html": "<!doctype html><title>x</title><p>x</p>"
     }
+  },
+  {
+    "name": "a page that only sends the visitor on (connectors#485)",
+    "label": "good",
+    "files": {
+      "public/a.js": "<script src=\"https://flisk.sh/a.js\"></script>",
+      "src/oauth.js": "const page = `<!doctype html><meta charset=\"utf-8\"><meta http-equiv=\"refresh\" content=\"0;url=${to}\"><title>Connecting</title><p><a href=\"${to}\">Continue</a></p>`;\n"
+    }
+  },
+  {
+    "name": "a page that loads itself again after a minute",
+    "label": "bad",
+    "files": {
+      "public/a.js": "<script src=\"https://flisk.sh/a.js\"></script>",
+      "public/status.html": "<!doctype html><meta http-equiv=\"refresh\" content=\"60\"><title>Status</title><p>All fine</p>"
+    }
   }
 ]

@@ -914,9 +914,9 @@
  },
  {
   "guard": "site-chrome",
-  "cases": 8,
-  "good": 5,
-  "bad": 3,
+  "cases": 10,
+  "good": 6,
+  "bad": 4,
   "recall": 1,
   "precision": 1,
   "falseBlocks": 0,
