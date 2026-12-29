@@ -28,6 +28,8 @@ import { redBecauseOfBase } from "../lib/inherited-red.mjs";
 import { readinessLines } from "../lib/pr-body.mjs";
 import { dockerLeaveOut } from "../lib/fix-codescan.mjs";
 import { keepProvenInstalls } from "../lib/docker-install.mjs";
+import { HOUSES } from "../lib/houses.mjs";
+import { parseGlossary, readShared } from "../lib/glossary.mjs";
 import { alertRepos } from "../lib/alert-repos.mjs";
 import { reposWithoutLogs } from "../lib/fix-worker-logs.mjs";
 import { FIXERS, FIXER_NAMES, ALERT_RULES, isFixer, mcpNotSelfMerging, waitsOn } from "../lib/fixers.mjs";
@@ -82,6 +84,15 @@ function workersWithoutLogs() {
   return reposWithoutLogs(hits, (repo, path) => sh("gh", ["api", "-H", "accept: application/vnd.github.raw+json", `repos/${repo}/contents/${path}`]), (m) => log(`::warning::${m}`));
 }
 
+// mixed-words: the repositories where code search finds a phrase the shared glossary lists under _Fix_. Cilytics reads no shared glossary.
+async function reposWithWords() {
+  const terms = parseGlossary(await readShared(HOUSES.flisk.glossary, (why) => log(`::warning::glossary: ${why}`)));
+  const { repos } = await (await fetch(DATA)).json();
+  const ours = new Set(repos.filter((r) => !r.archived && !r.fork && !SKIP.has(r.name)).map((r) => `${r.org}/${r.name}`));
+  const hits = terms.flatMap((t) => t.fix ?? []).flatMap((w) => JSON.parse(sh("gh", ["api", `search/code?q=${encodeURIComponent(`"${w}" org:flisk-sh`)}&per_page=100`])).items.map((i) => i.repository.full_name));
+  return [...new Set(hits)].filter((r) => ours.has(r));
+}
+
 // The fixers for code-scanning alerts (lib/fix-codescan.mjs), with what their PR says it does.
 const CODESCAN = {
   "dependabot-config": { title: () => "ci: let Dependabot follow every ecosystem this repo uses (GEL)", what: "Writes `.github/dependabot.yml`, or adds the entries it lacked, from the manifests and lockfiles in this repo (dependabot-config guard). Each new entry is monthly, opens one grouped pull request at a time and leaves major versions out, so it does not flood the repo; GEL's own pins stay with GEL. An entry a person wrote is never changed. Revert this commit to undo it." },
@@ -89,6 +100,7 @@ const CODESCAN = {
   "redundant-npm-install": { title: () => "ci: publish with the npm that Node ships (GEL)", what: "Drops the step that installed a second npm for trusted publishing. The Node this job sets up already ships npm 11.5.1 or newer, the first that can do it, and every npm command written in the job works the same in npm 11 and 12. Where a folder held only that pin, it goes too, with its Dependabot entry, and the alerts on what npm bundles (promzard, tar) close: no lockfile change could fix those. **What this does not do:** the npm inside Node bundles some of the same packages. This repo no longer pins a copy of its own, and Node's releases bring the fixes. No check on this pull request publishes, so watch the next release; revert this commit to undo it (ADR 0043)." },
   "file-url-path": { title: (r) => `fix(paths): read files from any folder in ${r.files.length} files (GEL)`, what: "`new URL(\"..\", import.meta.url).pathname` is not a file path: a space in the folder becomes `%20` and Windows gets `/C:/`, so the file is not found there. Each one the file-url-path guard reported is now `fileURLToPath(new URL(...))` from `node:url`, which gives the same path in every folder that worked before. A line whose code goes on to change the path is left for a person." },
   "path-outside": { title: (r) => `fix(paths): accept names that begin with two dots in ${r.files.length} files (GEL)`, what: "`relative(root, file).startsWith(\"..\")` is meant to ask whether a file lies outside a folder, but it also says yes to `..assets` inside it. Each check the path-outside guard reported now looks for `..` itself or `..` with a separator. Everything outside the folder is still refused, and an `isAbsolute` check beside it is untouched. A person merges this, because a path check lets more through than before." },
+  "mixed-words": { title: (r) => `fix(words): one word for one thing in ${r.files.length} file${r.files.length === 1 ? "" : "s"} (GEL)`, what: "The [shared glossary](https://github.com/flisk-sh/.github/blob/main/docs/GLOSSARY.md) names one word for each thing, and lists under `_Fix_` the phrases GEL changes itself, such as \"Log out\" to \"Sign out\". Only text a person reads was changed, with the tests and translation keys that hold the same text. Names in code, addresses, other languages and text the program compares with something are as they were." },
   "stale-lockfile": { title: (r) => `fix(deps): bring ${r.files.length} bun.lock file${r.files.length === 1 ? "" : "s"} up to date with package.json (GEL)`, what: "Each lockfile the stale-lockfile guard reported was written for other dependencies than its package.json asks for, so `bun install --frozen-lockfile` stops there or installs an older version. Bun wrote it again from package.json (`bun install --lockfile-only --ignore-scripts`): nothing was installed, no script ran and no package.json changed. **Check the versions that moved:** they are the ones package.json already asked for, but this project may not have run with them yet." },
   "dependabot-lockfile": { title: () => "ci: let Dependabot update bun.lock (GEL)", what: "Dependabot was told to use npm in a folder whose only lockfile is `bun.lock`. Its npm updater cannot write that file, so its runs fail or it raises package.json alone, and `bun install --frozen-lockfile` stops. Each entry the dependabot-lockfile guard reported now says `bun`. Its schedule, groups and ignores are the same." },
   "security-txt-expiry": { title: () => "fix(security): give security.txt a new expiry date (GEL)", what: "`security.txt` tells a researcher where to report a hole, and after its `Expires:` date they should not trust it (RFC 9116). The date was over or less than 180 days away. The new one is the first day of a month and less than a year ahead. Nothing else changed. **Before you merge:** check that the address behind `Contact:` still reaches somebody. The date promises that, so a person merges this." },
@@ -112,6 +124,7 @@ const readAlerts = () => sh("gh", ["api", "--paginate", "orgs/flisk-sh/code-scan
 async function candidates() {
   if (opt("repo")) return [opt("repo")];
   if (FIXER === "wrangler-observability") return workersWithoutLogs().filter((r) => !SKIP.has(r.split("/")[1]));
+  if (FIXER === "mixed-words") return reposWithWords();
   if (CODESCAN[FIXER]) {
     const d = await (await fetch(DATA)).json();
     const shown = d.repos.filter((r) => !r.archived && !r.fork && r.gel?.guards?.some((g) => g.guard === FIXER && g.findings > 0)).map((r) => `${d.org}/${r.name}`);

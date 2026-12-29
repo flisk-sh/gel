@@ -37,6 +37,7 @@ import { fixCheckout } from "../lib/fix-checkout.mjs";
 import { fixPermissions } from "../lib/fix-permissions.mjs";
 import { fixMcp } from "../lib/fix-mcp.mjs";
 import { fixCodeScan } from "../lib/fix-codescan.mjs";
+import { readShared } from "../lib/glossary.mjs";
 import { CONFIG_FIXERS } from "../lib/fix-config.mjs";
 import { repairLocks } from "../lib/docker-install.mjs";
 import { syncDriftedLocks, keepSynced } from "../lib/lock-sync.mjs";
@@ -74,13 +75,14 @@ function changedFiles(root, base) {
 }
 
 // every guard over the whole tree: { guard: { count, findings } } (the autofix's before/after score)
+let sharedWords = null; // the glossary all repositories share: `gel fix mixed-words` reads it once
 async function scanTree(root) {
   const cfg = loadConfig(root);
   const files = walk(root).filter((f) => !matchAny(cfg.ignore, f));
   const out = {};
   for (const name of GUARD_NAMES) {
     if (cfg.guards[name] === "off" && !(cmd === "fix" && args[1] === name && cfg.unchosen.includes(name))) continue;
-    const res = await (await loadGuard(name)).run({ root, files, ctx: {}, cfg, changes: null, readBase: null });
+    const res = await (await loadGuard(name)).run({ root, files, ctx: sharedWords ? { glossary: sharedWords } : {}, cfg, changes: null, readBase: null });
     out[name] = { count: res.findings.length, findings: res.findings };
   }
   return out;
@@ -179,11 +181,12 @@ async function fix() {
     process.env.GITHUB_REPOSITORY = repo;
   }
   if (what === "directory-policy" && args.includes("--regenerate")) syncGenerated(root);
+  if (what === "mixed-words") sharedWords = await readShared(loadConfig(root).glossary, (why) => console.error(`gel fix: glossary: ${why}`));
   const before = await scanTree(root);
   const CODESCAN = ["install-ignore-scripts", "workflow-global-install", "workflow-pipe-to-shell", "frozen-install", "docker-hardening", "html-sanitization", "curl-https-only", "shell-install-scripts", "vite-client-types", ...Object.keys(CONFIG_FIXERS)];
   const installFix = what === "frozen-install" || what === "install-ignore-scripts";
   const synced = installFix ? syncDriftedLocks(root, walk(root)) : [];
-  let res = Object.hasOwn(CONFIG_FIXERS, what) ? CONFIG_FIXERS[what](root, before[what]?.findings ?? [], walk(root)) : CODESCAN.includes(what) ? fixCodeScan(what, root, before[what]?.findings ?? [], walk(root)) : what === "privacy-page" ? fixPrivacyPage(root, before[what]?.findings ?? []) : what === "third-party-hosts" ? await fixThirdPartyHosts(root, before[what]?.findings ?? []) : what === "shared-files" ? fixSharedFiles(root, before[what]?.findings ?? []) : what === "directory-policy" ? fixDirectoryPolicy(root, before[what]?.findings ?? []) : what === "crawl-trap" ? fixCrawlTrap(root, before[what]?.findings ?? []) : what === "workflow-job-permissions" ? fixPermissions(root, before[what]?.findings ?? []) : what === "workflow-checkout-safety" ? fixCheckout(root, before[what]?.findings ?? []) : fixPinned(root, before[what]?.findings ?? [], lsRemoteResolver());
+  let res = Object.hasOwn(CONFIG_FIXERS, what) ? CONFIG_FIXERS[what](root, before[what]?.findings ?? [], walk(root), { glossary: sharedWords }) : CODESCAN.includes(what) ? fixCodeScan(what, root, before[what]?.findings ?? [], walk(root)) : what === "privacy-page" ? fixPrivacyPage(root, before[what]?.findings ?? []) : what === "third-party-hosts" ? await fixThirdPartyHosts(root, before[what]?.findings ?? []) : what === "shared-files" ? fixSharedFiles(root, before[what]?.findings ?? []) : what === "directory-policy" ? fixDirectoryPolicy(root, before[what]?.findings ?? []) : what === "crawl-trap" ? fixCrawlTrap(root, before[what]?.findings ?? []) : what === "workflow-job-permissions" ? fixPermissions(root, before[what]?.findings ?? []) : what === "workflow-checkout-safety" ? fixCheckout(root, before[what]?.findings ?? []) : fixPinned(root, before[what]?.findings ?? [], lsRemoteResolver());
   if (what === "directory-policy" && args.includes("--regenerate")) res = regenerate(root, res);
   if (what === "docker-hardening" && res.fixed) res.files = [...res.files, ...repairLocks(root, walk(root))];
   if (installFix) res.files = [...res.files, ...keepSynced(root, synced, res.fixed)];

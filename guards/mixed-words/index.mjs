@@ -3,9 +3,11 @@
 // One idea, one word. The glossary says which: `**Team**:` with `_Avoid_: organization, tenant` under it (lib/glossary.mjs). A plain search
 // for "organization" would flag GitHub's, and "company" is mostly just a company, so a word alone is never a finding. What is one: a name
 // that exists twice, once with each word. `teamId` beside `orgId`, "Create team" beside "Create organization", "Team page" beside "org page".
+// A phrase under `_Fix_:` needs no pair where a person reads it, and GEL changes it there itself (lib/visible-words.mjs, docs/adr/0129).
 // An avoided word in backticks is exact code and needs no such pair. One that ends in `_` is the start of an id: "org_1", `org_${id}`.
 import { isTestPath } from "../../lib/fs.mjs";
 import { isGlossary, joinGlossaries, parseGlossary } from "../../lib/glossary.mjs";
+import { visibleWords } from "../../lib/visible-words.mjs";
 
 export const name = "mixed-words";
 
@@ -54,7 +56,7 @@ const EMPTY = /^\w+(?: (?:<one>|<many>|of|is|has|to|in|by|for|the|a|an|my|on))+$
 const escaped = (s) => s.replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
 /** Pure: finds this very code. `org_` is only the start of an id: a column `org_id` is a name, and `org_slug` is mostly somebody else's API. */
 const exactly = (code) => new RegExp(code.endsWith("_") ? String.raw`(?<=["'\x60])${escaped(code)}(?=["'\x60\d]|\$\{)` : String.raw`(?<![\w$-])${escaped(code)}(?![\w$-])`);
-const readable = (f) => CODE.test(f) && !NOT_OURS.test(f) && !isTestPath(f);
+export const readable = (f) => CODE.test(f) && !NOT_OURS.test(f) && !isTestPath(f);
 
 /** Pure: every use of an avoided word, as [{ file, line, text, term, twin }]. `sources`: [{ file, text }]. */
 export function uses(terms, sources) {
@@ -89,6 +91,12 @@ export function uses(terms, sources) {
   return rules.flatMap((r) => r.found.filter((f) => f.rest === undefined || r.seen.has(f.rest)).map((f) => ({ file: f.file, line: f.line, text: f.text, term: r.term, twin: f.rest === undefined ? null : r.seen.get(f.rest) })));
 }
 
+/** Pure: the terms that hold in a repository, from the shared text and the file of its own. */
+export function termsOf(files, read, shared) {
+  const file = files.find(isGlossary);
+  return joinGlossaries(parseGlossary(shared), parseGlossary(file && read(file)));
+}
+
 const message = (u) => (u.twin
   ? `"${u.text}" and "${u.twin}" are two words for one thing: the glossary says ${u.term}`
   : `"${u.text}" is a word the glossary avoids: it says ${u.term}`);
@@ -98,11 +106,12 @@ const message = (u) => (u.twin
  * at any level: words from before the rule are renamed when somebody is there anyway, not because a build went red.
  */
 export function run({ files, read, ctx = {}, changes, readBase }) {
-  const file = files.find(isGlossary);
-  const terms = joinGlossaries(parseGlossary(ctx?.glossary), parseGlossary(file && read(file)));
+  const terms = termsOf(files, read, ctx?.glossary);
   if (!terms.length) return { pass: true, findings: [] };
   const sources = files.filter(readable).map((f) => ({ file: f, text: read(f) })).filter((s) => s.text != null);
-  let found = uses(terms, sources);
+  const seen = sources.flatMap((s) => visibleWords(s.file, s.text, terms).map((v) => ({ file: s.file, line: v.line, text: v.whole.trim().slice(0, 80), term: v.term, twin: null })));
+  const at = new Set(seen.map((u) => `${u.file}\0${u.line}\0${u.term}`));
+  let found = [...uses(terms, sources).filter((u) => !at.has(`${u.file}\0${u.line}\0${u.term}`)), ...seen];
   const compared = Boolean(changes && readBase);
   if (compared) {
     const from = new Map(changes.filter((c) => c.status !== "D").map((c) => [c.file, c.status === "A" ? null : c.from ?? c.file]));
