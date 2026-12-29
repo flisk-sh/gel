@@ -16,10 +16,12 @@ shows on them, from the organisation's `.github` repository. The licences were a
 - **Topics and description** are written through the API, only where GitHub has none. What a person wrote in
   `house/flisk/topics.json` comes first. Otherwise they come from the repository's own files: packages, `package.json`, README.
   No model writes them.
-- **The link of a repository's own site** goes in two places: the Website field where that is empty, and after a description that has
-  no such link. The text before it stays. The site is the one in the Website field, else the custom domain in the Wrangler config, and
-  it has to answer. A bot check counts as an answer for a host in `lib/fixer-sites.mjs`, the list of live sites. `flisk.si` and `flisk.sh` are the Website of many templates and the site of none, so they are not added there.
-  `"site"` in `house/flisk/topics.json` names another site, or `null` to leave the links alone.
+- **The link** goes in two places on every repository: the Website field where that is empty, and the end of the description. The text
+  before it stays, and one that ends with an address keeps that. The link is the Website field, else `"site"` in
+  `house/flisk/topics.json`, else the custom domain in the Wrangler config. A template or an example has `https://flisk.si`. A link that is new to the
+  Website field has to answer first. A bot check counts as an answer for a host in `lib/fixer-sites.mjs`, the list of live sites.
+  A Website that a person set stays. Only one that `"was"` in the house list names is replaced by `"site"`. (The first version left out templates, examples and descriptions
+  with a link in the middle. The owner asked for the link on all of them the same day.)
 - **A missing licence** is a pull request on `gel/licence` with the text of GEL's own LICENSE. Where `package.json` already names that
   licence, the merge job lands it. Where nothing names a licence, it carries `hold` and waits for the owner. A closed one is a no and
   is not opened again. A repository whose `package.json` names another licence is left to a person.

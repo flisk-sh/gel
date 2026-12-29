@@ -3,13 +3,13 @@
 // (docs/adr/0127): a LICENSE, topics, a description and the link to its site. Dry run unless --apply. --only a,b limits the repos, --max N (default
 // 25, "all" for no cap) the repos one run changes. The rules are lib/open-source.mjs.
 // - Topics and description are written straight away, and only where GitHub has none. That needs the App's Administration right.
-// - The link of a repo's own site goes in the Website field where that is empty, and after a description that has no link. Only a
-//   site that answers is linked.
+// - The repo's link goes in the Website field where that is empty, and at the end of a description that does not end with one. A
+//   Website that is there already is taken as it is; any other address has to answer first.
 // - A missing LICENSE is a PR on gel/licence with the text of GEL's own LICENSE. Where package.json already says that licence
 //   the merge job lands it. Where nothing says it, the PR carries "hold": taking the label off is the owner's yes, and a PR
 //   that was closed is a no, so it is not opened again.
 import { readFileSync } from "node:fs";
-import { aboutPlan, isLive, licencePlan, linkPlan, siteOf } from "../lib/open-source.mjs";
+import { aboutPlan, isLive, licencePlan, linkPlan, siteOf, tidy } from "../lib/open-source.mjs";
 import { parseMax } from "../lib/bump-pin.mjs";
 import { orgGh, makeSettle, heldByHand } from "../lib/org-pr.mjs";
 import { HOLD_LABEL } from "../lib/merge-green.mjs";
@@ -56,7 +56,7 @@ for (const r of repos) {
     const site = siteOf({ name: r.name, homepage: r.homepageUrl, wrangler: r.homepageUrl ? null : file("wrangler.toml"), known });
     const links = linkPlan({ site, homepage: r.homepageUrl, description: about.description ?? r.description });
     if (Object.keys(links).length) {
-      const answer = await ask(site);
+      const answer = links.homepage ? await ask(site) : { status: 200 };
       if (isLive(site, answer)) Object.assign(about, links);
       else console.log(`note  ${repo} ${site} answers ${answer.status || "nothing"}, so it is not linked`);
     }
@@ -69,6 +69,7 @@ for (const r of repos) {
       }
       console.log(`${apply ? "about" : "would"} ${repo} ${words}`); tally.about++;
     }
+    if (!site) console.log(`note  ${repo} has no site to link: add "site" to house/flisk/topics.json`);
     if (!topics.length && !about.topics) console.log(`note  ${repo} has no topics and its files name none: add it to house/flisk/topics.json`);
 
     const plan = r.licenseInfo ? { skip: "has a licence" } : licencePlan({ root, pkg, gelJson: read(repo, "docs/gel.json", base), licence });

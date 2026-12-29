@@ -60,23 +60,28 @@ test("the house list holds only topics and descriptions GitHub takes", () => {
   }
 });
 
-test("the repo's own site: the house list, then Website, then the Wrangler config", () => {
-  const k = { all: [], repos: { a: { site: null }, b: { site: "https://flisk.sh/mcp" } } };
+test("the address: the Website field, then the house list, then the Wrangler config", () => {
+  const k = { all: [], repos: { b: { site: "https://b.flisk.si" }, c: { site: "https://c.flisk.si", was: "https://tools.flisk.si" } } };
   const site = (o) => siteOf({ name: "x", homepage: "", known: k, ...o });
-  assert.equal(site({ name: "a", homepage: "https://a.flisk.si" }), null);
-  assert.equal(site({ name: "b" }), "https://flisk.sh/mcp");
   assert.equal(site({ homepage: "https://maps.flisk.si/" }), "https://maps.flisk.si");
+  assert.equal(site({ homepage: "https://flisk.sh/docs/examples/" }), "https://flisk.sh/docs/examples", "a template or an example has the page of Flisk");
+  assert.equal(site({ name: "b" }), "https://b.flisk.si");
+  // the owner set another Website on awesome-mcp-servers by hand on 2026-12-29, and the list would have put the old one back
+  assert.equal(site({ name: "b", homepage: "https://new.flisk.si" }), "https://new.flisk.si");
+  assert.equal(site({ name: "c", homepage: "https://tools.flisk.si/" }), "https://c.flisk.si");
   assert.equal(site({ wrangler: 'routes = [{ pattern = "videos.flisk.si", custom_domain = true }]\n' }), "https://videos.flisk.si");
   assert.equal(site({ wrangler: 'routes = [{ pattern = "portal-template.flisk.si", custom_domain = true }]\n' }), null, "no site answers there");
-  for (const homepage of ["https://flisk.si", "https://flisk.sh/docs/examples/", "https://github.com/flisk-sh/other", "not a link"]) assert.equal(site({ homepage }), null, homepage);
+  for (const homepage of ["https://github.com/flisk-sh/other", "not a link", ""]) assert.equal(site({ homepage }), null, homepage);
 });
 
-test("the site's link goes in both places, after a text that stays as it is", () => {
+test("the link goes in both places, at the end of a text that stays as it is", () => {
   const site = "https://x.flisk.si";
   assert.deepEqual(linkPlan({ site, homepage: "", description: "Shows x." }), { homepage: site, description: "Shows x. https://x.flisk.si" });
   assert.deepEqual(linkPlan({ site, homepage: site, description: "Live at x.flisk.si." }), { description: "Live at https://x.flisk.si" });
-  assert.deepEqual(linkPlan({ site, homepage: `${site}/`, description: "Shows x. https://x.flisk.si/" }), {});
-  assert.deepEqual(linkPlan({ site, homepage: site, description: "Put https://x.flisk.si/ in front of any address." }), {});
+  for (const end of ["https://x.flisk.si/", "https://x.flisk.si.", "https://old.flisk.sh", "(more)https://x.flisk.si"]) assert.deepEqual(linkPlan({ site, homepage: `${site}/`, description: `Shows x. ${end}` }), {}, end);
+  // three descriptions had the link in the middle, and the owner wants it at the end of every one
+  assert.deepEqual(linkPlan({ site, homepage: site, description: "Put https://x.flisk.si/ in front of any address." }), { description: "Put https://x.flisk.si/ in front of any address. https://x.flisk.si" });
+  assert.deepEqual(linkPlan({ site, homepage: "https://old.flisk.si", description: "Shows x. https://x.flisk.si" }), { homepage: site }, "the house list names a new address");
   assert.deepEqual(linkPlan({ site, homepage: site, description: "a".repeat(345) }), {}, "GitHub takes 350 characters");
   assert.deepEqual(linkPlan({ site: null, homepage: "", description: "Shows x." }), {});
 });
