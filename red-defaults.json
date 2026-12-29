@@ -1,22 +1,21 @@
 {
-  "at": "2026-12-29T20:24:20.358Z",
+  "at": "2026-12-29T21:08:40.470Z",
   "red": [
     {
-      "repo": "flisk-sh/code",
+      "repo": "flisk-sh/flisk-cli",
       "branch": "main",
       "private": false,
       "failing": [
-        "SonarCloud Code Analysis"
+        "Workflow \"npm_and_yarn in /examples/byo/nitro for node-forge\" failed in its newest run, on an older commit, so the checks of the newest one can be green: job Dependabot, step Run Dependabot, https://github.com/flisk-sh/flisk-cli/actions/runs/52366631630",
+        "Workflow \"🔀 PR CI Checks\" failed in its newest run, on an older commit, so the checks of the newest one can be green: https://github.com/flisk-sh/flisk-cli/actions/runs/52322407602"
       ]
     },
     {
-      "repo": "flisk-sh/flisk.si",
+      "repo": "flisk-sh/founder",
       "branch": "main",
       "private": false,
       "failing": [
-        "Live site https://updates.flisk.si/: for visitors, it lacks what our best sites have: a way back from a wrong address (https://updates.flisk.si/gel-no-such-page shows a bare message: answer 404 with a page that has the shared header and a link to the front page). Each repair brings its test",
-        "Live sites with the menu of assets/side.js, all 3 of them, side menu: \"API keys\" is lit, and another page is open (wide, empty and 1 more)",
-        "Live sites with the menu of assets/side.js, all 3 of them, side menu: there is no side menu (phone, empty)"
+        "Workflow \"npm_and_yarn in /web\" failed in its newest run, on an older commit, so the checks of the newest one can be green: job Dependabot, step Run Dependabot, https://github.com/flisk-sh/founder/actions/runs/51942614438"
       ]
     },
     {
@@ -39,14 +38,6 @@
   ],
   "waiting": [
     {
-      "repo": "flisk-sh/sdd",
-      "branch": "main",
-      "private": false,
-      "failing": [
-        "smoke-install (macos-latest) (cancelled)"
-      ]
-    },
-    {
       "repo": "flisk-sh/partners",
       "branch": "main",
       "private": false,
@@ -63,6 +54,80 @@
       "failing": [
         "deploy / Deploy",
         "test"
+      ]
+    },
+    {
+      "repo": "flisk-sh/ship",
+      "branch": "main",
+      "private": false,
+      "failing": [
+        "Workflow \"npm_and_yarn in /.\" failed in its newest run, on an older commit, so the checks of the newest one can be green: job Dependabot, step Run Dependabot, https://github.com/flisk-sh/ship/actions/runs/51895002060"
+      ]
+    },
+    {
+      "repo": "flisk-sh/code",
+      "branch": "main",
+      "private": false,
+      "failing": [
+        "SonarCloud Code Analysis"
+      ]
+    },
+    {
+      "repo": "flisk-sh/secrets",
+      "branch": "main",
+      "private": false,
+      "failing": [
+        "rotate"
+      ]
+    },
+    {
+      "repo": "flisk-sh/awesome-claude-apps",
+      "branch": "main",
+      "private": false,
+      "failing": [
+        "deploy / Deploy"
+      ]
+    },
+    {
+      "repo": "flisk-sh/awesome-claude-agents",
+      "branch": "main",
+      "private": false,
+      "failing": [
+        "deploy / Deploy"
+      ]
+    },
+    {
+      "repo": "flisk-sh/live-preview",
+      "branch": "main",
+      "private": false,
+      "failing": [
+        "Workflow \"self-test\" failed in its newest run, on an older commit, so the checks of the newest one can be green: job first-run, step Run ./, https://github.com/flisk-sh/live-preview/actions/runs/52605354574"
+      ]
+    },
+    {
+      "repo": "flisk-sh/flisk.si",
+      "branch": "main",
+      "private": false,
+      "failing": [
+        "Live site https://updates.flisk.si/: for visitors, it lacks what our best sites have: a way back from a wrong address (https://updates.flisk.si/gel-no-such-page shows a bare message: answer 404 with a page that has the shared header and a link to the front page). Each repair brings its test",
+        "Live sites with the menu of assets/side.js, all 3 of them, side menu: \"API keys\" is lit, and another page is open (wide, empty and 1 more)",
+        "Live sites with the menu of assets/side.js, all 3 of them, side menu: there is no side menu (phone, empty)"
+      ]
+    },
+    {
+      "repo": "flisk-sh/skill-news",
+      "branch": "main",
+      "private": false,
+      "failing": [
+        "deploy / Deploy"
+      ]
+    },
+    {
+      "repo": "flisk-sh/sdd",
+      "branch": "main",
+      "private": false,
+      "failing": [
+        "smoke-install (macos-latest) (cancelled)"
       ]
     },
     {
@@ -112,7 +177,7 @@
       "kind": "checked-from-another-machine-than-the-one-that-runs-it",
       "fixes": 1,
       "repos": [
-        "flisk-sh/flisk-tools"
+        "flisk-sh/awesome-claude-skills"
       ],
       "keeps": "test services/app/web/tests/trends.test.ts"
     },
@@ -168,7 +233,7 @@
       "kind": "partial-answer-treated-as-whole",
       "fixes": 1,
       "repos": [
-        "flisk-sh/ranker"
+        "flisk-sh/awesome-github-repos"
       ],
       "keeps": "test test/ci-view.test.js"
     },
@@ -176,7 +241,7 @@
       "kind": "path-named-twice",
       "fixes": 1,
       "repos": [
-        "flisk-sh/flisk-tools"
+        "flisk-sh/awesome-claude-skills"
       ],
       "keeps": "test services/app/web/tests/publish-form.test.ts"
     },
@@ -184,7 +249,7 @@
       "kind": "title-without-brand",
       "fixes": 1,
       "repos": [
-        "flisk-sh/ranker"
+        "flisk-sh/awesome-github-repos"
       ],
       "keeps": "test test/home-title.test.js"
     }
@@ -341,12 +406,10 @@
       "pr": "https://github.com/flisk-sh/fleet/pull/331"
     },
     "flisk-sh/secrets": {
-      "since": "2026-12-25T02:24:14.746Z",
+      "since": "2026-12-29T21:08:40.470Z",
       "failing": [
         "rotate"
-      ],
-      "fixedAt": "2026-12-25T09:34:49.838Z",
-      "pr": "https://github.com/flisk-sh/secrets/pull/149"
+      ]
     },
     "flisk-sh/chat": {
       "since": "2026-12-29T01:28:04.183Z",
@@ -368,12 +431,10 @@
       "pr": "https://github.com/flisk-sh/md2html/pull/39"
     },
     "flisk-sh/founder": {
-      "since": "2026-12-26T01:28:40.291Z",
+      "since": "2026-12-29T21:08:40.470Z",
       "failing": [
-        "Live site https://founder.flisk.si/: needs a new sitemap.xml, and GEL cannot place it by rule (the wrangler file at the root serves founder.flisk.si, app.flisk.si): serve /sitemap.xml with the pages that answer 200 and may be indexed, and name it in robots.txt"
-      ],
-      "fixedAt": "2026-12-26T19:24:49.041Z",
-      "pr": "https://github.com/flisk-sh/founder/pull/217"
+        "Workflow \"npm_and_yarn in /web\" failed in its newest run, on an older commit, so the checks of the newest one can be green: job Dependabot, step Run Dependabot, https://github.com/flisk-sh/founder/actions/runs/51942614438"
+      ]
     },
     "flisk-sh/studio": {
       "since": "2026-12-21T16:24:23.446Z",
@@ -401,12 +462,11 @@
       "pr": "https://github.com/flisk-sh/traces/pull/80"
     },
     "flisk-sh/flisk-cli": {
-      "since": "2026-12-29T14:02:42.944Z",
+      "since": "2026-12-29T21:08:40.470Z",
       "failing": [
-        "PR bot (cancelled)"
-      ],
-      "fixedAt": "2026-12-29T20:24:20.358Z",
-      "pr": "https://github.com/flisk-sh/flisk-cli/pull/1505"
+        "Workflow \"npm_and_yarn in /examples/byo/nitro for node-forge\" failed in its newest run, on an older commit, so the checks of the newest one can be green: job Dependabot, step Run Dependabot, https://github.com/flisk-sh/flisk-cli/actions/runs/52366631630",
+        "Workflow \"🔀 PR CI Checks\" failed in its newest run, on an older commit, so the checks of the newest one can be green: https://github.com/flisk-sh/flisk-cli/actions/runs/52322407602"
+      ]
     },
     "flisk-sh/releases": {
       "since": "2026-12-25T00:17:00.304Z",
@@ -451,7 +511,7 @@
     "flisk-sh/live-preview": {
       "since": "2026-12-29T17:33:14.671Z",
       "failing": [
-        "first-run"
+        "Workflow \"self-test\" failed in its newest run, on an older commit, so the checks of the newest one can be green: job first-run, step Run ./, https://github.com/flisk-sh/live-preview/actions/runs/52605354574"
       ]
     },
     "flisk-sh/maps": {
@@ -545,7 +605,9 @@
       "since": "2026-12-29T16:47:45.935Z",
       "failing": [
         "measure"
-      ]
+      ],
+      "fixedAt": "2026-12-29T21:08:40.470Z",
+      "pr": "https://github.com/flisk-sh/analytics/pull/325"
     },
     "flisk-sh/account": {
       "since": "2026-12-23T19:30:43.301Z",
@@ -587,12 +649,10 @@
       "pr": "https://github.com/flisk-sh/create-microservices/pull/49"
     },
     "flisk-sh/skill-news": {
-      "since": "2026-12-26T01:28:40.291Z",
+      "since": "2026-12-29T21:08:40.470Z",
       "failing": [
-        "Live site https://skills.flisk.si/: needs a new sitemap.xml, and GEL cannot place it by rule (no wrangler file at the root): serve /sitemap.xml with the pages that answer 200 and may be indexed, and name it in robots.txt"
-      ],
-      "fixedAt": "2026-12-26T20:27:40.446Z",
-      "pr": "https://github.com/flisk-sh/skill-news/pull/43"
+        "deploy / Deploy"
+      ]
     },
     "flisk-sh/flisk.si": {
       "since": "2026-12-28T06:25:09.060Z",
@@ -617,12 +677,10 @@
       ]
     },
     "flisk-sh/ship": {
-      "since": "2026-12-28T15:26:39.968Z",
+      "since": "2026-12-29T21:08:40.470Z",
       "failing": [
-        "canary"
-      ],
-      "fixedAt": "2026-12-28T21:36:54.834Z",
-      "pr": "https://github.com/flisk-sh/ship/pull/163"
+        "Workflow \"npm_and_yarn in /.\" failed in its newest run, on an older commit, so the checks of the newest one can be green: job Dependabot, step Run Dependabot, https://github.com/flisk-sh/ship/actions/runs/51895002060"
+      ]
     },
     "flisk-sh/flisk-template-analog": {
       "since": "2026-12-29T14:02:42.944Z",
@@ -800,6 +858,18 @@
       ],
       "fixedAt": "2026-12-29T20:24:20.358Z",
       "pr": "https://github.com/flisk-sh/awesome-flisk-framework/pull/75"
+    },
+    "flisk-sh/awesome-claude-apps": {
+      "since": "2026-12-29T21:08:40.470Z",
+      "failing": [
+        "deploy / Deploy"
+      ]
+    },
+    "flisk-sh/awesome-claude-agents": {
+      "since": "2026-12-29T21:08:40.470Z",
+      "failing": [
+        "deploy / Deploy"
+      ]
     }
   }
 }
