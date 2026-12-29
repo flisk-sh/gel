@@ -1,6 +1,54 @@
 {
-  "at": "2026-12-29T00:58:39.631Z",
+  "at": "2026-12-29T04:03:06.654Z",
   "repos": [
+    {
+      "repo": "flisk-sh/flisk-tools",
+      "branch": "main",
+      "prs": [
+        {
+          "number": 195,
+          "title": "Add Health Vietnam listing",
+          "kind": "contributor",
+          "author": "pluginmd",
+          "branch": "feat/add-health-vietnam",
+          "base": "main",
+          "draft": false,
+          "labels": [],
+          "created": "2026-12-28",
+          "ageDays": 0,
+          "ageHours": 12,
+          "state": "blocked",
+          "failing": [],
+          "files": 1,
+          "additions": 29,
+          "deletions": 0,
+          "maintainerCanModify": true,
+          "major": false,
+          "asked": null
+        },
+        {
+          "number": 198,
+          "title": "Add MartLLM (hosted MCP server for AI video, picture, music, speech and text models)",
+          "kind": "contributor",
+          "author": "al-global-tech",
+          "branch": "add-martllm",
+          "base": "main",
+          "draft": false,
+          "labels": [],
+          "created": "2026-12-29",
+          "ageDays": 0,
+          "ageHours": 2,
+          "state": "blocked",
+          "failing": [],
+          "files": 1,
+          "additions": 12,
+          "deletions": 0,
+          "maintainerCanModify": true,
+          "major": false,
+          "asked": null
+        }
+      ]
+    },
     {
       "repo": "flisk-sh/flisk-cli",
       "branch": "main",
@@ -24,7 +72,7 @@
           ],
           "created": "2026-12-28",
           "ageDays": 0,
-          "ageHours": 9,
+          "ageHours": 13,
           "state": "blocked",
           "failing": [],
           "files": 7,
@@ -54,8 +102,8 @@
           ],
           "created": "2026-12-28",
           "ageDays": 0,
-          "ageHours": 5,
-          "state": "unknown",
+          "ageHours": 8,
+          "state": "blocked",
           "failing": [],
           "files": 11,
           "additions": 310,
@@ -67,27 +115,90 @@
       ]
     },
     {
-      "repo": "flisk-sh/flisk-tools",
+      "repo": "flisk-sh/flisk-import",
       "branch": "main",
       "prs": [
         {
-          "number": 195,
-          "title": "Add Health Vietnam listing",
+          "number": 202,
+          "title": "fix(compose): keep required-variable host ports routed with custom error message",
           "kind": "contributor",
-          "author": "pluginmd",
-          "branch": "feat/add-health-vietnam",
+          "author": "helmipradita",
+          "branch": "fix/compose-required-port-vars",
           "base": "main",
           "draft": false,
           "labels": [],
-          "created": "2026-12-28",
+          "created": "2026-12-29",
           "ageDays": 0,
-          "ageHours": 8,
+          "ageHours": 1,
           "state": "blocked",
           "failing": [],
-          "files": 1,
-          "additions": 29,
-          "deletions": 0,
+          "files": 2,
+          "additions": 102,
+          "deletions": 11,
           "maintainerCanModify": true,
+          "major": false,
+          "asked": null
+        }
+      ]
+    },
+    {
+      "repo": "flisk-sh/flisk-template-analog",
+      "branch": "main",
+      "prs": [
+        {
+          "number": 54,
+          "title": "chore(deps-dev): bump typescript from 6.0.3 to 7.1.2",
+          "kind": "dependabot",
+          "author": "dependabot[bot]",
+          "branch": "dependabot/npm_and_yarn/typescript-7.1.2",
+          "base": "main",
+          "draft": false,
+          "labels": [
+            "javascript",
+            "dependencies"
+          ],
+          "created": "2026-12-29",
+          "ageDays": 0,
+          "ageHours": 2,
+          "state": "blocked",
+          "failing": [
+            "e2e / e2e (flisk up)",
+            "gel / GEL guards",
+            "verify"
+          ],
+          "files": 2,
+          "additions": 401,
+          "deletions": 8,
+          "maintainerCanModify": false,
+          "major": true,
+          "asked": null
+        }
+      ]
+    },
+    {
+      "repo": "flisk-sh/connectors",
+      "branch": "main",
+      "prs": [
+        {
+          "number": 485,
+          "title": "chore(gel): batched changes (pin v1.54.0 (+138606b), site-chrome, principles)",
+          "kind": "gel",
+          "author": "flisk-gel[bot]",
+          "branch": "gel/batch",
+          "base": "main",
+          "draft": false,
+          "labels": [],
+          "created": "2026-12-29",
+          "ageDays": 0,
+          "ageHours": 2,
+          "state": "unstable",
+          "failing": [
+            "test"
+          ],
+          "files": 4,
+          "additions": 30,
+          "deletions": 3,
+          "maintainerCanModify": false,
           "major": false,
           "asked": null
         }
@@ -108,13 +219,77 @@
           "labels": [],
           "created": "2026-12-28",
           "ageDays": 0,
-          "ageHours": 9,
+          "ageHours": 12,
           "state": "blocked",
           "failing": [],
           "files": 1,
           "additions": 65,
           "deletions": 0,
           "maintainerCanModify": true,
+          "major": false,
+          "asked": null
+        }
+      ]
+    },
+    {
+      "repo": "flisk-sh/portal-template",
+      "branch": "main",
+      "prs": [
+        {
+          "number": 52,
+          "title": "feat: the Flisk theme is every portal's default",
+          "kind": "own",
+          "author": "odykyi",
+          "branch": "claude/project-thread-mq342j",
+          "base": "main",
+          "draft": false,
+          "labels": [],
+          "created": "2026-12-29",
+          "ageDays": 0,
+          "ageHours": 3,
+          "state": "unstable",
+          "failing": [
+            "look (grow)",
+            "look (trends)",
+            "look (search)",
+            "look (ship)",
+            "look (platform)",
+            "look (business)"
+          ],
+          "files": 10,
+          "additions": 35,
+          "deletions": 26,
+          "maintainerCanModify": false,
+          "major": false,
+          "asked": null
+        }
+      ]
+    },
+    {
+      "repo": "flisk-sh/business",
+      "branch": "main",
+      "prs": [
+        {
+          "number": 42,
+          "title": "chore(gel): batched changes (pin v1.54.0 (+138606b), sitemap, principles, portal-kit)",
+          "kind": "gel",
+          "author": "flisk-gel[bot]",
+          "branch": "gel/batch",
+          "base": "main",
+          "draft": false,
+          "labels": [],
+          "created": "2026-12-29",
+          "ageDays": 0,
+          "ageHours": 2,
+          "state": "blocked",
+          "failing": [
+            "gel / GEL guards",
+            "build-test / Build and test"
+          ],
+          "files": 15,
+          "additions": 2689,
+          "deletions": 20,
+          "maintainerCanModify": false,
           "major": false,
           "asked": null
         }
@@ -135,7 +310,7 @@
           "labels": [],
           "created": "2026-12-29",
           "ageDays": 0,
-          "ageHours": 0,
+          "ageHours": 3,
           "state": "unstable",
           "failing": [],
           "files": 1,
