@@ -77,6 +77,17 @@
   "ok": true
  },
  {
+  "guard": "dependabot-lockfile",
+  "cases": 7,
+  "good": 4,
+  "bad": 3,
+  "recall": 1,
+  "precision": 1,
+  "falseBlocks": 0,
+  "wrong": [],
+  "ok": true
+ },
+ {
   "guard": "dead-links",
   "cases": 26,
   "good": 17,

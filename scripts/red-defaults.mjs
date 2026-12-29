@@ -8,6 +8,7 @@ import { GUARD_NAMES, WHOLE_TREE } from "../lib/guards.mjs";
 import { judgeLine, toJudge } from "../lib/to-judge.mjs";
 import { newest } from "../lib/merge-green.mjs";
 import { DAYS, fixesOf, kinds, kindsMarkdown, repeats } from "../lib/mistakes.mjs";
+import { redWorkflows } from "../lib/red-workflows.mjs";
 import { orgGh } from "../lib/org-pr.mjs";
 import { brokenSites } from "../lib/site-watch.mjs";
 import { tracedRepos } from "../lib/trace-watch.mjs";
@@ -62,7 +63,11 @@ for (const r of repos.filter((x) => !only || only.includes(x.name))) {
     const unpaid = sonarBlocked(runs, { isPrivate: r.private });
     if (unpaid.length) sonar.push({ repo: `${org}/${r.name}`, checks: unpaid });
     if (stuck.length || running(runs, statuses)) held.add(`${org}/${r.name}`);
-    const failing = [...redRuns(runs, { isPrivate: r.private, statuses }), ...(sites[`${org}/${r.name}`] ?? []), ...(menus[`${org}/${r.name}`] ?? []), ...(days[`${org}/${r.name}`] ?? []), ...(traced[`${org}/${r.name}`] ?? []), ...(again[`${org}/${r.name}`] ?? [])];
+    // a job that runs by the clock goes out of sight with the next commit (lib/red-workflows.mjs, ADR 0126). Unreadable: not known to be green.
+    let flows = [];
+    try { flows = redWorkflows(api, { repo: `${org}/${r.name}`, branch: r.branch, head: api(`repos/${org}/${r.name}/commits/${r.branch}`).sha }); }
+    catch (e) { held.add(`${org}/${r.name}`); console.error(`skip the workflows of ${r.name}: ${firstLine(e)}`); }
+    const failing = [...redRuns(runs, { isPrivate: r.private, statuses }), ...flows, ...(sites[`${org}/${r.name}`] ?? []), ...(menus[`${org}/${r.name}`] ?? []), ...(days[`${org}/${r.name}`] ?? []), ...(traced[`${org}/${r.name}`] ?? []), ...(again[`${org}/${r.name}`] ?? [])];
     if (!failing.length) continue;
     const open = api(`repos/${org}/${r.name}/pulls?state=open&per_page=100`).filter(isCiRepair);
     if (counted(failing).length) everRed.push({ repo: `${org}/${r.name}`, failing: counted(failing) });
