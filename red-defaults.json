@@ -1,6 +1,14 @@
 {
-  "at": "2026-12-29T16:47:45.935Z",
+  "at": "2026-12-29T17:33:14.671Z",
   "red": [
+    {
+      "repo": "flisk-sh/live-preview",
+      "branch": "main",
+      "private": false,
+      "failing": [
+        "first-run"
+      ]
+    },
     {
       "repo": "flisk-sh/flisk.si",
       "branch": "main",
@@ -12,22 +20,12 @@
       ]
     },
     {
-      "repo": "flisk-sh/gardener",
+      "repo": "flisk-sh/translate",
       "branch": "main",
       "private": false,
       "failing": [
-        "deploy / Deploy"
-      ]
-    },
-    {
-      "repo": "flisk-sh/chat",
-      "branch": "main",
-      "private": false,
-      "failing": [
-        "Trace group 3d2e68afbb775816: chat / unexpected, 6 events, first 2026-12-29T00:22Z, last 2026-12-29T00:23Z, commit e32b2f4. The error text is in flisk-sh/.github-private, branch trace-notes, trace-notes.json; do not copy it into a public place. Our own code threw it.",
-        "Trace group 211251aab1097000: chat /reviews unexpected, 4 events, first 2026-12-29T00:22Z, last 2026-12-29T00:22Z, commit e32b2f4. The error text is in flisk-sh/.github-private, branch trace-notes, trace-notes.json; do not copy it into a public place. Our own code threw it.",
-        "Trace group 876ad34940ed1d87: chat /api/run unexpected, 1 events, first 2026-12-29T00:14Z, last 2026-12-29T00:14Z, commit e32b2f4. The error text is in flisk-sh/.github-private, branch trace-notes, trace-notes.json; do not copy it into a public place.",
-        "Trace group 165f1c3eef676242: chat /api/run unexpected, 1 events, first 2026-12-29T00:12Z, last 2026-12-29T00:12Z, commit e32b2f4. The error text is in flisk-sh/.github-private, branch trace-notes, trace-notes.json; do not copy it into a public place."
+        "Trace group 1c7e8f7b7047adcb: translate /api/translate error, 32 events, first 2026-12-29T11:35Z, last 2026-12-29T11:35Z, commit unknown. The error text is in flisk-sh/.github-private, branch trace-notes, trace-notes.json; do not copy it into a public place.",
+        "Trace group 8175883da56fa43d: translate /api/translate error, 1 events, first 2026-12-29T11:35Z, last 2026-12-29T11:35Z, commit unknown. The error text is in flisk-sh/.github-private, branch trace-notes, trace-notes.json; do not copy it into a public place."
       ]
     },
     {
@@ -37,17 +35,17 @@
       "failing": [
         "Live site https://mcps.flisk.si/: for its next stage, it does not say when somebody is finished (\"finished\" in docs/gel.json). Name what a visitor came for as docs/adr/0110 of flisk-sh/gel says: a button or link that is there already, or a page where the thing itself happens. Only when there is none, give the button a data-flisk-event name. A test checks that the name is on the page"
       ]
-    },
-    {
-      "repo": "flisk-sh/learn",
-      "branch": "main",
-      "private": false,
-      "failing": [
-        "Trace group d08ec986b653b450: learn / unexpected, 1 events, first 2026-12-28T22:32Z, last 2026-12-28T22:32Z, commit 340cec8. The error text is in flisk-sh/.github-private, branch trace-notes, trace-notes.json; do not copy it into a public place. Our own code threw it."
-      ]
     }
   ],
   "waiting": [
+    {
+      "repo": "flisk-sh/gardener",
+      "branch": "main",
+      "private": false,
+      "failing": [
+        "deploy / Deploy"
+      ]
+    },
     {
       "repo": "flisk-sh/fleet",
       "branch": "main",
@@ -111,6 +109,14 @@
         "Live site https://partners.flisk.si/: needs a new sitemap.xml, and GEL cannot place it by rule (the wrangler file at the root serves partners.flisk.si, ads.flisk.si): serve /sitemap.xml with the pages that answer 200 and may be indexed, and name it in robots.txt",
         "Live site https://partners.flisk.si/ side menu: the words do not start in one line: 48 px, but 53 px at \"Search or jump to Ctrl K\" (wide, signed out and 3 more)",
         "Live site https://partners.flisk.si/ side menu: sticks out of the menu: \"sample\" (folded, twelve projects)"
+      ]
+    },
+    {
+      "repo": "flisk-sh/videos",
+      "branch": "main",
+      "private": false,
+      "failing": [
+        "Check"
       ]
     },
     {
@@ -387,13 +393,10 @@
       "pr": "https://github.com/flisk-sh/connectors/pull/448"
     },
     "flisk-sh/videos": {
-      "since": "2026-12-25T21:30:27.191Z",
+      "since": "2026-12-29T17:33:14.671Z",
       "failing": [
-        "deploy / Deploy",
-        "Test"
-      ],
-      "fixedAt": "2026-12-26T00:24:45.090Z",
-      "pr": "https://github.com/flisk-sh/videos/pull/79"
+        "Check"
+      ]
     },
     "flisk-sh/code": {
       "since": "2026-12-28T14:24:17.374Z",
@@ -422,7 +425,9 @@
         "Trace group 211251aab1097000: chat /reviews unexpected, 4 events, first 2026-12-29T00:22Z, last 2026-12-29T00:22Z, commit e32b2f4. The error text is in flisk-sh/.github-private, branch trace-notes, trace-notes.json; do not copy it into a public place. Our own code threw it.",
         "Trace group 876ad34940ed1d87: chat /api/run unexpected, 1 events, first 2026-12-29T00:14Z, last 2026-12-29T00:14Z, commit e32b2f4. The error text is in flisk-sh/.github-private, branch trace-notes, trace-notes.json; do not copy it into a public place.",
         "Trace group 165f1c3eef676242: chat /api/run unexpected, 1 events, first 2026-12-29T00:12Z, last 2026-12-29T00:12Z, commit e32b2f4. The error text is in flisk-sh/.github-private, branch trace-notes, trace-notes.json; do not copy it into a public place."
-      ]
+      ],
+      "fixedAt": "2026-12-29T17:33:14.671Z",
+      "pr": "https://github.com/flisk-sh/chat/pull/1256"
     },
     "flisk-sh/md2html": {
       "since": "2026-12-21T01:08:46.531Z",
@@ -512,12 +517,10 @@
       "pr": "https://github.com/flisk-sh/website/pull/424"
     },
     "flisk-sh/live-preview": {
-      "since": "2026-12-23T13:23:23.539Z",
+      "since": "2026-12-29T17:33:14.671Z",
       "failing": [
         "first-run"
-      ],
-      "fixedAt": "2026-12-23T23:29:31.972Z",
-      "pr": "https://github.com/flisk-sh/live-preview/pull/52"
+      ]
     },
     "flisk-sh/maps": {
       "since": "2026-12-26T19:24:49.041Z",
@@ -538,7 +541,9 @@
       "since": "2026-12-29T01:28:04.183Z",
       "failing": [
         "Trace group d08ec986b653b450: learn / unexpected, 1 events, first 2026-12-28T22:32Z, last 2026-12-28T22:32Z, commit 340cec8. The error text is in flisk-sh/.github-private, branch trace-notes, trace-notes.json; do not copy it into a public place. Our own code threw it."
-      ]
+      ],
+      "fixedAt": "2026-12-29T17:33:14.671Z",
+      "pr": "https://github.com/flisk-sh/learn/pull/249"
     },
     "flisk-sh/flisk-demo-animation": {
       "since": "2026-12-23T19:30:43.301Z",
@@ -675,12 +680,11 @@
       "pr": "https://github.com/flisk-sh/flisk-inference/pull/266"
     },
     "flisk-sh/translate": {
-      "since": "2026-12-24T19:24:09.746Z",
+      "since": "2026-12-29T17:33:14.671Z",
       "failing": [
-        "Trace group 372eff09504b392c: translate /api/translate error, 2 events, first 2026-12-26T18:47Z, last 2026-12-26T18:47Z, commit unknown. The error text is in flisk-sh/.github-private, branch trace-notes, trace-notes.json; do not copy it into a public place."
-      ],
-      "fixedAt": "2026-12-27T14:05:19.786Z",
-      "pr": "https://github.com/flisk-sh/translate/pull/62"
+        "Trace group 1c7e8f7b7047adcb: translate /api/translate error, 32 events, first 2026-12-29T11:35Z, last 2026-12-29T11:35Z, commit unknown. The error text is in flisk-sh/.github-private, branch trace-notes, trace-notes.json; do not copy it into a public place.",
+        "Trace group 8175883da56fa43d: translate /api/translate error, 1 events, first 2026-12-29T11:35Z, last 2026-12-29T11:35Z, commit unknown. The error text is in flisk-sh/.github-private, branch trace-notes, trace-notes.json; do not copy it into a public place."
+      ]
     },
     "flisk-sh/ship": {
       "since": "2026-12-28T15:26:39.968Z",
