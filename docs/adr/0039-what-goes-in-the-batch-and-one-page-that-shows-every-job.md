@@ -44,6 +44,7 @@ A change **gets a pull request of its own** when it can fail for a reason of tha
 | every guard fixer (`gel/fix-*`) | edits product code or settings; one that fails must not hold the others, and one revert undoes it |
 | `code-alerts` | written by GitHub's autofix, not by a rule |
 | `endowment`, `bench-move`, `flisk-files`, `promote-mcp-server`, `promote-guards` | few repositories, or once |
+| `open-source` | a missing licence, which can wait for the owner (added 2026-12-29, [ADR 0127](0127-gel-adds-what-an-open-source-repository-needs.md)) |
 
 A person merges `crawl-trap`, `promote-guards` and the drafts of `code-alerts`. GEL merges the rest.
 
