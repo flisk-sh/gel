@@ -11,7 +11,7 @@
 import { execFile } from "node:child_process";
 import { readFileSync, writeFileSync } from "node:fs";
 import { promisify } from "node:util";
-import { bestGaps, NOWHERE, PHONE, sideways } from "../lib/best-sites.mjs";
+import { bestGaps, NOWHERE, PHONE, sideways, waitsForClick } from "../lib/best-sites.mjs";
 import { openTab, withChrome } from "../lib/cdp.mjs";
 import { climb } from "../lib/stages.mjs";
 import { CILYTICS, siteHealth, oldAddress } from "../lib/site-health.mjs";
@@ -82,7 +82,7 @@ const visits = await withChrome(async (browser) => {
   const inner = fronts.filter((v) => v.state === "ok").flatMap((v) => (v.seen?.links ?? []).slice(0, links));
   await pool(fronts.filter((v) => judged(v) && shown(v)), 8, async (v) => {
     let tab;
-    try { tab = await openTab(browser, v.url, { ...PHONE, block: BLOCK }); phones.set(v.url, await tab.evaluate(sideways, PHONE.width)); }
+    try { tab = await openTab(browser, v.url, { ...PHONE, block: BLOCK }); phones.set(v.url, { phone: await tab.evaluate(sideways, PHONE.width), box: await tab.evaluate(waitsForClick) }); }
     catch (e) { console.error(`phone   ${v.url} not looked at: ${e.message.split("\n")[0]}`); } // not proof that the site is wrong
     finally { await tab?.close().catch(() => {}); }
   });
@@ -143,7 +143,7 @@ await pool(visits.filter((v) => judged(v) && shown(v)), 8, async (v) => {
   const { host } = new URL(v.url);
   const [home, nowhere] = await Promise.all([get(v.url), get(v.url + NOWHERE)]);
   if (COUNTED.test(home.text)) countedSites.add(host);
-  const gaps = bestGaps({ host, home, nowhere, phone: phones.get(v.url) });
+  const gaps = bestGaps({ host, home, nowhere, ...phones.get(v.url) });
   for (const g of gaps) console.error(`best    ${g.host}: ${g.text}`);
   v.problems.push(...gaps);
 });

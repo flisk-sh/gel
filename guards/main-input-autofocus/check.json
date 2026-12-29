@@ -1,0 +1,35 @@
+{
+  "name": "main-input-autofocus",
+  "set": "core",
+  "guard": "landing-page",
+  "level": "report",
+  "what": "A page opens without the cursor in its main box, so every visitor has to click first",
+  "rule": "a page has one box right under its `<h1>` (paste a link, search, ask) and the box has no `autofocus`. Read in HTML files and in the strings that JavaScript and TypeScript build pages from. The box is the first field after the title, with no `<h2>`, section, list, table or fieldset and at most 600 letters between them, because focus on a box further down makes the page jump. Left alone: a page that has `autofocus` or calls `.focus()` already, a box that is hidden, holds a value, is there only sometimes, or asks for an email or a password, and one with `data-autofocus=\"off\"`. React components are not read: the `Site watch` opens each live front page and puts a missing cursor on the fix list. `gel fix main-input-autofocus` and the nightly loop add the word",
+  "kinds": [
+    "site"
+  ],
+  "because": {
+    "seen": [
+      "https://github.com/flisk-sh/mail-score/pull/50",
+      "https://github.com/flisk-sh/websites/pull/25"
+    ]
+  },
+  "replay": [
+    {
+      "fix": "https://github.com/flisk-sh/mail-score/pull/50",
+      "before": "725cd5463bb04a8d4b5074f9150207597f02eef7",
+      "after": "520e93f9a36c995e62651ffa9988e3961383f223",
+      "files": [
+        "public/index.html"
+      ]
+    },
+    {
+      "fix": "https://github.com/flisk-sh/websites/pull/25",
+      "before": "dea0acba5b6e71f95892012a78cfa769a9ca06d4",
+      "after": "b7b311bddb114c2eb966c36b6f7247e3865f22f2",
+      "files": [
+        "scripts/build.ts"
+      ]
+    }
+  ]
+}
