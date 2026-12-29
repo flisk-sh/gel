@@ -1,4 +1,4 @@
-# Red default branches (2026-12-29 21:45 UTC)
+# Red default branches (2026-12-29 22:39 UTC)
 
 66 fixed, 13 still red.
 
@@ -6,6 +6,8 @@
 
 | Repository | Was failing | Red since | Fixed | Pull request |
 |---|---|---|---|---|
+| flisk-sh/awesome-claude-apps | deploy / Deploy | 2026-12-29 21:08 | 2026-12-29 22:39 | https://github.com/flisk-sh/awesome-claude-apps/pull/7 |
+| flisk-sh/awesome-claude-agents | deploy / Deploy | 2026-12-29 21:08 | 2026-12-29 22:39 | https://github.com/flisk-sh/awesome-claude-agents/pull/6 |
 | flisk-sh/connectors | deploy / Deploy, test | 2026-12-29 20:24 | 2026-12-29 21:45 | https://github.com/flisk-sh/connectors/pull/488 |
 | flisk-sh/secrets | rotate | 2026-12-29 21:08 | 2026-12-29 21:45 | https://github.com/flisk-sh/secrets/pull/174 |
 | flisk-sh/analytics | measure | 2026-12-29 16:47 | 2026-12-29 21:08 | https://github.com/flisk-sh/analytics/pull/325 |
@@ -38,7 +40,6 @@
 | flisk-sh/flisk-tools | Trace group bb879a21700515ac: tools /api/count error, 1 events, first 2026-12-26T18:47Z, last 2026-12-26T18:47Z, commit unknown. The error text is in flisk-sh/.github-private, branch trace-notes, trace-notes.json; do not copy it into a public place. | 2026-12-26 22:30 | 2026-12-27 13:26 | https://github.com/flisk-sh/flisk-tools/pull/184 |
 | flisk-sh/run-my-agents | Trace group ab3da1b920857685: run-my-agents /api/count error, 1 events, first 2026-12-26T18:47Z, last 2026-12-26T18:47Z, commit unknown. The error text is in flisk-sh/.github-private, branch trace-notes, trace-notes.json; do not copy it into a public place. | 2026-12-26 22:30 | 2026-12-27 13:26 | https://github.com/flisk-sh/run-my-agents/pull/555 |
 | flisk-sh/readme-score | Trace group 7f852b11c6bfea9d: readme-score /api/count error, 1 events, first 2026-12-26T18:47Z, last 2026-12-26T18:47Z, commit unknown. The error text is in flisk-sh/.github-private, branch trace-notes, trace-notes.json; do not copy it into a public place. | 2026-12-26 22:30 | 2026-12-27 13:26 | https://github.com/flisk-sh/readme-score/pull/186 |
-| flisk-sh/business | Trace group 3c3132636a1086b9: business /api/sites error, 9 events, first 2026-12-26T20:07Z, last 2026-12-26T23:50Z, commit 7b05c27. The error text is in flisk-sh/.github-private, branch trace-notes, trace-notes.json; do not copy it into a public place. | 2026-12-26 22:30 | 2026-12-27 13:26 | https://github.com/flisk-sh/business/pull/28 |
 | flisk-sh/citable | Trace group 04e5c5e4a4edf7f6: citable /mcp error, 16 events, first 2026-12-26T16:23Z, last 2026-12-26T21:46Z, commit unknown. The error text is in flisk-sh/.github-private, branch trace-notes, trace-notes.json; do not copy it into a public place. | 2026-12-26 19:24 | 2026-12-27 13:26 | https://github.com/flisk-sh/citable/pull/180 |
 | flisk-sh/link-preview | Trace group d4dd2b75a992e027: link-preview /api/count error, 1 events, first 2026-12-26T18:47Z, last 2026-12-26T18:47Z, commit unknown. The error text is in flisk-sh/.github-private, branch trace-notes, trace-notes.json; do not copy it into a public place. | 2026-12-26 22:30 | 2026-12-27 13:26 | https://github.com/flisk-sh/link-preview/pull/45 |
 | flisk-sh/flisk-ecommerce-example | CI passed, storefront-build (cancelled) | 2026-12-27 08:34 | 2026-12-27 09:24 | https://github.com/flisk-sh/flisk-ecommerce-example/pull/82 |
@@ -60,7 +61,6 @@
 | flisk-sh/control | Tests and app build (cancelled) | 2026-12-23 01:35 | 2026-12-23 22:24 | https://github.com/flisk-sh/control/pull/32 |
 | flisk-sh/account | test, deploy / Deploy | 2026-12-23 19:30 | 2026-12-23 22:24 | https://github.com/flisk-sh/account/pull/36 |
 | flisk-sh/flisk-labs | build | 2026-12-23 20:23 | 2026-12-23 22:24 | https://github.com/flisk-sh/flisk-labs/pull/112 |
-| flisk-sh/traces | gel / GEL guards | 2026-12-23 19:30 | 2026-12-23 21:23 | https://github.com/flisk-sh/traces/pull/80 |
 | flisk-sh/flisk-auth-queue-email-example | Dependabot | 2026-12-23 00:32 | 2026-12-23 20:23 | https://github.com/flisk-sh/flisk-auth-queue-email-example/pull/23 |
 | flisk-sh/portal-template | gel / GEL guards | 2026-12-22 13:41 | 2026-12-22 16:16 | https://github.com/flisk-sh/portal-template/pull/5 |
 | flisk-sh/console | deploy / Deploy | 2026-12-22 08:03 | 2026-12-22 11:23 | - |
@@ -81,15 +81,15 @@
 | flisk-sh/flisk.si | Live sites with the menu of assets/side.js, all 3 of them, side menu: "API keys" is lit, and another page is open (wide, empty and 1 more), Live sites with the menu of assets/side.js, all 3 of them, side menu: there is no side menu (phone, empty) | 2026-12-28 06:25 |
 | flisk-sh/code | SonarCloud Code Analysis | 2026-12-28 14:24 |
 | flisk-sh/partners | Live site https://partners.flisk.si/: needs a new sitemap.xml, and GEL cannot place it by rule (the wrangler file at the root serves partners.flisk.si, ads.flisk.si): serve /sitemap.xml with the pages that answer 200 and may be indexed, and name it in robots.txt, Live site https://partners.flisk.si/ side menu: the words do not start in one line: 48 px, but 53 px at "Search or jump to Ctrl K" (wide, signed out and 3 more), Live site https://partners.flisk.si/ side menu: sticks out of the menu: "sample" (folded, twelve projects) | 2026-12-28 19:33 |
-| flisk-sh/live-preview | Workflow "self-test" failed in its newest run, on an older commit, so the checks of the newest one can be green: job first-run, step Run ./, https://github.com/flisk-sh/live-preview/actions/runs/52605354574. How to repair it: docs/red-checks.md of flisk-sh/gel | 2026-12-29 17:33 |
+| flisk-sh/live-preview | Workflow "self-test" failed in its newest run, on an older commit, so the checks of the newest one can be green: job second-run, step Run ./, https://github.com/flisk-sh/live-preview/actions/runs/52615241190. How to repair it: docs/red-checks.md of flisk-sh/gel | 2026-12-29 17:33 |
 | flisk-sh/translate | Trace group 1c7e8f7b7047adcb: translate /api/translate error, 32 events, first 2026-12-29T11:35Z, last 2026-12-29T11:35Z, commit unknown. The error text is in flisk-sh/.github-private, branch trace-notes, trace-notes.json; do not copy it into a public place., Trace group 8175883da56fa43d: translate /api/translate error, 1 events, first 2026-12-29T11:35Z, last 2026-12-29T11:35Z, commit unknown. The error text is in flisk-sh/.github-private, branch trace-notes, trace-notes.json; do not copy it into a public place. | 2026-12-29 17:33 |
 | flisk-sh/sdd | smoke-install (macos-latest) (cancelled) | 2026-12-29 20:24 |
 | flisk-sh/founder | Workflow "npm_and_yarn in /web" failed in its newest run, on an older commit, so the checks of the newest one can be green: job Dependabot, step Run Dependabot, https://github.com/flisk-sh/founder/actions/runs/51942614438. How to repair it: docs/red-checks.md of flisk-sh/gel | 2026-12-29 21:08 |
 | flisk-sh/flisk-cli | Workflow "npm_and_yarn in /examples/byo/nitro for node-forge" failed in its newest run, on an older commit, so the checks of the newest one can be green: job Dependabot, step Run Dependabot, https://github.com/flisk-sh/flisk-cli/actions/runs/52366631630. How to repair it: docs/red-checks.md of flisk-sh/gel, Workflow "🔀 PR CI Checks" failed in its newest run, on an older commit, so the checks of the newest one can be green: https://github.com/flisk-sh/flisk-cli/actions/runs/52322407602. How to repair it: docs/red-checks.md of flisk-sh/gel | 2026-12-29 21:08 |
 | flisk-sh/skill-news | deploy / Deploy | 2026-12-29 21:08 |
 | flisk-sh/ship | Workflow "npm_and_yarn in /." failed in its newest run, on an older commit, so the checks of the newest one can be green: job Dependabot, step Run Dependabot, https://github.com/flisk-sh/ship/actions/runs/51895002060. How to repair it: docs/red-checks.md of flisk-sh/gel | 2026-12-29 21:08 |
-| flisk-sh/awesome-claude-apps | deploy / Deploy | 2026-12-29 21:08 |
-| flisk-sh/awesome-claude-agents | deploy / Deploy | 2026-12-29 21:08 |
+| flisk-sh/traces | gel / GEL guards | 2026-12-29 22:39 |
+| flisk-sh/business | build-test / Build and test, deploy / Deploy | 2026-12-29 22:39 |
 ## Kinds of mistakes
 
 What the merged fixes of the last 90 days say about themselves ([why](https://github.com/flisk-sh/gel/blob/main/docs/adr/0106-a-mistake-seen-twice-goes-on-the-fix-list.md)).
