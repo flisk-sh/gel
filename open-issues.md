@@ -1,4 +1,4 @@
-# Open issues (2026-12-29 19:05 UTC)
+# Open issues (2026-12-29 21:53 UTC)
 
 493 open issues in 99 repositories; 206 are in the queues below (at most 20 each).
 
@@ -71,13 +71,13 @@
 | flisk-sh/flisk-template-launch | 1 | 0 | 0 | 0 |
 | flisk-sh/pages | 1 | 0 | 0 | 0 |
 | flisk-sh/readme-score | 1 | 0 | 0 | 0 |
-| flisk-sh/flisk-tools | 1 | 0 | 0 | 0 |
+| flisk-sh/awesome-claude-skills | 1 | 0 | 0 | 0 |
 | flisk-sh/live-preview | 1 | 0 | 0 | 0 |
 | flisk-sh/flisk-template-portal | 1 | 0 | 0 | 0 |
 | flisk-sh/scoop-bucket | 1 | 0 | 0 | 0 |
 | flisk-sh/gardener | 1 | 0 | 0 | 0 |
 | flisk-sh/jobs | 1 | 0 | 0 | 0 |
-| flisk-sh/ranker | 1 | 0 | 0 | 0 |
+| flisk-sh/awesome-github-repos | 1 | 0 | 0 | 0 |
 | flisk-sh/cilytics | 1 | 0 | 0 | 0 |
 | flisk-sh/bot | 1 | 0 | 0 | 0 |
 | flisk-sh/cfworker2browser | 1 | 0 | 0 | 0 |
