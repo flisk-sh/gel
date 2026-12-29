@@ -1,11 +1,20 @@
-# Red default branches (2026-12-29 19:36 UTC)
+# Red default branches (2026-12-29 20:24 UTC)
 
-61 fixed, 16 still red.
+68 fixed, 9 still red.
 
 ## Fixed
 
 | Repository | Was failing | Red since | Fixed | Pull request |
 |---|---|---|---|---|
+| flisk-sh/cogito | deploy / Deploy | 2026-12-29 02:53 | 2026-12-29 20:24 | https://github.com/flisk-sh/cogito/pull/46 |
+| flisk-sh/videos | Check | 2026-12-29 17:33 | 2026-12-29 20:24 | https://github.com/flisk-sh/videos/pull/108 |
+| flisk-sh/fleet | Dependabot | 2026-12-29 14:02 | 2026-12-29 20:24 | https://github.com/flisk-sh/fleet/pull/331 |
+| flisk-sh/flisk-cli | PR bot (cancelled) | 2026-12-29 14:02 | 2026-12-29 20:24 | https://github.com/flisk-sh/flisk-cli/pull/1505 |
+| flisk-sh/flisk-template-analog | e2e / e2e (flisk up), verify | 2026-12-29 14:02 | 2026-12-29 20:24 | https://github.com/flisk-sh/flisk-template-analog/pull/57 |
+| flisk-sh/gardener | deploy / Deploy | 2026-12-29 08:24 | 2026-12-29 20:24 | https://github.com/flisk-sh/gardener/pull/98 |
+| flisk-sh/voto | No new migration waits for a person | 2026-12-29 01:28 | 2026-12-29 20:24 | https://github.com/flisk-sh/voto/pull/59 |
+| flisk-sh/cilytics | health / Deploy health | 2026-12-29 14:02 | 2026-12-29 20:24 | https://github.com/flisk-sh/cilytics/pull/113 |
+| flisk-sh/awesome-flisk-framework | check | 2026-12-29 16:47 | 2026-12-29 20:24 | https://github.com/flisk-sh/awesome-flisk-framework/pull/75 |
 | flisk-sh/chat | Trace group 3d2e68afbb775816: chat / unexpected, 6 events, first 2026-12-29T00:22Z, last 2026-12-29T00:23Z, commit e32b2f4. The error text is in flisk-sh/.github-private, branch trace-notes, trace-notes.json; do not copy it into a public place. Our own code threw it., Trace group 211251aab1097000: chat /reviews unexpected, 4 events, first 2026-12-29T00:22Z, last 2026-12-29T00:22Z, commit e32b2f4. The error text is in flisk-sh/.github-private, branch trace-notes, trace-notes.json; do not copy it into a public place. Our own code threw it., Trace group 876ad34940ed1d87: chat /api/run unexpected, 1 events, first 2026-12-29T00:14Z, last 2026-12-29T00:14Z, commit e32b2f4. The error text is in flisk-sh/.github-private, branch trace-notes, trace-notes.json; do not copy it into a public place., Trace group 165f1c3eef676242: chat /api/run unexpected, 1 events, first 2026-12-29T00:12Z, last 2026-12-29T00:12Z, commit e32b2f4. The error text is in flisk-sh/.github-private, branch trace-notes, trace-notes.json; do not copy it into a public place. | 2026-12-29 01:28 | 2026-12-29 17:33 | https://github.com/flisk-sh/chat/pull/1256 |
 | flisk-sh/learn | Trace group d08ec986b653b450: learn / unexpected, 1 events, first 2026-12-28T22:32Z, last 2026-12-28T22:32Z, commit 340cec8. The error text is in flisk-sh/.github-private, branch trace-notes, trace-notes.json; do not copy it into a public place. Our own code threw it. | 2026-12-29 01:28 | 2026-12-29 17:33 | https://github.com/flisk-sh/learn/pull/249 |
 | flisk-sh/platform | fresh | 2026-12-29 14:02 | 2026-12-29 16:47 | https://github.com/flisk-sh/platform/pull/130 |
@@ -36,9 +45,7 @@
 | flisk-sh/flisk-saas-starter | 🚀 Flisk end-to-end smoke test (pinned) | 2026-12-26 14:30 | 2026-12-27 03:26 | https://github.com/flisk-sh/flisk-saas-starter/pull/137 |
 | flisk-sh/vercel-store | codeql / Analyze (javascript-typescript) (cancelled) | 2026-12-26 23:32 | 2026-12-27 03:26 | https://github.com/flisk-sh/vercel-store/pull/40 |
 | flisk-sh/badges | build | 2026-12-26 22:30 | 2026-12-27 02:27 | https://github.com/flisk-sh/badges/pull/62 |
-| flisk-sh/sdd | smoke-install (macos-latest) (cancelled) | 2026-12-26 13:29 | 2026-12-26 20:27 | https://github.com/flisk-sh/sdd/pull/14 |
 | flisk-sh/skill-news | Live site https://skills.flisk.si/: needs a new sitemap.xml, and GEL cannot place it by rule (no wrangler file at the root): serve /sitemap.xml with the pages that answer 200 and may be indexed, and name it in robots.txt | 2026-12-26 01:28 | 2026-12-26 20:27 | https://github.com/flisk-sh/skill-news/pull/43 |
-| flisk-sh/connectors | Live site https://connectors.flisk.si/: needs a new sitemap.xml, and GEL cannot place it by rule (no wrangler file at the root): serve /sitemap.xml with the pages that answer 200 and may be indexed, and name it in robots.txt | 2026-12-26 01:28 | 2026-12-26 19:24 | https://github.com/flisk-sh/connectors/pull/448 |
 | flisk-sh/founder | Live site https://founder.flisk.si/: needs a new sitemap.xml, and GEL cannot place it by rule (the wrangler file at the root serves founder.flisk.si, app.flisk.si): serve /sitemap.xml with the pages that answer 200 and may be indexed, and name it in robots.txt | 2026-12-26 01:28 | 2026-12-26 19:24 | https://github.com/flisk-sh/founder/pull/217 |
 | flisk-sh/grow | Trace group 4931206835756e21: grow /api error, 10 events, first 2026-12-17T22:32Z, last 2026-12-26T01:51Z, commit unknown. The error text is in flisk-sh/.github-private, branch trace-notes, trace-notes.json; do not copy it into a public place. | 2026-12-26 06:36 | 2026-12-26 19:24 | https://github.com/flisk-sh/grow/pull/288 |
 | flisk-sh/trends | gel / GEL guards | 2026-12-26 01:28 | 2026-12-26 18:23 | https://github.com/flisk-sh/trends/pull/8 |
@@ -76,18 +83,11 @@
 | flisk-sh/flisk.si | Live sites with the menu of assets/side.js, all 3 of them, side menu: "API keys" is lit, and another page is open (wide, empty and 1 more), Live sites with the menu of assets/side.js, all 3 of them, side menu: there is no side menu (phone, empty) | 2026-12-28 06:25 |
 | flisk-sh/code | SonarCloud Code Analysis | 2026-12-28 14:24 |
 | flisk-sh/partners | Live site https://partners.flisk.si/: needs a new sitemap.xml, and GEL cannot place it by rule (the wrangler file at the root serves partners.flisk.si, ads.flisk.si): serve /sitemap.xml with the pages that answer 200 and may be indexed, and name it in robots.txt, Live site https://partners.flisk.si/ side menu: the words do not start in one line: 48 px, but 53 px at "Search or jump to Ctrl K" (wide, signed out and 3 more), Live site https://partners.flisk.si/ side menu: sticks out of the menu: "sample" (folded, twelve projects) | 2026-12-28 19:33 |
-| flisk-sh/voto | No new migration waits for a person | 2026-12-29 01:28 |
-| flisk-sh/cogito | deploy / Deploy | 2026-12-29 02:53 |
-| flisk-sh/gardener | deploy / Deploy | 2026-12-29 08:24 |
-| flisk-sh/fleet | Dependabot | 2026-12-29 14:02 |
-| flisk-sh/flisk-cli | PR bot (cancelled) | 2026-12-29 14:02 |
-| flisk-sh/flisk-template-analog | e2e / e2e (flisk up), verify | 2026-12-29 14:02 |
-| flisk-sh/cilytics | health / Deploy health | 2026-12-29 14:02 |
 | flisk-sh/analytics | measure | 2026-12-29 16:47 |
-| flisk-sh/awesome-flisk-framework | check | 2026-12-29 16:47 |
-| flisk-sh/videos | Check | 2026-12-29 17:33 |
 | flisk-sh/live-preview | first-run | 2026-12-29 17:33 |
 | flisk-sh/translate | Trace group 1c7e8f7b7047adcb: translate /api/translate error, 32 events, first 2026-12-29T11:35Z, last 2026-12-29T11:35Z, commit unknown. The error text is in flisk-sh/.github-private, branch trace-notes, trace-notes.json; do not copy it into a public place., Trace group 8175883da56fa43d: translate /api/translate error, 1 events, first 2026-12-29T11:35Z, last 2026-12-29T11:35Z, commit unknown. The error text is in flisk-sh/.github-private, branch trace-notes, trace-notes.json; do not copy it into a public place. | 2026-12-29 17:33 |
+| flisk-sh/connectors | deploy / Deploy, test | 2026-12-29 20:24 |
+| flisk-sh/sdd | smoke-install (macos-latest) (cancelled) | 2026-12-29 20:24 |
 ## Kinds of mistakes
 
 What the merged fixes of the last 90 days say about themselves ([why](https://github.com/flisk-sh/gel/blob/main/docs/adr/0106-a-mistake-seen-twice-goes-on-the-fix-list.md)).
