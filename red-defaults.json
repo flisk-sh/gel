@@ -1,22 +1,20 @@
 {
-  "at": "2026-12-29T17:33:14.671Z",
+  "at": "2026-12-29T18:34:52.422Z",
   "red": [
     {
-      "repo": "flisk-sh/live-preview",
+      "repo": "flisk-sh/gardener",
       "branch": "main",
       "private": false,
       "failing": [
-        "first-run"
+        "deploy / Deploy"
       ]
     },
     {
-      "repo": "flisk-sh/flisk.si",
+      "repo": "flisk-sh/fleet",
       "branch": "main",
       "private": false,
       "failing": [
-        "Live site https://updates.flisk.si/: for visitors, it lacks what our best sites have: a way back from a wrong address (https://updates.flisk.si/gel-no-such-page shows a bare message: answer 404 with a page that has the shared header and a link to the front page). Each repair brings its test",
-        "Live sites with the menu of assets/side.js, all 3 of them, side menu: \"API keys\" is lit, and another page is open (wide, empty and 1 more)",
-        "Live sites with the menu of assets/side.js, all 3 of them, side menu: there is no side menu (phone, empty)"
+        "Dependabot"
       ]
     },
     {
@@ -38,22 +36,6 @@
     }
   ],
   "waiting": [
-    {
-      "repo": "flisk-sh/gardener",
-      "branch": "main",
-      "private": false,
-      "failing": [
-        "deploy / Deploy"
-      ]
-    },
-    {
-      "repo": "flisk-sh/fleet",
-      "branch": "main",
-      "private": false,
-      "failing": [
-        "Dependabot"
-      ]
-    },
     {
       "repo": "flisk-sh/analytics",
       "branch": "main",
@@ -150,6 +132,24 @@
       "failing": [
         "e2e / e2e (flisk up)",
         "verify"
+      ]
+    },
+    {
+      "repo": "flisk-sh/live-preview",
+      "branch": "main",
+      "private": false,
+      "failing": [
+        "first-run"
+      ]
+    },
+    {
+      "repo": "flisk-sh/flisk.si",
+      "branch": "main",
+      "private": false,
+      "failing": [
+        "Live site https://updates.flisk.si/: for visitors, it lacks what our best sites have: a way back from a wrong address (https://updates.flisk.si/gel-no-such-page shows a bare message: answer 404 with a page that has the shared header and a link to the front page). Each repair brings its test",
+        "Live sites with the menu of assets/side.js, all 3 of them, side menu: \"API keys\" is lit, and another page is open (wide, empty and 1 more)",
+        "Live sites with the menu of assets/side.js, all 3 of them, side menu: there is no side menu (phone, empty)"
       ]
     }
   ],
