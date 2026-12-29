@@ -1,6 +1,6 @@
 # What GEL is doing
 
-Written 2026-12-29 08:33 UTC from GitHub, by `scripts/status.mjs`. Pull requests are the open ones, and those opened in the last 7 days.
+Written 2026-12-29 08:53 UTC from GitHub, by `scripts/status.mjs`. Pull requests are the open ones, and those opened in the last 7 days.
 
 **5 things need a fix, 1 waits for you, 6 stopped with 2343 findings left, 94 fine.** Problems are at the top of each table.
 
@@ -101,8 +101,8 @@ Each has a pull request of its own, so one that fails holds back nothing else an
 |---|---|---|---|---|
 | `board-agent` | [✅ works](https://github.com/flisk-sh/gel/actions/runs/46327804715) | 11-30 00:15 | 11-30 00:15 | an agent works on an issue when someone presses assign |
 | `directory-sync` | [✅ works](https://github.com/flisk-sh/gel/actions/runs/52305088038) | 12-28 13:29 | 12-28 13:29 | turns the Claude directory's findings into issues and fixes |
-| `merge-green` | [✅ works](https://github.com/flisk-sh/gel/actions/runs/52480757902) | 12-29 08:21 | 12-29 08:21 | merges agent, Dependabot and org pull requests that are green |
-| `pr-conflicts` | [✅ works](https://github.com/flisk-sh/gel/actions/runs/52476275367) | 12-29 07:51 | 12-29 07:51 | resolves conflicts on our own branches |
+| `merge-green` | [✅ works](https://github.com/flisk-sh/gel/actions/runs/52485469702) | 12-29 08:52 | 12-29 08:52 | merges agent, Dependabot and org pull requests that are green |
+| `pr-conflicts` | [✅ works](https://github.com/flisk-sh/gel/actions/runs/52483216058) | 12-29 08:37 | 12-29 08:37 | resolves conflicts on our own branches |
 | `contributor-merged` | [⚪ nothing to do](https://github.com/flisk-sh/gel/actions/runs/52417408794) | 12-29 00:30 | - | thanks a contributor after a merge |
 
 ## Jobs that watch and report
@@ -111,20 +111,20 @@ Each has a pull request of its own, so one that fails holds back nothing else an
 |---|---|---|---|---|
 | `ledger` | [🔴 failing](https://github.com/flisk-sh/gel/actions/runs/52301968444) 4 times in a row | 12-28 13:10 | 12-28 12:56 | nothing: the ledger is switched off (ADR 0121) |
 | `day-watch` | [✅ works](https://github.com/flisk-sh/gel/actions/runs/52445214607) | 12-29 03:59 | 12-29 03:59 | runs every repository's tests as if it were a later day |
-| `fix-report` | [✅ works](https://github.com/flisk-sh/gel/actions/runs/52433180938) | 12-29 02:27 | 12-29 02:27 | writes this page and the fixers' numbers |
-| `heartbeat` | [✅ works](https://github.com/flisk-sh/gel/actions/runs/52478439862) | 12-29 08:06 | 12-29 08:06 | starts the merge job when GitHub's schedule is late |
+| `fix-report` | [✅ works](https://github.com/flisk-sh/gel/actions/runs/52482396784) | 12-29 08:32 | 12-29 08:32 | writes this page and the fixers' numbers |
+| `heartbeat` | [✅ works](https://github.com/flisk-sh/gel/actions/runs/52483129412) | 12-29 08:36 | 12-29 08:36 | starts the merge job when GitHub's schedule is late |
 | `menu-watch` | [✅ works](https://github.com/flisk-sh/gel/actions/runs/52457128279) | 12-29 05:31 | 12-29 05:31 | opens the side menu of every site in a browser, signed in and out |
 | `needs-you` | [✅ works](https://github.com/flisk-sh/gel/actions/runs/52455151782) | 12-29 05:16 | 12-29 05:16 | the morning list for the owner |
 | `nightly-coverage` | [✅ works](https://github.com/flisk-sh/gel/actions/runs/52474061032) | 12-29 07:35 | 12-29 07:35 | starts the MCP autofix again where the night missed a repository |
 | `north-star-measure` | [✅ works](https://github.com/flisk-sh/gel/actions/runs/52316709912) | 12-28 14:35 | 12-28 14:35 | measures GEL's own goal |
 | `open-issues` | [✅ works](https://github.com/flisk-sh/gel/actions/runs/52471504132) | 12-29 07:17 | 12-29 07:17 | lists issues an agent can take |
-| `person-deletes-watch` | [✅ works](https://github.com/flisk-sh/gel/actions/runs/52480860346) | 12-29 08:22 | 12-29 08:22 | alarm when many people's data is deleted |
+| `person-deletes-watch` | [✅ works](https://github.com/flisk-sh/gel/actions/runs/52485112583) | 12-29 08:49 | 12-29 08:49 | alarm when many people's data is deleted |
 | `pr-causes` | [✅ works](https://github.com/flisk-sh/gel/actions/runs/52342454726) | 12-28 16:59 | 12-28 16:59 | why pull requests got stuck, each week |
-| `quota-gate` | [✅ works](https://github.com/flisk-sh/gel/actions/runs/52480766141) | 12-29 08:21 | 12-29 08:21 | bot check on a site whose traffic jumps |
-| `quota-watch` | [✅ works](https://github.com/flisk-sh/gel/actions/runs/52476283831) | 12-29 07:51 | 12-29 07:51 | alarm before the Workers request limit |
+| `quota-gate` | [✅ works](https://github.com/flisk-sh/gel/actions/runs/52485477954) | 12-29 08:52 | 12-29 08:52 | bot check on a site whose traffic jumps |
+| `quota-watch` | [✅ works](https://github.com/flisk-sh/gel/actions/runs/52483223860) | 12-29 08:37 | 12-29 08:37 | alarm before the Workers request limit |
 | `red-defaults` | [✅ works](https://github.com/flisk-sh/gel/actions/runs/52480878109) | 12-29 08:22 | 12-29 08:22 | lists repositories whose main is red |
-| `ruleset-watch` | [✅ works](https://github.com/flisk-sh/gel/actions/runs/52478456673) | 12-29 08:06 | 12-29 08:06 | checks that main still requires its checks |
-| `schedule-watchdog` | [✅ works](https://github.com/flisk-sh/gel/actions/runs/52480761825) | 12-29 08:21 | 12-29 08:21 | starts scheduled jobs GitHub skipped, and watches the merge job |
+| `ruleset-watch` | [✅ works](https://github.com/flisk-sh/gel/actions/runs/52485575189) | 12-29 08:52 | 12-29 08:52 | checks that main still requires its checks |
+| `schedule-watchdog` | [✅ works](https://github.com/flisk-sh/gel/actions/runs/52485473904) | 12-29 08:52 | 12-29 08:52 | starts scheduled jobs GitHub skipped, and watches the merge job |
 | `site-watch` | [✅ works](https://github.com/flisk-sh/gel/actions/runs/52474353505) | 12-29 07:37 | 12-29 07:37 | opens every live site in a browser and checks its sitemap |
 | `sonar-parity` | [✅ works](https://github.com/flisk-sh/gel/actions/runs/52315039996) | 12-28 14:26 | 12-28 14:26 | SonarCloud rules GEL misses |
 | `startup-failures` | [✅ works](https://github.com/flisk-sh/gel/actions/runs/52476300663) | 12-29 07:51 | 12-29 07:51 | alarm for workflows GitHub refused to start |
