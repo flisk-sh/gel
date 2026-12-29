@@ -1,5 +1,5 @@
 {
- "at": "2026-12-29T19:21:34.891Z",
+ "at": "2026-12-29T20:26:04.879Z",
  "stages": [
   {
    "key": "discovery",
@@ -48,11 +48,24 @@
   }
  ],
  "sites": {
+  "mcps.flisk.si": {
+   "repo": "flisk-sh/awesome-mcp-servers",
+   "holds": true,
+   "why": [],
+   "held": "2026-12-29T20:26:04.879Z",
+   "ends": "2027-02-26",
+   "finished": null,
+   "next": null,
+   "lacks": [],
+   "chase": [
+    "it does not say when somebody is finished (\"finished\" in docs/gel.json)"
+   ]
+  },
   "run-my-agents.flisk.si": {
    "repo": "flisk-sh/run-my-agents",
    "holds": true,
    "why": [],
-   "held": "2026-12-29T19:21:34.891Z",
+   "held": "2026-12-29T20:26:04.879Z",
    "ends": "2027-02-26",
    "finished": {
     "what": "Copied the install command",
@@ -71,7 +84,7 @@
    "repo": "flisk-sh/grow",
    "holds": true,
    "why": [],
-   "held": "2026-12-29T19:21:34.891Z",
+   "held": "2026-12-29T20:26:04.879Z",
    "ends": "2027-02-26",
    "finished": {
     "what": "Opened a page",
@@ -114,7 +127,7 @@
    "repo": "flisk-sh/learn",
    "holds": true,
    "why": [],
-   "held": "2026-12-29T19:21:34.891Z",
+   "held": "2026-12-29T20:26:04.879Z",
    "ends": "2027-02-26",
    "finished": null,
    "next": null,
@@ -142,7 +155,7 @@
    "repo": "flisk-sh/mail-score",
    "holds": true,
    "why": [],
-   "held": "2026-12-29T19:21:34.891Z",
+   "held": "2026-12-29T20:26:04.879Z",
    "ends": "2027-02-26",
    "finished": null,
    "next": null,
@@ -155,7 +168,7 @@
    "repo": "flisk-sh/maps",
    "holds": true,
    "why": [],
-   "held": "2026-12-29T19:21:34.891Z",
+   "held": "2026-12-29T20:26:04.879Z",
    "ends": "2027-02-26",
    "finished": {
     "what": "Got a route",
@@ -174,7 +187,7 @@
    "repo": "flisk-sh/partners",
    "holds": true,
    "why": [],
-   "held": "2026-12-29T19:21:34.891Z",
+   "held": "2026-12-29T20:26:04.879Z",
    "ends": "2027-02-26",
    "finished": null,
    "next": null,
@@ -187,7 +200,7 @@
    "repo": "flisk-sh/pin-check",
    "holds": true,
    "why": [],
-   "held": "2026-12-29T19:21:34.891Z",
+   "held": "2026-12-29T20:26:04.879Z",
    "ends": "2027-02-26",
    "finished": null,
    "next": null,
@@ -200,7 +213,7 @@
    "repo": "flisk-sh/ranker",
    "holds": true,
    "why": [],
-   "held": "2026-12-29T19:21:34.891Z",
+   "held": "2026-12-29T20:26:04.879Z",
    "ends": "2027-02-26",
    "finished": {
     "what": "Opened a product on GitHub",
@@ -219,7 +232,7 @@
    "repo": "flisk-sh/readme-diagram",
    "holds": true,
    "why": [],
-   "held": "2026-12-29T19:21:34.891Z",
+   "held": "2026-12-29T20:26:04.879Z",
    "ends": "2027-02-26",
    "finished": null,
    "next": null,
@@ -232,7 +245,7 @@
    "repo": "flisk-sh/readme-score",
    "holds": true,
    "why": [],
-   "held": "2026-12-29T19:21:34.891Z",
+   "held": "2026-12-29T20:26:04.879Z",
    "ends": "2027-02-26",
    "finished": {
     "what": "Scored a README",
@@ -251,7 +264,7 @@
    "repo": "flisk-sh/real-package",
    "holds": true,
    "why": [],
-   "held": "2026-12-29T19:21:34.891Z",
+   "held": "2026-12-29T20:26:04.879Z",
    "ends": "2027-02-26",
    "finished": null,
    "next": null,
@@ -357,7 +370,7 @@
    "repo": "flisk-sh/founder",
    "holds": true,
    "why": [],
-   "held": "2026-12-29T19:21:34.891Z",
+   "held": "2026-12-29T20:26:04.879Z",
    "ends": "2027-02-26",
    "finished": {
     "what": "Opened the app",
@@ -378,7 +391,7 @@
    "repo": "flisk-sh/flisk.si",
    "holds": true,
    "why": [],
-   "held": "2026-12-29T19:21:34.891Z",
+   "held": "2026-12-29T20:26:04.879Z",
    "ends": "2027-02-26",
    "finished": {
     "what": "Asked something or went on to one of our products",
@@ -403,7 +416,7 @@
    "repo": "flisk-sh/flisk-cli",
    "holds": true,
    "why": [],
-   "held": "2026-12-29T19:21:34.891Z",
+   "held": "2026-12-29T20:26:04.879Z",
    "ends": "2027-02-26",
    "finished": null,
    "next": null,
@@ -416,7 +429,7 @@
    "repo": "flisk-sh/business",
    "holds": true,
    "why": [],
-   "held": "2026-12-29T19:21:34.891Z",
+   "held": "2026-12-29T20:26:04.879Z",
    "ends": "2027-02-26",
    "finished": {
     "what": "Saw what the check found for their site",
@@ -437,7 +450,7 @@
    "repo": "flisk-sh/bot",
    "holds": true,
    "why": [],
-   "held": "2026-12-29T19:21:34.891Z",
+   "held": "2026-12-29T20:26:04.879Z",
    "ends": "2027-02-26",
    "finished": {
     "what": "Got a result",
@@ -457,7 +470,7 @@
    "repo": "flisk-sh/brain",
    "holds": true,
    "why": [],
-   "held": "2026-12-29T19:21:34.891Z",
+   "held": "2026-12-29T20:26:04.879Z",
    "ends": "2027-02-26",
    "finished": null,
    "next": null,
@@ -488,7 +501,7 @@
    "repo": "flisk-sh/citable",
    "holds": true,
    "why": [],
-   "held": "2026-12-29T19:21:34.891Z",
+   "held": "2026-12-29T20:26:04.879Z",
    "ends": "2027-02-26",
    "finished": {
     "what": "Opened a report",
@@ -536,7 +549,7 @@
    "repo": "flisk-sh/eol-check",
    "holds": true,
    "why": [],
-   "held": "2026-12-29T19:21:34.891Z",
+   "held": "2026-12-29T20:26:04.879Z",
    "ends": "2027-02-26",
    "finished": null,
    "next": null,
@@ -549,7 +562,7 @@
    "repo": "flisk-sh/fleet",
    "holds": true,
    "why": [],
-   "held": "2026-12-29T19:21:34.891Z",
+   "held": "2026-12-29T20:26:04.879Z",
    "ends": "2027-02-26",
    "finished": {
     "what": "Took a key, or the line that sets up their agent",
@@ -585,7 +598,7 @@
    "repo": "flisk-sh/voto",
    "holds": true,
    "why": [],
-   "held": "2026-12-29T19:21:34.891Z",
+   "held": "2026-12-29T20:26:04.879Z",
    "ends": "2027-02-26",
    "finished": null,
    "next": null,
@@ -598,20 +611,7 @@
    "repo": "flisk-sh/gel",
    "holds": true,
    "why": [],
-   "held": "2026-12-29T19:21:34.891Z",
-   "ends": "2027-02-26",
-   "finished": null,
-   "next": null,
-   "lacks": [],
-   "chase": [
-    "it does not say when somebody is finished (\"finished\" in docs/gel.json)"
-   ]
-  },
-  "mcps.flisk.si": {
-   "repo": "flisk-sh/awesome-mcp-servers",
-   "holds": true,
-   "why": [],
-   "held": "2026-12-29T19:21:34.891Z",
+   "held": "2026-12-29T20:26:04.879Z",
    "ends": "2027-02-26",
    "finished": null,
    "next": null,
@@ -622,14 +622,17 @@
   },
   "connectors.flisk.si": {
    "repo": "flisk-sh/connectors",
-   "holds": true,
-   "why": [],
+   "holds": false,
+   "why": [
+    "the default branch is red"
+   ],
    "held": "2026-12-29T19:21:34.891Z",
    "ends": "2027-02-26",
    "finished": null,
    "next": null,
    "lacks": [],
    "chase": [
+    "the default branch is red",
     "it does not say when somebody is finished (\"finished\" in docs/gel.json)"
    ]
   },
@@ -653,7 +656,7 @@
    "repo": "flisk-sh/jobs",
    "holds": true,
    "why": [],
-   "held": "2026-12-29T19:21:34.891Z",
+   "held": "2026-12-29T20:26:04.879Z",
    "ends": "2027-02-26",
    "finished": {
     "what": "Opened a job",
@@ -673,7 +676,7 @@
    "repo": "flisk-sh/awesome-browser-games",
    "holds": true,
    "why": [],
-   "held": "2026-12-29T19:21:34.891Z",
+   "held": "2026-12-29T20:26:04.879Z",
    "ends": "2027-02-26",
    "finished": {
     "what": "Opened a game to play it",
@@ -715,7 +718,7 @@
    "repo": "flisk-sh/websites",
    "holds": true,
    "why": [],
-   "held": "2026-12-29T19:21:34.891Z",
+   "held": "2026-12-29T20:26:04.879Z",
    "ends": "2027-02-26",
    "finished": {
     "what": "Opened a site from the list",
@@ -735,7 +738,7 @@
    "repo": "flisk-sh/ship",
    "holds": true,
    "why": [],
-   "held": "2026-12-29T19:21:34.891Z",
+   "held": "2026-12-29T20:26:04.879Z",
    "ends": "2027-02-26",
    "finished": null,
    "next": null,
@@ -771,7 +774,7 @@
    "repo": "flisk-sh/studio",
    "holds": true,
    "why": [],
-   "held": "2026-12-29T19:21:34.891Z",
+   "held": "2026-12-29T20:26:04.879Z",
    "ends": "2027-02-26",
    "finished": null,
    "next": null,
@@ -784,7 +787,7 @@
    "repo": "flisk-sh/traces",
    "holds": true,
    "why": [],
-   "held": "2026-12-29T19:21:34.891Z",
+   "held": "2026-12-29T20:26:04.879Z",
    "ends": "2027-02-26",
    "finished": null,
    "next": null,
@@ -797,7 +800,7 @@
    "repo": "flisk-sh/translate",
    "holds": true,
    "why": [],
-   "held": "2026-12-29T19:21:34.891Z",
+   "held": "2026-12-29T20:26:04.879Z",
    "ends": "2027-02-26",
    "finished": null,
    "next": null,
@@ -810,7 +813,7 @@
    "repo": "flisk-sh/link-preview",
    "holds": true,
    "why": [],
-   "held": "2026-12-29T19:21:34.891Z",
+   "held": "2026-12-29T20:26:04.879Z",
    "ends": "2027-02-26",
    "finished": null,
    "next": null,
@@ -855,7 +858,7 @@
    "repo": "flisk-sh/roadmap",
    "holds": true,
    "why": [],
-   "held": "2026-12-29T19:21:34.891Z",
+   "held": "2026-12-29T20:26:04.879Z",
    "ends": "2027-02-26",
    "finished": {
     "what": "Opened a tool or a skill they found",
@@ -874,7 +877,7 @@
    "repo": "flisk-sh/skill-news",
    "holds": true,
    "why": [],
-   "held": "2026-12-29T19:21:34.891Z",
+   "held": "2026-12-29T20:26:04.879Z",
    "ends": "2027-02-26",
    "finished": null,
    "next": null,
@@ -887,7 +890,7 @@
    "repo": "flisk-sh/flisk.si",
    "holds": true,
    "why": [],
-   "held": "2026-12-29T19:21:34.891Z",
+   "held": "2026-12-29T20:26:04.879Z",
    "ends": "2027-02-26",
    "finished": {
     "what": "Asked something or went on to one of our products",
@@ -907,14 +910,17 @@
   },
   "practice.flisk.si": {
    "repo": "flisk-sh/flisk-labs",
-   "holds": true,
-   "why": [],
+   "holds": false,
+   "why": [
+    "18.2% of the commits in 30 days had a red run"
+   ],
    "held": "2026-12-29T19:21:34.891Z",
    "ends": "2027-02-26",
    "finished": null,
    "next": null,
    "lacks": [],
    "chase": [
+    "18.2% of the commits in 30 days had a red run",
     "it does not say when somebody is finished (\"finished\" in docs/gel.json)"
    ]
   },
@@ -922,7 +928,7 @@
    "repo": "flisk-sh/command-comparer",
    "holds": true,
    "why": [],
-   "held": "2026-12-29T19:21:34.891Z",
+   "held": "2026-12-29T20:26:04.879Z",
    "ends": "2027-02-26",
    "finished": {
     "what": "Opened a command's docs",
@@ -941,7 +947,7 @@
    "repo": "flisk-sh/failedci2claude",
    "holds": true,
    "why": [],
-   "held": "2026-12-29T19:21:34.891Z",
+   "held": "2026-12-29T20:26:04.879Z",
    "ends": "2027-02-26",
    "finished": null,
    "next": null,
@@ -1004,7 +1010,7 @@
    "repo": "flisk-sh/flisk-inference",
    "holds": true,
    "why": [],
-   "held": "2026-12-29T19:21:34.891Z",
+   "held": "2026-12-29T20:26:04.879Z",
    "ends": "2027-02-26",
    "finished": {
     "what": "Made an API key",
@@ -1039,7 +1045,7 @@
    "repo": "flisk-sh/demos",
    "holds": true,
    "why": [],
-   "held": "2026-12-29T19:21:34.891Z",
+   "held": "2026-12-29T20:26:04.879Z",
    "ends": "2027-02-26",
    "finished": {
     "what": "Opened a demo",
