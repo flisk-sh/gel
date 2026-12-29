@@ -1,6 +1,6 @@
 # What GEL's fixers did
 
-Pull requests of the last 30 days. Written 2026-12-29T20:33:37.988Z by `scripts/fix-report.mjs`.
+Pull requests of the last 30 days. Written 2026-12-29T20:59:05.476Z by `scripts/fix-report.mjs`.
 
 **593 of 610 fixes merged (97%), 16 closed without merging, 1 open, 1 reverted.**
 
@@ -19,12 +19,13 @@ Pull requests of the last 30 days. Written 2026-12-29T20:33:37.988Z by `scripts/
 | `dependabot-config` | 10 | - | 3 | 69 | 69 | 100% | 0 | 0 | 0 | 0 |
 | `shell-install-scripts` | 7 | - | 1 | 21 | 21 | 100% | 0 | 0 | 0 | 0 |
 | `shared-files` | 5 | - | 3 | 0 | 0 | - | 0 | 0 | 0 | 0 |
-| `file-url-path` | 4 | - | 3 | 14 | 13 | 64% | 1 | 0 | 0 | 0 |
+| `file-url-path` | 2 | - | 2 | 14 | 13 | 64% | 1 | 0 | 0 | 0 |
 | `wrangler-observability` | 2 | - | 2 | 32 | 31 | 94% | 1 | 0 | 0 | 0 |
 | `install-ignore-scripts` | 1 | - | 1 | 40 | 39 | 90% | 1 | 0 | 0 | 0 |
 | `privacy-page` | 1 | - | 1 | 97 | 89 | 90% | 7 | 1 | 0 | 0 |
 | `crawl-loop` | 0 | - | 0 | 1 | 0 | 0% | 1 | 0 | 0 | 0 |
 | `crawl-trap` | 0 | - | 0 | 3 | 3 | 67% | 0 | 0 | 0 | 0 |
+| `dependabot-lockfile` | 0 | - | 0 | 0 | 0 | - | 0 | 0 | 0 | 0 |
 | `mcp-server` | 0 | - | 0 | 24 | 24 | 92% | 0 | 0 | 0 | 0 |
 | `path-outside` | 0 | - | 0 | 3 | 3 | 67% | 0 | 0 | 0 | 0 |
 | `pinned-actions` | 0 | - | 0 | 37 | 37 | 92% | 0 | 0 | 0 | 0 |
