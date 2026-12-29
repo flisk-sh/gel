@@ -1,11 +1,12 @@
-# Red default branches (2026-12-29 14:02 UTC)
+# Red default branches (2026-12-29 16:47 UTC)
 
-62 fixed, 14 still red.
+62 fixed, 15 still red.
 
 ## Fixed
 
 | Repository | Was failing | Red since | Fixed | Pull request |
 |---|---|---|---|---|
+| flisk-sh/platform | fresh | 2026-12-29 14:02 | 2026-12-29 16:47 | https://github.com/flisk-sh/platform/pull/130 |
 | flisk-sh/jobs | test | 2026-12-28 17:30 | 2026-12-29 00:24 | https://github.com/flisk-sh/jobs/pull/144 |
 | flisk-sh/login | Trace group ffa427b49a8bad39: login /page error, 2 events, first 2026-12-28T12:46Z, last 2026-12-28T12:46Z, commit unknown. The error text is in flisk-sh/.github-private, branch trace-notes, trace-notes.json; do not copy it into a public place. | 2026-12-28 19:33 | 2026-12-28 23:04 | https://github.com/flisk-sh/login/pull/117 |
 | flisk-sh/search | Trace group 767b3bfe04acd802: search /mcp error, 1 events, first 2026-12-28T12:46Z, last 2026-12-28T12:46Z, commit unknown. The error text is in flisk-sh/.github-private, branch trace-notes, trace-notes.json; do not copy it into a public place. | 2026-12-27 22:26 | 2026-12-28 23:04 | https://github.com/flisk-sh/search/pull/189 |
@@ -13,7 +14,6 @@
 | flisk-sh/ship | canary | 2026-12-28 15:26 | 2026-12-28 21:36 | https://github.com/flisk-sh/ship/pull/163 |
 | flisk-sh/bot | Trace group fbf7bb6a4e2ca5cf: bot /agent-mail error, 5 events, first 2026-12-26T12:31Z, last 2026-12-28T10:22Z, commit unknown. The error text is in flisk-sh/.github-private, branch trace-notes, trace-notes.json; do not copy it into a public place. | 2026-12-28 07:32 | 2026-12-28 19:33 | https://github.com/flisk-sh/bot/pull/132 |
 | flisk-sh/website | sync | 2026-12-28 15:26 | 2026-12-28 19:33 | https://github.com/flisk-sh/website/pull/424 |
-| flisk-sh/analytics | measure | 2026-12-28 18:31 | 2026-12-28 19:33 | https://github.com/flisk-sh/analytics/pull/317 |
 | flisk-sh/homebrew-tap | test (macos-latest) (cancelled) | 2026-12-28 11:25 | 2026-12-28 18:31 | https://github.com/flisk-sh/homebrew-tap/pull/49 |
 | flisk-sh/flisk-service-definitions | SonarCloud Code Analysis | 2026-12-27 15:33 | 2026-12-28 16:28 | https://github.com/flisk-sh/flisk-service-definitions/pull/52 |
 | flisk-sh/fliskos | Mac app (cancelled) | 2026-12-28 12:36 | 2026-12-28 13:29 | https://github.com/flisk-sh/fliskos/pull/272 |
@@ -85,8 +85,9 @@
 | flisk-sh/fleet | Dependabot | 2026-12-29 14:02 |
 | flisk-sh/flisk-cli | PR bot (cancelled) | 2026-12-29 14:02 |
 | flisk-sh/flisk-template-analog | e2e / e2e (flisk up), verify | 2026-12-29 14:02 |
-| flisk-sh/platform | fresh | 2026-12-29 14:02 |
 | flisk-sh/cilytics | health / Deploy health | 2026-12-29 14:02 |
+| flisk-sh/analytics | measure | 2026-12-29 16:47 |
+| flisk-sh/awesome-flisk-framework | check | 2026-12-29 16:47 |
 ## Kinds of mistakes
 
 What the merged fixes of the last 90 days say about themselves ([why](https://github.com/flisk-sh/gel/blob/main/docs/adr/0106-a-mistake-seen-twice-goes-on-the-fix-list.md)).
