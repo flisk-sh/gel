@@ -19,7 +19,7 @@ concurrency:
 
 jobs:
   deploy:
-    uses: flisk-sh/.github/.github/workflows/deploy-worker.yml@7c43eb5b9ca5fd7d0ae791f6a6f63bd01faaffd4
+    uses: flisk-sh/.github/.github/workflows/deploy-worker.yml@531a6a6619218722774982017076ec790aafa888
     with:
       url: https://gel.flisk.si/ledger
       checks: |
