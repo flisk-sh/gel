@@ -54,6 +54,8 @@ const failedChecks = (repo, sha) => {
   catch { return []; }
 };
 const log = (s) => { console.log(s); if (process.env.GITHUB_STEP_SUMMARY) appendFileSync(process.env.GITHUB_STEP_SUMMARY, s + "\n"); };
+const REPO_SLUG = /^[A-Za-z0-9_.-]+\/[A-Za-z0-9_.-]+$/;
+const isSafeRepo = (repo) => REPO_SLUG.test(String(repo || ""));
 
 // mcp-server: the repos that declare a server (lib/nightly-coverage.mjs), plus those Cilytics shows with findings. A repo new
 // to GEL is not on Cilytics yet, so the search is what lets a pilot repo get its first fix.
@@ -156,6 +158,7 @@ function deployRed(repo) {
 const HOME = process.env.GITHUB_REPOSITORY || "flisk-sh/gel";
 const issuesGh = (a) => sh("gh", a, { env: { ...process.env, GH_TOKEN: process.env.ISSUES_TOKEN || process.env.GH_TOKEN } });
 function revertOpen(repo) {
+  if (!isSafeRepo(repo)) return false;
   try { return findIssue(issuesGh, HOME, `${revertTitle(repo)}:`) !== null; } catch { return false; }
 }
 // Raise or clear the stuck alarm for one repo. Never fails the loop: an alarm that cannot be written is logged.
@@ -217,7 +220,7 @@ const mergeWhenGreen = (url) => {
 if (!dry) sh("gh", ["auth", "setup-git"]);
 log(`## GEL autofix: ${FIXER}${dry ? " (dry run: no GH_TOKEN or --dry-run)" : ""}`);
 if (isPaused(process.env.GEL_PAUSE)) { log("Paused: GEL_PAUSE is set, nothing was done."); process.exit(0); }
-const repos = await candidates();
+const repos = (await candidates()).filter(isSafeRepo);
 if (!opt("repo")) {
   try { for (const r of stuckRepos(issuesGh, HOME, FIXER)) if (!repos.includes(r)) repos.push(r); }
   catch (e) { log(`  could not list the stuck alarms: ${firstLine(e)}`); }
