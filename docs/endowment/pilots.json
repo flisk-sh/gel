@@ -21,6 +21,6 @@
     { "repo": "flisk-sh/citable", "endowment": { "unit": "MCP tool calls", "count": "https://citable.flisk.si/api/count" } },
     { "repo": "flisk-sh/readme-score", "endowment": { "unit": "MCP tool calls", "count": "https://readme.flisk.si/api/count" } },
     { "repo": "flisk-sh/run-my-agents", "endowment": { "unit": "MCP tool calls", "count": "https://run-my-agents.flisk.si/api/count" } },
-    { "repo": "flisk-sh/flisk-tools", "endowment": { "unit": "MCP tool calls", "count": "https://tools.flisk.si/api/count" } }
+    { "repo": "flisk-sh/awesome-claude-skills", "endowment": { "unit": "MCP tool calls", "count": "https://tools.flisk.si/api/count" } }
   ]
 }
