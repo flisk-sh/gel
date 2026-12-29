@@ -1,4 +1,4 @@
-# Open issues (2026-12-29 09:56 UTC)
+# Open issues (2026-12-29 16:47 UTC)
 
 494 open issues in 99 repositories; 207 are in the queues below (at most 20 each).
 
@@ -12,9 +12,9 @@
 | flisk-sh/fliskos | 12 | 8 | 0 | 0 |
 | flisk-sh/flisk-sh.github.io | 11 | 10 | 0 | 0 |
 | flisk-sh/host | 10 | 8 | 0 | 0 |
+| flisk-sh/gel | 10 | 9 | 0 | 0 |
 | flisk-sh/grow | 9 | 4 | 0 | 0 |
 | flisk-sh/website | 8 | 7 | 0 | 0 |
-| flisk-sh/gel | 8 | 7 | 0 | 0 |
 | flisk-sh/releases | 6 | 5 | 0 | 0 |
 | flisk-sh/flisk-inference | 6 | 3 | 0 | 0 |
 | flisk-sh/fleet | 6 | 5 | 0 | 0 |
@@ -24,11 +24,11 @@
 | flisk-sh/flisk-erp-system | 4 | 3 | 0 | 0 |
 | flisk-sh/create-microservices | 4 | 1 | 0 | 0 |
 | flisk-sh/search | 4 | 1 | 0 | 0 |
-| flisk-sh/ship | 4 | 3 | 0 | 0 |
 | flisk-sh/flisk-saas-starter | 3 | 0 | 0 | 0 |
 | flisk-sh/flisk-ecommerce-example | 3 | 2 | 0 | 0 |
 | flisk-sh/connectors | 3 | 3 | 0 | 0 |
 | flisk-sh/maps | 3 | 0 | 0 | 0 |
+| flisk-sh/ship | 3 | 2 | 0 | 0 |
 | flisk-sh/control | 3 | 0 | 0 | 0 |
 | flisk-sh/flisk-example | 2 | 1 | 0 | 0 |
 | flisk-sh/flisk-restaurant-example | 2 | 1 | 0 | 0 |
@@ -49,7 +49,6 @@
 | flisk-sh/learn | 2 | 1 | 0 | 0 |
 | flisk-sh/login | 2 | 2 | 0 | 0 |
 | flisk-sh/translate | 2 | 1 | 0 | 0 |
-| flisk-sh/awesome-mcp-servers | 2 | 2 | 0 | 0 |
 | flisk-sh/flisk-user-management | 1 | 0 | 0 | 0 |
 | flisk-sh/flisk-labs | 1 | 0 | 0 | 0 |
 | flisk-sh/flisk-service-definitions | 1 | 0 | 0 | 0 |
@@ -103,3 +102,4 @@
 | flisk-sh/real-package | 1 | 0 | 0 | 0 |
 | flisk-sh/pin-check | 1 | 0 | 0 | 0 |
 | flisk-sh/websites | 1 | 1 | 0 | 0 |
+| flisk-sh/awesome-mcp-servers | 1 | 1 | 0 | 0 |
