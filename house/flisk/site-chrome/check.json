@@ -3,7 +3,7 @@
   "set": "flisk",
   "guard": "flisk-site",
   "what": "A Flisk page without the shared header",
-  "rule": "a page of a Flisk site has no shared Flisk bar (the header), ADR 0030. Blocks; the `site-chrome` batch producer adds it, and a footer where the page has none. A page that must stay bare says `gel:no-site-chrome <reason>`",
+  "rule": "a page of a Flisk site has no shared Flisk bar (the header), ADR 0030. Blocks; the `site-chrome` batch producer adds it, and a footer where the page has none. A page that only sends the visitor on (`http-equiv=\"refresh\"` within a second) is left alone. A page that must stay bare says `gel:no-site-chrome <reason>`",
   "kinds": [
     "site",
     "worker"
