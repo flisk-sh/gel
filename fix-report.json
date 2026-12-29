@@ -1,5 +1,5 @@
 {
-  "at": "2026-12-29T20:33:37.988Z",
+  "at": "2026-12-29T20:59:05.476Z",
   "days": 30,
   "fixers": [
     {
@@ -277,8 +277,8 @@
     },
     {
       "fixer": "file-url-path",
-      "repos": 3,
-      "findings": 4,
+      "repos": 2,
+      "findings": 2,
       "change": null,
       "proposed": 14,
       "merged": 13,
@@ -309,6 +309,19 @@
       "proposed": 1,
       "merged": 1,
       "firstTry": 1,
+      "open": 0,
+      "turnedDown": 0,
+      "reverted": 0,
+      "stuck": 0
+    },
+    {
+      "fixer": "dependabot-lockfile",
+      "repos": 0,
+      "findings": 0,
+      "change": null,
+      "proposed": 0,
+      "merged": 0,
+      "firstTry": 0,
       "open": 0,
       "turnedDown": 0,
       "reverted": 0,
@@ -595,9 +608,10 @@
         "dependabot-config": 10,
         "package-metadata": 423,
         "redundant-npm-install": 0,
-        "file-url-path": 4,
+        "file-url-path": 2,
         "path-outside": 0,
         "stale-lockfile": 0,
+        "dependabot-lockfile": 0,
         "security-txt-expiry": 0,
         "workflow-timeouts": 0,
         "wrangler-observability": 2,
