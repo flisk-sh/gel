@@ -1,22 +1,22 @@
 {
-  "at": "2026-12-29T14:02:42.944Z",
+  "at": "2026-12-29T16:47:45.935Z",
   "red": [
     {
-      "repo": "flisk-sh/partners",
+      "repo": "flisk-sh/flisk.si",
       "branch": "main",
       "private": false,
       "failing": [
-        "Live site https://partners.flisk.si/: needs a new sitemap.xml, and GEL cannot place it by rule (the wrangler file at the root serves partners.flisk.si, ads.flisk.si): serve /sitemap.xml with the pages that answer 200 and may be indexed, and name it in robots.txt",
-        "Live site https://partners.flisk.si/ side menu: the words do not start in one line: 48 px, but 53 px at \"Search or jump to Ctrl K\" (wide, signed out and 3 more)",
-        "Live site https://partners.flisk.si/ side menu: sticks out of the menu: \"sample\" (folded, twelve projects)"
+        "Live site https://updates.flisk.si/: for visitors, it lacks what our best sites have: a way back from a wrong address (https://updates.flisk.si/gel-no-such-page shows a bare message: answer 404 with a page that has the shared header and a link to the front page). Each repair brings its test",
+        "Live sites with the menu of assets/side.js, all 3 of them, side menu: \"API keys\" is lit, and another page is open (wide, empty and 1 more)",
+        "Live sites with the menu of assets/side.js, all 3 of them, side menu: there is no side menu (phone, empty)"
       ]
     },
     {
-      "repo": "flisk-sh/voto",
+      "repo": "flisk-sh/gardener",
       "branch": "main",
       "private": false,
       "failing": [
-        "No new migration waits for a person"
+        "deploy / Deploy"
       ]
     },
     {
@@ -49,54 +49,19 @@
   ],
   "waiting": [
     {
-      "repo": "flisk-sh/code",
-      "branch": "main",
-      "private": false,
-      "failing": [
-        "SonarCloud Code Analysis"
-      ]
-    },
-    {
-      "repo": "flisk-sh/platform",
-      "branch": "main",
-      "private": false,
-      "failing": [
-        "fresh"
-      ]
-    },
-    {
-      "repo": "flisk-sh/flisk-template-analog",
-      "branch": "main",
-      "private": false,
-      "failing": [
-        "e2e / e2e (flisk up)",
-        "verify"
-      ]
-    },
-    {
-      "repo": "flisk-sh/flisk.si",
-      "branch": "main",
-      "private": false,
-      "failing": [
-        "Live site https://updates.flisk.si/: for visitors, it lacks what our best sites have: a way back from a wrong address (https://updates.flisk.si/gel-no-such-page shows a bare message: answer 404 with a page that has the shared header and a link to the front page). Each repair brings its test",
-        "Live sites with the menu of assets/side.js, all 3 of them, side menu: \"API keys\" is lit, and another page is open (wide, empty and 1 more)",
-        "Live sites with the menu of assets/side.js, all 3 of them, side menu: there is no side menu (phone, empty)"
-      ]
-    },
-    {
-      "repo": "flisk-sh/gardener",
-      "branch": "main",
-      "private": false,
-      "failing": [
-        "deploy / Deploy"
-      ]
-    },
-    {
       "repo": "flisk-sh/fleet",
       "branch": "main",
       "private": false,
       "failing": [
         "Dependabot"
+      ]
+    },
+    {
+      "repo": "flisk-sh/analytics",
+      "branch": "main",
+      "private": false,
+      "failing": [
+        "measure"
       ]
     },
     {
@@ -136,6 +101,49 @@
       "private": false,
       "failing": [
         "PR bot (cancelled)"
+      ]
+    },
+    {
+      "repo": "flisk-sh/partners",
+      "branch": "main",
+      "private": false,
+      "failing": [
+        "Live site https://partners.flisk.si/: needs a new sitemap.xml, and GEL cannot place it by rule (the wrangler file at the root serves partners.flisk.si, ads.flisk.si): serve /sitemap.xml with the pages that answer 200 and may be indexed, and name it in robots.txt",
+        "Live site https://partners.flisk.si/ side menu: the words do not start in one line: 48 px, but 53 px at \"Search or jump to Ctrl K\" (wide, signed out and 3 more)",
+        "Live site https://partners.flisk.si/ side menu: sticks out of the menu: \"sample\" (folded, twelve projects)"
+      ]
+    },
+    {
+      "repo": "flisk-sh/voto",
+      "branch": "main",
+      "private": false,
+      "failing": [
+        "No new migration waits for a person"
+      ]
+    },
+    {
+      "repo": "flisk-sh/code",
+      "branch": "main",
+      "private": false,
+      "failing": [
+        "SonarCloud Code Analysis"
+      ]
+    },
+    {
+      "repo": "flisk-sh/awesome-flisk-framework",
+      "branch": "main",
+      "private": false,
+      "failing": [
+        "check"
+      ]
+    },
+    {
+      "repo": "flisk-sh/flisk-template-analog",
+      "branch": "main",
+      "private": false,
+      "failing": [
+        "e2e / e2e (flisk up)",
+        "verify"
       ]
     }
   ],
@@ -597,12 +605,10 @@
       "pr": "https://github.com/flisk-sh/grow/pull/288"
     },
     "flisk-sh/analytics": {
-      "since": "2026-12-28T18:31:12.596Z",
+      "since": "2026-12-29T16:47:45.935Z",
       "failing": [
         "measure"
-      ],
-      "fixedAt": "2026-12-28T19:33:14.402Z",
-      "pr": "https://github.com/flisk-sh/analytics/pull/317"
+      ]
     },
     "flisk-sh/account": {
       "since": "2026-12-23T19:30:43.301Z",
@@ -711,7 +717,9 @@
       "since": "2026-12-29T14:02:42.944Z",
       "failing": [
         "fresh"
-      ]
+      ],
+      "fixedAt": "2026-12-29T16:47:45.935Z",
+      "pr": "https://github.com/flisk-sh/platform/pull/130"
     },
     "flisk-sh/flisk-export": {
       "since": "2026-12-25T20:29:39.154Z",
@@ -842,6 +850,12 @@
       ],
       "fixedAt": "2026-12-28T09:36:19.112Z",
       "pr": "https://github.com/flisk-sh/flisk-example/pull/89"
+    },
+    "flisk-sh/awesome-flisk-framework": {
+      "since": "2026-12-29T16:47:45.935Z",
+      "failing": [
+        "check"
+      ]
     }
   }
 }
