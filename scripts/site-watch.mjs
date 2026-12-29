@@ -127,7 +127,7 @@ for (const v of visits) {
   v.problems.push(...gaps);
 }
 
-// A site that shows the shared bar and no header or footer of its own (chromeGaps, ADR 0124). A sign-in page is a page for visitors too.
+// A site that shows the shared bar and no header or footer of its own (chromeGaps, ADR 0125). A sign-in page is a page for visitors too.
 for (const v of visits) {
   const { host, pathname } = new URL(v.url);
   if (!sites.includes(v.url) || pathname !== "/" || !isFlisk(host) || templates.has(owner.get(host))) continue;

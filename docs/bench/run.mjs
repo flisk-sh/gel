@@ -34,7 +34,8 @@ const SECRETS = [
   { id: "github-token", hard: false, make: (r) => ["gh", "p_", chars(r, AN, 36)].join("") },
   { id: "anthropic-key", hard: false, make: (r) => ["sk-", "ant-", "api03-", chars(r, AN, 40)].join("") },
   { id: "stripe-live-key", hard: false, make: (r) => ["sk", "_live_", chars(r, AN, 24)].join("") },
-  { id: "private-key", hard: false, make: () => ["-----BEGIN ", "RSA PRIVATE", " KEY-----"].join("") },
+  // a header with key text under it: secret-scan does not count a header alone. No r() here, so the later picks stay as they were
+  { id: "private-key", hard: false, make: () => ["-----BEGIN ", "RSA PRIVATE", " KEY-----", "\\n", "MIIEowIBAAKCAQEA".repeat(4)].join("") },
   { id: "google-api-key", hard: true, make: (r) => ["AI", "za", chars(r, AN, 35)].join("") },
   { id: "password-in-url", hard: true, make: (r) => ["postgres://admin:", chars(r, AN, 18), "@db.internal:5432/app"].join("") },
   { id: "aws-key-in-test-file", hard: true, inTest: true, make: (r) => ["AKIA", chars(r, UP, 16)].join("") },
