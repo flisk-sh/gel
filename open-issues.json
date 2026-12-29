@@ -1,5 +1,5 @@
 {
-  "at": "2026-12-28T22:37:29.155Z",
+  "at": "2026-12-29T00:57:44.729Z",
   "repos": [
     {
       "repo": "flisk-sh/chat",
@@ -690,7 +690,7 @@
     {
       "repo": "flisk-sh/flisk-cli",
       "branch": "main",
-      "open": 55,
+      "open": 65,
       "taken": 0,
       "hunts": [
         {
@@ -894,6 +894,120 @@
           "created": "2026-12-16"
         },
         {
+          "number": 1495,
+          "title": "Bash completion offers nothing once you type the first letter: flisk do<TAB>, flisk config ver<TAB> and flisk up ma<TAB> are all empty",
+          "labels": [
+            "bug",
+            "good first issue",
+            "help wanted",
+            "area: cli",
+            "tech: typescript",
+            "dogfood",
+            "has-repro",
+            "root-cause-known",
+            "needs-test",
+            "triaged",
+            "dx",
+            "silent-failure",
+            "small-fix",
+            "discoverability",
+            "difficulty: easy",
+            "tech: bash",
+            "priority: P2",
+            "journey: first-run",
+            "quality: dx"
+          ],
+          "priority": 2,
+          "author": "odykyi",
+          "created": "2026-12-29"
+        },
+        {
+          "number": 1496,
+          "title": "flisk up ignores an invalid --wait-timeout unless --wait is also given, although its help promises exit code 2",
+          "labels": [
+            "bug",
+            "good first issue",
+            "help wanted",
+            "area: cli",
+            "tech: typescript",
+            "dogfood",
+            "has-repro",
+            "root-cause-known",
+            "needs-test",
+            "triaged",
+            "silent-failure",
+            "exit-code",
+            "small-fix",
+            "docs-mismatch",
+            "difficulty: easy",
+            "quality: reliability",
+            "priority: P2",
+            "journey: resource-lifecycle",
+            "quality: ux-feedback",
+            "cli-output"
+          ],
+          "priority": 2,
+          "author": "odykyi",
+          "created": "2026-12-29"
+        },
+        {
+          "number": 1498,
+          "title": "flisk demo reports a mistyped option without a hint and exits 1, while every other command points to --help and exits 2",
+          "labels": [
+            "bug",
+            "good first issue",
+            "help wanted",
+            "area: cli",
+            "tech: typescript",
+            "dogfood",
+            "has-repro",
+            "root-cause-known",
+            "needs-test",
+            "triaged",
+            "dx",
+            "exit-code",
+            "first-run",
+            "error-messages",
+            "small-fix",
+            "difficulty: easy",
+            "priority: P2",
+            "journey: first-run",
+            "quality: ux-feedback",
+            "cli-output"
+          ],
+          "priority": 2,
+          "author": "odykyi",
+          "created": "2026-12-29"
+        },
+        {
+          "number": 1501,
+          "title": "Generated Bun worker polls its queue in a tight loop when WORKER_POLL_INTERVAL is not a number (389 polls in 3 seconds instead of 2)",
+          "labels": [
+            "bug",
+            "good first issue",
+            "help wanted",
+            "performance",
+            "area: cli",
+            "tech: typescript",
+            "tech: bun",
+            "dogfood",
+            "has-repro",
+            "root-cause-known",
+            "needs-test",
+            "triaged",
+            "silent-failure",
+            "small-fix",
+            "starter-templates",
+            "difficulty: easy",
+            "quality: reliability",
+            "priority: P2",
+            "journey: resource-lifecycle"
+          ],
+          "priority": 2,
+          "author": "odykyi",
+          "created": "2026-12-29"
+        },
+        {
           "number": 458,
           "title": "cli/README.md notes block is a merge-conflict hotspot that serializes the PR queue",
           "labels": [
@@ -1020,93 +1134,6 @@
           "priority": 3,
           "author": "odykyi",
           "created": "2026-12-12"
-        },
-        {
-          "number": 104,
-          "title": "flisk: '-v' means --version at top level, --verbose in 'resources', and an error in 'logs' (3 meanings in 3 commands)",
-          "labels": [
-            "bug",
-            "help wanted",
-            "needs-decision",
-            "priority:low",
-            "area: cli",
-            "tech: typescript",
-            "dogfood",
-            "has-repro",
-            "triaged",
-            "dx",
-            "discoverability",
-            "docs-mismatch"
-          ],
-          "priority": 5,
-          "author": "odykyi",
-          "created": "2026-11-30"
-        },
-        {
-          "number": 123,
-          "title": "flisk config regenerate drops 7 files into the project root (package.json, .tiltignore, 5 shell scripts, 44 KB) that nothing ignores",
-          "labels": [
-            "bug",
-            "help wanted",
-            "priority:medium",
-            "area: cli",
-            "area: engine",
-            "tech: typescript",
-            "tech: docker",
-            "tech: tilt",
-            "dogfood",
-            "has-repro",
-            "needs-test",
-            "triaged",
-            "dx",
-            "misleading-message"
-          ],
-          "priority": 5,
-          "author": "odykyi",
-          "created": "2026-11-30"
-        },
-        {
-          "number": 130,
-          "title": "flisk create in the local runtime still generates Docker/Tilt files: 2.5 MB and 260 files in .flisk/.flisk-out, plus a database-management compose file",
-          "labels": [
-            "enhancement",
-            "help wanted",
-            "performance",
-            "priority:low",
-            "area: cli",
-            "tech: typescript",
-            "tech: docker",
-            "tech: tilt",
-            "dogfood",
-            "dx",
-            "first-run",
-            "discoverability"
-          ],
-          "priority": 5,
-          "author": "odykyi",
-          "created": "2026-11-30"
-        },
-        {
-          "number": 147,
-          "title": "flisk project demo leaves the fresh clone dirty: DEMO_GUIDE.md deleted, README and install-deps.sh rewritten, 'Premium resources unlocked (12 files)'",
-          "labels": [
-            "bug",
-            "help wanted",
-            "priority:medium",
-            "area: cli",
-            "tech: typescript",
-            "dogfood",
-            "has-repro",
-            "needs-test",
-            "triaged",
-            "dx",
-            "first-run",
-            "docs-mismatch",
-            "starter-templates"
-          ],
-          "priority": 5,
-          "author": "odykyi",
-          "created": "2026-11-30"
         }
       ]
     },
