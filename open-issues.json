@@ -1,5 +1,5 @@
 {
-  "at": "2026-12-29T07:19:44.301Z",
+  "at": "2026-12-29T09:56:25.627Z",
   "repos": [
     {
       "repo": "flisk-sh/chat",
@@ -2204,7 +2204,7 @@
     {
       "repo": "flisk-sh/gel",
       "branch": "main",
-      "open": 7,
+      "open": 8,
       "taken": 0,
       "hunts": [],
       "queue": [
@@ -2259,6 +2259,14 @@
           "priority": 5,
           "author": "github-actions[bot]",
           "created": "2026-12-28"
+        },
+        {
+          "number": 845,
+          "title": "GEL loop stopped: cloud task unstick-prs",
+          "labels": [],
+          "priority": 5,
+          "author": "github-actions[bot]",
+          "created": "2026-12-29"
         }
       ]
     },
