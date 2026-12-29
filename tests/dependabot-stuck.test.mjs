@@ -53,6 +53,9 @@ test("a digest or a flisk-sh workflow commit is no major version; another action
   const hold = (title) => dependabotHold({ title });
   assert.equal(hold("bump node from `454d0b0` to `5f34ae8`"), null);
   assert.equal(hold(`bump flisk-sh/.github/.github/workflows/x.yml from 34bb${"a".repeat(36)} to 9e0f${"b".repeat(36)}`), null);
+  // Dependabot writes "Bump" with a capital where the commit has a prefix
+  assert.equal(hold(`chore(deps): Bump flisk-sh/.github/.github/workflows/x.yml from 7c43${"a".repeat(36)} to 531a${"b".repeat(36)}`), null);
+  assert.equal(hold("chore(deps): Bump hono from 4.0.0 to 5.0.0"), "a runtime major version");
   assert.equal(hold(`bump other/action from ${"a".repeat(40)} to ${"b".repeat(40)}`), "no version change found");
   assert.equal(hold("bump hono from 4.0.0 to 5.0.0"), "a runtime major version");
 });
