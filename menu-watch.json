@@ -1,10 +1,14 @@
 {
-  "at": "2026-12-28T13:55:48.330Z",
+  "at": "2026-12-29T05:33:05.700Z",
   "checked": 51,
   "repos": {
     "flisk-sh/flisk.si": [
       "Live sites with the menu of assets/side.js, all 3 of them, side menu: \"API keys\" is lit, and another page is open (wide, empty and 1 more)",
       "Live sites with the menu of assets/side.js, all 3 of them, side menu: there is no side menu (phone, empty)"
+    ],
+    "flisk-sh/partners": [
+      "Live site https://partners.flisk.si/ side menu: the words do not start in one line: 48 px, but 53 px at \"Search or jump to Ctrl K\" (wide, signed out and 3 more)",
+      "Live site https://partners.flisk.si/ side menu: sticks out of the menu: \"sample\" (folded, twelve projects)"
     ]
   }
 }
