@@ -1,11 +1,13 @@
-# Red default branches (2026-12-29 16:47 UTC)
+# Red default branches (2026-12-29 17:33 UTC)
 
-62 fixed, 15 still red.
+61 fixed, 16 still red.
 
 ## Fixed
 
 | Repository | Was failing | Red since | Fixed | Pull request |
 |---|---|---|---|---|
+| flisk-sh/chat | Trace group 3d2e68afbb775816: chat / unexpected, 6 events, first 2026-12-29T00:22Z, last 2026-12-29T00:23Z, commit e32b2f4. The error text is in flisk-sh/.github-private, branch trace-notes, trace-notes.json; do not copy it into a public place. Our own code threw it., Trace group 211251aab1097000: chat /reviews unexpected, 4 events, first 2026-12-29T00:22Z, last 2026-12-29T00:22Z, commit e32b2f4. The error text is in flisk-sh/.github-private, branch trace-notes, trace-notes.json; do not copy it into a public place. Our own code threw it., Trace group 876ad34940ed1d87: chat /api/run unexpected, 1 events, first 2026-12-29T00:14Z, last 2026-12-29T00:14Z, commit e32b2f4. The error text is in flisk-sh/.github-private, branch trace-notes, trace-notes.json; do not copy it into a public place., Trace group 165f1c3eef676242: chat /api/run unexpected, 1 events, first 2026-12-29T00:12Z, last 2026-12-29T00:12Z, commit e32b2f4. The error text is in flisk-sh/.github-private, branch trace-notes, trace-notes.json; do not copy it into a public place. | 2026-12-29 01:28 | 2026-12-29 17:33 | https://github.com/flisk-sh/chat/pull/1256 |
+| flisk-sh/learn | Trace group d08ec986b653b450: learn / unexpected, 1 events, first 2026-12-28T22:32Z, last 2026-12-28T22:32Z, commit 340cec8. The error text is in flisk-sh/.github-private, branch trace-notes, trace-notes.json; do not copy it into a public place. Our own code threw it. | 2026-12-29 01:28 | 2026-12-29 17:33 | https://github.com/flisk-sh/learn/pull/249 |
 | flisk-sh/platform | fresh | 2026-12-29 14:02 | 2026-12-29 16:47 | https://github.com/flisk-sh/platform/pull/130 |
 | flisk-sh/jobs | test | 2026-12-28 17:30 | 2026-12-29 00:24 | https://github.com/flisk-sh/jobs/pull/144 |
 | flisk-sh/login | Trace group ffa427b49a8bad39: login /page error, 2 events, first 2026-12-28T12:46Z, last 2026-12-28T12:46Z, commit unknown. The error text is in flisk-sh/.github-private, branch trace-notes, trace-notes.json; do not copy it into a public place. | 2026-12-28 19:33 | 2026-12-28 23:04 | https://github.com/flisk-sh/login/pull/117 |
@@ -23,7 +25,6 @@
 | flisk-sh/demos | SonarCloud Code Analysis (cancelled) | 2026-12-27 17:36 | 2026-12-27 20:22 | https://github.com/flisk-sh/demos/pull/63 |
 | flisk-sh/flisk-inference | Trace group d539537f222ef0d5: inference /v<n>/chat/completions error, 139 events, first 2026-12-22T21:37Z, last 2026-12-27T03:09Z, commit unknown. The error text is in flisk-sh/.github-private, branch trace-notes, trace-notes.json; do not copy it into a public place. | 2026-12-24 19:24 | 2026-12-27 19:14 | https://github.com/flisk-sh/flisk-inference/pull/266 |
 | flisk-sh/ads | partner-path | 2026-12-27 17:36 | 2026-12-27 19:14 | https://github.com/flisk-sh/ads/pull/72 |
-| flisk-sh/translate | Trace group 372eff09504b392c: translate /api/translate error, 2 events, first 2026-12-26T18:47Z, last 2026-12-26T18:47Z, commit unknown. The error text is in flisk-sh/.github-private, branch trace-notes, trace-notes.json; do not copy it into a public place. | 2026-12-24 19:24 | 2026-12-27 14:05 | https://github.com/flisk-sh/translate/pull/62 |
 | flisk-sh/flisk-tools | Trace group bb879a21700515ac: tools /api/count error, 1 events, first 2026-12-26T18:47Z, last 2026-12-26T18:47Z, commit unknown. The error text is in flisk-sh/.github-private, branch trace-notes, trace-notes.json; do not copy it into a public place. | 2026-12-26 22:30 | 2026-12-27 13:26 | https://github.com/flisk-sh/flisk-tools/pull/184 |
 | flisk-sh/run-my-agents | Trace group ab3da1b920857685: run-my-agents /api/count error, 1 events, first 2026-12-26T18:47Z, last 2026-12-26T18:47Z, commit unknown. The error text is in flisk-sh/.github-private, branch trace-notes, trace-notes.json; do not copy it into a public place. | 2026-12-26 22:30 | 2026-12-27 13:26 | https://github.com/flisk-sh/run-my-agents/pull/555 |
 | flisk-sh/readme-score | Trace group 7f852b11c6bfea9d: readme-score /api/count error, 1 events, first 2026-12-26T18:47Z, last 2026-12-26T18:47Z, commit unknown. The error text is in flisk-sh/.github-private, branch trace-notes, trace-notes.json; do not copy it into a public place. | 2026-12-26 22:30 | 2026-12-27 13:26 | https://github.com/flisk-sh/readme-score/pull/186 |
@@ -43,7 +44,6 @@
 | flisk-sh/trends | gel / GEL guards | 2026-12-26 01:28 | 2026-12-26 18:23 | https://github.com/flisk-sh/trends/pull/8 |
 | flisk-sh/flisk-user-management | 🩺 Flisk doctor | 2026-12-26 13:29 | 2026-12-26 14:30 | https://github.com/flisk-sh/flisk-user-management/pull/60 |
 | flisk-sh/flisk-skills | validate | 2026-12-26 00:24 | 2026-12-26 01:28 | https://github.com/flisk-sh/flisk-skills/pull/88 |
-| flisk-sh/videos | deploy / Deploy, Test | 2026-12-25 21:30 | 2026-12-26 00:24 | https://github.com/flisk-sh/videos/pull/79 |
 | flisk-sh/flisk-export | publish | 2026-12-25 20:29 | 2026-12-26 00:24 | https://github.com/flisk-sh/flisk-export/pull/109 |
 | flisk-sh/releases | notify | 2026-12-25 00:17 | 2026-12-25 16:25 | https://github.com/flisk-sh/releases/pull/46 |
 | flisk-sh/secrets | rotate | 2026-12-25 02:24 | 2026-12-25 09:34 | https://github.com/flisk-sh/secrets/pull/149 |
@@ -51,7 +51,6 @@
 | flisk-sh/flisk-docker-compose-example | 🐳 Docker Compose project setup E2E | 2026-12-24 00:22 | 2026-12-24 01:35 | https://github.com/flisk-sh/flisk-docker-compose-example/pull/67 |
 | flisk-sh/create-microservices | Test | 2026-12-24 00:22 | 2026-12-24 01:35 | https://github.com/flisk-sh/create-microservices/pull/49 |
 | flisk-sh/scoop-bucket | publish | 2026-12-21 20:42 | 2026-12-23 23:29 | https://github.com/flisk-sh/scoop-bucket/pull/35 |
-| flisk-sh/live-preview | first-run | 2026-12-23 13:23 | 2026-12-23 23:29 | https://github.com/flisk-sh/live-preview/pull/52 |
 | flisk-sh/flisk-demo-animation | deploy | 2026-12-23 19:30 | 2026-12-23 23:29 | https://github.com/flisk-sh/flisk-demo-animation/pull/47 |
 | flisk-sh/control | Tests and app build (cancelled) | 2026-12-23 01:35 | 2026-12-23 22:24 | https://github.com/flisk-sh/control/pull/32 |
 | flisk-sh/account | test, deploy / Deploy | 2026-12-23 19:30 | 2026-12-23 22:24 | https://github.com/flisk-sh/account/pull/36 |
@@ -77,8 +76,6 @@
 | flisk-sh/flisk.si | Live sites with the menu of assets/side.js, all 3 of them, side menu: "API keys" is lit, and another page is open (wide, empty and 1 more), Live sites with the menu of assets/side.js, all 3 of them, side menu: there is no side menu (phone, empty) | 2026-12-28 06:25 |
 | flisk-sh/code | SonarCloud Code Analysis | 2026-12-28 14:24 |
 | flisk-sh/partners | Live site https://partners.flisk.si/: needs a new sitemap.xml, and GEL cannot place it by rule (the wrangler file at the root serves partners.flisk.si, ads.flisk.si): serve /sitemap.xml with the pages that answer 200 and may be indexed, and name it in robots.txt, Live site https://partners.flisk.si/ side menu: the words do not start in one line: 48 px, but 53 px at "Search or jump to Ctrl K" (wide, signed out and 3 more), Live site https://partners.flisk.si/ side menu: sticks out of the menu: "sample" (folded, twelve projects) | 2026-12-28 19:33 |
-| flisk-sh/chat | Trace group 3d2e68afbb775816: chat / unexpected, 6 events, first 2026-12-29T00:22Z, last 2026-12-29T00:23Z, commit e32b2f4. The error text is in flisk-sh/.github-private, branch trace-notes, trace-notes.json; do not copy it into a public place. Our own code threw it., Trace group 211251aab1097000: chat /reviews unexpected, 4 events, first 2026-12-29T00:22Z, last 2026-12-29T00:22Z, commit e32b2f4. The error text is in flisk-sh/.github-private, branch trace-notes, trace-notes.json; do not copy it into a public place. Our own code threw it., Trace group 876ad34940ed1d87: chat /api/run unexpected, 1 events, first 2026-12-29T00:14Z, last 2026-12-29T00:14Z, commit e32b2f4. The error text is in flisk-sh/.github-private, branch trace-notes, trace-notes.json; do not copy it into a public place., Trace group 165f1c3eef676242: chat /api/run unexpected, 1 events, first 2026-12-29T00:12Z, last 2026-12-29T00:12Z, commit e32b2f4. The error text is in flisk-sh/.github-private, branch trace-notes, trace-notes.json; do not copy it into a public place. | 2026-12-29 01:28 |
-| flisk-sh/learn | Trace group d08ec986b653b450: learn / unexpected, 1 events, first 2026-12-28T22:32Z, last 2026-12-28T22:32Z, commit 340cec8. The error text is in flisk-sh/.github-private, branch trace-notes, trace-notes.json; do not copy it into a public place. Our own code threw it. | 2026-12-29 01:28 |
 | flisk-sh/voto | No new migration waits for a person | 2026-12-29 01:28 |
 | flisk-sh/cogito | deploy / Deploy | 2026-12-29 02:53 |
 | flisk-sh/gardener | deploy / Deploy | 2026-12-29 08:24 |
@@ -88,6 +85,9 @@
 | flisk-sh/cilytics | health / Deploy health | 2026-12-29 14:02 |
 | flisk-sh/analytics | measure | 2026-12-29 16:47 |
 | flisk-sh/awesome-flisk-framework | check | 2026-12-29 16:47 |
+| flisk-sh/videos | Check | 2026-12-29 17:33 |
+| flisk-sh/live-preview | first-run | 2026-12-29 17:33 |
+| flisk-sh/translate | Trace group 1c7e8f7b7047adcb: translate /api/translate error, 32 events, first 2026-12-29T11:35Z, last 2026-12-29T11:35Z, commit unknown. The error text is in flisk-sh/.github-private, branch trace-notes, trace-notes.json; do not copy it into a public place., Trace group 8175883da56fa43d: translate /api/translate error, 1 events, first 2026-12-29T11:35Z, last 2026-12-29T11:35Z, commit unknown. The error text is in flisk-sh/.github-private, branch trace-notes, trace-notes.json; do not copy it into a public place. | 2026-12-29 17:33 |
 ## Kinds of mistakes
 
 What the merged fixes of the last 90 days say about themselves ([why](https://github.com/flisk-sh/gel/blob/main/docs/adr/0106-a-mistake-seen-twice-goes-on-the-fix-list.md)).
