@@ -1,5 +1,5 @@
 {
-  "at": "2026-12-29T19:03:51.108Z",
+  "at": "2026-12-29T19:59:04.185Z",
   "repos": {
     "flisk-sh/translate": [
       "Trace group 1c7e8f7b7047adcb: translate /api/translate error, 32 events, first 2026-12-29T11:35Z, last 2026-12-29T11:35Z, commit unknown. The error text is in flisk-sh/.github-private, branch trace-notes, trace-notes.json; do not copy it into a public place.",
@@ -273,15 +273,6 @@
       "doneAt": "2026-12-27T12:54:16.144Z",
       "how": "stopped after a merge"
     },
-    "684069a7766c3ace": {
-      "repo": "flisk-sh/jobs",
-      "since": "2026-12-26T21:51:23.911Z",
-      "listedAt": "2026-12-26T21:51:23.911Z",
-      "last": "2026-12-26T19:29:26.629Z",
-      "status": "done",
-      "doneAt": "2026-12-27T12:54:16.144Z",
-      "how": "stopped after a merge"
-    },
     "86791edba15dc5fc": {
       "repo": "flisk-sh/platform",
       "since": "2026-12-26T05:55:08.698Z",
@@ -400,6 +391,15 @@
       "last": "2026-12-26T23:30:44.527Z",
       "status": "done",
       "doneAt": "2026-12-27T13:20:49.312Z",
+      "how": "stopped after a merge"
+    },
+    "684069a7766c3ace": {
+      "repo": "flisk-sh/jobs",
+      "since": "2026-12-26T21:51:23.911Z",
+      "listedAt": "2026-12-26T21:51:23.911Z",
+      "last": "2026-12-26T19:29:26.629Z",
+      "status": "done",
+      "doneAt": "2026-12-27T12:54:16.144Z",
       "how": "stopped after a merge"
     },
     "c129e58d43ef8de9": {
