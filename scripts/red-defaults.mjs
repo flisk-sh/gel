@@ -8,7 +8,7 @@ import { GUARD_NAMES, WHOLE_TREE } from "../lib/guards.mjs";
 import { judgeLine, toJudge } from "../lib/to-judge.mjs";
 import { newest } from "../lib/merge-green.mjs";
 import { DAYS, fixesOf, kinds, kindsMarkdown, repeats } from "../lib/mistakes.mjs";
-import { redWorkflows } from "../lib/red-workflows.mjs";
+import { GUIDE, redWorkflows } from "../lib/red-workflows.mjs";
 import { orgGh } from "../lib/org-pr.mjs";
 import { brokenSites } from "../lib/site-watch.mjs";
 import { tracedRepos } from "../lib/trace-watch.mjs";
@@ -82,4 +82,4 @@ try { before = JSON.parse(readFileSync(opt("previous") ?? "/dev/null", "utf8")).
 const mergedFix = (repo) => { try { return api(`search/issues?q=${encodeURIComponent(`repo:${repo} is:pr is:merged head:claude/ fix(ci)`)}&sort=updated&per_page=1`).items?.[0]?.html_url; } catch { return undefined; } };
 const history = updateHistory(before, everRed, at, mergedFix, held);
 if (opt("report")) (await import("node:fs")).writeFileSync(opt("report"), `${reportMarkdown(history, at, blocked, sonar)}${kindsMarkdown(kinds(fixes))}`);
-console.log(JSON.stringify({ at, ...inTurn(red, at), blocked, sonar, kinds: kinds(fixes), history }, null, 2));
+console.log(JSON.stringify({ at, guide: `Red checks and lines that start with "Workflow". ${GUIDE}`, ...inTurn(red, at), blocked, sonar, kinds: kinds(fixes), history }, null, 2));

@@ -14,7 +14,7 @@ On 2026-12-29 thirteen repositories had red workflows, and an agent repaired the
 1. **The list also holds a workflow whose newest run on the default branch failed on an older commit** (`lib/red-workflows.mjs`). Left out are workflows that are switched off or deleted, a run a person started by hand, a job stopped by billing, and a run from before a merged CI repair: its next run has to tell. The line says that the checks of the newest commit can be green, because the fixer skips a red check when nothing is red.
 2. **A north star that was measured and missed its target is not on the list.** That is red on purpose, and only the product can change it. GEL knows it by the number that the run published. A run that published none is broken and is listed.
 3. **`dependabot-lockfile` is a new check with a fixer.** It reports. The fixer changes one word that a person wrote, which `dependabot-config` never does, because the entry cannot work as it is.
-4. **What needs judgement stays with the cloud fixer.** The other repairs of that day were each a case of its own: a test that asked the real network, a deploy check that looked for old text, a check that tried one sample. A rule for one case would guess.
+4. **What needs judgement stays with the cloud fixer.** The other repairs of that day were each a case of its own: a test that asked the real network, a deploy check that looked for old text, a check that tried one sample. A rule for one case would guess. How each was repaired is in [docs/red-checks.md](../red-checks.md), and the list names that file. A person merges every change to it ([ADR 0081](0081-an-error-from-traces-is-settled-only-when-it-stays-away.md)).
 
 ## Alternatives
 

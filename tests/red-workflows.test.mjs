@@ -1,8 +1,10 @@
 // The runs of 2026-12-29 that the checks of the newest commit did not show (docs/adr/0126).
 import { test } from "node:test";
 import assert from "node:assert/strict";
-import { jobKey, redWorkflows } from "../lib/red-workflows.mjs";
-import { counted, inTurn } from "../lib/red-defaults.mjs";
+import { readFileSync } from "node:fs";
+import { GUIDE, jobKey, redWorkflows } from "../lib/red-workflows.mjs";
+import { GUIDE_PATHS } from "../lib/merge-green.mjs";
+import { counted, inTurn, isCiRepair } from "../lib/red-defaults.mjs";
 
 const NOW = Date.parse("2026-12-29T18:00:00Z");
 const run = (over = {}) => ({ id: 1, workflow_id: 7, name: "Model health", event: "schedule", status: "completed", conclusion: "failure", head_sha: "old", created_at: "2026-12-28T17:00:00Z", html_url: "https://github.com/o/r/actions/runs/1", ...over });
@@ -30,7 +32,7 @@ function github({ runs, flow = { state: "active", path: ".github/workflows/model
 test("a weekly job that failed before the last merge is red, with its job, step and run", () => {
   const [line, ...more] = github({ runs: [run()] })();
   assert.deepEqual(more, []);
-  assert.match(line, /^Workflow "Model health" failed in its newest run, on an older commit, .*: job models, step Run check, https:\/\/github\.com\/o\/r\/actions\/runs\/1$/);
+  assert.match(line, /^Workflow "Model health" failed in its newest run, on an older commit, .*: job models, step Run check, https:\/\/github\.com\/o\/r\/actions\/runs\/1\. How to repair it: docs\/red-checks\.md of flisk-sh\/gel$/);
   assert.deepEqual(counted([line]), [line], "it makes the repository red");
   const entry = { repo: "o/r", failing: [line] };
   assert.deepEqual(inTurn([entry], new Date(NOW).toISOString()).red, [entry], "and the fixer takes it like a red check");
@@ -96,4 +98,12 @@ test("a quiet repository costs two requests", () => {
   const look = github({ runs: [] });
   look();
   assert.equal(look.asked.length, 2);
+});
+
+test("the guide a line names is there, says what the lines start with, and only a person changes it", () => {
+  const file = /docs\/\S+\.md/.exec(GUIDE)[0], guide = readFileSync(new URL(`../${file}`, import.meta.url), "utf8");
+  assert.ok(GUIDE_PATHS.includes(file));
+  assert.match(guide, /start with "Workflow"/);
+  for (const t of ["claude/", "fix(ci):"]) assert.ok(guide.includes(t), t);
+  assert.ok(isCiRepair({ title: "fix(ci): x", head: { ref: "claude/x" } }), "the title it asks for is the one that keeps the line off the list");
 });

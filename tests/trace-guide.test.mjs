@@ -15,7 +15,7 @@ test("no green pull request changes the fixer's instructions: it waits for the o
     pr: { url: `https://github.com/flisk-sh/${repo}/pull/1`, title: "t", body: "", headRefName: "claude/x", headRefOid: head, baseRefName: "main", createdAt: T, author: { login: "odykyi" }, labels: [], commits: [], files: [{ path: "README.md" }, { path }], mergeable: "MERGEABLE", pushes: [{ activity_type: "branch_creation", after: head, actor: { login: "odykyi" } }] },
     repo, base: "main", runs: [{ name: "selftest", status: "completed", conclusion: "success", started_at: T, completed_at: T }], now: Date.parse(T) + 3_600_000,
   });
-  assert.deepEqual(GUIDE_PATHS, ["docs/trace-groups.md", "docs/visitor-issues.md", "tests/trace-guide.test.mjs"]);
+  assert.deepEqual(GUIDE_PATHS, ["docs/red-checks.md", "docs/trace-groups.md", "docs/visitor-issues.md", "tests/trace-guide.test.mjs"]);
   for (const p of GUIDE_PATHS) { const { verdict: v, why } = ask(p); assert.deepEqual([v, pullState(v, why)], ["skip", "owner"], p); }
   assert.equal(ask("docs/loops.md").verdict, "merge");
 });
