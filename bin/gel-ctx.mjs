@@ -5,6 +5,7 @@ import { readFileSync, writeFileSync, existsSync } from "node:fs";
 import { resolve, relative, isAbsolute, sep } from "node:path";
 import { collectChecks, collectDeployRuns, DEFAULT_WAIT_SECONDS } from "../lib/ctx-collect.mjs";
 import { sitesOf } from "../lib/stages.mjs";
+import { readShared } from "../lib/glossary.mjs";
 import { loadConfig, InputError } from "../lib/config.mjs";
 
 // The output path comes from the command line: keep it inside the working directory or the runner's temp directory.
@@ -49,9 +50,6 @@ if (String(stages).startsWith("https://raw.githubusercontent.com/")) try {
   const res = await fetch(stages, { signal: AbortSignal.timeout(8000) });
   if (res.ok) ctx.stages = sitesOf(await res.json(), process.env.GITHUB_REPOSITORY);
 } catch (e) { console.error(`gel-ctx: stages: ${String(e.message).replace(/[\r\n]+/g, " ")}`); }
-if (String(glossary).startsWith("https://raw.githubusercontent.com/")) try {
-  const res = await fetch(glossary, { signal: AbortSignal.timeout(8000) });
-  if (res.ok) ctx.glossary = (await res.text()).slice(0, 200_000);
-  else console.error(`gel-ctx: glossary: answered ${res.status}, so only the words of this repository are checked`);
-} catch (e) { console.error(`gel-ctx: glossary: ${String(e.message).replace(/[\r\n]+/g, " ")}`); }
+const words = await readShared(glossary, (why) => console.error(`gel-ctx: glossary: ${why}`));
+if (words) ctx.glossary = words;
 writeFileSync(out, JSON.stringify(ctx));
