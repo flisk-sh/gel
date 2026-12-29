@@ -70,7 +70,7 @@ gh workflow run "Ensure reviewers CODEOWNERS" -R flisk-sh/gel -f only=fleet     
 The `Open source basics` workflow (`.github/workflows/open-source.yml`, `scripts/open-source.mjs`, rules in `lib/open-source.mjs`) runs daily over every public, non-archived flisk-sh repo that is no fork, with or without GEL ([ADR 0127](docs/adr/0127-gel-adds-what-an-open-source-repository-needs.md)).
 
 - Topics and a description are written only where GitHub has none, from `house/flisk/topics.json` first, then the repo's own files. To choose better ones, set them on GitHub or add the repo to that file.
-- The link of a repo's own site goes in the Website field and at the end of the description, where it is missing and the site answers. `"site"` in the same file names another address, or `null` for none.
+- Every repo's link goes in the Website field and at the end of the description; the job adds it where it is missing. `"site"` in the same file names it for a repo with an empty Website; `"was"` beside it names an old Website to replace.
 - A missing licence is one PR on `gel/licence`. Where `package.json` already says MIT the merge job lands it. Otherwise it carries `hold`: only the owner takes that label off, never an agent. A closed PR is a no and stays closed.
 - Do not copy CONTRIBUTING, SECURITY or a code of conduct into a repo. GitHub shows the ones in flisk-sh/.github.
 
