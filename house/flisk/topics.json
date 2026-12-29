@@ -2,6 +2,8 @@
   "all": ["flisk"],
   "repos": {
     "account": { "topics": ["cloudflare-workers", "single-sign-on", "user-account"], "about": "Your Flisk Account page: who you are on every Flisk site. https://account.flisk.si" },
+    "awesome-claude-agents": { "topics": ["claude", "ai-agents", "awesome-list", "awesome"], "about": "Ready agents for Claude: what each one does, what it can touch and how to run it." },
+    "awesome-claude-apps": { "topics": ["claude", "ai-apps", "awesome-list", "awesome"], "about": "Apps to use with Claude: every Flisk app, then the best from others." },
     "badges": { "topics": ["badges", "open-source", "contributors"], "about": "Badges for people whose pull requests were merged into flisk-sh. https://badges.flisk.si" },
     "bot": { "topics": ["ai-agents", "cloudflare-workers", "agent"], "about": "A durable Flisk agent that takes jobs from the open jobs board. https://bot.flisk.si" },
     "brain": { "topics": ["claude-code", "ai-agents", "memory", "search"], "about": "Memory for your coding agents: browse and search past Claude Code sessions on your computer." },
