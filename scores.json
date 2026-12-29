@@ -1219,5 +1219,16 @@
   "falseBlocks": 0,
   "wrong": [],
   "ok": true
+ },
+ {
+  "guard": "main-input-autofocus",
+  "cases": 11,
+  "good": 8,
+  "bad": 3,
+  "recall": 1,
+  "precision": 1,
+  "falseBlocks": 0,
+  "wrong": [],
+  "ok": true
  }
 ]
