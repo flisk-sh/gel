@@ -1,5 +1,5 @@
 {
-  "at": "2026-12-29T08:33:41.980Z",
+  "at": "2026-12-29T08:53:48.584Z",
   "days": 7,
   "batch": {
     "prs": 1232,
@@ -974,18 +974,18 @@
       "file": "merge-green.yml",
       "kind": "on-pr",
       "does": "merges agent, Dependabot and org pull requests that are green",
-      "last": "2026-12-29T08:21:26Z",
-      "lastGood": "2026-12-29T08:21:26Z",
-      "url": "https://github.com/flisk-sh/gel/actions/runs/52480757902",
+      "last": "2026-12-29T08:52:04Z",
+      "lastGood": "2026-12-29T08:52:04Z",
+      "url": "https://github.com/flisk-sh/gel/actions/runs/52485469702",
       "state": "works"
     },
     {
       "file": "pr-conflicts.yml",
       "kind": "on-pr",
       "does": "resolves conflicts on our own branches",
-      "last": "2026-12-29T07:51:07Z",
-      "lastGood": "2026-12-29T07:51:07Z",
-      "url": "https://github.com/flisk-sh/gel/actions/runs/52476275367",
+      "last": "2026-12-29T08:37:23Z",
+      "lastGood": "2026-12-29T08:37:23Z",
+      "url": "https://github.com/flisk-sh/gel/actions/runs/52483216058",
       "state": "works"
     },
     {
@@ -1010,18 +1010,18 @@
       "file": "fix-report.yml",
       "kind": "watch",
       "does": "writes this page and the fixers' numbers",
-      "last": "2026-12-29T02:27:23Z",
-      "lastGood": "2026-12-29T02:27:23Z",
-      "url": "https://github.com/flisk-sh/gel/actions/runs/52433180938",
+      "last": "2026-12-29T08:32:06Z",
+      "lastGood": "2026-12-29T08:32:06Z",
+      "url": "https://github.com/flisk-sh/gel/actions/runs/52482396784",
       "state": "works"
     },
     {
       "file": "heartbeat.yml",
       "kind": "watch",
       "does": "starts the merge job when GitHub's schedule is late",
-      "last": "2026-12-29T08:06:11Z",
-      "lastGood": "2026-12-29T08:06:11Z",
-      "url": "https://github.com/flisk-sh/gel/actions/runs/52478439862",
+      "last": "2026-12-29T08:36:50Z",
+      "lastGood": "2026-12-29T08:36:50Z",
+      "url": "https://github.com/flisk-sh/gel/actions/runs/52483129412",
       "state": "works"
     },
     {
@@ -1092,9 +1092,9 @@
       "file": "person-deletes-watch.yml",
       "kind": "watch",
       "does": "alarm when many people's data is deleted",
-      "last": "2026-12-29T08:22:07Z",
-      "lastGood": "2026-12-29T08:22:07Z",
-      "url": "https://github.com/flisk-sh/gel/actions/runs/52480860346",
+      "last": "2026-12-29T08:49:45Z",
+      "lastGood": "2026-12-29T08:49:45Z",
+      "url": "https://github.com/flisk-sh/gel/actions/runs/52485112583",
       "state": "works"
     },
     {
@@ -1110,18 +1110,18 @@
       "file": "quota-gate.yml",
       "kind": "watch",
       "does": "bot check on a site whose traffic jumps",
-      "last": "2026-12-29T08:21:29Z",
-      "lastGood": "2026-12-29T08:21:29Z",
-      "url": "https://github.com/flisk-sh/gel/actions/runs/52480766141",
+      "last": "2026-12-29T08:52:08Z",
+      "lastGood": "2026-12-29T08:52:08Z",
+      "url": "https://github.com/flisk-sh/gel/actions/runs/52485477954",
       "state": "works"
     },
     {
       "file": "quota-watch.yml",
       "kind": "watch",
       "does": "alarm before the Workers request limit",
-      "last": "2026-12-29T07:51:11Z",
-      "lastGood": "2026-12-29T07:51:11Z",
-      "url": "https://github.com/flisk-sh/gel/actions/runs/52476283831",
+      "last": "2026-12-29T08:37:26Z",
+      "lastGood": "2026-12-29T08:37:26Z",
+      "url": "https://github.com/flisk-sh/gel/actions/runs/52483223860",
       "state": "works"
     },
     {
@@ -1137,18 +1137,18 @@
       "file": "ruleset-watch.yml",
       "kind": "watch",
       "does": "checks that main still requires its checks",
-      "last": "2026-12-29T08:06:18Z",
-      "lastGood": "2026-12-29T08:06:18Z",
-      "url": "https://github.com/flisk-sh/gel/actions/runs/52478456673",
+      "last": "2026-12-29T08:52:46Z",
+      "lastGood": "2026-12-29T08:52:46Z",
+      "url": "https://github.com/flisk-sh/gel/actions/runs/52485575189",
       "state": "works"
     },
     {
       "file": "schedule-watchdog.yml",
       "kind": "watch",
       "does": "starts scheduled jobs GitHub skipped, and watches the merge job",
-      "last": "2026-12-29T08:21:27Z",
-      "lastGood": "2026-12-29T08:21:27Z",
-      "url": "https://github.com/flisk-sh/gel/actions/runs/52480761825",
+      "last": "2026-12-29T08:52:06Z",
+      "lastGood": "2026-12-29T08:52:06Z",
+      "url": "https://github.com/flisk-sh/gel/actions/runs/52485473904",
       "state": "works"
     },
     {
