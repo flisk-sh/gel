@@ -1,6 +1,59 @@
 {
-  "at": "2026-12-29T00:24:41.821Z",
+  "at": "2026-12-29T01:28:04.183Z",
   "red": [
+    {
+      "repo": "flisk-sh/voto",
+      "branch": "main",
+      "private": false,
+      "failing": [
+        "No new migration waits for a person"
+      ]
+    },
+    {
+      "repo": "flisk-sh/code",
+      "branch": "main",
+      "private": false,
+      "failing": [
+        "SonarCloud Code Analysis"
+      ]
+    },
+    {
+      "repo": "flisk-sh/chat",
+      "branch": "main",
+      "private": false,
+      "failing": [
+        "Trace group 3d2e68afbb775816: chat / unexpected, 6 events, first 2026-12-29T00:22Z, last 2026-12-29T00:23Z, commit e32b2f4. The error text is in flisk-sh/.github-private, branch trace-notes, trace-notes.json; do not copy it into a public place. Our own code threw it.",
+        "Trace group 211251aab1097000: chat /reviews unexpected, 4 events, first 2026-12-29T00:22Z, last 2026-12-29T00:22Z, commit e32b2f4. The error text is in flisk-sh/.github-private, branch trace-notes, trace-notes.json; do not copy it into a public place. Our own code threw it.",
+        "Trace group 876ad34940ed1d87: chat /api/run unexpected, 1 events, first 2026-12-29T00:14Z, last 2026-12-29T00:14Z, commit e32b2f4. The error text is in flisk-sh/.github-private, branch trace-notes, trace-notes.json; do not copy it into a public place.",
+        "Trace group 165f1c3eef676242: chat /api/run unexpected, 1 events, first 2026-12-29T00:12Z, last 2026-12-29T00:12Z, commit e32b2f4. The error text is in flisk-sh/.github-private, branch trace-notes, trace-notes.json; do not copy it into a public place."
+      ]
+    },
+    {
+      "repo": "flisk-sh/awesome-mcp-servers",
+      "branch": "main",
+      "private": false,
+      "failing": [
+        "Live site https://mcps.flisk.si/: for its next stage, it does not say when somebody is finished (\"finished\" in docs/gel.json). Name what a visitor came for as docs/adr/0110 of flisk-sh/gel says: a button or link that is there already, or a page where the thing itself happens. Only when there is none, give the button a data-flisk-event name. A test checks that the name is on the page"
+      ]
+    },
+    {
+      "repo": "flisk-sh/learn",
+      "branch": "main",
+      "private": false,
+      "failing": [
+        "Trace group d08ec986b653b450: learn / unexpected, 1 events, first 2026-12-28T22:32Z, last 2026-12-28T22:32Z, commit 340cec8. The error text is in flisk-sh/.github-private, branch trace-notes, trace-notes.json; do not copy it into a public place. Our own code threw it."
+      ]
+    },
+    {
+      "repo": "flisk-sh/flisk-cli",
+      "branch": "main",
+      "private": false,
+      "failing": [
+        "Trace group 65a8198a2212ae4d: discord-bot /scheduled error, 1 events, first 2026-12-28T12:46Z, last 2026-12-28T12:46Z, commit unknown. The error text is in flisk-sh/.github-private, branch trace-notes, trace-notes.json; do not copy it into a public place."
+      ]
+    }
+  ],
+  "waiting": [
     {
       "repo": "flisk-sh/flisk.si",
       "branch": "main",
@@ -12,41 +65,32 @@
       ]
     },
     {
-      "repo": "flisk-sh/partners",
-      "branch": "main",
-      "private": false,
-      "failing": [
-        "Live site https://partners.flisk.si/: needs a new sitemap.xml, and GEL cannot place it by rule (the wrangler file at the root serves partners.flisk.si, ads.flisk.si): serve /sitemap.xml with the pages that answer 200 and may be indexed, and name it in robots.txt"
-      ]
-    },
-    {
-      "repo": "flisk-sh/flisk-cli",
-      "branch": "main",
-      "private": false,
-      "failing": [
-        "Trace group 65a8198a2212ae4d: discord-bot /scheduled error, 1 events, first 2026-12-28T12:46Z, last 2026-12-28T12:46Z, commit unknown. The error text is in flisk-sh/.github-private, branch trace-notes, trace-notes.json; do not copy it into a public place."
-      ]
-    },
-    {
       "repo": "flisk-sh/gel",
       "branch": "main",
       "private": false,
       "failing": [
+        "selftest",
         "A test fails on another day: \"a test that depends on the day is found, and one with a day of its own is not\" passes today and fails with the clock 3 days ahead. Give the test a day of its own, or make its dates relative to now. If it watches something that runs out, such as security.txt, renew that and leave the test.",
         "Mistake seen again: unknown-address-without-page, fixed 2 times in 2 repositories (https://github.com/flisk-sh/partners/pull/85, https://github.com/flisk-sh/pin-check/pull/52). Read those fixes. Add a check that finds the code from before each of them and nothing after it, at the level report, or widen the check that should have found it. The pull request is a fix with the lines \"Mistake: unknown-address-without-page\" and \"Keeps: rule <the check>\"",
         "Mistake seen again: dropped-connection-not-retried, fixed 2 times in 2 repositories (https://github.com/flisk-sh/badges/pull/65, https://github.com/flisk-sh/search/pull/189). Read those fixes. Add a check that finds the code from before each of them and nothing after it, at the level report, or widen the check that should have found it. The pull request is a fix with the lines \"Mistake: dropped-connection-not-retried\" and \"Keeps: rule <the check>\"",
         "Mistake seen again: one-case-of-two, fixed 2 times in 2 repositories (https://github.com/flisk-sh/grow/pull/312, https://github.com/flisk-sh/chat/pull/1255). Read those fixes. Add a check that finds the code from before each of them and nothing after it, at the level report, or widen the check that should have found it. The pull request is a fix with the lines \"Mistake: one-case-of-two\" and \"Keeps: rule <the check>\"",
         "Warnings to judge: docker-hardening, 754 open in 18 repositories. Read the code at each of these places and decide whether you would change it because of the warning: flisk-sh/flisk-import e2e/corpus/custom-dockerfile/svc/docker/Dockerfile.prod:1, flisk-sh/vercel-store services/store/storefront-web/Dockerfile:16, flisk-sh/flisk-import e2e/corpus/node-api-build/api/Dockerfile:1, flisk-sh/flisk-restaurant-example services/guest/reservation-api/.autogenerated/Dockerfile.app.autogenerated:56, flisk-sh/flisk-erp-system services/analytics/business-intelligence-api/.autogenerated/Dockerfile.app.autogenerated:70, flisk-sh/flisk-saas-starter services/app/dashboard-app/.autogenerated/Dockerfile.app.autogenerated:54, flisk-sh/flisk-template-launch services/app/web/Dockerfile:13, flisk-sh/flisk-cli tests/e2e/fixtures/byo-no-curl/Dockerfile:2, flisk-sh/flisk-erp-system services/analytics/analytics-portal-api/.autogenerated/Dockerfile.app.autogenerated:96, flisk-sh/flisk-erp-system services/analytics/bi-dashboard-app/.autogenerated/Dockerfile.app.autogenerated:54. Write each into docs/gel-labels.json as {\"guard\": \"docker-hardening\", \"repo\", \"file\", \"line\", \"verdict\": \"real\" or \"false\", \"why\"}. Who wrote the check does not judge it. A wrong one also becomes a good case of the check, and the check is made narrower. With 95% right of 5 or more, add the check to \"new\" in house/flisk/house.json (docs/adr/0111)"
       ]
-    }
-  ],
-  "waiting": [
+    },
     {
-      "repo": "flisk-sh/awesome-mcp-servers",
+      "repo": "flisk-sh/cilytics",
       "branch": "main",
       "private": false,
       "failing": [
-        "Live site https://mcps.flisk.si/: for its next stage, it does not say when somebody is finished (\"finished\" in docs/gel.json). Name what a visitor came for as docs/adr/0110 of flisk-sh/gel says: a button or link that is there already, or a page where the thing itself happens. Only when there is none, give the button a data-flisk-event name. A test checks that the name is on the page"
+        "health / Deploy health"
+      ]
+    },
+    {
+      "repo": "flisk-sh/partners",
+      "branch": "main",
+      "private": false,
+      "failing": [
+        "Live site https://partners.flisk.si/: needs a new sitemap.xml, and GEL cannot place it by rule (the wrangler file at the root serves partners.flisk.si, ads.flisk.si): serve /sitemap.xml with the pages that answer 200 and may be indexed, and name it in robots.txt"
       ]
     }
   ],
@@ -321,13 +365,13 @@
       "pr": "https://github.com/flisk-sh/secrets/pull/149"
     },
     "flisk-sh/chat": {
-      "since": "2026-12-28T15:26:39.968Z",
+      "since": "2026-12-29T01:28:04.183Z",
       "failing": [
-        "models",
-        "measure / Measure north star"
-      ],
-      "fixedAt": "2026-12-29T00:24:41.821Z",
-      "pr": "https://github.com/flisk-sh/chat/pull/1156"
+        "Trace group 3d2e68afbb775816: chat / unexpected, 6 events, first 2026-12-29T00:22Z, last 2026-12-29T00:23Z, commit e32b2f4. The error text is in flisk-sh/.github-private, branch trace-notes, trace-notes.json; do not copy it into a public place. Our own code threw it.",
+        "Trace group 211251aab1097000: chat /reviews unexpected, 4 events, first 2026-12-29T00:22Z, last 2026-12-29T00:22Z, commit e32b2f4. The error text is in flisk-sh/.github-private, branch trace-notes, trace-notes.json; do not copy it into a public place. Our own code threw it.",
+        "Trace group 876ad34940ed1d87: chat /api/run unexpected, 1 events, first 2026-12-29T00:14Z, last 2026-12-29T00:14Z, commit e32b2f4. The error text is in flisk-sh/.github-private, branch trace-notes, trace-notes.json; do not copy it into a public place.",
+        "Trace group 165f1c3eef676242: chat /api/run unexpected, 1 events, first 2026-12-29T00:12Z, last 2026-12-29T00:12Z, commit e32b2f4. The error text is in flisk-sh/.github-private, branch trace-notes, trace-notes.json; do not copy it into a public place."
+      ]
     },
     "flisk-sh/md2html": {
       "since": "2026-12-21T01:08:46.531Z",
@@ -440,16 +484,10 @@
       "fixedAt": "2026-12-22T11:23:55.191Z"
     },
     "flisk-sh/learn": {
-      "since": "2026-12-26T13:29:32.474Z",
+      "since": "2026-12-29T01:28:04.183Z",
       "failing": [
-        "Trace group 78801d1f8a8583c4: learn /api error, 9 events, first 2026-12-26T22:26Z, last 2026-12-27T00:18Z, commit 34a9de0. The error text is in flisk-sh/.github-private, branch trace-notes, trace-notes.json; do not copy it into a public place.",
-        "Trace group 6288076bc7fdee9f: learn /api/badges error, 9 events, first 2026-12-26T21:46Z, last 2026-12-26T21:46Z, commit unknown. The error text is in flisk-sh/.github-private, branch trace-notes, trace-notes.json; do not copy it into a public place.",
-        "Trace group 5ab9ec07df56145c: learn /api/certificate error, 3 events, first 2026-12-26T19:22Z, last 2026-12-26T23:49Z, commit 34a9de0. The error text is in flisk-sh/.github-private, branch trace-notes, trace-notes.json; do not copy it into a public place.",
-        "Trace group 691558c3e36dd7b6: learn /api/exam/count error, 1 events, first 2026-12-26T20:41Z, last 2026-12-26T20:41Z, commit 34a9de0. The error text is in flisk-sh/.github-private, branch trace-notes, trace-notes.json; do not copy it into a public place.",
-        "Trace group 85893b39ccf22a87: learn /api/exam error, 1 events, first 2026-12-26T18:47Z, last 2026-12-26T18:47Z, commit unknown. The error text is in flisk-sh/.github-private, branch trace-notes, trace-notes.json; do not copy it into a public place."
-      ],
-      "fixedAt": "2026-12-27T13:26:52.533Z",
-      "pr": "https://github.com/flisk-sh/learn/pull/237"
+        "Trace group d08ec986b653b450: learn / unexpected, 1 events, first 2026-12-28T22:32Z, last 2026-12-28T22:32Z, commit 340cec8. The error text is in flisk-sh/.github-private, branch trace-notes, trace-notes.json; do not copy it into a public place. Our own code threw it."
+      ]
     },
     "flisk-sh/flisk-demo-animation": {
       "since": "2026-12-23T19:30:43.301Z",
@@ -660,12 +698,10 @@
       "pr": "https://github.com/flisk-sh/search/pull/189"
     },
     "flisk-sh/voto": {
-      "since": "2026-12-27T22:26:50.412Z",
+      "since": "2026-12-29T01:28:04.183Z",
       "failing": [
-        "Trace group 34ad42ad93db4e40: voto /page error, 2 events, first 2026-12-27T18:36Z, last 2026-12-27T18:36Z, commit unknown. The error text is in flisk-sh/.github-private, branch trace-notes, trace-notes.json; do not copy it into a public place."
-      ],
-      "fixedAt": "2026-12-28T13:29:38.954Z",
-      "pr": "https://github.com/flisk-sh/voto/pull/55"
+        "No new migration waits for a person"
+      ]
     },
     "flisk-sh/flisk-skills": {
       "since": "2026-12-26T00:24:45.090Z",
@@ -676,12 +712,10 @@
       "pr": "https://github.com/flisk-sh/flisk-skills/pull/88"
     },
     "flisk-sh/cilytics": {
-      "since": "2026-12-26T01:28:40.291Z",
+      "since": "2026-12-29T01:28:04.183Z",
       "failing": [
-        "Live site https://cilytics.flisk.si/: needs a new sitemap.xml, and GEL cannot place it by rule (no wrangler file at the root): serve /sitemap.xml with the pages that answer 200 and may be indexed, and name it in robots.txt"
-      ],
-      "fixedAt": "2026-12-26T20:27:40.446Z",
-      "pr": "https://github.com/flisk-sh/cilytics/pull/105"
+        "health / Deploy health"
+      ]
     },
     "flisk-sh/trends": {
       "since": "2026-12-26T01:28:40.291Z",
