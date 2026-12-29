@@ -24,5 +24,5 @@ Date: 2026-12-29. Status: accepted. The owner asked that GEL fixes mixed words i
 ## Consequences
 
 - This changes what a page says, so it goes further than [ADR 0002](0002-fixers-only-rewrite-what-keeps-behaviour.md): the glossary is the approval. Undo it by reverting the pull request and taking the line out of the glossary.
-- Tried on 120 public repositories with "log in" and "log out": 45 texts in Chat, flisk-cli and flisk.si, all right, and none in the 40 Dutch texts beside them.
+- Tried on 120 public repositories with "log in" and "log out": 44 texts in Chat, flisk-cli and flisk.si, all right, and none in the 40 Dutch texts beside them.
 - A phrase in the middle of a sentence is not found.
