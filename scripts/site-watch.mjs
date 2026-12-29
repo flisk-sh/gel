@@ -18,7 +18,7 @@ import { CILYTICS, siteHealth, oldAddress } from "../lib/site-health.mjs";
 import { ghBin } from "../lib/org-pr.mjs";
 import { siteUrls } from "../lib/safe-deploy.mjs";
 import { checkSitemap, locsOf, isFlisk, placeFor, PLACE_FILES, reportedPages, sitePages } from "../lib/sitemap.mjs";
-import { BLOCK, byRepo, CHROME_ARGS, ownersOf, seoGaps, visit } from "../lib/site-watch.mjs";
+import { BLOCK, byRepo, CHROME_ARGS, chromeGaps, ownersOf, seoGaps, visit } from "../lib/site-watch.mjs";
 
 const argv = process.argv.slice(2);
 const opt = (k) => { const i = argv.indexOf(`--${k}`); return i >= 0 ? argv[i + 1] : undefined; };
@@ -124,6 +124,15 @@ for (const v of visits) {
   if (!judged(v) || oldAddress(v, hosts, (h) => owner.get(h))) continue; // an old address is not to be found (docs/adr/0116)
   const gaps = seoGaps(v);
   for (const g of gaps) console.error(`search  ${g.host}: ${g.text.split(". ")[0]}`); // the list itself is only in the run's summary
+  v.problems.push(...gaps);
+}
+
+// A site that shows the shared bar and no header or footer of its own (chromeGaps, ADR 0124). A sign-in page is a page for visitors too.
+for (const v of visits) {
+  const { host, pathname } = new URL(v.url);
+  if (!sites.includes(v.url) || pathname !== "/" || !isFlisk(host) || templates.has(owner.get(host))) continue;
+  const gaps = chromeGaps(v);
+  for (const g of gaps) console.error(`chrome  ${host}: ${g.text}`);
   v.problems.push(...gaps);
 }
 

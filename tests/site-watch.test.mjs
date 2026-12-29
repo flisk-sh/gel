@@ -1,6 +1,7 @@
 import { test } from "node:test";
 import assert from "node:assert/strict";
-import { brokenSites, byRepo, judge, ownersOf, seoGaps, visit } from "../lib/site-watch.mjs";
+import { brokenSites, byRepo, chromeGaps, judge, ownersOf, seoGaps, visit } from "../lib/site-watch.mjs";
+import { counted } from "../lib/red-defaults.mjs";
 import { siteUrl, siteUrls } from "../lib/safe-deploy.mjs";
 
 const URL_ = "https://games.flisk.si/";
@@ -153,4 +154,21 @@ test("a front page that works is told what a search engine misses", () => {
   assert.deepEqual(seoGaps(look({ noindex: true })), []);
   assert.deepEqual(seoGaps(look({}, { state: "unknown" })), []);
   assert.deepEqual(seoGaps({ url, state: "ok", seen: { url: "https://login.flisk.si/", title: "Sign in", head } }), []);
+});
+
+test("a front page with the shared bar only lacks a header, and one line in flisk.si repairs it", () => {
+  const url = "https://voto.flisk.si/";
+  const gap = (own, more = {}) => chromeGaps({ url, state: "ok", seen: { url, front: true, bare: false, header: "named", own: { header: true, footer: true, fills: false, ...own }, ...more } });
+  assert.deepEqual(gap({}), []);
+  const [line] = gap({ header: false, footer: false });
+  assert.equal(line.host, "flisk.si");
+  assert.match(line.text, /no header of its own .*bar\.heads.* and no footer .*bar\.foots/);
+  const listed = byRepo([{ url, problems: [line] }], (h) => ({ "flisk.si": "flisk-sh/flisk.si" })[h])["flisk-sh/flisk.si"];
+  assert.match(listed[0], /^Live site https:\/\/voto\.flisk\.si\/: for visitors, /);
+  assert.deepEqual(counted(listed), []); // nothing is broken: it waits behind what is
+  assert.deepEqual(gap({ footer: false, fills: true }), [], "an app that fills the window needs no footer");
+  assert.deepEqual(gap({ header: false }, { bare: true }), []);
+  assert.deepEqual(gap({ header: false }, { front: false }), []);
+  assert.deepEqual(gap({ header: false }, { url: "https://login.flisk.si/" }), []);
+  assert.deepEqual(gap({ header: false }, { header: "none" }), [], "a missing bar is a problem of its own");
 });
