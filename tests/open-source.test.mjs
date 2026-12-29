@@ -5,7 +5,7 @@ import { spawnSync } from "node:child_process";
 import { join } from "node:path";
 import { tmpdir } from "node:os";
 import { fileURLToPath } from "node:url";
-import { aboutPlan, firstSentence, licencePlan, topic, topicsFrom } from "../lib/open-source.mjs";
+import { aboutPlan, firstSentence, licencePlan, linkPlan, siteOf, topic, topicsFrom } from "../lib/open-source.mjs";
 
 const licence = readFileSync(new URL("../LICENSE", import.meta.url), "utf8");
 const real = JSON.parse(readFileSync(new URL("../house/flisk/topics.json", import.meta.url), "utf8"));
@@ -52,11 +52,33 @@ test("the description is the first sentence of prose in the README", () => {
 
 test("the house list holds only topics and descriptions GitHub takes", () => {
   for (const [name, r] of Object.entries(real.repos)) {
-    const all = [...real.all, ...r.topics];
-    assert.ok(r.topics.length && all.length <= 20, name);
+    const all = [...real.all, ...(r.topics ?? [])];
+    assert.ok((!r.topics || r.topics.length) && all.length <= 20, name);
+    if (r.site) assert.match(r.site, /^https:\/\/[^ ]*[^/ ]$/, name);
     for (const t of all) assert.equal(topic(t), t, `${name}: ${t}`);
     assert.ok((r.about ?? "").length <= 350, name);
   }
+});
+
+test("the repo's own site: the house list, then Website, then the Wrangler config", () => {
+  const k = { all: [], repos: { a: { site: null }, b: { site: "https://flisk.sh/mcp" } } };
+  const site = (o) => siteOf({ name: "x", homepage: "", known: k, ...o });
+  assert.equal(site({ name: "a", homepage: "https://a.flisk.si" }), null);
+  assert.equal(site({ name: "b" }), "https://flisk.sh/mcp");
+  assert.equal(site({ homepage: "https://maps.flisk.si/" }), "https://maps.flisk.si");
+  assert.equal(site({ wrangler: 'routes = [{ pattern = "videos.flisk.si", custom_domain = true }]\n' }), "https://videos.flisk.si");
+  assert.equal(site({ wrangler: 'routes = [{ pattern = "portal-template.flisk.si", custom_domain = true }]\n' }), null, "no site answers there");
+  for (const homepage of ["https://flisk.si", "https://flisk.sh/docs/examples/", "https://github.com/flisk-sh/other", "not a link"]) assert.equal(site({ homepage }), null, homepage);
+});
+
+test("the site's link goes in both places, after a text that stays as it is", () => {
+  const site = "https://x.flisk.si";
+  assert.deepEqual(linkPlan({ site, homepage: "", description: "Shows x." }), { homepage: site, description: "Shows x. https://x.flisk.si" });
+  assert.deepEqual(linkPlan({ site, homepage: site, description: "Live at x.flisk.si." }), { description: "Live at https://x.flisk.si" });
+  assert.deepEqual(linkPlan({ site, homepage: `${site}/`, description: "Shows x. https://x.flisk.si/" }), {});
+  assert.deepEqual(linkPlan({ site, homepage: site, description: "Put https://x.flisk.si/ in front of any address." }), {});
+  assert.deepEqual(linkPlan({ site, homepage: site, description: "a".repeat(345) }), {}, "GitHub takes 350 characters");
+  assert.deepEqual(linkPlan({ site: null, homepage: "", description: "Shows x." }), {});
 });
 
 /** Runs the job against a gh that keeps a log, and returns that log and what the job printed. */

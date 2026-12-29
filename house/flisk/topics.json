@@ -2,8 +2,10 @@
   "all": ["flisk"],
   "repos": {
     "account": { "topics": ["cloudflare-workers", "single-sign-on", "user-account"], "about": "Your Flisk Account page: who you are on every Flisk site. https://account.flisk.si" },
-    "awesome-claude-agents": { "topics": ["claude", "ai-agents", "awesome-list", "awesome"], "about": "Ready agents for Claude: what each one does, what it can touch and how to run it." },
-    "awesome-claude-apps": { "topics": ["claude", "ai-apps", "awesome-list", "awesome"], "about": "Apps to use with Claude: every Flisk app, then the best from others." },
+    "awesome-claude-agents": { "topics": ["claude", "ai-agents", "awesome-list", "awesome"], "about": "Ready agents for Claude: what each one does, what it can touch and how to run it.", "site": null },
+    "awesome-claude-apps": { "topics": ["claude", "ai-apps", "awesome-list", "awesome"], "about": "Apps to use with Claude: every Flisk app, then the best from others.", "site": null },
+    "awesome-claude-skills": { "site": null },
+    "awesome-mcp-servers": { "site": "https://flisk.sh/mcp" },
     "badges": { "topics": ["badges", "open-source", "contributors"], "about": "Badges for people whose pull requests were merged into flisk-sh. https://badges.flisk.si" },
     "bot": { "topics": ["ai-agents", "cloudflare-workers", "agent"], "about": "A durable Flisk agent that takes jobs from the open jobs board. https://bot.flisk.si" },
     "brain": { "topics": ["claude-code", "ai-agents", "memory", "search"], "about": "Memory for your coding agents: browse and search past Claude Code sessions on your computer." },
@@ -15,7 +17,7 @@
     "code": { "topics": ["coding-agent", "ai-agents", "cli"], "about": "A lean coding agent that stays in your folder. https://code.flisk.si" },
     "cogito": { "topics": ["streaming", "ndjson", "llm", "protocol"], "about": "One JSON object per line: what an AI server is doing, then its answer. https://cogito.flisk.si" },
     "compose-index": { "topics": ["docker-compose", "microservices", "dataset"], "about": "Public GitHub projects that run 3 to 20 services with Docker Compose. https://flisk.sh/stacks" },
-    "connectors": { "topics": ["mcp", "cloudflare-workers", "ai-agents", "integrations"], "about": "One description per service of what it can do, shared by Flisk products and agents." },
+    "connectors": { "topics": ["mcp", "cloudflare-workers", "ai-agents", "integrations"], "about": "One description per service of what it can do, shared by Flisk products and agents.", "site": "https://connectors.flisk.si" },
     "eol-check": { "topics": ["mcp-server", "end-of-life", "runtimes", "docker-images"], "about": "Which of a project's runtimes and base images are past or near end of life?" },
     "flisk-task-starter": { "topics": ["docker-compose", "microservices", "starter"], "about": "A small multi-service app for the Flisk Sales Architect task." },
     "founder": { "topics": ["cloudflare-workers", "ai-agents", "startup"], "about": "A private cabinet that runs a small app business; you approve every task. https://founder.flisk.si" },
@@ -41,6 +43,7 @@
     "translate": { "topics": ["cloudflare-workers", "translation"], "about": "Translate text from the browser's address bar. https://translate.flisk.si" },
     "trends": { "topics": ["cloudflare-workers", "trends", "data-visualization"], "about": "What people are into on Flisk. https://trends.flisk.si" },
     "videos": { "topics": ["cloudflare-workers", "video", "peertube", "internet-archive"], "about": "Search and watch open videos. https://videos.flisk.si" },
-    "voto": { "topics": ["cloudflare-workers", "voting", "product-launch"], "about": "Launch board with sealed, trust-weighted votes. https://voto.flisk.si" }
+    "voto": { "topics": ["cloudflare-workers", "voting", "product-launch"], "about": "Launch board with sealed, trust-weighted votes. https://voto.flisk.si" },
+    "website": { "site": "https://flisk.sh" }
   }
 }

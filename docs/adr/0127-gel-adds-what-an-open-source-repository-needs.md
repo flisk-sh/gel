@@ -16,6 +16,10 @@ shows on them, from the organisation's `.github` repository. The licences were a
 - **Topics and description** are written through the API, only where GitHub has none. What a person wrote in
   `house/flisk/topics.json` comes first. Otherwise they come from the repository's own files: packages, `package.json`, README.
   No model writes them.
+- **The link of a repository's own site** goes in two places: the Website field where that is empty, and after a description that has
+  no such link. The text before it stays. The site is the one in the Website field, else the custom domain in the Wrangler config, and
+  it has to answer. `flisk.si` and `flisk.sh` are the Website of many templates and the site of none, so they are not added there.
+  `"site"` in `house/flisk/topics.json` names another site, or `null` to leave the links alone.
 - **A missing licence** is a pull request on `gel/licence` with the text of GEL's own LICENSE. Where `package.json` already names that
   licence, the merge job lands it. Where nothing names a licence, it carries `hold` and waits for the owner. A closed one is a no and
   is not opened again. A repository whose `package.json` names another licence is left to a person.

@@ -1,13 +1,15 @@
 #!/usr/bin/env node
 // Gives every public, non-archived repo in --org (default flisk-sh) that is no fork what it needs to be found and used
-// (docs/adr/0127): a LICENSE, topics and a description. Dry run unless --apply. --only a,b limits the repos, --max N (default
+// (docs/adr/0127): a LICENSE, topics, a description and the link to its site. Dry run unless --apply. --only a,b limits the repos, --max N (default
 // 25, "all" for no cap) the repos one run changes. The rules are lib/open-source.mjs.
 // - Topics and description are written straight away, and only where GitHub has none. That needs the App's Administration right.
+// - The link of a repo's own site goes in the Website field where that is empty, and after a description that has no link. Only a
+//   site that answers is linked.
 // - A missing LICENSE is a PR on gel/licence with the text of GEL's own LICENSE. Where package.json already says that licence
 //   the merge job lands it. Where nothing says it, the PR carries "hold": taking the label off is the owner's yes, and a PR
 //   that was closed is a no, so it is not opened again.
 import { readFileSync } from "node:fs";
-import { aboutPlan, licencePlan } from "../lib/open-source.mjs";
+import { aboutPlan, licencePlan, linkPlan, siteOf } from "../lib/open-source.mjs";
 import { parseMax } from "../lib/bump-pin.mjs";
 import { orgGh, makeSettle, heldByHand } from "../lib/org-pr.mjs";
 import { HOLD_LABEL } from "../lib/merge-green.mjs";
@@ -23,16 +25,20 @@ const bodyFor = (files, ask) => `This public repository has no licence file, so 
 
 const tally = { about: 0, pr: 0, have: 0, no: 0, left: 0, done: 0, capped: 0, waiting: 0, fail: 0 };
 const settle = makeSettle({ gh, tally });
+const answers = async (url) => { try { return (await fetch(url, { signal: AbortSignal.timeout(20_000) })).ok; } catch { return false; } };
 const list = (repo, dir, ref) => { try { return api(`repos/${repo}/contents/${dir}?ref=${ref}`).filter((f) => f.type !== "dir").map((f) => f.name); } catch (e) { if (notFound(e)) return []; throw e; } };
 
-const repos = JSON.parse(gh("repo", "list", org, "--limit", "400", "--no-archived", "--source", "--visibility", "public", "--json", "name,defaultBranchRef,description,repositoryTopics,licenseInfo"))
+const repos = JSON.parse(gh("repo", "list", org, "--limit", "400", "--no-archived", "--source", "--visibility", "public", "--json", "name,defaultBranchRef,description,homepageUrl,repositoryTopics,licenseInfo"))
   .filter((r) => r.defaultBranchRef?.name && (!only || only.includes(r.name)));
 let touched = 0;
 
 for (const r of repos) {
   const repo = `${org}/${r.name}`, base = r.defaultBranchRef.name;
   const topics = r.repositoryTopics ?? [];
-  if (r.licenseInfo && topics.length && r.description?.trim()) { tally.done++; continue; }
+  const complete = r.licenseInfo && topics.length && r.description?.trim();
+  // the Website field is there: what is left to know about the links needs no file
+  const enough = () => { const l = linkPlan({ site: siteOf({ name: r.name, homepage: r.homepageUrl, known }), homepage: r.homepageUrl, description: r.description }); return r.homepageUrl && !Object.keys(l).length; };
+  if (complete && enough()) { tally.done++; continue; }
   if (touched >= max) { tally.capped++; continue; }
   try {
     const root = list(repo, "", base);
@@ -42,11 +48,18 @@ for (const r of repos) {
     const readme = r.description?.trim() ? null : file(root.find((f) => /^readme\.md$/i.test(f)));
 
     const about = aboutPlan({ name: r.name, topics, description: r.description, root, pkg, readme, known });
-    const words = [about.topics && `topics ${about.topics.join(", ")}`, about.description && `description ${JSON.stringify(about.description)}`].filter(Boolean).join("; ");
+    const site = siteOf({ name: r.name, homepage: r.homepageUrl, wrangler: r.homepageUrl ? null : file("wrangler.toml"), known });
+    const links = linkPlan({ site, homepage: r.homepageUrl, description: about.description ?? r.description });
+    if (Object.keys(links).length) {
+      if (await answers(site)) Object.assign(about, links);
+      else console.log(`note  ${repo} ${site} does not answer, so it is not linked`);
+    }
+    const words = [about.topics && `topics ${about.topics.join(", ")}`, about.description && `description ${JSON.stringify(about.description)}`, about.homepage && `website ${about.homepage}`].filter(Boolean).join("; ");
     if (words) {
       if (apply) {
         if (about.topics) post(`repos/${repo}/topics`, { names: about.topics }, "PUT");
-        if (about.description) post(`repos/${repo}`, { description: about.description }, "PATCH");
+        const { topics: _, ...fields } = about;
+        if (Object.keys(fields).length) post(`repos/${repo}`, fields, "PATCH");
       }
       console.log(`${apply ? "about" : "would"} ${repo} ${words}`); tally.about++;
     }
@@ -86,5 +99,5 @@ function licenceRequest(repo, base, { files, ask }) {
 }
 
 if (tally.capped) console.log(`\n--max ${max} reached: ${tally.capped} repos left for the next run`);
-console.log(`\nopen source basics: ${tally.about} topics or descriptions, ${tally.pr} licence PRs opened, ${tally.have} already open, ${tally.no} refused, ${tally.left} left to a person, ${tally.done} complete, ${tally.capped} capped, ${tally.fail} failed${apply ? "" : " (dry run, pass --apply)"}`);
+console.log(`\nopen source basics: ${tally.about} About boxes, ${tally.pr} licence PRs opened, ${tally.have} already open, ${tally.no} refused, ${tally.left} left to a person, ${tally.done} complete, ${tally.capped} capped, ${tally.fail} failed${apply ? "" : " (dry run, pass --apply)"}`);
 if (tally.fail) process.exit(1);
