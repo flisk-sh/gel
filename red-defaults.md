@@ -1,4 +1,4 @@
-# Red default branches (2026-12-29 04:32 UTC)
+# Red default branches (2026-12-29 05:01 UTC)
 
 67 fixed, 9 still red.
 
@@ -78,7 +78,7 @@
 
 | Repository | Failing | Red since |
 |---|---|---|
-| flisk-sh/gel | Dependabot, selftest | 2026-12-22 13:41 |
+| flisk-sh/gel | meta-eval, Dependabot, selftest | 2026-12-22 13:41 |
 | flisk-sh/flisk.si | Live sites with the menu of assets/side.js, all 3 of them, side menu: "API keys" is lit, and another page is open (wide, empty and 1 more), Live sites with the menu of assets/side.js, all 3 of them, side menu: there is no side menu (phone, empty) | 2026-12-28 06:25 |
 | flisk-sh/code | SonarCloud Code Analysis | 2026-12-28 14:24 |
 | flisk-sh/flisk-cli | Trace group 65a8198a2212ae4d: discord-bot /scheduled error, 1 events, first 2026-12-28T12:46Z, last 2026-12-28T12:46Z, commit unknown. The error text is in flisk-sh/.github-private, branch trace-notes, trace-notes.json; do not copy it into a public place. | 2026-12-28 19:33 |
