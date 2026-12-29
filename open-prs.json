@@ -1,5 +1,5 @@
 {
-  "at": "2026-12-28T22:37:59.401Z",
+  "at": "2026-12-29T00:58:39.631Z",
   "repos": [
     {
       "repo": "flisk-sh/flisk-cli",
@@ -24,7 +24,7 @@
           ],
           "created": "2026-12-28",
           "ageDays": 0,
-          "ageHours": 7,
+          "ageHours": 9,
           "state": "blocked",
           "failing": [],
           "files": 7,
@@ -54,8 +54,8 @@
           ],
           "created": "2026-12-28",
           "ageDays": 0,
-          "ageHours": 3,
-          "state": "blocked",
+          "ageHours": 5,
+          "state": "unknown",
           "failing": [],
           "files": 11,
           "additions": 310,
@@ -81,7 +81,7 @@
           "labels": [],
           "created": "2026-12-28",
           "ageDays": 0,
-          "ageHours": 6,
+          "ageHours": 8,
           "state": "blocked",
           "failing": [],
           "files": 1,
@@ -108,7 +108,7 @@
           "labels": [],
           "created": "2026-12-28",
           "ageDays": 0,
-          "ageHours": 7,
+          "ageHours": 9,
           "state": "blocked",
           "failing": [],
           "files": 1,
@@ -121,56 +121,25 @@
       ]
     },
     {
-      "repo": "flisk-sh/code",
-      "branch": "main",
-      "prs": [
-        {
-          "number": 750,
-          "title": "chore(worker): keep error and console logs (GEL)",
-          "kind": "gel",
-          "author": "flisk-gel[bot]",
-          "branch": "gel/fix-wrangler-observability",
-          "base": "main",
-          "draft": false,
-          "labels": [],
-          "created": "2026-12-28",
-          "ageDays": 0,
-          "ageHours": 7,
-          "state": "blocked",
-          "failing": [
-            "CI passed",
-            "mac",
-            "gel / GEL guards"
-          ],
-          "files": 1,
-          "additions": 5,
-          "deletions": 0,
-          "maintainerCanModify": false,
-          "major": false,
-          "asked": null
-        }
-      ]
-    },
-    {
       "repo": "flisk-sh/awesome-mcp-servers",
       "branch": "main",
       "prs": [
         {
-          "number": 36,
-          "title": "Add Grades.com",
+          "number": 40,
+          "title": "Add AI K-Stock Data MCP server",
           "kind": "contributor",
-          "author": "mikemelen",
-          "branch": "add-grades",
+          "author": "na77tech-creator",
+          "branch": "add-aikstockdata-20261229",
           "base": "main",
           "draft": false,
           "labels": [],
-          "created": "2026-12-28",
+          "created": "2026-12-29",
           "ageDays": 0,
           "ageHours": 0,
           "state": "unstable",
           "failing": [],
           "files": 1,
-          "additions": 10,
+          "additions": 11,
           "deletions": 0,
           "maintainerCanModify": true,
           "major": false,
