@@ -3,7 +3,7 @@
   "set": "flisk",
   "guard": "flisk-product",
   "what": "What a live product lacks for its next stage",
-  "rule": "a live site of this repository, in the last `site-health.json` of Site watch, does not hold up, does not say when somebody is finished (`finished` in `docs/gel.json`), or lacks on its front page what our best sites have. The product stages are discovery, validation, introduction, traction and product-market fit; visitors are private, so which stage it is in stands only in Flisk Analytics ([ADR 0114](adr/0114-every-product-chases-its-next-stage.md))",
+  "rule": "a live site of this repository, in the last `site-health.json` of Site watch, does not hold up, does not say when somebody is finished (`finished` in `docs/gel.json`), says that but no next step for somebody who finished (`next` in `docs/gel.json`, [ADR 0124](adr/0124-somebody-who-finished-is-offered-one-next-step.md)), or lacks on its front page what our best sites have. The product stages are discovery, validation, introduction, traction and product-market fit; visitors are private, so which stage it is in stands only in Flisk Analytics ([ADR 0114](adr/0114-every-product-chases-its-next-stage.md))",
   "kinds": [
     "pull-request"
   ],

@@ -3,12 +3,12 @@ import assert from "node:assert/strict";
 import { test } from "node:test";
 import { run } from "../house/flisk/chase-next/index.mjs";
 import { loadConfig } from "../lib/config.mjs";
-import { chase, CLIMB, climb, STAGES, sitesOf, UNFINISHED } from "../lib/stages.mjs";
+import { chase, CLIMB, climb, NO_NEXT, STAGES, sitesOf, UNFINISHED } from "../lib/stages.mjs";
 import { counted, inTurn } from "../lib/red-defaults.mjs";
 import { siteHealth } from "../lib/site-health.mjs";
 
 const at = "2026-12-28T06:00:00Z", now = Date.parse(at) + 3_600_000;
-const fine = { repo: "flisk-sh/maps", holds: true, why: [], finished: { what: "Found a place", event: ["route"], click: [] }, lacks: [] };
+const fine = { repo: "flisk-sh/maps", holds: true, why: [], finished: { what: "Found a place", event: ["route"], click: [] }, next: { what: "Share the route", event: ["share"], click: [] }, lacks: [] };
 
 test("there are five stages, and none asks for less than the one before it", () => {
   assert.deepEqual(STAGES.map((r) => r.key), ["discovery", "validation", "introduction", "traction", "fit"]);
@@ -27,6 +27,18 @@ test("what is in the way is named, and nothing about visitors", () => {
   assert.deepEqual(chase(fine), []);
   assert.deepEqual(chase({ ...fine, holds: false, why: ["the default branch is red"], finished: null, lacks: ["og:image"] }), ["the default branch is red", UNFINISHED, "its front page lacks og:image"]);
   assert.deepEqual(chase({ ...fine, holds: null }), ["nothing says yet if it holds up"]);
+});
+
+test("a product that says what finished is also names the next step", () => {
+  assert.deepEqual(chase({ ...fine, next: null }), [NO_NEXT]);
+  assert.deepEqual(chase({ ...fine, finished: null, next: null }), [UNFINISHED]); // one thing at a time
+  const config = () => ({ finished: fine.finished, next: { what: "Launch it", click: ["voto.flisk.si/claim*"] } });
+  const file = siteHealth({ visits: [{ url: "https://maps.flisk.si/", state: "ok", problems: [] }], repoOf: () => "flisk-sh/maps", repos: [{ name: "maps", red: 0, delivery: { changeFailureRate: 0 } }], at, config });
+  assert.deepEqual(file.sites["maps.flisk.si"].next.click, ["voto.flisk.si/claim*"]);
+  assert.deepEqual(file.sites["maps.flisk.si"].chase, []);
+  const stages = [{ site: "maps.flisk.si", chase: [NO_NEXT] }];
+  assert.equal(run({ cfg: {}, ctx: { stages } }).pass, false);
+  assert.equal(run({ cfg: { next: config().next }, ctx: { stages } }).pass, true);
 });
 
 test("site-health.json carries the stages and what each site chases", () => {
