@@ -1,5 +1,5 @@
 {
-  "at": "2026-12-30T06:38:11.317Z",
+  "at": "2026-12-30T07:30:38.682Z",
   "guide": "Red checks and lines that start with \"Workflow\". How to repair it: docs/red-checks.md of flisk-sh/gel",
   "red": [
     {
@@ -20,11 +20,11 @@
       ]
     },
     {
-      "repo": "flisk-sh/chat",
+      "repo": "flisk-sh/voto",
       "branch": "main",
       "private": false,
       "failing": [
-        "Trace group 3d2e68afbb775816: chat / unexpected, 8 events, first 2026-12-29T00:22Z, last 2026-12-29T23:10Z, commit 53d12e3. The error text is in flisk-sh/.github-private, branch trace-notes, trace-notes.json; do not copy it into a public place. Our own code threw it."
+        "Trace group dc332d693c41bce1: voto /api error, 1 events, first 2026-12-30T00:46Z, last 2026-12-30T00:46Z, commit unknown. The error text is in flisk-sh/.github-private, branch trace-notes, trace-notes.json; do not copy it into a public place. Our own code threw it."
       ]
     },
     {
@@ -40,13 +40,19 @@
       ]
     },
     {
+      "repo": "flisk-sh/chat",
+      "branch": "main",
+      "private": false,
+      "failing": [
+        "Trace group 3d2e68afbb775816: chat / unexpected, 8 events, first 2026-12-29T00:22Z, last 2026-12-29T23:10Z, commit 53d12e3. The error text is in flisk-sh/.github-private, branch trace-notes, trace-notes.json; do not copy it into a public place. Our own code threw it."
+      ]
+    },
+    {
       "repo": "flisk-sh/translate",
       "branch": "main",
       "private": false,
       "failing": [
-        "Trace group 1c7e8f7b7047adcb: translate /api/translate error, 32 events, first 2026-12-29T11:35Z, last 2026-12-29T11:35Z, commit unknown. The error text is in flisk-sh/.github-private, branch trace-notes, trace-notes.json; do not copy it into a public place.",
-        "Trace group d0ea6204a7f0e132: translate / error, 2 events, first 2026-12-29T18:58Z, last 2026-12-29T18:58Z, commit unknown. The error text is in flisk-sh/.github-private, branch trace-notes, trace-notes.json; do not copy it into a public place.",
-        "Trace group 8175883da56fa43d: translate /api/translate error, 1 events, first 2026-12-29T11:35Z, last 2026-12-29T11:35Z, commit unknown. The error text is in flisk-sh/.github-private, branch trace-notes, trace-notes.json; do not copy it into a public place."
+        "Trace group d0ea6204a7f0e132: translate / error, 2 events, first 2026-12-29T18:58Z, last 2026-12-29T18:58Z, commit unknown. The error text is in flisk-sh/.github-private, branch trace-notes, trace-notes.json; do not copy it into a public place."
       ]
     }
   ],
@@ -57,7 +63,7 @@
       "private": false,
       "failing": [
         "Workflow \"npm_and_yarn in /.\" failed in its newest run, on an older commit, so the checks of the newest one can be green: job Dependabot, step Run Dependabot, https://github.com/flisk-sh/ship/actions/runs/51895002060. How to repair it: docs/red-checks.md of flisk-sh/gel",
-        "Live site https://ship.flisk.si/: for visitors, it lacks what our best sites have: the cursor in its main box (#_r_m_: a visitor has to click before typing, so give it autofocus while it is empty, hasAutoFocus in Astryx, and only it; data-autofocus=\"off\" on it if the page is not there for that box). Each repair brings its test"
+        "Live site https://ship.flisk.si/: for visitors, it lacks what our best sites have: the cursor in its main box (#_r_l_: a visitor has to click before typing, so give it autofocus while it is empty, hasAutoFocus in Astryx, and only it; data-autofocus=\"off\" on it if the page is not there for that box). Each repair brings its test"
       ]
     },
     {
@@ -420,7 +426,9 @@
       "failing": [
         "add",
         "Workflow \"Autofix\" failed in its newest run, on an older commit, so the checks of the newest one can be green: job code-scanning (mixed-words), step Fix and open PRs, https://github.com/flisk-sh/gel/actions/runs/52667021687. How to repair it: docs/red-checks.md of flisk-sh/gel"
-      ]
+      ],
+      "fixedAt": "2026-12-30T07:30:38.682Z",
+      "pr": "https://github.com/flisk-sh/gel/pull/874"
     },
     "flisk-sh/bot": {
       "since": "2026-12-28T07:32:54.243Z",
@@ -740,9 +748,7 @@
     "flisk-sh/translate": {
       "since": "2026-12-29T17:33:14.671Z",
       "failing": [
-        "Trace group 1c7e8f7b7047adcb: translate /api/translate error, 32 events, first 2026-12-29T11:35Z, last 2026-12-29T11:35Z, commit unknown. The error text is in flisk-sh/.github-private, branch trace-notes, trace-notes.json; do not copy it into a public place.",
-        "Trace group d0ea6204a7f0e132: translate / error, 2 events, first 2026-12-29T18:58Z, last 2026-12-29T18:58Z, commit unknown. The error text is in flisk-sh/.github-private, branch trace-notes, trace-notes.json; do not copy it into a public place.",
-        "Trace group 8175883da56fa43d: translate /api/translate error, 1 events, first 2026-12-29T11:35Z, last 2026-12-29T11:35Z, commit unknown. The error text is in flisk-sh/.github-private, branch trace-notes, trace-notes.json; do not copy it into a public place."
+        "Trace group d0ea6204a7f0e132: translate / error, 2 events, first 2026-12-29T18:58Z, last 2026-12-29T18:58Z, commit unknown. The error text is in flisk-sh/.github-private, branch trace-notes, trace-notes.json; do not copy it into a public place."
       ]
     },
     "flisk-sh/ship": {
@@ -808,12 +814,10 @@
       ]
     },
     "flisk-sh/voto": {
-      "since": "2026-12-29T01:28:04.183Z",
+      "since": "2026-12-30T07:30:38.682Z",
       "failing": [
-        "No new migration waits for a person"
-      ],
-      "fixedAt": "2026-12-29T20:24:20.358Z",
-      "pr": "https://github.com/flisk-sh/voto/pull/59"
+        "Trace group dc332d693c41bce1: voto /api error, 1 events, first 2026-12-30T00:46Z, last 2026-12-30T00:46Z, commit unknown. The error text is in flisk-sh/.github-private, branch trace-notes, trace-notes.json; do not copy it into a public place. Our own code threw it."
+      ]
     },
     "flisk-sh/flisk-skills": {
       "since": "2026-12-26T00:24:45.090Z",
