@@ -1,6 +1,6 @@
 # What GEL is doing
 
-Written 2026-12-30 20:25 UTC from GitHub, by `scripts/status.mjs`. Pull requests are the open ones, and those opened in the last 7 days.
+Written 2026-12-30 20:29 UTC from GitHub, by `scripts/status.mjs`. Pull requests are the open ones, and those opened in the last 7 days.
 
 **9 things need a fix, 1 waits for you, 6 stopped with 601 findings left, 101 fine.** Problems are at the top of each table.
 
@@ -122,7 +122,7 @@ Each has a pull request of its own, so one that fails holds back nothing else an
 |---|---|---|---|---|
 | `ledger` | [🔴 failing](https://github.com/flisk-sh/gel/actions/runs/52301968444) 4 times in a row | 12-28 13:10 | 12-28 12:56 | nothing: the ledger is switched off (ADR 0121) |
 | `day-watch` | [✅ works](https://github.com/flisk-sh/gel/actions/runs/52735237556) | 12-30 10:55 | 12-30 10:55 | runs every repository's tests as if it were a later day |
-| `fix-report` | [✅ works](https://github.com/flisk-sh/gel/actions/runs/52769963954) | 12-30 14:27 | 12-30 14:27 | writes this page and the fixers' numbers |
+| `fix-report` | [✅ works](https://github.com/flisk-sh/gel/actions/runs/52833067742) | 12-30 20:24 | 12-30 20:24 | writes this page and the fixers' numbers |
 | `heartbeat` | [✅ works](https://github.com/flisk-sh/gel/actions/runs/52829907581) | 12-30 20:05 | 12-30 20:05 | starts the merge job when GitHub's schedule is late |
 | `menu-watch` | [✅ works](https://github.com/flisk-sh/gel/actions/runs/52748567006) | 12-30 12:19 | 12-30 12:19 | opens the side menu of every site in a browser, signed in and out |
 | `needs-you` | [✅ works](https://github.com/flisk-sh/gel/actions/runs/52747039105) | 12-30 12:09 | 12-30 12:09 | the morning list for the owner |
@@ -139,7 +139,7 @@ Each has a pull request of its own, so one that fails holds back nothing else an
 | `site-watch` | [✅ works](https://github.com/flisk-sh/gel/actions/runs/52827539051) | 12-30 19:51 | 12-30 19:51 | opens every live site in a browser and checks its sitemap |
 | `sonar-parity` | [✅ works](https://github.com/flisk-sh/gel/actions/runs/52315039996) | 12-28 14:26 | 12-28 14:26 | SonarCloud rules GEL misses |
 | `startup-failures` | [✅ works](https://github.com/flisk-sh/gel/actions/runs/52778089195) | 12-30 15:13 | 12-30 15:13 | alarm for workflows GitHub refused to start |
-| `trace-watch` | [✅ works](https://github.com/flisk-sh/gel/actions/runs/52832452950) | 12-30 20:20 | 12-30 20:20 | turns error groups from Traces into reverts and fix-list entries |
+| `trace-watch` | [✅ works](https://github.com/flisk-sh/gel/actions/runs/52833597660) | 12-30 20:27 | 12-30 20:27 | turns error groups from Traces into reverts and fix-list entries |
 | `keep-report` | ⚪ not run yet | - | - | each month, which checks may go |
 
 ## GEL's own repository
