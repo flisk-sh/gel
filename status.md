@@ -1,6 +1,6 @@
 # What GEL is doing
 
-Written 2026-12-30 08:34 UTC from GitHub, by `scripts/status.mjs`. Pull requests are the open ones, and those opened in the last 7 days.
+Written 2026-12-30 08:45 UTC from GitHub, by `scripts/status.mjs`. Pull requests are the open ones, and those opened in the last 7 days.
 
 **36 things need a fix, 0 wait for you, 6 stopped with 562 findings left, 73 fine.** Problems are at the top of each table.
 
@@ -120,7 +120,7 @@ Each has a pull request of its own, so one that fails holds back nothing else an
 |---|---|---|---|---|
 | `ledger` | [🔴 failing](https://github.com/flisk-sh/gel/actions/runs/52301968444) 4 times in a row | 12-28 13:10 | 12-28 12:56 | nothing: the ledger is switched off (ADR 0121) |
 | `day-watch` | [✅ works](https://github.com/flisk-sh/gel/actions/runs/52674873438) | 12-30 03:55 | 12-30 03:55 | runs every repository's tests as if it were a later day |
-| `fix-report` | [✅ works](https://github.com/flisk-sh/gel/actions/runs/52664480748) | 12-30 02:38 | 12-30 02:38 | writes this page and the fixers' numbers |
+| `fix-report` | [✅ works](https://github.com/flisk-sh/gel/actions/runs/52712658214) | 12-30 08:32 | 12-30 08:32 | writes this page and the fixers' numbers |
 | `heartbeat` | [✅ works](https://github.com/flisk-sh/gel/actions/runs/52710276337) | 12-30 08:17 | 12-30 08:17 | starts the merge job when GitHub's schedule is late |
 | `menu-watch` | [✅ works](https://github.com/flisk-sh/gel/actions/runs/52686978098) | 12-30 05:28 | 12-30 05:28 | opens the side menu of every site in a browser, signed in and out |
 | `needs-you` | [✅ works](https://github.com/flisk-sh/gel/actions/runs/52684918232) | 12-30 05:12 | 12-30 05:12 | the morning list for the owner |
@@ -130,10 +130,10 @@ Each has a pull request of its own, so one that fails holds back nothing else an
 | `person-deletes-watch` | [✅ works](https://github.com/flisk-sh/gel/actions/runs/52710408514) | 12-30 08:18 | 12-30 08:18 | alarm when many people's data is deleted |
 | `pr-causes` | [✅ works](https://github.com/flisk-sh/gel/actions/runs/52342454726) | 12-28 16:59 | 12-28 16:59 | why pull requests got stuck, each week |
 | `quota-gate` | [✅ works](https://github.com/flisk-sh/gel/actions/runs/52712607012) | 12-30 08:32 | 12-30 08:32 | bot check on a site whose traffic jumps |
-| `quota-watch` | [✅ works](https://github.com/flisk-sh/gel/actions/runs/52705748250) | 12-30 07:46 | 12-30 07:46 | alarm before the Workers request limit |
-| `red-defaults` | [✅ works](https://github.com/flisk-sh/gel/actions/runs/52702255970) | 12-30 07:21 | 12-30 07:21 | lists repositories whose main is red |
+| `quota-watch` | [✅ works](https://github.com/flisk-sh/gel/actions/runs/52713970651) | 12-30 08:41 | 12-30 08:41 | alarm before the Workers request limit |
+| `red-defaults` | [✅ works](https://github.com/flisk-sh/gel/actions/runs/52712693525) | 12-30 08:33 | 12-30 08:33 | lists repositories whose main is red |
 | `ruleset-watch` | [✅ works](https://github.com/flisk-sh/gel/actions/runs/52707316236) | 12-30 07:57 | 12-30 07:57 | checks that main still requires its checks |
-| `schedule-watchdog` | [✅ works](https://github.com/flisk-sh/gel/actions/runs/52712602225) | 12-30 08:32 | 12-30 08:32 | starts scheduled jobs GitHub skipped, and watches the merge job |
+| `schedule-watchdog` | [✅ works](https://github.com/flisk-sh/gel/actions/runs/52713899033) | 12-30 08:41 | 12-30 08:41 | starts scheduled jobs GitHub skipped, and watches the merge job |
 | `site-watch` | [✅ works](https://github.com/flisk-sh/gel/actions/runs/52700363705) | 12-30 07:08 | 12-30 07:08 | opens every live site in a browser and checks its sitemap |
 | `sonar-parity` | [✅ works](https://github.com/flisk-sh/gel/actions/runs/52315039996) | 12-28 14:26 | 12-28 14:26 | SonarCloud rules GEL misses |
 | `startup-failures` | [✅ works](https://github.com/flisk-sh/gel/actions/runs/52708059903) | 12-30 08:02 | 12-30 08:02 | alarm for workflows GitHub refused to start |
