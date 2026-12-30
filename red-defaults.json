@@ -1,15 +1,7 @@
 {
-  "at": "2026-12-30T19:45:10.238Z",
+  "at": "2026-12-30T20:31:45.522Z",
   "guide": "Red checks and lines that start with \"Workflow\". How to repair it: docs/red-checks.md of flisk-sh/gel",
   "red": [
-    {
-      "repo": "flisk-sh/platform",
-      "branch": "main",
-      "private": false,
-      "failing": [
-        "Workflow \"SDK is fresh\" failed in its newest run, on an older commit, so the checks of the newest one can be green: job fresh, step Run bun run sdk check, https://github.com/flisk-sh/platform/actions/runs/52770213827. How to repair it: docs/red-checks.md of flisk-sh/gel"
-      ]
-    },
     {
       "repo": "flisk-sh/business",
       "branch": "main",
@@ -19,6 +11,15 @@
         "build-test / Build and test",
         "deploy / Deploy",
         "Live site https://business.flisk.si/ side menu: sticks out of the menu: \"sample\" (folded, twelve projects)"
+      ]
+    },
+    {
+      "repo": "flisk-sh/trends",
+      "branch": "main",
+      "private": false,
+      "failing": [
+        "fresh",
+        "Live site https://trends.flisk.si/ side menu: sticks out of the menu: \"Appearance\" (folded, twelve projects)"
       ]
     },
     {
@@ -39,15 +40,6 @@
     }
   ],
   "waiting": [
-    {
-      "repo": "flisk-sh/trends",
-      "branch": "main",
-      "private": false,
-      "failing": [
-        "fresh",
-        "Live site https://trends.flisk.si/ side menu: sticks out of the menu: \"Appearance\" (folded, twelve projects)"
-      ]
-    },
     {
       "repo": "flisk-sh/pages",
       "branch": "main",
@@ -76,10 +68,20 @@
       ]
     },
     {
+      "repo": "flisk-sh/awesome-github-repos",
+      "branch": "main",
+      "private": false,
+      "failing": [
+        "facts (cancelled)"
+      ]
+    },
+    {
       "repo": "flisk-sh/gel",
       "branch": "main",
       "private": false,
       "failing": [
+        "selftest",
+        "deploy / Deploy",
         "Workflow \"Ensure deploy workflow\" failed in its newest run, on an older commit, so the checks of the newest one can be green: job deploy-workflow, step Open or move one deploy PR per repo, https://github.com/flisk-sh/gel/actions/runs/52790113763. How to repair it: docs/red-checks.md of flisk-sh/gel",
         "A test fails on another day: \"a test that depends on the day is found, and one with a day of its own is not\" passes today and fails with the clock 3 days ahead. Give the test a day of its own, or make its dates relative to now. If it watches something that runs out, such as security.txt, renew that and leave the test.",
         "Mistake seen again: unknown-address-without-page, fixed 2 times in 2 repositories (https://github.com/flisk-sh/partners/pull/85, https://github.com/flisk-sh/pin-check/pull/52). Read those fixes. Add a check that finds the code from before each of them and nothing after it, at the level report, or widen the check that should have found it. The pull request is a fix with the lines \"Mistake: unknown-address-without-page\" and \"Keeps: rule <the check>\"",
@@ -158,6 +160,14 @@
       "private": false,
       "failing": [
         "rotate"
+      ]
+    },
+    {
+      "repo": "flisk-sh/platform",
+      "branch": "main",
+      "private": false,
+      "failing": [
+        "Workflow \"SDK is fresh\" failed in its newest run, on an older commit, so the checks of the newest one can be green: job fresh, step Run bun run sdk check, https://github.com/flisk-sh/platform/actions/runs/52770213827. How to repair it: docs/red-checks.md of flisk-sh/gel"
       ]
     },
     {
@@ -397,6 +407,8 @@
     "flisk-sh/gel": {
       "since": "2026-12-30T08:43:00.397Z",
       "failing": [
+        "selftest",
+        "deploy / Deploy",
         "Workflow \"Ensure deploy workflow\" failed in its newest run, on an older commit, so the checks of the newest one can be green: job deploy-workflow, step Open or move one deploy PR per repo, https://github.com/flisk-sh/gel/actions/runs/52790113763. How to repair it: docs/red-checks.md of flisk-sh/gel"
       ]
     },
@@ -930,12 +942,10 @@
       ]
     },
     "flisk-sh/awesome-github-repos": {
-      "since": "2026-12-30T08:43:00.397Z",
+      "since": "2026-12-30T20:31:45.522Z",
       "failing": [
         "facts (cancelled)"
-      ],
-      "fixedAt": "2026-12-30T13:34:36.508Z",
-      "pr": "https://github.com/flisk-sh/awesome-github-repos/pull/215"
+      ]
     }
   }
 }
