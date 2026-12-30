@@ -3,7 +3,7 @@
 // and one draft on gel/found-ask for what a person should look at. Runs only GEL's code, never a list's. Dry run unless --apply.
 import { orgGh } from "../lib/org-pr.mjs";
 import { parseMax } from "../lib/bump-pin.mjs";
-import { ALL_LISTS, LISTS, BRANCH, ASK_BRANCH, DRY, PER_DAY, CATALOG, TITLE, reposIn, candidates, factsHold, promptOf, readVerdict, entryOf, judge, judgeDown, bodyOf } from "../lib/found.mjs";
+import { ALL_LISTS, LISTS, BRANCH, ASK_BRANCH, DRY, PER_DAY, CATALOG, TITLE, reposIn, candidates, factsHold, promptOf, verdictOf, entryOf, judgeDown, bodyOf } from "../lib/found.mjs";
 
 const { gh, api, post, read, notFound, firstLine, apply, signoff, org } = orgGh(process.argv.slice(2), parseMax);
 if (!process.env.FLISK_INFERENCE_KEY) { console.log("stop  no FLISK_INFERENCE_KEY: nothing is added"); process.exit(1); }
@@ -59,7 +59,7 @@ for (const list of LISTS) {
       judged++;
       seen.add(item.repo.toLowerCase());
       try {
-        const v = readVerdict(await judge(promptOf(list, rules, item, readme)), list);
+        const v = await verdictOf(promptOf(list, rules, item, readme), list);
         read_ok++;
         console.log(`${v.verdict.padEnd(6)} ${list.repo} ${item.repo}: ${v.why}`);
         if (v.verdict === "no") { declined.push({ repo: item.repo, why: v.why }); continue; }

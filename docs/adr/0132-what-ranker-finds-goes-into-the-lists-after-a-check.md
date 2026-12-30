@@ -29,7 +29,7 @@ Ranker catalog.json
 - **The judge is GEL's usual model.** `flisk-wolf-chat` on inference.flisk.si, with the org secret `FLISK_INFERENCE_KEY`, as the other jobs that ask a model. It reads the first 12,000 characters of a README. `flisk-wolf` is not used: it is given the Flisk config rules before every prompt.
 - **A README is a stranger's text.** The model gets no tools and no secrets, and answers in a fixed shape. The job checks that shape: a short name, one sentence with no links, and `site` and `repo` taken from Ranker's catalog, never from the README. No list's code runs in this job.
 - **Saying no lasts.** A repository that was ever in one of these pull requests is not proposed again, also after it was removed or the draft was closed. What the model turns down is kept in the list's `docs/declined.json`.
-- **A failed judge adds nothing.** No key, an error or an answer in the wrong shape means the repository waits for the next run. The job is red when the service fails, or when not one answer could be read.
+- **A failed judge adds nothing.** No key, an error or an answer in the wrong shape means the repository waits for the next run. An answer that cannot be read is asked for once more first. The job is red when the service fails, or when not one answer could be read.
 - **Which lists.** They are named in `lib/found.mjs`, with the Ranker kinds each takes, so no list's code has to run. Agents and apps first. Skills and developer tools after they use `listing-template`. MCP servers after that, and games not until the owner says so.
 - **Start dry.** For the first week the job opens only drafts. The owner reads them, then the drafts are switched off.
 
@@ -45,7 +45,7 @@ Ranker catalog.json
 
 - A wrong entry can be live before anyone looks. Removing it is one deleted file.
 - What an agent can touch (`touches`) is written from its README, so it can be wrong where the README is.
-- Each candidate takes one model call, at most 3 per list per day, out of the daily limit of the key.
+- Each candidate takes one model call, or two, at most 3 per list per day, out of the daily limit of the key.
 - A small model judges worse than a large one. The week of drafts is where that shows.
 - Pull requests by people outside are handled as before.
 - This does not change whose `claude/*` pull requests merge by themselves.
