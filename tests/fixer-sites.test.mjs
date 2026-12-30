@@ -86,3 +86,7 @@ test("a site the owner allowed is not reported as one the fixer cannot open", ()
   const allowed = { "cogito.flisk.si": "flisk-sh/cogito", "compose.flisk.si": "flisk-sh/compose-index", "partners.flisk.si": "flisk-sh/partners" };
   assert.deepEqual(compare(allowed).missing, []);
 });
+
+test("the example address of the listing template is not a site the owner is asked to open", () => {
+  assert.deepEqual(compare({ "list.example.com": "flisk-sh/listing-template" }).missing, []);
+});
