@@ -1,5 +1,5 @@
 {
-  "at": "2026-12-30T06:32:19.879Z",
+  "at": "2026-12-30T12:20:56.465Z",
   "repos": {
     "flisk-sh/chat": [
       "Trace group 3d2e68afbb775816: chat / unexpected, 8 events, first 2026-12-29T00:22Z, last 2026-12-29T23:10Z, commit 53d12e3. The error text is in flisk-sh/.github-private, branch trace-notes, trace-notes.json; do not copy it into a public place. Our own code threw it."
@@ -32,6 +32,15 @@
       "last": "2026-12-29T18:58:52.318Z",
       "status": "open"
     },
+    "1c7e8f7b7047adcb": {
+      "repo": "flisk-sh/translate",
+      "since": "2026-12-29T16:45:53.686Z",
+      "listedAt": "2026-12-29T16:45:53.686Z",
+      "last": "2026-12-29T11:35:36.490Z",
+      "status": "done",
+      "doneAt": "2026-12-30T06:32:19.879Z",
+      "how": "stopped after a merge"
+    },
     "c334d0697ef37563": {
       "repo": "flisk-sh/login",
       "since": "2026-12-26T21:51:23.911Z",
@@ -59,15 +68,6 @@
       "status": "done",
       "doneAt": "2026-12-29T16:45:53.686Z",
       "how": "fixed"
-    },
-    "963251bb5d76270c": {
-      "repo": "flisk-sh/bot",
-      "since": "2026-12-24T18:52:10.459Z",
-      "last": "2026-12-27T06:58:42.340Z",
-      "status": "looked",
-      "verdict": "outside",
-      "lookedAt": "2026-12-27T18:45:56Z",
-      "before": 9
     },
     "fbf7bb6a4e2ca5cf": {
       "repo": "flisk-sh/bot",
@@ -122,6 +122,15 @@
       "listedAt": "2026-12-30T06:32:19.879Z",
       "last": "2026-12-30T00:46:43.484Z",
       "status": "open"
+    },
+    "8175883da56fa43d": {
+      "repo": "flisk-sh/translate",
+      "since": "2026-12-29T16:45:53.686Z",
+      "listedAt": "2026-12-29T16:45:53.686Z",
+      "last": "2026-12-29T11:35:36.490Z",
+      "status": "done",
+      "doneAt": "2026-12-30T06:32:19.879Z",
+      "how": "stopped after a merge"
     },
     "65a8198a2212ae4d": {
       "repo": "flisk-sh/flisk-cli",
@@ -321,6 +330,15 @@
       "lookedAt": "2026-12-28T03:28:56Z",
       "before": 1
     },
+    "963251bb5d76270c": {
+      "repo": "flisk-sh/bot",
+      "since": "2026-12-24T18:52:10.459Z",
+      "last": "2026-12-27T06:58:42.340Z",
+      "status": "looked",
+      "verdict": "outside",
+      "lookedAt": "2026-12-27T18:45:56Z",
+      "before": 9
+    },
     "d539537f222ef0d5": {
       "repo": "flisk-sh/flisk-inference",
       "since": "2026-12-24T18:52:10.459Z",
@@ -328,15 +346,6 @@
       "last": "2026-12-27T03:09:05.578Z",
       "status": "done",
       "doneAt": "2026-12-27T18:49:51.920Z",
-      "how": "stopped after a merge"
-    },
-    "1c7e8f7b7047adcb": {
-      "repo": "flisk-sh/translate",
-      "since": "2026-12-29T16:45:53.686Z",
-      "listedAt": "2026-12-29T16:45:53.686Z",
-      "last": "2026-12-29T11:35:36.490Z",
-      "status": "done",
-      "doneAt": "2026-12-30T06:32:19.879Z",
       "how": "stopped after a merge"
     },
     "461c76bac2cad8b0": {
@@ -368,15 +377,6 @@
       "status": "done",
       "doneAt": "2026-12-28T06:38:51.192Z",
       "how": "fixed"
-    },
-    "8175883da56fa43d": {
-      "repo": "flisk-sh/translate",
-      "since": "2026-12-29T16:45:53.686Z",
-      "listedAt": "2026-12-29T16:45:53.686Z",
-      "last": "2026-12-29T11:35:36.490Z",
-      "status": "done",
-      "doneAt": "2026-12-30T06:32:19.879Z",
-      "how": "stopped after a merge"
     },
     "e969264cbf22b838": {
       "repo": "flisk-sh/chat",
