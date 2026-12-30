@@ -1,4 +1,4 @@
-# Red default branches (2026-12-30 06:38 UTC)
+# Red default branches (2026-12-30 07:30 UTC)
 
 61 fixed, 19 still red.
 
@@ -6,6 +6,7 @@
 
 | Repository | Was failing | Red since | Fixed | Pull request |
 |---|---|---|---|---|
+| flisk-sh/gel | add, Workflow "Autofix" failed in its newest run, on an older commit, so the checks of the newest one can be green: job code-scanning (mixed-words), step Fix and open PRs, https://github.com/flisk-sh/gel/actions/runs/52667021687. How to repair it: docs/red-checks.md of flisk-sh/gel | 2026-12-22 13:41 | 2026-12-30 07:30 | https://github.com/flisk-sh/gel/pull/874 |
 | flisk-sh/homebrew-tap | test (macos-latest) (cancelled) | 2026-12-30 01:30 | 2026-12-30 06:38 | https://github.com/flisk-sh/homebrew-tap/pull/49 |
 | flisk-sh/platform | build-test / Build and test, deploy / Deploy | 2026-12-29 23:43 | 2026-12-30 00:30 | https://github.com/flisk-sh/platform/pull/139 |
 | flisk-sh/live-preview | Workflow "self-test" failed in its newest run, on an older commit, so the checks of the newest one can be green: job second-run, step Run ./, https://github.com/flisk-sh/live-preview/actions/runs/52615241190. How to repair it: docs/red-checks.md of flisk-sh/gel | 2026-12-29 17:33 | 2026-12-29 23:43 | https://github.com/flisk-sh/live-preview/pull/61 |
@@ -19,7 +20,6 @@
 | flisk-sh/fleet | Dependabot | 2026-12-29 14:02 | 2026-12-29 20:24 | https://github.com/flisk-sh/fleet/pull/331 |
 | flisk-sh/flisk-template-analog | e2e / e2e (flisk up), verify | 2026-12-29 14:02 | 2026-12-29 20:24 | https://github.com/flisk-sh/flisk-template-analog/pull/57 |
 | flisk-sh/gardener | deploy / Deploy | 2026-12-29 08:24 | 2026-12-29 20:24 | https://github.com/flisk-sh/gardener/pull/98 |
-| flisk-sh/voto | No new migration waits for a person | 2026-12-29 01:28 | 2026-12-29 20:24 | https://github.com/flisk-sh/voto/pull/59 |
 | flisk-sh/cilytics | health / Deploy health | 2026-12-29 14:02 | 2026-12-29 20:24 | https://github.com/flisk-sh/cilytics/pull/113 |
 | flisk-sh/awesome-flisk-framework | check | 2026-12-29 16:47 | 2026-12-29 20:24 | https://github.com/flisk-sh/awesome-flisk-framework/pull/75 |
 | flisk-sh/learn | Trace group d08ec986b653b450: learn / unexpected, 1 events, first 2026-12-28T22:32Z, last 2026-12-28T22:32Z, commit 340cec8. The error text is in flisk-sh/.github-private, branch trace-notes, trace-notes.json; do not copy it into a public place. Our own code threw it. | 2026-12-29 01:28 | 2026-12-29 17:33 | https://github.com/flisk-sh/learn/pull/249 |
@@ -72,11 +72,10 @@
 
 | Repository | Failing | Red since |
 |---|---|---|
-| flisk-sh/gel | add, Workflow "Autofix" failed in its newest run, on an older commit, so the checks of the newest one can be green: job code-scanning (mixed-words), step Fix and open PRs, https://github.com/flisk-sh/gel/actions/runs/52667021687. How to repair it: docs/red-checks.md of flisk-sh/gel | 2026-12-22 13:41 |
 | flisk-sh/flisk.si | Live sites with the menu of assets/side.js, all 3 of them, side menu: "API keys" is lit, and another page is open (wide, empty and 1 more), Live sites with the menu of assets/side.js, all 3 of them, side menu: there is no side menu (phone, empty) | 2026-12-28 06:25 |
 | flisk-sh/code | SonarCloud Code Analysis | 2026-12-28 14:24 |
 | flisk-sh/partners | Live site https://partners.flisk.si/: needs a new sitemap.xml, and GEL cannot place it by rule (the wrangler file at the root serves partners.flisk.si, ads.flisk.si): serve /sitemap.xml with the pages that answer 200 and may be indexed, and name it in robots.txt, Live site https://partners.flisk.si/ side menu: sticks out of the menu: "sample" (folded, twelve projects) | 2026-12-28 19:33 |
-| flisk-sh/translate | Trace group 1c7e8f7b7047adcb: translate /api/translate error, 32 events, first 2026-12-29T11:35Z, last 2026-12-29T11:35Z, commit unknown. The error text is in flisk-sh/.github-private, branch trace-notes, trace-notes.json; do not copy it into a public place., Trace group d0ea6204a7f0e132: translate / error, 2 events, first 2026-12-29T18:58Z, last 2026-12-29T18:58Z, commit unknown. The error text is in flisk-sh/.github-private, branch trace-notes, trace-notes.json; do not copy it into a public place., Trace group 8175883da56fa43d: translate /api/translate error, 1 events, first 2026-12-29T11:35Z, last 2026-12-29T11:35Z, commit unknown. The error text is in flisk-sh/.github-private, branch trace-notes, trace-notes.json; do not copy it into a public place. | 2026-12-29 17:33 |
+| flisk-sh/translate | Trace group d0ea6204a7f0e132: translate / error, 2 events, first 2026-12-29T18:58Z, last 2026-12-29T18:58Z, commit unknown. The error text is in flisk-sh/.github-private, branch trace-notes, trace-notes.json; do not copy it into a public place. | 2026-12-29 17:33 |
 | flisk-sh/sdd | smoke-install (macos-latest) (cancelled) | 2026-12-29 20:24 |
 | flisk-sh/founder | Workflow "npm_and_yarn in /web" failed in its newest run, on an older commit, so the checks of the newest one can be green: job Dependabot, step Run Dependabot, https://github.com/flisk-sh/founder/actions/runs/51942614438. How to repair it: docs/red-checks.md of flisk-sh/gel | 2026-12-29 21:08 |
 | flisk-sh/flisk-cli | Workflow "npm_and_yarn in /cli for minimatch" failed in its newest run, on an older commit, so the checks of the newest one can be green: job Dependabot, step Run Dependabot, https://github.com/flisk-sh/flisk-cli/actions/runs/52650784572. How to repair it: docs/red-checks.md of flisk-sh/gel, Workflow "npm_and_yarn in /examples/byo/nitro for node-forge" failed in its newest run, on an older commit, so the checks of the newest one can be green: job Dependabot, step Run Dependabot, https://github.com/flisk-sh/flisk-cli/actions/runs/52366631630. How to repair it: docs/red-checks.md of flisk-sh/gel, Workflow "🔀 PR CI Checks" failed in its newest run, on an older commit, so the checks of the newest one can be green: https://github.com/flisk-sh/flisk-cli/actions/runs/52322407602. How to repair it: docs/red-checks.md of flisk-sh/gel | 2026-12-29 21:08 |
@@ -91,6 +90,7 @@
 | flisk-sh/grow | Live site https://grow.flisk.si/ side menu: sticks out of the menu: "Appearance" (folded, twelve projects) | 2026-12-30 06:38 |
 | flisk-sh/search | Live site https://search.flisk.si/ side menu: sticks out of the menu: "sample" (folded, twelve projects) | 2026-12-30 06:38 |
 | flisk-sh/trends | Live site https://trends.flisk.si/ side menu: sticks out of the menu: "Appearance" (folded, twelve projects) | 2026-12-30 06:38 |
+| flisk-sh/voto | Trace group dc332d693c41bce1: voto /api error, 1 events, first 2026-12-30T00:46Z, last 2026-12-30T00:46Z, commit unknown. The error text is in flisk-sh/.github-private, branch trace-notes, trace-notes.json; do not copy it into a public place. Our own code threw it. | 2026-12-30 07:30 |
 ## Kinds of mistakes
 
 What the merged fixes of the last 90 days say about themselves ([why](https://github.com/flisk-sh/gel/blob/main/docs/adr/0106-a-mistake-seen-twice-goes-on-the-fix-list.md)).
