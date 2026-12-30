@@ -1,10 +1,10 @@
 {
-  "at": "2026-12-30T17:07:37.424Z",
+  "at": "2026-12-30T19:05:58.128Z",
   "repos": [
     {
       "repo": "flisk-sh/chat",
       "branch": "main",
-      "open": 88,
+      "open": 87,
       "taken": 0,
       "hunts": [],
       "queue": [
@@ -190,25 +190,6 @@
           "created": "2026-12-02"
         },
         {
-          "number": 825,
-          "title": "perf(pages): generated hero photo inlined as base64 is 89% of a 706 KB page; 523 KB re-downloaded every 60 s",
-          "labels": [
-            "enhancement",
-            "performance",
-            "caching",
-            "resource-usage",
-            "priority: P2",
-            "quality",
-            "latency",
-            "area: pages",
-            "area: sites",
-            "mobile"
-          ],
-          "priority": 2,
-          "author": "odykyi",
-          "created": "2026-12-03"
-        },
-        {
           "number": 178,
           "title": "chore(repo): flisk-sh/chat has no GitHub topics, so it cannot be found in search",
           "labels": [
@@ -384,6 +365,23 @@
         {
           "number": 452,
           "title": "plugin: Rotate and flip",
+          "labels": [
+            "enhancement",
+            "good first issue",
+            "help wanted",
+            "tech: javascript",
+            "difficulty: easy",
+            "priority: P3",
+            "developer-experience",
+            "beginner-friendly"
+          ],
+          "priority": 3,
+          "author": "odykyi",
+          "created": "2026-11-24"
+        },
+        {
+          "number": 453,
+          "title": "plugin: Adjust light and colour",
           "labels": [
             "enhancement",
             "good first issue",
@@ -2465,6 +2463,51 @@
       ]
     },
     {
+      "repo": "flisk-sh/gel",
+      "branch": "main",
+      "open": 5,
+      "taken": 0,
+      "hunts": [],
+      "queue": [
+        {
+          "number": 209,
+          "title": "directory: Flisk App Builder (flisk-sh/flisk-cli)",
+          "labels": [
+            "directory-finding"
+          ],
+          "priority": 5,
+          "author": "github-actions[bot]",
+          "created": "2026-12-19"
+        },
+        {
+          "number": 210,
+          "title": "directory: AI Agent Jobs Board (flisk-sh/jobs)",
+          "labels": [
+            "directory-finding"
+          ],
+          "priority": 5,
+          "author": "github-actions[bot]",
+          "created": "2026-12-19"
+        },
+        {
+          "number": 226,
+          "title": "GEL misses these SonarCloud rules",
+          "labels": [],
+          "priority": 5,
+          "author": "github-actions[bot]",
+          "created": "2026-12-20"
+        },
+        {
+          "number": 886,
+          "title": "GEL loop: errors in Traces that need the owner",
+          "labels": [],
+          "priority": 5,
+          "author": "github-actions[bot]",
+          "created": "2026-12-30"
+        }
+      ]
+    },
+    {
       "repo": "flisk-sh/platform",
       "branch": "main",
       "open": 4,
@@ -2633,43 +2676,6 @@
           "priority": 5,
           "author": "odykyi",
           "created": "2026-11-14"
-        }
-      ]
-    },
-    {
-      "repo": "flisk-sh/gel",
-      "branch": "main",
-      "open": 4,
-      "taken": 0,
-      "hunts": [],
-      "queue": [
-        {
-          "number": 209,
-          "title": "directory: Flisk App Builder (flisk-sh/flisk-cli)",
-          "labels": [
-            "directory-finding"
-          ],
-          "priority": 5,
-          "author": "github-actions[bot]",
-          "created": "2026-12-19"
-        },
-        {
-          "number": 210,
-          "title": "directory: AI Agent Jobs Board (flisk-sh/jobs)",
-          "labels": [
-            "directory-finding"
-          ],
-          "priority": 5,
-          "author": "github-actions[bot]",
-          "created": "2026-12-19"
-        },
-        {
-          "number": 226,
-          "title": "GEL misses these SonarCloud rules",
-          "labels": [],
-          "priority": 5,
-          "author": "github-actions[bot]",
-          "created": "2026-12-20"
         }
       ]
     },
