@@ -78,7 +78,7 @@ jobs:
             [ -s "$file" ] || continue
             cur=$(gh api "repos/$NOTES/contents/$file?ref=trace-notes" --jq .sha 2>/dev/null || true)
             case "$cur" in *message*) cur= ;; esac
-            gh api -X PUT "repos/$NOTES/contents/$file" -f message="chore: ${file%.json}" -f content="$(base64 -w0 "$file")" -f branch=trace-notes ${cur:+-f sha="$cur"} >/dev/null
+            gh api -X PUT "repos/$NOTES/contents/$file" -f message="chore: ${file%.json}" -f content="$(base64 -w0 "$file")" -f branch=trace-notes ${cur:+-f sha="$cur"} >/dev/null || { if [ "$file" = usage.json ]; then echo "::warning::usage.json was not written"; else exit 1; fi; }
           done
       # Last, so that a fault here stops nothing above (docs/adr/0081).
       - name: Say what needs the owner
