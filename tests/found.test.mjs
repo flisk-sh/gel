@@ -1,6 +1,7 @@
 import { test } from "node:test";
 import assert from "node:assert/strict";
-import { LISTS, BRANCH, ASK_BRANCH, candidates, factsHold, readVerdict, entryOf, requestOf, reposIn, bodyOf } from "../lib/found.mjs";
+import { readFileSync } from "node:fs";
+import { ALL_LISTS, LISTS, BRANCH, ASK_BRANCH, candidates, factsHold, readVerdict, entryOf, requestOf, reposIn, bodyOf } from "../lib/found.mjs";
 import { ORG_JOBS } from "../lib/merge-green.mjs";
 
 const [agents, apps] = LISTS;
@@ -51,4 +52,9 @@ test("linked repositories are read from a text", () => {
 
 test("a draft says what it waits for", () => {
   assert.match(bodyOf([], [], true), /^Waits for: the owner/m);
+});
+
+test("the job asks for a token on every list it reads", () => {
+  const wf = readFileSync(new URL("../.github/workflows/found.yml", import.meta.url), "utf8");
+  assert.deepEqual(/repositories: (\S+)/.exec(wf)[1].split(","), ALL_LISTS);
 });

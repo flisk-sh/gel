@@ -31,7 +31,7 @@ jobs:
           app-id: ${{ secrets.GEL_APP_ID }}
           private-key: ${{ secrets.GEL_APP_PRIVATE_KEY }}
           fallback: ${{ secrets.GEL_AUTOFIX_GITHUB_TOKEN }}
-          repositories: awesome-claude-agents,awesome-claude-apps,awesome-claude-skills,awesome-mcp-servers,roadmap
+          repositories: awesome-claude-agents,awesome-claude-apps,awesome-claude-skills,awesome-mcp-servers,awesome-devtools
       - name: Judge the candidates and open the pull requests
         env:
           GH_TOKEN: ${{ steps.token.outputs.token }}
