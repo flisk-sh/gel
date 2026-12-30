@@ -71,7 +71,7 @@ export function mainInputs(file, text) {
     // a part that is hidden until a script shows it, and a box that is there only sometimes: `${many ? '<input ...>' : ''}`
     if (/<[a-z][^<>]*\shidden(?=[\s>=])[^<>]*>/i.test(before.replace(/<input\b[^<>]*>/gi, "")) || /[?&]\s*["'`]$/.test(before)) return;
     if (first[1].toLowerCase() === "textarea" && near.slice(end).trimStart()[0] !== "<") return; // it opens with a text in it
-    if (before.replace(/<[^>]*>/g, " ").replace(/\s+/g, " ").length > FAR) return;
+    if (before.split("<").map((part, i) => (!i ? part : /^[\s\d=-]/.test(part) ? "<" + part : " " + part.slice(part.indexOf(">") + 1))).join("").replace(/\s+/g, " ").length > FAR) return;
     const at = close + 5 + first.index;
     out.push({ at, end: at + tag.length, line: lineOf(text, at), tag });
   });
