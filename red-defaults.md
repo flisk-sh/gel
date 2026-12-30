@@ -1,12 +1,11 @@
-# Red default branches (2026-12-30 11:31 UTC)
+# Red default branches (2026-12-30 12:32 UTC)
 
-59 fixed, 22 still red.
+58 fixed, 23 still red.
 
 ## Fixed
 
 | Repository | Was failing | Red since | Fixed | Pull request |
 |---|---|---|---|---|
-| flisk-sh/homebrew-tap | test (macos-latest) (cancelled) | 2026-12-30 01:30 | 2026-12-30 06:38 | https://github.com/flisk-sh/homebrew-tap/pull/49 |
 | flisk-sh/platform | build-test / Build and test, deploy / Deploy | 2026-12-29 23:43 | 2026-12-30 00:30 | https://github.com/flisk-sh/platform/pull/139 |
 | flisk-sh/live-preview | Workflow "self-test" failed in its newest run, on an older commit, so the checks of the newest one can be green: job second-run, step Run ./, https://github.com/flisk-sh/live-preview/actions/runs/52615241190. How to repair it: docs/red-checks.md of flisk-sh/gel | 2026-12-29 17:33 | 2026-12-29 23:43 | https://github.com/flisk-sh/live-preview/pull/61 |
 | flisk-sh/awesome-claude-apps | deploy / Deploy | 2026-12-29 21:08 | 2026-12-29 22:39 | https://github.com/flisk-sh/awesome-claude-apps/pull/7 |
@@ -84,14 +83,15 @@
 | flisk-sh/jobs | gel / GEL guards | 2026-12-29 23:43 |
 | flisk-sh/chat | Trace group 3d2e68afbb775816: chat / unexpected, 8 events, first 2026-12-29T00:22Z, last 2026-12-29T23:10Z, commit 53d12e3. The error text is in flisk-sh/.github-private, branch trace-notes, trace-notes.json; do not copy it into a public place. Our own code threw it. | 2026-12-30 01:30 |
 | flisk-sh/awesome-claude-skills | Live site https://tools.flisk.si/: /sitemap.xml lists addresses that are not https://tools.flisk.si/: 403 (https://skills.flisk.si/, https://skills.flisk.si/listing/alirezarezvani-a11y-audit, ...). Each site lists only its own pages | 2026-12-30 01:30 |
-| flisk-sh/pages | Dependabot | 2026-12-30 05:38 |
+| flisk-sh/pages | Workflow "docker in /." failed in its newest run, on an older commit, so the checks of the newest one can be green: job Dependabot, step Run Dependabot, https://github.com/flisk-sh/pages/actions/runs/52682335615. How to repair it: docs/red-checks.md of flisk-sh/gel | 2026-12-30 05:38 |
 | flisk-sh/grow | Live site https://grow.flisk.si/ side menu: sticks out of the menu: "Appearance" (folded, twelve projects) | 2026-12-30 06:38 |
 | flisk-sh/search | Live site https://search.flisk.si/ side menu: sticks out of the menu: "sample" (folded, twelve projects) | 2026-12-30 06:38 |
 | flisk-sh/trends | Live site https://trends.flisk.si/ side menu: sticks out of the menu: "Appearance" (folded, twelve projects) | 2026-12-30 06:38 |
 | flisk-sh/voto | Trace group dc332d693c41bce1: voto /api error, 1 events, first 2026-12-30T00:46Z, last 2026-12-30T00:46Z, commit unknown. The error text is in flisk-sh/.github-private, branch trace-notes, trace-notes.json; do not copy it into a public place. Our own code threw it. | 2026-12-30 07:30 |
-| flisk-sh/gel | Workflow "Batch org changes" failed in its newest run, on an older commit, so the checks of the newest one can be green: job batch, step Open or move one gel/batch PR per repo, https://github.com/flisk-sh/gel/actions/runs/52698951422. How to repair it: docs/red-checks.md of flisk-sh/gel | 2026-12-30 08:43 |
+| flisk-sh/gel | Workflow "Fix Dependabot alerts" failed in its newest run, on an older commit, so the checks of the newest one can be green: job dependabot-alerts, step Open or move one Dependabot-alert PR per repo, https://github.com/flisk-sh/gel/actions/runs/52744222672. How to repair it: docs/red-checks.md of flisk-sh/gel | 2026-12-30 08:43 |
 | flisk-sh/maps | Build places | 2026-12-30 08:43 |
 | flisk-sh/awesome-github-repos | facts (cancelled) | 2026-12-30 08:43 |
+| flisk-sh/homebrew-tap | test (macos-latest) (cancelled) | 2026-12-30 12:32 |
 ## Kinds of mistakes
 
 What the merged fixes of the last 90 days say about themselves ([why](https://github.com/flisk-sh/gel/blob/main/docs/adr/0106-a-mistake-seen-twice-goes-on-the-fix-list.md)).
