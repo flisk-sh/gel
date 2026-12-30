@@ -15,7 +15,7 @@ const FROM = {
   fs: ["mkdtempSync", "realpathSync"],
   url: ["fileURLToPath"],
 };
-const escaped = (s) => s.replace(/\$/g, "\\$");
+const escaped = (s) => s.replace(/\\/g, "\\\\").replace(/\$/g, "\\$");
 
 /** Pure: the ways this file can call a function that returns an operating system path, as one pattern source. */
 function makers(text, code) {
