@@ -1,0 +1,72 @@
+[
+ {
+  "name": "the last part of a temporary folder (flisk-sh/code#750)",
+  "label": "bad",
+  "files": {
+   "app/hosted/hosted.test.ts": "import { mkdtempSync } from 'node:fs';\nimport { tmpdir } from 'node:os';\nimport { join } from 'node:path';\nconst dir = mkdtempSync(join(tmpdir(), 'pod-'));\nexpect(project).toBe(dir.split('/').pop()!);\n"
+  }
+ },
+ {
+  "name": "the home folder, split on the call",
+  "label": "bad",
+  "files": {
+   "test/a.test.js": "import { homedir } from \"node:os\";\nconst user = homedir().split(\"/\").pop();\n"
+  }
+ },
+ {
+  "name": "the working folder and the folder of the file",
+  "label": "bad",
+  "files": {
+   "test/a.test.js": "const depth = process.cwd().split('/').length;\nconst here = import.meta.dir.split(`/`).at(-1);\n"
+  }
+ },
+ {
+  "name": "path.join through a default import",
+  "label": "bad",
+  "files": {
+   "test/a.test.js": "import path from \"path\";\nconst file = path.join(root, \"a\", \"b\");\nfile.split(\"/\");\n"
+  }
+ },
+ {
+  "name": "split on either slash",
+  "label": "good",
+  "files": {
+   "test/a.test.js": "import { homedir } from \"node:os\";\nconst user = homedir().split(/[\\\\/]/).pop();\n"
+  }
+ },
+ {
+  "name": "a repository name and a URL",
+  "label": "good",
+  "files": {
+   "test/a.test.js": "import { join } from \"node:path\";\nconst [owner, repo] = process.env.GITHUB_REPOSITORY.split(\"/\");\nconst id = url.split(\"/\").pop();\nconst parts = new URL(url).pathname.split(\"/\");\n"
+  }
+ },
+ {
+  "name": "path.posix writes / everywhere",
+  "label": "good",
+  "files": {
+   "test/a.test.js": "import { posix } from \"node:path\";\nconst rel = posix.join(\"a\", \"b\");\nrel.split(\"/\");\n"
+  }
+ },
+ {
+  "name": "the path was turned into / first",
+  "label": "good",
+  "files": {
+   "test/a.test.js": "import { join } from \"node:path\";\nconst rel = join(a, b).replaceAll(\"\\\\\", \"/\");\nrel.split(\"/\");\n"
+  }
+ },
+ {
+  "name": "one name, two meanings",
+  "label": "good",
+  "files": {
+   "test/a.test.js": "import { join } from \"node:path\";\nconst name = join(a, b);\nconst slug = (name) => name.split(\"/\")[1];\n"
+  }
+ },
+ {
+  "name": "a join of a list and a string in a fixture",
+  "label": "good",
+  "files": {
+   "test/a.test.js": "const key = parts.join(\"/\");\nkey.split(\"/\");\nconst fixture = 'process.cwd().split(\"/\")';\n"
+  }
+ }
+]

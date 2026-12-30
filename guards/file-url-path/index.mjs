@@ -2,20 +2,20 @@
 //
 // From a review of flisk-sh/founder#125: `new URL("..", import.meta.url).pathname` is not a file path. A URL writes a space as
 // `%20` and starts a Windows path with `/C:/`, so the file is "not found" in a folder with a space, a non-ASCII letter or on
-// Windows, and everywhere else it works. `fileURLToPath()` from node:url gives the path. Only files that import a Node module are
-// read: in a browser bundle `import.meta.url` is a web address and `.pathname` is right. Code in strings and comments is not code.
+// Windows, and everywhere else it works. `fileURLToPath()` from node:url gives the path. Only files that import a Node module, or `bun`, or
+// call `Bun.`, are read (flisk-sh/traces#119 was a `bun:test` file with neither Node import): in a browser bundle `import.meta.url` is a web address and `.pathname` is right. Code in strings and comments is not code.
 // Not seen: a URL kept in a variable first (`const u = new URL(...); u.pathname`).
 import { closing, codeOnly, importsOf, isWrittenCode, lineAt } from "../../lib/js-code.mjs";
 
 export const name = "file-url-path";
 
-const NODE = /^node:|^(?:assert|child_process|crypto|fs|fs\/promises|http|https|module|net|os|path|process|readline|stream|url|util|worker_threads)$/;
+const NODE = /^node:|^bun(?::|$)|^(?:assert|child_process|crypto|fs|fs\/promises|http|https|module|net|os|path|process|readline|stream|url|util|worker_threads)$/;
 
 /** Pure: each `new URL(..., import.meta.url).pathname` in Node code, as [{ at, end, close, line, chained, self, relative, beside }]. */
 export function pathnames(text) {
   if (!/import\.meta\.url/.test(text) || !/\.\s*pathname\b/.test(text)) return [];
   const code = codeOnly(text), out = [];
-  if (!importsOf(text, code).some((m) => NODE.test(m.from))) return [];
+  if (!importsOf(text, code).some((m) => NODE.test(m.from)) && !/(?<![\w$.])Bun\s*\.\s*[A-Za-z]/.test(code)) return [];
   for (const m of code.matchAll(/(?<![\w$.])new\s+URL\s*\(/g)) {
     const close = closing(code, m.index + m[0].length - 1);
     if (close < 0) continue;

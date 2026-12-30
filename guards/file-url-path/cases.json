@@ -75,5 +75,19 @@
   "files": {
    "dist/a.js": "import fs from \"node:fs\";\nfs.readFileSync(new URL(\"a\", import.meta.url).pathname);\n"
   }
+ },
+ {
+  "name": "a bun test with no Node import (flisk-sh/traces#119)",
+  "label": "bad",
+  "files": {
+   "test/bench.test.js": "import { expect, test } from 'bun:test';\n\nconst cwd = new URL('..', import.meta.url).pathname;\ntest('bench', () => expect(Bun.spawnSync(['node', 'docs/bench/x.mjs'], { cwd }).success).toBe(true));\n"
+  }
+ },
+ {
+  "name": "a Bun script with no import at all",
+  "label": "bad",
+  "files": {
+   "scripts/check.ts": "const data = new URL('../data/sites.json', import.meta.url).pathname;\nawait Bun.file(data).json();\n"
+  }
  }
 ]
