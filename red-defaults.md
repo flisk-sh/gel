@@ -1,4 +1,4 @@
-# Red default branches (2026-12-30 15:37 UTC)
+# Red default branches (2026-12-30 16:41 UTC)
 
 63 fixed, 18 still red.
 
@@ -88,7 +88,7 @@
 | flisk-sh/pages | Workflow "docker in /." failed in its newest run, on an older commit, so the checks of the newest one can be green: job Dependabot, step Run Dependabot, https://github.com/flisk-sh/pages/actions/runs/52682335615. How to repair it: docs/red-checks.md of flisk-sh/gel | 2026-12-30 05:38 |
 | flisk-sh/search | Live site https://search.flisk.si/ side menu: sticks out of the menu: "sample" (folded, twelve projects) | 2026-12-30 06:38 |
 | flisk-sh/trends | fresh, Live site https://trends.flisk.si/ side menu: sticks out of the menu: "Appearance" (folded, twelve projects) | 2026-12-30 06:38 |
-| flisk-sh/gel | batch, dependabot-alerts, Workflow "Fix Dependabot alerts" failed in its newest run, on an older commit, so the checks of the newest one can be green: job dependabot-alerts, step Open or move one Dependabot-alert PR per repo, https://github.com/flisk-sh/gel/actions/runs/52744222672. How to repair it: docs/red-checks.md of flisk-sh/gel | 2026-12-30 08:43 |
+| flisk-sh/gel | deploy-workflow | 2026-12-30 08:43 |
 | flisk-sh/maps | Build places | 2026-12-30 08:43 |
 | flisk-sh/secrets | rotate | 2026-12-30 13:34 |
 | flisk-sh/platform | Workflow "SDK is fresh" failed in its newest run, on an older commit, so the checks of the newest one can be green: job fresh, step Run bun run sdk check, https://github.com/flisk-sh/platform/actions/runs/52770213827. How to repair it: docs/red-checks.md of flisk-sh/gel | 2026-12-30 14:36 |
