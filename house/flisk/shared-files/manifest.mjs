@@ -6,4 +6,5 @@ export const SHARED = {
   "mcp-count/counter.js": "b6c5694d",
   "person-data/person-data.js": "9a416530",
   "trace/trace.js": "8fc2aee1",
+  "voice-mic/voice-mic.js": "fcac55fb",
 };
