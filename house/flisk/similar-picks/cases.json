@@ -1,0 +1,73 @@
+[
+ {
+  "name": "a list that works out the similar ones",
+  "label": "good",
+  "files": {
+   "README.md": "# Awesome Tools\n\nTools.\n",
+   "wrangler.toml": "name = \"x\"\n",
+   "site.mjs": "const like = similar(entries);\n"
+  }
+ },
+ {
+  "name": "a ranking that works out competitors",
+  "label": "good",
+  "files": {
+   "README.md": "# Awesome Tools\n\nTools.\n",
+   "wrangler.toml": "name = \"x\"\n",
+   "src/view.js": "const of = competitors(rows);\n"
+  }
+ },
+ {
+  "name": "the box is drawn by script",
+  "label": "good",
+  "files": {
+   "README.md": "# Awesome Tools\n\nTools.\n",
+   "public/index.html": "<h1>x</h1>",
+   "public/app.js": "el('p', {}, t('Similar games'));\n"
+  }
+ },
+ {
+  "name": "not a list",
+  "label": "good",
+  "files": {
+   "README.md": "# A CLI\n\nDeploys things.\n",
+   "wrangler.toml": "name = \"x\"\n",
+   "src/index.js": "export default {};\n"
+  }
+ },
+ {
+  "name": "a list with no site",
+  "label": "good",
+  "files": {
+   "README.md": "# Awesome Tools\n\nTools.\n"
+  }
+ },
+ {
+  "name": "a list with no similar entries",
+  "label": "bad",
+  "files": {
+   "README.md": "# Awesome Tools\n\nTools.\n",
+   "wrangler.toml": "name = \"x\"\n",
+   "site.mjs": "const rows = entries.map(row);\n"
+  }
+ },
+ {
+  "name": "a list that only says so in its first line, similar only in a test",
+  "label": "bad",
+  "files": {
+   "README.md": "# Websites\n\nA list of live sites.\n",
+   "wrangler.toml": "name = \"x\"\n",
+   "src/page.js": "export const rows = (l) => l.map(row);\n",
+   "test/page.test.js": "similar(entries);\n"
+  }
+ },
+ {
+  "name": "a list whose styles know the box that no code draws",
+  "label": "bad",
+  "files": {
+   "README.md": "# Awesome Tools\n\nTools.\n",
+   "_layouts/view.html": "<h1>x</h1>",
+   "assets/style.css": ".tt-similar { display: flex; }\n"
+  }
+ }
+]
