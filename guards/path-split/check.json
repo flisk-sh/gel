@@ -1,0 +1,35 @@
+{
+  "name": "path-split",
+  "set": "core",
+  "guard": "code-traps",
+  "what": "File paths cut at \"/\", which Windows does not write",
+  "rule": "JavaScript or TypeScript splits on \"/\" a value that the same file shows to be an operating system path: what `join`, `resolve`, `dirname`, `normalize`, `tmpdir`, `homedir`, `mkdtempSync`, `realpathSync` or `fileURLToPath` gave, `process.cwd()`, `__dirname`, `__filename` or `import.meta.dir`. Windows writes such a path with `\\`, so nothing is split there. URLs, names such as owner/repo, `path.posix`, a parameter and a name with two meanings are left alone, and so are strings, comments and built files. `gel fix` splits on `/[\\\\/]/`. Not seen: a path that reaches the split through a parameter or a second variable. Mark a line `// NOSONAR` to keep it. From a review of flisk-sh/code#750",
+  "kinds": [
+    "js"
+  ],
+  "level": "report",
+  "because": {
+    "seen": [
+      "https://github.com/flisk-sh/code/pull/750",
+      "https://github.com/flisk-sh/fliskos/pull/275"
+    ]
+  },
+  "replay": [
+    {
+      "fix": "https://github.com/flisk-sh/code/pull/766",
+      "before": "05fe4f8ea30aa9cd445ac0bfd4ec57a90745103d",
+      "after": "6387d463ac092566a71869b8184e11515630827a",
+      "files": [
+        "app/hosted/hosted.test.ts"
+      ]
+    },
+    {
+      "fix": "https://github.com/flisk-sh/fliskos/pull/275",
+      "before": "b6badb13acce28f467bc7b6685280eefd221685d",
+      "after": "426ee09d17109683b756951c1392528fd572acf7",
+      "files": [
+        "test/crash.test.js"
+      ]
+    }
+  ]
+}

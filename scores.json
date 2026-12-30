@@ -1079,8 +1079,19 @@
  },
  {
   "guard": "file-url-path",
-  "cases": 11,
+  "cases": 13,
   "good": 7,
+  "bad": 6,
+  "recall": 1,
+  "precision": 1,
+  "falseBlocks": 0,
+  "wrong": [],
+  "ok": true
+ },
+ {
+  "guard": "path-split",
+  "cases": 10,
+  "good": 6,
   "bad": 4,
   "recall": 1,
   "precision": 1,
