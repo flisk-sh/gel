@@ -28,7 +28,7 @@ import { redBecauseOfBase } from "../lib/inherited-red.mjs";
 import { readinessLines } from "../lib/pr-body.mjs";
 import { dockerLeaveOut } from "../lib/fix-codescan.mjs";
 import { keepProvenInstalls } from "../lib/docker-install.mjs";
-import { reposWithWords } from "../lib/fix-mixed-words.mjs";
+import { codeSearch, reposWithWords } from "../lib/fix-mixed-words.mjs";
 import { alertRepos } from "../lib/alert-repos.mjs";
 import { reposWithoutLogs } from "../lib/fix-worker-logs.mjs";
 import { FIXERS, FIXER_NAMES, ALERT_RULES, isFixer, mcpNotSelfMerging, waitsOn } from "../lib/fixers.mjs";
@@ -117,7 +117,7 @@ async function candidates() {
   if (FIXER === "wrangler-observability") return workersWithoutLogs().filter((r) => !SKIP.has(r.split("/")[1]));
   if (FIXER === "mixed-words") {
     const { repos } = await (await fetch(DATA)).json();
-    const search = (q) => JSON.parse(sh("gh", ["api", "--paginate", "--slurp", `search/code?q=${encodeURIComponent(q)}&per_page=100`])).flatMap((page) => page.items);
+    const search = codeSearch((path, jq) => sh("gh", ["api", path, "--jq", jq]), () => sh("sleep", ["7"]));
     return reposWithWords({ repos, search, skip: SKIP, warn: (m) => log(`::warning::${m}`) });
   }
   if (CODESCAN[FIXER]) {
