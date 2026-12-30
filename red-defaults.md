@@ -1,12 +1,11 @@
-# Red default branches (2026-12-30 07:30 UTC)
+# Red default branches (2026-12-30 08:43 UTC)
 
-61 fixed, 19 still red.
+59 fixed, 22 still red.
 
 ## Fixed
 
 | Repository | Was failing | Red since | Fixed | Pull request |
 |---|---|---|---|---|
-| flisk-sh/gel | add, Workflow "Autofix" failed in its newest run, on an older commit, so the checks of the newest one can be green: job code-scanning (mixed-words), step Fix and open PRs, https://github.com/flisk-sh/gel/actions/runs/52667021687. How to repair it: docs/red-checks.md of flisk-sh/gel | 2026-12-22 13:41 | 2026-12-30 07:30 | https://github.com/flisk-sh/gel/pull/874 |
 | flisk-sh/homebrew-tap | test (macos-latest) (cancelled) | 2026-12-30 01:30 | 2026-12-30 06:38 | https://github.com/flisk-sh/homebrew-tap/pull/49 |
 | flisk-sh/platform | build-test / Build and test, deploy / Deploy | 2026-12-29 23:43 | 2026-12-30 00:30 | https://github.com/flisk-sh/platform/pull/139 |
 | flisk-sh/live-preview | Workflow "self-test" failed in its newest run, on an older commit, so the checks of the newest one can be green: job second-run, step Run ./, https://github.com/flisk-sh/live-preview/actions/runs/52615241190. How to repair it: docs/red-checks.md of flisk-sh/gel | 2026-12-29 17:33 | 2026-12-29 23:43 | https://github.com/flisk-sh/live-preview/pull/61 |
@@ -40,7 +39,6 @@
 | flisk-sh/citable | Trace group 04e5c5e4a4edf7f6: citable /mcp error, 16 events, first 2026-12-26T16:23Z, last 2026-12-26T21:46Z, commit unknown. The error text is in flisk-sh/.github-private, branch trace-notes, trace-notes.json; do not copy it into a public place. | 2026-12-26 19:24 | 2026-12-27 13:26 | https://github.com/flisk-sh/citable/pull/180 |
 | flisk-sh/link-preview | Trace group d4dd2b75a992e027: link-preview /api/count error, 1 events, first 2026-12-26T18:47Z, last 2026-12-26T18:47Z, commit unknown. The error text is in flisk-sh/.github-private, branch trace-notes, trace-notes.json; do not copy it into a public place. | 2026-12-26 22:30 | 2026-12-27 13:26 | https://github.com/flisk-sh/link-preview/pull/45 |
 | flisk-sh/flisk-ecommerce-example | CI passed, storefront-build (cancelled) | 2026-12-27 08:34 | 2026-12-27 09:24 | https://github.com/flisk-sh/flisk-ecommerce-example/pull/82 |
-| flisk-sh/maps | Trace group ec7a715b5f2b4795: maps /api/count error, 2 events, first 2026-12-26T16:23Z, last 2026-12-26T18:47Z, commit unknown. The error text is in flisk-sh/.github-private, branch trace-notes, trace-notes.json; do not copy it into a public place. | 2026-12-26 19:24 | 2026-12-27 07:32 | https://github.com/flisk-sh/maps/pull/105 |
 | flisk-sh/flisk-saas-starter | 🚀 Flisk end-to-end smoke test (pinned) | 2026-12-26 14:30 | 2026-12-27 03:26 | https://github.com/flisk-sh/flisk-saas-starter/pull/137 |
 | flisk-sh/vercel-store | codeql / Analyze (javascript-typescript) (cancelled) | 2026-12-26 23:32 | 2026-12-27 03:26 | https://github.com/flisk-sh/vercel-store/pull/40 |
 | flisk-sh/badges | build | 2026-12-26 22:30 | 2026-12-27 02:27 | https://github.com/flisk-sh/badges/pull/62 |
@@ -91,6 +89,9 @@
 | flisk-sh/search | Live site https://search.flisk.si/ side menu: sticks out of the menu: "sample" (folded, twelve projects) | 2026-12-30 06:38 |
 | flisk-sh/trends | Live site https://trends.flisk.si/ side menu: sticks out of the menu: "Appearance" (folded, twelve projects) | 2026-12-30 06:38 |
 | flisk-sh/voto | Trace group dc332d693c41bce1: voto /api error, 1 events, first 2026-12-30T00:46Z, last 2026-12-30T00:46Z, commit unknown. The error text is in flisk-sh/.github-private, branch trace-notes, trace-notes.json; do not copy it into a public place. Our own code threw it. | 2026-12-30 07:30 |
+| flisk-sh/gel | Workflow "Batch org changes" failed in its newest run, on an older commit, so the checks of the newest one can be green: job batch, step Open or move one gel/batch PR per repo, https://github.com/flisk-sh/gel/actions/runs/52698951422. How to repair it: docs/red-checks.md of flisk-sh/gel | 2026-12-30 08:43 |
+| flisk-sh/maps | Build places | 2026-12-30 08:43 |
+| flisk-sh/awesome-github-repos | facts (cancelled) | 2026-12-30 08:43 |
 ## Kinds of mistakes
 
 What the merged fixes of the last 90 days say about themselves ([why](https://github.com/flisk-sh/gel/blob/main/docs/adr/0106-a-mistake-seen-twice-goes-on-the-fix-list.md)).
