@@ -1,6 +1,6 @@
 # What GEL's fixers did
 
-Pull requests of the last 30 days. Written 2026-12-30T08:33:10.397Z by `scripts/fix-report.mjs`.
+Pull requests of the last 30 days. Written 2026-12-30T08:44:13.563Z by `scripts/fix-report.mjs`.
 
 **598 of 619 fixes merged (97%), 16 closed without merging, 5 open, 1 reverted.**
 
