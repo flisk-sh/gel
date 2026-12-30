@@ -9,7 +9,7 @@ export const name = "similar-picks";
 
 const SITE = /(?:^|\/)(?:wrangler\.(?:toml|jsonc?)|CNAME|_layouts\/.+|(?:public|site)\/index\.html)$/;
 const CODE = /\.(?:[cm]?[jt]sx?|html|liquid|astro|svelte|vue)$/;
-const SKIP = /(?:^|\/)(?:node_modules|dist|build|vendor|e2e|evals|bench|docs|examples?|_site)\/|\.(?:min|generated|d)\.[a-z]+$/;
+const SKIP = /(?:(?:^|\/)(?:node_modules|dist|build|vendor|e2e|evals|bench|docs|examples?|_site)\/)|(?:\.(?:min|generated|d)\.[a-z]+$)/;
 // What offers the others: a call that works them out, the box or attribute that carries them, or the words over them.
 const PICKS = [
   /\b(?:similar|competitors)\s*\(/,
