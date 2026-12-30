@@ -32,7 +32,7 @@ function page({ microphone = true, words } = {}) {
     createElement: (tag) => { const e = new El(tag); if (tag === "iframe") { e.contentWindow = { postMessage: (m, to) => told.push([m, to]) }; frames.push(e); } return e; },
   };
   vm.runInNewContext(SOURCE, {
-    document, navigator: microphone ? { mediaDevices: { getUserMedia() {} } } : {}, addEventListener: win.addEventListener.bind(win), removeEventListener() {},
+    window: win, innerHeight: 800, document, navigator: microphone ? { mediaDevices: { getUserMedia() {} } } : {}, addEventListener: win.addEventListener.bind(win), removeEventListener() {},
     setTimeout: () => 0, clearTimeout() {}, scrollX: 0, scrollY: 0, Event: class { constructor(type) { this.type = type; } },
   });
   const hear = (data, from = {}) => win.fire("message", { source: frames[0]?.contentWindow, origin: VOICE, data: { from: "flisk-voice", ...data }, ...from });
@@ -113,4 +113,31 @@ test("a box the page changes itself stays as the page left it, and Enter in the 
   p.box.fire("keydown", { key: "Enter" });
   assert.equal(p.told.at(-1)[0].cmd, "cancel");
   assert.equal(p.button.attrs["aria-pressed"], "false");
+});
+
+test("a box a framework holds: wired by hand, once, written through its own setter, with an event for each word", async () => {
+  const p = page();
+  const seen = [];
+  let held = "";
+  class Held extends El {
+    get value() { return held; }
+    set value(v) { held = v; }
+  }
+  const box = new Held("input");
+  Object.defineProperty(box, "value", { get: () => held, set: () => assert.fail("set past the element's own setter"), configurable: true });
+  const button = new El("button");
+  button.dataset.voiceLive = "";
+  button.closest = () => null;
+  box.addEventListener("input", () => seen.push(held));
+  const stop = p.win.voiceMic(button, box);
+  assert.equal(typeof stop, "function");
+  assert.equal(p.win.voiceMic(button, box), undefined);
+  button.fire("click");
+  p.frames[0].onload();
+  p.hear({ ev: "ready" });
+  await settle();
+  const { id } = p.told.at(-1)[0];
+  p.hear({ id, ev: "partial", text: "near" });
+  p.hear({ id, ev: "final", text: "near me" });
+  assert.deepEqual(seen, ["near", "near me"]);
 });
