@@ -116,9 +116,9 @@ async function candidates() {
   if (opt("repo")) return [opt("repo")];
   if (FIXER === "wrangler-observability") return workersWithoutLogs().filter((r) => !SKIP.has(r.split("/")[1]));
   if (FIXER === "mixed-words") {
-    const { repos } = await (await fetch(DATA)).json();
+    const { org, repos } = await (await fetch(DATA)).json();
     const search = codeSearch((path, jq) => sh("gh", ["api", path, "--jq", jq]), () => sh("sleep", ["7"]));
-    return reposWithWords({ repos, search, skip: SKIP, warn: (m) => log(`::warning::${m}`) });
+    return reposWithWords({ org, repos, search, skip: SKIP, warn: (m) => log(`::warning::${m}`) });
   }
   if (CODESCAN[FIXER]) {
     const d = await (await fetch(DATA)).json();
