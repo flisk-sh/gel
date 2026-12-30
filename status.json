@@ -1,5 +1,5 @@
 {
-  "at": "2026-12-30T20:25:42.142Z",
+  "at": "2026-12-30T20:29:05.714Z",
   "days": 7,
   "batch": {
     "prs": 1297,
@@ -1161,9 +1161,9 @@
       "file": "fix-report.yml",
       "kind": "watch",
       "does": "writes this page and the fixers' numbers",
-      "last": "2026-12-30T14:27:33Z",
-      "lastGood": "2026-12-30T14:27:33Z",
-      "url": "https://github.com/flisk-sh/gel/actions/runs/52769963954",
+      "last": "2026-12-30T20:24:21Z",
+      "lastGood": "2026-12-30T20:24:21Z",
+      "url": "https://github.com/flisk-sh/gel/actions/runs/52833067742",
       "state": "works"
     },
     {
@@ -1315,9 +1315,9 @@
       "file": "trace-watch.yml",
       "kind": "watch",
       "does": "turns error groups from Traces into reverts and fix-list entries",
-      "last": "2026-12-30T20:20:45Z",
-      "lastGood": "2026-12-30T20:20:45Z",
-      "url": "https://github.com/flisk-sh/gel/actions/runs/52832452950",
+      "last": "2026-12-30T20:27:31Z",
+      "lastGood": "2026-12-30T20:27:31Z",
+      "url": "https://github.com/flisk-sh/gel/actions/runs/52833597660",
       "state": "works"
     },
     {
