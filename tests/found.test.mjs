@@ -1,7 +1,7 @@
 import { test } from "node:test";
 import assert from "node:assert/strict";
 import { readFileSync } from "node:fs";
-import { ALL_LISTS, LISTS, BRANCH, ASK_BRANCH, candidates, factsHold, readVerdict, entryOf, promptOf, judge, MODEL, README_MAX, reposIn, bodyOf } from "../lib/found.mjs";
+import { ALL_LISTS, LISTS, BRANCH, ASK_BRANCH, candidates, factsHold, readVerdict, entryOf, promptOf, judge, MODEL, README_MAX, ANSWER_TOKENS, reposIn, bodyOf } from "../lib/found.mjs";
 import { ORG_JOBS } from "../lib/merge-green.mjs";
 
 const [agents, apps] = LISTS;
@@ -45,7 +45,8 @@ test("a README is cut and cannot close its own fence", () => {
 test("the judge is Flisk Inference with its key, on the model without the Flisk config rules", async () => {
   let sent;
   await judge("p", { FLISK_INFERENCE_KEY: "k" }, async (_, to) => { sent = to; return "{}"; });
-  assert.deepEqual(sent, { url: "https://inference.flisk.si/v1", key: "k", model: MODEL });
+  assert.deepEqual(sent, { url: "https://inference.flisk.si/v1", key: "k", model: MODEL, maxTokens: ANSWER_TOKENS });
+  assert.ok(ANSWER_TOKENS > 1024);
   assert.equal(MODEL, "flisk-wolf-chat");
   const wf = readFileSync(new URL("../.github/workflows/found.yml", import.meta.url), "utf8");
   assert.match(wf, /FLISK_INFERENCE_KEY: \$\{\{ secrets\.FLISK_INFERENCE_KEY/);

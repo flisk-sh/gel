@@ -101,11 +101,11 @@ export function endpoint(url) {
   return u.href.replace(/\/$/, "");
 }
 
-export async function ask(prompt, { url, key, model }) {
+export async function ask(prompt, { url, key, model, maxTokens = 1024 }) {
   const res = await fetch(`${endpoint(url)}/chat/completions`, {
     method: "POST", signal: AbortSignal.timeout(90000),
     headers: { authorization: `Bearer ${key}`, "content-type": "application/json" },
-    body: JSON.stringify({ model, temperature: 0, max_tokens: 1024, messages: [{ role: "user", content: prompt }] }),
+    body: JSON.stringify({ model, temperature: 0, max_tokens: maxTokens, messages: [{ role: "user", content: prompt }] }),
   });
   if (!res.ok) throw new Error(`inference returned HTTP ${res.status}`);
   return String((await res.json()).choices?.[0]?.message?.content ?? "");
