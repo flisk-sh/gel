@@ -1100,6 +1100,17 @@
   "ok": true
  },
  {
+  "guard": "event-key",
+  "cases": 10,
+  "good": 6,
+  "bad": 4,
+  "recall": 1,
+  "precision": 1,
+  "falseBlocks": 0,
+  "wrong": [],
+  "ok": true
+ },
+ {
   "guard": "unread-page",
   "cases": 6,
   "good": 4,

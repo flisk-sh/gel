@@ -179,6 +179,8 @@ With no `mode` in `docs/gel.json`, `secret-scan`, `conflict-markers`, `public-en
 
 ## Adding a guard
 
+You repaired something by hand? [docs/teaching.md](docs/teaching.md) says what GEL has to learn from it, and what to teach before a provider or product is added.
+
 The full checklist, also for fixers, scheduled jobs and ADRs, is in [docs/adding.md](docs/adding.md). Decisions are in `docs/adr/`, terms in `GLOSSARY.md`.
 
 A file in `guards/` names no Flisk host or repository: our values are in `house/flisk/house.json`, and a check that is only ours is in `house/flisk/<name>/` ([ADR 0087](docs/adr/0087-how-a-repository-gets-its-house.md)).
@@ -342,6 +344,7 @@ The `Trace watch` workflow (`.github/workflows/trace-watch.yml`, `scripts/trace-
 
 - **How a bug gets fixed** is [ADR 0048](docs/adr/0048-a-bug-travels-from-traces-to-a-merged-fix-by-itself.md): the cloud task "Flisk: fix red default branches" takes lines that start with "Trace group", reads the error text from the private branch `trace-notes` of flisk-sh/.github-private, and opens `claude/<repo>-fix-trace-<group id>`. Trace watch follows that branch to its merge. Keep that branch name and the words "Trace group" when you change either side.
 - **How the fixer handles a group is in [docs/trace-groups.md](docs/trace-groups.md)** ([ADR 0081](docs/adr/0081-an-error-from-traces-is-settled-only-when-it-stays-away.md)). The task reads that file in every run. To teach it something, change the file; do not change the task. A person merges the change (`GUIDE_PATHS` in `lib/merge-green.mjs`), so open it as a draft.
+- **A mistake we met before is named in the line.** The words are in `lib/trace-known.mjs`, the cause and the repair under "Known mistakes" in that guide ([ADR 0134](docs/adr/0134-a-repaired-error-is-taught-to-gel.md)). The two change together.
 - **"Fixed" is proven, not claimed.** After the merge a group is `checking` until its error has stayed away for three times its usual pause, a day to a week (`lib/trace-proof.mjs`). Seen again, it is back on the list with the pull request that did not help. "Stopped after a merge" only means that it went quiet: do not count it as a fix. The log and `score` in `trace-watch.json` have the numbers.
 - **A look without a change is written down.** The task writes `<group id>.json` to the `trace-looks` branch, and the group rests. A fix from another branch counts too: write `{"at":"<UTC time>","verdict":"repaired","pr":"<address of the merged pull request>"}` there, and it is proven like the others. What only the owner can settle is one issue here, "GEL loop: errors in Traces that need the owner".
 - **The account's storage limit is not listed.** When the free storage rows of the whole Cloudflare account run out, every app reports the same error. Trace watch says it once in its log and leaves the turns of the fixer to real bugs; the hourly quota watch warns before it happens. How an app must behave then is in [ADR 0080](docs/adr/0080-when-a-free-limit-runs-out-apps-stay-open.md).

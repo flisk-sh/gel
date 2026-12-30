@@ -131,7 +131,7 @@ The action and the reusable workflow take the same optional inputs, so you can s
 ## What it checks
 
 <!-- gel:guards -->
-**Core**: 20 guards with 97 checks
+**Core**: 20 guards with 98 checks
 
 | Guard | Finds |
 | --- | --- |
@@ -147,7 +147,7 @@ The action and the reusable workflow take the same optional inputs, so you can s
 | Repo basics | `dead-links` Links to files that are not in the repo<br>`repo-health` No LICENSE, SECURITY, CONTRIBUTING or CODEOWNERS<br>`dependabot-config` An ecosystem in use that Dependabot does not cover<br>`package-metadata` A package.json without license, engines, description or repository<br>`env-example-parity` Code reads a variable the .env.example does not list<br>`security-txt-expiry` A security contact that is about to expire<br>`house-rules` A rule of your own house is not kept<br>`mixed-words` One thing with two names, such as teamId and orgId |
 | Docker | `docker-hardening` Dockerfiles that run install scripts, copy everything or run as root<br>`docker-env-secret` Secrets set with ENV or ARG in a Dockerfile<br>`docker-pip-binary` pip install in a Dockerfile that can run setup scripts |
 | Code safety | `sonar-patterns` Bash tests and regexes that SonarCloud flags<br>`log-injection` Log calls that print unchecked outside input<br>`os-command-path` Commands that PATH picks, by bare name<br>`js-regex-backtracking` Slow backtracking regexes in JavaScript files<br>`html-sanitization` Tag filters and URL checks that are easy to get around<br>`hardcoded-ip` IP addresses written into the code<br>`cleartext-url` Unencrypted HTTP URLs in code and workflows<br>`insecure-random` Predictable random numbers where a secret may be needed<br>`public-tmp-dir` Fixed paths in the shared temp directory |
-| Code traps | `vite-client-types` Vite TypeScript apps with no vite/client types<br>`file-url-path` File paths that break in a folder with a space<br>`path-outside` Path checks that refuse names like ..assets<br>`unread-page` Check lists read only one page long |
+| Code traps | `vite-client-types` Vite TypeScript apps with no vite/client types<br>`file-url-path` File paths that break in a folder with a space<br>`path-outside` Path checks that refuse names like ..assets<br>`event-key` Key handlers that break when a browser fills in a form<br>`unread-page` Check lists read only one page long |
 | Release | `release-integrity` A release with no changelog entry, red check or checksums<br>`deploy-delivered` A deploy workflow that can go green without deploying |
 | Merge queue | `queue-merge-group-parity` A required check that does not run on merge_group<br>`queue-cost-budget` A wide merge_group matrix that reruns everything<br>`queue-main-duplicates` The commit the queue tested is tested again on main<br>`queue-required-satisfiable` A required check or rule that can never be satisfied |
 | Site | `worker-site-hygiene` Too many fonts, no touch icon, or a page over its byte budget<br>`html-a11y-basics` No main landmark, skip link or labelled controls<br>`seo-meta` A page with no title, description, canonical or social tags<br>`site-files` No robots.txt, sitemap or llms.txt<br>`legal-pages` No privacy policy, terms or contact address<br>`sri-integrity` Script and style tags from other hosts with no integrity hash<br>`third-party-hosts` Fonts, styles and scripts loaded from another company's host |
@@ -177,6 +177,7 @@ The folded list above is the **Flisk house**: checks of the company that builds 
 - **Many repositories.** From a clone, `node scripts/rollout.mjs --org your-org` shows which would get GEL, and `--apply` opens one report-only pull request in each (needs `gh` signed in).
 - **The record.** Each run appends one JSON line to `gel-record.jsonl`, so you can see which checks were right before you make them block.
 - **Risk lanes.** GEL labels a change **A** (docs and tests), **B** (product code) or **C** (workflows, secrets, auth, payment, migrations, deploy config: a person should approve) from the changed files.
+- **Teach it.** [docs/teaching.md](docs/teaching.md) goes from a mistake you repaired by hand to a check or a fixer that keeps it away.
 - **More.** [docs/guards.md](docs/guards.md) has the exact rule of every check. [docs/loops.md](docs/loops.md) covers scheduled measurements, precision reports and fix jobs.
 
 ## Results

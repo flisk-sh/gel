@@ -169,7 +169,7 @@ test("nothing from an error's text reaches the published file, its log or a comm
 });
 
 test("facts() keeps only what may be public", () => {
-  assert.deepEqual(Object.keys(facts(group())).sort(), ["app", "commit", "commits", "count", "first", "id", "kind", "last", "repo", "route", "says", "state", "threw"]);
+  assert.deepEqual(Object.keys(facts(group())).sort(), ["app", "commit", "commits", "count", "first", "id", "kind", "known", "last", "repo", "route", "says", "state", "threw"]);
   assert.equal(facts(group({ repo: "evil/chat" })).repo, null);
   assert.equal(facts(group({ route: "/a b\n[x](http://e)" })).route, "(route not shown)");
   assert.match(entryText(facts(group())), /^Trace group 39a359ca375e9035: chat \/api\/save error, 40 events, first 2026-12-24T09:00Z, last 2026-12-24T11:00Z, commit bbbbbbb\./);

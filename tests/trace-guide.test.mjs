@@ -21,7 +21,7 @@ test("no green pull request changes the fixer's instructions: it waits for the o
 });
 
 test("the guide names every verdict, and its example is a look that the code accepts", () => {
-  const table = [...guide.matchAll(/^\| `([a-z-]+)` \|/gm)].map((m) => m[1]);
+  const table = [...guide.slice(0, guide.indexOf("## Known mistakes")).matchAll(/^\| `([a-z-]+)` \|/gm)].map((m) => m[1]);
   assert.deepEqual(table.sort(), [...VERDICTS].sort());
   const example = /`(\{"at":"<UTC time as ([^>]+)>".*?\})`/.exec(guide);
   assert.deepEqual(lookOf(example[1].replace(/<UTC time as [^"]+"/, `${example[2]}"`), "0".repeat(16), Date.parse("2026-12-28T00:00:00Z")), { at: example[2], verdict: "outside" });
