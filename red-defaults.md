@@ -1,4 +1,4 @@
-# Red default branches (2026-12-30 02:25 UTC)
+# Red default branches (2026-12-30 03:34 UTC)
 
 64 fixed, 16 still red.
 
@@ -75,7 +75,7 @@
 
 | Repository | Failing | Red since |
 |---|---|---|
-| flisk-sh/gel | code-scanning (mixed-words), Workflow "Autofix" failed in its newest run, on an older commit, so the checks of the newest one can be green: job code-scanning (mixed-words), step Fix and open PRs, https://github.com/flisk-sh/gel/actions/runs/52643334762. How to repair it: docs/red-checks.md of flisk-sh/gel | 2026-12-22 13:41 |
+| flisk-sh/gel | code-scanning (mixed-words) | 2026-12-22 13:41 |
 | flisk-sh/flisk.si | Live sites with the menu of assets/side.js, all 3 of them, side menu: "API keys" is lit, and another page is open (wide, empty and 1 more), Live sites with the menu of assets/side.js, all 3 of them, side menu: there is no side menu (phone, empty) | 2026-12-28 06:25 |
 | flisk-sh/code | SonarCloud Code Analysis | 2026-12-28 14:24 |
 | flisk-sh/partners | Live site https://partners.flisk.si/: needs a new sitemap.xml, and GEL cannot place it by rule (the wrangler file at the root serves partners.flisk.si, ads.flisk.si): serve /sitemap.xml with the pages that answer 200 and may be indexed, and name it in robots.txt, Live site https://partners.flisk.si/ side menu: the words do not start in one line: 48 px, but 53 px at "Search or jump to Ctrl K" (wide, signed out and 3 more), Live site https://partners.flisk.si/ side menu: sticks out of the menu: "sample" (folded, twelve projects) | 2026-12-28 19:33 |
