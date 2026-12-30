@@ -16,7 +16,7 @@ on:
         default: 15
     secrets:
       measure_secret:
-        description: The key a "count" link needs (for Flisk Analytics, one from https://analytics.flisk.si/tokens). It reaches the measure step as GEL_ENDOWMENT_TOKEN.
+        description: The key a "count" link needs (for Flisk Analytics, one from https://analytics.flisk.si/keys). It reaches the measure step as GEL_ENDOWMENT_TOKEN.
         required: false
 
 permissions:
