@@ -206,5 +206,9 @@ test("a fix is found by its exact branch, however many pull requests came after 
   assert.equal((await io([pull(`claude/chat-fix-trace-${ID}`)]).fixOf("flisk-sh/chat", ID)).url, URL_);
   assert.match(asked[0], new RegExp(`head=flisk-sh:claude/chat-fix-trace-${ID}$`));
   assert.equal(await io([pull(`claude/chat-fix-trace-${ID}`, { head: { ref: `claude/chat-fix-trace-${ID}`, repo: { full_name: "evil/chat" } } })]).fixOf("flisk-sh/chat", ID), null);
+  const renamed = pull(`claude/ranker-fix-trace-${ID}`, { head: { ref: `claude/ranker-fix-trace-${ID}`, repo: { full_name: "flisk-sh/awesome-github-repos" } }, base: { repo: { full_name: "flisk-sh/awesome-github-repos" } } });
+  assert.equal((await io([renamed]).fixOf("flisk-sh/ranker", ID)).url, URL_, "Traces still calls the repository by its old name");
+  const fork = pull(`claude/ranker-fix-trace-${ID}`, { ...renamed, head: { ref: `claude/ranker-fix-trace-${ID}`, repo: { full_name: "evil/ranker" } } });
+  assert.equal(await io([fork]).fixOf("flisk-sh/ranker", ID), null);
   assert.equal(await io({ content: Buffer.from("no json").toString("base64") }).look(ID), null);
 });

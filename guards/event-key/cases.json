@@ -1,0 +1,86 @@
+[
+ {
+  "name": "a key that would insert text (flisk-sh/chat#1272)",
+  "label": "bad",
+  "files": {
+   "web/src/autofocus.js": "export const printable = (e) => e.key.length === 1 && !e.ctrlKey && !e.metaKey && !e.altKey;\n"
+  }
+ },
+ {
+  "name": "a shortcut and the arrow keys (flisk-sh/studio#108)",
+  "label": "bad",
+  "files": {
+   "src/Editor.jsx": "const key = (e) => {\n  if ((e.metaKey || e.ctrlKey) && e.key.toLowerCase() === 'z') undo();\n  else if (e.key.startsWith('Arrow')) nudge(e.key);\n};\nwindow.addEventListener('keydown', key);\n"
+  }
+ },
+ {
+  "name": "a handler with a type",
+  "label": "bad",
+  "files": {
+   "src/search.ts": "export function onKey(event: KeyboardEvent) {\n  const k = event.key.toLowerCase();\n  if (k === 'k') open();\n}\n"
+  }
+ },
+ {
+  "name": "in a prop of a component",
+  "label": "bad",
+  "files": {
+   "src/Box.tsx": "export const Box = () => <input onKeyDown={(ev) => { if (ev.key.length === 1) count(); }} />;\n"
+  }
+ },
+ {
+  "name": "inside an if that asks about the event",
+  "label": "bad",
+  "files": {
+   "src/keys.js": "window.addEventListener('keydown', (e) => {\n  if (e.metaKey || e.ctrlKey) {\n    if (e.key.toLowerCase() === 'k') open();\n  }\n});\n"
+  }
+ },
+ {
+  "name": "asked with ?.",
+  "label": "good",
+  "files": {
+   "src/a.js": "window.addEventListener('keydown', (e) => { if (e.key?.toLowerCase() === 'k') open(); });\n"
+  }
+ },
+ {
+  "name": "compared only",
+  "label": "good",
+  "files": {
+   "src/a.js": "window.addEventListener('keydown', (e) => { if (e.key === 'Escape') close(); });\n"
+  }
+ },
+ {
+  "name": "the entries of a list",
+  "label": "good",
+  "files": {
+   "src/list.js": "const names = entries.sort((a, b) => a.at - b.at).map((e) => e.key.toLowerCase());\nwindow.addEventListener('keydown', open);\n"
+  }
+ },
+ {
+  "name": "somebody asked first",
+  "label": "good",
+  "files": {
+   "src/keys.js": "export function combo(event) {\n  if (!event || typeof event.key !== 'string') return null;\n  return { ctrl: event.ctrlKey, key: event.key.toLowerCase() };\n}\nexport const letter = (e) => !e.metaKey && e.key && e.key.length === 1;\n"
+  }
+ },
+ {
+  "name": "a string and a comment",
+  "label": "good",
+  "files": {
+   "tests/a.test.js": "// (e) => e.key.length && e.ctrlKey\nexpect(code).toContain(\"(e) => e.ctrlKey && e.key.toLowerCase() === 'k'\");\n"
+  }
+ },
+ {
+  "name": "built output",
+  "label": "good",
+  "files": {
+   "dist/app.js": "addEventListener('keydown', (e) => e.key.length);\n"
+  }
+ },
+ {
+  "name": "asked first, outside an if about the event",
+  "label": "good",
+  "files": {
+   "src/keys.js": "export function on(e) {\n  if (typeof e.key !== 'string') return;\n  if (e.ctrlKey) {\n    if (e.key.toLowerCase() === 'k') open();\n  }\n}\n"
+  }
+ }
+]

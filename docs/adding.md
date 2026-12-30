@@ -1,5 +1,7 @@
 # Adding things to GEL
 
+This page lists the files. Which piece a mistake needs, and how to prove it, is in [teaching.md](teaching.md).
+
 Run tests with real Node (`node --version`; the `node` on PATH may be Bun): `npm test`.
 
 ## A guard
@@ -22,13 +24,17 @@ Read ADR-0002 first.
 
 1. `lib/fix-<name>.mjs`: return `{ files, fixed, unresolved }`.
 2. `lib/fixers.mjs`: `allowed` (the only files it may change), `autoMerge`, `inPr` (false if it needs the network or a model).
-3. `bin/gel.mjs`: dispatch it in `fix()`.
+3. `bin/gel.mjs`: dispatch it in `fix()`. A fixer that takes `(root, findings, files)` is one line in `CONFIG_FIXERS` (`lib/fix-config.mjs`) instead.
 4. `scripts/autofix.mjs`: PR title and body.
-5. `.github/workflows/autofix.yml`: a job with `permissions: { contents: read, issues: write }` and `ISSUES_TOKEN`.
-6. `tests/fix-<name>.test.mjs`, including what it refuses; update the fixer list in `tests/fixers.test.mjs`.
+5. `.github/workflows/autofix.yml`: a name in the matrix of `code-scanning`, or a job with `permissions: { contents: read, issues: write }` and `ISSUES_TOKEN`.
+6. `tests/fix-<name>.test.mjs`, including what it refuses; update the fixer list in `tests/fixers.test.mjs`, and in `tests/self-check.test.mjs` when it is `checked`.
 7. `docs/loops.md`: a paragraph.
 
 `gel-fix.yml` (failing pull requests) picks up every `inPr` fixer from `lib/fixers.mjs`.
+
+## A known mistake in Traces
+
+A line in `lib/trace-known.mjs`, a row under "Known mistakes" in `docs/trace-groups.md` and a case in `tests/trace-known.test.mjs`. A person merges it.
 
 ## A scheduled job
 

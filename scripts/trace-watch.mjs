@@ -29,11 +29,11 @@ export function githubIo(gh = (...a) => execFileSync("gh", a, { encoding: "utf8"
     prState: async (url) => ({ OPEN: "open", MERGED: "merged", CLOSED: "closed" })[JSON.parse(gh("pr", "view", url, "--json", "state")).state] ?? "open",
     mergedAt: async (url) => { const [, repo, n] = /^https:\/\/github\.com\/([\w.-]+\/[\w.-]+)\/pull\/(\d+)$/.exec(url); return orNull(`repos/${repo}/pulls/${n}`)?.merged_at ?? null; },
     // The newest pull request from our own branch claude/<repository>-fix-trace-<group id>, an open one first. A fork cannot make one. Asked for
-    // by its branch: chat opens more than 50 pull requests in a few days, and a fix has to be found for two weeks.
+    // by its branch, and compared with the base, because Traces keeps the old name of a renamed repository: chat opens more than 50 pull requests in a few days, and a fix has to be found for two weeks.
     fixOf: async (repo, id) => {
       const [org, name] = repo.split("/");
       const ours = api(`repos/${repo}/pulls?state=all&sort=created&direction=desc&per_page=50&head=${org}:claude/${name}-fix-trace-${id}`)
-        .filter((p) => p.head?.repo?.full_name === repo && p.head.ref === `claude/${name}-fix-trace-${id}`);
+        .filter((p) => p.head?.repo && p.head.repo.full_name === (p.base?.repo?.full_name ?? repo) && p.head.ref === `claude/${name}-fix-trace-${id}`);
       const p = ours.find((x) => x.state === "open") ?? ours.find((x) => x.merged_at);
       return p ? { state: p.state, url: p.html_url, merged_at: p.merged_at } : null;
     },

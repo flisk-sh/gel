@@ -53,9 +53,23 @@ Without it the group takes a turn again in a later run, and a real bug waits. Fo
 
 **When the text says too little**, such as only "a request failed with 503" or a line of a stack: the verdict is `unclear`. If you can see in the code where it is written, also open a pull request that makes the app say which call failed and with what status, without anything a person typed. Branch `claude/<repo>-trace-text-<group id>`, not `fix-trace`: it repairs nothing yet.
 
+## Known mistakes
+
+A line that says "Looks like a known mistake" names a row of this table. It is a hint from the words of the error: see the mistake yourself before you repair it, because another cause can use the same words. A new row needs a merged fix, and its words go into `lib/trace-known.mjs` ([how to teach GEL](teaching.md)).
+
+| Name | What it was | What repaired it |
+| --- | --- | --- |
+| `cpu-used-up` | A Worker may use 10 ms of CPU for a request on the free plan. Large data that had not changed was parsed again, and whole lists were built to find one number. | Keep the parsed copy and read only the time of the saved one. Look for the one number. Measure before and after. What is still too much goes into the scheduled job. |
+| `free-ai-used-up` | The day's free share of Workers AI was used up. The app had said so and gone on. | Nothing in the app when the visitor got an answer or a plain sentence. Traces has to know the words as a limit: `src/limits.js` in flisk-sh/traces. |
+| `model-answer-cut` | A model's answer was read as JSON and was cut or empty. Workers AI stops after 256 tokens unless told otherwise. | Set `max_tokens` for the longest answer you expect. Words without JSON mean "found nothing"; an empty or cut answer is reported as that. |
+| `broken-address` | A broken `%` sequence in an address, sent by scanners. | A missing page, on every route. |
+| `value-missing-in-the-page` | Code in the page read something from a value that was not there. One time it was a key event without a `key`, which a browser sends when it fills in a saved value. | Build the commit that the error names. When the file has the same hash, line and column lead to the source. Repair every place of the kind. The check `event-key` finds that one. |
+
 ## What we learned
 
 Propose a line here, in a pull request to flisk-sh/gel, when a fix taught something that is true for more than one app. At most one a run. It waits for a person.
 
 - December 27, 2026: a broken `%` sequence in an address makes `decodeURIComponent` throw. Scanners send them all day. The answer is a missing page, on every route.
 - December 27, 2026: five errors of one app fell in the hours when the account's free storage limit was used up. Compare the times before you look for five causes.
+- December 30, 2026: Traces keeps the old name of a renamed repository. Use the name in the line for the branch, and open the pull request in the repository that GitHub leads to.
+- December 30, 2026: a pull request can be red because a number in the repository is older than 30 days. Measure it again with the script in `docs/bench`. When the script gives another number than before, find out why before you write it down.

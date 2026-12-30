@@ -97,7 +97,7 @@ test("the pull request says what ran, what did not, and which files the build wr
 });
 
 test("the loop checks the fixers that edit program code, holds a failing fix and hands built files to a person", () => {
-  assert.deepEqual(Object.keys(FIXERS).filter((n) => FIXERS[n].checked).sort(), ["crawl-loop", "file-url-path", "html-sanitization", "main-input-autofocus", "mixed-words", "path-outside"]);
+  assert.deepEqual(Object.keys(FIXERS).filter((n) => FIXERS[n].checked).sort(), ["crawl-loop", "event-key", "file-url-path", "html-sanitization", "main-input-autofocus", "mixed-words", "path-outside"]);
   const src = readFileSync(new URL("../scripts/autofix.mjs", import.meta.url), "utf8");
   assert.match(src, /checked\?\.failed\.length\) \{[^\n]*alarm\(repo, checked\.failed\); continue;/);
   assert.match(src, /checked\?\.rebuilt\.length \? `\\n\\n\$\{PERSON\}/);
