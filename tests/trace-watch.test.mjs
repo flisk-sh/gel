@@ -239,7 +239,24 @@ test("the job asks GitHub for a token for Traces only, and sends it to Traces on
     ["https://run.example/token?api-version=2.0&audience=https%3A%2F%2Ftraces.flisk.si", "Bearer ask-me", "error"],
     ["https://traces.flisk.si/api/groups?days=14&kind=error", "Bearer job.token.sig", "error"],
     ["https://traces.flisk.si/api/groups?days=14&kind=unexpected", "Bearer job.token.sig", "error"],
+    ["https://traces.flisk.si/api/groups?days=14&kind=sampled&app=analytics", "Bearer job.token.sig", "error"],
   ]);
+});
+
+test("what visitors did goes into a file of its own for the private repository, and never into the public one", async () => {
+  const page = { route: "/usage/games.flisk.si/phone", sample: { last: ago(2), actual: "days=7 | clicks=12" } };
+  const fetcher = async (url) => String(url).includes("kind=sampled") ? Response.json({ groups: [page, { route: "/api/save", sample: {} }] }) : String(url).startsWith("https://traces.flisk.si/") ? Response.json({ groups: [] }) : Response.json({ value: "job.token.sig" });
+  const written = {};
+  const text = await run({ argv: ["--usage", "usage.json"], env: {}, read: () => readGroups({ env: JOB, fetcher }), io: fake().io, log: () => {}, now: NOW, writeFile: (f, t) => { written[f] = t; } });
+  assert.deepEqual(JSON.parse(written["usage.json"]).pages, [{ route: page.route, at: page.sample.last, summary: page.sample.actual }]);
+  assert.doesNotMatch(text, /usage|clicks=12/);
+});
+
+test("summaries that cannot be read do not stop the watch of the errors", async () => {
+  const fetcher = async (url) => String(url).includes("kind=sampled") ? new Response("no", { status: 500 }) : String(url).startsWith("https://traces.flisk.si/") ? Response.json({ groups: [group()] }) : Response.json({ value: "job.token.sig" });
+  const { groups, usage } = await readGroups({ env: JOB, fetcher });
+  assert.equal(groups.length, 2);
+  assert.deepEqual(usage, []);
 });
 
 test("a watch that cannot read is a red run, and the message holds no token and no error text", async () => {
@@ -316,7 +333,9 @@ test("the notes go to a repository that the workflow has checked to be private",
   const yml = readFileSync(new URL("../.github/workflows/trace-watch.yml", import.meta.url), "utf8");
   const step = yml.slice(yml.indexOf("Give the fixer the error text"));
   assert.ok(step.indexOf("!= private") > 0 && step.indexOf("!= private") < step.indexOf("-X PUT"));
-  assert.equal(yml.match(/trace-notes\.json/g).length, 5, "the file is named only where it is made, checked and sent");
+  assert.equal(yml.match(/trace-notes\.json/g).length, 3, "the file is named only where it is made, checked and sent");
+  const publish = yml.slice(yml.indexOf("Publish on the trace-watch branch"), yml.indexOf("Give the fixer the error text"));
+  assert.doesNotMatch(publish, /usage\.json|trace-notes/, "the public branch gets neither");
 });
 
 test("a settled group stays settled while its error is not seen again, and comes back when it is", async () => {

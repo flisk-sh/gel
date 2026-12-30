@@ -45,7 +45,7 @@ jobs:
           DRY: ${{ inputs.dry_run && '--dry-run' || '' }}
         run: |
           gh api "repos/${{ github.repository }}/contents/trace-watch.json?ref=trace-watch" --jq .content 2>/dev/null | base64 -d > previous.json || true
-          node scripts/trace-watch.mjs --previous previous.json --notes trace-notes.json $DRY > trace-watch.json
+          node scripts/trace-watch.mjs --previous previous.json --notes trace-notes.json --usage usage.json $DRY > trace-watch.json
           if [ -s trace-watch.json ]; then { node -e 'const { score } = JSON.parse(require("fs").readFileSync("trace-watch.json")); for (const k in score) console.log(`- ${k}: ${score[k]}`)'; echo; echo '```json'; cat trace-watch.json; echo '```'; } >> "$GITHUB_STEP_SUMMARY"; fi
       - name: Publish on the trace-watch branch
         if: ${{ !inputs.dry_run }}
@@ -68,14 +68,18 @@ jobs:
           NOTES: flisk-sh/.github-private
         run: |
           set -euo pipefail
-          [ -s trace-notes.json ] || exit 0
+          [ -s trace-notes.json ] || [ -s usage.json ] || exit 0
           if [ "$(gh api "repos/$NOTES" --jq .visibility)" != private ]; then echo "::error::$NOTES is not private: nothing was written"; exit 1; fi
           if ! gh api "repos/$NOTES/git/ref/heads/trace-notes" >/dev/null 2>&1; then
             gh api "repos/$NOTES/git/refs" -f ref=refs/heads/trace-notes -f sha="$(gh api "repos/$NOTES/commits/HEAD" --jq .sha)" >/dev/null
           fi
-          cur=$(gh api "repos/$NOTES/contents/trace-notes.json?ref=trace-notes" --jq .sha 2>/dev/null || true)
-          case "$cur" in *message*) cur= ;; esac
-          gh api -X PUT "repos/$NOTES/contents/trace-notes.json" -f message="chore: trace notes" -f content="$(base64 -w0 trace-notes.json)" -f branch=trace-notes ${cur:+-f sha="$cur"} >/dev/null
+          # usage.json: what visitors did on each website (flisk-sh/analytics ADR 0035).
+          for file in trace-notes.json usage.json; do
+            [ -s "$file" ] || continue
+            cur=$(gh api "repos/$NOTES/contents/$file?ref=trace-notes" --jq .sha 2>/dev/null || true)
+            case "$cur" in *message*) cur= ;; esac
+            gh api -X PUT "repos/$NOTES/contents/$file" -f message="chore: ${file%.json}" -f content="$(base64 -w0 "$file")" -f branch=trace-notes ${cur:+-f sha="$cur"} >/dev/null || { if [ "$file" = usage.json ]; then echo "::warning::usage.json was not written"; else exit 1; fi; }
+          done
       # Last, so that a fault here stops nothing above (docs/adr/0081).
       - name: Say what needs the owner
         if: ${{ !inputs.dry_run }}

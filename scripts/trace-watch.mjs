@@ -5,7 +5,7 @@
 // Rules in lib/trace-watch.mjs, reasons in docs/adr/0044. Nothing from an error's text is printed or published: only facts() (app, repository,
 // route, kind, count, first and last seen, commit, group id). Without a job token (lib/trace-read.mjs) it prints nothing and says so.
 //
-//   node scripts/trace-watch.mjs [--previous trace-watch.json] [--dry-run]
+//   node scripts/trace-watch.mjs [--previous trace-watch.json] [--notes notes.json] [--usage usage.json] [--dry-run]
 //
 // GH_TOKEN must be able to open and comment on pull requests in the app repositories. Kill switch: GEL_PAUSE=1.
 import { execFileSync } from "node:child_process";
@@ -87,6 +87,9 @@ export async function run({ argv = [], env = {}, read = readGroups, io, log = (s
   // the log, the summary or trace-watch.json.
   const notes = opt("notes");
   if (notes) writeFile(notes, JSON.stringify({ at: out.at, groups: notesOf(answer.groups, new Set(Object.entries(out.groups).filter(([, h]) => h.status === "open").map(([id]) => id))) }, null, 2));
+  // What visitors did on each website, for whoever improves a page. Like the notes, it goes only to the private repository.
+  const usage = opt("usage");
+  if (usage && answer.usage?.length) writeFile(usage, JSON.stringify({ at: out.at, pages: answer.usage }, null, 2));
   return JSON.stringify(out, null, 2);
 }
 
