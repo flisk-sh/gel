@@ -28,6 +28,13 @@
   }
  },
  {
+  "name": "inside an if that asks about the event",
+  "label": "bad",
+  "files": {
+   "src/keys.js": "window.addEventListener('keydown', (e) => {\n  if (e.metaKey || e.ctrlKey) {\n    if (e.key.toLowerCase() === 'k') open();\n  }\n});\n"
+  }
+ },
+ {
   "name": "asked with ?.",
   "label": "good",
   "files": {
@@ -67,6 +74,13 @@
   "label": "good",
   "files": {
    "dist/app.js": "addEventListener('keydown', (e) => e.key.length);\n"
+  }
+ },
+ {
+  "name": "asked first, outside an if about the event",
+  "label": "good",
+  "files": {
+   "src/keys.js": "export function on(e) {\n  if (typeof e.key !== 'string') return;\n  if (e.ctrlKey) {\n    if (e.key.toLowerCase() === 'k') open();\n  }\n}\n"
   }
  }
 ]

@@ -109,7 +109,7 @@ The config fixers (`lib/fix-config.mjs`, [ADR 0024](adr/0024-config-gaps-are-fix
 
 `file-url-path` (branch `gel/fix-file-url-path`, same matrix, auto-merged, also run on failing pull requests) turns `new URL(X, import.meta.url).pathname` into `fileURLToPath(new URL(X, import.meta.url))` and adds the import. It edits tests too, because it reads code only and never the inside of a string ([ADR 0065](adr/0065-gel-fixes-code-that-a-review-comment-named.md)).
 
-`event-key` (branch `gel/fix-event-key`, same matrix, auto-merged, also run on failing pull requests) turns `e.key.length` and `e.key.toLowerCase()` into `e.key?.` in a function that handles keys. A browser that fills in a saved value sends a key event without a `key`, and the page then threw. Nothing changes for an event that has one ([ADR 0134](adr/0134-a-repaired-error-is-taught-to-gel.md)).
+`event-key` (branch `gel/fix-event-key`, same matrix, auto-merged, also run on failing pull requests) turns `e.key.length` and `e.key.toLowerCase()` into `e.key?.` in a function that handles keys. A browser that fills in a saved value sends a key event without a `key`, and the page then threw. Nothing changes for an event that has one. A text that goes into a variable or a call is left for a person, because it would throw there instead ([ADR 0134](adr/0134-a-repaired-error-is-taught-to-gel.md)).
 
 `path-outside` (branch `gel/fix-path-outside`, same matrix, **not** auto-merged, not run on pull requests) turns `rel.startsWith("..")` on a result of `relative()` into a check for `..` or `..` and a separator, and imports `sep`. A person merges it, because the check then lets names such as `..assets` through ([ADR 0067](adr/0067-a-fix-to-a-path-check-waits-for-a-person.md)).
 

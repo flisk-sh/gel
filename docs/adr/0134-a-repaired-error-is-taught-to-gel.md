@@ -22,7 +22,7 @@ Three things stood out:
 ## Decision
 
 1. **A line of the fix list names a known mistake.** `lib/trace-known.mjs` has fixed patterns for the words of JavaScript, Cloudflare and our own apps. Only the name is published. The row with that name in [docs/trace-groups.md](../trace-groups.md) has the usual cause and repair. It is a hint: the task still has to see the mistake itself.
-2. **`event-key` is a new check with a fixer.** `e.key.length` becomes `e.key?.length` in a function that handles keys. It was in two repositories, and the repair changes nothing for an event that has a key, so it merges on green.
+2. **`event-key` is a new check with a fixer.** `e.key.length` becomes `e.key?.length` in a function that handles keys. It was in two repositories, and the repair changes nothing for an event that has a key, so it merges on green. A text that goes into a variable or a call is left for a person: without a key it would throw there, where the check no longer looks.
 3. **A fix counts when its branch is in the repository that it asks to change**, whatever that is called now. A fork still does not count.
 4. **[docs/teaching.md](../teaching.md) is the one way from a mistake to a lesson**, and it says what to teach before a provider is added.
 

@@ -16,7 +16,7 @@ const KEYS = /key(?:down|up|press)|keyboard/i;
 
 /** Pure: { from, to } of the innermost function that has `event` as a parameter and holds `at`, or null. */
 function functionOf(code, event, at) {
-  const param = new RegExp(String.raw`(?:(?<![\w$.])${event}\s*=>|\(\s*${event}\b[^()]*\)\s*(?::[^={]*)?(?:=>|\{))`, "g");
+  const param = new RegExp(String.raw`(?:(?<![\w$.])${event}\s*=>|(?<!\b(?:if|for|while|switch|catch|with)\s*)\(\s*${event}\b[^()]*\)\s*(?::[^={]*)?(?:=>|\{))`, "g");
   let found = null;
   for (const m of code.slice(0, at).matchAll(param)) {
     let body = m.index + m[0].length;

@@ -3,7 +3,7 @@
   "set": "core",
   "guard": "code-traps",
   "what": "Key handlers that break when a browser fills in a form",
-  "rule": "JavaScript or TypeScript calls a method on `e.key`, or asks for its length, in a function that handles key events. A browser that fills in a saved value sends a key event with no `key`, and the page's own handler then throws. An `e.key` in another function (the entries of a list) is left alone, and so are strings, comments, built files, and code that asked for the key first (`typeof e.key`, `e.key &&`). `gel fix` writes `e.key?.`. Not seen: `const { key } = e`, scripts inside an HTML file. Mark a line `// NOSONAR` to keep it. From an error in Flisk Traces",
+  "rule": "JavaScript or TypeScript calls a method on `e.key`, or asks for its length, in a function that handles key events. A browser that fills in a saved value sends a key event with no `key`, and the page's own handler then throws. An `e.key` in another function (the entries of a list) is left alone, and so are strings, comments, built files, and code that asked for the key first (`typeof e.key`, `e.key &&`). `gel fix` writes `e.key?.` where the result is compared or only asked about; a text that goes on to other code is left for a person. Not seen: `const { key } = e`, scripts inside an HTML file. Mark a line `// NOSONAR` to keep it. From an error in Flisk Traces",
   "kinds": [
     "js"
   ],
