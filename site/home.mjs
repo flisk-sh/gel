@@ -159,7 +159,7 @@ ${sprite}
 <p class="note">The first two go in a file in <code>.github/workflows/</code>. You need no settings to start. <code>docs/gel.json</code> is where you make a guard block, or turn it off.</p></div></section>
 
 <section class="end"><div class="wrap"><div><h2>Trust the checks, <span class="px">not the claim.</span></h2><p class="acts"><a class="btn" href="#install">Add GEL for free</a><a class="quiet" href="${REPO}">Read the code</a></p>
-<div class="links"><a href="/score/">Fix score</a><a href="https://cilytics.flisk.si/">Cilytics, CI for a whole org</a><a href="${REPO}/blob/main/docs/guards.md">All rules</a><a href="https://flisk.si/privacy/">Privacy</a><a href="https://flisk.si/terms/">Terms</a><a href="mailto:hello@flisk.sh">hello@flisk.sh</a></div></div><div class="badge" aria-hidden="true"><img src="/icon.svg" alt="" width="112" height="112" loading="lazy"></div></div></section>
+<div class="links"><a href="/score/">Fix score</a><a href="https://cilytics.flisk.si/">Cilytics, CI for a whole org</a><a href="${REPO}/blob/main/docs/guards.md">All rules</a><a href="https://flisk.si/privacy/">Privacy</a><a href="https://flisk.si/terms/">Terms</a><a href="mailto:hello@flisk.si">hello@flisk.si</a></div></div><div class="badge" aria-hidden="true"><img src="/icon.svg" alt="" width="112" height="112" loading="lazy"></div></div></section>
 </main>
 <script type="application/json" id="lines">${JSON.stringify(lines).replace(/</g, "\\u003c")}</script>
 </body>
