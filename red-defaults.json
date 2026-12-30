@@ -1,7 +1,17 @@
 {
-  "at": "2026-12-30T22:33:45.606Z",
+  "at": "2026-12-30T23:35:35.494Z",
   "guide": "Red checks and lines that start with \"Workflow\". How to repair it: docs/red-checks.md of flisk-sh/gel",
   "red": [
+    {
+      "repo": "flisk-sh/partners",
+      "branch": "main",
+      "private": false,
+      "failing": [
+        "fresh",
+        "Live site https://partners.flisk.si/: needs a new sitemap.xml, and GEL cannot place it by rule (the wrangler file at the root serves partners.flisk.si, ads.flisk.si): serve /sitemap.xml with the pages that answer 200 and may be indexed, and name it in robots.txt",
+        "Live site https://partners.flisk.si/ side menu: sticks out of the menu: \"sample\" (folded, twelve projects)"
+      ]
+    },
     {
       "repo": "flisk-sh/maps",
       "branch": "main",
@@ -11,19 +21,11 @@
       ]
     },
     {
-      "repo": "flisk-sh/search",
+      "repo": "flisk-sh/chat",
       "branch": "main",
       "private": false,
       "failing": [
-        "Live site https://search.flisk.si/ side menu: sticks out of the menu: \"sample\" (folded, twelve projects)"
-      ]
-    },
-    {
-      "repo": "flisk-sh/citable",
-      "branch": "main",
-      "private": false,
-      "failing": [
-        "Trace group 2b5f72af7303d1ef: citable /page error, 1 events, first 2026-12-30T14:59Z, last 2026-12-30T14:59Z, commit unknown. The error text is in flisk-sh/.github-private, branch trace-notes, trace-notes.json; do not copy it into a public place."
+        "Trace group 3d2e68afbb775816: chat / unexpected, 9 events, first 2026-12-29T00:22Z, last 2026-12-30T23:00Z, commit e120dd4. The error text is in flisk-sh/.github-private, branch trace-notes, trace-notes.json; do not copy it into a public place. Looks like a known mistake: value-missing-in-the-page, see docs/trace-groups.md of flisk-sh/gel. Our own code threw it. It came back after https://github.com/flisk-sh/chat/pull/1272: read that one first and look for another cause."
       ]
     },
     {
@@ -36,6 +38,14 @@
     }
   ],
   "waiting": [
+    {
+      "repo": "flisk-sh/search",
+      "branch": "main",
+      "private": false,
+      "failing": [
+        "Live site https://search.flisk.si/ side menu: sticks out of the menu: \"sample\" (folded, twelve projects)"
+      ]
+    },
     {
       "repo": "flisk-sh/code",
       "branch": "main",
@@ -69,14 +79,6 @@
       ]
     },
     {
-      "repo": "flisk-sh/usage",
-      "branch": "main",
-      "private": false,
-      "failing": [
-        "deploy / Deploy"
-      ]
-    },
-    {
       "repo": "flisk-sh/create-flisk",
       "branch": "main",
       "private": false,
@@ -101,6 +103,14 @@
       "private": false,
       "failing": [
         "Live site https://tools.flisk.si/: /sitemap.xml lists addresses that are not https://tools.flisk.si/: 405 (https://skills.flisk.si/, https://skills.flisk.si/listing/alirezarezvani-a11y-audit, ...). Each site lists only its own pages"
+      ]
+    },
+    {
+      "repo": "flisk-sh/flisk-inference",
+      "branch": "main",
+      "private": false,
+      "failing": [
+        "SonarCloud Code Analysis"
       ]
     },
     {
@@ -163,16 +173,6 @@
         "Workflow \"npm_and_yarn in /cli for minimatch\" failed in its newest run, on an older commit, so the checks of the newest one can be green: job Dependabot, step Run Dependabot, https://github.com/flisk-sh/flisk-cli/actions/runs/52650784572. How to repair it: docs/red-checks.md of flisk-sh/gel",
         "Workflow \"npm_and_yarn in /examples/byo/nitro for node-forge\" failed in its newest run, on an older commit, so the checks of the newest one can be green: job Dependabot, step Run Dependabot, https://github.com/flisk-sh/flisk-cli/actions/runs/52366631630. How to repair it: docs/red-checks.md of flisk-sh/gel",
         "Workflow \"🔀 PR CI Checks\" failed in its newest run, on an older commit, so the checks of the newest one can be green: https://github.com/flisk-sh/flisk-cli/actions/runs/52322407602. How to repair it: docs/red-checks.md of flisk-sh/gel"
-      ]
-    },
-    {
-      "repo": "flisk-sh/partners",
-      "branch": "main",
-      "private": false,
-      "failing": [
-        "fresh",
-        "Live site https://partners.flisk.si/: needs a new sitemap.xml, and GEL cannot place it by rule (the wrangler file at the root serves partners.flisk.si, ads.flisk.si): serve /sitemap.xml with the pages that answer 200 and may be indexed, and name it in robots.txt",
-        "Live site https://partners.flisk.si/ side menu: sticks out of the menu: \"sample\" (folded, twelve projects)"
       ]
     },
     {
@@ -479,12 +479,10 @@
       "pr": "https://github.com/flisk-sh/secrets/pull/179"
     },
     "flisk-sh/chat": {
-      "since": "2026-12-30T01:30:36.139Z",
+      "since": "2026-12-30T23:35:35.494Z",
       "failing": [
-        "Trace group 3d2e68afbb775816: chat / unexpected, 8 events, first 2026-12-29T00:22Z, last 2026-12-29T23:10Z, commit 53d12e3. The error text is in flisk-sh/.github-private, branch trace-notes, trace-notes.json; do not copy it into a public place. Our own code threw it."
-      ],
-      "fixedAt": "2026-12-30T15:37:16.412Z",
-      "pr": "https://github.com/flisk-sh/chat/pull/1272"
+        "Trace group 3d2e68afbb775816: chat / unexpected, 9 events, first 2026-12-29T00:22Z, last 2026-12-30T23:00Z, commit e120dd4. The error text is in flisk-sh/.github-private, branch trace-notes, trace-notes.json; do not copy it into a public place. Looks like a known mistake: value-missing-in-the-page, see docs/trace-groups.md of flisk-sh/gel. Our own code threw it. It came back after https://github.com/flisk-sh/chat/pull/1272: read that one first and look for another cause."
+      ]
     },
     "flisk-sh/md2html": {
       "since": "2026-12-21T01:08:46.531Z",
@@ -728,12 +726,10 @@
       ]
     },
     "flisk-sh/flisk-inference": {
-      "since": "2026-12-30T17:45:03.257Z",
+      "since": "2026-12-30T23:35:35.494Z",
       "failing": [
         "SonarCloud Code Analysis"
-      ],
-      "fixedAt": "2026-12-30T18:18:52.466Z",
-      "pr": "https://github.com/flisk-sh/flisk-inference/pull/285"
+      ]
     },
     "flisk-sh/translate": {
       "since": "2026-12-29T17:33:14.671Z",
@@ -862,7 +858,9 @@
       "since": "2026-12-30T19:45:10.238Z",
       "failing": [
         "Trace group 2b5f72af7303d1ef: citable /page error, 1 events, first 2026-12-30T14:59Z, last 2026-12-30T14:59Z, commit unknown. The error text is in flisk-sh/.github-private, branch trace-notes, trace-notes.json; do not copy it into a public place."
-      ]
+      ],
+      "fixedAt": "2026-12-30T23:35:35.494Z",
+      "pr": "https://github.com/flisk-sh/citable/pull/197"
     },
     "flisk-sh/jobs": {
       "since": "2026-12-29T23:43:05.095Z",
@@ -961,7 +959,9 @@
       "since": "2026-12-30T22:33:45.606Z",
       "failing": [
         "deploy / Deploy"
-      ]
+      ],
+      "fixedAt": "2026-12-30T23:35:35.494Z",
+      "pr": "https://github.com/flisk-sh/usage/pull/2"
     }
   }
 }
