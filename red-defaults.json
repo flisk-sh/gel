@@ -1,21 +1,24 @@
 {
-  "at": "2026-12-30T12:32:28.480Z",
+  "at": "2026-12-30T13:34:36.508Z",
   "guide": "Red checks and lines that start with \"Workflow\". How to repair it: docs/red-checks.md of flisk-sh/gel",
   "red": [
     {
-      "repo": "flisk-sh/pages",
+      "repo": "flisk-sh/sdd",
       "branch": "main",
       "private": false,
       "failing": [
-        "Workflow \"docker in /.\" failed in its newest run, on an older commit, so the checks of the newest one can be green: job Dependabot, step Run Dependabot, https://github.com/flisk-sh/pages/actions/runs/52682335615. How to repair it: docs/red-checks.md of flisk-sh/gel"
+        "smoke-install (macos-latest) (cancelled)"
       ]
     },
     {
-      "repo": "flisk-sh/awesome-claude-skills",
+      "repo": "flisk-sh/flisk-cli",
       "branch": "main",
       "private": false,
       "failing": [
-        "Live site https://tools.flisk.si/: /sitemap.xml lists addresses that are not https://tools.flisk.si/: 403 (https://skills.flisk.si/, https://skills.flisk.si/listing/alirezarezvani-a11y-audit, ...). Each site lists only its own pages"
+        "PR bot (cancelled)",
+        "Workflow \"npm_and_yarn in /cli for minimatch\" failed in its newest run, on an older commit, so the checks of the newest one can be green: job Dependabot, step Run Dependabot, https://github.com/flisk-sh/flisk-cli/actions/runs/52650784572. How to repair it: docs/red-checks.md of flisk-sh/gel",
+        "Workflow \"npm_and_yarn in /examples/byo/nitro for node-forge\" failed in its newest run, on an older commit, so the checks of the newest one can be green: job Dependabot, step Run Dependabot, https://github.com/flisk-sh/flisk-cli/actions/runs/52366631630. How to repair it: docs/red-checks.md of flisk-sh/gel",
+        "Workflow \"🔀 PR CI Checks\" failed in its newest run, on an older commit, so the checks of the newest one can be green: https://github.com/flisk-sh/flisk-cli/actions/runs/52322407602. How to repair it: docs/red-checks.md of flisk-sh/gel"
       ]
     },
     {
@@ -27,11 +30,11 @@
       ]
     },
     {
-      "repo": "flisk-sh/command-comparer",
+      "repo": "flisk-sh/ship",
       "branch": "main",
       "private": false,
       "failing": [
-        "Live site https://cmd.flisk.si/: for visitors, it lacks what our best sites have: the cursor in its main box (#q: a visitor has to click before typing, so give it autofocus while it is empty, hasAutoFocus in Astryx, and only it; data-autofocus=\"off\" on it if the page is not there for that box). Each repair brings its test"
+        "Live site https://ship.flisk.si/: for visitors, it lacks what our best sites have: the cursor in its main box (#_r_l_: a visitor has to click before typing, so give it autofocus while it is empty, hasAutoFocus in Astryx, and only it; data-autofocus=\"off\" on it if the page is not there for that box). Each repair brings its test"
       ]
     },
     {
@@ -53,6 +56,85 @@
   ],
   "waiting": [
     {
+      "repo": "flisk-sh/partners",
+      "branch": "main",
+      "private": false,
+      "failing": [
+        "fresh",
+        "Live site https://partners.flisk.si/: needs a new sitemap.xml, and GEL cannot place it by rule (the wrangler file at the root serves partners.flisk.si, ads.flisk.si): serve /sitemap.xml with the pages that answer 200 and may be indexed, and name it in robots.txt",
+        "Live site https://partners.flisk.si/ side menu: sticks out of the menu: \"sample\" (folded, twelve projects)"
+      ]
+    },
+    {
+      "repo": "flisk-sh/maps",
+      "branch": "main",
+      "private": false,
+      "failing": [
+        "Build places"
+      ]
+    },
+    {
+      "repo": "flisk-sh/search",
+      "branch": "main",
+      "private": false,
+      "failing": [
+        "Live site https://search.flisk.si/ side menu: sticks out of the menu: \"sample\" (folded, twelve projects)"
+      ]
+    },
+    {
+      "repo": "flisk-sh/code",
+      "branch": "main",
+      "private": false,
+      "failing": [
+        "SonarCloud Code Analysis"
+      ]
+    },
+    {
+      "repo": "flisk-sh/secrets",
+      "branch": "main",
+      "private": false,
+      "failing": [
+        "rotate"
+      ]
+    },
+    {
+      "repo": "flisk-sh/business",
+      "branch": "main",
+      "private": false,
+      "failing": [
+        "fresh",
+        "build-test / Build and test",
+        "deploy / Deploy",
+        "Live site https://business.flisk.si/ side menu: sticks out of the menu: \"sample\" (folded, twelve projects)"
+      ]
+    },
+    {
+      "repo": "flisk-sh/trends",
+      "branch": "main",
+      "private": false,
+      "failing": [
+        "fresh",
+        "Live site https://trends.flisk.si/ side menu: sticks out of the menu: \"Appearance\" (folded, twelve projects)"
+      ]
+    },
+    {
+      "repo": "flisk-sh/pages",
+      "branch": "main",
+      "private": false,
+      "failing": [
+        "Workflow \"docker in /.\" failed in its newest run, on an older commit, so the checks of the newest one can be green: job Dependabot, step Run Dependabot, https://github.com/flisk-sh/pages/actions/runs/52682335615. How to repair it: docs/red-checks.md of flisk-sh/gel"
+      ]
+    },
+    {
+      "repo": "flisk-sh/awesome-claude-skills",
+      "branch": "main",
+      "private": false,
+      "failing": [
+        "Workflow \"Listings\" failed in its newest run, on an older commit, so the checks of the newest one can be green: job Refresh the catalog, step Commit the new catalog and README, https://github.com/flisk-sh/awesome-claude-skills/actions/runs/52750434286. How to repair it: docs/red-checks.md of flisk-sh/gel",
+        "Live site https://tools.flisk.si/: /sitemap.xml lists addresses that are not https://tools.flisk.si/: 405 (https://skills.flisk.si/, https://skills.flisk.si/listing/alirezarezvani-a11y-audit, ...). Each site lists only its own pages"
+      ]
+    },
+    {
       "repo": "flisk-sh/homebrew-tap",
       "branch": "main",
       "private": false,
@@ -66,6 +148,7 @@
       "private": false,
       "failing": [
         "Live site https://updates.flisk.si/: for visitors, it lacks what our best sites have: a way back from a wrong address (https://updates.flisk.si/gel-no-such-page shows a bare message: answer 404 with a page that has the shared header and a link to the front page). Each repair brings its test",
+        "Live site https://cilytics.flisk.si/: for visitors, its front page has no footer that leads to the privacy page (add the site to bar.foots) in _data/catalog.yml of flisk-sh/flisk.si, see docs/adr/0011 there. Open the page first: a site that draws its own part needs no entry, but the bar may cover it (that is the site's to fix)",
         "Live sites with the menu of assets/side.js, all 3 of them, side menu: \"API keys\" is lit, and another page is open (wide, empty and 1 more)",
         "Live sites with the menu of assets/side.js, all 3 of them, side menu: there is no side menu (phone, empty)"
       ]
@@ -79,26 +162,11 @@
       ]
     },
     {
-      "repo": "flisk-sh/grow",
-      "branch": "main",
-      "private": false,
-      "failing": [
-        "Live site https://grow.flisk.si/ side menu: sticks out of the menu: \"Appearance\" (folded, twelve projects)"
-      ]
-    },
-    {
-      "repo": "flisk-sh/awesome-github-repos",
-      "branch": "main",
-      "private": false,
-      "failing": [
-        "facts (cancelled)"
-      ]
-    },
-    {
       "repo": "flisk-sh/gel",
       "branch": "main",
       "private": false,
       "failing": [
+        "dependabot-alerts",
         "Workflow \"Fix Dependabot alerts\" failed in its newest run, on an older commit, so the checks of the newest one can be green: job dependabot-alerts, step Open or move one Dependabot-alert PR per repo, https://github.com/flisk-sh/gel/actions/runs/52744222672. How to repair it: docs/red-checks.md of flisk-sh/gel",
         "A test fails on another day: \"a test that depends on the day is found, and one with a day of its own is not\" passes today and fails with the clock 3 days ahead. Give the test a day of its own, or make its dates relative to now. If it watches something that runs out, such as security.txt, renew that and leave the test.",
         "Mistake seen again: unknown-address-without-page, fixed 2 times in 2 repositories (https://github.com/flisk-sh/partners/pull/85, https://github.com/flisk-sh/pin-check/pull/52). Read those fixes. Add a check that finds the code from before each of them and nothing after it, at the level report, or widen the check that should have found it. The pull request is a fix with the lines \"Mistake: unknown-address-without-page\" and \"Keeps: rule <the check>\"",
@@ -127,100 +195,6 @@
       ]
     },
     {
-      "repo": "flisk-sh/sdd",
-      "branch": "main",
-      "private": false,
-      "failing": [
-        "smoke-install (macos-latest) (cancelled)"
-      ]
-    },
-    {
-      "repo": "flisk-sh/flisk-cli",
-      "branch": "main",
-      "private": false,
-      "failing": [
-        "Workflow \"npm_and_yarn in /cli for minimatch\" failed in its newest run, on an older commit, so the checks of the newest one can be green: job Dependabot, step Run Dependabot, https://github.com/flisk-sh/flisk-cli/actions/runs/52650784572. How to repair it: docs/red-checks.md of flisk-sh/gel",
-        "Workflow \"npm_and_yarn in /examples/byo/nitro for node-forge\" failed in its newest run, on an older commit, so the checks of the newest one can be green: job Dependabot, step Run Dependabot, https://github.com/flisk-sh/flisk-cli/actions/runs/52366631630. How to repair it: docs/red-checks.md of flisk-sh/gel",
-        "Workflow \"🔀 PR CI Checks\" failed in its newest run, on an older commit, so the checks of the newest one can be green: https://github.com/flisk-sh/flisk-cli/actions/runs/52322407602. How to repair it: docs/red-checks.md of flisk-sh/gel"
-      ]
-    },
-    {
-      "repo": "flisk-sh/founder",
-      "branch": "main",
-      "private": false,
-      "failing": [
-        "Workflow \"npm_and_yarn in /web\" failed in its newest run, on an older commit, so the checks of the newest one can be green: job Dependabot, step Run Dependabot, https://github.com/flisk-sh/founder/actions/runs/51942614438. How to repair it: docs/red-checks.md of flisk-sh/gel"
-      ]
-    },
-    {
-      "repo": "flisk-sh/partners",
-      "branch": "main",
-      "private": false,
-      "failing": [
-        "Live site https://partners.flisk.si/: needs a new sitemap.xml, and GEL cannot place it by rule (the wrangler file at the root serves partners.flisk.si, ads.flisk.si): serve /sitemap.xml with the pages that answer 200 and may be indexed, and name it in robots.txt",
-        "Live site https://partners.flisk.si/ side menu: sticks out of the menu: \"sample\" (folded, twelve projects)"
-      ]
-    },
-    {
-      "repo": "flisk-sh/maps",
-      "branch": "main",
-      "private": false,
-      "failing": [
-        "Build places"
-      ]
-    },
-    {
-      "repo": "flisk-sh/search",
-      "branch": "main",
-      "private": false,
-      "failing": [
-        "Live site https://search.flisk.si/ side menu: sticks out of the menu: \"sample\" (folded, twelve projects)"
-      ]
-    },
-    {
-      "repo": "flisk-sh/ship",
-      "branch": "main",
-      "private": false,
-      "failing": [
-        "Workflow \"npm_and_yarn in /.\" failed in its newest run, on an older commit, so the checks of the newest one can be green: job Dependabot, step Run Dependabot, https://github.com/flisk-sh/ship/actions/runs/51895002060. How to repair it: docs/red-checks.md of flisk-sh/gel",
-        "Live site https://ship.flisk.si/: for visitors, it lacks what our best sites have: the cursor in its main box (#_r_l_: a visitor has to click before typing, so give it autofocus while it is empty, hasAutoFocus in Astryx, and only it; data-autofocus=\"off\" on it if the page is not there for that box). Each repair brings its test"
-      ]
-    },
-    {
-      "repo": "flisk-sh/code",
-      "branch": "main",
-      "private": false,
-      "failing": [
-        "SonarCloud Code Analysis"
-      ]
-    },
-    {
-      "repo": "flisk-sh/business",
-      "branch": "main",
-      "private": false,
-      "failing": [
-        "build-test / Build and test",
-        "deploy / Deploy",
-        "Live site https://business.flisk.si/ side menu: sticks out of the menu: \"sample\" (folded, twelve projects)"
-      ]
-    },
-    {
-      "repo": "flisk-sh/trends",
-      "branch": "main",
-      "private": false,
-      "failing": [
-        "Live site https://trends.flisk.si/ side menu: sticks out of the menu: \"Appearance\" (folded, twelve projects)"
-      ]
-    },
-    {
-      "repo": "flisk-sh/bot",
-      "branch": "main",
-      "private": false,
-      "failing": [
-        "Live site https://bot.flisk.si/: for visitors, it lacks what our best sites have: the cursor in its main box (#msg: a visitor has to click before typing, so give it autofocus while it is empty, hasAutoFocus in Astryx, and only it; data-autofocus=\"off\" on it if the page is not there for that box). Each repair brings its test"
-      ]
-    },
-    {
       "repo": "flisk-sh/awesome-mcp-servers",
       "branch": "main",
       "private": false,
@@ -244,6 +218,22 @@
       "failing": [
         "Live site https://agents.flisk.si/: for search engines, its front page lacks: a <title> that names Flisk, og:image. Add them to the HTML the server sends. Where one page serves several addresses, give each its own canonical link, never one fixed tag",
         "Live site https://agents.flisk.si/: for its next stage, it does not say when somebody is finished (\"finished\" in docs/gel.json). Name what a visitor came for as docs/adr/0110 of flisk-sh/gel says: a button or link that is there already, or a page where the thing itself happens. Only when there is none, give the button a data-flisk-event name. A test checks that the name is on the page"
+      ]
+    },
+    {
+      "repo": "flisk-sh/command-comparer",
+      "branch": "main",
+      "private": false,
+      "failing": [
+        "Live site https://cmd.flisk.si/: for visitors, it lacks what our best sites have: the cursor in its main box (#q: a visitor has to click before typing, so give it autofocus while it is empty, hasAutoFocus in Astryx, and only it; data-autofocus=\"off\" on it if the page is not there for that box). Each repair brings its test"
+      ]
+    },
+    {
+      "repo": "flisk-sh/bot",
+      "branch": "main",
+      "private": false,
+      "failing": [
+        "Live site https://bot.flisk.si/: for visitors, it lacks what our best sites have: the cursor in its main box (#msg: a visitor has to click before typing, so give it autofocus while it is empty, hasAutoFocus in Astryx, and only it; data-autofocus=\"off\" on it if the page is not there for that box). Each repair brings its test"
       ]
     }
   ],
@@ -449,6 +439,7 @@
     "flisk-sh/gel": {
       "since": "2026-12-30T08:43:00.397Z",
       "failing": [
+        "dependabot-alerts",
         "Workflow \"Fix Dependabot alerts\" failed in its newest run, on an older commit, so the checks of the newest one can be green: job dependabot-alerts, step Open or move one Dependabot-alert PR per repo, https://github.com/flisk-sh/gel/actions/runs/52744222672. How to repair it: docs/red-checks.md of flisk-sh/gel"
       ]
     },
@@ -508,12 +499,10 @@
       "pr": "https://github.com/flisk-sh/fleet/pull/331"
     },
     "flisk-sh/secrets": {
-      "since": "2026-12-29T21:08:40.470Z",
+      "since": "2026-12-30T13:34:36.508Z",
       "failing": [
         "rotate"
-      ],
-      "fixedAt": "2026-12-29T21:45:45.980Z",
-      "pr": "https://github.com/flisk-sh/secrets/pull/174"
+      ]
     },
     "flisk-sh/chat": {
       "since": "2026-12-30T01:30:36.139Z",
@@ -533,7 +522,9 @@
       "since": "2026-12-29T21:08:40.470Z",
       "failing": [
         "Workflow \"npm_and_yarn in /web\" failed in its newest run, on an older commit, so the checks of the newest one can be green: job Dependabot, step Run Dependabot, https://github.com/flisk-sh/founder/actions/runs/51942614438. How to repair it: docs/red-checks.md of flisk-sh/gel"
-      ]
+      ],
+      "fixedAt": "2026-12-30T13:34:36.508Z",
+      "pr": "https://github.com/flisk-sh/founder/pull/231"
     },
     "flisk-sh/studio": {
       "since": "2026-12-21T16:24:23.446Z",
@@ -561,6 +552,7 @@
     "flisk-sh/flisk-cli": {
       "since": "2026-12-29T21:08:40.470Z",
       "failing": [
+        "PR bot (cancelled)",
         "Workflow \"npm_and_yarn in /cli for minimatch\" failed in its newest run, on an older commit, so the checks of the newest one can be green: job Dependabot, step Run Dependabot, https://github.com/flisk-sh/flisk-cli/actions/runs/52650784572. How to repair it: docs/red-checks.md of flisk-sh/gel",
         "Workflow \"npm_and_yarn in /examples/byo/nitro for node-forge\" failed in its newest run, on an older commit, so the checks of the newest one can be green: job Dependabot, step Run Dependabot, https://github.com/flisk-sh/flisk-cli/actions/runs/52366631630. How to repair it: docs/red-checks.md of flisk-sh/gel",
         "Workflow \"🔀 PR CI Checks\" failed in its newest run, on an older commit, so the checks of the newest one can be green: https://github.com/flisk-sh/flisk-cli/actions/runs/52322407602. How to repair it: docs/red-checks.md of flisk-sh/gel"
@@ -652,6 +644,7 @@
     "flisk-sh/business": {
       "since": "2026-12-29T22:39:41.102Z",
       "failing": [
+        "fresh",
         "build-test / Build and test",
         "deploy / Deploy",
         "Live site https://business.flisk.si/ side menu: sticks out of the menu: \"sample\" (folded, twelve projects)"
@@ -693,7 +686,9 @@
       "since": "2026-12-30T06:38:11.317Z",
       "failing": [
         "Live site https://grow.flisk.si/ side menu: sticks out of the menu: \"Appearance\" (folded, twelve projects)"
-      ]
+      ],
+      "fixedAt": "2026-12-30T13:34:36.508Z",
+      "pr": "https://github.com/flisk-sh/grow/pull/317"
     },
     "flisk-sh/analytics": {
       "since": "2026-12-29T16:47:45.935Z",
@@ -773,7 +768,9 @@
       "since": "2026-12-29T21:08:40.470Z",
       "failing": [
         "Workflow \"npm_and_yarn in /.\" failed in its newest run, on an older commit, so the checks of the newest one can be green: job Dependabot, step Run Dependabot, https://github.com/flisk-sh/ship/actions/runs/51895002060. How to repair it: docs/red-checks.md of flisk-sh/gel"
-      ]
+      ],
+      "fixedAt": "2026-12-30T13:34:36.508Z",
+      "pr": "https://github.com/flisk-sh/ship/pull/175"
     },
     "flisk-sh/flisk-template-analog": {
       "since": "2026-12-29T14:02:42.944Z",
@@ -856,6 +853,7 @@
     "flisk-sh/trends": {
       "since": "2026-12-30T06:38:11.317Z",
       "failing": [
+        "fresh",
         "Live site https://trends.flisk.si/ side menu: sticks out of the menu: \"Appearance\" (folded, twelve projects)"
       ]
     },
@@ -924,6 +922,7 @@
     "flisk-sh/partners": {
       "since": "2026-12-28T19:33:14.402Z",
       "failing": [
+        "fresh",
         "Live site https://partners.flisk.si/: needs a new sitemap.xml, and GEL cannot place it by rule (the wrangler file at the root serves partners.flisk.si, ads.flisk.si): serve /sitemap.xml with the pages that answer 200 and may be indexed, and name it in robots.txt",
         "Live site https://partners.flisk.si/ side menu: sticks out of the menu: \"sample\" (folded, twelve projects)"
       ]
@@ -963,14 +962,17 @@
     "flisk-sh/awesome-claude-skills": {
       "since": "2026-12-30T01:30:36.139Z",
       "failing": [
-        "Live site https://tools.flisk.si/: /sitemap.xml lists addresses that are not https://tools.flisk.si/: 403 (https://skills.flisk.si/, https://skills.flisk.si/listing/alirezarezvani-a11y-audit, ...). Each site lists only its own pages"
+        "Workflow \"Listings\" failed in its newest run, on an older commit, so the checks of the newest one can be green: job Refresh the catalog, step Commit the new catalog and README, https://github.com/flisk-sh/awesome-claude-skills/actions/runs/52750434286. How to repair it: docs/red-checks.md of flisk-sh/gel",
+        "Live site https://tools.flisk.si/: /sitemap.xml lists addresses that are not https://tools.flisk.si/: 405 (https://skills.flisk.si/, https://skills.flisk.si/listing/alirezarezvani-a11y-audit, ...). Each site lists only its own pages"
       ]
     },
     "flisk-sh/awesome-github-repos": {
       "since": "2026-12-30T08:43:00.397Z",
       "failing": [
         "facts (cancelled)"
-      ]
+      ],
+      "fixedAt": "2026-12-30T13:34:36.508Z",
+      "pr": "https://github.com/flisk-sh/awesome-github-repos/pull/215"
     }
   }
 }
