@@ -1,8 +1,8 @@
 {
-  "at": "2026-12-30T20:27:46.464Z",
+  "at": "2026-12-30T23:11:44.010Z",
   "repos": {
-    "flisk-sh/citable": [
-      "Trace group 2b5f72af7303d1ef: citable /page error, 1 events, first 2026-12-30T14:59Z, last 2026-12-30T14:59Z, commit unknown. The error text is in flisk-sh/.github-private, branch trace-notes, trace-notes.json; do not copy it into a public place."
+    "flisk-sh/chat": [
+      "Trace group 3d2e68afbb775816: chat / unexpected, 9 events, first 2026-12-29T00:22Z, last 2026-12-30T23:00Z, commit e120dd4. The error text is in flisk-sh/.github-private, branch trace-notes, trace-notes.json; do not copy it into a public place. Looks like a known mistake: value-missing-in-the-page, see docs/trace-groups.md of flisk-sh/gel. Our own code threw it. It came back after https://github.com/flisk-sh/chat/pull/1272: read that one first and look for another cause."
     ]
   },
   "groups": {
@@ -68,9 +68,11 @@
     "2b5f72af7303d1ef": {
       "repo": "flisk-sh/citable",
       "since": "2026-12-30T18:28:00.992Z",
-      "listedAt": "2026-12-30T18:28:00.992Z",
       "last": "2026-12-30T14:59:11.669Z",
-      "status": "open"
+      "status": "looked",
+      "verdict": "unclear",
+      "lookedAt": "2026-12-30T21:22:41Z",
+      "before": 1
     },
     "dc332d693c41bce1": {
       "repo": "flisk-sh/voto",
@@ -203,12 +205,10 @@
     "3d2e68afbb775816": {
       "repo": "flisk-sh/chat",
       "since": "2026-12-29T00:55:36.282Z",
-      "last": "2026-12-29T23:10:48.397Z",
-      "pr": "https://github.com/flisk-sh/chat/pull/1272",
-      "mergedAt": "2026-12-30T12:47:04Z",
-      "status": "checking",
-      "until": "2026-12-31T13:47:04.000Z",
-      "how": "fixed"
+      "listedAt": "2026-12-30T23:11:44.010Z",
+      "last": "2026-12-30T23:00:17.509Z",
+      "status": "open",
+      "again": "https://github.com/flisk-sh/chat/pull/1272"
     },
     "211251aab1097000": {
       "repo": "flisk-sh/chat",
@@ -955,11 +955,11 @@
   "score": {
     "fixed": 13,
     "reverted": 0,
-    "checking": 12,
+    "checking": 11,
     "fixing": 0,
     "waiting": 2,
-    "came_back": 0,
-    "looked": 7,
+    "came_back": 1,
+    "looked": 8,
     "needs_owner": 1,
     "stopped": 69
   }
