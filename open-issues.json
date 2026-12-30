@@ -1,5 +1,5 @@
 {
-  "at": "2026-12-30T06:43:41.405Z",
+  "at": "2026-12-30T10:07:07.363Z",
   "repos": [
     {
       "repo": "flisk-sh/chat",
@@ -1746,7 +1746,7 @@
     {
       "repo": "flisk-sh/gel",
       "branch": "main",
-      "open": 10,
+      "open": 11,
       "taken": 0,
       "hunts": [],
       "queue": [
@@ -1821,6 +1821,14 @@
         {
           "number": 868,
           "title": "GEL autofix job failed",
+          "labels": [],
+          "priority": 5,
+          "author": "github-actions[bot]",
+          "created": "2026-12-30"
+        },
+        {
+          "number": 877,
+          "title": "GEL autofix stuck: mixed-words in flisk-sh/chat",
           "labels": [],
           "priority": 5,
           "author": "github-actions[bot]",
