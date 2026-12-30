@@ -1,11 +1,12 @@
-# Red default branches (2026-12-30 17:45 UTC)
+# Red default branches (2026-12-30 18:18 UTC)
 
-62 fixed, 19 still red.
+63 fixed, 18 still red.
 
 ## Fixed
 
 | Repository | Was failing | Red since | Fixed | Pull request |
 |---|---|---|---|---|
+| flisk-sh/flisk-inference | SonarCloud Code Analysis | 2026-12-30 17:45 | 2026-12-30 18:18 | https://github.com/flisk-sh/flisk-inference/pull/285 |
 | flisk-sh/chat | Trace group 3d2e68afbb775816: chat / unexpected, 8 events, first 2026-12-29T00:22Z, last 2026-12-29T23:10Z, commit 53d12e3. The error text is in flisk-sh/.github-private, branch trace-notes, trace-notes.json; do not copy it into a public place. Our own code threw it. | 2026-12-30 01:30 | 2026-12-30 15:37 | https://github.com/flisk-sh/chat/pull/1272 |
 | flisk-sh/homebrew-tap | test (macos-latest) (cancelled) | 2026-12-30 12:32 | 2026-12-30 15:37 | https://github.com/flisk-sh/homebrew-tap/pull/49 |
 | flisk-sh/voto | Trace group dc332d693c41bce1: voto /api error, 1 events, first 2026-12-30T00:46Z, last 2026-12-30T00:46Z, commit unknown. The error text is in flisk-sh/.github-private, branch trace-notes, trace-notes.json; do not copy it into a public place. Our own code threw it. | 2026-12-30 07:30 | 2026-12-30 15:37 | https://github.com/flisk-sh/voto/pull/63 |
@@ -91,7 +92,6 @@
 | flisk-sh/maps | Build places | 2026-12-30 08:43 |
 | flisk-sh/secrets | rotate | 2026-12-30 13:34 |
 | flisk-sh/platform | Workflow "SDK is fresh" failed in its newest run, on an older commit, so the checks of the newest one can be green: job fresh, step Run bun run sdk check, https://github.com/flisk-sh/platform/actions/runs/52770213827. How to repair it: docs/red-checks.md of flisk-sh/gel | 2026-12-30 14:36 |
-| flisk-sh/flisk-inference | SonarCloud Code Analysis | 2026-12-30 17:45 |
 ## Kinds of mistakes
 
 What the merged fixes of the last 90 days say about themselves ([why](https://github.com/flisk-sh/gel/blob/main/docs/adr/0106-a-mistake-seen-twice-goes-on-the-fix-list.md)).
