@@ -1,5 +1,5 @@
 {
-  "at": "2026-12-30T12:57:44.763Z",
+  "at": "2026-12-30T16:01:36.217Z",
   "repos": [
     {
       "repo": "flisk-sh/chat",
@@ -2157,67 +2157,6 @@
       ]
     },
     {
-      "repo": "flisk-sh/gel",
-      "branch": "main",
-      "open": 7,
-      "taken": 0,
-      "hunts": [],
-      "queue": [
-        {
-          "number": 209,
-          "title": "directory: Flisk App Builder (flisk-sh/flisk-cli)",
-          "labels": [
-            "directory-finding"
-          ],
-          "priority": 5,
-          "author": "github-actions[bot]",
-          "created": "2026-12-19"
-        },
-        {
-          "number": 210,
-          "title": "directory: AI Agent Jobs Board (flisk-sh/jobs)",
-          "labels": [
-            "directory-finding"
-          ],
-          "priority": 5,
-          "author": "github-actions[bot]",
-          "created": "2026-12-19"
-        },
-        {
-          "number": 226,
-          "title": "GEL misses these SonarCloud rules",
-          "labels": [],
-          "priority": 5,
-          "author": "github-actions[bot]",
-          "created": "2026-12-20"
-        },
-        {
-          "number": 776,
-          "title": "GEL loop: the fixer cannot open a live site",
-          "labels": [],
-          "priority": 5,
-          "author": "github-actions[bot]",
-          "created": "2026-12-27"
-        },
-        {
-          "number": 845,
-          "title": "GEL loop stopped: cloud task unstick-prs",
-          "labels": [],
-          "priority": 5,
-          "author": "github-actions[bot]",
-          "created": "2026-12-29"
-        },
-        {
-          "number": 847,
-          "title": "GEL loop stopped: cloud task fix-red-main",
-          "labels": [],
-          "priority": 5,
-          "author": "github-actions[bot]",
-          "created": "2026-12-29"
-        }
-      ]
-    },
-    {
       "repo": "flisk-sh/releases",
       "branch": "main",
       "open": 6,
@@ -2694,6 +2633,43 @@
           "priority": 5,
           "author": "odykyi",
           "created": "2026-11-14"
+        }
+      ]
+    },
+    {
+      "repo": "flisk-sh/gel",
+      "branch": "main",
+      "open": 4,
+      "taken": 0,
+      "hunts": [],
+      "queue": [
+        {
+          "number": 209,
+          "title": "directory: Flisk App Builder (flisk-sh/flisk-cli)",
+          "labels": [
+            "directory-finding"
+          ],
+          "priority": 5,
+          "author": "github-actions[bot]",
+          "created": "2026-12-19"
+        },
+        {
+          "number": 210,
+          "title": "directory: AI Agent Jobs Board (flisk-sh/jobs)",
+          "labels": [
+            "directory-finding"
+          ],
+          "priority": 5,
+          "author": "github-actions[bot]",
+          "created": "2026-12-19"
+        },
+        {
+          "number": 226,
+          "title": "GEL misses these SonarCloud rules",
+          "labels": [],
+          "priority": 5,
+          "author": "github-actions[bot]",
+          "created": "2026-12-20"
         }
       ]
     },
