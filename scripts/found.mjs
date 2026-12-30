@@ -3,7 +3,7 @@
 // and one draft on gel/found-ask for what a person should look at. Runs only GEL's code, never a list's. Dry run unless --apply.
 import { orgGh } from "../lib/org-pr.mjs";
 import { parseMax } from "../lib/bump-pin.mjs";
-import { ALL_LISTS, LISTS, BRANCH, ASK_BRANCH, DRY, PER_DAY, CATALOG, TITLE, reposIn, candidates, factsHold, promptOf, readVerdict, entryOf, judge, bodyOf } from "../lib/found.mjs";
+import { ALL_LISTS, LISTS, BRANCH, ASK_BRANCH, DRY, PER_DAY, CATALOG, TITLE, reposIn, candidates, factsHold, promptOf, readVerdict, entryOf, judge, judgeDown, bodyOf } from "../lib/found.mjs";
 
 const { gh, api, post, read, notFound, firstLine, apply, signoff, org } = orgGh(process.argv.slice(2), parseMax);
 if (!process.env.FLISK_INFERENCE_KEY) { console.log("stop  no FLISK_INFERENCE_KEY: nothing is added"); process.exit(1); }
@@ -67,7 +67,7 @@ for (const list of LISTS) {
         taken.add(file.id);
         (v.verdict === "yes" ? added : asked).push({ repo: item.repo, why: v.why, ...file });
       } catch (e) { // nothing is added; it is asked again next run
-        const down = /^inference returned|fetch failed|timeout|aborted/i.test(e.message);
+        const down = judgeDown(e);
         if (down) failed++; else unread++;
         console.log(`${down ? "FAIL" : "skip"}  ${list.repo} ${item.repo} ${firstLine(e)}`);
       }
