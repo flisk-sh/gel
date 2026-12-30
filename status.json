@@ -1,5 +1,5 @@
 {
-  "at": "2026-12-30T08:34:22.007Z",
+  "at": "2026-12-30T08:45:17.986Z",
   "days": 7,
   "batch": {
     "prs": 1246,
@@ -1129,9 +1129,9 @@
       "file": "fix-report.yml",
       "kind": "watch",
       "does": "writes this page and the fixers' numbers",
-      "last": "2026-12-30T02:38:39Z",
-      "lastGood": "2026-12-30T02:38:39Z",
-      "url": "https://github.com/flisk-sh/gel/actions/runs/52664480748",
+      "last": "2026-12-30T08:32:57Z",
+      "lastGood": "2026-12-30T08:32:57Z",
+      "url": "https://github.com/flisk-sh/gel/actions/runs/52712658214",
       "state": "works"
     },
     {
@@ -1238,18 +1238,18 @@
       "file": "quota-watch.yml",
       "kind": "watch",
       "does": "alarm before the Workers request limit",
-      "last": "2026-12-30T07:46:14Z",
-      "lastGood": "2026-12-30T07:46:14Z",
-      "url": "https://github.com/flisk-sh/gel/actions/runs/52705748250",
+      "last": "2026-12-30T08:41:32Z",
+      "lastGood": "2026-12-30T08:41:32Z",
+      "url": "https://github.com/flisk-sh/gel/actions/runs/52713970651",
       "state": "works"
     },
     {
       "file": "red-defaults.yml",
       "kind": "watch",
       "does": "lists repositories whose main is red",
-      "last": "2026-12-30T07:21:29Z",
-      "lastGood": "2026-12-30T07:21:29Z",
-      "url": "https://github.com/flisk-sh/gel/actions/runs/52702255970",
+      "last": "2026-12-30T08:33:11Z",
+      "lastGood": "2026-12-30T08:33:11Z",
+      "url": "https://github.com/flisk-sh/gel/actions/runs/52712693525",
       "state": "works"
     },
     {
@@ -1265,9 +1265,9 @@
       "file": "schedule-watchdog.yml",
       "kind": "watch",
       "does": "starts scheduled jobs GitHub skipped, and watches the merge job",
-      "last": "2026-12-30T08:32:35Z",
-      "lastGood": "2026-12-30T08:32:35Z",
-      "url": "https://github.com/flisk-sh/gel/actions/runs/52712602225",
+      "last": "2026-12-30T08:41:04Z",
+      "lastGood": "2026-12-30T08:41:04Z",
+      "url": "https://github.com/flisk-sh/gel/actions/runs/52713899033",
       "state": "works"
     },
     {
