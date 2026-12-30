@@ -1,4 +1,4 @@
-# 0135. What a reviewer finds on Windows is a rule
+# 0136. What a reviewer finds on Windows is a rule
 
 Date: 2026-12-30. Status: accepted. The owner asked for the reviewer's latest comments to be read, for what they have in common to become rules, and for GEL to repair it by itself.
 
