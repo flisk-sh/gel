@@ -3,11 +3,10 @@
 // and one draft on gel/found-ask for what a person should look at. Runs only GEL's code, never a list's. Dry run unless --apply.
 import { orgGh } from "../lib/org-pr.mjs";
 import { parseMax } from "../lib/bump-pin.mjs";
-import { ALL_LISTS, LISTS, BRANCH, ASK_BRANCH, DRY, PER_DAY, CATALOG, MODEL, TITLE, reposIn, candidates, factsHold, requestOf, readVerdict, entryOf, judge, bodyOf } from "../lib/found.mjs";
+import { ALL_LISTS, LISTS, BRANCH, ASK_BRANCH, DRY, PER_DAY, CATALOG, TITLE, reposIn, candidates, factsHold, promptOf, readVerdict, entryOf, judge, bodyOf } from "../lib/found.mjs";
 
 const { gh, api, post, read, notFound, firstLine, apply, signoff, org } = orgGh(process.argv.slice(2), parseMax);
-const key = process.env.ANTHROPIC_API_KEY;
-if (!key) { console.log("stop  no ANTHROPIC_API_KEY: nothing is added"); process.exit(1); }
+if (!process.env.FLISK_INFERENCE_KEY) { console.log("stop  no FLISK_INFERENCE_KEY: nothing is added"); process.exit(1); }
 
 const res = await fetch(CATALOG, { signal: AbortSignal.timeout(30_000) });
 if (!res.ok) throw new Error(`Ranker's catalog answered ${res.status}`);
@@ -60,7 +59,7 @@ for (const list of LISTS) {
       judged++;
       seen.add(item.repo.toLowerCase());
       try {
-        const v = readVerdict(await judge(requestOf(list, rules, item, readme, process.env.GEL_JUDGE_MODEL || MODEL), key), list);
+        const v = readVerdict(await judge(promptOf(list, rules, item, readme)), list);
         console.log(`${v.verdict.padEnd(6)} ${list.repo} ${item.repo}: ${v.why}`);
         if (v.verdict === "no") { declined.push({ repo: item.repo, why: v.why }); continue; }
         const file = entryOf(list, item, v, taken);
