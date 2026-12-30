@@ -1,7 +1,88 @@
 {
-  "at": "2026-12-30T14:36:37.490Z",
+  "at": "2026-12-30T15:37:16.412Z",
   "guide": "Red checks and lines that start with \"Workflow\". How to repair it: docs/red-checks.md of flisk-sh/gel",
   "red": [
+    {
+      "repo": "flisk-sh/secrets",
+      "branch": "main",
+      "private": false,
+      "failing": [
+        "rotate"
+      ]
+    },
+    {
+      "repo": "flisk-sh/platform",
+      "branch": "main",
+      "private": false,
+      "failing": [
+        "Workflow \"SDK is fresh\" failed in its newest run, on an older commit, so the checks of the newest one can be green: job fresh, step Run bun run sdk check, https://github.com/flisk-sh/platform/actions/runs/52770213827. How to repair it: docs/red-checks.md of flisk-sh/gel"
+      ]
+    },
+    {
+      "repo": "flisk-sh/translate",
+      "branch": "main",
+      "private": false,
+      "failing": [
+        "Trace group 1c7e8f7b7047adcb: translate /api/translate error, 282 events, first 2026-12-29T11:35Z, last 2026-12-30T12:15Z, commit unknown. The error text is in flisk-sh/.github-private, branch trace-notes, trace-notes.json; do not copy it into a public place."
+      ]
+    },
+    {
+      "repo": "flisk-sh/command-comparer",
+      "branch": "main",
+      "private": false,
+      "failing": [
+        "Live site https://cmd.flisk.si/: for visitors, it lacks what our best sites have: the cursor in its main box (#q: a visitor has to click before typing, so give it autofocus while it is empty, hasAutoFocus in Astryx, and only it; data-autofocus=\"off\" on it if the page is not there for that box). Each repair brings its test"
+      ]
+    }
+  ],
+  "waiting": [
+    {
+      "repo": "flisk-sh/business",
+      "branch": "main",
+      "private": false,
+      "failing": [
+        "fresh",
+        "build-test / Build and test",
+        "deploy / Deploy",
+        "Live site https://business.flisk.si/ side menu: sticks out of the menu: \"sample\" (folded, twelve projects)"
+      ]
+    },
+    {
+      "repo": "flisk-sh/trends",
+      "branch": "main",
+      "private": false,
+      "failing": [
+        "fresh",
+        "Live site https://trends.flisk.si/ side menu: sticks out of the menu: \"Appearance\" (folded, twelve projects)"
+      ]
+    },
+    {
+      "repo": "flisk-sh/pages",
+      "branch": "main",
+      "private": false,
+      "failing": [
+        "Workflow \"docker in /.\" failed in its newest run, on an older commit, so the checks of the newest one can be green: job Dependabot, step Run Dependabot, https://github.com/flisk-sh/pages/actions/runs/52682335615. How to repair it: docs/red-checks.md of flisk-sh/gel"
+      ]
+    },
+    {
+      "repo": "flisk-sh/awesome-claude-skills",
+      "branch": "main",
+      "private": false,
+      "failing": [
+        "Live site https://tools.flisk.si/: /sitemap.xml lists addresses that are not https://tools.flisk.si/: 405 (https://skills.flisk.si/, https://skills.flisk.si/listing/alirezarezvani-a11y-audit, ...). Each site lists only its own pages"
+      ]
+    },
+    {
+      "repo": "flisk-sh/flisk.si",
+      "branch": "main",
+      "private": false,
+      "failing": [
+        "Live site https://updates.flisk.si/: for visitors, it lacks what our best sites have: a way back from a wrong address (https://updates.flisk.si/gel-no-such-page shows a bare message: answer 404 with a page that has the shared header and a link to the front page). Each repair brings its test",
+        "Live site https://cilytics.flisk.si/: for visitors, its front page has no footer that leads to the privacy page (add the site to bar.foots) in _data/catalog.yml of flisk-sh/flisk.si, see docs/adr/0011 there. Open the page first: a site that draws its own part needs no entry, but the bar may cover it (that is the site's to fix)",
+        "Live sites with the menu of assets/side.js, all 3 of them, side menu: \"API keys\" is lit, and another page is open (wide, empty and 1 more)",
+        "Live sites with the menu of assets/side.js, all 3 of them, side menu: there is no side menu (phone, empty)"
+      ]
+    },
     {
       "repo": "flisk-sh/jobs",
       "branch": "main",
@@ -10,55 +91,6 @@
         "gel / GEL guards"
       ]
     },
-    {
-      "repo": "flisk-sh/gel",
-      "branch": "main",
-      "private": false,
-      "failing": [
-        "batch",
-        "dependabot-alerts",
-        "Workflow \"Fix Dependabot alerts\" failed in its newest run, on an older commit, so the checks of the newest one can be green: job dependabot-alerts, step Open or move one Dependabot-alert PR per repo, https://github.com/flisk-sh/gel/actions/runs/52744222672. How to repair it: docs/red-checks.md of flisk-sh/gel",
-        "A test fails on another day: \"a test that depends on the day is found, and one with a day of its own is not\" passes today and fails with the clock 3 days ahead. Give the test a day of its own, or make its dates relative to now. If it watches something that runs out, such as security.txt, renew that and leave the test.",
-        "Mistake seen again: unknown-address-without-page, fixed 2 times in 2 repositories (https://github.com/flisk-sh/partners/pull/85, https://github.com/flisk-sh/pin-check/pull/52). Read those fixes. Add a check that finds the code from before each of them and nothing after it, at the level report, or widen the check that should have found it. The pull request is a fix with the lines \"Mistake: unknown-address-without-page\" and \"Keeps: rule <the check>\"",
-        "Mistake seen again: dropped-connection-not-retried, fixed 2 times in 2 repositories (https://github.com/flisk-sh/badges/pull/65, https://github.com/flisk-sh/search/pull/189). Read those fixes. Add a check that finds the code from before each of them and nothing after it, at the level report, or widen the check that should have found it. The pull request is a fix with the lines \"Mistake: dropped-connection-not-retried\" and \"Keeps: rule <the check>\"",
-        "Mistake seen again: one-case-of-two, fixed 2 times in 2 repositories (https://github.com/flisk-sh/grow/pull/312, https://github.com/flisk-sh/chat/pull/1255). Read those fixes. Add a check that finds the code from before each of them and nothing after it, at the level report, or widen the check that should have found it. The pull request is a fix with the lines \"Mistake: one-case-of-two\" and \"Keeps: rule <the check>\"",
-        "Warnings to judge: docker-hardening, 754 open in 18 repositories. Read the code at each of these places and decide whether you would change it because of the warning: flisk-sh/flisk-import e2e/corpus/custom-dockerfile/svc/docker/Dockerfile.prod:1, flisk-sh/vercel-store services/store/storefront-web/Dockerfile:16, flisk-sh/flisk-import e2e/corpus/node-api-build/api/Dockerfile:1, flisk-sh/flisk-restaurant-example services/guest/reservation-api/.autogenerated/Dockerfile.app.autogenerated:56, flisk-sh/flisk-erp-system services/analytics/business-intelligence-api/.autogenerated/Dockerfile.app.autogenerated:70, flisk-sh/flisk-saas-starter services/app/dashboard-app/.autogenerated/Dockerfile.app.autogenerated:54, flisk-sh/flisk-template-launch services/app/web/Dockerfile:13, flisk-sh/flisk-cli tests/e2e/fixtures/byo-no-curl/Dockerfile:2, flisk-sh/flisk-erp-system services/analytics/analytics-portal-api/.autogenerated/Dockerfile.app.autogenerated:96, flisk-sh/flisk-erp-system services/analytics/bi-dashboard-app/.autogenerated/Dockerfile.app.autogenerated:54. Write each into docs/gel-labels.json as {\"guard\": \"docker-hardening\", \"repo\", \"file\", \"line\", \"verdict\": \"real\" or \"false\", \"why\"}. Who wrote the check does not judge it. A wrong one also becomes a good case of the check, and the check is made narrower. With 95% right of 5 or more, add the check to \"new\" in house/flisk/house.json (docs/adr/0111)"
-      ]
-    },
-    {
-      "repo": "flisk-sh/chat",
-      "branch": "main",
-      "private": false,
-      "failing": [
-        "Trace group 3d2e68afbb775816: chat / unexpected, 8 events, first 2026-12-29T00:22Z, last 2026-12-29T23:10Z, commit 53d12e3. The error text is in flisk-sh/.github-private, branch trace-notes, trace-notes.json; do not copy it into a public place. Our own code threw it."
-      ]
-    },
-    {
-      "repo": "flisk-sh/ship",
-      "branch": "main",
-      "private": false,
-      "failing": [
-        "Live site https://ship.flisk.si/: for visitors, it lacks what our best sites have: the cursor in its main box (#_r_l_: a visitor has to click before typing, so give it autofocus while it is empty, hasAutoFocus in Astryx, and only it; data-autofocus=\"off\" on it if the page is not there for that box). Each repair brings its test"
-      ]
-    },
-    {
-      "repo": "flisk-sh/voto",
-      "branch": "main",
-      "private": false,
-      "failing": [
-        "Trace group dc332d693c41bce1: voto /api error, 1 events, first 2026-12-30T00:46Z, last 2026-12-30T00:46Z, commit unknown. The error text is in flisk-sh/.github-private, branch trace-notes, trace-notes.json; do not copy it into a public place. Our own code threw it."
-      ]
-    },
-    {
-      "repo": "flisk-sh/translate",
-      "branch": "main",
-      "private": false,
-      "failing": [
-        "Trace group d0ea6204a7f0e132: translate / error, 2 events, first 2026-12-29T18:58Z, last 2026-12-29T18:58Z, commit unknown. The error text is in flisk-sh/.github-private, branch trace-notes, trace-notes.json; do not copy it into a public place."
-      ]
-    }
-  ],
-  "waiting": [
     {
       "repo": "flisk-sh/traces",
       "branch": "main",
@@ -91,7 +123,6 @@
       "branch": "main",
       "private": false,
       "failing": [
-        "PR bot (cancelled)",
         "Workflow \"npm_and_yarn in /cli for minimatch\" failed in its newest run, on an older commit, so the checks of the newest one can be green: job Dependabot, step Run Dependabot, https://github.com/flisk-sh/flisk-cli/actions/runs/52650784572. How to repair it: docs/red-checks.md of flisk-sh/gel",
         "Workflow \"npm_and_yarn in /examples/byo/nitro for node-forge\" failed in its newest run, on an older commit, so the checks of the newest one can be green: job Dependabot, step Run Dependabot, https://github.com/flisk-sh/flisk-cli/actions/runs/52366631630. How to repair it: docs/red-checks.md of flisk-sh/gel",
         "Workflow \"🔀 PR CI Checks\" failed in its newest run, on an older commit, so the checks of the newest one can be green: https://github.com/flisk-sh/flisk-cli/actions/runs/52322407602. How to repair it: docs/red-checks.md of flisk-sh/gel"
@@ -132,75 +163,11 @@
       ]
     },
     {
-      "repo": "flisk-sh/secrets",
+      "repo": "flisk-sh/bot",
       "branch": "main",
       "private": false,
       "failing": [
-        "rotate"
-      ]
-    },
-    {
-      "repo": "flisk-sh/platform",
-      "branch": "main",
-      "private": false,
-      "failing": [
-        "fresh"
-      ]
-    },
-    {
-      "repo": "flisk-sh/business",
-      "branch": "main",
-      "private": false,
-      "failing": [
-        "fresh",
-        "build-test / Build and test",
-        "deploy / Deploy",
-        "Live site https://business.flisk.si/ side menu: sticks out of the menu: \"sample\" (folded, twelve projects)"
-      ]
-    },
-    {
-      "repo": "flisk-sh/trends",
-      "branch": "main",
-      "private": false,
-      "failing": [
-        "fresh",
-        "Live site https://trends.flisk.si/ side menu: sticks out of the menu: \"Appearance\" (folded, twelve projects)"
-      ]
-    },
-    {
-      "repo": "flisk-sh/pages",
-      "branch": "main",
-      "private": false,
-      "failing": [
-        "Workflow \"docker in /.\" failed in its newest run, on an older commit, so the checks of the newest one can be green: job Dependabot, step Run Dependabot, https://github.com/flisk-sh/pages/actions/runs/52682335615. How to repair it: docs/red-checks.md of flisk-sh/gel"
-      ]
-    },
-    {
-      "repo": "flisk-sh/awesome-claude-skills",
-      "branch": "main",
-      "private": false,
-      "failing": [
-        "Workflow \"Listings\" failed in its newest run, on an older commit, so the checks of the newest one can be green: job Refresh the catalog, step Commit the new catalog and README, https://github.com/flisk-sh/awesome-claude-skills/actions/runs/52750434286. How to repair it: docs/red-checks.md of flisk-sh/gel",
-        "Live site https://tools.flisk.si/: /sitemap.xml lists addresses that are not https://tools.flisk.si/: 405 (https://skills.flisk.si/, https://skills.flisk.si/listing/alirezarezvani-a11y-audit, ...). Each site lists only its own pages"
-      ]
-    },
-    {
-      "repo": "flisk-sh/homebrew-tap",
-      "branch": "main",
-      "private": false,
-      "failing": [
-        "test (macos-latest) (cancelled)"
-      ]
-    },
-    {
-      "repo": "flisk-sh/flisk.si",
-      "branch": "main",
-      "private": false,
-      "failing": [
-        "Live site https://updates.flisk.si/: for visitors, it lacks what our best sites have: a way back from a wrong address (https://updates.flisk.si/gel-no-such-page shows a bare message: answer 404 with a page that has the shared header and a link to the front page). Each repair brings its test",
-        "Live site https://cilytics.flisk.si/: for visitors, its front page has no footer that leads to the privacy page (add the site to bar.foots) in _data/catalog.yml of flisk-sh/flisk.si, see docs/adr/0011 there. Open the page first: a site that draws its own part needs no entry, but the bar may cover it (that is the site's to fix)",
-        "Live sites with the menu of assets/side.js, all 3 of them, side menu: \"API keys\" is lit, and another page is open (wide, empty and 1 more)",
-        "Live sites with the menu of assets/side.js, all 3 of them, side menu: there is no side menu (phone, empty)"
+        "Live site https://bot.flisk.si/: for visitors, it lacks what our best sites have: the cursor in its main box (#msg: a visitor has to click before typing, so give it autofocus while it is empty, hasAutoFocus in Astryx, and only it; data-autofocus=\"off\" on it if the page is not there for that box). Each repair brings its test"
       ]
     },
     {
@@ -227,22 +194,6 @@
       "failing": [
         "Live site https://agents.flisk.si/: for search engines, its front page lacks: a <title> that names Flisk, og:image. Add them to the HTML the server sends. Where one page serves several addresses, give each its own canonical link, never one fixed tag",
         "Live site https://agents.flisk.si/: for its next stage, it does not say when somebody is finished (\"finished\" in docs/gel.json). Name what a visitor came for as docs/adr/0110 of flisk-sh/gel says: a button or link that is there already, or a page where the thing itself happens. Only when there is none, give the button a data-flisk-event name. A test checks that the name is on the page"
-      ]
-    },
-    {
-      "repo": "flisk-sh/command-comparer",
-      "branch": "main",
-      "private": false,
-      "failing": [
-        "Live site https://cmd.flisk.si/: for visitors, it lacks what our best sites have: the cursor in its main box (#q: a visitor has to click before typing, so give it autofocus while it is empty, hasAutoFocus in Astryx, and only it; data-autofocus=\"off\" on it if the page is not there for that box). Each repair brings its test"
-      ]
-    },
-    {
-      "repo": "flisk-sh/bot",
-      "branch": "main",
-      "private": false,
-      "failing": [
-        "Live site https://bot.flisk.si/: for visitors, it lacks what our best sites have: the cursor in its main box (#msg: a visitor has to click before typing, so give it autofocus while it is empty, hasAutoFocus in Astryx, and only it; data-autofocus=\"off\" on it if the page is not there for that box). Each repair brings its test"
       ]
     }
   ],
@@ -518,7 +469,9 @@
       "since": "2026-12-30T01:30:36.139Z",
       "failing": [
         "Trace group 3d2e68afbb775816: chat / unexpected, 8 events, first 2026-12-29T00:22Z, last 2026-12-29T23:10Z, commit 53d12e3. The error text is in flisk-sh/.github-private, branch trace-notes, trace-notes.json; do not copy it into a public place. Our own code threw it."
-      ]
+      ],
+      "fixedAt": "2026-12-30T15:37:16.412Z",
+      "pr": "https://github.com/flisk-sh/chat/pull/1272"
     },
     "flisk-sh/md2html": {
       "since": "2026-12-21T01:08:46.531Z",
@@ -562,7 +515,6 @@
     "flisk-sh/flisk-cli": {
       "since": "2026-12-29T21:08:40.470Z",
       "failing": [
-        "PR bot (cancelled)",
         "Workflow \"npm_and_yarn in /cli for minimatch\" failed in its newest run, on an older commit, so the checks of the newest one can be green: job Dependabot, step Run Dependabot, https://github.com/flisk-sh/flisk-cli/actions/runs/52650784572. How to repair it: docs/red-checks.md of flisk-sh/gel",
         "Workflow \"npm_and_yarn in /examples/byo/nitro for node-forge\" failed in its newest run, on an older commit, so the checks of the newest one can be green: job Dependabot, step Run Dependabot, https://github.com/flisk-sh/flisk-cli/actions/runs/52366631630. How to repair it: docs/red-checks.md of flisk-sh/gel",
         "Workflow \"🔀 PR CI Checks\" failed in its newest run, on an older commit, so the checks of the newest one can be green: https://github.com/flisk-sh/flisk-cli/actions/runs/52322407602. How to repair it: docs/red-checks.md of flisk-sh/gel"
@@ -580,7 +532,9 @@
       "since": "2026-12-30T12:32:28.480Z",
       "failing": [
         "test (macos-latest) (cancelled)"
-      ]
+      ],
+      "fixedAt": "2026-12-30T15:37:16.412Z",
+      "pr": "https://github.com/flisk-sh/homebrew-tap/pull/49"
     },
     "flisk-sh/scoop-bucket": {
       "since": "2026-12-21T20:42:07.846Z",
@@ -771,7 +725,7 @@
     "flisk-sh/translate": {
       "since": "2026-12-29T17:33:14.671Z",
       "failing": [
-        "Trace group d0ea6204a7f0e132: translate / error, 2 events, first 2026-12-29T18:58Z, last 2026-12-29T18:58Z, commit unknown. The error text is in flisk-sh/.github-private, branch trace-notes, trace-notes.json; do not copy it into a public place."
+        "Trace group 1c7e8f7b7047adcb: translate /api/translate error, 282 events, first 2026-12-29T11:35Z, last 2026-12-30T12:15Z, commit unknown. The error text is in flisk-sh/.github-private, branch trace-notes, trace-notes.json; do not copy it into a public place."
       ]
     },
     "flisk-sh/ship": {
@@ -810,7 +764,7 @@
     "flisk-sh/platform": {
       "since": "2026-12-30T14:36:37.490Z",
       "failing": [
-        "fresh"
+        "Workflow \"SDK is fresh\" failed in its newest run, on an older commit, so the checks of the newest one can be green: job fresh, step Run bun run sdk check, https://github.com/flisk-sh/platform/actions/runs/52770213827. How to repair it: docs/red-checks.md of flisk-sh/gel"
       ]
     },
     "flisk-sh/flisk-export": {
@@ -839,7 +793,9 @@
       "since": "2026-12-30T07:30:38.682Z",
       "failing": [
         "Trace group dc332d693c41bce1: voto /api error, 1 events, first 2026-12-30T00:46Z, last 2026-12-30T00:46Z, commit unknown. The error text is in flisk-sh/.github-private, branch trace-notes, trace-notes.json; do not copy it into a public place. Our own code threw it."
-      ]
+      ],
+      "fixedAt": "2026-12-30T15:37:16.412Z",
+      "pr": "https://github.com/flisk-sh/voto/pull/63"
     },
     "flisk-sh/flisk-skills": {
       "since": "2026-12-26T00:24:45.090Z",
@@ -969,7 +925,6 @@
     "flisk-sh/awesome-claude-skills": {
       "since": "2026-12-30T01:30:36.139Z",
       "failing": [
-        "Workflow \"Listings\" failed in its newest run, on an older commit, so the checks of the newest one can be green: job Refresh the catalog, step Commit the new catalog and README, https://github.com/flisk-sh/awesome-claude-skills/actions/runs/52750434286. How to repair it: docs/red-checks.md of flisk-sh/gel",
         "Live site https://tools.flisk.si/: /sitemap.xml lists addresses that are not https://tools.flisk.si/: 405 (https://skills.flisk.si/, https://skills.flisk.si/listing/alirezarezvani-a11y-audit, ...). Each site lists only its own pages"
       ]
     },
