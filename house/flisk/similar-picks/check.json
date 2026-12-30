@@ -1,0 +1,40 @@
+{
+  "name": "similar-picks",
+  "set": "flisk",
+  "guard": "flisk-site",
+  "what": "A list whose entries lead nowhere next",
+  "rule": "a repository whose README is headed `Awesome ...` or starts `A list of ...`, and which has a site (`wrangler.toml`, `CNAME`, `_layouts/` or `public/index.html`), has no code that offers similar entries: no call of `similar(` or `competitors(`, no `data-similar`, no box of class `sim`, `similar` or `tt-similar`, and no heading `Similar`. Tests, docs and style sheets do not count. It is one finding for the repository: the check sees that the list offers others, not that each entry got one. No fixer ([ADR 0133](adr/0133-every-list-offers-what-to-look-at-next.md))",
+  "kinds": [
+    "site",
+    "worker"
+  ],
+  "level": "report",
+  "because": {
+    "seen": [
+      "https://github.com/flisk-sh/awesome-browser-games/pull/110",
+      "https://github.com/flisk-sh/awesome-devtools/pull/131"
+    ]
+  },
+  "replay": [
+    {
+      "fix": "https://github.com/flisk-sh/awesome-browser-games/pull/110",
+      "before": "76ff2280a52c7f069691ed77d8e51110e1a46772",
+      "after": "2876baf5eeda2202f08b63f30b693203b178c111",
+      "files": [
+        "README.md",
+        "wrangler.toml",
+        "public/app.js"
+      ]
+    },
+    {
+      "fix": "https://github.com/flisk-sh/awesome-devtools/pull/131",
+      "before": "8ef396431156f8ee808bbd5f946a2a8c382ddc27",
+      "after": "3c793c1d9c22e0b178a32772ffb618a87770ee80",
+      "files": [
+        "README.md",
+        "_layouts/default.html",
+        "assets/js/app.js"
+      ]
+    }
+  ]
+}
