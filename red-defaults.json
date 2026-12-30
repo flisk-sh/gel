@@ -1,21 +1,21 @@
 {
-  "at": "2026-12-30T21:33:32.730Z",
+  "at": "2026-12-30T22:33:45.606Z",
   "guide": "Red checks and lines that start with \"Workflow\". How to repair it: docs/red-checks.md of flisk-sh/gel",
   "red": [
     {
-      "repo": "flisk-sh/business",
+      "repo": "flisk-sh/maps",
       "branch": "main",
       "private": false,
       "failing": [
-        "Live site https://business.flisk.si/ side menu: sticks out of the menu: \"sample\" (folded, twelve projects)"
+        "Build places"
       ]
     },
     {
-      "repo": "flisk-sh/trends",
+      "repo": "flisk-sh/search",
       "branch": "main",
       "private": false,
       "failing": [
-        "Live site https://trends.flisk.si/ side menu: sticks out of the menu: \"Appearance\" (folded, twelve projects)"
+        "Live site https://search.flisk.si/ side menu: sticks out of the menu: \"sample\" (folded, twelve projects)"
       ]
     },
     {
@@ -36,6 +36,57 @@
     }
   ],
   "waiting": [
+    {
+      "repo": "flisk-sh/code",
+      "branch": "main",
+      "private": false,
+      "failing": [
+        "SonarCloud Code Analysis"
+      ]
+    },
+    {
+      "repo": "flisk-sh/platform",
+      "branch": "main",
+      "private": false,
+      "failing": [
+        "Workflow \"SDK is fresh\" failed in its newest run, on an older commit, so the checks of the newest one can be green: job fresh, step Run bun run sdk check, https://github.com/flisk-sh/platform/actions/runs/52770213827. How to repair it: docs/red-checks.md of flisk-sh/gel"
+      ]
+    },
+    {
+      "repo": "flisk-sh/business",
+      "branch": "main",
+      "private": false,
+      "failing": [
+        "Live site https://business.flisk.si/ side menu: sticks out of the menu: \"sample\" (folded, twelve projects)"
+      ]
+    },
+    {
+      "repo": "flisk-sh/trends",
+      "branch": "main",
+      "private": false,
+      "failing": [
+        "Live site https://trends.flisk.si/ side menu: sticks out of the menu: \"Appearance\" (folded, twelve projects)"
+      ]
+    },
+    {
+      "repo": "flisk-sh/usage",
+      "branch": "main",
+      "private": false,
+      "failing": [
+        "deploy / Deploy"
+      ]
+    },
+    {
+      "repo": "flisk-sh/create-flisk",
+      "branch": "main",
+      "private": false,
+      "failing": [
+        "Spell check (cancelled)",
+        "Build and validate package (cancelled)",
+        "gel / GEL guards (cancelled)",
+        "Renamed package names (cancelled)"
+      ]
+    },
     {
       "repo": "flisk-sh/pages",
       "branch": "main",
@@ -122,46 +173,6 @@
         "fresh",
         "Live site https://partners.flisk.si/: needs a new sitemap.xml, and GEL cannot place it by rule (the wrangler file at the root serves partners.flisk.si, ads.flisk.si): serve /sitemap.xml with the pages that answer 200 and may be indexed, and name it in robots.txt",
         "Live site https://partners.flisk.si/ side menu: sticks out of the menu: \"sample\" (folded, twelve projects)"
-      ]
-    },
-    {
-      "repo": "flisk-sh/maps",
-      "branch": "main",
-      "private": false,
-      "failing": [
-        "Build places"
-      ]
-    },
-    {
-      "repo": "flisk-sh/search",
-      "branch": "main",
-      "private": false,
-      "failing": [
-        "Live site https://search.flisk.si/ side menu: sticks out of the menu: \"sample\" (folded, twelve projects)"
-      ]
-    },
-    {
-      "repo": "flisk-sh/code",
-      "branch": "main",
-      "private": false,
-      "failing": [
-        "SonarCloud Code Analysis"
-      ]
-    },
-    {
-      "repo": "flisk-sh/secrets",
-      "branch": "main",
-      "private": false,
-      "failing": [
-        "rotate"
-      ]
-    },
-    {
-      "repo": "flisk-sh/platform",
-      "branch": "main",
-      "private": false,
-      "failing": [
-        "Workflow \"SDK is fresh\" failed in its newest run, on an older commit, so the checks of the newest one can be green: job fresh, step Run bun run sdk check, https://github.com/flisk-sh/platform/actions/runs/52770213827. How to repair it: docs/red-checks.md of flisk-sh/gel"
       ]
     },
     {
@@ -463,7 +474,9 @@
       "since": "2026-12-30T13:34:36.508Z",
       "failing": [
         "rotate"
-      ]
+      ],
+      "fixedAt": "2026-12-30T22:33:45.606Z",
+      "pr": "https://github.com/flisk-sh/secrets/pull/179"
     },
     "flisk-sh/chat": {
       "since": "2026-12-30T01:30:36.139Z",
@@ -933,6 +946,21 @@
       "since": "2026-12-30T20:31:45.522Z",
       "failing": [
         "facts (cancelled)"
+      ]
+    },
+    "flisk-sh/create-flisk": {
+      "since": "2026-12-30T22:33:45.606Z",
+      "failing": [
+        "Spell check (cancelled)",
+        "Build and validate package (cancelled)",
+        "gel / GEL guards (cancelled)",
+        "Renamed package names (cancelled)"
+      ]
+    },
+    "flisk-sh/usage": {
+      "since": "2026-12-30T22:33:45.606Z",
+      "failing": [
+        "deploy / Deploy"
       ]
     }
   }
