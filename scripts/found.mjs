@@ -1,5 +1,5 @@
 #!/usr/bin/env node
-// Adds what Ranker found to the awesome lists (docs/adr/0131): one PR per list on gel/found, merged by the merge-green job,
+// Adds what Ranker found to the awesome lists (docs/adr/0132): one PR per list on gel/found, merged by the merge-green job,
 // and one draft on gel/found-ask for what a person should look at. Runs only GEL's code, never a list's. Dry run unless --apply.
 import { orgGh } from "../lib/org-pr.mjs";
 import { parseMax } from "../lib/bump-pin.mjs";

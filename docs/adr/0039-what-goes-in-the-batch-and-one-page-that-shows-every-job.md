@@ -46,7 +46,7 @@ A change **gets a pull request of its own** when it can fail for a reason of tha
 | `code-alerts` | written by GitHub's autofix, not by a rule |
 | `endowment`, `bench-move`, `flisk-files`, `promote-mcp-server`, `promote-guards` | few repositories, or once |
 | `open-source` | a missing licence, which can wait for the owner (added 2026-12-29, [ADR 0127](0127-gel-adds-what-an-open-source-repository-needs.md)) |
-| `found` | a list repository takes new entries, not a file every repository shares ([ADR 0131](0131-what-ranker-finds-goes-into-the-lists-after-a-check.md)) |
+| `found` | a list repository takes new entries, not a file every repository shares ([ADR 0132](0132-what-ranker-finds-goes-into-the-lists-after-a-check.md)) |
 
 A person merges `crawl-trap`, `promote-guards` and the drafts of `code-alerts`. GEL merges the rest.
 

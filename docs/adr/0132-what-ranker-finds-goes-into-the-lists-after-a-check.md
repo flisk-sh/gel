@@ -1,4 +1,4 @@
-# 0131. What Ranker finds goes into the awesome lists by itself, after a check
+# 0132. What Ranker finds goes into the awesome lists by itself, after a check
 
 Date: 2026-12-29. Status: accepted. The owner asked for "a proper mechanism of auto merge" for new things Ranker sees.
 
