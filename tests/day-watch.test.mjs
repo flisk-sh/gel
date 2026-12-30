@@ -37,6 +37,18 @@ test("always red", () => assert.ok(false));`);
   } finally { rmSync(dir, { recursive: true, force: true }); }
 });
 
+// The watch runs GEL's own tests, and the test above starts a second watch from the cloned repository: two copies of the clock in one process.
+test("the clock loaded from two places moves a file's time once", { skip: unixOnly }, () => {
+  const dir = mkdtempSync(path(tmpdir(), "day-watch-clock-"));
+  try {
+    const clock = fileURLToPath(new URL("../lib/day-watch-clock.mjs", import.meta.url));
+    writeFileSync(path(dir, "copy.mjs"), readFileSync(clock));
+    const code = 'const fs = require("node:fs"); fs.writeFileSync("note.txt", "x"); console.log(Math.abs(fs.statSync("note.txt").mtimeMs - Date.now()) < 60000)';
+    const out = execFileSync(process.execPath, ["--import", clock, "--import", path(dir, "copy.mjs"), "-e", code], { cwd: dir, encoding: "utf8", env: { PATH: process.env.PATH, DAY_WATCH_DAYS: "45" } });
+    assert.equal(out.trim(), "true");
+  } finally { rmSync(dir, { recursive: true, force: true }); }
+});
+
 test("only a command we know is run, and never a shell", () => {
   assert.deepEqual(command(pkg("bun test"), "c.mjs"), ["bun", "test", "--preload", "c.mjs"]);
   assert.deepEqual(command(pkg("tsc && node --test tests/*.test.mjs"), "c.mjs"), ["node", "--import", "c.mjs", "--test", "--test-reporter=tap", "tests/*.test.mjs"]);
