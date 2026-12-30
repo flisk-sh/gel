@@ -172,3 +172,8 @@ test("a front page with the shared bar only lacks a header, and one line in flis
   assert.deepEqual(gap({ header: false }, { url: "https://login.flisk.si/" }), []);
   assert.deepEqual(gap({ header: false }, { header: "none" }), [], "a missing bar is a problem of its own");
 });
+
+test("the example address in a template's config is not a live site", () => {
+  const owners = ownersOf([{ repo: "o/listing-template", urls: ["https://list.example.com", "https://a.example", "https://real.flisk.si"], cname: [], homepage: null }]);
+  assert.deepEqual([...owners.keys()], ["real.flisk.si"]);
+});
