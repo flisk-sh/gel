@@ -1,11 +1,12 @@
-# Red default branches (2026-12-29 23:43 UTC)
+# Red default branches (2026-12-30 00:30 UTC)
 
-65 fixed, 14 still red.
+66 fixed, 13 still red.
 
 ## Fixed
 
 | Repository | Was failing | Red since | Fixed | Pull request |
 |---|---|---|---|---|
+| flisk-sh/platform | build-test / Build and test, deploy / Deploy | 2026-12-29 23:43 | 2026-12-30 00:30 | https://github.com/flisk-sh/platform/pull/139 |
 | flisk-sh/live-preview | Workflow "self-test" failed in its newest run, on an older commit, so the checks of the newest one can be green: job second-run, step Run ./, https://github.com/flisk-sh/live-preview/actions/runs/52615241190. How to repair it: docs/red-checks.md of flisk-sh/gel | 2026-12-29 17:33 | 2026-12-29 23:43 | https://github.com/flisk-sh/live-preview/pull/61 |
 | flisk-sh/awesome-claude-apps | deploy / Deploy | 2026-12-29 21:08 | 2026-12-29 22:39 | https://github.com/flisk-sh/awesome-claude-apps/pull/7 |
 | flisk-sh/awesome-claude-agents | deploy / Deploy | 2026-12-29 21:08 | 2026-12-29 22:39 | https://github.com/flisk-sh/awesome-claude-agents/pull/6 |
@@ -88,7 +89,6 @@
 | flisk-sh/ship | Workflow "npm_and_yarn in /." failed in its newest run, on an older commit, so the checks of the newest one can be green: job Dependabot, step Run Dependabot, https://github.com/flisk-sh/ship/actions/runs/51895002060. How to repair it: docs/red-checks.md of flisk-sh/gel | 2026-12-29 21:08 |
 | flisk-sh/traces | gel / GEL guards | 2026-12-29 22:39 |
 | flisk-sh/business | build-test / Build and test, deploy / Deploy | 2026-12-29 22:39 |
-| flisk-sh/platform | build-test / Build and test, deploy / Deploy | 2026-12-29 23:43 |
 | flisk-sh/jobs | gel / GEL guards | 2026-12-29 23:43 |
 ## Kinds of mistakes
 
