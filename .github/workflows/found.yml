@@ -1,4 +1,4 @@
-# Every day: what Ranker found goes into the awesome lists after a check by Claude (docs/adr/0132, scripts/found.mjs).
+# Every day: what Ranker found goes into the awesome lists after a check by Flisk Inference (docs/adr/0132, scripts/found.mjs).
 # Runs only GEL's code: a README is read as text, and no list's code runs here. Kill switch: set the repository variable GEL_PAUSE to 1.
 name: Add what Ranker found
 on:
@@ -37,6 +37,6 @@ jobs:
           GH_TOKEN: ${{ steps.token.outputs.token }}
           GEL_BOT_LOGIN: ${{ steps.token.outputs.bot-login }}
           GEL_PAUSE: ${{ vars.GEL_PAUSE }}
-          ANTHROPIC_API_KEY: ${{ secrets.ANTHROPIC_API_KEY }}
+          FLISK_INFERENCE_KEY: ${{ secrets.FLISK_INFERENCE_KEY }}
           APPLY: ${{ !inputs.dry_run && '--apply' || '' }}
         run: node scripts/found.mjs $APPLY
