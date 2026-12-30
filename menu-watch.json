@@ -1,5 +1,5 @@
 {
-  "at": "2026-12-30T05:29:28.492Z",
+  "at": "2026-12-30T12:23:12.225Z",
   "checked": 51,
   "repos": {
     "flisk-sh/business": [
@@ -8,9 +8,6 @@
     "flisk-sh/flisk.si": [
       "Live sites with the menu of assets/side.js, all 3 of them, side menu: \"API keys\" is lit, and another page is open (wide, empty and 1 more)",
       "Live sites with the menu of assets/side.js, all 3 of them, side menu: there is no side menu (phone, empty)"
-    ],
-    "flisk-sh/grow": [
-      "Live site https://grow.flisk.si/ side menu: sticks out of the menu: \"Appearance\" (folded, twelve projects)"
     ],
     "flisk-sh/partners": [
       "Live site https://partners.flisk.si/ side menu: sticks out of the menu: \"sample\" (folded, twelve projects)"
