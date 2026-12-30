@@ -29,7 +29,7 @@ for (const list of LISTS) {
   }
 }
 
-let failed = 0;
+let failed = 0, read_ok = 0, unread = 0;
 for (const list of LISTS) {
   const repo = `${org}/${list.repo}`;
   try {
@@ -60,12 +60,17 @@ for (const list of LISTS) {
       seen.add(item.repo.toLowerCase());
       try {
         const v = readVerdict(await judge(promptOf(list, rules, item, readme)), list);
+        read_ok++;
         console.log(`${v.verdict.padEnd(6)} ${list.repo} ${item.repo}: ${v.why}`);
         if (v.verdict === "no") { declined.push({ repo: item.repo, why: v.why }); continue; }
         const file = entryOf(list, item, v, taken);
         taken.add(file.id);
         (v.verdict === "yes" ? added : asked).push({ repo: item.repo, why: v.why, ...file });
-      } catch (e) { failed++; console.log(`FAIL  ${list.repo} ${item.repo} ${firstLine(e)}`); } // nothing is added; it is asked again next run
+      } catch (e) { // nothing is added; it is asked again next run
+        const down = /^inference returned|fetch failed|timeout|aborted/i.test(e.message);
+        if (down) failed++; else unread++;
+        console.log(`${down ? "FAIL" : "skip"}  ${list.repo} ${item.repo} ${firstLine(e)}`);
+      }
     }
     if (!apply) continue;
 
@@ -93,4 +98,5 @@ for (const list of LISTS) {
     }
   } catch (e) { failed++; console.log(`FAIL  ${repo} ${firstLine(e)}`); }
 }
-if (failed) process.exit(1);
+// one odd answer from a small model is expected; a run where not one could be read is a fault
+if (failed || (unread && !read_ok)) process.exit(1);
