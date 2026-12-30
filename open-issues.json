@@ -1,10 +1,10 @@
 {
-  "at": "2026-12-30T10:07:07.363Z",
+  "at": "2026-12-30T12:57:44.763Z",
   "repos": [
     {
       "repo": "flisk-sh/chat",
       "branch": "main",
-      "open": 89,
+      "open": 88,
       "taken": 0,
       "hunts": [],
       "queue": [
@@ -66,27 +66,6 @@
             "a11y",
             "i18n",
             "area: i18n"
-          ],
-          "priority": 2,
-          "author": "odykyi",
-          "created": "2026-12-01"
-        },
-        {
-          "number": 747,
-          "title": "perf(pages): published pages inline the same 64,599-character Inter font as base64: 94% of a 75.6 KB bakery page, only 30% smaller with brotli, never shared in cache",
-          "labels": [
-            "enhancement",
-            "help wanted",
-            "performance",
-            "difficulty: medium",
-            "caching",
-            "resource-usage",
-            "priority: P2",
-            "quality",
-            "latency",
-            "user-experience",
-            "tech: html",
-            "area: pages"
           ],
           "priority": 2,
           "author": "odykyi",
@@ -401,6 +380,23 @@
           "priority": 3,
           "author": "odykyi",
           "created": "2026-11-24"
+        },
+        {
+          "number": 452,
+          "title": "plugin: Rotate and flip",
+          "labels": [
+            "enhancement",
+            "good first issue",
+            "help wanted",
+            "tech: javascript",
+            "difficulty: easy",
+            "priority: P3",
+            "developer-experience",
+            "beginner-friendly"
+          ],
+          "priority": 3,
+          "author": "odykyi",
+          "created": "2026-11-24"
         }
       ]
     },
@@ -689,7 +685,7 @@
     {
       "repo": "flisk-sh/flisk-cli",
       "branch": "main",
-      "open": 60,
+      "open": 65,
       "taken": 0,
       "hunts": [],
       "queue": [
@@ -707,6 +703,22 @@
           "priority": 1,
           "author": "odykyi",
           "created": "2026-12-16"
+        },
+        {
+          "number": 1537,
+          "title": "flisk up ignores a Python service's .venv, so doctor's own fix leaves it unable to start",
+          "labels": [
+            "bug",
+            "area: cli",
+            "python",
+            "dogfood",
+            "has-repro",
+            "priority: P1",
+            "journey: first-run"
+          ],
+          "priority": 1,
+          "author": "kburym",
+          "created": "2026-12-30"
         },
         {
           "number": 460,
@@ -973,6 +985,71 @@
           "created": "2026-12-29"
         },
         {
+          "number": 1538,
+          "title": "flisk resource --force renames a service but leaves dependsOn pointing at the old name, so flisk up fails",
+          "labels": [
+            "bug",
+            "area: cli",
+            "dogfood",
+            "has-repro",
+            "silent-failure",
+            "priority: P2",
+            "journey: resource-lifecycle"
+          ],
+          "priority": 2,
+          "author": "kburym",
+          "created": "2026-12-30"
+        },
+        {
+          "number": 1539,
+          "title": "Duplicate appName error names the same service.json twice, hiding the other file",
+          "labels": [
+            "bug",
+            "area: cli",
+            "dogfood",
+            "has-repro",
+            "error-messages",
+            "small-fix",
+            "priority: P2"
+          ],
+          "priority": 2,
+          "author": "kburym",
+          "created": "2026-12-30"
+        },
+        {
+          "number": 1540,
+          "title": "Next.js logs every Flisk health check, so flisk up output and flisk logs fill with GET / lines",
+          "labels": [
+            "bug",
+            "area: cli",
+            "dogfood",
+            "has-repro",
+            "priority: P2",
+            "quality: ux-feedback",
+            "area: frontend-frameworks"
+          ],
+          "priority": 2,
+          "author": "kburym",
+          "created": "2026-12-30"
+        },
+        {
+          "number": 1541,
+          "title": "flisk restart suggests \"down && up --only <service>\", which leaves every other service stopped",
+          "labels": [
+            "bug",
+            "good first issue",
+            "area: cli",
+            "dogfood",
+            "has-repro",
+            "misleading-message",
+            "small-fix",
+            "priority: P2"
+          ],
+          "priority": 2,
+          "author": "kburym",
+          "created": "2026-12-30"
+        },
+        {
           "number": 458,
           "title": "cli/README.md notes block is a merge-conflict hotspot that serializes the PR queue",
           "labels": [
@@ -1012,123 +1089,6 @@
           "priority": 3,
           "author": "odykyi",
           "created": "2026-12-06"
-        },
-        {
-          "number": 466,
-          "title": "Committed cli/dist build output causes merge conflicts, noisy diffs and wider test runs",
-          "labels": [
-            "enhancement",
-            "performance",
-            "needs-decision",
-            "area: cli",
-            "area: infrastructure",
-            "tech: typescript",
-            "tech: bun",
-            "dogfood",
-            "triaged",
-            "dx",
-            "difficulty: medium",
-            "journey: contributor-setup",
-            "priority: P3",
-            "quality: dx"
-          ],
-          "priority": 3,
-          "author": "odykyi",
-          "created": "2026-12-06"
-        },
-        {
-          "number": 704,
-          "title": "project and projects are different commands with near-identical names (and info --check duplicates project --check)",
-          "labels": [
-            "bug",
-            "needs-decision",
-            "area: cli",
-            "dogfood",
-            "has-repro",
-            "first-run",
-            "discoverability",
-            "difficulty: easy",
-            "priority: P3",
-            "journey: first-run",
-            "quality: dx"
-          ],
-          "priority": 3,
-          "author": "odykyi",
-          "created": "2026-12-09"
-        },
-        {
-          "number": 866,
-          "title": "perf: getContainerRuntimeStatus runs docker ps, colima status and podman ps in sequence through the shell, each with a 10 s sync timeout",
-          "labels": [
-            "bug",
-            "good first issue",
-            "performance",
-            "area: cli",
-            "tech: typescript",
-            "tech: docker",
-            "dogfood",
-            "root-cause-known",
-            "needs-test",
-            "tdd",
-            "difficulty: easy",
-            "quality: reliability",
-            "priority: P3"
-          ],
-          "priority": 3,
-          "author": "odykyi",
-          "created": "2026-12-12"
-        },
-        {
-          "number": 875,
-          "title": "perf: flisk up hashes all 307 vendored engine and template files (2.0 MB) on every run just to decide whether to regenerate",
-          "labels": [
-            "bug",
-            "good first issue",
-            "performance",
-            "area: cli",
-            "tech: typescript",
-            "dogfood",
-            "has-repro",
-            "root-cause-known",
-            "needs-test",
-            "tdd",
-            "difficulty: medium",
-            "quality: reliability",
-            "priority: P3"
-          ],
-          "priority": 3,
-          "author": "odykyi",
-          "created": "2026-12-12"
-        },
-        {
-          "number": 1499,
-          "title": "flisk demo --help and two docs pages describe the Docker-free demo as two services, but it starts three",
-          "labels": [
-            "bug",
-            "documentation",
-            "good first issue",
-            "help wanted",
-            "docs",
-            "area: cli",
-            "tech: typescript",
-            "dogfood",
-            "has-repro",
-            "root-cause-known",
-            "needs-test",
-            "triaged",
-            "misleading-message",
-            "first-run",
-            "small-fix",
-            "docs-mismatch",
-            "difficulty: easy",
-            "priority: P3",
-            "journey: first-run",
-            "quality: ux-feedback",
-            "cli-output"
-          ],
-          "priority": 3,
-          "author": "odykyi",
-          "created": "2026-12-29"
         }
       ]
     },
@@ -1744,99 +1704,6 @@
       ]
     },
     {
-      "repo": "flisk-sh/gel",
-      "branch": "main",
-      "open": 11,
-      "taken": 0,
-      "hunts": [],
-      "queue": [
-        {
-          "number": 209,
-          "title": "directory: Flisk App Builder (flisk-sh/flisk-cli)",
-          "labels": [
-            "directory-finding"
-          ],
-          "priority": 5,
-          "author": "github-actions[bot]",
-          "created": "2026-12-19"
-        },
-        {
-          "number": 210,
-          "title": "directory: AI Agent Jobs Board (flisk-sh/jobs)",
-          "labels": [
-            "directory-finding"
-          ],
-          "priority": 5,
-          "author": "github-actions[bot]",
-          "created": "2026-12-19"
-        },
-        {
-          "number": 226,
-          "title": "GEL misses these SonarCloud rules",
-          "labels": [],
-          "priority": 5,
-          "author": "github-actions[bot]",
-          "created": "2026-12-20"
-        },
-        {
-          "number": 776,
-          "title": "GEL loop: the fixer cannot open a live site",
-          "labels": [],
-          "priority": 5,
-          "author": "github-actions[bot]",
-          "created": "2026-12-27"
-        },
-        {
-          "number": 831,
-          "title": "Repeated PR failure in flisk-sh/chat: test > Unit tests (the bigger-app test starts the generated services with node)",
-          "labels": [],
-          "priority": 5,
-          "author": "github-actions[bot]",
-          "created": "2026-12-28"
-        },
-        {
-          "number": 832,
-          "title": "Repeated PR failure in flisk-sh/flisk-cli: 🧰 Repo script checks > Shell, static and Node script checks",
-          "labels": [],
-          "priority": 5,
-          "author": "github-actions[bot]",
-          "created": "2026-12-28"
-        },
-        {
-          "number": 845,
-          "title": "GEL loop stopped: cloud task unstick-prs",
-          "labels": [],
-          "priority": 5,
-          "author": "github-actions[bot]",
-          "created": "2026-12-29"
-        },
-        {
-          "number": 847,
-          "title": "GEL loop stopped: cloud task fix-red-main",
-          "labels": [],
-          "priority": 5,
-          "author": "github-actions[bot]",
-          "created": "2026-12-29"
-        },
-        {
-          "number": 868,
-          "title": "GEL autofix job failed",
-          "labels": [],
-          "priority": 5,
-          "author": "github-actions[bot]",
-          "created": "2026-12-30"
-        },
-        {
-          "number": 877,
-          "title": "GEL autofix stuck: mixed-words in flisk-sh/chat",
-          "labels": [],
-          "priority": 5,
-          "author": "github-actions[bot]",
-          "created": "2026-12-30"
-        }
-      ]
-    },
-    {
       "repo": "flisk-sh/fliskos",
       "branch": "main",
       "open": 12,
@@ -2286,6 +2153,67 @@
           "priority": 5,
           "author": "odykyi",
           "created": "2026-11-09"
+        }
+      ]
+    },
+    {
+      "repo": "flisk-sh/gel",
+      "branch": "main",
+      "open": 7,
+      "taken": 0,
+      "hunts": [],
+      "queue": [
+        {
+          "number": 209,
+          "title": "directory: Flisk App Builder (flisk-sh/flisk-cli)",
+          "labels": [
+            "directory-finding"
+          ],
+          "priority": 5,
+          "author": "github-actions[bot]",
+          "created": "2026-12-19"
+        },
+        {
+          "number": 210,
+          "title": "directory: AI Agent Jobs Board (flisk-sh/jobs)",
+          "labels": [
+            "directory-finding"
+          ],
+          "priority": 5,
+          "author": "github-actions[bot]",
+          "created": "2026-12-19"
+        },
+        {
+          "number": 226,
+          "title": "GEL misses these SonarCloud rules",
+          "labels": [],
+          "priority": 5,
+          "author": "github-actions[bot]",
+          "created": "2026-12-20"
+        },
+        {
+          "number": 776,
+          "title": "GEL loop: the fixer cannot open a live site",
+          "labels": [],
+          "priority": 5,
+          "author": "github-actions[bot]",
+          "created": "2026-12-27"
+        },
+        {
+          "number": 845,
+          "title": "GEL loop stopped: cloud task unstick-prs",
+          "labels": [],
+          "priority": 5,
+          "author": "github-actions[bot]",
+          "created": "2026-12-29"
+        },
+        {
+          "number": 847,
+          "title": "GEL loop stopped: cloud task fix-red-main",
+          "labels": [],
+          "priority": 5,
+          "author": "github-actions[bot]",
+          "created": "2026-12-29"
         }
       ]
     },
