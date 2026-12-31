@@ -1,15 +1,7 @@
 {
-  "at": "2026-12-31T18:33:17.741Z",
+  "at": "2026-12-31T19:39:07.558Z",
   "guide": "Red checks and lines that start with \"Workflow\". How to repair it: docs/red-checks.md of flisk-sh/gel",
   "red": [
-    {
-      "repo": "flisk-sh/search",
-      "branch": "main",
-      "private": false,
-      "failing": [
-        "Live site https://search.flisk.si/ side menu: sticks out of the menu: \"sample\" (folded, twelve projects)"
-      ]
-    },
     {
       "repo": "flisk-sh/voto",
       "branch": "main",
@@ -29,6 +21,14 @@
       ]
     },
     {
+      "repo": "flisk-sh/code",
+      "branch": "main",
+      "private": false,
+      "failing": [
+        "SonarCloud Code Analysis"
+      ]
+    },
+    {
       "repo": "flisk-sh/gel",
       "branch": "main",
       "private": false,
@@ -41,14 +41,6 @@
     }
   ],
   "waiting": [
-    {
-      "repo": "flisk-sh/code",
-      "branch": "main",
-      "private": false,
-      "failing": [
-        "SonarCloud Code Analysis"
-      ]
-    },
     {
       "repo": "flisk-sh/platform",
       "branch": "main",
@@ -78,19 +70,11 @@
       ]
     },
     {
-      "repo": "flisk-sh/awesome-claude-skills",
+      "repo": "flisk-sh/search",
       "branch": "main",
       "private": false,
       "failing": [
-        "Live site https://tools.flisk.si/: /sitemap.xml lists addresses that are not https://tools.flisk.si/: 405 (https://skills.flisk.si/, https://skills.flisk.si/listing/alirezarezvani-a11y-audit, ...). Each site lists only its own pages"
-      ]
-    },
-    {
-      "repo": "flisk-sh/partners",
-      "branch": "main",
-      "private": false,
-      "failing": [
-        "Live site https://ads.flisk.si/: /sitemap.xml lists addresses that are not https://ads.flisk.si/: 6 (https://partners.flisk.si/, https://partners.flisk.si/new, ...). Each site lists only its own pages"
+        "Live site https://search.flisk.si/ side menu: sticks out of the menu: \"sample\" (folded, twelve projects)"
       ]
     },
     {
@@ -124,7 +108,6 @@
       "branch": "main",
       "private": false,
       "failing": [
-        "Live site https://agents.flisk.si/: for search engines, its front page lacks: a <title> that names Flisk, og:image. Add them to the HTML the server sends. Where one page serves several addresses, give each its own canonical link, never one fixed tag",
         "Live site https://agents.flisk.si/: for its next stage, it does not say when somebody is finished (\"finished\" in docs/gel.json). Name what a visitor came for as docs/adr/0110 of flisk-sh/gel says: a button or link that is there already, or a page where the thing itself happens. Only when there is none, give the button a data-flisk-event name. A test checks that the name is on the page"
       ]
     }
@@ -835,7 +818,9 @@
       "since": "2026-12-28T19:33:14.402Z",
       "failing": [
         "Live site https://ads.flisk.si/: /sitemap.xml lists addresses that are not https://ads.flisk.si/: 6 (https://partners.flisk.si/, https://partners.flisk.si/new, ...). Each site lists only its own pages"
-      ]
+      ],
+      "fixedAt": "2026-12-31T19:39:07.558Z",
+      "pr": "https://github.com/flisk-sh/partners/pull/108"
     },
     "flisk-sh/flisk-example": {
       "since": "2026-12-28T02:24:00.492Z",
@@ -873,7 +858,9 @@
       "since": "2026-12-30T01:30:36.139Z",
       "failing": [
         "Live site https://tools.flisk.si/: /sitemap.xml lists addresses that are not https://tools.flisk.si/: 405 (https://skills.flisk.si/, https://skills.flisk.si/listing/alirezarezvani-a11y-audit, ...). Each site lists only its own pages"
-      ]
+      ],
+      "fixedAt": "2026-12-31T19:39:07.558Z",
+      "pr": "https://github.com/flisk-sh/awesome-claude-skills/pull/211"
     },
     "flisk-sh/awesome-github-repos": {
       "since": "2026-12-31T08:34:51.646Z",
