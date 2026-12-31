@@ -5,6 +5,7 @@ import { tmpdir } from "node:os";
 import { join } from "node:path";
 import { answer, byRepo, judge, keepUnseen, orderFaults, readResult, runsOf, siteFaults, SITES, STATES } from "../lib/menu-watch.mjs";
 import { fileAt, respond } from "../scripts/menu-watch.mjs";
+import { press } from "../lib/menu-watch-page.mjs";
 
 const row = (over = {}) => ({ text: "Home", name: "Home", path: "/", x: 8, w: 256, h: 36, textX: 48, pictureX: 8, picture: "ok", level: 1, ...over });
 const menu = (rows, over = {}) => ({ menu: { w: 272, h: 800 }, path: "/", rows, ...over });
@@ -134,4 +135,18 @@ test("the workflow opens every site of the list, and only the job without site c
   const look = yml.slice(yml.indexOf("\n  look:"), yml.indexOf("\n  publish:"));
   assert.doesNotMatch(look, /github\.token|secrets\.|: write/);
   assert.doesNotMatch(yml.slice(yml.indexOf("\n  publish:")), /repository: flisk-sh|setup-bun/);
+});
+
+// A cabinet lights the row of the page it shows, so it is opened at that page's own address: at "/" every one of them looked wrong.
+test("a cabinet is opened at the address of the page it shows, not at the front one", () => {
+  for (const s of SITES.filter((x) => !x.kit)) assert.ok(s.start?.length > 1, `${s.repo} has no start`);
+});
+
+test("the button of the script menu on a phone is found by its name", () => {
+  let pressed = 0;
+  const button = { getAttribute: () => "Open Flisk menu", getBoundingClientRect: () => ({ width: 44 }), click: () => pressed++ };
+  const before = globalThis.document;
+  globalThis.document = { querySelectorAll: () => [], querySelector: () => ({ shadowRoot: { querySelectorAll: () => [button] } }) };
+  try { assert.equal(press("open"), true); } finally { globalThis.document = before; }
+  assert.equal(pressed, 1);
 });
