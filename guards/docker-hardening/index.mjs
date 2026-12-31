@@ -6,7 +6,8 @@
 // Existing hits are frozen in docs/gel.json as "docker_hardening": {"baseline": {"<file>": <count>}}.
 export const name = "docker-hardening";
 
-export const isDockerfile = (f) => /(^|\/)(Dockerfile(\.[\w.-]+)?|[\w.-]+\.Dockerfile)$/.test(f) && !/(^|\/)(node_modules|vendor)\//.test(f);
+// A Dockerfile under test fixtures or an import corpus is example input: nobody runs its image.
+export const isDockerfile = (f) => /(^|\/)(Dockerfile(\.[\w.-]+)?|[\w.-]+\.Dockerfile)$/.test(f) && !/(^|\/)(node_modules|vendor|fixtures|e2e\/corpus)\//.test(f);
 const INSTALL = /(^|[\s;&|(`'"])(?:bun\s+(?:install|add|i)|npm\s+(?:ci|install|add|i)|pnpm\s+(?:install|add|i)|yarn\s+(?:install|add))(?=\s|$|[;&|)`'"])/;
 const FROZEN = /--frozen-lockfile|--immutable|--locked|\bnpm\s+ci\b/;
 // an install that names a package (or is global) does not install from the lockfile
@@ -58,15 +59,26 @@ export function hitsFor(file, text) {
   if (!isDockerfile(file)) return [];
   const out = [];
   let from = null, user = null;
+  const stages = new Map(); // stage name -> the user it ends with, which a `FROM <stage>` keeps
   for (const { line, text: t } of instructions(text)) {
     const [, op, rest = ""] = /^\s*(\w+)\s(.*)$/s.exec(t) ?? [];
     const kw = op?.toUpperCase();
-    if (kw === "FROM") { from = { line, image: rest }; user = null; }
+    if (kw === "FROM") {
+      const [image, as, stage] = rest.trim().split(/\s+/).filter((w) => !w.startsWith("--"));
+      from = { line, image: rest, stage: as?.toUpperCase() === "AS" ? stage.toLowerCase() : null };
+      user = stages.get(image.toLowerCase()) ?? null;
+    }
     if (kw === "USER") user = rest.trim();
+    if (from?.stage) stages.set(from.stage, user);
     if (kw === "RUN") {
       const cmds = rest.split(/&&|;|\|\|/).filter((c) => !onlyPrints(c));
-      for (const cmd of cmds) if (INSTALL.test(cmd) && !/--ignore-scripts/.test(cmd)) out.push({ file, line, message: `install runs dependency scripts, add --ignore-scripts (S6505): ${cmd.trim().slice(0, 80)}` });
-      for (const cmd of cmds) if (INSTALL.test(cmd) && !FROZEN.test(cmd) && !ADDS.test(cmd)) out.push({ file, line, message: `install without a frozen lockfile, use npm ci or --frozen-lockfile (S8543): ${cmd.trim().slice(0, 80)}` });
+      // `--lockfile-only` installs nothing, and what follows it installs from the lockfile it just wrote
+      const locks = cmds.findIndex((c) => c.includes("--lockfile-only"));
+      // the line says why the scripts have to run
+      const note = rest.indexOf("NOSONAR");
+      const scriptsMeant = note > 0 && rest.slice(0, note).trimEnd().endsWith("#") && rest.slice(note).includes("S6505");
+      for (const cmd of cmds) if (INSTALL.test(cmd) && !scriptsMeant && !/--ignore-scripts|--lockfile-only/.test(cmd)) out.push({ file, line, message: `install runs dependency scripts, add --ignore-scripts (S6505): ${cmd.trim().slice(0, 80)}` });
+      for (const [i, cmd] of cmds.entries()) if (INSTALL.test(cmd) && !FROZEN.test(cmd) && !ADDS.test(cmd) && (locks < 0 || i < locks)) out.push({ file, line, message: `install without a frozen lockfile, use npm ci or --frozen-lockfile (S8543): ${cmd.trim().slice(0, 80)}` });
       // `npx --yes` installs the package on demand and runs its lifecycle scripts, pinned or not (S6505)
       for (const cmd of cmds) if (/(?:^|[\s(])npx\s/.test(cmd) && /\s(?:--yes|-y)(?=\s|$)/.test(cmd) && !/--ignore-scripts/.test(cmd)) out.push({ file, line, message: `\`npx --yes\` installs on demand and runs lifecycle scripts: install the tool with --ignore-scripts first (S6505): ${cmd.trim().slice(0, 80)}` });
       const m = RUNNER.exec(rest);
@@ -78,7 +90,8 @@ export function hitsFor(file, text) {
     }
     if ((kw === "COPY" || kw === "ADD") && !/--from=/.test(rest)) {
       const sources = rest.replace(/--\S+\s+/g, "").trim().split(/\s+/).slice(0, -1);
-      if (sources.some((s) => s === "." || s === "./" || s.includes("*"))) out.push({ file, line, message: `copies the build context with "${sources.join(" ")}": name the files or folders it needs (S6470)` });
+      // `folder/*.ts` names the folder and the kind of file it needs
+      if (sources.some((s) => s === "." || s === "./" || (s.includes("*") && !/\/\*\.\w+$/.test(s)))) out.push({ file, line, message: `copies the build context with "${sources.join(" ")}": name the files or folders it needs (S6470)` });
     }
   }
   // distroless :nonroot and unprivileged images already run as a plain user

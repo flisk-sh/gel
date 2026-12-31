@@ -683,8 +683,8 @@
  },
  {
   "guard": "docker-hardening",
-  "cases": 9,
-  "good": 4,
+  "cases": 14,
+  "good": 9,
   "bad": 5,
   "recall": 1,
   "precision": 1,
