@@ -1,26 +1,22 @@
 {
-  "at": "2026-12-31T02:43:50.470Z",
+  "at": "2026-12-31T03:47:02.680Z",
   "guide": "Red checks and lines that start with \"Workflow\". How to repair it: docs/red-checks.md of flisk-sh/gel",
   "red": [
     {
-      "repo": "flisk-sh/flisk-cli",
+      "repo": "flisk-sh/code",
       "branch": "main",
       "private": false,
       "failing": [
-        "Workflow \"npm_and_yarn in /scripts/ajv-cli for glob\" failed in its newest run, on an older commit, so the checks of the newest one can be green: job Dependabot, step Run Dependabot, https://github.com/flisk-sh/flisk-cli/actions/runs/52883127758. How to repair it: docs/red-checks.md of flisk-sh/gel",
-        "Workflow \"npm_and_yarn in /cli for minimatch\" failed in its newest run, on an older commit, so the checks of the newest one can be green: job Dependabot, step Run Dependabot, https://github.com/flisk-sh/flisk-cli/actions/runs/52650784572. How to repair it: docs/red-checks.md of flisk-sh/gel",
-        "Workflow \"npm_and_yarn in /examples/byo/nitro for node-forge\" failed in its newest run, on an older commit, so the checks of the newest one can be green: job Dependabot, step Run Dependabot, https://github.com/flisk-sh/flisk-cli/actions/runs/52366631630. How to repair it: docs/red-checks.md of flisk-sh/gel",
-        "Workflow \"🔀 PR CI Checks\" failed in its newest run, on an older commit, so the checks of the newest one can be green: https://github.com/flisk-sh/flisk-cli/actions/runs/52322407602. How to repair it: docs/red-checks.md of flisk-sh/gel"
+        "SonarCloud Code Analysis"
       ]
     },
     {
-      "repo": "flisk-sh/partners",
+      "repo": "flisk-sh/platform",
       "branch": "main",
       "private": false,
       "failing": [
-        "fresh",
-        "Live site https://partners.flisk.si/: needs a new sitemap.xml, and GEL cannot place it by rule (the wrangler file at the root serves partners.flisk.si, ads.flisk.si): serve /sitemap.xml with the pages that answer 200 and may be indexed, and name it in robots.txt",
-        "Live site https://partners.flisk.si/ side menu: sticks out of the menu: \"sample\" (folded, twelve projects)"
+        "Workflow \"SDK release\" failed in its newest run, on an older commit, so the checks of the newest one can be green: job pack, step Run bun run sdk check, https://github.com/flisk-sh/platform/actions/runs/52876850967. How to repair it: docs/red-checks.md of flisk-sh/gel",
+        "Workflow \"SDK is fresh\" failed in its newest run, on an older commit, so the checks of the newest one can be green: job fresh, step Run bun run sdk check, https://github.com/flisk-sh/platform/actions/runs/52770213827. How to repair it: docs/red-checks.md of flisk-sh/gel"
       ]
     },
     {
@@ -41,49 +37,6 @@
     }
   ],
   "waiting": [
-    {
-      "repo": "flisk-sh/maps",
-      "branch": "main",
-      "private": false,
-      "failing": [
-        "Workflow \"Places\" failed in its newest run, on an older commit, so the checks of the newest one can be green: job Build places, step Build the next regions, https://github.com/flisk-sh/maps/actions/runs/52706855078. How to repair it: docs/red-checks.md of flisk-sh/gel"
-      ]
-    },
-    {
-      "repo": "flisk-sh/search",
-      "branch": "main",
-      "private": false,
-      "failing": [
-        "Live site https://search.flisk.si/ side menu: sticks out of the menu: \"sample\" (folded, twelve projects)"
-      ]
-    },
-    {
-      "repo": "flisk-sh/browser",
-      "branch": "initial",
-      "private": false,
-      "failing": [
-        "CI passed",
-        "health / Deploy health",
-        "mac"
-      ]
-    },
-    {
-      "repo": "flisk-sh/code",
-      "branch": "main",
-      "private": false,
-      "failing": [
-        "SonarCloud Code Analysis"
-      ]
-    },
-    {
-      "repo": "flisk-sh/platform",
-      "branch": "main",
-      "private": false,
-      "failing": [
-        "Workflow \"SDK release\" failed in its newest run, on an older commit, so the checks of the newest one can be green: job pack, step Run bun run sdk check, https://github.com/flisk-sh/platform/actions/runs/52876850967. How to repair it: docs/red-checks.md of flisk-sh/gel",
-        "Workflow \"SDK is fresh\" failed in its newest run, on an older commit, so the checks of the newest one can be green: job fresh, step Run bun run sdk check, https://github.com/flisk-sh/platform/actions/runs/52770213827. How to repair it: docs/red-checks.md of flisk-sh/gel"
-      ]
-    },
     {
       "repo": "flisk-sh/business",
       "branch": "main",
@@ -186,6 +139,41 @@
       "private": false,
       "failing": [
         "smoke-install (macos-latest) (cancelled)"
+      ]
+    },
+    {
+      "repo": "flisk-sh/partners",
+      "branch": "main",
+      "private": false,
+      "failing": [
+        "Live site https://partners.flisk.si/: needs a new sitemap.xml, and GEL cannot place it by rule (the wrangler file at the root serves partners.flisk.si, ads.flisk.si): serve /sitemap.xml with the pages that answer 200 and may be indexed, and name it in robots.txt",
+        "Live site https://partners.flisk.si/ side menu: sticks out of the menu: \"sample\" (folded, twelve projects)"
+      ]
+    },
+    {
+      "repo": "flisk-sh/maps",
+      "branch": "main",
+      "private": false,
+      "failing": [
+        "Workflow \"Places\" failed in its newest run, on an older commit, so the checks of the newest one can be green: job Build places, step Build the next regions, https://github.com/flisk-sh/maps/actions/runs/52706855078. How to repair it: docs/red-checks.md of flisk-sh/gel"
+      ]
+    },
+    {
+      "repo": "flisk-sh/search",
+      "branch": "main",
+      "private": false,
+      "failing": [
+        "Live site https://search.flisk.si/ side menu: sticks out of the menu: \"sample\" (folded, twelve projects)"
+      ]
+    },
+    {
+      "repo": "flisk-sh/browser",
+      "branch": "initial",
+      "private": false,
+      "failing": [
+        "CI passed",
+        "health / Deploy health",
+        "mac"
       ]
     },
     {
@@ -905,7 +893,6 @@
     "flisk-sh/partners": {
       "since": "2026-12-28T19:33:14.402Z",
       "failing": [
-        "fresh",
         "Live site https://partners.flisk.si/: needs a new sitemap.xml, and GEL cannot place it by rule (the wrangler file at the root serves partners.flisk.si, ads.flisk.si): serve /sitemap.xml with the pages that answer 200 and may be indexed, and name it in robots.txt",
         "Live site https://partners.flisk.si/ side menu: sticks out of the menu: \"sample\" (folded, twelve projects)"
       ]
