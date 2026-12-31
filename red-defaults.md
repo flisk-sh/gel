@@ -1,4 +1,4 @@
-# Red default branches (2026-12-31 07:46 UTC)
+# Red default branches (2026-12-31 08:34 UTC)
 
 69 fixed, 14 still red.
 
@@ -6,12 +6,12 @@
 
 | Repository | Was failing | Red since | Fixed | Pull request |
 |---|---|---|---|---|
+| flisk-sh/maps | Workflow "Places" failed in its newest run, on an older commit, so the checks of the newest one can be green: job Build places, step Build the next regions, https://github.com/flisk-sh/maps/actions/runs/52706855078. How to repair it: docs/red-checks.md of flisk-sh/gel | 2026-12-30 08:43 | 2026-12-31 08:34 | https://github.com/flisk-sh/maps/pull/114 |
 | flisk-sh/sdd | smoke-install (macos-latest) (cancelled) | 2026-12-29 20:24 | 2026-12-31 07:36 | https://github.com/flisk-sh/sdd/pull/14 |
 | flisk-sh/skill-news | deploy / Deploy | 2026-12-29 21:08 | 2026-12-31 07:36 | https://github.com/flisk-sh/skill-news/pull/50 |
 | flisk-sh/business | Live site https://business.flisk.si/ side menu: sticks out of the menu: "sample" (folded, twelve projects) | 2026-12-29 22:39 | 2026-12-31 06:33 | https://github.com/flisk-sh/business/pull/46 |
 | flisk-sh/trends | Live site https://trends.flisk.si/ side menu: sticks out of the menu: "Appearance" (folded, twelve projects) | 2026-12-30 06:38 | 2026-12-31 06:33 | https://github.com/flisk-sh/trends/pull/34 |
 | flisk-sh/flisk-cli | PR bot (cancelled) | 2026-12-29 21:08 | 2026-12-31 05:31 | https://github.com/flisk-sh/flisk-cli/pull/1560 |
-| flisk-sh/awesome-github-repos | scan | 2026-12-30 20:31 | 2026-12-31 02:43 | https://github.com/flisk-sh/awesome-github-repos/pull/220 |
 | flisk-sh/citable | Trace group 2b5f72af7303d1ef: citable /page error, 1 events, first 2026-12-30T14:59Z, last 2026-12-30T14:59Z, commit unknown. The error text is in flisk-sh/.github-private, branch trace-notes, trace-notes.json; do not copy it into a public place. | 2026-12-30 19:45 | 2026-12-30 23:35 | https://github.com/flisk-sh/citable/pull/197 |
 | flisk-sh/secrets | rotate | 2026-12-30 13:34 | 2026-12-30 22:33 | https://github.com/flisk-sh/secrets/pull/179 |
 | flisk-sh/traces | gel / GEL guards | 2026-12-29 22:39 | 2026-12-30 19:45 | https://github.com/flisk-sh/traces/pull/119 |
@@ -87,13 +87,13 @@
 | flisk-sh/pages | publish / Deploy, Workflow "docker in /." failed in its newest run, on an older commit, so the checks of the newest one can be green: job Dependabot, step Run Dependabot, https://github.com/flisk-sh/pages/actions/runs/52682335615. How to repair it: docs/red-checks.md of flisk-sh/gel | 2026-12-30 05:38 |
 | flisk-sh/search | Live site https://search.flisk.si/ side menu: sticks out of the menu: "sample" (folded, twelve projects) | 2026-12-30 06:38 |
 | flisk-sh/gel | Workflow "Ensure deploy workflow" failed in its newest run, on an older commit, so the checks of the newest one can be green: job deploy-workflow, step Open or move one deploy PR per repo, https://github.com/flisk-sh/gel/actions/runs/52790113763. How to repair it: docs/red-checks.md of flisk-sh/gel | 2026-12-30 08:43 |
-| flisk-sh/maps | Workflow "Places" failed in its newest run, on an older commit, so the checks of the newest one can be green: job Build places, step Build the next regions, https://github.com/flisk-sh/maps/actions/runs/52706855078. How to repair it: docs/red-checks.md of flisk-sh/gel | 2026-12-30 08:43 |
 | flisk-sh/platform | Workflow "SDK release" failed in its newest run, on an older commit, so the checks of the newest one can be green: job pack, step Run bun run sdk check, https://github.com/flisk-sh/platform/actions/runs/52876850967. How to repair it: docs/red-checks.md of flisk-sh/gel, Workflow "SDK is fresh" failed in its newest run, on an older commit, so the checks of the newest one can be green: job fresh, step Run bun run sdk check, https://github.com/flisk-sh/platform/actions/runs/52770213827. How to repair it: docs/red-checks.md of flisk-sh/gel | 2026-12-30 14:36 |
 | flisk-sh/create-flisk | Spell check (cancelled), Build and validate package (cancelled), gel / GEL guards (cancelled), Renamed package names (cancelled) | 2026-12-30 22:33 |
 | flisk-sh/chat | Trace group 3d2e68afbb775816: chat / unexpected, 9 events, first 2026-12-29T00:22Z, last 2026-12-30T23:00Z, commit e120dd4. The error text is in flisk-sh/.github-private, branch trace-notes, trace-notes.json; do not copy it into a public place. Looks like a known mistake: value-missing-in-the-page, see docs/trace-groups.md of flisk-sh/gel. Our own code threw it. It came back after https://github.com/flisk-sh/chat/pull/1272: read that one first and look for another cause., Trace group f0b9f9545b4ad05b: chat /api/run unexpected, 2 events, first 2026-12-28T00:11Z, last 2026-12-29T00:12Z, commit e32b2f4. The error text is in flisk-sh/.github-private, branch trace-notes, trace-notes.json; do not copy it into a public place. | 2026-12-30 23:35 |
 | flisk-sh/flisk-inference | SonarCloud Code Analysis | 2026-12-30 23:35 |
 | flisk-sh/usage | Live site https://usage.flisk.si/: sends visitors to https://platform.flisk.si with 302, a temporary redirect: answer 301 or 308 | 2026-12-31 01:39 |
 | flisk-sh/browser | CI passed, health / Deploy health, mac | 2026-12-31 02:43 |
+| flisk-sh/awesome-github-repos | facts (cancelled) | 2026-12-31 08:34 |
 ## Kinds of mistakes
 
 What the merged fixes of the last 90 days say about themselves ([why](https://github.com/flisk-sh/gel/blob/main/docs/adr/0106-a-mistake-seen-twice-goes-on-the-fix-list.md)).
