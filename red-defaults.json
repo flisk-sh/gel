@@ -1,63 +1,7 @@
 {
-  "at": "2026-12-31T12:41:35.688Z",
+  "at": "2026-12-31T13:43:20.679Z",
   "guide": "Red checks and lines that start with \"Workflow\". How to repair it: docs/red-checks.md of flisk-sh/gel",
   "red": [
-    {
-      "repo": "flisk-sh/platform",
-      "branch": "main",
-      "private": false,
-      "failing": [
-        "Workflow \"SDK release\" failed in its newest run, on an older commit, so the checks of the newest one can be green: job pack, step Run bun run sdk check, https://github.com/flisk-sh/platform/actions/runs/52876850967. How to repair it: docs/red-checks.md of flisk-sh/gel",
-        "Workflow \"SDK is fresh\" failed in its newest run, on an older commit, so the checks of the newest one can be green: job fresh, step Run bun run sdk check, https://github.com/flisk-sh/platform/actions/runs/52770213827. How to repair it: docs/red-checks.md of flisk-sh/gel"
-      ]
-    },
-    {
-      "repo": "flisk-sh/usage",
-      "branch": "main",
-      "private": false,
-      "failing": [
-        "Live site https://usage.flisk.si/: sends visitors to https://platform.flisk.si with 302, a temporary redirect: answer 301 or 308"
-      ]
-    },
-    {
-      "repo": "flisk-sh/chat",
-      "branch": "main",
-      "private": false,
-      "failing": [
-        "Trace group d0ab21b6658e636c: chat /api/run error, 1 events, first 2026-12-31T11:16Z, last 2026-12-31T11:16Z, commit acd2c3d. The error text is in flisk-sh/.github-private, branch trace-notes, trace-notes.json; do not copy it into a public place."
-      ]
-    },
-    {
-      "repo": "flisk-sh/skill-news",
-      "branch": "main",
-      "private": false,
-      "failing": [
-        "Live site https://skill-news.flisk.si/: for visitors, it lacks what our best sites have: a way back from a wrong address (https://skill-news.flisk.si/gel-no-such-page shows a bare message: answer 404 with a page that has the shared header and a link to the front page). Each repair brings its test",
-        "Live site https://skills.flisk.si/: for search engines, its front page lacks: a <title> that names Flisk, og:image. Add them to the HTML the server sends. Where one page serves several addresses, give each its own canonical link, never one fixed tag",
-        "Live site https://skills.flisk.si/: for its next stage, it does not say when somebody is finished (\"finished\" in docs/gel.json). Name what a visitor came for as docs/adr/0110 of flisk-sh/gel says: a button or link that is there already, or a page where the thing itself happens. Only when there is none, give the button a data-flisk-event name. A test checks that the name is on the page"
-      ]
-    }
-  ],
-  "waiting": [
-    {
-      "repo": "flisk-sh/create-flisk",
-      "branch": "main",
-      "private": false,
-      "failing": [
-        "Spell check (cancelled)",
-        "Build and validate package (cancelled)",
-        "gel / GEL guards (cancelled)",
-        "Renamed package names (cancelled)"
-      ]
-    },
-    {
-      "repo": "flisk-sh/pages",
-      "branch": "main",
-      "private": false,
-      "failing": [
-        "Workflow \"docker in /.\" failed in its newest run, on an older commit, so the checks of the newest one can be green: job Dependabot, step Run Dependabot, https://github.com/flisk-sh/pages/actions/runs/52682335615. How to repair it: docs/red-checks.md of flisk-sh/gel"
-      ]
-    },
     {
       "repo": "flisk-sh/awesome-claude-skills",
       "branch": "main",
@@ -82,6 +26,17 @@
         "Live site https://search.flisk.si/ side menu: sticks out of the menu: \"sample\" (folded, twelve projects)"
       ]
     },
+    {
+      "repo": "flisk-sh/awesome-claude-agents",
+      "branch": "main",
+      "private": false,
+      "failing": [
+        "Live site https://agents.flisk.si/: for search engines, its front page lacks: a <title> that names Flisk, og:image. Add them to the HTML the server sends. Where one page serves several addresses, give each its own canonical link, never one fixed tag",
+        "Live site https://agents.flisk.si/: for its next stage, it does not say when somebody is finished (\"finished\" in docs/gel.json). Name what a visitor came for as docs/adr/0110 of flisk-sh/gel says: a button or link that is there already, or a page where the thing itself happens. Only when there is none, give the button a data-flisk-event name. A test checks that the name is on the page"
+      ]
+    }
+  ],
+  "waiting": [
     {
       "repo": "flisk-sh/voto",
       "branch": "main",
@@ -109,6 +64,63 @@
       ]
     },
     {
+      "repo": "flisk-sh/platform",
+      "branch": "main",
+      "private": false,
+      "failing": [
+        "Workflow \"SDK release\" failed in its newest run, on an older commit, so the checks of the newest one can be green: job pack, step Run bun run sdk check, https://github.com/flisk-sh/platform/actions/runs/52876850967. How to repair it: docs/red-checks.md of flisk-sh/gel",
+        "Workflow \"SDK is fresh\" failed in its newest run, on an older commit, so the checks of the newest one can be green: job fresh, step Run bun run sdk check, https://github.com/flisk-sh/platform/actions/runs/52770213827. How to repair it: docs/red-checks.md of flisk-sh/gel"
+      ]
+    },
+    {
+      "repo": "flisk-sh/usage",
+      "branch": "main",
+      "private": false,
+      "failing": [
+        "Live site https://usage.flisk.si/: sends visitors to https://platform.flisk.si with 302, a temporary redirect: answer 301 or 308"
+      ]
+    },
+    {
+      "repo": "flisk-sh/create-flisk",
+      "branch": "main",
+      "private": false,
+      "failing": [
+        "Spell check (cancelled)",
+        "Build and validate package (cancelled)",
+        "gel / GEL guards (cancelled)",
+        "Renamed package names (cancelled)"
+      ]
+    },
+    {
+      "repo": "flisk-sh/pages",
+      "branch": "main",
+      "private": false,
+      "failing": [
+        "Workflow \"docker in /.\" failed in its newest run, on an older commit, so the checks of the newest one can be green: job Dependabot, step Run Dependabot, https://github.com/flisk-sh/pages/actions/runs/52682335615. How to repair it: docs/red-checks.md of flisk-sh/gel"
+      ]
+    },
+    {
+      "repo": "flisk-sh/gel",
+      "branch": "main",
+      "private": false,
+      "failing": [
+        "Mistake seen again: unknown-address-without-page, fixed 2 times in 2 repositories (https://github.com/flisk-sh/partners/pull/85, https://github.com/flisk-sh/pin-check/pull/52). Read those fixes. Add a check that finds the code from before each of them and nothing after it, at the level report, or widen the check that should have found it. The pull request is a fix with the lines \"Mistake: unknown-address-without-page\" and \"Keeps: rule <the check>\"",
+        "Mistake seen again: dropped-connection-not-retried, fixed 2 times in 2 repositories (https://github.com/flisk-sh/badges/pull/65, https://github.com/flisk-sh/search/pull/189). Read those fixes. Add a check that finds the code from before each of them and nothing after it, at the level report, or widen the check that should have found it. The pull request is a fix with the lines \"Mistake: dropped-connection-not-retried\" and \"Keeps: rule <the check>\"",
+        "Mistake seen again: one-case-of-two, fixed 2 times in 2 repositories (https://github.com/flisk-sh/grow/pull/312, https://github.com/flisk-sh/chat/pull/1255). Read those fixes. Add a check that finds the code from before each of them and nothing after it, at the level report, or widen the check that should have found it. The pull request is a fix with the lines \"Mistake: one-case-of-two\" and \"Keeps: rule <the check>\"",
+        "Warnings to judge: docker-hardening, 754 open in 18 repositories. Read the code at each of these places and decide whether you would change it because of the warning: flisk-sh/flisk-import e2e/corpus/custom-dockerfile/svc/docker/Dockerfile.prod:1, flisk-sh/vercel-store services/store/storefront-web/Dockerfile:16, flisk-sh/flisk-import e2e/corpus/node-api-build/api/Dockerfile:1, flisk-sh/flisk-restaurant-example services/guest/reservation-api/.autogenerated/Dockerfile.app.autogenerated:56, flisk-sh/flisk-erp-system services/analytics/business-intelligence-api/.autogenerated/Dockerfile.app.autogenerated:70, flisk-sh/flisk-saas-starter services/app/dashboard-app/.autogenerated/Dockerfile.app.autogenerated:54, flisk-sh/flisk-template-launch services/app/web/Dockerfile:13, flisk-sh/flisk-cli tests/e2e/fixtures/byo-no-curl/Dockerfile:2, flisk-sh/flisk-erp-system services/analytics/analytics-portal-api/.autogenerated/Dockerfile.app.autogenerated:96, flisk-sh/flisk-erp-system services/analytics/bi-dashboard-app/.autogenerated/Dockerfile.app.autogenerated:54. Write each into docs/gel-labels.json as {\"guard\": \"docker-hardening\", \"repo\", \"file\", \"line\", \"verdict\": \"real\" or \"false\", \"why\"}. Who wrote the check does not judge it. A wrong one also becomes a good case of the check, and the check is made narrower. With 95% right of 5 or more, add the check to \"new\" in house/flisk/house.json (docs/adr/0111)"
+      ]
+    },
+    {
+      "repo": "flisk-sh/skill-news",
+      "branch": "main",
+      "private": false,
+      "failing": [
+        "Live site https://skill-news.flisk.si/: for visitors, it lacks what our best sites have: a way back from a wrong address (https://skill-news.flisk.si/gel-no-such-page shows a bare message: answer 404 with a page that has the shared header and a link to the front page). Each repair brings its test",
+        "Live site https://skills.flisk.si/: for search engines, its front page lacks: a <title> that names Flisk, og:image. Add them to the HTML the server sends. Where one page serves several addresses, give each its own canonical link, never one fixed tag",
+        "Live site https://skills.flisk.si/: for its next stage, it does not say when somebody is finished (\"finished\" in docs/gel.json). Name what a visitor came for as docs/adr/0110 of flisk-sh/gel says: a button or link that is there already, or a page where the thing itself happens. Only when there is none, give the button a data-flisk-event name. A test checks that the name is on the page"
+      ]
+    },
+    {
       "repo": "flisk-sh/videos",
       "branch": "main",
       "private": false,
@@ -122,44 +134,6 @@
       "private": false,
       "failing": [
         "Live site https://mcps.flisk.si/: for its next stage, it does not say when somebody is finished (\"finished\" in docs/gel.json). Name what a visitor came for as docs/adr/0110 of flisk-sh/gel says: a button or link that is there already, or a page where the thing itself happens. Only when there is none, give the button a data-flisk-event name. A test checks that the name is on the page"
-      ]
-    },
-    {
-      "repo": "flisk-sh/awesome-claude-apps",
-      "branch": "main",
-      "private": false,
-      "failing": [
-        "Live site https://apps.flisk.si/: for search engines, its front page lacks: a <title> that names Flisk, og:image. Add them to the HTML the server sends. Where one page serves several addresses, give each its own canonical link, never one fixed tag",
-        "Live site https://apps.flisk.si/: for its next stage, it does not say when somebody is finished (\"finished\" in docs/gel.json). Name what a visitor came for as docs/adr/0110 of flisk-sh/gel says: a button or link that is there already, or a page where the thing itself happens. Only when there is none, give the button a data-flisk-event name. A test checks that the name is on the page"
-      ]
-    },
-    {
-      "repo": "flisk-sh/awesome-claude-agents",
-      "branch": "main",
-      "private": false,
-      "failing": [
-        "Live site https://agents.flisk.si/: for search engines, its front page lacks: a <title> that names Flisk, og:image. Add them to the HTML the server sends. Where one page serves several addresses, give each its own canonical link, never one fixed tag",
-        "Live site https://agents.flisk.si/: for its next stage, it does not say when somebody is finished (\"finished\" in docs/gel.json). Name what a visitor came for as docs/adr/0110 of flisk-sh/gel says: a button or link that is there already, or a page where the thing itself happens. Only when there is none, give the button a data-flisk-event name. A test checks that the name is on the page"
-      ]
-    },
-    {
-      "repo": "flisk-sh/flisk.si",
-      "branch": "main",
-      "private": false,
-      "failing": [
-        "Live site https://updates.flisk.si/: for visitors, it lacks what our best sites have: a way back from a wrong address (https://updates.flisk.si/gel-no-such-page shows a bare message: answer 404 with a page that has the shared header and a link to the front page). Each repair brings its test",
-        "Live site https://cilytics.flisk.si/: for visitors, its front page has no footer that leads to the privacy page (add the site to bar.foots) in _data/catalog.yml of flisk-sh/flisk.si, see docs/adr/0011 there. Open the page first: a site that draws its own part needs no entry, but the bar may cover it (that is the site's to fix)"
-      ]
-    },
-    {
-      "repo": "flisk-sh/gel",
-      "branch": "main",
-      "private": false,
-      "failing": [
-        "Mistake seen again: unknown-address-without-page, fixed 2 times in 2 repositories (https://github.com/flisk-sh/partners/pull/85, https://github.com/flisk-sh/pin-check/pull/52). Read those fixes. Add a check that finds the code from before each of them and nothing after it, at the level report, or widen the check that should have found it. The pull request is a fix with the lines \"Mistake: unknown-address-without-page\" and \"Keeps: rule <the check>\"",
-        "Mistake seen again: dropped-connection-not-retried, fixed 2 times in 2 repositories (https://github.com/flisk-sh/badges/pull/65, https://github.com/flisk-sh/search/pull/189). Read those fixes. Add a check that finds the code from before each of them and nothing after it, at the level report, or widen the check that should have found it. The pull request is a fix with the lines \"Mistake: dropped-connection-not-retried\" and \"Keeps: rule <the check>\"",
-        "Mistake seen again: one-case-of-two, fixed 2 times in 2 repositories (https://github.com/flisk-sh/grow/pull/312, https://github.com/flisk-sh/chat/pull/1255). Read those fixes. Add a check that finds the code from before each of them and nothing after it, at the level report, or widen the check that should have found it. The pull request is a fix with the lines \"Mistake: one-case-of-two\" and \"Keeps: rule <the check>\"",
-        "Warnings to judge: docker-hardening, 754 open in 18 repositories. Read the code at each of these places and decide whether you would change it because of the warning: flisk-sh/flisk-import e2e/corpus/custom-dockerfile/svc/docker/Dockerfile.prod:1, flisk-sh/vercel-store services/store/storefront-web/Dockerfile:16, flisk-sh/flisk-import e2e/corpus/node-api-build/api/Dockerfile:1, flisk-sh/flisk-restaurant-example services/guest/reservation-api/.autogenerated/Dockerfile.app.autogenerated:56, flisk-sh/flisk-erp-system services/analytics/business-intelligence-api/.autogenerated/Dockerfile.app.autogenerated:70, flisk-sh/flisk-saas-starter services/app/dashboard-app/.autogenerated/Dockerfile.app.autogenerated:54, flisk-sh/flisk-template-launch services/app/web/Dockerfile:13, flisk-sh/flisk-cli tests/e2e/fixtures/byo-no-curl/Dockerfile:2, flisk-sh/flisk-erp-system services/analytics/analytics-portal-api/.autogenerated/Dockerfile.app.autogenerated:96, flisk-sh/flisk-erp-system services/analytics/bi-dashboard-app/.autogenerated/Dockerfile.app.autogenerated:54. Write each into docs/gel-labels.json as {\"guard\": \"docker-hardening\", \"repo\", \"file\", \"line\", \"verdict\": \"real\" or \"false\", \"why\"}. Who wrote the check does not judge it. A wrong one also becomes a good case of the check, and the check is made narrower. With 95% right of 5 or more, add the check to \"new\" in house/flisk/house.json (docs/adr/0111)"
       ]
     }
   ],
@@ -435,7 +409,9 @@
       "since": "2026-12-30T23:35:35.494Z",
       "failing": [
         "Trace group d0ab21b6658e636c: chat /api/run error, 1 events, first 2026-12-31T11:16Z, last 2026-12-31T11:16Z, commit acd2c3d. The error text is in flisk-sh/.github-private, branch trace-notes, trace-notes.json; do not copy it into a public place."
-      ]
+      ],
+      "fixedAt": "2026-12-31T13:43:20.679Z",
+      "pr": "https://github.com/flisk-sh/chat/pull/1288"
     },
     "flisk-sh/md2html": {
       "since": "2026-12-21T01:08:46.531Z",
