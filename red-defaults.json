@@ -1,5 +1,5 @@
 {
-  "at": "2026-12-31T19:39:07.558Z",
+  "at": "2026-12-31T20:39:00.675Z",
   "guide": "Red checks and lines that start with \"Workflow\". How to repair it: docs/red-checks.md of flisk-sh/gel",
   "red": [
     {
@@ -59,14 +59,11 @@
       ]
     },
     {
-      "repo": "flisk-sh/create-flisk",
+      "repo": "flisk-sh/flisk-agent-stack",
       "branch": "main",
       "private": false,
       "failing": [
-        "Spell check (cancelled)",
-        "Build and validate package (cancelled)",
-        "gel / GEL guards (cancelled)",
-        "Renamed package names (cancelled)"
+        "Agent"
       ]
     },
     {
@@ -877,12 +874,20 @@
         "Build and validate package (cancelled)",
         "gel / GEL guards (cancelled)",
         "Renamed package names (cancelled)"
-      ]
+      ],
+      "fixedAt": "2026-12-31T20:39:00.675Z",
+      "pr": "https://github.com/flisk-sh/create-flisk/pull/80"
     },
     "flisk-sh/usage": {
       "since": "2026-12-31T01:39:48.582Z",
       "failing": [
         "Live site https://usage.flisk.si/: sends visitors to https://platform.flisk.si with 302, a temporary redirect: answer 301 or 308"
+      ]
+    },
+    "flisk-sh/flisk-agent-stack": {
+      "since": "2026-12-31T20:39:00.675Z",
+      "failing": [
+        "Agent"
       ]
     }
   }
