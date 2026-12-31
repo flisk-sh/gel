@@ -1,15 +1,23 @@
 {
-  "at": "2026-12-31T01:00:03.288Z",
+  "at": "2026-12-31T06:25:12.312Z",
   "repos": {
     "flisk-sh/chat": [
-      "Trace group 3d2e68afbb775816: chat / unexpected, 9 events, first 2026-12-29T00:22Z, last 2026-12-30T23:00Z, commit e120dd4. The error text is in flisk-sh/.github-private, branch trace-notes, trace-notes.json; do not copy it into a public place. Looks like a known mistake: value-missing-in-the-page, see docs/trace-groups.md of flisk-sh/gel. Our own code threw it. It came back after https://github.com/flisk-sh/chat/pull/1272: read that one first and look for another cause."
+      "Trace group 3d2e68afbb775816: chat / unexpected, 9 events, first 2026-12-29T00:22Z, last 2026-12-30T23:00Z, commit e120dd4. The error text is in flisk-sh/.github-private, branch trace-notes, trace-notes.json; do not copy it into a public place. Looks like a known mistake: value-missing-in-the-page, see docs/trace-groups.md of flisk-sh/gel. Our own code threw it. It came back after https://github.com/flisk-sh/chat/pull/1272: read that one first and look for another cause.",
+      "Trace group f0b9f9545b4ad05b: chat /api/run unexpected, 2 events, first 2026-12-28T00:11Z, last 2026-12-29T00:12Z, commit e32b2f4. The error text is in flisk-sh/.github-private, branch trace-notes, trace-notes.json; do not copy it into a public place."
     ],
-    "flisk-sh/flisk-inference": [
-      "Trace group 0a163c9d58962708: inference /page error, 1 events, first 2026-12-30T23:06Z, last 2026-12-30T23:06Z, commit unknown. The error text is in flisk-sh/.github-private, branch trace-notes, trace-notes.json; do not copy it into a public place. Our own code threw it.",
-      "Trace group 0961cc1267c2a32f: inference /providers/openrouter/v<n>/chat/completions error, 13 events, first 2026-12-31T00:07Z, last 2026-12-31T00:22Z, commit unknown. The error text is in flisk-sh/.github-private, branch trace-notes, trace-notes.json; do not copy it into a public place."
+    "flisk-sh/ranker": [
+      "Trace group 89af6c9f194b0ff7: ranker /api/lookup error, 224 events, first 2026-12-31T00:55Z, last 2026-12-31T00:55Z, commit unknown. The error text is in flisk-sh/.github-private, branch trace-notes, trace-notes.json; do not copy it into a public place. Looks like a known mistake: cpu-used-up, see docs/trace-groups.md of flisk-sh/gel.",
+      "Trace group 63fcb5016ed1de98: ranker /api error, 15 events, first 2026-12-26T16:23Z, last 2026-12-31T00:55Z, commit unknown. The error text is in flisk-sh/.github-private, branch trace-notes, trace-notes.json; do not copy it into a public place."
     ]
   },
   "groups": {
+    "89af6c9f194b0ff7": {
+      "repo": "flisk-sh/ranker",
+      "since": "2026-12-31T06:25:12.312Z",
+      "listedAt": "2026-12-31T06:25:12.312Z",
+      "last": "2026-12-31T00:55:04.256Z",
+      "status": "open"
+    },
     "963028b531385557": {
       "repo": "flisk-sh/search",
       "since": "2026-12-27T22:18:24.494Z",
@@ -30,12 +38,21 @@
       "until": "2026-12-31T13:32:30.000Z",
       "how": "fixed"
     },
+    "63fcb5016ed1de98": {
+      "repo": "flisk-sh/ranker",
+      "since": "2026-12-26T18:52:53.903Z",
+      "listedAt": "2026-12-31T06:25:12.312Z",
+      "last": "2026-12-31T00:55:04.256Z",
+      "status": "open"
+    },
     "0961cc1267c2a32f": {
       "repo": "flisk-sh/flisk-inference",
       "since": "2026-12-31T01:00:03.288Z",
-      "listedAt": "2026-12-31T01:00:03.288Z",
       "last": "2026-12-31T00:22:25.102Z",
-      "status": "open"
+      "status": "looked",
+      "verdict": "unclear",
+      "lookedAt": "2026-12-31T03:24:00Z",
+      "before": 13
     },
     "86194a73237c8b17": {
       "repo": "flisk-sh/bot",
@@ -79,9 +96,11 @@
     "0a163c9d58962708": {
       "repo": "flisk-sh/flisk-inference",
       "since": "2026-12-31T01:00:03.288Z",
-      "listedAt": "2026-12-31T01:00:03.288Z",
       "last": "2026-12-30T23:06:44.546Z",
-      "status": "open"
+      "status": "looked",
+      "verdict": "repaired",
+      "lookedAt": "2026-12-31T03:24:00Z",
+      "before": 1
     },
     "2b5f72af7303d1ef": {
       "repo": "flisk-sh/citable",
@@ -230,12 +249,10 @@
     "f0b9f9545b4ad05b": {
       "repo": "flisk-sh/chat",
       "since": "2026-12-28T01:03:33.469Z",
+      "listedAt": "2026-12-31T06:25:12.312Z",
       "last": "2026-12-29T00:12:53.016Z",
-      "status": "looked",
-      "verdict": "unclear",
-      "lookedAt": "2026-12-28T03:28:56Z",
-      "before": 1,
-      "as": "6c38d96dfec4e38a"
+      "status": "open",
+      "lookedAt": "2026-12-28T03:28:56Z"
     },
     "876ad34940ed1d87": {
       "repo": "flisk-sh/chat",
@@ -315,7 +332,9 @@
       "since": "2026-12-30T00:51:42.899Z",
       "listedAt": "2026-12-30T18:28:00.992Z",
       "last": "2026-12-30T14:59:11.669Z",
-      "status": "open"
+      "status": "done",
+      "doneAt": "2026-12-31T06:25:12.312Z",
+      "how": "stopped after a merge"
     },
     "34ad42ad93db4e40": {
       "repo": "flisk-sh/voto",
@@ -481,15 +500,6 @@
       "since": "2026-12-26T18:52:53.903Z",
       "listedAt": "2026-12-26T18:52:53.903Z",
       "last": "2026-12-26T17:29:12.961Z",
-      "status": "done",
-      "doneAt": "2026-12-27T07:00:40.617Z",
-      "how": "stopped after a merge"
-    },
-    "63fcb5016ed1de98": {
-      "repo": "flisk-sh/ranker",
-      "since": "2026-12-26T18:52:53.903Z",
-      "listedAt": "2026-12-26T18:52:53.903Z",
-      "last": "2026-12-26T16:23:59.497Z",
       "status": "done",
       "doneAt": "2026-12-27T07:00:40.617Z",
       "how": "stopped after a merge"
@@ -977,7 +987,7 @@
     "fixing": 0,
     "waiting": 4,
     "came_back": 1,
-    "looked": 8,
+    "looked": 9,
     "needs_owner": 1,
     "stopped": 69
   }
