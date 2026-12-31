@@ -1,5 +1,5 @@
 {
-  "at": "2026-12-31T17:19:03.570Z",
+  "at": "2026-12-31T18:58:03.855Z",
   "repos": [
     {
       "repo": "flisk-sh/chat",
@@ -683,7 +683,7 @@
     {
       "repo": "flisk-sh/flisk-cli",
       "branch": "main",
-      "open": 69,
+      "open": 65,
       "taken": 0,
       "hunts": [],
       "queue": [
@@ -1343,6 +1343,271 @@
           "priority": 5,
           "author": "odykyi",
           "created": "2026-11-02"
+        }
+      ]
+    },
+    {
+      "repo": "flisk-sh/platform",
+      "branch": "main",
+      "open": 27,
+      "taken": 0,
+      "hunts": [],
+      "queue": [
+        {
+          "number": 80,
+          "title": "Explain a failed deploy: a TypeScript error",
+          "labels": [
+            "enhancement",
+            "good first issue",
+            "help wanted"
+          ],
+          "priority": 5,
+          "author": "odykyi",
+          "created": "2026-12-26"
+        },
+        {
+          "number": 81,
+          "title": "Explain a failed deploy: a package that is not on npm (E404)",
+          "labels": [
+            "enhancement",
+            "good first issue",
+            "help wanted"
+          ],
+          "priority": 5,
+          "author": "odykyi",
+          "created": "2026-12-26"
+        },
+        {
+          "number": 83,
+          "title": "SDK: add check.pins, check.versions and check.mail",
+          "labels": [
+            "enhancement",
+            "good first issue",
+            "help wanted"
+          ],
+          "priority": 5,
+          "author": "odykyi",
+          "created": "2026-12-26"
+        },
+        {
+          "number": 84,
+          "title": "Site check: a page title shows &mdash; or &eacute; instead of the character",
+          "labels": [
+            "bug",
+            "good first issue",
+            "help wanted"
+          ],
+          "priority": 5,
+          "author": "odykyi",
+          "created": "2026-12-26"
+        },
+        {
+          "number": 150,
+          "title": "Explain a failed deploy: no space left on the disk",
+          "labels": [
+            "enhancement",
+            "good first issue",
+            "help wanted",
+            "javascript"
+          ],
+          "priority": 5,
+          "author": "kburym",
+          "created": "2026-12-31"
+        },
+        {
+          "number": 151,
+          "title": "Explain a failed deploy: the port is already in use",
+          "labels": [
+            "enhancement",
+            "good first issue",
+            "help wanted",
+            "javascript"
+          ],
+          "priority": 5,
+          "author": "kburym",
+          "created": "2026-12-31"
+        },
+        {
+          "number": 158,
+          "title": "Tests: no test for a deploy with no reason",
+          "labels": [
+            "enhancement",
+            "good first issue",
+            "help wanted",
+            "javascript"
+          ],
+          "priority": 5,
+          "author": "kburym",
+          "created": "2026-12-31"
+        },
+        {
+          "number": 170,
+          "title": "Explain a failed deploy: OpenSSL error on Node 17 and newer",
+          "labels": [
+            "enhancement",
+            "good first issue",
+            "help wanted",
+            "javascript"
+          ],
+          "priority": 5,
+          "author": "kburym",
+          "created": "2026-12-31"
+        },
+        {
+          "number": 171,
+          "title": "Explain a failed deploy: the package has no build script",
+          "labels": [
+            "enhancement",
+            "good first issue",
+            "help wanted",
+            "javascript"
+          ],
+          "priority": 5,
+          "author": "kburym",
+          "created": "2026-12-31"
+        },
+        {
+          "number": 172,
+          "title": "Explain a failed deploy: package.json is not valid JSON",
+          "labels": [
+            "enhancement",
+            "good first issue",
+            "help wanted",
+            "javascript"
+          ],
+          "priority": 5,
+          "author": "kburym",
+          "created": "2026-12-31"
+        },
+        {
+          "number": 173,
+          "title": "Explain a failed deploy: a download from npm timed out",
+          "labels": [
+            "enhancement",
+            "good first issue",
+            "help wanted",
+            "javascript"
+          ],
+          "priority": 5,
+          "author": "kburym",
+          "created": "2026-12-31"
+        },
+        {
+          "number": 174,
+          "title": "Explain a failed deploy: the connection to npm was reset",
+          "labels": [
+            "enhancement",
+            "good first issue",
+            "help wanted",
+            "javascript"
+          ],
+          "priority": 5,
+          "author": "kburym",
+          "created": "2026-12-31"
+        },
+        {
+          "number": 175,
+          "title": "Explain a failed deploy: the name of the registry cannot be looked up for a moment",
+          "labels": [
+            "enhancement",
+            "good first issue",
+            "help wanted",
+            "javascript"
+          ],
+          "priority": 5,
+          "author": "kburym",
+          "created": "2026-12-31"
+        },
+        {
+          "number": 176,
+          "title": "Explain a failed deploy: a folder was imported as a module",
+          "labels": [
+            "enhancement",
+            "good first issue",
+            "help wanted",
+            "javascript"
+          ],
+          "priority": 5,
+          "author": "kburym",
+          "created": "2026-12-31"
+        },
+        {
+          "number": 177,
+          "title": "Explain a failed deploy: a package does not export that path",
+          "labels": [
+            "enhancement",
+            "good first issue",
+            "help wanted",
+            "javascript"
+          ],
+          "priority": 5,
+          "author": "kburym",
+          "created": "2026-12-31"
+        },
+        {
+          "number": 178,
+          "title": "Explain a failed deploy: the operation is not permitted",
+          "labels": [
+            "enhancement",
+            "good first issue",
+            "help wanted",
+            "javascript"
+          ],
+          "priority": 5,
+          "author": "kburym",
+          "created": "2026-12-31"
+        },
+        {
+          "number": 179,
+          "title": "Explain a failed deploy: the build cannot find the entry page",
+          "labels": [
+            "enhancement",
+            "good first issue",
+            "help wanted",
+            "javascript"
+          ],
+          "priority": 5,
+          "author": "kburym",
+          "created": "2026-12-31"
+        },
+        {
+          "number": 180,
+          "title": "Explain a failed deploy: a file the build reads is missing",
+          "labels": [
+            "enhancement",
+            "good first issue",
+            "help wanted",
+            "javascript"
+          ],
+          "priority": 5,
+          "author": "kburym",
+          "created": "2026-12-31"
+        },
+        {
+          "number": 181,
+          "title": "Explain a failed deploy: a build step stopped with an error",
+          "labels": [
+            "enhancement",
+            "good first issue",
+            "help wanted",
+            "javascript"
+          ],
+          "priority": 5,
+          "author": "kburym",
+          "created": "2026-12-31"
+        },
+        {
+          "number": 182,
+          "title": "Explain a failed deploy: a package is forbidden at the registry",
+          "labels": [
+            "enhancement",
+            "good first issue",
+            "help wanted",
+            "javascript"
+          ],
+          "priority": 5,
+          "author": "kburym",
+          "created": "2026-12-31"
         }
       ]
     },
@@ -2226,102 +2491,6 @@
           "priority": 5,
           "author": "odykyi",
           "created": "2026-11-09"
-        }
-      ]
-    },
-    {
-      "repo": "flisk-sh/platform",
-      "branch": "main",
-      "open": 7,
-      "taken": 0,
-      "hunts": [],
-      "queue": [
-        {
-          "number": 80,
-          "title": "Explain a failed deploy: a TypeScript error",
-          "labels": [
-            "enhancement",
-            "good first issue",
-            "help wanted"
-          ],
-          "priority": 5,
-          "author": "odykyi",
-          "created": "2026-12-26"
-        },
-        {
-          "number": 81,
-          "title": "Explain a failed deploy: a package that is not on npm (E404)",
-          "labels": [
-            "enhancement",
-            "good first issue",
-            "help wanted"
-          ],
-          "priority": 5,
-          "author": "odykyi",
-          "created": "2026-12-26"
-        },
-        {
-          "number": 83,
-          "title": "SDK: add check.pins, check.versions and check.mail",
-          "labels": [
-            "enhancement",
-            "good first issue",
-            "help wanted"
-          ],
-          "priority": 5,
-          "author": "odykyi",
-          "created": "2026-12-26"
-        },
-        {
-          "number": 84,
-          "title": "Site check: a page title shows &mdash; or &eacute; instead of the character",
-          "labels": [
-            "bug",
-            "good first issue",
-            "help wanted"
-          ],
-          "priority": 5,
-          "author": "odykyi",
-          "created": "2026-12-26"
-        },
-        {
-          "number": 150,
-          "title": "Explain a failed deploy: no space left on the disk",
-          "labels": [
-            "enhancement",
-            "good first issue",
-            "help wanted",
-            "javascript"
-          ],
-          "priority": 5,
-          "author": "kburym",
-          "created": "2026-12-31"
-        },
-        {
-          "number": 151,
-          "title": "Explain a failed deploy: the port is already in use",
-          "labels": [
-            "enhancement",
-            "good first issue",
-            "help wanted",
-            "javascript"
-          ],
-          "priority": 5,
-          "author": "kburym",
-          "created": "2026-12-31"
-        },
-        {
-          "number": 158,
-          "title": "Tests: no test for a deploy with no reason",
-          "labels": [
-            "enhancement",
-            "good first issue",
-            "help wanted",
-            "javascript"
-          ],
-          "priority": 5,
-          "author": "kburym",
-          "created": "2026-12-31"
         }
       ]
     },
