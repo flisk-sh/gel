@@ -1,43 +1,7 @@
 {
-  "at": "2026-12-30T23:35:35.494Z",
+  "at": "2026-12-31T00:20:48.744Z",
   "guide": "Red checks and lines that start with \"Workflow\". How to repair it: docs/red-checks.md of flisk-sh/gel",
   "red": [
-    {
-      "repo": "flisk-sh/partners",
-      "branch": "main",
-      "private": false,
-      "failing": [
-        "fresh",
-        "Live site https://partners.flisk.si/: needs a new sitemap.xml, and GEL cannot place it by rule (the wrangler file at the root serves partners.flisk.si, ads.flisk.si): serve /sitemap.xml with the pages that answer 200 and may be indexed, and name it in robots.txt",
-        "Live site https://partners.flisk.si/ side menu: sticks out of the menu: \"sample\" (folded, twelve projects)"
-      ]
-    },
-    {
-      "repo": "flisk-sh/maps",
-      "branch": "main",
-      "private": false,
-      "failing": [
-        "Build places"
-      ]
-    },
-    {
-      "repo": "flisk-sh/chat",
-      "branch": "main",
-      "private": false,
-      "failing": [
-        "Trace group 3d2e68afbb775816: chat / unexpected, 9 events, first 2026-12-29T00:22Z, last 2026-12-30T23:00Z, commit e120dd4. The error text is in flisk-sh/.github-private, branch trace-notes, trace-notes.json; do not copy it into a public place. Looks like a known mistake: value-missing-in-the-page, see docs/trace-groups.md of flisk-sh/gel. Our own code threw it. It came back after https://github.com/flisk-sh/chat/pull/1272: read that one first and look for another cause."
-      ]
-    },
-    {
-      "repo": "flisk-sh/bot",
-      "branch": "main",
-      "private": false,
-      "failing": [
-        "Live site https://bot.flisk.si/: for visitors, it lacks what our best sites have: the cursor in its main box (#msg: a visitor has to click before typing, so give it autofocus while it is empty, hasAutoFocus in Astryx, and only it; data-autofocus=\"off\" on it if the page is not there for that box). Each repair brings its test"
-      ]
-    }
-  ],
-  "waiting": [
     {
       "repo": "flisk-sh/search",
       "branch": "main",
@@ -54,6 +18,24 @@
         "SonarCloud Code Analysis"
       ]
     },
+    {
+      "repo": "flisk-sh/chat",
+      "branch": "main",
+      "private": false,
+      "failing": [
+        "Trace group 3d2e68afbb775816: chat / unexpected, 9 events, first 2026-12-29T00:22Z, last 2026-12-30T23:00Z, commit e120dd4. The error text is in flisk-sh/.github-private, branch trace-notes, trace-notes.json; do not copy it into a public place. Looks like a known mistake: value-missing-in-the-page, see docs/trace-groups.md of flisk-sh/gel. Our own code threw it. It came back after https://github.com/flisk-sh/chat/pull/1272: read that one first and look for another cause."
+      ]
+    },
+    {
+      "repo": "flisk-sh/awesome-mcp-servers",
+      "branch": "main",
+      "private": false,
+      "failing": [
+        "Live site https://mcps.flisk.si/: for its next stage, it does not say when somebody is finished (\"finished\" in docs/gel.json). Name what a visitor came for as docs/adr/0110 of flisk-sh/gel says: a button or link that is there already, or a page where the thing itself happens. Only when there is none, give the button a data-flisk-event name. A test checks that the name is on the page"
+      ]
+    }
+  ],
+  "waiting": [
     {
       "repo": "flisk-sh/platform",
       "branch": "main",
@@ -176,11 +158,21 @@
       ]
     },
     {
-      "repo": "flisk-sh/awesome-mcp-servers",
+      "repo": "flisk-sh/partners",
       "branch": "main",
       "private": false,
       "failing": [
-        "Live site https://mcps.flisk.si/: for its next stage, it does not say when somebody is finished (\"finished\" in docs/gel.json). Name what a visitor came for as docs/adr/0110 of flisk-sh/gel says: a button or link that is there already, or a page where the thing itself happens. Only when there is none, give the button a data-flisk-event name. A test checks that the name is on the page"
+        "fresh",
+        "Live site https://partners.flisk.si/: needs a new sitemap.xml, and GEL cannot place it by rule (the wrangler file at the root serves partners.flisk.si, ads.flisk.si): serve /sitemap.xml with the pages that answer 200 and may be indexed, and name it in robots.txt",
+        "Live site https://partners.flisk.si/ side menu: sticks out of the menu: \"sample\" (folded, twelve projects)"
+      ]
+    },
+    {
+      "repo": "flisk-sh/maps",
+      "branch": "main",
+      "private": false,
+      "failing": [
+        "Build places"
       ]
     },
     {
@@ -207,6 +199,14 @@
       "private": false,
       "failing": [
         "Live site https://cmd.flisk.si/: for visitors, it lacks what our best sites have: the cursor in its main box (#q: a visitor has to click before typing, so give it autofocus while it is empty, hasAutoFocus in Astryx, and only it; data-autofocus=\"off\" on it if the page is not there for that box). Each repair brings its test"
+      ]
+    },
+    {
+      "repo": "flisk-sh/bot",
+      "branch": "main",
+      "private": false,
+      "failing": [
+        "Live site https://bot.flisk.si/: for visitors, it lacks what our best sites have: the cursor in its main box (#msg: a visitor has to click before typing, so give it autofocus while it is empty, hasAutoFocus in Astryx, and only it; data-autofocus=\"off\" on it if the page is not there for that box). Each repair brings its test"
       ]
     }
   ],
