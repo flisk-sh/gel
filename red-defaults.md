@@ -1,13 +1,12 @@
-# Red default branches (2026-12-31 00:20 UTC)
+# Red default branches (2026-12-31 01:39 UTC)
 
-65 fixed, 18 still red.
+64 fixed, 19 still red.
 
 ## Fixed
 
 | Repository | Was failing | Red since | Fixed | Pull request |
 |---|---|---|---|---|
 | flisk-sh/citable | Trace group 2b5f72af7303d1ef: citable /page error, 1 events, first 2026-12-30T14:59Z, last 2026-12-30T14:59Z, commit unknown. The error text is in flisk-sh/.github-private, branch trace-notes, trace-notes.json; do not copy it into a public place. | 2026-12-30 19:45 | 2026-12-30 23:35 | https://github.com/flisk-sh/citable/pull/197 |
-| flisk-sh/usage | deploy / Deploy | 2026-12-30 22:33 | 2026-12-30 23:35 | https://github.com/flisk-sh/usage/pull/2 |
 | flisk-sh/secrets | rotate | 2026-12-30 13:34 | 2026-12-30 22:33 | https://github.com/flisk-sh/secrets/pull/179 |
 | flisk-sh/traces | gel / GEL guards | 2026-12-29 22:39 | 2026-12-30 19:45 | https://github.com/flisk-sh/traces/pull/119 |
 | flisk-sh/translate | Trace group 1c7e8f7b7047adcb: translate /api/translate error, 282 events, first 2026-12-29T11:35Z, last 2026-12-30T12:15Z, commit unknown. The error text is in flisk-sh/.github-private, branch trace-notes, trace-notes.json; do not copy it into a public place. | 2026-12-29 17:33 | 2026-12-30 19:45 | https://github.com/flisk-sh/translate/pull/70 |
@@ -80,7 +79,7 @@
 | flisk-sh/code | SonarCloud Code Analysis | 2026-12-28 14:24 |
 | flisk-sh/partners | fresh, Live site https://partners.flisk.si/: needs a new sitemap.xml, and GEL cannot place it by rule (the wrangler file at the root serves partners.flisk.si, ads.flisk.si): serve /sitemap.xml with the pages that answer 200 and may be indexed, and name it in robots.txt, Live site https://partners.flisk.si/ side menu: sticks out of the menu: "sample" (folded, twelve projects) | 2026-12-28 19:33 |
 | flisk-sh/sdd | smoke-install (macos-latest) (cancelled) | 2026-12-29 20:24 |
-| flisk-sh/flisk-cli | PR bot (cancelled), Workflow "npm_and_yarn in /cli for minimatch" failed in its newest run, on an older commit, so the checks of the newest one can be green: job Dependabot, step Run Dependabot, https://github.com/flisk-sh/flisk-cli/actions/runs/52650784572. How to repair it: docs/red-checks.md of flisk-sh/gel, Workflow "npm_and_yarn in /examples/byo/nitro for node-forge" failed in its newest run, on an older commit, so the checks of the newest one can be green: job Dependabot, step Run Dependabot, https://github.com/flisk-sh/flisk-cli/actions/runs/52366631630. How to repair it: docs/red-checks.md of flisk-sh/gel, Workflow "🔀 PR CI Checks" failed in its newest run, on an older commit, so the checks of the newest one can be green: https://github.com/flisk-sh/flisk-cli/actions/runs/52322407602. How to repair it: docs/red-checks.md of flisk-sh/gel | 2026-12-29 21:08 |
+| flisk-sh/flisk-cli | Workflow "npm_and_yarn in /scripts/ajv-cli for glob" failed in its newest run, on an older commit, so the checks of the newest one can be green: job Dependabot, step Run Dependabot, https://github.com/flisk-sh/flisk-cli/actions/runs/52879469341. How to repair it: docs/red-checks.md of flisk-sh/gel, Workflow "npm_and_yarn in /cli for minimatch" failed in its newest run, on an older commit, so the checks of the newest one can be green: job Dependabot, step Run Dependabot, https://github.com/flisk-sh/flisk-cli/actions/runs/52650784572. How to repair it: docs/red-checks.md of flisk-sh/gel, Workflow "npm_and_yarn in /examples/byo/nitro for node-forge" failed in its newest run, on an older commit, so the checks of the newest one can be green: job Dependabot, step Run Dependabot, https://github.com/flisk-sh/flisk-cli/actions/runs/52366631630. How to repair it: docs/red-checks.md of flisk-sh/gel, Workflow "🔀 PR CI Checks" failed in its newest run, on an older commit, so the checks of the newest one can be green: https://github.com/flisk-sh/flisk-cli/actions/runs/52322407602. How to repair it: docs/red-checks.md of flisk-sh/gel | 2026-12-29 21:08 |
 | flisk-sh/skill-news | deploy / Deploy | 2026-12-29 21:08 |
 | flisk-sh/business | Live site https://business.flisk.si/ side menu: sticks out of the menu: "sample" (folded, twelve projects) | 2026-12-29 22:39 |
 | flisk-sh/awesome-claude-skills | Live site https://tools.flisk.si/: /sitemap.xml lists addresses that are not https://tools.flisk.si/: 405 (https://skills.flisk.si/, https://skills.flisk.si/listing/alirezarezvani-a11y-audit, ...). Each site lists only its own pages | 2026-12-30 01:30 |
@@ -89,11 +88,12 @@
 | flisk-sh/trends | Live site https://trends.flisk.si/ side menu: sticks out of the menu: "Appearance" (folded, twelve projects) | 2026-12-30 06:38 |
 | flisk-sh/gel | Workflow "Ensure deploy workflow" failed in its newest run, on an older commit, so the checks of the newest one can be green: job deploy-workflow, step Open or move one deploy PR per repo, https://github.com/flisk-sh/gel/actions/runs/52790113763. How to repair it: docs/red-checks.md of flisk-sh/gel | 2026-12-30 08:43 |
 | flisk-sh/maps | Build places | 2026-12-30 08:43 |
-| flisk-sh/platform | Workflow "SDK is fresh" failed in its newest run, on an older commit, so the checks of the newest one can be green: job fresh, step Run bun run sdk check, https://github.com/flisk-sh/platform/actions/runs/52770213827. How to repair it: docs/red-checks.md of flisk-sh/gel | 2026-12-30 14:36 |
-| flisk-sh/awesome-github-repos | facts (cancelled) | 2026-12-30 20:31 |
+| flisk-sh/platform | release-gate / Release gate, pack, Workflow "SDK is fresh" failed in its newest run, on an older commit, so the checks of the newest one can be green: job fresh, step Run bun run sdk check, https://github.com/flisk-sh/platform/actions/runs/52770213827. How to repair it: docs/red-checks.md of flisk-sh/gel | 2026-12-30 14:36 |
+| flisk-sh/awesome-github-repos | scan | 2026-12-30 20:31 |
 | flisk-sh/create-flisk | Spell check (cancelled), Build and validate package (cancelled), gel / GEL guards (cancelled), Renamed package names (cancelled) | 2026-12-30 22:33 |
 | flisk-sh/chat | Trace group 3d2e68afbb775816: chat / unexpected, 9 events, first 2026-12-29T00:22Z, last 2026-12-30T23:00Z, commit e120dd4. The error text is in flisk-sh/.github-private, branch trace-notes, trace-notes.json; do not copy it into a public place. Looks like a known mistake: value-missing-in-the-page, see docs/trace-groups.md of flisk-sh/gel. Our own code threw it. It came back after https://github.com/flisk-sh/chat/pull/1272: read that one first and look for another cause. | 2026-12-30 23:35 |
-| flisk-sh/flisk-inference | SonarCloud Code Analysis | 2026-12-30 23:35 |
+| flisk-sh/flisk-inference | SonarCloud Code Analysis, Trace group 0a163c9d58962708: inference /page error, 1 events, first 2026-12-30T23:06Z, last 2026-12-30T23:06Z, commit unknown. The error text is in flisk-sh/.github-private, branch trace-notes, trace-notes.json; do not copy it into a public place. Our own code threw it., Trace group 0961cc1267c2a32f: inference /providers/openrouter/v<n>/chat/completions error, 13 events, first 2026-12-31T00:07Z, last 2026-12-31T00:22Z, commit unknown. The error text is in flisk-sh/.github-private, branch trace-notes, trace-notes.json; do not copy it into a public place. | 2026-12-30 23:35 |
+| flisk-sh/usage | Live site https://usage.flisk.si/: sends visitors to https://platform.flisk.si with 302, a temporary redirect: answer 301 or 308 | 2026-12-31 01:39 |
 ## Kinds of mistakes
 
 What the merged fixes of the last 90 days say about themselves ([why](https://github.com/flisk-sh/gel/blob/main/docs/adr/0106-a-mistake-seen-twice-goes-on-the-fix-list.md)).
