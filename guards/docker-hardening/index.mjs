@@ -75,7 +75,8 @@ export function hitsFor(file, text) {
       // `--lockfile-only` installs nothing, and what follows it installs from the lockfile it just wrote
       const locks = cmds.findIndex((c) => c.includes("--lockfile-only"));
       // the line says why the scripts have to run
-      const scriptsMeant = /#\s*NOSONAR\b[^\n]*\bS6505\b/.test(rest);
+      const note = rest.indexOf("NOSONAR");
+      const scriptsMeant = note > 0 && rest.slice(0, note).trimEnd().endsWith("#") && rest.slice(note).includes("S6505");
       for (const cmd of cmds) if (INSTALL.test(cmd) && !scriptsMeant && !/--ignore-scripts|--lockfile-only/.test(cmd)) out.push({ file, line, message: `install runs dependency scripts, add --ignore-scripts (S6505): ${cmd.trim().slice(0, 80)}` });
       for (const [i, cmd] of cmds.entries()) if (INSTALL.test(cmd) && !FROZEN.test(cmd) && !ADDS.test(cmd) && (locks < 0 || i < locks)) out.push({ file, line, message: `install without a frozen lockfile, use npm ci or --frozen-lockfile (S8543): ${cmd.trim().slice(0, 80)}` });
       // `npx --yes` installs the package on demand and runs its lifecycle scripts, pinned or not (S6505)
