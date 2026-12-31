@@ -1,11 +1,12 @@
-# Red default branches (2026-12-31 15:33 UTC)
+# Red default branches (2026-12-31 15:58 UTC)
 
-73 fixed, 10 still red.
+74 fixed, 9 still red.
 
 ## Fixed
 
 | Repository | Was failing | Red since | Fixed | Pull request |
 |---|---|---|---|---|
+| flisk-sh/pages | Workflow "docker in /." failed in its newest run, on an older commit, so the checks of the newest one can be green: job Dependabot, step Run Dependabot, https://github.com/flisk-sh/pages/actions/runs/52682335615. How to repair it: docs/red-checks.md of flisk-sh/gel | 2026-12-30 05:38 | 2026-12-31 15:58 | https://github.com/flisk-sh/pages/pull/448 |
 | flisk-sh/gel | Workflow "Ensure deploy workflow" failed in its newest run, on an older commit, so the checks of the newest one can be green: job deploy-workflow, step Open or move one deploy PR per repo, https://github.com/flisk-sh/gel/actions/runs/52790113763. How to repair it: docs/red-checks.md of flisk-sh/gel | 2026-12-30 08:43 | 2026-12-31 15:33 | https://github.com/flisk-sh/gel/pull/902 |
 | flisk-sh/flisk-cli | PR bot (cancelled) | 2026-12-31 14:44 | 2026-12-31 15:33 | https://github.com/flisk-sh/flisk-cli/pull/1560 |
 | flisk-sh/chat | Trace group d0ab21b6658e636c: chat /api/run error, 1 events, first 2026-12-31T11:16Z, last 2026-12-31T11:16Z, commit acd2c3d. The error text is in flisk-sh/.github-private, branch trace-notes, trace-notes.json; do not copy it into a public place. | 2026-12-30 23:35 | 2026-12-31 13:43 | https://github.com/flisk-sh/chat/pull/1288 |
@@ -87,7 +88,6 @@
 | flisk-sh/code | SonarCloud Code Analysis | 2026-12-28 14:24 |
 | flisk-sh/partners | Live site https://ads.flisk.si/: /sitemap.xml lists addresses that are not https://ads.flisk.si/: 6 (https://partners.flisk.si/, https://partners.flisk.si/new, ...). Each site lists only its own pages | 2026-12-28 19:33 |
 | flisk-sh/awesome-claude-skills | Live site https://tools.flisk.si/: /sitemap.xml lists addresses that are not https://tools.flisk.si/: 405 (https://skills.flisk.si/, https://skills.flisk.si/listing/alirezarezvani-a11y-audit, ...). Each site lists only its own pages | 2026-12-30 01:30 |
-| flisk-sh/pages | Workflow "docker in /." failed in its newest run, on an older commit, so the checks of the newest one can be green: job Dependabot, step Run Dependabot, https://github.com/flisk-sh/pages/actions/runs/52682335615. How to repair it: docs/red-checks.md of flisk-sh/gel | 2026-12-30 05:38 |
 | flisk-sh/search | Live site https://search.flisk.si/ side menu: sticks out of the menu: "sample" (folded, twelve projects) | 2026-12-30 06:38 |
 | flisk-sh/platform | fresh, Workflow "SDK release" failed in its newest run, on an older commit, so the checks of the newest one can be green: job pack, step Run bun run sdk check, https://github.com/flisk-sh/platform/actions/runs/52876850967. How to repair it: docs/red-checks.md of flisk-sh/gel | 2026-12-30 14:36 |
 | flisk-sh/create-flisk | Spell check (cancelled), Build and validate package (cancelled), gel / GEL guards (cancelled), Renamed package names (cancelled) | 2026-12-30 22:33 |
