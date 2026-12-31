@@ -1,5 +1,5 @@
 {
-  "at": "2026-12-31T21:46:51.281Z",
+  "at": "2026-12-31T22:41:10.092Z",
   "guide": "Red checks and lines that start with \"Workflow\". How to repair it: docs/red-checks.md of flisk-sh/gel",
   "red": [
     {
@@ -353,7 +353,9 @@
       "since": "2026-12-28T14:24:17.374Z",
       "failing": [
         "SonarCloud Code Analysis"
-      ]
+      ],
+      "fixedAt": "2026-12-31T22:41:10.092Z",
+      "pr": "https://github.com/flisk-sh/code/pull/778"
     },
     "flisk-sh/fleet": {
       "since": "2026-12-29T14:02:42.944Z",
