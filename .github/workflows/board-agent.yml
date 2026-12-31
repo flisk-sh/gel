@@ -1,7 +1,7 @@
 # Board agent: the board's "assign" button dispatches this workflow. An agent implements the issue on a new
 # branch, GEL runs on its diff, and a pull request is opened (as a draft when a gate guard fails).
-# Two engines. "inference" (default) runs board/inference-agent.mjs with the org secret FLISK_INFERENCE_KEY: a small model, simple
-# edits only. "claude" runs claude-code-action and needs the repo secret ANTHROPIC_API_KEY. Both need the setting "Allow GitHub Actions to create and approve pull requests".
+# The engine is board/inference-agent.mjs with the org secret FLISK_INFERENCE_KEY: a small model, simple edits only
+# (docs/adr/0138: every model call goes through Flisk Inference). It needs the setting "Allow GitHub Actions to create and approve pull requests".
 # Issue text reaches the job only through env and action inputs, never through ${{ }} inside a run script.
 name: Board agent
 
@@ -24,14 +24,6 @@ on:
         description: Id the board uses to find this run
         required: true
         type: string
-      engine:
-        description: inference (Flisk inference key, small edits) or claude (Anthropic key)
-        required: false
-        default: inference
-        type: choice
-        options:
-          - inference
-          - claude
 
 run-name: board ${{ inputs.issue_id }} ${{ inputs.request_id }}
 
@@ -71,30 +63,9 @@ jobs:
           echo "BASE_SHA=$(git rev-parse HEAD)" >> "$GITHUB_ENV"
           git switch -c "$BRANCH"
       - name: Run the inference agent
-        if: inputs.engine != 'claude'
         env:
           FLISK_INFERENCE_KEY: ${{ secrets.FLISK_INFERENCE_KEY }}
         run: node board/inference-agent.mjs
-      - name: Run the agent
-        if: inputs.engine == 'claude'
-        uses: anthropics/claude-code-action@bbf0250c9672175517039bce8e01e0ec1dfc7b23 # v1.0.298
-        with:
-          anthropic_api_key: ${{ secrets.ANTHROPIC_API_KEY }}
-          github_token: ${{ github.token }}
-          prompt: |
-            You are working in a git checkout of this repository, on branch ${{ env.BRANCH }}. Implement this issue.
-
-            Issue ${{ inputs.issue_id }}: ${{ inputs.title }}
-
-            ${{ inputs.body }}
-
-            Rules:
-            - Make the smallest change that resolves the issue. Do not touch .github/, docs/gel.json or package.json scripts.
-            - Commit your work with git on this branch. Do not push. Do not create other branches.
-            - When finished, print a one-paragraph summary of what you changed.
-          claude_args: >-
-            --max-turns 20
-            --allowedTools "Read,Edit,Write,Glob,Grep,Bash(git status:*),Bash(git diff:*),Bash(git add:*),Bash(git commit:*),Bash(git log:*),Bash(ls:*),Bash(cat:*),Bash(node bin/gel.mjs:*)"
       - name: Commit leftovers and run GEL on the diff
         run: |
           if [ -n "$(git status --porcelain)" ]; then
