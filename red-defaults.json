@@ -1,24 +1,26 @@
 {
-  "at": "2026-12-31T01:39:48.582Z",
+  "at": "2026-12-31T02:43:50.470Z",
   "guide": "Red checks and lines that start with \"Workflow\". How to repair it: docs/red-checks.md of flisk-sh/gel",
   "red": [
-    {
-      "repo": "flisk-sh/sdd",
-      "branch": "main",
-      "private": false,
-      "failing": [
-        "smoke-install (macos-latest) (cancelled)"
-      ]
-    },
     {
       "repo": "flisk-sh/flisk-cli",
       "branch": "main",
       "private": false,
       "failing": [
-        "Workflow \"npm_and_yarn in /scripts/ajv-cli for glob\" failed in its newest run, on an older commit, so the checks of the newest one can be green: job Dependabot, step Run Dependabot, https://github.com/flisk-sh/flisk-cli/actions/runs/52879469341. How to repair it: docs/red-checks.md of flisk-sh/gel",
+        "Workflow \"npm_and_yarn in /scripts/ajv-cli for glob\" failed in its newest run, on an older commit, so the checks of the newest one can be green: job Dependabot, step Run Dependabot, https://github.com/flisk-sh/flisk-cli/actions/runs/52883127758. How to repair it: docs/red-checks.md of flisk-sh/gel",
         "Workflow \"npm_and_yarn in /cli for minimatch\" failed in its newest run, on an older commit, so the checks of the newest one can be green: job Dependabot, step Run Dependabot, https://github.com/flisk-sh/flisk-cli/actions/runs/52650784572. How to repair it: docs/red-checks.md of flisk-sh/gel",
         "Workflow \"npm_and_yarn in /examples/byo/nitro for node-forge\" failed in its newest run, on an older commit, so the checks of the newest one can be green: job Dependabot, step Run Dependabot, https://github.com/flisk-sh/flisk-cli/actions/runs/52366631630. How to repair it: docs/red-checks.md of flisk-sh/gel",
         "Workflow \"🔀 PR CI Checks\" failed in its newest run, on an older commit, so the checks of the newest one can be green: https://github.com/flisk-sh/flisk-cli/actions/runs/52322407602. How to repair it: docs/red-checks.md of flisk-sh/gel"
+      ]
+    },
+    {
+      "repo": "flisk-sh/partners",
+      "branch": "main",
+      "private": false,
+      "failing": [
+        "fresh",
+        "Live site https://partners.flisk.si/: needs a new sitemap.xml, and GEL cannot place it by rule (the wrangler file at the root serves partners.flisk.si, ads.flisk.si): serve /sitemap.xml with the pages that answer 200 and may be indexed, and name it in robots.txt",
+        "Live site https://partners.flisk.si/ side menu: sticks out of the menu: \"sample\" (folded, twelve projects)"
       ]
     },
     {
@@ -40,21 +42,11 @@
   ],
   "waiting": [
     {
-      "repo": "flisk-sh/partners",
-      "branch": "main",
-      "private": false,
-      "failing": [
-        "fresh",
-        "Live site https://partners.flisk.si/: needs a new sitemap.xml, and GEL cannot place it by rule (the wrangler file at the root serves partners.flisk.si, ads.flisk.si): serve /sitemap.xml with the pages that answer 200 and may be indexed, and name it in robots.txt",
-        "Live site https://partners.flisk.si/ side menu: sticks out of the menu: \"sample\" (folded, twelve projects)"
-      ]
-    },
-    {
       "repo": "flisk-sh/maps",
       "branch": "main",
       "private": false,
       "failing": [
-        "Build places"
+        "Workflow \"Places\" failed in its newest run, on an older commit, so the checks of the newest one can be green: job Build places, step Build the next regions, https://github.com/flisk-sh/maps/actions/runs/52706855078. How to repair it: docs/red-checks.md of flisk-sh/gel"
       ]
     },
     {
@@ -63,6 +55,16 @@
       "private": false,
       "failing": [
         "Live site https://search.flisk.si/ side menu: sticks out of the menu: \"sample\" (folded, twelve projects)"
+      ]
+    },
+    {
+      "repo": "flisk-sh/browser",
+      "branch": "initial",
+      "private": false,
+      "failing": [
+        "CI passed",
+        "health / Deploy health",
+        "mac"
       ]
     },
     {
@@ -78,8 +80,7 @@
       "branch": "main",
       "private": false,
       "failing": [
-        "release-gate / Release gate",
-        "pack",
+        "Workflow \"SDK release\" failed in its newest run, on an older commit, so the checks of the newest one can be green: job pack, step Run bun run sdk check, https://github.com/flisk-sh/platform/actions/runs/52876850967. How to repair it: docs/red-checks.md of flisk-sh/gel",
         "Workflow \"SDK is fresh\" failed in its newest run, on an older commit, so the checks of the newest one can be green: job fresh, step Run bun run sdk check, https://github.com/flisk-sh/platform/actions/runs/52770213827. How to repair it: docs/red-checks.md of flisk-sh/gel"
       ]
     },
@@ -156,14 +157,6 @@
       ]
     },
     {
-      "repo": "flisk-sh/awesome-github-repos",
-      "branch": "main",
-      "private": false,
-      "failing": [
-        "scan"
-      ]
-    },
-    {
       "repo": "flisk-sh/gel",
       "branch": "main",
       "private": false,
@@ -185,6 +178,14 @@
         "Live site https://skill-news.flisk.si/: for visitors, it lacks what our best sites have: a way back from a wrong address (https://skill-news.flisk.si/gel-no-such-page shows a bare message: answer 404 with a page that has the shared header and a link to the front page). Each repair brings its test",
         "Live site https://skills.flisk.si/: for search engines, its front page lacks: a <title> that names Flisk, og:image. Add them to the HTML the server sends. Where one page serves several addresses, give each its own canonical link, never one fixed tag",
         "Live site https://skills.flisk.si/: for its next stage, it does not say when somebody is finished (\"finished\" in docs/gel.json). Name what a visitor came for as docs/adr/0110 of flisk-sh/gel says: a button or link that is there already, or a page where the thing itself happens. Only when there is none, give the button a data-flisk-event name. A test checks that the name is on the page"
+      ]
+    },
+    {
+      "repo": "flisk-sh/sdd",
+      "branch": "main",
+      "private": false,
+      "failing": [
+        "smoke-install (macos-latest) (cancelled)"
       ]
     },
     {
@@ -532,7 +533,7 @@
     "flisk-sh/flisk-cli": {
       "since": "2026-12-29T21:08:40.470Z",
       "failing": [
-        "Workflow \"npm_and_yarn in /scripts/ajv-cli for glob\" failed in its newest run, on an older commit, so the checks of the newest one can be green: job Dependabot, step Run Dependabot, https://github.com/flisk-sh/flisk-cli/actions/runs/52879469341. How to repair it: docs/red-checks.md of flisk-sh/gel",
+        "Workflow \"npm_and_yarn in /scripts/ajv-cli for glob\" failed in its newest run, on an older commit, so the checks of the newest one can be green: job Dependabot, step Run Dependabot, https://github.com/flisk-sh/flisk-cli/actions/runs/52883127758. How to repair it: docs/red-checks.md of flisk-sh/gel",
         "Workflow \"npm_and_yarn in /cli for minimatch\" failed in its newest run, on an older commit, so the checks of the newest one can be green: job Dependabot, step Run Dependabot, https://github.com/flisk-sh/flisk-cli/actions/runs/52650784572. How to repair it: docs/red-checks.md of flisk-sh/gel",
         "Workflow \"npm_and_yarn in /examples/byo/nitro for node-forge\" failed in its newest run, on an older commit, so the checks of the newest one can be green: job Dependabot, step Run Dependabot, https://github.com/flisk-sh/flisk-cli/actions/runs/52366631630. How to repair it: docs/red-checks.md of flisk-sh/gel",
         "Workflow \"🔀 PR CI Checks\" failed in its newest run, on an older commit, so the checks of the newest one can be green: https://github.com/flisk-sh/flisk-cli/actions/runs/52322407602. How to repair it: docs/red-checks.md of flisk-sh/gel"
@@ -589,7 +590,7 @@
     "flisk-sh/maps": {
       "since": "2026-12-30T08:43:00.397Z",
       "failing": [
-        "Build places"
+        "Workflow \"Places\" failed in its newest run, on an older commit, so the checks of the newest one can be green: job Build places, step Build the next regions, https://github.com/flisk-sh/maps/actions/runs/52706855078. How to repair it: docs/red-checks.md of flisk-sh/gel"
       ]
     },
     "flisk-sh/console": {
@@ -654,12 +655,12 @@
       "pr": "https://github.com/flisk-sh/control/pull/32"
     },
     "flisk-sh/browser": {
-      "since": "2026-12-24T22:16:16.593Z",
+      "since": "2026-12-31T02:43:50.470Z",
       "failing": [
-        "mac (cancelled)"
-      ],
-      "fixedAt": "2026-12-25T09:34:49.838Z",
-      "pr": "https://github.com/flisk-sh/browser/pull/305"
+        "CI passed",
+        "health / Deploy health",
+        "mac"
+      ]
     },
     "flisk-sh/grow": {
       "since": "2026-12-30T06:38:11.317Z",
@@ -781,8 +782,7 @@
     "flisk-sh/platform": {
       "since": "2026-12-30T14:36:37.490Z",
       "failing": [
-        "release-gate / Release gate",
-        "pack",
+        "Workflow \"SDK release\" failed in its newest run, on an older commit, so the checks of the newest one can be green: job pack, step Run bun run sdk check, https://github.com/flisk-sh/platform/actions/runs/52876850967. How to repair it: docs/red-checks.md of flisk-sh/gel",
         "Workflow \"SDK is fresh\" failed in its newest run, on an older commit, so the checks of the newest one can be green: job fresh, step Run bun run sdk check, https://github.com/flisk-sh/platform/actions/runs/52770213827. How to repair it: docs/red-checks.md of flisk-sh/gel"
       ]
     },
@@ -952,7 +952,9 @@
       "since": "2026-12-30T20:31:45.522Z",
       "failing": [
         "scan"
-      ]
+      ],
+      "fixedAt": "2026-12-31T02:43:50.470Z",
+      "pr": "https://github.com/flisk-sh/awesome-github-repos/pull/220"
     },
     "flisk-sh/create-flisk": {
       "since": "2026-12-30T22:33:45.606Z",
