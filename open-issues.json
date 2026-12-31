@@ -1,5 +1,5 @@
 {
-  "at": "2026-12-31T10:00:00.543Z",
+  "at": "2026-12-31T13:04:33.799Z",
   "repos": [
     {
       "repo": "flisk-sh/chat",
@@ -399,291 +399,9 @@
       ]
     },
     {
-      "repo": "flisk-sh/code",
-      "branch": "main",
-      "open": 70,
-      "taken": 0,
-      "hunts": [],
-      "queue": [
-        {
-          "number": 711,
-          "title": "Decide where the code of the plugin store lives",
-          "labels": [
-            "needs-decision",
-            "priority: P2",
-            "area: adr",
-            "area: budget",
-            "difficulty: medium",
-            "governance"
-          ],
-          "priority": 2,
-          "author": "odykyi",
-          "created": "2026-12-28"
-        },
-        {
-          "number": 712,
-          "title": "Show replies while the model is writing them",
-          "labels": [
-            "enhancement",
-            "help wanted",
-            "priority: P2",
-            "difficulty: medium",
-            "area: web-ui",
-            "area: core"
-          ],
-          "priority": 2,
-          "author": "odykyi",
-          "created": "2026-12-28"
-        },
-        {
-          "number": 713,
-          "title": "Summarise older messages in long tasks instead of dropping them",
-          "labels": [
-            "enhancement",
-            "help wanted",
-            "priority: P2",
-            "difficulty: hard",
-            "area: core"
-          ],
-          "priority": 2,
-          "author": "odykyi",
-          "created": "2026-12-28"
-        },
-        {
-          "number": 723,
-          "title": "Decide how a phone reaches Flisk Code safely",
-          "labels": [
-            "needs-decision",
-            "priority: P2",
-            "area: adr",
-            "roadmap: phone",
-            "difficulty: hard",
-            "security"
-          ],
-          "priority": 2,
-          "author": "odykyi",
-          "created": "2026-12-28"
-        },
-        {
-          "number": 729,
-          "title": "Decide how cloud sessions work",
-          "labels": [
-            "needs-decision",
-            "priority: P2",
-            "area: adr",
-            "roadmap: cloud",
-            "difficulty: hard",
-            "security"
-          ],
-          "priority": 2,
-          "author": "odykyi",
-          "created": "2026-12-28"
-        },
-        {
-          "number": 732,
-          "title": "Define what a store entry and a check result look like",
-          "labels": [
-            "help wanted",
-            "needs-decision",
-            "priority: P2",
-            "area: adr",
-            "difficulty: medium",
-            "roadmap: store"
-          ],
-          "priority": 2,
-          "author": "odykyi",
-          "created": "2026-12-28"
-        },
-        {
-          "number": 268,
-          "title": "Factory: GET /api/factory returns every run ever made, refreshed every 3 s, with no limit or retention",
-          "labels": [
-            "bug",
-            "dogfood",
-            "has-repro",
-            "priority: P3"
-          ],
-          "priority": 3,
-          "author": "odykyi",
-          "created": "2026-12-15"
-        },
-        {
-          "number": 316,
-          "title": "Usage and Factory limits are tokens only: no cost, no per-run or per-task breakdown, and the 50M-token run cap cannot be lowered",
-          "labels": [
-            "enhancement",
-            "dogfood",
-            "priority: P3"
-          ],
-          "priority": 3,
-          "author": "odykyi",
-          "created": "2026-12-16"
-        },
-        {
-          "number": 204,
-          "title": "UI bugs in the Mac app: 22 from one click-through",
-          "labels": [
-            "bug",
-            "area: web-ui"
-          ],
-          "priority": 5,
-          "author": "odykyi",
-          "created": "2026-12-12"
-        },
-        {
-          "number": 208,
-          "title": "Feature requests: limits that running tasks hit (long work, rate limits, folders, MCP)",
-          "labels": [
-            "enhancement"
-          ],
-          "priority": 5,
-          "author": "odykyi",
-          "created": "2026-12-12"
-        },
-        {
-          "number": 220,
-          "title": "Score each task and show it where it went wrong",
-          "labels": [],
-          "priority": 5,
-          "author": "odykyi",
-          "created": "2026-12-13"
-        },
-        {
-          "number": 710,
-          "title": "Add issue forms and a pull request template",
-          "labels": [
-            "good first issue",
-            "help wanted",
-            "quality: dx",
-            "difficulty: easy",
-            "governance"
-          ],
-          "priority": 5,
-          "author": "odykyi",
-          "created": "2026-12-28"
-        },
-        {
-          "number": 714,
-          "title": "Try Flisk Code inside WSL2 and report what breaks",
-          "labels": [
-            "good first issue",
-            "help wanted",
-            "first-run",
-            "needs-test",
-            "difficulty: easy",
-            "roadmap: windows"
-          ],
-          "priority": 5,
-          "author": "odykyi",
-          "created": "2026-12-28"
-        },
-        {
-          "number": 715,
-          "title": "Write the \"Install on Windows with WSL2\" guide",
-          "labels": [
-            "documentation",
-            "good first issue",
-            "help wanted",
-            "area: docs",
-            "first-run",
-            "difficulty: easy",
-            "roadmap: windows"
-          ],
-          "priority": 5,
-          "author": "odykyi",
-          "created": "2026-12-28"
-        },
-        {
-          "number": 716,
-          "title": "Open the browser and folders automatically on Windows and in WSL",
-          "labels": [
-            "good first issue",
-            "help wanted",
-            "small-fix",
-            "area: launcher",
-            "difficulty: easy",
-            "roadmap: windows",
-            "area: server"
-          ],
-          "priority": 5,
-          "author": "odykyi",
-          "created": "2026-12-28"
-        },
-        {
-          "number": 717,
-          "title": "Run the tests on Windows in CI, reporting only at first",
-          "labels": [
-            "help wanted",
-            "area: ci",
-            "needs-test",
-            "difficulty: medium",
-            "roadmap: windows"
-          ],
-          "priority": 5,
-          "author": "odykyi",
-          "created": "2026-12-28"
-        },
-        {
-          "number": 718,
-          "title": "Stop a command and everything it started on Windows",
-          "labels": [
-            "help wanted",
-            "roadmap: windows",
-            "difficulty: hard",
-            "area: core",
-            "area: server"
-          ],
-          "priority": 5,
-          "author": "odykyi",
-          "created": "2026-12-28"
-        },
-        {
-          "number": 719,
-          "title": "Make the terminal panel work on Windows",
-          "labels": [
-            "help wanted",
-            "difficulty: medium",
-            "roadmap: windows",
-            "area: server"
-          ],
-          "priority": 5,
-          "author": "odykyi",
-          "created": "2026-12-28"
-        },
-        {
-          "number": 720,
-          "title": "Store keys safely on Windows",
-          "labels": [
-            "help wanted",
-            "difficulty: medium",
-            "roadmap: windows",
-            "area: core",
-            "security"
-          ],
-          "priority": 5,
-          "author": "odykyi",
-          "created": "2026-12-28"
-        },
-        {
-          "number": 721,
-          "title": "Apply the command safety rules to PowerShell and cmd",
-          "labels": [
-            "help wanted",
-            "roadmap: windows",
-            "difficulty: hard",
-            "area: core",
-            "security"
-          ],
-          "priority": 5,
-          "author": "odykyi",
-          "created": "2026-12-28"
-        }
-      ]
-    },
-    {
       "repo": "flisk-sh/flisk-cli",
       "branch": "main",
-      "open": 63,
+      "open": 73,
       "taken": 0,
       "hunts": [],
       "queue": [
@@ -1081,6 +799,288 @@
           "priority": 3,
           "author": "odykyi",
           "created": "2026-12-06"
+        }
+      ]
+    },
+    {
+      "repo": "flisk-sh/code",
+      "branch": "main",
+      "open": 70,
+      "taken": 0,
+      "hunts": [],
+      "queue": [
+        {
+          "number": 711,
+          "title": "Decide where the code of the plugin store lives",
+          "labels": [
+            "needs-decision",
+            "priority: P2",
+            "area: adr",
+            "area: budget",
+            "difficulty: medium",
+            "governance"
+          ],
+          "priority": 2,
+          "author": "odykyi",
+          "created": "2026-12-28"
+        },
+        {
+          "number": 712,
+          "title": "Show replies while the model is writing them",
+          "labels": [
+            "enhancement",
+            "help wanted",
+            "priority: P2",
+            "difficulty: medium",
+            "area: web-ui",
+            "area: core"
+          ],
+          "priority": 2,
+          "author": "odykyi",
+          "created": "2026-12-28"
+        },
+        {
+          "number": 713,
+          "title": "Summarise older messages in long tasks instead of dropping them",
+          "labels": [
+            "enhancement",
+            "help wanted",
+            "priority: P2",
+            "difficulty: hard",
+            "area: core"
+          ],
+          "priority": 2,
+          "author": "odykyi",
+          "created": "2026-12-28"
+        },
+        {
+          "number": 723,
+          "title": "Decide how a phone reaches Flisk Code safely",
+          "labels": [
+            "needs-decision",
+            "priority: P2",
+            "area: adr",
+            "roadmap: phone",
+            "difficulty: hard",
+            "security"
+          ],
+          "priority": 2,
+          "author": "odykyi",
+          "created": "2026-12-28"
+        },
+        {
+          "number": 729,
+          "title": "Decide how cloud sessions work",
+          "labels": [
+            "needs-decision",
+            "priority: P2",
+            "area: adr",
+            "roadmap: cloud",
+            "difficulty: hard",
+            "security"
+          ],
+          "priority": 2,
+          "author": "odykyi",
+          "created": "2026-12-28"
+        },
+        {
+          "number": 732,
+          "title": "Define what a store entry and a check result look like",
+          "labels": [
+            "help wanted",
+            "needs-decision",
+            "priority: P2",
+            "area: adr",
+            "difficulty: medium",
+            "roadmap: store"
+          ],
+          "priority": 2,
+          "author": "odykyi",
+          "created": "2026-12-28"
+        },
+        {
+          "number": 268,
+          "title": "Factory: GET /api/factory returns every run ever made, refreshed every 3 s, with no limit or retention",
+          "labels": [
+            "bug",
+            "dogfood",
+            "has-repro",
+            "priority: P3"
+          ],
+          "priority": 3,
+          "author": "odykyi",
+          "created": "2026-12-15"
+        },
+        {
+          "number": 316,
+          "title": "Usage and Factory limits are tokens only: no cost, no per-run or per-task breakdown, and the 50M-token run cap cannot be lowered",
+          "labels": [
+            "enhancement",
+            "dogfood",
+            "priority: P3"
+          ],
+          "priority": 3,
+          "author": "odykyi",
+          "created": "2026-12-16"
+        },
+        {
+          "number": 204,
+          "title": "UI bugs in the Mac app: 22 from one click-through",
+          "labels": [
+            "bug",
+            "area: web-ui"
+          ],
+          "priority": 5,
+          "author": "odykyi",
+          "created": "2026-12-12"
+        },
+        {
+          "number": 208,
+          "title": "Feature requests: limits that running tasks hit (long work, rate limits, folders, MCP)",
+          "labels": [
+            "enhancement"
+          ],
+          "priority": 5,
+          "author": "odykyi",
+          "created": "2026-12-12"
+        },
+        {
+          "number": 220,
+          "title": "Score each task and show it where it went wrong",
+          "labels": [],
+          "priority": 5,
+          "author": "odykyi",
+          "created": "2026-12-13"
+        },
+        {
+          "number": 710,
+          "title": "Add issue forms and a pull request template",
+          "labels": [
+            "good first issue",
+            "help wanted",
+            "quality: dx",
+            "difficulty: easy",
+            "governance"
+          ],
+          "priority": 5,
+          "author": "odykyi",
+          "created": "2026-12-28"
+        },
+        {
+          "number": 714,
+          "title": "Try Flisk Code inside WSL2 and report what breaks",
+          "labels": [
+            "good first issue",
+            "help wanted",
+            "first-run",
+            "needs-test",
+            "difficulty: easy",
+            "roadmap: windows"
+          ],
+          "priority": 5,
+          "author": "odykyi",
+          "created": "2026-12-28"
+        },
+        {
+          "number": 715,
+          "title": "Write the \"Install on Windows with WSL2\" guide",
+          "labels": [
+            "documentation",
+            "good first issue",
+            "help wanted",
+            "area: docs",
+            "first-run",
+            "difficulty: easy",
+            "roadmap: windows"
+          ],
+          "priority": 5,
+          "author": "odykyi",
+          "created": "2026-12-28"
+        },
+        {
+          "number": 716,
+          "title": "Open the browser and folders automatically on Windows and in WSL",
+          "labels": [
+            "good first issue",
+            "help wanted",
+            "small-fix",
+            "area: launcher",
+            "difficulty: easy",
+            "roadmap: windows",
+            "area: server"
+          ],
+          "priority": 5,
+          "author": "odykyi",
+          "created": "2026-12-28"
+        },
+        {
+          "number": 717,
+          "title": "Run the tests on Windows in CI, reporting only at first",
+          "labels": [
+            "help wanted",
+            "area: ci",
+            "needs-test",
+            "difficulty: medium",
+            "roadmap: windows"
+          ],
+          "priority": 5,
+          "author": "odykyi",
+          "created": "2026-12-28"
+        },
+        {
+          "number": 718,
+          "title": "Stop a command and everything it started on Windows",
+          "labels": [
+            "help wanted",
+            "roadmap: windows",
+            "difficulty: hard",
+            "area: core",
+            "area: server"
+          ],
+          "priority": 5,
+          "author": "odykyi",
+          "created": "2026-12-28"
+        },
+        {
+          "number": 719,
+          "title": "Make the terminal panel work on Windows",
+          "labels": [
+            "help wanted",
+            "difficulty: medium",
+            "roadmap: windows",
+            "area: server"
+          ],
+          "priority": 5,
+          "author": "odykyi",
+          "created": "2026-12-28"
+        },
+        {
+          "number": 720,
+          "title": "Store keys safely on Windows",
+          "labels": [
+            "help wanted",
+            "difficulty: medium",
+            "roadmap: windows",
+            "area: core",
+            "security"
+          ],
+          "priority": 5,
+          "author": "odykyi",
+          "created": "2026-12-28"
+        },
+        {
+          "number": 721,
+          "title": "Apply the command safety rules to PowerShell and cmd",
+          "labels": [
+            "help wanted",
+            "roadmap: windows",
+            "difficulty: hard",
+            "area: core",
+            "security"
+          ],
+          "priority": 5,
+          "author": "odykyi",
+          "created": "2026-12-28"
         }
       ]
     },
@@ -1512,6 +1512,219 @@
       ]
     },
     {
+      "repo": "flisk-sh/platform",
+      "branch": "main",
+      "open": 16,
+      "taken": 0,
+      "hunts": [],
+      "queue": [
+        {
+          "number": 80,
+          "title": "Explain a failed deploy: a TypeScript error",
+          "labels": [
+            "enhancement",
+            "good first issue",
+            "help wanted"
+          ],
+          "priority": 5,
+          "author": "odykyi",
+          "created": "2026-12-26"
+        },
+        {
+          "number": 81,
+          "title": "Explain a failed deploy: a package that is not on npm (E404)",
+          "labels": [
+            "enhancement",
+            "good first issue",
+            "help wanted"
+          ],
+          "priority": 5,
+          "author": "odykyi",
+          "created": "2026-12-26"
+        },
+        {
+          "number": 83,
+          "title": "SDK: add check.pins, check.versions and check.mail",
+          "labels": [
+            "enhancement",
+            "good first issue",
+            "help wanted"
+          ],
+          "priority": 5,
+          "author": "odykyi",
+          "created": "2026-12-26"
+        },
+        {
+          "number": 84,
+          "title": "Site check: a page title shows &mdash; or &eacute; instead of the character",
+          "labels": [
+            "bug",
+            "good first issue",
+            "help wanted"
+          ],
+          "priority": 5,
+          "author": "odykyi",
+          "created": "2026-12-26"
+        },
+        {
+          "number": 150,
+          "title": "Explain a failed deploy: no space left on the disk",
+          "labels": [
+            "enhancement",
+            "good first issue",
+            "help wanted",
+            "javascript"
+          ],
+          "priority": 5,
+          "author": "kburym",
+          "created": "2026-12-31"
+        },
+        {
+          "number": 151,
+          "title": "Explain a failed deploy: the port is already in use",
+          "labels": [
+            "enhancement",
+            "good first issue",
+            "help wanted",
+            "javascript"
+          ],
+          "priority": 5,
+          "author": "kburym",
+          "created": "2026-12-31"
+        },
+        {
+          "number": 152,
+          "title": "Explain a failed deploy: permission denied while building",
+          "labels": [
+            "enhancement",
+            "good first issue",
+            "help wanted",
+            "javascript"
+          ],
+          "priority": 5,
+          "author": "kburym",
+          "created": "2026-12-31"
+        },
+        {
+          "number": 153,
+          "title": "Explain a failed deploy: a package is for ES modules only",
+          "labels": [
+            "enhancement",
+            "good first issue",
+            "help wanted",
+            "javascript"
+          ],
+          "priority": 5,
+          "author": "kburym",
+          "created": "2026-12-31"
+        },
+        {
+          "number": 154,
+          "title": "Explain a failed deploy: the Node version is too old for a package",
+          "labels": [
+            "enhancement",
+            "good first issue",
+            "help wanted",
+            "javascript"
+          ],
+          "priority": 5,
+          "author": "kburym",
+          "created": "2026-12-31"
+        },
+        {
+          "number": 155,
+          "title": "Explain a failed deploy: npm cannot reach the package registry",
+          "labels": [
+            "enhancement",
+            "good first issue",
+            "help wanted",
+            "javascript"
+          ],
+          "priority": 5,
+          "author": "kburym",
+          "created": "2026-12-31"
+        },
+        {
+          "number": 156,
+          "title": "Explain a failed deploy: a package checksum does not match",
+          "labels": [
+            "enhancement",
+            "good first issue",
+            "help wanted",
+            "javascript"
+          ],
+          "priority": 5,
+          "author": "kburym",
+          "created": "2026-12-31"
+        },
+        {
+          "number": 157,
+          "title": "Explain a failed deploy: the pnpm lockfile is out of date",
+          "labels": [
+            "enhancement",
+            "good first issue",
+            "help wanted",
+            "javascript"
+          ],
+          "priority": 5,
+          "author": "kburym",
+          "created": "2026-12-31"
+        },
+        {
+          "number": 158,
+          "title": "Tests: no test for a deploy with no reason",
+          "labels": [
+            "enhancement",
+            "good first issue",
+            "help wanted",
+            "javascript"
+          ],
+          "priority": 5,
+          "author": "kburym",
+          "created": "2026-12-31"
+        },
+        {
+          "number": 159,
+          "title": "Site check: a title is read from a tag that starts with title",
+          "labels": [
+            "bug",
+            "good first issue",
+            "help wanted",
+            "javascript"
+          ],
+          "priority": 5,
+          "author": "kburym",
+          "created": "2026-12-31"
+        },
+        {
+          "number": 160,
+          "title": "Site check: a title with a long attribute is not read",
+          "labels": [
+            "bug",
+            "good first issue",
+            "help wanted",
+            "javascript"
+          ],
+          "priority": 5,
+          "author": "kburym",
+          "created": "2026-12-31"
+        },
+        {
+          "number": 161,
+          "title": "Site check: say when a long page title was cut",
+          "labels": [
+            "enhancement",
+            "good first issue",
+            "help wanted",
+            "javascript"
+          ],
+          "priority": 5,
+          "author": "kburym",
+          "created": "2026-12-31"
+        }
+      ]
+    },
+    {
       "repo": "flisk-sh/flisk-sh.github.io",
       "branch": "main",
       "open": 11,
@@ -1692,91 +1905,6 @@
           "priority": 5,
           "author": "odykyi",
           "created": "2026-11-14"
-        }
-      ]
-    },
-    {
-      "repo": "flisk-sh/gel",
-      "branch": "main",
-      "open": 10,
-      "taken": 0,
-      "hunts": [],
-      "queue": [
-        {
-          "number": 209,
-          "title": "directory: Flisk App Builder (flisk-sh/flisk-cli)",
-          "labels": [
-            "directory-finding"
-          ],
-          "priority": 5,
-          "author": "github-actions[bot]",
-          "created": "2026-12-19"
-        },
-        {
-          "number": 210,
-          "title": "directory: AI Agent Jobs Board (flisk-sh/jobs)",
-          "labels": [
-            "directory-finding"
-          ],
-          "priority": 5,
-          "author": "github-actions[bot]",
-          "created": "2026-12-19"
-        },
-        {
-          "number": 226,
-          "title": "GEL misses these SonarCloud rules",
-          "labels": [],
-          "priority": 5,
-          "author": "github-actions[bot]",
-          "created": "2026-12-20"
-        },
-        {
-          "number": 886,
-          "title": "GEL loop: errors in Traces that need the owner",
-          "labels": [],
-          "priority": 5,
-          "author": "github-actions[bot]",
-          "created": "2026-12-30"
-        },
-        {
-          "number": 891,
-          "title": "GEL autofix stuck: mixed-words in flisk-sh/fleet",
-          "labels": [],
-          "priority": 5,
-          "author": "github-actions[bot]",
-          "created": "2026-12-31"
-        },
-        {
-          "number": 892,
-          "title": "GEL autofix stuck: mixed-words in flisk-sh/host",
-          "labels": [],
-          "priority": 5,
-          "author": "github-actions[bot]",
-          "created": "2026-12-31"
-        },
-        {
-          "number": 894,
-          "title": "GEL loop: the fixer cannot open a live site",
-          "labels": [],
-          "priority": 5,
-          "author": "github-actions[bot]",
-          "created": "2026-12-31"
-        },
-        {
-          "number": 895,
-          "title": "Workers requests: the account is heading for the daily limit",
-          "labels": [],
-          "priority": 5,
-          "author": "github-actions[bot]",
-          "created": "2026-12-31"
-        },
-        {
-          "number": 897,
-          "title": "GEL autofix stuck: main-input-autofocus in flisk-sh/pages",
-          "labels": [],
-          "priority": 5,
-          "author": "github-actions[bot]",
-          "created": "2026-12-31"
         }
       ]
     },
@@ -2131,6 +2259,83 @@
           "priority": 5,
           "author": "odykyi",
           "created": "2026-12-11"
+        }
+      ]
+    },
+    {
+      "repo": "flisk-sh/gel",
+      "branch": "main",
+      "open": 9,
+      "taken": 0,
+      "hunts": [],
+      "queue": [
+        {
+          "number": 209,
+          "title": "directory: Flisk App Builder (flisk-sh/flisk-cli)",
+          "labels": [
+            "directory-finding"
+          ],
+          "priority": 5,
+          "author": "github-actions[bot]",
+          "created": "2026-12-19"
+        },
+        {
+          "number": 210,
+          "title": "directory: AI Agent Jobs Board (flisk-sh/jobs)",
+          "labels": [
+            "directory-finding"
+          ],
+          "priority": 5,
+          "author": "github-actions[bot]",
+          "created": "2026-12-19"
+        },
+        {
+          "number": 226,
+          "title": "GEL misses these SonarCloud rules",
+          "labels": [],
+          "priority": 5,
+          "author": "github-actions[bot]",
+          "created": "2026-12-20"
+        },
+        {
+          "number": 886,
+          "title": "GEL loop: errors in Traces that need the owner",
+          "labels": [],
+          "priority": 5,
+          "author": "github-actions[bot]",
+          "created": "2026-12-30"
+        },
+        {
+          "number": 891,
+          "title": "GEL autofix stuck: mixed-words in flisk-sh/fleet",
+          "labels": [],
+          "priority": 5,
+          "author": "github-actions[bot]",
+          "created": "2026-12-31"
+        },
+        {
+          "number": 892,
+          "title": "GEL autofix stuck: mixed-words in flisk-sh/host",
+          "labels": [],
+          "priority": 5,
+          "author": "github-actions[bot]",
+          "created": "2026-12-31"
+        },
+        {
+          "number": 894,
+          "title": "GEL loop: the fixer cannot open a live site",
+          "labels": [],
+          "priority": 5,
+          "author": "github-actions[bot]",
+          "created": "2026-12-31"
+        },
+        {
+          "number": 895,
+          "title": "Workers requests: the account is heading for the daily limit",
+          "labels": [],
+          "priority": 5,
+          "author": "github-actions[bot]",
+          "created": "2026-12-31"
         }
       ]
     },
@@ -2538,63 +2743,6 @@
           "priority": 5,
           "author": "kburym",
           "created": "2026-10-11"
-        }
-      ]
-    },
-    {
-      "repo": "flisk-sh/platform",
-      "branch": "main",
-      "open": 4,
-      "taken": 0,
-      "hunts": [],
-      "queue": [
-        {
-          "number": 80,
-          "title": "Explain a failed deploy: a TypeScript error",
-          "labels": [
-            "enhancement",
-            "good first issue",
-            "help wanted"
-          ],
-          "priority": 5,
-          "author": "odykyi",
-          "created": "2026-12-26"
-        },
-        {
-          "number": 81,
-          "title": "Explain a failed deploy: a package that is not on npm (E404)",
-          "labels": [
-            "enhancement",
-            "good first issue",
-            "help wanted"
-          ],
-          "priority": 5,
-          "author": "odykyi",
-          "created": "2026-12-26"
-        },
-        {
-          "number": 83,
-          "title": "SDK: add check.pins, check.versions and check.mail",
-          "labels": [
-            "enhancement",
-            "good first issue",
-            "help wanted"
-          ],
-          "priority": 5,
-          "author": "odykyi",
-          "created": "2026-12-26"
-        },
-        {
-          "number": 84,
-          "title": "Site check: a page title shows &mdash; or &eacute; instead of the character",
-          "labels": [
-            "bug",
-            "good first issue",
-            "help wanted"
-          ],
-          "priority": 5,
-          "author": "odykyi",
-          "created": "2026-12-26"
         }
       ]
     },
