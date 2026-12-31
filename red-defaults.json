@@ -1,50 +1,13 @@
 {
-  "at": "2026-12-31T06:33:21.060Z",
+  "at": "2026-12-31T07:36:39.469Z",
   "guide": "Red checks and lines that start with \"Workflow\". How to repair it: docs/red-checks.md of flisk-sh/gel",
   "red": [
-    {
-      "repo": "flisk-sh/pages",
-      "branch": "main",
-      "private": false,
-      "failing": [
-        "Workflow \"docker in /.\" failed in its newest run, on an older commit, so the checks of the newest one can be green: job Dependabot, step Run Dependabot, https://github.com/flisk-sh/pages/actions/runs/52682335615. How to repair it: docs/red-checks.md of flisk-sh/gel"
-      ]
-    },
-    {
-      "repo": "flisk-sh/awesome-claude-skills",
-      "branch": "main",
-      "private": false,
-      "failing": [
-        "Live site https://tools.flisk.si/: /sitemap.xml lists addresses that are not https://tools.flisk.si/: 405 (https://skills.flisk.si/, https://skills.flisk.si/listing/alirezarezvani-a11y-audit, ...). Each site lists only its own pages"
-      ]
-    },
-    {
-      "repo": "flisk-sh/chat",
-      "branch": "main",
-      "private": false,
-      "failing": [
-        "Trace group 3d2e68afbb775816: chat / unexpected, 9 events, first 2026-12-29T00:22Z, last 2026-12-30T23:00Z, commit e120dd4. The error text is in flisk-sh/.github-private, branch trace-notes, trace-notes.json; do not copy it into a public place. Looks like a known mistake: value-missing-in-the-page, see docs/trace-groups.md of flisk-sh/gel. Our own code threw it. It came back after https://github.com/flisk-sh/chat/pull/1272: read that one first and look for another cause."
-      ]
-    },
-    {
-      "repo": "flisk-sh/awesome-claude-apps",
-      "branch": "main",
-      "private": false,
-      "failing": [
-        "Live site https://apps.flisk.si/: for search engines, its front page lacks: a <title> that names Flisk, og:image. Add them to the HTML the server sends. Where one page serves several addresses, give each its own canonical link, never one fixed tag",
-        "Live site https://apps.flisk.si/: for its next stage, it does not say when somebody is finished (\"finished\" in docs/gel.json). Name what a visitor came for as docs/adr/0110 of flisk-sh/gel says: a button or link that is there already, or a page where the thing itself happens. Only when there is none, give the button a data-flisk-event name. A test checks that the name is on the page"
-      ]
-    }
-  ],
-  "waiting": [
     {
       "repo": "flisk-sh/flisk-inference",
       "branch": "main",
       "private": false,
       "failing": [
-        "SonarCloud Code Analysis",
-        "Trace group 0a163c9d58962708: inference /page error, 1 events, first 2026-12-30T23:06Z, last 2026-12-30T23:06Z, commit unknown. The error text is in flisk-sh/.github-private, branch trace-notes, trace-notes.json; do not copy it into a public place. Our own code threw it.",
-        "Trace group 0961cc1267c2a32f: inference /providers/openrouter/v<n>/chat/completions error, 13 events, first 2026-12-31T00:07Z, last 2026-12-31T00:22Z, commit unknown. The error text is in flisk-sh/.github-private, branch trace-notes, trace-notes.json; do not copy it into a public place."
+        "SonarCloud Code Analysis"
       ]
     },
     {
@@ -59,6 +22,26 @@
       ]
     },
     {
+      "repo": "flisk-sh/chat",
+      "branch": "main",
+      "private": false,
+      "failing": [
+        "Trace group 3d2e68afbb775816: chat / unexpected, 9 events, first 2026-12-29T00:22Z, last 2026-12-30T23:00Z, commit e120dd4. The error text is in flisk-sh/.github-private, branch trace-notes, trace-notes.json; do not copy it into a public place. Looks like a known mistake: value-missing-in-the-page, see docs/trace-groups.md of flisk-sh/gel. Our own code threw it. It came back after https://github.com/flisk-sh/chat/pull/1272: read that one first and look for another cause.",
+        "Trace group f0b9f9545b4ad05b: chat /api/run unexpected, 2 events, first 2026-12-28T00:11Z, last 2026-12-29T00:12Z, commit e32b2f4. The error text is in flisk-sh/.github-private, branch trace-notes, trace-notes.json; do not copy it into a public place."
+      ]
+    },
+    {
+      "repo": "flisk-sh/awesome-claude-apps",
+      "branch": "main",
+      "private": false,
+      "failing": [
+        "Live site https://apps.flisk.si/: for search engines, its front page lacks: a <title> that names Flisk, og:image. Add them to the HTML the server sends. Where one page serves several addresses, give each its own canonical link, never one fixed tag",
+        "Live site https://apps.flisk.si/: for its next stage, it does not say when somebody is finished (\"finished\" in docs/gel.json). Name what a visitor came for as docs/adr/0110 of flisk-sh/gel says: a button or link that is there already, or a page where the thing itself happens. Only when there is none, give the button a data-flisk-event name. A test checks that the name is on the page"
+      ]
+    }
+  ],
+  "waiting": [
+    {
       "repo": "flisk-sh/gel",
       "branch": "main",
       "private": false,
@@ -71,30 +54,11 @@
       ]
     },
     {
-      "repo": "flisk-sh/skill-news",
-      "branch": "main",
-      "private": false,
-      "failing": [
-        "deploy / Deploy",
-        "Live site https://skill-news.flisk.si/: for visitors, it lacks what our best sites have: a way back from a wrong address (https://skill-news.flisk.si/gel-no-such-page shows a bare message: answer 404 with a page that has the shared header and a link to the front page). Each repair brings its test",
-        "Live site https://skills.flisk.si/: for search engines, its front page lacks: a <title> that names Flisk, og:image. Add them to the HTML the server sends. Where one page serves several addresses, give each its own canonical link, never one fixed tag",
-        "Live site https://skills.flisk.si/: for its next stage, it does not say when somebody is finished (\"finished\" in docs/gel.json). Name what a visitor came for as docs/adr/0110 of flisk-sh/gel says: a button or link that is there already, or a page where the thing itself happens. Only when there is none, give the button a data-flisk-event name. A test checks that the name is on the page"
-      ]
-    },
-    {
-      "repo": "flisk-sh/sdd",
-      "branch": "main",
-      "private": false,
-      "failing": [
-        "smoke-install (macos-latest) (cancelled)"
-      ]
-    },
-    {
       "repo": "flisk-sh/partners",
       "branch": "main",
       "private": false,
       "failing": [
-        "Live site https://partners.flisk.si/: needs a new sitemap.xml, and GEL cannot place it by rule (the wrangler file at the root serves partners.flisk.si, ads.flisk.si): serve /sitemap.xml with the pages that answer 200 and may be indexed, and name it in robots.txt"
+        "Live site https://ads.flisk.si/: /sitemap.xml lists addresses that are not https://ads.flisk.si/: 6 (https://partners.flisk.si/, https://partners.flisk.si/new, ...). Each site lists only its own pages"
       ]
     },
     {
@@ -160,6 +124,22 @@
       ]
     },
     {
+      "repo": "flisk-sh/pages",
+      "branch": "main",
+      "private": false,
+      "failing": [
+        "Workflow \"docker in /.\" failed in its newest run, on an older commit, so the checks of the newest one can be green: job Dependabot, step Run Dependabot, https://github.com/flisk-sh/pages/actions/runs/52682335615. How to repair it: docs/red-checks.md of flisk-sh/gel"
+      ]
+    },
+    {
+      "repo": "flisk-sh/awesome-claude-skills",
+      "branch": "main",
+      "private": false,
+      "failing": [
+        "Live site https://tools.flisk.si/: /sitemap.xml lists addresses that are not https://tools.flisk.si/: 405 (https://skills.flisk.si/, https://skills.flisk.si/listing/alirezarezvani-a11y-audit, ...). Each site lists only its own pages"
+      ]
+    },
+    {
       "repo": "flisk-sh/awesome-claude-agents",
       "branch": "main",
       "private": false,
@@ -169,11 +149,13 @@
       ]
     },
     {
-      "repo": "flisk-sh/command-comparer",
+      "repo": "flisk-sh/skill-news",
       "branch": "main",
       "private": false,
       "failing": [
-        "Live site https://cmd.flisk.si/: for visitors, it lacks what our best sites have: the cursor in its main box (#q: a visitor has to click before typing, so give it autofocus while it is empty, hasAutoFocus in Astryx, and only it; data-autofocus=\"off\" on it if the page is not there for that box). Each repair brings its test"
+        "Live site https://skill-news.flisk.si/: for visitors, it lacks what our best sites have: a way back from a wrong address (https://skill-news.flisk.si/gel-no-such-page shows a bare message: answer 404 with a page that has the shared header and a link to the front page). Each repair brings its test",
+        "Live site https://skills.flisk.si/: for search engines, its front page lacks: a <title> that names Flisk, og:image. Add them to the HTML the server sends. Where one page serves several addresses, give each its own canonical link, never one fixed tag",
+        "Live site https://skills.flisk.si/: for its next stage, it does not say when somebody is finished (\"finished\" in docs/gel.json). Name what a visitor came for as docs/adr/0110 of flisk-sh/gel says: a button or link that is there already, or a page where the thing itself happens. Only when there is none, give the button a data-flisk-event name. A test checks that the name is on the page"
       ]
     },
     {
@@ -464,7 +446,8 @@
     "flisk-sh/chat": {
       "since": "2026-12-30T23:35:35.494Z",
       "failing": [
-        "Trace group 3d2e68afbb775816: chat / unexpected, 9 events, first 2026-12-29T00:22Z, last 2026-12-30T23:00Z, commit e120dd4. The error text is in flisk-sh/.github-private, branch trace-notes, trace-notes.json; do not copy it into a public place. Looks like a known mistake: value-missing-in-the-page, see docs/trace-groups.md of flisk-sh/gel. Our own code threw it. It came back after https://github.com/flisk-sh/chat/pull/1272: read that one first and look for another cause."
+        "Trace group 3d2e68afbb775816: chat / unexpected, 9 events, first 2026-12-29T00:22Z, last 2026-12-30T23:00Z, commit e120dd4. The error text is in flisk-sh/.github-private, branch trace-notes, trace-notes.json; do not copy it into a public place. Looks like a known mistake: value-missing-in-the-page, see docs/trace-groups.md of flisk-sh/gel. Our own code threw it. It came back after https://github.com/flisk-sh/chat/pull/1272: read that one first and look for another cause.",
+        "Trace group f0b9f9545b4ad05b: chat /api/run unexpected, 2 events, first 2026-12-28T00:11Z, last 2026-12-29T00:12Z, commit e32b2f4. The error text is in flisk-sh/.github-private, branch trace-notes, trace-notes.json; do not copy it into a public place."
       ]
     },
     "flisk-sh/md2html": {
@@ -678,7 +661,9 @@
       "since": "2026-12-29T20:24:20.358Z",
       "failing": [
         "smoke-install (macos-latest) (cancelled)"
-      ]
+      ],
+      "fixedAt": "2026-12-31T07:36:39.469Z",
+      "pr": "https://github.com/flisk-sh/sdd/pull/14"
     },
     "flisk-sh/flisk-docker-compose-example": {
       "since": "2026-12-24T00:22:43.930Z",
@@ -700,7 +685,9 @@
       "since": "2026-12-29T21:08:40.470Z",
       "failing": [
         "deploy / Deploy"
-      ]
+      ],
+      "fixedAt": "2026-12-31T07:36:39.469Z",
+      "pr": "https://github.com/flisk-sh/skill-news/pull/50"
     },
     "flisk-sh/flisk.si": {
       "since": "2026-12-28T06:25:09.060Z",
@@ -712,9 +699,7 @@
     "flisk-sh/flisk-inference": {
       "since": "2026-12-30T23:35:35.494Z",
       "failing": [
-        "SonarCloud Code Analysis",
-        "Trace group 0a163c9d58962708: inference /page error, 1 events, first 2026-12-30T23:06Z, last 2026-12-30T23:06Z, commit unknown. The error text is in flisk-sh/.github-private, branch trace-notes, trace-notes.json; do not copy it into a public place. Our own code threw it.",
-        "Trace group 0961cc1267c2a32f: inference /providers/openrouter/v<n>/chat/completions error, 13 events, first 2026-12-31T00:07Z, last 2026-12-31T00:22Z, commit unknown. The error text is in flisk-sh/.github-private, branch trace-notes, trace-notes.json; do not copy it into a public place."
+        "SonarCloud Code Analysis"
       ]
     },
     "flisk-sh/translate": {
@@ -886,7 +871,7 @@
     "flisk-sh/partners": {
       "since": "2026-12-28T19:33:14.402Z",
       "failing": [
-        "Live site https://partners.flisk.si/: needs a new sitemap.xml, and GEL cannot place it by rule (the wrangler file at the root serves partners.flisk.si, ads.flisk.si): serve /sitemap.xml with the pages that answer 200 and may be indexed, and name it in robots.txt"
+        "Live site https://ads.flisk.si/: /sitemap.xml lists addresses that are not https://ads.flisk.si/: 6 (https://partners.flisk.si/, https://partners.flisk.si/new, ...). Each site lists only its own pages"
       ]
     },
     "flisk-sh/flisk-example": {
