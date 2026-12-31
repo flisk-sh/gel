@@ -84,7 +84,7 @@ test("fixMcp probes a stale server, drops a dead capability and writes tool text
 test("without a model key the text is left for a person and says why", async () => {
   const root = mkdtempSync(join(tmpdir(), "gel-fixmcp-"));
   put(root, { "src/tools.ts": 'export const T = {\n  name: "a_tool",\n  description: "Short.",\n  inputSchema: {},\n};\n' });
-  const res = await fixMcp(root, { files: ["src/tools.ts"], describe: async () => { throw new Error("no model key (FLISK_INFERENCE_KEY or ANTHROPIC_API_KEY)"); } });
+  const res = await fixMcp(root, { files: ["src/tools.ts"], describe: async () => { throw new Error("no model key (FLISK_INFERENCE_KEY)"); } });
   assert.deepEqual(res.files, []);
   assert.match(res.unresolved[0].why, /no model key/);
 });

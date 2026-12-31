@@ -255,7 +255,6 @@ jobs:
           ISSUES_TOKEN: ${{ github.token }} # alarms as issues in this repo (lib/stuck.mjs); the App has no issues permission
           GEL_MCP_KEYS: ${{ secrets.GEL_MCP_KEYS }} # URL -> key for servers whose /mcp needs one, written by flisk-sh/secrets
           FLISK_INFERENCE_KEY: ${{ secrets.FLISK_INFERENCE_KEY }}
-          ANTHROPIC_API_KEY: ${{ secrets.ANTHROPIC_API_KEY }}
           MAX: ${{ inputs.max || '5' }}
           WIP: ${{ inputs.wip || '3' }}
           GEL_PAUSE: ${{ vars.GEL_PAUSE }}
