@@ -1,10 +1,6 @@
 {
-  "at": "2026-12-31T12:20:01.945Z",
-  "repos": {
-    "flisk-sh/chat": [
-      "Trace group d0ab21b6658e636c: chat /api/run error, 1 events, first 2026-12-31T11:16Z, last 2026-12-31T11:16Z, commit acd2c3d. The error text is in flisk-sh/.github-private, branch trace-notes, trace-notes.json; do not copy it into a public place."
-    ]
-  },
+  "at": "2026-12-31T12:34:13.701Z",
+  "repos": {},
   "groups": {
     "89af6c9f194b0ff7": {
       "repo": "flisk-sh/ranker",
@@ -66,9 +62,11 @@
     "d0ab21b6658e636c": {
       "repo": "flisk-sh/chat",
       "since": "2026-12-31T12:20:01.945Z",
-      "listedAt": "2026-12-31T12:20:01.945Z",
       "last": "2026-12-31T11:16:43.571Z",
-      "status": "open"
+      "status": "looked",
+      "verdict": "outside",
+      "lookedAt": "2026-12-31T12:30:19Z",
+      "before": 1
     },
     "0a163c9d58962708": {
       "repo": "flisk-sh/flisk-inference",
@@ -995,9 +993,9 @@
     "reverted": 0,
     "checking": 13,
     "fixing": 0,
-    "waiting": 1,
+    "waiting": 0,
     "came_back": 0,
-    "looked": 11,
+    "looked": 12,
     "needs_owner": 1,
     "stopped": 69
   }
