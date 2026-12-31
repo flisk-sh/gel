@@ -282,7 +282,7 @@ export function collectFacts(files, read) {
   const signIn = /login\.flisk\.si/.test(all) ? { host: "login.flisk.si", github: /github/i.test(all) || sql.some((f) => /github/i.test(read(f) ?? "")) } : /github\.com\/login\/oauth/.test(all) ? { host: "github.com", github: true } : null;
 
   const said = [];
-  for (const m of all.matchAll(/(?:^|[\s"'`>*/#])([A-Z][^.\n"'`{};=<>]{0,110}\bpublic\b[^.\n"'`{};=<>]{0,90})\./g)) if (/\b(events?|board|record|log|jobs?|profiles?|pages?)\b/i.test(m[1]) && !/\b(HTTP|GET|POST|class|interface|export)\b/.test(m[1])) said.push(`${m[1].trim()}.`);
+  for (const m of all.matchAll(/(?:^|[\s"'`>*/#])([A-Z][^.\n"'`{};=<>]{0,110}\bpublic\b(?!\/)[^.\n"'`{};=<>]{0,90})\./g)) if (/\b(events?|board|record|log|jobs?|profiles?|pages?)\b/i.test(m[1]) && !/\b(HTTP|GET|POST|class|interface|export)\b/.test(m[1])) said.push(`${m[1].trim()}.`);
   const publicText = uniq(said).slice(0, 4);
 
   return { tables, bindings, browserStorage, cookies, lifetimes: cookies.length ? lifetimes : [], thirdParty, scripts, signIn, publicText, ...(fliskSans ? { fliskSans } : {}) };
