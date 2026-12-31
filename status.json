@@ -1,29 +1,23 @@
 {
-  "at": "2026-12-31T14:35:59.602Z",
+  "at": "2026-12-31T20:29:20.943Z",
   "days": 7,
   "batch": {
-    "prs": 1048,
-    "single": 737
+    "prs": 1079,
+    "single": 748
   },
   "changes": [
     {
       "name": "pin",
       "route": "batch",
       "person": false,
-      "state": "stuck",
+      "state": "works",
       "findings": null,
-      "batch": 898,
+      "batch": 926,
       "own": 0,
       "closed": 1,
-      "open": 2,
-      "lastMerge": "2026-12-31T14:22:21Z",
-      "look": [
-        {
-          "repo": "search",
-          "number": 200,
-          "url": "https://github.com/flisk-sh/search/pull/200"
-        }
-      ],
+      "open": 4,
+      "lastMerge": "2026-12-31T20:28:29Z",
+      "look": [],
       "hidden": 0
     },
     {
@@ -114,45 +108,14 @@
       "name": "bench-refresh",
       "route": "batch",
       "person": false,
-      "state": "stuck",
+      "state": "works",
       "findings": null,
-      "batch": 18,
-      "own": 80,
+      "batch": 19,
+      "own": 99,
       "closed": 0,
-      "open": 6,
-      "lastMerge": "2026-12-31T14:28:22Z",
-      "look": [
-        {
-          "repo": "search",
-          "number": 200,
-          "url": "https://github.com/flisk-sh/search/pull/200"
-        },
-        {
-          "repo": "run-my-agents",
-          "number": 564,
-          "url": "https://github.com/flisk-sh/run-my-agents/pull/564"
-        },
-        {
-          "repo": "real-package",
-          "number": 59,
-          "url": "https://github.com/flisk-sh/real-package/pull/59"
-        },
-        {
-          "repo": "pin-check",
-          "number": 59,
-          "url": "https://github.com/flisk-sh/pin-check/pull/59"
-        },
-        {
-          "repo": "readme-score",
-          "number": 202,
-          "url": "https://github.com/flisk-sh/readme-score/pull/202"
-        },
-        {
-          "repo": "partners",
-          "number": 109,
-          "url": "https://github.com/flisk-sh/partners/pull/109"
-        }
-      ],
+      "open": 0,
+      "lastMerge": "2026-12-31T16:41:30Z",
+      "look": [],
       "hidden": 0
     },
     {
@@ -161,11 +124,11 @@
       "person": false,
       "state": "works",
       "findings": null,
-      "batch": 4,
+      "batch": 5,
       "own": 7,
       "closed": 0,
       "open": 0,
-      "lastMerge": "2026-12-31T05:06:29Z",
+      "lastMerge": "2026-12-31T20:18:30Z",
       "look": [],
       "hidden": 0
     },
@@ -257,20 +220,14 @@
       "name": "principles",
       "route": "batch",
       "person": false,
-      "state": "stuck",
+      "state": "works",
       "findings": null,
-      "batch": 329,
+      "batch": 349,
       "own": 0,
       "closed": 1,
-      "open": 1,
-      "lastMerge": "2026-12-31T13:25:56Z",
-      "look": [
-        {
-          "repo": "search",
-          "number": 200,
-          "url": "https://github.com/flisk-sh/search/pull/200"
-        }
-      ],
+      "open": 0,
+      "lastMerge": "2026-12-31T19:43:37Z",
+      "look": [],
       "hidden": 0
     },
     {
@@ -333,20 +290,14 @@
       "name": "portal-kit",
       "route": "batch",
       "person": false,
-      "state": "stuck",
+      "state": "works",
       "findings": null,
-      "batch": 26,
+      "batch": 27,
       "own": 0,
       "closed": 0,
-      "open": 1,
-      "lastMerge": "2026-12-31T13:25:45Z",
-      "look": [
-        {
-          "repo": "search",
-          "number": 200,
-          "url": "https://github.com/flisk-sh/search/pull/200"
-        }
-      ],
+      "open": 0,
+      "lastMerge": "2026-12-31T16:41:30Z",
+      "look": [],
       "hidden": 0
     },
     {
@@ -466,7 +417,7 @@
       "route": "own",
       "person": false,
       "state": "waits for the batch",
-      "findings": 3,
+      "findings": 1,
       "batch": 0,
       "own": 0,
       "closed": 0,
@@ -479,25 +430,14 @@
       "name": "privacy-page",
       "route": "own",
       "person": false,
-      "state": "stuck",
+      "state": "works",
       "findings": 2,
       "batch": 0,
-      "own": 17,
-      "closed": 5,
-      "open": 2,
-      "lastMerge": "2026-12-28T14:17:04Z",
-      "look": [
-        {
-          "repo": "skill-news",
-          "number": 51,
-          "url": "https://github.com/flisk-sh/skill-news/pull/51"
-        },
-        {
-          "repo": "account",
-          "number": 58,
-          "url": "https://github.com/flisk-sh/account/pull/58"
-        }
-      ],
+      "own": 21,
+      "closed": 6,
+      "open": 0,
+      "lastMerge": "2026-12-31T17:31:29Z",
+      "look": [],
       "hidden": 0
     },
     {
@@ -659,7 +599,7 @@
       "route": "own",
       "person": false,
       "state": "stopped",
-      "findings": 424,
+      "findings": 423,
       "batch": 0,
       "own": 12,
       "closed": 0,
@@ -715,12 +655,12 @@
       "route": "own",
       "person": false,
       "state": "works",
-      "findings": 0,
+      "findings": 1,
       "batch": 0,
-      "own": 1,
+      "own": 2,
       "closed": 0,
       "open": 0,
-      "lastMerge": "2026-12-31T07:09:36Z",
+      "lastMerge": "2026-12-31T19:11:20Z",
       "look": [],
       "hidden": 0
     },
@@ -785,12 +725,12 @@
       "route": "own",
       "person": false,
       "state": "works",
-      "findings": 0,
+      "findings": 1,
       "batch": 0,
-      "own": 2,
+      "own": 3,
       "closed": 0,
       "open": 0,
-      "lastMerge": "2026-12-30T12:45:15Z",
+      "lastMerge": "2026-12-31T19:29:40Z",
       "look": [],
       "hidden": 0
     },
@@ -913,10 +853,10 @@
       "state": "works",
       "findings": null,
       "batch": 0,
-      "own": 3,
+      "own": 5,
       "closed": 0,
-      "open": 1,
-      "lastMerge": "2026-12-31T10:34:51Z",
+      "open": 0,
+      "lastMerge": "2026-12-31T16:20:02Z",
       "look": [],
       "hidden": 0
     },
@@ -1010,45 +950,45 @@
       "file": "autofix.yml",
       "kind": "change",
       "does": "runs the guard fixers, one pull request per fixer and repository",
-      "last": "2026-12-31T13:55:46Z",
-      "lastGood": "2026-12-31T13:55:46Z",
-      "url": "https://github.com/flisk-sh/gel/actions/runs/52977041437",
+      "last": "2026-12-31T19:57:15Z",
+      "lastGood": "2026-12-31T19:57:15Z",
+      "url": "https://github.com/flisk-sh/gel/actions/runs/53029247570",
       "state": "works"
     },
     {
       "file": "batch.yml",
       "kind": "change",
       "does": "puts every pending org change of a repository in one pull request",
-      "last": "2026-12-31T14:20:34Z",
-      "lastGood": "2026-12-31T14:20:34Z",
-      "url": "https://github.com/flisk-sh/gel/actions/runs/52980670405",
+      "last": "2026-12-31T19:11:04Z",
+      "lastGood": "2026-12-31T19:11:04Z",
+      "url": "https://github.com/flisk-sh/gel/actions/runs/53023054501",
       "state": "works"
     },
     {
       "file": "bench-move.yml",
       "kind": "change",
       "does": "moves a root bench/ folder to docs/bench/",
-      "last": "2026-12-31T07:24:45Z",
-      "lastGood": "2026-12-31T07:24:45Z",
-      "url": "https://github.com/flisk-sh/gel/actions/runs/52923183297",
+      "last": "2026-12-31T14:55:27Z",
+      "lastGood": "2026-12-31T14:55:27Z",
+      "url": "https://github.com/flisk-sh/gel/actions/runs/52985778120",
       "state": "works"
     },
     {
       "file": "bench-refresh.yml",
       "kind": "change",
       "does": "fallback of the batch: fresh MCP measurements",
-      "last": "2026-12-31T14:25:12Z",
-      "lastGood": "2026-12-31T14:25:12Z",
-      "url": "https://github.com/flisk-sh/gel/actions/runs/52981356200",
+      "last": "2026-12-31T14:49:45Z",
+      "lastGood": "2026-12-31T14:49:45Z",
+      "url": "https://github.com/flisk-sh/gel/actions/runs/52984950754",
       "state": "works"
     },
     {
       "file": "ci-trim.yml",
       "kind": "change",
       "does": "fallback of the batch: CI cuts",
-      "last": "2026-12-31T08:26:08Z",
-      "lastGood": "2026-12-31T08:26:08Z",
-      "url": "https://github.com/flisk-sh/gel/actions/runs/52931178928",
+      "last": "2026-12-31T15:44:42Z",
+      "lastGood": "2026-12-31T15:44:42Z",
+      "url": "https://github.com/flisk-sh/gel/actions/runs/52993134487",
       "state": "works"
     },
     {
@@ -1064,9 +1004,9 @@
       "file": "codeowners.yml",
       "kind": "change",
       "does": "fallback of the batch: code owners",
-      "last": "2026-12-31T07:24:50Z",
-      "lastGood": "2026-12-31T07:24:50Z",
-      "url": "https://github.com/flisk-sh/gel/actions/runs/52923194358",
+      "last": "2026-12-31T14:53:05Z",
+      "lastGood": "2026-12-31T14:53:05Z",
+      "url": "https://github.com/flisk-sh/gel/actions/runs/52985433687",
       "state": "works"
     },
     {
@@ -1082,27 +1022,27 @@
       "file": "deploy-event.yml",
       "kind": "change",
       "does": "fallback of the batch: deploy again after a token change",
-      "last": "2026-12-31T07:55:39Z",
-      "lastGood": "2026-12-31T07:55:39Z",
-      "url": "https://github.com/flisk-sh/gel/actions/runs/52927117747",
+      "last": "2026-12-31T15:20:59Z",
+      "lastGood": "2026-12-31T15:20:59Z",
+      "url": "https://github.com/flisk-sh/gel/actions/runs/52989601927",
       "state": "works"
     },
     {
       "file": "deploy-workflow.yml",
       "kind": "change",
       "does": "fallback of the batch: the shared deploy",
-      "last": "2026-12-31T09:12:09Z",
-      "lastGood": "2026-12-31T09:12:09Z",
-      "url": "https://github.com/flisk-sh/gel/actions/runs/52937454280",
+      "last": "2026-12-31T16:33:03Z",
+      "lastGood": "2026-12-31T16:33:03Z",
+      "url": "https://github.com/flisk-sh/gel/actions/runs/53000349963",
       "state": "works"
     },
     {
       "file": "ensure-endowment.yml",
       "kind": "change",
       "does": "turns the endowment check on in the pilot repositories",
-      "last": "2026-12-31T08:26:15Z",
-      "lastGood": "2026-12-31T08:26:15Z",
-      "url": "https://github.com/flisk-sh/gel/actions/runs/52931195044",
+      "last": "2026-12-31T15:44:29Z",
+      "lastGood": "2026-12-31T15:44:29Z",
+      "url": "https://github.com/flisk-sh/gel/actions/runs/52993103947",
       "state": "works"
     },
     {
@@ -1118,18 +1058,18 @@
       "file": "found.yml",
       "kind": "change",
       "does": "adds what Ranker found to the awesome lists, after a check",
-      "last": "2026-12-31T07:25:00Z",
-      "lastGood": "2026-12-31T07:25:00Z",
-      "url": "https://github.com/flisk-sh/gel/actions/runs/52923214651",
+      "last": "2026-12-31T14:53:43Z",
+      "lastGood": "2026-12-31T14:53:43Z",
+      "url": "https://github.com/flisk-sh/gel/actions/runs/52985524354",
       "state": "works"
     },
     {
       "file": "open-source.yml",
       "kind": "change",
       "does": "adds a missing licence, and topics and a description where there are none",
-      "last": "2026-12-31T07:25:09Z",
-      "lastGood": "2026-12-31T07:25:09Z",
-      "url": "https://github.com/flisk-sh/gel/actions/runs/52923238208",
+      "last": "2026-12-31T14:57:02Z",
+      "lastGood": "2026-12-31T14:57:02Z",
+      "url": "https://github.com/flisk-sh/gel/actions/runs/52985998232",
       "state": "works"
     },
     {
@@ -1145,9 +1085,9 @@
       "file": "safe-deploy.yml",
       "kind": "change",
       "does": "fallback of the batch: roll back a broken deploy",
-      "last": "2026-12-31T13:18:02Z",
-      "lastGood": "2026-12-31T13:18:02Z",
-      "url": "https://github.com/flisk-sh/gel/actions/runs/52971657093",
+      "last": "2026-12-31T20:15:15Z",
+      "lastGood": "2026-12-31T20:15:15Z",
+      "url": "https://github.com/flisk-sh/gel/actions/runs/53031674868",
       "state": "works"
     },
     {
@@ -1172,18 +1112,18 @@
       "file": "merge-green.yml",
       "kind": "on-pr",
       "does": "merges agent, Dependabot and org pull requests that are green",
-      "last": "2026-12-31T14:34:14Z",
-      "lastGood": "2026-12-31T14:34:14Z",
-      "url": "https://github.com/flisk-sh/gel/actions/runs/52982684367",
+      "last": "2026-12-31T20:12:25Z",
+      "lastGood": "2026-12-31T20:12:25Z",
+      "url": "https://github.com/flisk-sh/gel/actions/runs/53031286202",
       "state": "works"
     },
     {
       "file": "pr-conflicts.yml",
       "kind": "on-pr",
       "does": "resolves conflicts on our own branches",
-      "last": "2026-12-31T14:14:14Z",
-      "lastGood": "2026-12-31T14:14:14Z",
-      "url": "https://github.com/flisk-sh/gel/actions/runs/52979729728",
+      "last": "2026-12-31T20:12:48Z",
+      "lastGood": "2026-12-31T20:12:48Z",
+      "url": "https://github.com/flisk-sh/gel/actions/runs/53031337379",
       "state": "works"
     },
     {
@@ -1191,9 +1131,9 @@
       "kind": "on-pr",
       "does": "thanks a contributor after a merge",
       "state": "nothing to do",
-      "last": "2026-12-31T14:14:15Z",
+      "last": "2026-12-31T16:26:21Z",
       "lastGood": null,
-      "url": "https://github.com/flisk-sh/gel/actions/runs/52979730606"
+      "url": "https://github.com/flisk-sh/gel/actions/runs/52999348292"
     },
     {
       "file": "day-watch.yml",
@@ -1208,18 +1148,18 @@
       "file": "fix-report.yml",
       "kind": "watch",
       "does": "writes this page and the fixers' numbers",
-      "last": "2026-12-31T08:40:17Z",
-      "lastGood": "2026-12-31T08:40:17Z",
-      "url": "https://github.com/flisk-sh/gel/actions/runs/52933105671",
+      "last": "2026-12-31T14:34:36Z",
+      "lastGood": "2026-12-31T14:34:36Z",
+      "url": "https://github.com/flisk-sh/gel/actions/runs/52982735141",
       "state": "works"
     },
     {
       "file": "heartbeat.yml",
       "kind": "watch",
       "does": "starts the merge job when GitHub's schedule is late",
-      "last": "2026-12-31T14:18:58Z",
-      "lastGood": "2026-12-31T14:18:58Z",
-      "url": "https://github.com/flisk-sh/gel/actions/runs/52980430758",
+      "last": "2026-12-31T20:12:31Z",
+      "lastGood": "2026-12-31T20:12:31Z",
+      "url": "https://github.com/flisk-sh/gel/actions/runs/53031297664",
       "state": "works"
     },
     {
@@ -1263,9 +1203,9 @@
       "file": "nightly-coverage.yml",
       "kind": "watch",
       "does": "starts the MCP autofix again where the night missed a repository",
-      "last": "2026-12-31T13:17:51Z",
-      "lastGood": "2026-12-31T13:17:51Z",
-      "url": "https://github.com/flisk-sh/gel/actions/runs/52971633200",
+      "last": "2026-12-31T19:11:19Z",
+      "lastGood": "2026-12-31T19:11:19Z",
+      "url": "https://github.com/flisk-sh/gel/actions/runs/53023090226",
       "state": "works"
     },
     {
@@ -1281,18 +1221,18 @@
       "file": "open-issues.yml",
       "kind": "watch",
       "does": "lists issues an agent can take",
-      "last": "2026-12-31T13:02:46Z",
-      "lastGood": "2026-12-31T13:02:46Z",
-      "url": "https://github.com/flisk-sh/gel/actions/runs/52969458827",
+      "last": "2026-12-31T18:56:01Z",
+      "lastGood": "2026-12-31T18:56:01Z",
+      "url": "https://github.com/flisk-sh/gel/actions/runs/53020935190",
       "state": "works"
     },
     {
       "file": "person-deletes-watch.yml",
       "kind": "watch",
       "does": "alarm when many people's data is deleted",
-      "last": "2026-12-31T14:13:23Z",
-      "lastGood": "2026-12-31T14:13:23Z",
-      "url": "https://github.com/flisk-sh/gel/actions/runs/52979601507",
+      "last": "2026-12-31T19:57:32Z",
+      "lastGood": "2026-12-31T19:57:32Z",
+      "url": "https://github.com/flisk-sh/gel/actions/runs/53029282662",
       "state": "works"
     },
     {
@@ -1308,63 +1248,63 @@
       "file": "quota-gate.yml",
       "kind": "watch",
       "does": "bot check on a site whose traffic jumps",
-      "last": "2026-12-31T14:34:17Z",
-      "lastGood": "2026-12-31T14:34:17Z",
-      "url": "https://github.com/flisk-sh/gel/actions/runs/52982691746",
+      "last": "2026-12-31T20:27:49Z",
+      "lastGood": "2026-12-31T20:27:49Z",
+      "url": "https://github.com/flisk-sh/gel/actions/runs/53033329906",
       "state": "works"
     },
     {
       "file": "quota-watch.yml",
       "kind": "watch",
       "does": "alarm before the Workers request limit",
-      "last": "2026-12-31T13:48:51Z",
-      "lastGood": "2026-12-31T13:48:51Z",
-      "url": "https://github.com/flisk-sh/gel/actions/runs/52976062371",
+      "last": "2026-12-31T19:42:02Z",
+      "lastGood": "2026-12-31T19:42:02Z",
+      "url": "https://github.com/flisk-sh/gel/actions/runs/53027253405",
       "state": "works"
     },
     {
       "file": "red-defaults.yml",
       "kind": "watch",
       "does": "lists repositories whose main is red",
-      "last": "2026-12-31T13:33:29Z",
-      "lastGood": "2026-12-31T13:33:29Z",
-      "url": "https://github.com/flisk-sh/gel/actions/runs/52973873952",
+      "last": "2026-12-31T19:26:38Z",
+      "lastGood": "2026-12-31T19:26:38Z",
+      "url": "https://github.com/flisk-sh/gel/actions/runs/53025191468",
       "state": "works"
     },
     {
       "file": "ruleset-watch.yml",
       "kind": "watch",
       "does": "checks that main still requires its checks",
-      "last": "2026-12-31T14:14:32Z",
-      "lastGood": "2026-12-31T14:14:32Z",
-      "url": "https://github.com/flisk-sh/gel/actions/runs/52979770325",
+      "last": "2026-12-31T19:57:38Z",
+      "lastGood": "2026-12-31T19:57:38Z",
+      "url": "https://github.com/flisk-sh/gel/actions/runs/53029294904",
       "state": "works"
     },
     {
       "file": "schedule-watchdog.yml",
       "kind": "watch",
       "does": "starts scheduled jobs GitHub skipped, and watches the merge job",
-      "last": "2026-12-31T14:34:16Z",
-      "lastGood": "2026-12-31T14:34:16Z",
-      "url": "https://github.com/flisk-sh/gel/actions/runs/52982688313",
+      "last": "2026-12-31T20:27:47Z",
+      "lastGood": "2026-12-31T20:27:47Z",
+      "url": "https://github.com/flisk-sh/gel/actions/runs/53033326789",
       "state": "works"
     },
     {
       "file": "site-watch.yml",
       "kind": "watch",
       "does": "opens every live site in a browser and checks its sitemap",
-      "last": "2026-12-31T13:18:04Z",
-      "lastGood": "2026-12-31T13:18:04Z",
-      "url": "https://github.com/flisk-sh/gel/actions/runs/52971661527",
+      "last": "2026-12-31T20:09:10Z",
+      "lastGood": "2026-12-31T20:09:10Z",
+      "url": "https://github.com/flisk-sh/gel/actions/runs/53030845031",
       "state": "works"
     },
     {
       "file": "trace-watch.yml",
       "kind": "watch",
       "does": "turns error groups from Traces into reverts and fix-list entries",
-      "last": "2026-12-31T14:30:39Z",
-      "lastGood": "2026-12-31T14:30:39Z",
-      "url": "https://github.com/flisk-sh/gel/actions/runs/52982143269",
+      "last": "2026-12-31T19:52:01Z",
+      "lastGood": "2026-12-31T19:52:01Z",
+      "url": "https://github.com/flisk-sh/gel/actions/runs/53028576447",
       "state": "works"
     },
     {
@@ -1380,45 +1320,45 @@
       "file": "startup-failures.yml",
       "kind": "watch",
       "does": "alarm for workflows GitHub refused to start",
-      "last": "2026-12-31T07:55:58Z",
-      "lastGood": "2026-12-31T07:55:58Z",
-      "url": "https://github.com/flisk-sh/gel/actions/runs/52927156507",
+      "last": "2026-12-31T15:18:27Z",
+      "lastGood": "2026-12-31T15:18:27Z",
+      "url": "https://github.com/flisk-sh/gel/actions/runs/52989221684",
       "state": "works"
     },
     {
       "file": "auto-release.yml",
       "kind": "own",
       "does": "releases GEL",
-      "last": "2026-12-31T13:29:36Z",
-      "lastGood": "2026-12-31T13:29:36Z",
-      "url": "https://github.com/flisk-sh/gel/actions/runs/52973305503",
+      "last": "2026-12-31T18:24:48Z",
+      "lastGood": "2026-12-31T18:24:48Z",
+      "url": "https://github.com/flisk-sh/gel/actions/runs/53016574967",
       "state": "works"
     },
     {
       "file": "ci.yml",
       "kind": "own",
       "does": "tests GEL",
-      "last": "2026-12-31T14:14:14Z",
-      "lastGood": "2026-12-31T14:14:14Z",
-      "url": "https://github.com/flisk-sh/gel/actions/runs/52979729782",
+      "last": "2026-12-31T16:26:21Z",
+      "lastGood": "2026-12-31T16:26:21Z",
+      "url": "https://github.com/flisk-sh/gel/actions/runs/52999347507",
       "state": "works"
     },
     {
       "file": "dogfood.yml",
       "kind": "own",
       "does": "runs the guards on GEL",
-      "last": "2026-12-31T14:14:15Z",
-      "lastGood": "2026-12-31T14:14:15Z",
-      "url": "https://github.com/flisk-sh/gel/actions/runs/52979730134",
+      "last": "2026-12-31T16:26:21Z",
+      "lastGood": "2026-12-31T16:26:21Z",
+      "url": "https://github.com/flisk-sh/gel/actions/runs/52999347562",
       "state": "works"
     },
     {
       "file": "flisk-ci.yml",
       "kind": "own",
       "does": "dependency review and CodeQL for GEL",
-      "last": "2026-12-31T14:14:15Z",
-      "lastGood": "2026-12-31T14:14:15Z",
-      "url": "https://github.com/flisk-sh/gel/actions/runs/52979730156",
+      "last": "2026-12-31T16:26:21Z",
+      "lastGood": "2026-12-31T16:26:21Z",
+      "url": "https://github.com/flisk-sh/gel/actions/runs/52999347831",
       "state": "works"
     },
     {
@@ -1443,9 +1383,9 @@
       "file": "move-v1.yml",
       "kind": "own",
       "does": "moves the v1 tag after a release",
-      "last": "2026-12-31T12:18:38Z",
-      "lastGood": "2026-12-31T12:18:38Z",
-      "url": "https://github.com/flisk-sh/gel/actions/runs/52963283479",
+      "last": "2026-12-31T18:25:06Z",
+      "lastGood": "2026-12-31T18:25:06Z",
+      "url": "https://github.com/flisk-sh/gel/actions/runs/53016616051",
       "state": "works"
     },
     {
