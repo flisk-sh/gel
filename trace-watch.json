@@ -1,5 +1,5 @@
 {
-  "at": "2026-12-31T06:25:12.312Z",
+  "at": "2026-12-31T06:36:04.774Z",
   "repos": {
     "flisk-sh/chat": [
       "Trace group 3d2e68afbb775816: chat / unexpected, 9 events, first 2026-12-29T00:22Z, last 2026-12-30T23:00Z, commit e120dd4. The error text is in flisk-sh/.github-private, branch trace-notes, trace-notes.json; do not copy it into a public place. Looks like a known mistake: value-missing-in-the-page, see docs/trace-groups.md of flisk-sh/gel. Our own code threw it. It came back after https://github.com/flisk-sh/chat/pull/1272: read that one first and look for another cause.",
