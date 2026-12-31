@@ -1,5 +1,5 @@
 {
-  "at": "2026-12-31T22:02:04.223Z",
+  "at": "2026-12-31T23:43:00.877Z",
   "repos": [
     {
       "repo": "flisk-sh/chat",
@@ -1965,6 +1965,91 @@
       ]
     },
     {
+      "repo": "flisk-sh/gel",
+      "branch": "main",
+      "open": 10,
+      "taken": 0,
+      "hunts": [],
+      "queue": [
+        {
+          "number": 209,
+          "title": "directory: Flisk App Builder (flisk-sh/flisk-cli)",
+          "labels": [
+            "directory-finding"
+          ],
+          "priority": 5,
+          "author": "github-actions[bot]",
+          "created": "2026-12-19"
+        },
+        {
+          "number": 210,
+          "title": "directory: AI Agent Jobs Board (flisk-sh/jobs)",
+          "labels": [
+            "directory-finding"
+          ],
+          "priority": 5,
+          "author": "github-actions[bot]",
+          "created": "2026-12-19"
+        },
+        {
+          "number": 226,
+          "title": "GEL misses these SonarCloud rules",
+          "labels": [],
+          "priority": 5,
+          "author": "github-actions[bot]",
+          "created": "2026-12-20"
+        },
+        {
+          "number": 886,
+          "title": "GEL loop: errors in Traces that need the owner",
+          "labels": [],
+          "priority": 5,
+          "author": "github-actions[bot]",
+          "created": "2026-12-30"
+        },
+        {
+          "number": 891,
+          "title": "GEL autofix stuck: mixed-words in flisk-sh/fleet",
+          "labels": [],
+          "priority": 5,
+          "author": "github-actions[bot]",
+          "created": "2026-12-31"
+        },
+        {
+          "number": 892,
+          "title": "GEL autofix stuck: mixed-words in flisk-sh/host",
+          "labels": [],
+          "priority": 5,
+          "author": "github-actions[bot]",
+          "created": "2026-12-31"
+        },
+        {
+          "number": 894,
+          "title": "GEL loop: the fixer cannot open a live site",
+          "labels": [],
+          "priority": 5,
+          "author": "github-actions[bot]",
+          "created": "2026-12-31"
+        },
+        {
+          "number": 895,
+          "title": "Workers requests: the account is heading for the daily limit",
+          "labels": [],
+          "priority": 5,
+          "author": "github-actions[bot]",
+          "created": "2026-12-31"
+        },
+        {
+          "number": 905,
+          "title": "GEL autofix stuck: docker-hardening in flisk-sh/flisk-saas-starter",
+          "labels": [],
+          "priority": 5,
+          "author": "github-actions[bot]",
+          "created": "2026-12-31"
+        }
+      ]
+    },
+    {
       "repo": "flisk-sh/fliskos",
       "branch": "main",
       "open": 12,
@@ -2315,83 +2400,6 @@
           "priority": 5,
           "author": "odykyi",
           "created": "2026-12-11"
-        }
-      ]
-    },
-    {
-      "repo": "flisk-sh/gel",
-      "branch": "main",
-      "open": 9,
-      "taken": 0,
-      "hunts": [],
-      "queue": [
-        {
-          "number": 209,
-          "title": "directory: Flisk App Builder (flisk-sh/flisk-cli)",
-          "labels": [
-            "directory-finding"
-          ],
-          "priority": 5,
-          "author": "github-actions[bot]",
-          "created": "2026-12-19"
-        },
-        {
-          "number": 210,
-          "title": "directory: AI Agent Jobs Board (flisk-sh/jobs)",
-          "labels": [
-            "directory-finding"
-          ],
-          "priority": 5,
-          "author": "github-actions[bot]",
-          "created": "2026-12-19"
-        },
-        {
-          "number": 226,
-          "title": "GEL misses these SonarCloud rules",
-          "labels": [],
-          "priority": 5,
-          "author": "github-actions[bot]",
-          "created": "2026-12-20"
-        },
-        {
-          "number": 886,
-          "title": "GEL loop: errors in Traces that need the owner",
-          "labels": [],
-          "priority": 5,
-          "author": "github-actions[bot]",
-          "created": "2026-12-30"
-        },
-        {
-          "number": 891,
-          "title": "GEL autofix stuck: mixed-words in flisk-sh/fleet",
-          "labels": [],
-          "priority": 5,
-          "author": "github-actions[bot]",
-          "created": "2026-12-31"
-        },
-        {
-          "number": 892,
-          "title": "GEL autofix stuck: mixed-words in flisk-sh/host",
-          "labels": [],
-          "priority": 5,
-          "author": "github-actions[bot]",
-          "created": "2026-12-31"
-        },
-        {
-          "number": 894,
-          "title": "GEL loop: the fixer cannot open a live site",
-          "labels": [],
-          "priority": 5,
-          "author": "github-actions[bot]",
-          "created": "2026-12-31"
-        },
-        {
-          "number": 895,
-          "title": "Workers requests: the account is heading for the daily limit",
-          "labels": [],
-          "priority": 5,
-          "author": "github-actions[bot]",
-          "created": "2026-12-31"
         }
       ]
     },
