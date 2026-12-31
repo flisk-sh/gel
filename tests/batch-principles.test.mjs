@@ -64,3 +64,7 @@ test("it lands through the batch like the others", async () => {
   const { planned } = await planRepo([principles], { repo: "flisk-sh/maps", read: (p) => (p.endsWith("gel.yml") ? "x" : null) });
   assert.equal(planned[0].label, "principles");
 });
+
+test("the block asks for one main way in for a program", () => {
+  assert.match(BLOCK, /one main way in/);
+});
