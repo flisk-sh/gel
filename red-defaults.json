@@ -1,13 +1,16 @@
 {
-  "at": "2026-12-31T14:44:47.173Z",
+  "at": "2026-12-31T15:33:23.620Z",
   "guide": "Red checks and lines that start with \"Workflow\". How to repair it: docs/red-checks.md of flisk-sh/gel",
   "red": [
     {
-      "repo": "flisk-sh/pages",
+      "repo": "flisk-sh/create-flisk",
       "branch": "main",
       "private": false,
       "failing": [
-        "Workflow \"docker in /.\" failed in its newest run, on an older commit, so the checks of the newest one can be green: job Dependabot, step Run Dependabot, https://github.com/flisk-sh/pages/actions/runs/52682335615. How to repair it: docs/red-checks.md of flisk-sh/gel"
+        "Spell check (cancelled)",
+        "Build and validate package (cancelled)",
+        "gel / GEL guards (cancelled)",
+        "Renamed package names (cancelled)"
       ]
     },
     {
@@ -19,11 +22,11 @@
       ]
     },
     {
-      "repo": "flisk-sh/flisk-cli",
+      "repo": "flisk-sh/partners",
       "branch": "main",
       "private": false,
       "failing": [
-        "PR bot (cancelled)"
+        "Live site https://ads.flisk.si/: /sitemap.xml lists addresses that are not https://ads.flisk.si/: 6 (https://partners.flisk.si/, https://partners.flisk.si/new, ...). Each site lists only its own pages"
       ]
     },
     {
@@ -37,14 +40,6 @@
     }
   ],
   "waiting": [
-    {
-      "repo": "flisk-sh/partners",
-      "branch": "main",
-      "private": false,
-      "failing": [
-        "Live site https://ads.flisk.si/: /sitemap.xml lists addresses that are not https://ads.flisk.si/: 6 (https://partners.flisk.si/, https://partners.flisk.si/new, ...). Each site lists only its own pages"
-      ]
-    },
     {
       "repo": "flisk-sh/search",
       "branch": "main",
@@ -94,17 +89,6 @@
       "private": false,
       "failing": [
         "Live site https://usage.flisk.si/: sends visitors to https://platform.flisk.si with 302, a temporary redirect: answer 301 or 308"
-      ]
-    },
-    {
-      "repo": "flisk-sh/create-flisk",
-      "branch": "main",
-      "private": false,
-      "failing": [
-        "Spell check (cancelled)",
-        "Build and validate package (cancelled)",
-        "gel / GEL guards (cancelled)",
-        "Renamed package names (cancelled)"
       ]
     },
     {
@@ -348,7 +332,9 @@
       "since": "2026-12-30T08:43:00.397Z",
       "failing": [
         "Workflow \"Ensure deploy workflow\" failed in its newest run, on an older commit, so the checks of the newest one can be green: job deploy-workflow, step Open or move one deploy PR per repo, https://github.com/flisk-sh/gel/actions/runs/52790113763. How to repair it: docs/red-checks.md of flisk-sh/gel"
-      ]
+      ],
+      "fixedAt": "2026-12-31T15:33:23.620Z",
+      "pr": "https://github.com/flisk-sh/gel/pull/902"
     },
     "flisk-sh/bot": {
       "since": "2026-12-28T07:32:54.243Z",
@@ -466,7 +452,9 @@
       "since": "2026-12-31T14:44:47.173Z",
       "failing": [
         "PR bot (cancelled)"
-      ]
+      ],
+      "fixedAt": "2026-12-31T15:33:23.620Z",
+      "pr": "https://github.com/flisk-sh/flisk-cli/pull/1560"
     },
     "flisk-sh/releases": {
       "since": "2026-12-25T00:17:00.304Z",
