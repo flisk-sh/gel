@@ -64,7 +64,7 @@ export function hitsFor(file, text) {
     const [, op, rest = ""] = /^\s*(\w+)\s(.*)$/s.exec(t) ?? [];
     const kw = op?.toUpperCase();
     if (kw === "FROM") {
-      const [image, as, stage] = rest.replace(/--\S+\s+/g, "").trim().split(/\s+/);
+      const [image, as, stage] = rest.trim().split(/\s+/).filter((w) => !w.startsWith("--"));
       from = { line, image: rest, stage: as?.toUpperCase() === "AS" ? stage.toLowerCase() : null };
       user = stages.get(image.toLowerCase()) ?? null;
     }
