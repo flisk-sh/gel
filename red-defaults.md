@@ -1,4 +1,4 @@
-# Red default branches (2026-12-31 09:37 UTC)
+# Red default branches (2026-12-31 10:41 UTC)
 
 70 fixed, 13 still red.
 
@@ -6,13 +6,13 @@
 
 | Repository | Was failing | Red since | Fixed | Pull request |
 |---|---|---|---|---|
+| flisk-sh/flisk.si | Live sites with the menu of assets/side.js, all 3 of them, side menu: "API keys" is lit, and another page is open (wide, empty and 1 more), Live sites with the menu of assets/side.js, all 3 of them, side menu: there is no side menu (phone, empty) | 2026-12-28 06:25 | 2026-12-31 10:41 | https://github.com/flisk-sh/flisk.si/pull/292 |
 | flisk-sh/flisk-inference | SonarCloud Code Analysis | 2026-12-30 23:35 | 2026-12-31 09:37 | https://github.com/flisk-sh/flisk-inference/pull/300 |
 | flisk-sh/maps | Workflow "Places" failed in its newest run, on an older commit, so the checks of the newest one can be green: job Build places, step Build the next regions, https://github.com/flisk-sh/maps/actions/runs/52706855078. How to repair it: docs/red-checks.md of flisk-sh/gel | 2026-12-30 08:43 | 2026-12-31 08:34 | https://github.com/flisk-sh/maps/pull/114 |
 | flisk-sh/sdd | smoke-install (macos-latest) (cancelled) | 2026-12-29 20:24 | 2026-12-31 07:36 | https://github.com/flisk-sh/sdd/pull/14 |
 | flisk-sh/skill-news | deploy / Deploy | 2026-12-29 21:08 | 2026-12-31 07:36 | https://github.com/flisk-sh/skill-news/pull/50 |
 | flisk-sh/business | Live site https://business.flisk.si/ side menu: sticks out of the menu: "sample" (folded, twelve projects) | 2026-12-29 22:39 | 2026-12-31 06:33 | https://github.com/flisk-sh/business/pull/46 |
 | flisk-sh/trends | Live site https://trends.flisk.si/ side menu: sticks out of the menu: "Appearance" (folded, twelve projects) | 2026-12-30 06:38 | 2026-12-31 06:33 | https://github.com/flisk-sh/trends/pull/34 |
-| flisk-sh/flisk-cli | PR bot (cancelled) | 2026-12-29 21:08 | 2026-12-31 05:31 | https://github.com/flisk-sh/flisk-cli/pull/1560 |
 | flisk-sh/citable | Trace group 2b5f72af7303d1ef: citable /page error, 1 events, first 2026-12-30T14:59Z, last 2026-12-30T14:59Z, commit unknown. The error text is in flisk-sh/.github-private, branch trace-notes, trace-notes.json; do not copy it into a public place. | 2026-12-30 19:45 | 2026-12-30 23:35 | https://github.com/flisk-sh/citable/pull/197 |
 | flisk-sh/secrets | rotate | 2026-12-30 13:34 | 2026-12-30 22:33 | https://github.com/flisk-sh/secrets/pull/179 |
 | flisk-sh/traces | gel / GEL guards | 2026-12-29 22:39 | 2026-12-30 19:45 | https://github.com/flisk-sh/traces/pull/119 |
@@ -81,7 +81,6 @@
 
 | Repository | Failing | Red since |
 |---|---|---|
-| flisk-sh/flisk.si | Live sites with the menu of assets/side.js, all 3 of them, side menu: "API keys" is lit, and another page is open (wide, empty and 1 more), Live sites with the menu of assets/side.js, all 3 of them, side menu: there is no side menu (phone, empty) | 2026-12-28 06:25 |
 | flisk-sh/code | SonarCloud Code Analysis | 2026-12-28 14:24 |
 | flisk-sh/partners | Live site https://ads.flisk.si/: /sitemap.xml lists addresses that are not https://ads.flisk.si/: 6 (https://partners.flisk.si/, https://partners.flisk.si/new, ...). Each site lists only its own pages | 2026-12-28 19:33 |
 | flisk-sh/awesome-claude-skills | Live site https://tools.flisk.si/: /sitemap.xml lists addresses that are not https://tools.flisk.si/: 405 (https://skills.flisk.si/, https://skills.flisk.si/listing/alirezarezvani-a11y-audit, ...). Each site lists only its own pages | 2026-12-30 01:30 |
@@ -94,6 +93,7 @@
 | flisk-sh/usage | Live site https://usage.flisk.si/: sends visitors to https://platform.flisk.si with 302, a temporary redirect: answer 301 or 308 | 2026-12-31 01:39 |
 | flisk-sh/browser | CI passed, health / Deploy health, mac | 2026-12-31 02:43 |
 | flisk-sh/awesome-github-repos | facts (cancelled) | 2026-12-31 08:34 |
+| flisk-sh/flisk-cli | PR bot (cancelled) | 2026-12-31 10:41 |
 ## Kinds of mistakes
 
 What the merged fixes of the last 90 days say about themselves ([why](https://github.com/flisk-sh/gel/blob/main/docs/adr/0106-a-mistake-seen-twice-goes-on-the-fix-list.md)).
