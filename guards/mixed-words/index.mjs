@@ -7,7 +7,7 @@
 // An avoided word in backticks is exact code and needs no such pair. One that ends in `_` is the start of an id: "org_1", `org_${id}`.
 import { isTestPath } from "../../lib/fs.mjs";
 import { isGlossary, joinGlossaries, parseGlossary } from "../../lib/glossary.mjs";
-import { addressPlan, parseAddresses } from "../../lib/page-address.mjs";
+import { addressPlan, parseAddresses, pathRule, queryPages } from "../../lib/page-address.mjs";
 import { visibleWords } from "../../lib/visible-words.mjs";
 
 export const name = "mixed-words";
@@ -108,7 +108,9 @@ export function addressesOf(files, read, shared) {
   return addressPlan(table, load((f) => readable(f)), load((f) => CONFIG.test(f)));
 }
 
-const message = (u) => (u.address
+const message = (u) => (u.query
+  ? `"${u.text}" names a page after the question mark: the glossary says a page has its own path`
+  : u.address
   ? `"${u.text}" is an old address: the glossary says ${u.term}`
   : u.twin
   ? `"${u.text}" and "${u.twin}" are two words for one thing: the glossary says ${u.term}`
@@ -121,12 +123,14 @@ const message = (u) => (u.address
 export function run({ files, read, ctx = {}, changes, readBase }) {
   const terms = termsOf(files, read, ctx?.glossary);
   const moves = addressesOf(files, read, ctx?.glossary);
-  if (!terms.length && !moves.length) return { pass: true, findings: [] };
+  const paths = pathRule(ctx?.glossary);
+  if (!terms.length && !moves.length && !paths) return { pass: true, findings: [] };
   const sources = files.filter(readable).map((f) => ({ file: f, text: read(f) })).filter((s) => s.text != null);
   const seen = sources.flatMap((s) => visibleWords(s.file, s.text, terms).map((v) => ({ file: s.file, line: v.line, text: v.whole.trim().slice(0, 80), term: v.term, twin: null })));
   const at = new Set(seen.map((u) => `${u.file}\0${u.line}\0${u.term}`));
   let found = [...uses(terms, sources).filter((u) => !at.has(`${u.file}\0${u.line}\0${u.term}`)), ...seen];
   for (const m of moves) for (const p of m.places) found.push({ file: p.file, line: p.line, text: p.was.replace(/^["'`]/, ""), term: m.to, twin: null, address: true });
+  if (paths) found.push(...queryPages(sources).map((q) => ({ ...q, term: null, twin: null, query: true })));
   const compared = Boolean(changes && readBase);
   if (compared) {
     const from = new Map(changes.filter((c) => c.status !== "D").map((c) => [c.file, c.status === "A" ? null : c.from ?? c.file]));

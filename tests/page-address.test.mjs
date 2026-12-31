@@ -1,7 +1,7 @@
 import { test } from "node:test";
 import assert from "node:assert/strict";
 import { run } from "../guards/mixed-words/index.mjs";
-import { addressTest, moveAddresses } from "../lib/fix-mixed-words.mjs";
+import { addressTest, fixLinks, moveAddresses } from "../lib/fix-mixed-words.mjs";
 import { addressPlan, parseAddresses } from "../lib/page-address.mjs";
 
 const TABLE = "## Page addresses\n\n| Kind | Address to use | Old addresses | Note |\n| --- | --- | --- | --- |\n| Sign out | `/auth/signout` | `/auth/logout`, `/logout` | |\n| Sign in | `/auth/start` | `/login`, `/auth/github` (also a callback) | |\n\n## Other\n\n| a | `/x` | `/y` | |\n";
@@ -43,4 +43,21 @@ test("the guard reports what the fixer would move", () => {
   const findings = run({ files: ["src/a.js"], read: () => SITE, ctx: { glossary: TABLE } }).findings;
   assert.equal(findings.length, 3);
   assert.match(findings[0].message, /old address: the glossary says \/auth\/signout/);
+});
+
+const RULE = `**A page is a path, not a query**\n\n${TABLE}`;
+
+test("a page named after the question mark is reported, where the glossary says a page is a path", () => {
+  const site = "const a = `<a href=\"/console?section=keys\">`;\nfetch(`/repos?per_page=100&page=2`);\nconst b = 'https://example.com/?tab=keys';\nconst c = '?tab=agents';\n// href='?section=old'";
+  const at = (glossary) => run({ files: ["src/a.js"], read: () => site, ctx: { glossary } }).findings.map((f) => f.line);
+  assert.deepEqual(at(RULE), [1, 4]);
+  assert.deepEqual(at(TABLE), []);
+});
+
+test("links to a site that moved change; other sites, unknown pages and tests of a redirect stay", () => {
+  const src = new Map([["src/a.js", "a('https://inference.flisk.si/?section=keys&utm_source=x'); b('https://fleet.flisk.si/console?section=usage'); c('https://chat.flisk.si/settings?section=ai'); d('https://ads.flisk.si/console?section=keys'); e('https://inference.flisk.si/?section=nope')"]]);
+  const res = fixLinks(src, new Map([["tests/a.test.js", "ok('https://fleet.flisk.si/console?section=usage'); old('https://host.flisk.si/console?section=keys')"]]));
+  assert.equal(res.texts.get("src/a.js"), "a('https://inference.flisk.si/keys?utm_source=x'); b('https://fleet.flisk.si/activity'); c('https://chat.flisk.si/settings/ai'); d('https://ads.flisk.si/console?section=keys'); e('https://inference.flisk.si/?section=nope')");
+  assert.equal(res.texts.get("tests/a.test.js"), "ok('https://fleet.flisk.si/activity'); old('https://host.flisk.si/console?section=keys')");
+  assert.equal(res.fixed, 3);
 });
