@@ -1,5 +1,5 @@
 {
-  "at": "2026-12-31T18:58:03.855Z",
+  "at": "2026-12-31T22:02:04.223Z",
   "repos": [
     {
       "repo": "flisk-sh/chat",
@@ -683,7 +683,7 @@
     {
       "repo": "flisk-sh/flisk-cli",
       "branch": "main",
-      "open": 65,
+      "open": 64,
       "taken": 0,
       "hunts": [],
       "queue": [
