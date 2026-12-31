@@ -1,8 +1,12 @@
 {
-  "at": "2026-12-30T23:11:44.010Z",
+  "at": "2026-12-31T01:00:03.288Z",
   "repos": {
     "flisk-sh/chat": [
       "Trace group 3d2e68afbb775816: chat / unexpected, 9 events, first 2026-12-29T00:22Z, last 2026-12-30T23:00Z, commit e120dd4. The error text is in flisk-sh/.github-private, branch trace-notes, trace-notes.json; do not copy it into a public place. Looks like a known mistake: value-missing-in-the-page, see docs/trace-groups.md of flisk-sh/gel. Our own code threw it. It came back after https://github.com/flisk-sh/chat/pull/1272: read that one first and look for another cause."
+    ],
+    "flisk-sh/flisk-inference": [
+      "Trace group 0a163c9d58962708: inference /page error, 1 events, first 2026-12-30T23:06Z, last 2026-12-30T23:06Z, commit unknown. The error text is in flisk-sh/.github-private, branch trace-notes, trace-notes.json; do not copy it into a public place. Our own code threw it.",
+      "Trace group 0961cc1267c2a32f: inference /providers/openrouter/v<n>/chat/completions error, 13 events, first 2026-12-31T00:07Z, last 2026-12-31T00:22Z, commit unknown. The error text is in flisk-sh/.github-private, branch trace-notes, trace-notes.json; do not copy it into a public place."
     ]
   },
   "groups": {
@@ -25,6 +29,13 @@
       "status": "checking",
       "until": "2026-12-31T13:32:30.000Z",
       "how": "fixed"
+    },
+    "0961cc1267c2a32f": {
+      "repo": "flisk-sh/flisk-inference",
+      "since": "2026-12-31T01:00:03.288Z",
+      "listedAt": "2026-12-31T01:00:03.288Z",
+      "last": "2026-12-31T00:22:25.102Z",
+      "status": "open"
     },
     "86194a73237c8b17": {
       "repo": "flisk-sh/bot",
@@ -64,6 +75,13 @@
       "status": "done",
       "doneAt": "2026-12-30T00:51:42.899Z",
       "how": "fixed"
+    },
+    "0a163c9d58962708": {
+      "repo": "flisk-sh/flisk-inference",
+      "since": "2026-12-31T01:00:03.288Z",
+      "listedAt": "2026-12-31T01:00:03.288Z",
+      "last": "2026-12-30T23:06:44.546Z",
+      "status": "open"
     },
     "2b5f72af7303d1ef": {
       "repo": "flisk-sh/citable",
@@ -192,16 +210,6 @@
       "until": "2027-01-03T12:46:23.000Z",
       "how": "fixed"
     },
-    "e6f5877da1249e23": {
-      "repo": "flisk-sh/platform",
-      "since": "2026-12-27T22:18:24.494Z",
-      "last": "2026-12-27T23:24:51.989Z",
-      "pr": "https://github.com/flisk-sh/platform/pull/115",
-      "mergedAt": "2026-12-27T23:27:56Z",
-      "status": "done",
-      "doneAt": "2026-12-29T00:55:36.282Z",
-      "how": "fixed"
-    },
     "3d2e68afbb775816": {
       "repo": "flisk-sh/chat",
       "since": "2026-12-29T00:55:36.282Z",
@@ -254,6 +262,16 @@
       "last": "2026-12-28T22:32:23.960Z",
       "status": "quiet",
       "doneAt": "2026-12-29T16:45:53.686Z"
+    },
+    "e6f5877da1249e23": {
+      "repo": "flisk-sh/platform",
+      "since": "2026-12-27T22:18:24.494Z",
+      "last": "2026-12-27T23:24:51.989Z",
+      "pr": "https://github.com/flisk-sh/platform/pull/115",
+      "mergedAt": "2026-12-27T23:27:56Z",
+      "status": "done",
+      "doneAt": "2026-12-29T00:55:36.282Z",
+      "how": "fixed"
     },
     "6c38d96dfec4e38a": {
       "repo": "flisk-sh/chat",
@@ -957,7 +975,7 @@
     "reverted": 0,
     "checking": 11,
     "fixing": 0,
-    "waiting": 2,
+    "waiting": 4,
     "came_back": 1,
     "looked": 8,
     "needs_owner": 1,
