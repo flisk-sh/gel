@@ -1,5 +1,5 @@
 {
-  "at": "2026-12-31T15:33:23.620Z",
+  "at": "2026-12-31T15:58:46.543Z",
   "guide": "Red checks and lines that start with \"Workflow\". How to repair it: docs/red-checks.md of flisk-sh/gel",
   "red": [
     {
@@ -286,7 +286,9 @@
       "since": "2026-12-30T05:38:14.735Z",
       "failing": [
         "Workflow \"docker in /.\" failed in its newest run, on an older commit, so the checks of the newest one can be green: job Dependabot, step Run Dependabot, https://github.com/flisk-sh/pages/actions/runs/52682335615. How to repair it: docs/red-checks.md of flisk-sh/gel"
-      ]
+      ],
+      "fixedAt": "2026-12-31T15:58:46.543Z",
+      "pr": "https://github.com/flisk-sh/pages/pull/448"
     },
     "flisk-sh/flisk-marketplaces": {
       "since": "2026-12-20T22:15:43.582Z",
