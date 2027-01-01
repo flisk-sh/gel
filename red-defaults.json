@@ -1,52 +1,21 @@
 {
-  "at": "2027-01-01T02:22:05.881Z",
+  "at": "2027-01-01T03:30:06.938Z",
   "guide": "Red checks and lines that start with \"Workflow\". How to repair it: docs/red-checks.md of flisk-sh/gel",
   "red": [
-    {
-      "repo": "flisk-sh/platform",
-      "branch": "main",
-      "private": false,
-      "failing": [
-        "fresh",
-        "Workflow \"SDK release\" failed in its newest run, on an older commit, so the checks of the newest one can be green: job pack, step Run bun run sdk check, https://github.com/flisk-sh/platform/actions/runs/52876850967. How to repair it: docs/red-checks.md of flisk-sh/gel"
-      ]
-    },
-    {
-      "repo": "flisk-sh/usage",
-      "branch": "main",
-      "private": false,
-      "failing": [
-        "Live site https://usage.flisk.si/: sends visitors to https://platform.flisk.si with 302, a temporary redirect: answer 301 or 308"
-      ]
-    },
-    {
-      "repo": "flisk-sh/gel",
-      "branch": "main",
-      "private": false,
-      "failing": [
-        "batch",
-        "Mistake seen again: unknown-address-without-page, fixed 2 times in 2 repositories (https://github.com/flisk-sh/partners/pull/85, https://github.com/flisk-sh/pin-check/pull/52). Read those fixes. Add a check that finds the code from before each of them and nothing after it, at the level report, or widen the check that should have found it. The pull request is a fix with the lines \"Mistake: unknown-address-without-page\" and \"Keeps: rule <the check>\"",
-        "Mistake seen again: dropped-connection-not-retried, fixed 2 times in 2 repositories (https://github.com/flisk-sh/badges/pull/65, https://github.com/flisk-sh/search/pull/189). Read those fixes. Add a check that finds the code from before each of them and nothing after it, at the level report, or widen the check that should have found it. The pull request is a fix with the lines \"Mistake: dropped-connection-not-retried\" and \"Keeps: rule <the check>\"",
-        "Mistake seen again: one-case-of-two, fixed 2 times in 2 repositories (https://github.com/flisk-sh/grow/pull/312, https://github.com/flisk-sh/chat/pull/1255). Read those fixes. Add a check that finds the code from before each of them and nothing after it, at the level report, or widen the check that should have found it. The pull request is a fix with the lines \"Mistake: one-case-of-two\" and \"Keeps: rule <the check>\"",
-        "Warnings to judge: package-metadata, 424 open in 57 repositories. Read the code at each of these places and decide whether you would change it because of the warning: flisk-sh/flisk-example services/appointment/appointment-api/package.json:1, flisk-sh/flisk-user-management services/compliance/user-audit-api/package.json:1, flisk-sh/flisk-erp-system services/analytics/analytics-portal-api/package.json:1, flisk-sh/search web/package.json:1, flisk-sh/flisk-cli cli/templates/langgraph/agent/package.json:1, flisk-sh/library package.json:1, flisk-sh/mail-score package.json:1, flisk-sh/flisk-restaurant-example services/guest/reservation-api/package.json:1, flisk-sh/flisk-person-crud-example services/people/person-api/package.json:1, flisk-sh/maps package.json:1. Write each into docs/gel-labels.json as {\"guard\": \"package-metadata\", \"repo\", \"file\", \"line\", \"verdict\": \"real\" or \"false\", \"why\"}. Who wrote the check does not judge it. A wrong one also becomes a good case of the check, and the check is made narrower. With 95% right of 5 or more, add the check to \"new\" in house/flisk/house.json (docs/adr/0111)"
-      ]
-    },
-    {
-      "repo": "flisk-sh/videos",
-      "branch": "main",
-      "private": false,
-      "failing": [
-        "A test fails on another day: \"cards > every pick on the home page says what it is about\" passes today and fails with the clock 3 days ahead. Give the test a day of its own, or make its dates relative to now. If it watches something that runs out, such as security.txt, renew that and leave the test."
-      ]
-    }
-  ],
-  "waiting": [
     {
       "repo": "flisk-sh/search",
       "branch": "main",
       "private": false,
       "failing": [
         "Live site https://search.flisk.si/ side menu: sticks out of the menu: \"sample\" (folded, twelve projects)"
+      ]
+    },
+    {
+      "repo": "flisk-sh/browser",
+      "branch": "initial",
+      "private": false,
+      "failing": [
+        "Workflow \"release\" failed in its newest run, on an older commit, so the checks of the newest one can be green: job Mac app, step Run actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9, https://github.com/flisk-sh/browser/actions/runs/53074570677. How to repair it: docs/red-checks.md of flisk-sh/gel"
       ]
     },
     {
@@ -57,6 +26,17 @@
         "rotate"
       ]
     },
+    {
+      "repo": "flisk-sh/skill-news",
+      "branch": "main",
+      "private": false,
+      "failing": [
+        "Live site https://skill-news.flisk.si/: for visitors, it lacks what our best sites have: a way back from a wrong address (https://skill-news.flisk.si/gel-no-such-page shows a bare message: answer 404 with a page that has the shared header and a link to the front page). Each repair brings its test",
+        "Live site https://skills.flisk.si/: for its next stage, it does not say when somebody is finished (\"finished\" in docs/gel.json). Name what a visitor came for as docs/adr/0110 of flisk-sh/gel says: a button or link that is there already, or a page where the thing itself happens. Only when there is none, give the button a data-flisk-event name. A test checks that the name is on the page"
+      ]
+    }
+  ],
+  "waiting": [
     {
       "repo": "flisk-sh/awesome-mcp-servers",
       "branch": "main",
@@ -79,15 +59,6 @@
       "private": false,
       "failing": [
         "Live site https://credits.flisk.si/: for its next stage, it does not say when somebody is finished (\"finished\" in docs/gel.json). Name what a visitor came for as docs/adr/0110 of flisk-sh/gel says: a button or link that is there already, or a page where the thing itself happens. Only when there is none, give the button a data-flisk-event name. A test checks that the name is on the page"
-      ]
-    },
-    {
-      "repo": "flisk-sh/skill-news",
-      "branch": "main",
-      "private": false,
-      "failing": [
-        "Live site https://skill-news.flisk.si/: for visitors, it lacks what our best sites have: a way back from a wrong address (https://skill-news.flisk.si/gel-no-such-page shows a bare message: answer 404 with a page that has the shared header and a link to the front page). Each repair brings its test",
-        "Live site https://skills.flisk.si/: for its next stage, it does not say when somebody is finished (\"finished\" in docs/gel.json). Name what a visitor came for as docs/adr/0110 of flisk-sh/gel says: a button or link that is there already, or a page where the thing itself happens. Only when there is none, give the button a data-flisk-event name. A test checks that the name is on the page"
       ]
     }
   ],
@@ -295,6 +266,7 @@
     "flisk-sh/gel": {
       "since": "2027-01-01T01:44:36.245Z",
       "failing": [
+        "code-scanning (mixed-words)",
         "batch"
       ]
     },
@@ -538,14 +510,10 @@
       "pr": "https://github.com/flisk-sh/control/pull/32"
     },
     "flisk-sh/browser": {
-      "since": "2026-12-31T02:43:50.470Z",
+      "since": "2027-01-01T03:30:06.938Z",
       "failing": [
-        "CI passed",
-        "health / Deploy health",
-        "mac"
-      ],
-      "fixedAt": "2026-12-31T21:37:00.491Z",
-      "pr": "https://github.com/flisk-sh/browser/pull/325"
+        "Workflow \"release\" failed in its newest run, on an older commit, so the checks of the newest one can be green: job Mac app, step Run actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9, https://github.com/flisk-sh/browser/actions/runs/53074570677. How to repair it: docs/red-checks.md of flisk-sh/gel"
+      ]
     },
     "flisk-sh/grow": {
       "since": "2026-12-30T06:38:11.317Z",
