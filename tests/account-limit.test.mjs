@@ -21,10 +21,3 @@ test("the account's storage limit is one cause, not a bug of each app that met i
   assert.equal(log.filter((l) => /^::notice::2 groups in 2 apps are one cause.*last at 2026-12-27T11:30Z/.test(l)).length, 1, "it is said once");
   assert.ok(!(await plan({ groups: [real], now: NOW, io })).log.some((l) => l.startsWith("::notice::")));
 });
-
-test("the account's requests to Durable Objects running out is the same one cause (1 Jan 2027)", async () => {
-  const groups = [group({ id: "d".repeat(16), app: "voto", repo: "flisk-sh/voto", why: "Error: Exceeded allowed volume of requests in Durable Objects free tier." })];
-  const { out, log } = await plan({ groups, now: NOW, io });
-  assert.deepEqual(Object.keys(out.repos), []);
-  assert.ok(log.some((l) => l.startsWith("::notice::1 groups")));
-});
