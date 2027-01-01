@@ -1,0 +1,585 @@
+{
+  "at": "2027-01-01T13:05:42.964Z",
+  "history": [
+    {
+      "day": "2027-01-01",
+      "checks": {
+        "secret-scan": {
+          "ran": 125,
+          "applied": 125,
+          "findings": 0
+        },
+        "conflict-markers": {
+          "ran": 124,
+          "applied": 124,
+          "findings": 0
+        },
+        "pinned-actions": {
+          "ran": 125,
+          "applied": 125,
+          "findings": 128
+        },
+        "workflow-permissions": {
+          "ran": 125,
+          "applied": 125,
+          "findings": 25
+        },
+        "workflow-timeouts": {
+          "ran": 125,
+          "applied": 125,
+          "findings": 128
+        },
+        "frozen-install": {
+          "ran": 125,
+          "applied": 125,
+          "findings": 485
+        },
+        "stale-lockfile": {
+          "ran": 124,
+          "applied": 114,
+          "findings": 3
+        },
+        "dependabot-lockfile": {
+          "ran": 121,
+          "applied": 121,
+          "findings": 0
+        },
+        "dead-links": {
+          "ran": 125,
+          "applied": 125,
+          "findings": 1322
+        },
+        "done-without-green": {
+          "ran": 125,
+          "applied": 125,
+          "findings": 5
+        },
+        "migrations-append-only": {
+          "ran": 125,
+          "applied": 117,
+          "findings": 0
+        },
+        "api-contract": {
+          "ran": 125,
+          "applied": 121,
+          "findings": 0
+        },
+        "api-spec": {
+          "ran": 124,
+          "applied": 60,
+          "findings": 74
+        },
+        "api-version": {
+          "ran": 124,
+          "applied": 47,
+          "findings": 1
+        },
+        "api-key": {
+          "ran": 124,
+          "applied": 60,
+          "findings": 0
+        },
+        "api-errors": {
+          "ran": 124,
+          "applied": 60,
+          "findings": 79
+        },
+        "api-shape": {
+          "ran": 124,
+          "applied": 47,
+          "findings": 0
+        },
+        "api-sunset": {
+          "ran": 124,
+          "applied": 60,
+          "findings": 0
+        },
+        "api-routes": {
+          "ran": 124,
+          "applied": 60,
+          "findings": 13
+        },
+        "tests-with-change": {
+          "ran": 125,
+          "applied": 125,
+          "findings": 23
+        },
+        "said-untested": {
+          "ran": 124,
+          "applied": 124,
+          "findings": 3
+        },
+        "browser-tests-run": {
+          "ran": 124,
+          "applied": 123,
+          "findings": 0
+        },
+        "adr-required": {
+          "ran": 125,
+          "applied": 117,
+          "findings": 0
+        },
+        "repo-health": {
+          "ran": 125,
+          "applied": 125,
+          "findings": 2117
+        },
+        "status-declared": {
+          "ran": 125,
+          "applied": 125,
+          "findings": 227
+        },
+        "dependabot-config": {
+          "ran": 125,
+          "applied": 125,
+          "findings": 497
+        },
+        "gitattributes-eol": {
+          "ran": 125,
+          "applied": 125,
+          "findings": 0
+        },
+        "release-integrity": {
+          "ran": 125,
+          "applied": 125,
+          "findings": 0
+        },
+        "five-second-test": {
+          "ran": 125,
+          "applied": 124,
+          "findings": 72
+        },
+        "cta-label": {
+          "ran": 125,
+          "applied": 124,
+          "findings": 5
+        },
+        "next-cta": {
+          "ran": 125,
+          "applied": 124,
+          "findings": 83
+        },
+        "agent-readiness": {
+          "ran": 125,
+          "applied": 124,
+          "findings": 86
+        },
+        "agent-surface": {
+          "ran": 125,
+          "applied": 125,
+          "findings": 739
+        },
+        "north-star": {
+          "ran": 122,
+          "applied": 121,
+          "findings": 1102
+        },
+        "product-brief": {
+          "ran": 125,
+          "applied": 119,
+          "findings": 273
+        },
+        "ice-score": {
+          "ran": 125,
+          "applied": 125,
+          "findings": 161
+        },
+        "click-map": {
+          "ran": 125,
+          "applied": 116,
+          "findings": 0
+        },
+        "endowment": {
+          "ran": 124,
+          "applied": 116,
+          "findings": 65
+        },
+        "input-in-viewport": {
+          "ran": 125,
+          "applied": 124,
+          "findings": 63
+        },
+        "stale-base": {
+          "ran": 125,
+          "applied": 125,
+          "findings": 0
+        },
+        "public-env-secrets": {
+          "ran": 125,
+          "applied": 125,
+          "findings": 0
+        },
+        "queue-merge-group-parity": {
+          "ran": 125,
+          "applied": 121,
+          "findings": 0
+        },
+        "queue-cost-budget": {
+          "ran": 125,
+          "applied": 121,
+          "findings": 0
+        },
+        "queue-main-duplicates": {
+          "ran": 125,
+          "applied": 121,
+          "findings": 210
+        },
+        "queue-required-satisfiable": {
+          "ran": 125,
+          "applied": 121,
+          "findings": 0
+        },
+        "sonar-patterns": {
+          "ran": 125,
+          "applied": 125,
+          "findings": 1140
+        },
+        "checks-green": {
+          "ran": 125,
+          "applied": 125,
+          "findings": 153
+        },
+        "deploy-delivered": {
+          "ran": 125,
+          "applied": 125,
+          "findings": 5
+        },
+        "change-verified": {
+          "ran": 125,
+          "applied": 116,
+          "findings": 0
+        },
+        "perf-budget": {
+          "ran": 125,
+          "applied": 116,
+          "findings": 0
+        },
+        "risk-history": {
+          "ran": 125,
+          "applied": 125,
+          "findings": 11
+        },
+        "repeat-fix": {
+          "ran": 125,
+          "applied": 125,
+          "findings": 34
+        },
+        "worker-request-budget": {
+          "ran": 125,
+          "applied": 125,
+          "findings": 60
+        },
+        "mcp-server": {
+          "ran": 124,
+          "applied": 116,
+          "findings": 35
+        },
+        "crawl-trap": {
+          "ran": 125,
+          "applied": 125,
+          "findings": 5
+        },
+        "crawl-loop": {
+          "ran": 124,
+          "applied": 117,
+          "findings": 2
+        },
+        "install-ignore-scripts": {
+          "ran": 125,
+          "applied": 125,
+          "findings": 84
+        },
+        "curl-https-only": {
+          "ran": 125,
+          "applied": 125,
+          "findings": 319
+        },
+        "log-injection": {
+          "ran": 125,
+          "applied": 125,
+          "findings": 517
+        },
+        "workflow-checkout-safety": {
+          "ran": 125,
+          "applied": 125,
+          "findings": 9
+        },
+        "os-command-path": {
+          "ran": 125,
+          "applied": 125,
+          "findings": 783
+        },
+        "js-regex-backtracking": {
+          "ran": 125,
+          "applied": 125,
+          "findings": 1404
+        },
+        "docker-hardening": {
+          "ran": 124,
+          "applied": 116,
+          "findings": 1031
+        },
+        "workflow-global-install": {
+          "ran": 124,
+          "applied": 124,
+          "findings": 52
+        },
+        "redundant-npm-install": {
+          "ran": 124,
+          "applied": 118,
+          "findings": 0
+        },
+        "workflow-job-permissions": {
+          "ran": 124,
+          "applied": 124,
+          "findings": 6
+        },
+        "bidi-chars": {
+          "ran": 124,
+          "applied": 124,
+          "findings": 17
+        },
+        "html-sanitization": {
+          "ran": 124,
+          "applied": 124,
+          "findings": 1023
+        },
+        "model-deprecation": {
+          "ran": 125,
+          "applied": 121,
+          "findings": 32
+        },
+        "llm-surface": {
+          "ran": 125,
+          "applied": 121,
+          "findings": 1656
+        },
+        "grasp": {
+          "ran": 125,
+          "applied": 125,
+          "findings": 60
+        },
+        "worker-site-hygiene": {
+          "ran": 125,
+          "applied": 124,
+          "findings": 196
+        },
+        "package-metadata": {
+          "ran": 125,
+          "applied": 120,
+          "findings": 2532
+        },
+        "wrangler-observability": {
+          "ran": 125,
+          "applied": 125,
+          "findings": 62
+        },
+        "error-log-keeps-message": {
+          "ran": 124,
+          "applied": 124,
+          "findings": 17
+        },
+        "html-a11y-basics": {
+          "ran": 125,
+          "applied": 124,
+          "findings": 146
+        },
+        "debug-statements": {
+          "ran": 125,
+          "applied": 125,
+          "findings": 1
+        },
+        "env-example-parity": {
+          "ran": 125,
+          "applied": 125,
+          "findings": 50
+        },
+        "seo-meta": {
+          "ran": 125,
+          "applied": 124,
+          "findings": 297
+        },
+        "site-files": {
+          "ran": 125,
+          "applied": 124,
+          "findings": 805
+        },
+        "legal-pages": {
+          "ran": 125,
+          "applied": 124,
+          "findings": 559
+        },
+        "shared-legal-pages": {
+          "ran": 124,
+          "applied": 124,
+          "findings": 4
+        },
+        "menu-rows": {
+          "ran": 124,
+          "applied": 113,
+          "findings": 15
+        },
+        "site-chrome": {
+          "ran": 124,
+          "applied": 124,
+          "findings": 15
+        },
+        "directory-policy": {
+          "ran": 124,
+          "applied": 117,
+          "findings": 4941
+        },
+        "privacy-page": {
+          "ran": 124,
+          "applied": 124,
+          "findings": 47
+        },
+        "hardcoded-ip": {
+          "ran": 124,
+          "applied": 124,
+          "findings": 48
+        },
+        "shell-install-scripts": {
+          "ran": 124,
+          "applied": 118,
+          "findings": 40
+        },
+        "cleartext-url": {
+          "ran": 124,
+          "applied": 124,
+          "findings": 201
+        },
+        "insecure-random": {
+          "ran": 124,
+          "applied": 124,
+          "findings": 218
+        },
+        "docker-env-secret": {
+          "ran": 124,
+          "applied": 116,
+          "findings": 8
+        },
+        "public-tmp-dir": {
+          "ran": 124,
+          "applied": 124,
+          "findings": 110
+        },
+        "sri-integrity": {
+          "ran": 124,
+          "applied": 123,
+          "findings": 346
+        },
+        "third-party-hosts": {
+          "ran": 124,
+          "applied": 124,
+          "findings": 397
+        },
+        "shared-ci": {
+          "ran": 124,
+          "applied": 124,
+          "findings": 0
+        },
+        "docker-pip-binary": {
+          "ran": 124,
+          "applied": 116,
+          "findings": 64
+        },
+        "workflow-pipe-to-shell": {
+          "ran": 124,
+          "applied": 124,
+          "findings": 5
+        },
+        "vite-client-types": {
+          "ran": 124,
+          "applied": 119,
+          "findings": 7
+        },
+        "file-url-path": {
+          "ran": 124,
+          "applied": 123,
+          "findings": 13
+        },
+        "path-split": {
+          "ran": 121,
+          "applied": 110,
+          "findings": 0
+        },
+        "path-outside": {
+          "ran": 124,
+          "applied": 123,
+          "findings": 0
+        },
+        "event-key": {
+          "ran": 121,
+          "applied": 110,
+          "findings": 1
+        },
+        "unread-page": {
+          "ran": 124,
+          "applied": 123,
+          "findings": 6
+        },
+        "security-txt-expiry": {
+          "ran": 124,
+          "applied": 117,
+          "findings": 2
+        },
+        "shared-files": {
+          "ran": 124,
+          "applied": 124,
+          "findings": 35
+        },
+        "worker-date": {
+          "ran": 124,
+          "applied": 57,
+          "findings": 74
+        },
+        "mcp-address": {
+          "ran": 124,
+          "applied": 30,
+          "findings": 206
+        },
+        "house-rules": {
+          "ran": 124,
+          "applied": 0,
+          "findings": 0
+        },
+        "mcp-versions": {
+          "ran": 124,
+          "applied": 24,
+          "findings": 88
+        },
+        "mistake-kept": {
+          "ran": 124,
+          "applied": 91,
+          "findings": 15
+        },
+        "chase-next": {
+          "ran": 124,
+          "applied": 91,
+          "findings": 101
+        },
+        "program-access": {
+          "ran": 124,
+          "applied": 57,
+          "findings": 24
+        },
+        "mixed-words": {
+          "ran": 121,
+          "applied": 121,
+          "findings": 15
+        },
+        "main-input-autofocus": {
+          "ran": 121,
+          "applied": 90,
+          "findings": 2
+        },
+        "similar-picks": {
+          "ran": 121,
+          "applied": 92,
+          "findings": 0
+        }
+      }
+    }
+  ]
+}
