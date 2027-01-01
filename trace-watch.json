@@ -1,27 +1,11 @@
 {
-  "at": "2027-01-01T14:00:48.464Z",
+  "at": "2027-01-01T14:37:11.738Z",
   "repos": {
-    "flisk-sh/citable": [
-      "Trace group 846fce8c645d53c5: citable /mcp error, 1 events, first 2027-01-01T06:52Z, last 2027-01-01T06:52Z, commit unknown. The error text is in flisk-sh/.github-private, branch trace-notes, trace-notes.json; do not copy it into a public place.",
-      "Trace group f3b2ee28a1f45819: citable /mcp error, 1 events, first 2027-01-01T06:52Z, last 2027-01-01T06:52Z, commit unknown. The error text is in flisk-sh/.github-private, branch trace-notes, trace-notes.json; do not copy it into a public place.",
-      "Trace group f63267ddcd0552ce: citable /page error, 1 events, first 2027-01-01T06:52Z, last 2027-01-01T06:52Z, commit unknown. The error text is in flisk-sh/.github-private, branch trace-notes, trace-notes.json; do not copy it into a public place."
+    "flisk-sh/library": [
+      "Trace group daf51df464d80b3a: library /api/search error, 2 events, first 2027-01-01T13:00Z, last 2027-01-01T13:00Z, commit unknown. The error text is in flisk-sh/.github-private, branch trace-notes, trace-notes.json; do not copy it into a public place."
     ],
-    "flisk-sh/login": [
-      "Trace group c334d0697ef37563: login /page error, 21 events, first 2026-12-26T18:47Z, last 2027-01-01T06:52Z, commit unknown. The error text is in flisk-sh/.github-private, branch trace-notes, trace-notes.json; do not copy it into a public place."
-    ],
-    "flisk-sh/platform": [
-      "Trace group 9dddf52ca8654b2c: platform /page error, 2 events, first 2027-01-01T06:52Z, last 2027-01-01T06:52Z, commit unknown. The error text is in flisk-sh/.github-private, branch trace-notes, trace-notes.json; do not copy it into a public place."
-    ],
-    "flisk-sh/readme-score": [
-      "Trace group 4cabceaa0611d4b4: readme-score /page error, 1 events, first 2027-01-01T06:52Z, last 2027-01-01T06:52Z, commit unknown. The error text is in flisk-sh/.github-private, branch trace-notes, trace-notes.json; do not copy it into a public place."
-    ],
-    "flisk-sh/search": [
-      "Trace group a1193bb2f9571a69: search /mcp error, 6 events, first 2027-01-01T06:52Z, last 2027-01-01T06:52Z, commit unknown. The error text is in flisk-sh/.github-private, branch trace-notes, trace-notes.json; do not copy it into a public place.",
-      "Trace group e740fbe114704e43: search /scheduled error, 6 events, first 2027-01-01T06:52Z, last 2027-01-01T06:52Z, commit unknown. The error text is in flisk-sh/.github-private, branch trace-notes, trace-notes.json; do not copy it into a public place.",
-      "Trace group 4f9f47722de84819: search /mcp error, 3 events, first 2027-01-01T06:52Z, last 2027-01-01T06:52Z, commit unknown. The error text is in flisk-sh/.github-private, branch trace-notes, trace-notes.json; do not copy it into a public place."
-    ],
-    "flisk-sh/voto": [
-      "Trace group 898e933b1c4e6b13: voto /scheduled error, 16 events, first 2027-01-01T06:52Z, last 2027-01-01T06:52Z, commit unknown. The error text is in flisk-sh/.github-private, branch trace-notes, trace-notes.json; do not copy it into a public place."
+    "flisk-sh/videos": [
+      "Trace group d0a5d231341d5b35: videos /api/search error, 2 events, first 2027-01-01T13:00Z, last 2027-01-01T13:00Z, commit unknown. The error text is in flisk-sh/.github-private, branch trace-notes, trace-notes.json; do not copy it into a public place."
     ]
   },
   "groups": {
@@ -45,19 +29,41 @@
       "doneAt": "2026-12-31T14:30:49.011Z",
       "how": "fixed"
     },
+    "4f9f47722de84819": {
+      "repo": "flisk-sh/search",
+      "since": "2027-01-01T13:05:03.779Z",
+      "last": "2027-01-01T13:00:04.269Z",
+      "status": "looked",
+      "verdict": "repaired",
+      "lookedAt": "2027-01-01T14:37:01Z",
+      "before": 95
+    },
     "c334d0697ef37563": {
       "repo": "flisk-sh/login",
       "since": "2026-12-26T21:51:23.911Z",
-      "listedAt": "2027-01-01T13:05:03.779Z",
-      "last": "2027-01-01T06:52:09.197Z",
-      "status": "open"
+      "last": "2027-01-01T13:00:04.269Z",
+      "status": "looked",
+      "verdict": "unclear",
+      "lookedAt": "2027-01-01T14:37:01Z",
+      "before": 29
     },
-    "898e933b1c4e6b13": {
-      "repo": "flisk-sh/voto",
+    "846fce8c645d53c5": {
+      "repo": "flisk-sh/citable",
       "since": "2027-01-01T13:05:03.779Z",
-      "listedAt": "2027-01-01T13:05:03.779Z",
-      "last": "2027-01-01T06:52:09.197Z",
-      "status": "open"
+      "last": "2027-01-01T13:00:04.269Z",
+      "status": "looked",
+      "verdict": "repaired",
+      "lookedAt": "2027-01-01T14:37:01Z",
+      "before": 18
+    },
+    "f3b2ee28a1f45819": {
+      "repo": "flisk-sh/citable",
+      "since": "2027-01-01T13:05:03.779Z",
+      "last": "2027-01-01T13:00:04.269Z",
+      "status": "looked",
+      "verdict": "repaired",
+      "lookedAt": "2027-01-01T14:37:01Z",
+      "before": 18
     },
     "63fcb5016ed1de98": {
       "repo": "flisk-sh/ranker",
@@ -78,60 +84,36 @@
       "lookedAt": "2026-12-31T03:24:00Z",
       "before": 13
     },
-    "a1193bb2f9571a69": {
-      "repo": "flisk-sh/search",
-      "since": "2027-01-01T13:05:03.779Z",
-      "listedAt": "2027-01-01T13:05:03.779Z",
-      "last": "2027-01-01T06:52:09.197Z",
-      "status": "open"
-    },
-    "e740fbe114704e43": {
-      "repo": "flisk-sh/search",
-      "since": "2027-01-01T13:05:03.779Z",
-      "listedAt": "2027-01-01T13:05:03.779Z",
-      "last": "2027-01-01T06:52:09.197Z",
-      "status": "open"
-    },
-    "4f9f47722de84819": {
-      "repo": "flisk-sh/search",
-      "since": "2027-01-01T13:05:03.779Z",
-      "listedAt": "2027-01-01T13:05:03.779Z",
-      "last": "2027-01-01T06:52:09.197Z",
-      "status": "open"
-    },
-    "9dddf52ca8654b2c": {
-      "repo": "flisk-sh/platform",
-      "since": "2027-01-01T13:05:03.779Z",
-      "listedAt": "2027-01-01T13:05:03.779Z",
-      "last": "2027-01-01T06:52:09.197Z",
-      "status": "open"
-    },
     "4cabceaa0611d4b4": {
       "repo": "flisk-sh/readme-score",
       "since": "2027-01-01T13:05:03.779Z",
-      "listedAt": "2027-01-01T13:05:03.779Z",
-      "last": "2027-01-01T06:52:09.197Z",
-      "status": "open"
-    },
-    "846fce8c645d53c5": {
-      "repo": "flisk-sh/citable",
-      "since": "2027-01-01T13:05:03.779Z",
-      "listedAt": "2027-01-01T13:05:03.779Z",
-      "last": "2027-01-01T06:52:09.197Z",
-      "status": "open"
-    },
-    "f3b2ee28a1f45819": {
-      "repo": "flisk-sh/citable",
-      "since": "2027-01-01T13:05:03.779Z",
-      "listedAt": "2027-01-01T13:05:03.779Z",
-      "last": "2027-01-01T06:52:09.197Z",
-      "status": "open"
+      "last": "2027-01-01T13:00:04.269Z",
+      "status": "looked",
+      "verdict": "repaired",
+      "lookedAt": "2027-01-01T14:37:01Z",
+      "before": 6
     },
     "f63267ddcd0552ce": {
       "repo": "flisk-sh/citable",
       "since": "2027-01-01T13:05:03.779Z",
-      "listedAt": "2027-01-01T13:05:03.779Z",
-      "last": "2027-01-01T06:52:09.197Z",
+      "last": "2027-01-01T13:00:04.269Z",
+      "status": "looked",
+      "verdict": "repaired",
+      "lookedAt": "2027-01-01T14:37:01Z",
+      "before": 4
+    },
+    "d0a5d231341d5b35": {
+      "repo": "flisk-sh/videos",
+      "since": "2027-01-01T14:37:11.738Z",
+      "listedAt": "2027-01-01T14:37:11.738Z",
+      "last": "2027-01-01T13:00:04.269Z",
+      "status": "open"
+    },
+    "daf51df464d80b3a": {
+      "repo": "flisk-sh/library",
+      "since": "2027-01-01T14:37:11.738Z",
+      "listedAt": "2027-01-01T14:37:11.738Z",
+      "last": "2027-01-01T13:00:04.269Z",
       "status": "open"
     },
     "d0ab21b6658e636c": {
@@ -222,6 +204,44 @@
       "until": "2027-01-04T05:38:01.000Z",
       "how": "fixed"
     },
+    "3d2e68afbb775816": {
+      "repo": "flisk-sh/chat",
+      "since": "2026-12-29T00:55:36.282Z",
+      "last": "2026-12-30T23:00:17.509Z",
+      "pr": "https://github.com/flisk-sh/chat/pull/1288",
+      "mergedAt": "2026-12-31T12:19:47Z",
+      "status": "done",
+      "doneAt": "2027-01-01T14:00:48.464Z",
+      "how": "fixed"
+    },
+    "898e933b1c4e6b13": {
+      "repo": "flisk-sh/voto",
+      "since": "2027-01-01T13:05:03.779Z",
+      "listedAt": "2027-01-01T13:05:03.779Z",
+      "last": "2027-01-01T06:52:09.197Z",
+      "status": "open"
+    },
+    "a1193bb2f9571a69": {
+      "repo": "flisk-sh/search",
+      "since": "2027-01-01T13:05:03.779Z",
+      "listedAt": "2027-01-01T13:05:03.779Z",
+      "last": "2027-01-01T06:52:09.197Z",
+      "status": "open"
+    },
+    "e740fbe114704e43": {
+      "repo": "flisk-sh/search",
+      "since": "2027-01-01T13:05:03.779Z",
+      "listedAt": "2027-01-01T13:05:03.779Z",
+      "last": "2027-01-01T06:52:09.197Z",
+      "status": "open"
+    },
+    "9dddf52ca8654b2c": {
+      "repo": "flisk-sh/platform",
+      "since": "2027-01-01T13:05:03.779Z",
+      "listedAt": "2027-01-01T13:05:03.779Z",
+      "last": "2027-01-01T06:52:09.197Z",
+      "status": "open"
+    },
     "615f86e97fd00aab": {
       "repo": "flisk-sh/jobs",
       "since": "2026-12-28T06:38:51.192Z",
@@ -260,16 +280,6 @@
       "mergedAt": "2026-12-27T11:46:23Z",
       "status": "checking",
       "until": "2027-01-03T12:46:23.000Z",
-      "how": "fixed"
-    },
-    "3d2e68afbb775816": {
-      "repo": "flisk-sh/chat",
-      "since": "2026-12-29T00:55:36.282Z",
-      "last": "2026-12-30T23:00:17.509Z",
-      "pr": "https://github.com/flisk-sh/chat/pull/1288",
-      "mergedAt": "2026-12-31T12:19:47Z",
-      "status": "done",
-      "doneAt": "2027-01-01T14:00:48.464Z",
       "how": "fixed"
     },
     "8175883da56fa43d": {
@@ -1079,9 +1089,9 @@
     "reverted": 0,
     "checking": 12,
     "fixing": 0,
-    "waiting": 10,
+    "waiting": 6,
     "came_back": 0,
-    "looked": 10,
+    "looked": 16,
     "needs_owner": 1,
     "stopped": 68
   }
