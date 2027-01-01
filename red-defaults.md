@@ -1,11 +1,12 @@
-# Red default branches (2027-01-01 15:33 UTC)
+# Red default branches (2027-01-01 16:34 UTC)
 
-76 fixed, 9 still red.
+77 fixed, 8 still red.
 
 ## Fixed
 
 | Repository | Was failing | Red since | Fixed | Pull request |
 |---|---|---|---|---|
+| flisk-sh/flisk-cli | PR bot (cancelled) | 2027-01-01 15:33 | 2027-01-01 16:34 | https://github.com/flisk-sh/flisk-cli/pull/1592 |
 | flisk-sh/readme-score | Trace group 4cabceaa0611d4b4: readme-score /page error, 1 events, first 2027-01-01T06:52Z, last 2027-01-01T06:52Z, commit unknown. The error text is in flisk-sh/.github-private, branch trace-notes, trace-notes.json; do not copy it into a public place. | 2027-01-01 13:43 | 2027-01-01 15:33 | https://github.com/flisk-sh/readme-score/pull/198 |
 | flisk-sh/platform | Trace group 9dddf52ca8654b2c: platform /page error, 2 events, first 2027-01-01T06:52Z, last 2027-01-01T06:52Z, commit unknown. The error text is in flisk-sh/.github-private, branch trace-notes, trace-notes.json; do not copy it into a public place. | 2027-01-01 13:43 | 2027-01-01 15:33 | https://github.com/flisk-sh/platform/pull/193 |
 | flisk-sh/search | Trace group a1193bb2f9571a69: search /mcp error, 6 events, first 2027-01-01T06:52Z, last 2027-01-01T06:52Z, commit unknown. The error text is in flisk-sh/.github-private, branch trace-notes, trace-notes.json; do not copy it into a public place., Trace group e740fbe114704e43: search /scheduled error, 6 events, first 2027-01-01T06:52Z, last 2027-01-01T06:52Z, commit unknown. The error text is in flisk-sh/.github-private, branch trace-notes, trace-notes.json; do not copy it into a public place., Trace group 4f9f47722de84819: search /mcp error, 3 events, first 2027-01-01T06:52Z, last 2027-01-01T06:52Z, commit unknown. The error text is in flisk-sh/.github-private, branch trace-notes, trace-notes.json; do not copy it into a public place. | 2027-01-01 13:43 | 2027-01-01 15:33 | https://github.com/flisk-sh/search/pull/198 |
@@ -94,7 +95,6 @@
 | flisk-sh/partners | deploy / Deploy | 2027-01-01 13:43 |
 | flisk-sh/flisk.si | updates / Deploy | 2027-01-01 14:30 |
 | flisk-sh/videos | Trace group d0a5d231341d5b35: videos /api/search error, 2 events, first 2027-01-01T13:00Z, last 2027-01-01T13:00Z, commit unknown. The error text is in flisk-sh/.github-private, branch trace-notes, trace-notes.json; do not copy it into a public place. | 2027-01-01 15:33 |
-| flisk-sh/flisk-cli | PR bot (cancelled) | 2027-01-01 15:33 |
 | flisk-sh/library | Trace group daf51df464d80b3a: library /api/search error, 2 events, first 2027-01-01T13:00Z, last 2027-01-01T13:00Z, commit unknown. The error text is in flisk-sh/.github-private, branch trace-notes, trace-notes.json; do not copy it into a public place. | 2027-01-01 15:33 |
 ## Kinds of mistakes
 
