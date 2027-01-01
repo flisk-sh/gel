@@ -1,7 +1,16 @@
 {
-  "at": "2027-01-01T18:46:28.904Z",
+  "at": "2027-01-01T19:37:44.445Z",
   "guide": "Red checks and lines that start with \"Workflow\". How to repair it: docs/red-checks.md of flisk-sh/gel",
   "red": [
+    {
+      "repo": "flisk-sh/partners",
+      "branch": "main",
+      "private": false,
+      "failing": [
+        "deploy / Deploy",
+        "Workflow \"Tell the owner\" failed in its newest run, on an older commit, so the checks of the newest one can be green: job tell, step Run bun scripts/tell-owner.mjs, https://github.com/flisk-sh/partners/actions/runs/53174382327. How to repair it: docs/red-checks.md of flisk-sh/gel"
+      ]
+    },
     {
       "repo": "flisk-sh/secrets",
       "branch": "main",
@@ -11,19 +20,11 @@
       ]
     },
     {
-      "repo": "flisk-sh/usage",
+      "repo": "flisk-sh/learn",
       "branch": "main",
       "private": false,
       "failing": [
-        "Live site https://usage.flisk.si/: sends visitors to https://platform.flisk.si with 302, a temporary redirect: answer 301 or 308"
-      ]
-    },
-    {
-      "repo": "flisk-sh/videos",
-      "branch": "main",
-      "private": false,
-      "failing": [
-        "Trace group d0a5d231341d5b35: videos /api/search error, 2 events, first 2027-01-01T13:00Z, last 2027-01-01T13:00Z, commit unknown. The error text is in flisk-sh/.github-private, branch trace-notes, trace-notes.json; do not copy it into a public place."
+        "Trace group 78801d1f8a8583c4: learn /api error, 12 events, first 2026-12-26T22:26Z, last 2027-01-01T18:18Z, commit 4db4bc1. The error text is in flisk-sh/.github-private, branch trace-notes, trace-notes.json; do not copy it into a public place."
       ]
     },
     {
@@ -33,14 +34,6 @@
       "failing": [
         "Live site https://credits.flisk.si/: for its next stage, it does not say when somebody is finished (\"finished\" in docs/gel.json). Name what a visitor came for as docs/adr/0110 of flisk-sh/gel says: a button or link that is there already, or a page where the thing itself happens. Only when there is none, give the button a data-flisk-event name. A test checks that the name is on the page"
       ]
-    },
-    {
-      "repo": "flisk-sh/library",
-      "branch": "main",
-      "private": false,
-      "failing": [
-        "Trace group daf51df464d80b3a: library /api/search error, 2 events, first 2027-01-01T13:00Z, last 2027-01-01T13:00Z, commit unknown. The error text is in flisk-sh/.github-private, branch trace-notes, trace-notes.json; do not copy it into a public place."
-      ]
     }
   ],
   "waiting": [
@@ -49,8 +42,7 @@
       "branch": "main",
       "private": false,
       "failing": [
-        "updates / Deploy",
-        "Live site https://control.flisk.si/: for visitors, its front page has no header of its own under the shared bar (add the site with its name and 2 to 5 links to bar.heads) in _data/catalog.yml of flisk-sh/flisk.si, see docs/adr/0011 there. Open the page first: a site that draws its own part needs no entry, but the bar may cover it (that is the site's to fix)"
+        "updates / Deploy"
       ]
     },
     {
@@ -70,12 +62,11 @@
       ]
     },
     {
-      "repo": "flisk-sh/partners",
+      "repo": "flisk-sh/flisk-cli",
       "branch": "main",
       "private": false,
       "failing": [
-        "tell",
-        "deploy / Deploy"
+        "PR bot (cancelled)"
       ]
     },
     {
@@ -360,7 +351,9 @@
       "since": "2027-01-01T15:33:14.705Z",
       "failing": [
         "Trace group d0a5d231341d5b35: videos /api/search error, 2 events, first 2027-01-01T13:00Z, last 2027-01-01T13:00Z, commit unknown. The error text is in flisk-sh/.github-private, branch trace-notes, trace-notes.json; do not copy it into a public place."
-      ]
+      ],
+      "fixedAt": "2027-01-01T19:37:44.445Z",
+      "pr": "https://github.com/flisk-sh/videos/pull/118"
     },
     "flisk-sh/code": {
       "since": "2026-12-28T14:24:17.374Z",
@@ -434,12 +427,10 @@
       "pr": "https://github.com/flisk-sh/traces/pull/119"
     },
     "flisk-sh/flisk-cli": {
-      "since": "2027-01-01T15:33:14.705Z",
+      "since": "2027-01-01T19:37:44.445Z",
       "failing": [
         "PR bot (cancelled)"
-      ],
-      "fixedAt": "2027-01-01T16:34:21.318Z",
-      "pr": "https://github.com/flisk-sh/flisk-cli/pull/1592"
+      ]
     },
     "flisk-sh/releases": {
       "since": "2026-12-25T00:17:00.304Z",
@@ -505,12 +496,10 @@
       "fixedAt": "2026-12-22T11:23:55.191Z"
     },
     "flisk-sh/learn": {
-      "since": "2026-12-29T01:28:04.183Z",
+      "since": "2027-01-01T19:37:44.445Z",
       "failing": [
-        "Trace group d08ec986b653b450: learn / unexpected, 1 events, first 2026-12-28T22:32Z, last 2026-12-28T22:32Z, commit 340cec8. The error text is in flisk-sh/.github-private, branch trace-notes, trace-notes.json; do not copy it into a public place. Our own code threw it."
-      ],
-      "fixedAt": "2026-12-29T17:33:14.671Z",
-      "pr": "https://github.com/flisk-sh/learn/pull/249"
+        "Trace group 78801d1f8a8583c4: learn /api error, 12 events, first 2026-12-26T22:26Z, last 2027-01-01T18:18Z, commit 4db4bc1. The error text is in flisk-sh/.github-private, branch trace-notes, trace-notes.json; do not copy it into a public place."
+      ]
     },
     "flisk-sh/flisk-demo-animation": {
       "since": "2026-12-23T19:30:43.301Z",
@@ -819,8 +808,8 @@
     "flisk-sh/partners": {
       "since": "2027-01-01T13:43:40.030Z",
       "failing": [
-        "tell",
-        "deploy / Deploy"
+        "deploy / Deploy",
+        "Workflow \"Tell the owner\" failed in its newest run, on an older commit, so the checks of the newest one can be green: job tell, step Run bun scripts/tell-owner.mjs, https://github.com/flisk-sh/partners/actions/runs/53174382327. How to repair it: docs/red-checks.md of flisk-sh/gel"
       ]
     },
     "flisk-sh/flisk-example": {
@@ -886,7 +875,9 @@
       "since": "2026-12-31T01:39:48.582Z",
       "failing": [
         "Live site https://usage.flisk.si/: sends visitors to https://platform.flisk.si with 302, a temporary redirect: answer 301 or 308"
-      ]
+      ],
+      "fixedAt": "2027-01-01T19:37:44.445Z",
+      "pr": "https://github.com/flisk-sh/usage/pull/6"
     },
     "flisk-sh/flisk-agent-stack": {
       "since": "2026-12-31T20:39:00.675Z",
@@ -900,7 +891,9 @@
       "since": "2027-01-01T15:33:14.705Z",
       "failing": [
         "Trace group daf51df464d80b3a: library /api/search error, 2 events, first 2027-01-01T13:00Z, last 2027-01-01T13:00Z, commit unknown. The error text is in flisk-sh/.github-private, branch trace-notes, trace-notes.json; do not copy it into a public place."
-      ]
+      ],
+      "fixedAt": "2027-01-01T19:37:44.445Z",
+      "pr": "https://github.com/flisk-sh/library/pull/64"
     }
   }
 }
