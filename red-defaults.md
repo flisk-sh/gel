@@ -1,6 +1,6 @@
-# Red default branches (2027-01-01 02:22 UTC)
+# Red default branches (2027-01-01 03:30 UTC)
 
-79 fixed, 5 still red.
+78 fixed, 6 still red.
 
 ## Fixed
 
@@ -10,7 +10,6 @@
 | flisk-sh/flisk-cli | PR bot (cancelled) | 2026-12-31 21:37 | 2027-01-01 00:42 | https://github.com/flisk-sh/flisk-cli/pull/1592 |
 | flisk-sh/awesome-github-repos | facts (cancelled) | 2026-12-31 21:37 | 2027-01-01 00:42 | https://github.com/flisk-sh/awesome-github-repos/pull/228 |
 | flisk-sh/code | SonarCloud Code Analysis | 2026-12-28 14:24 | 2026-12-31 22:41 | https://github.com/flisk-sh/code/pull/778 |
-| flisk-sh/browser | CI passed, health / Deploy health, mac | 2026-12-31 02:43 | 2026-12-31 21:37 | https://github.com/flisk-sh/browser/pull/325 |
 | flisk-sh/voto | tick | 2026-12-31 11:38 | 2026-12-31 21:37 | https://github.com/flisk-sh/voto/pull/65 |
 | flisk-sh/create-flisk | Spell check (cancelled), Build and validate package (cancelled), gel / GEL guards (cancelled), Renamed package names (cancelled) | 2026-12-30 22:33 | 2026-12-31 20:39 | https://github.com/flisk-sh/create-flisk/pull/80 |
 | flisk-sh/partners | Live site https://ads.flisk.si/: /sitemap.xml lists addresses that are not https://ads.flisk.si/: 6 (https://partners.flisk.si/, https://partners.flisk.si/new, ...). Each site lists only its own pages | 2026-12-28 19:33 | 2026-12-31 19:39 | https://github.com/flisk-sh/partners/pull/108 |
@@ -94,7 +93,8 @@
 | flisk-sh/platform | fresh, Workflow "SDK release" failed in its newest run, on an older commit, so the checks of the newest one can be green: job pack, step Run bun run sdk check, https://github.com/flisk-sh/platform/actions/runs/52876850967. How to repair it: docs/red-checks.md of flisk-sh/gel | 2026-12-30 14:36 |
 | flisk-sh/usage | Live site https://usage.flisk.si/: sends visitors to https://platform.flisk.si with 302, a temporary redirect: answer 301 or 308 | 2026-12-31 01:39 |
 | flisk-sh/secrets | rotate | 2027-01-01 00:42 |
-| flisk-sh/gel | batch | 2027-01-01 01:44 |
+| flisk-sh/gel | code-scanning (mixed-words), batch | 2027-01-01 01:44 |
+| flisk-sh/browser | Workflow "release" failed in its newest run, on an older commit, so the checks of the newest one can be green: job Mac app, step Run actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9, https://github.com/flisk-sh/browser/actions/runs/53074570677. How to repair it: docs/red-checks.md of flisk-sh/gel | 2027-01-01 03:30 |
 ## Kinds of mistakes
 
 What the merged fixes of the last 90 days say about themselves ([why](https://github.com/flisk-sh/gel/blob/main/docs/adr/0106-a-mistake-seen-twice-goes-on-the-fix-list.md)).
