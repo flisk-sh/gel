@@ -1,14 +1,13 @@
 {
-  "at": "2027-01-01T19:37:44.445Z",
+  "at": "2027-01-01T20:38:53.113Z",
   "guide": "Red checks and lines that start with \"Workflow\". How to repair it: docs/red-checks.md of flisk-sh/gel",
   "red": [
     {
-      "repo": "flisk-sh/partners",
+      "repo": "flisk-sh/search",
       "branch": "main",
       "private": false,
       "failing": [
-        "deploy / Deploy",
-        "Workflow \"Tell the owner\" failed in its newest run, on an older commit, so the checks of the newest one can be green: job tell, step Run bun scripts/tell-owner.mjs, https://github.com/flisk-sh/partners/actions/runs/53174382327. How to repair it: docs/red-checks.md of flisk-sh/gel"
+        "deploy / Deploy"
       ]
     },
     {
@@ -38,6 +37,14 @@
   ],
   "waiting": [
     {
+      "repo": "flisk-sh/pages",
+      "branch": "main",
+      "private": false,
+      "failing": [
+        "publish / Deploy"
+      ]
+    },
+    {
       "repo": "flisk-sh/flisk.si",
       "branch": "main",
       "private": false,
@@ -54,6 +61,14 @@
       ]
     },
     {
+      "repo": "flisk-sh/awesome-github-repos",
+      "branch": "main",
+      "private": false,
+      "failing": [
+        "facts"
+      ]
+    },
+    {
       "repo": "flisk-sh/badges",
       "branch": "main",
       "private": false,
@@ -62,11 +77,12 @@
       ]
     },
     {
-      "repo": "flisk-sh/flisk-cli",
+      "repo": "flisk-sh/partners",
       "branch": "main",
       "private": false,
       "failing": [
-        "PR bot (cancelled)"
+        "deploy / Deploy",
+        "Workflow \"Tell the owner\" failed in its newest run, on an older commit, so the checks of the newest one can be green: job tell, step Run bun scripts/tell-owner.mjs, https://github.com/flisk-sh/partners/actions/runs/53174382327. How to repair it: docs/red-checks.md of flisk-sh/gel"
       ]
     },
     {
@@ -260,12 +276,10 @@
       "pr": "https://github.com/flisk-sh/flisk-template-launch/pull/30"
     },
     "flisk-sh/pages": {
-      "since": "2026-12-30T05:38:14.735Z",
+      "since": "2027-01-01T20:38:53.113Z",
       "failing": [
-        "Workflow \"docker in /.\" failed in its newest run, on an older commit, so the checks of the newest one can be green: job Dependabot, step Run Dependabot, https://github.com/flisk-sh/pages/actions/runs/52682335615. How to repair it: docs/red-checks.md of flisk-sh/gel"
-      ],
-      "fixedAt": "2026-12-31T15:58:46.543Z",
-      "pr": "https://github.com/flisk-sh/pages/pull/448"
+        "publish / Deploy"
+      ]
     },
     "flisk-sh/flisk-marketplaces": {
       "since": "2026-12-20T22:15:43.582Z",
@@ -430,7 +444,9 @@
       "since": "2027-01-01T19:37:44.445Z",
       "failing": [
         "PR bot (cancelled)"
-      ]
+      ],
+      "fixedAt": "2027-01-01T20:38:53.113Z",
+      "pr": "https://github.com/flisk-sh/flisk-cli/pull/1592"
     },
     "flisk-sh/releases": {
       "since": "2026-12-25T00:17:00.304Z",
@@ -698,14 +714,10 @@
       "pr": "https://github.com/flisk-sh/gardener/pull/98"
     },
     "flisk-sh/search": {
-      "since": "2027-01-01T13:43:40.030Z",
+      "since": "2027-01-01T20:38:53.113Z",
       "failing": [
-        "Trace group a1193bb2f9571a69: search /mcp error, 6 events, first 2027-01-01T06:52Z, last 2027-01-01T06:52Z, commit unknown. The error text is in flisk-sh/.github-private, branch trace-notes, trace-notes.json; do not copy it into a public place.",
-        "Trace group e740fbe114704e43: search /scheduled error, 6 events, first 2027-01-01T06:52Z, last 2027-01-01T06:52Z, commit unknown. The error text is in flisk-sh/.github-private, branch trace-notes, trace-notes.json; do not copy it into a public place.",
-        "Trace group 4f9f47722de84819: search /mcp error, 3 events, first 2027-01-01T06:52Z, last 2027-01-01T06:52Z, commit unknown. The error text is in flisk-sh/.github-private, branch trace-notes, trace-notes.json; do not copy it into a public place."
-      ],
-      "fixedAt": "2027-01-01T15:33:14.705Z",
-      "pr": "https://github.com/flisk-sh/search/pull/198"
+        "deploy / Deploy"
+      ]
     },
     "flisk-sh/voto": {
       "since": "2027-01-01T13:43:40.030Z",
@@ -853,12 +865,10 @@
       "pr": "https://github.com/flisk-sh/awesome-claude-skills/pull/211"
     },
     "flisk-sh/awesome-github-repos": {
-      "since": "2027-01-01T08:39:39.874Z",
+      "since": "2027-01-01T20:38:53.113Z",
       "failing": [
-        "facts (cancelled)"
-      ],
-      "fixedAt": "2027-01-01T10:28:51.586Z",
-      "pr": "https://github.com/flisk-sh/awesome-github-repos/pull/236"
+        "facts"
+      ]
     },
     "flisk-sh/create-flisk": {
       "since": "2026-12-30T22:33:45.606Z",
