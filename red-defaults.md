@@ -1,4 +1,4 @@
-# Red default branches (2027-01-01 22:39 UTC)
+# Red default branches (2027-01-01 23:42 UTC)
 
 76 fixed, 9 still red.
 
@@ -111,6 +111,7 @@ What the merged fixes of the last 90 days say about themselves ([why](https://gi
 | fixed-cause-still-counted | 1 | flisk-sh/gel | test "a step that has not failed for a week is fixed" in tests/pr-causes.test.mjs |
 | invisible-element-takes-space | 1 | flisk-sh/flisk.si | test scripts/bar-live-test.mjs at 320 px |
 | known-site-left-off-the-list | 1 | flisk-sh/login | test a sign-in from the sign-in page of code.flisk.si is not logged |
+| limit-sentence-changed | 1 | flisk-sh/traces | rule durable-objects-limit |
 | page-lacks-what-a-search-engine-reads | 1 | flisk-sh/cogito | test says what it is to a search engine |
 | partial-answer-treated-as-whole | 1 | flisk-sh/awesome-github-repos | test test/ci-view.test.js |
 | path-named-twice | 1 | flisk-sh/awesome-claude-skills | test services/app/web/tests/publish-form.test.ts |
