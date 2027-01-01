@@ -3,8 +3,8 @@
 // issue in --home (default flisk-sh/gel) while something is off. A second issue is for the rows that Durable Objects read and write, and the requests to them. Rules in lib/quota-watch.mjs. Dry run unless --apply.
 // Needs CLOUDFLARE_ACCOUNT_ID, CLOUDFLARE_ANALYTICS_TOKEN (Account Analytics: Read) and GH_TOKEN (issues: write).
 import { execFileSync } from "node:child_process";
-import { judge, body, notice, perHourNow, judgeRows, rowsBody, LISTS, ROWS_TITLE, TITLE } from "../lib/quota-watch.mjs";
-import { raise, resolve } from "../lib/stuck.mjs";
+import { judge, body, notice, perHourNow, judgeRows, rowsBody, namesOf, withNames, LISTS, ROWS_TITLE, TITLE } from "../lib/quota-watch.mjs";
+import { findIssue, raise, resolve } from "../lib/stuck.mjs";
 
 if (["1", "true", "on", "yes"].includes(String(process.env.GEL_PAUSE ?? "").toLowerCase())) { console.log("GEL_PAUSE is set: nothing to do"); process.exit(0); }
 const argv = process.argv.slice(2);
@@ -78,7 +78,20 @@ const top = Object.entries(today).sort((a, b) => b[1] - a[1]).slice(0, 8);
 // minutes end. A name that still has no answer stays hidden.
 const shown = new Map();
 const name = (script) => shown.get(script) ?? "a private Worker";
+// The names an earlier run found are kept in a hidden comment of the open issue, so a run that GitHub refuses hides none of them.
+for (const title of [TITLE, ROWS_TITLE]) {
+  const open = findIssue(gh, home, title);
+  if (!open) continue;
+  const text = gh(["issue", "view", String(open.number), "-R", home, "--json", "body", "--jq", ".body"]);
+  for (const [script, found] of Object.entries(namesOf(text))) shown.set(script, found);
+}
 const giveUp = Date.now() + 180_000;
+const missed = new Set();
+const sayMissed = () => {
+  if (!missed.size) return;
+  console.log(`GitHub did not say which repository owns ${[...missed].join(", ")} (ten code searches a minute): a name known before is kept, the rest stays "a private Worker"`);
+  missed.clear();
+};
 const learn = async (script) => {
   if (shown.has(script)) return;
   for (let i = 0; i < 3; i++) {
@@ -87,7 +100,7 @@ const learn = async (script) => {
       shown.set(script, found ? script : "a private Worker");
       return;
     } catch {
-      if (i === 2 || Date.now() + 30_000 > giveUp) return;
+      if (i === 2 || Date.now() + 30_000 > giveUp) { missed.add(script); return; }
       await new Promise((r) => setTimeout(r, 30_000));
     }
   }
@@ -96,7 +109,8 @@ const learn = async (script) => {
 console.log(`${v.used} requests today, heading for ${v.end}; ${v.jumps.length} Worker(s) jumped; ${missing.length} list(s) missing`);
 if (v.alarm) {
   for (const script of new Set([...v.jumps.map((w) => w.script), ...top.map(([w]) => w), ...pace.slice(0, 12).map(([w]) => w)])) await learn(script);
-  const text = body(v, top, name, now, pace.slice(0, 12));
+  sayMissed();
+  const text = withNames(body(v, top, name, now, pace.slice(0, 12)), Object.fromEntries(shown));
   console.log(text);
   const issue = apply ? raise(gh, home, TITLE, text) : null;
   if (issue) console.log(issue);
@@ -112,10 +126,12 @@ console.log(w.all.map((c) => `${c.used} ${c.what === "requests" ? "requests to D
 // who asks the objects, on every run: when they run out, every app fails at once and none of the errors says who did it
 const askers = w.all.find((c) => c.what === "requests").top;
 for (const [script] of askers) await learn(script);
+sayMissed();
 console.log(`requests to Durable Objects by Worker: ${askers.map(([s, x]) => `${name(s)} ${x}`).join(", ") || "none"}`);
 if (w.close.length) {
   for (const script of new Set(w.close.flatMap((c) => c.top.map(([s]) => s)))) await learn(script);
-  const text = rowsBody(w, name, now);
+  sayMissed();
+  const text = withNames(rowsBody(w, name, now), Object.fromEntries(shown));
   console.log(text);
   if (apply) console.log(raise(gh, home, ROWS_TITLE, text));
 } else if (apply && resolve(gh, home, ROWS_TITLE, "Back to normal.")) console.log("storage alarm closed");

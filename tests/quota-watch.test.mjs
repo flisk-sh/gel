@@ -1,6 +1,6 @@
 import { test } from "node:test";
 import assert from "node:assert/strict";
-import { LISTS, body, judge, perHourNow, projected, quiet, judgeRows, rowsBody } from "../lib/quota-watch.mjs";
+import { LISTS, body, judge, perHourNow, projected, quiet, judgeRows, rowsBody, namesOf, withNames } from "../lib/quota-watch.mjs";
 
 const at = (h) => new Date(`2026-12-21T${h}:00Z`);
 
@@ -62,6 +62,17 @@ test("storage rows: the ledger's growth is told the day before it takes the acco
   assert.equal(judgeRows(day(0, 60_000), at("20:00")).close[0].what, "written");
   const text = rowsBody({ close: [c] }, (s) => (s === "gel-ledger" ? s : "a private Worker"), at("21:00"));
   assert.match(text, /@odykyi[\s\S]*Rows read: 2,600,300[\s\S]*\| gel-ledger \| 2,600,000 \|\n\| a private Worker \| 300 \|/);
+});
+
+test("a run that GitHub refuses keeps the names the run before it found, and never writes a hidden Worker's script name (1 Jan 2027)", () => {
+  const shown = { voto: "voto", "flisk-ads": "flisk-ads", "some-private-script": "a private Worker" };
+  const text = withNames("a body", shown);
+  assert.deepEqual(namesOf(text), { voto: "voto", "flisk-ads": "flisk-ads" });
+  assert.ok(!text.includes("some-private-script"), "the public issue gets only the names a public repository gave");
+  assert.equal(withNames("a body", { "some-private-script": "a private Worker" }), "a body");
+  assert.equal(withNames("a body", { voto: "voto" }), 'a body\n<!-- worker names {"voto":"voto"} -->\n');
+  assert.deepEqual(namesOf("no comment at all"), {});
+  assert.deepEqual(namesOf("<!-- worker names {broken -->"), {});
 });
 
 test("requests to Durable Objects are counted beside their rows, and the Worker that asks is named (1 Jan 2027)", () => {
