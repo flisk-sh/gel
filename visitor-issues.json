@@ -1,21 +1,10 @@
 {
-  "at": "2027-01-01T22:40:00.926Z",
+  "at": "2027-01-01T23:42:52.087Z",
   "fixer": {
     "last": "2027-01-01T21:18:59Z",
     "late": false
   },
   "issues": [
-    {
-      "id": "88f4874fd214",
-      "repo": "flisk-sh/website",
-      "site": "flisk.sh",
-      "code": "button_goes_nowhere",
-      "what": "nav_start_free",
-      "path": "/docs/quickstart/",
-      "last": "2026-12-19T00:00:00Z",
-      "status": "looked",
-      "verdict": "works"
-    },
     {
       "id": "a0eed27eb38f",
       "repo": "flisk-sh/learn",
@@ -26,6 +15,16 @@
       "people": 1,
       "times": 1,
       "last": "2027-01-01T21:56:01Z",
+      "status": "waiting"
+    },
+    {
+      "id": "0ae56b4ee009",
+      "repo": "flisk-sh/website",
+      "site": "flisk.sh",
+      "code": "pressed_again",
+      "what": "nav_start_free",
+      "path": "/docs/quickstart/",
+      "last": "2026-12-19T00:00:00Z",
       "status": "waiting"
     }
   ]
