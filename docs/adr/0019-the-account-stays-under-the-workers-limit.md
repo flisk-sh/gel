@@ -360,6 +360,13 @@ First check after the rules of 12:39 UTC (12:45 to 13:50, zone requests): the fi
 6 requests for scanner paths got through, and 42,636 Worker requests had run by 13:53 UTC, a pace of about 75,000 for the day.
 One day is still needed to say it held. Our own CI, deploys and webhooks were the largest part of what was left.
 
+### A third daily limit: requests to Durable Objects (Jan 1, 2027)
+
+On January 1 apps of the account answered "Exceeded allowed volume of requests in Durable Objects free tier". Every call to an object and every
+alarm counts, up to 100,000 a day. The quota watch counted the rows and not these, so nothing said who used them. It now counts them, opens the
+same issue as for the rows when they are heading past the limit, and writes the Workers that ask the most in its log on every run. Trace watch
+reads this error as one cause of the whole account, as it does for the rows.
+
 ## Alternatives
 
 - Workers Paid: ends the limit, but the account stays on the free plan while nothing earns money.
