@@ -1,5 +1,5 @@
 {
-  "at": "2027-01-01T13:05:03.779Z",
+  "at": "2027-01-01T14:00:48.464Z",
   "repos": {
     "flisk-sh/citable": [
       "Trace group 846fce8c645d53c5: citable /mcp error, 1 events, first 2027-01-01T06:52Z, last 2027-01-01T06:52Z, commit unknown. The error text is in flisk-sh/.github-private, branch trace-notes, trace-notes.json; do not copy it into a public place.",
@@ -268,8 +268,8 @@
       "last": "2026-12-30T23:00:17.509Z",
       "pr": "https://github.com/flisk-sh/chat/pull/1288",
       "mergedAt": "2026-12-31T12:19:47Z",
-      "status": "checking",
-      "until": "2027-01-01T13:19:47.000Z",
+      "status": "done",
+      "doneAt": "2027-01-01T14:00:48.464Z",
       "how": "fixed"
     },
     "8175883da56fa43d": {
@@ -1075,9 +1075,9 @@
     }
   },
   "score": {
-    "fixed": 15,
+    "fixed": 16,
     "reverted": 0,
-    "checking": 13,
+    "checking": 12,
     "fixing": 0,
     "waiting": 10,
     "came_back": 0,
