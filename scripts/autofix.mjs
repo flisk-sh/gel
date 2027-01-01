@@ -41,6 +41,9 @@ const readJson = (f) => { try { return JSON.parse(readFileSync(f, "utf8")); } ca
 const here = dirname(fileURLToPath(import.meta.url));
 const args = process.argv.slice(2);
 const opt = (k, d) => { const i = args.indexOf(`--${k}`); return i >= 0 ? args[i + 1] : d; };
+const SAFE_REPO = /^[A-Za-z0-9_.-]+\/[A-Za-z0-9_.-]+$/;
+const isSafeRepo = (s) => SAFE_REPO.test(String(s || ""));
+const onlySafeRepos = (list) => (list ?? []).filter((r) => isSafeRepo(r));
 const MAX = Number(opt("max", 5));
 const WIP = Number(opt("wip", 3));
 const FIXER = opt("fixer", "pinned-actions");
@@ -115,12 +118,12 @@ const CODESCAN = {
 const readAlerts = () => sh("gh", ["api", "--paginate", "orgs/flisk-sh/code-scanning/alerts?state=open&per_page=100", "-q", ".[] | [.repository.full_name, .rule.id] | @tsv"]);
 
 async function candidates() {
-  if (opt("repo")) return [opt("repo")];
-  if (FIXER === "wrangler-observability") return workersWithoutLogs().filter((r) => !SKIP.has(r.split("/")[1]));
+  if (opt("repo")) return onlySafeRepos([opt("repo")]);
+  if (FIXER === "wrangler-observability") return onlySafeRepos(workersWithoutLogs().filter((r) => !SKIP.has(r.split("/")[1])));
   if (FIXER === "mixed-words") {
     const { org, repos } = await (await fetch(DATA)).json();
     const search = codeSearch((path, jq) => sh("gh", ["api", path, "--jq", jq]), () => sh("sleep", ["7"]));
-    return reposWithWords({ org, repos, search, skip: SKIP, warn: (m) => log(`::warning::${m}`) });
+    return onlySafeRepos(reposWithWords({ org, repos, search, skip: SKIP, warn: (m) => log(`::warning::${m}`) }));
   }
   if (CODESCAN[FIXER]) {
     const d = await (await fetch(DATA)).json();
@@ -128,20 +131,20 @@ async function candidates() {
     return [...new Set([...alertRepos(ALERT_RULES[FIXER], readAlerts, (m) => log(`::warning::${m}`)), ...shown])].filter((r) => !SKIP.has(r.split("/")[1]));
   }
   const d = await (await fetch(DATA)).json();
-  if (FIXER === "privacy-page") return workerRepos().filter((r) => !SKIP.has(r.split("/")[1]));
+  if (FIXER === "privacy-page") return onlySafeRepos(workerRepos().filter((r) => !SKIP.has(r.split("/")[1])));
   if (FIXER === "directory-policy") {
     const shown = d.repos.filter((r) => !SKIP.has(r.name) && !r.archived && !r.fork && r.gel?.guards?.some((g) => g.guard === FIXER && g.findings > 0)).map((r) => `${d.org}/${r.name}`);
     const archived = new Set(d.repos.filter((r) => r.archived || r.fork).map((r) => `${d.org}/${r.name}`));
-    return [...new Set([...shown, ...pluginRepos()])].filter((r) => !SKIP.has(r.split("/")[1]) && !archived.has(r));
+    return onlySafeRepos([...new Set([...shown, ...pluginRepos()])].filter((r) => !SKIP.has(r.split("/")[1]) && !archived.has(r)));
   }
   if (FIXER === "mcp-server") {
     const shown = d.repos.filter((r) => !SKIP.has(r.name) && !r.archived && !r.fork && r.gel?.guards?.some((g) => g.guard === FIXER && g.findings > 0)).map((r) => `${d.org}/${r.name}`);
-    return [...new Set([...shown, ...declaredMcpRepos(sh)])].filter((r) => !SKIP.has(r.split("/")[1]));
+    return onlySafeRepos([...new Set([...shown, ...declaredMcpRepos(sh)])].filter((r) => !SKIP.has(r.split("/")[1])));
   }
-  return d.repos
+  return onlySafeRepos(d.repos
     .filter((r) => !SKIP.has(r.name) && !r.archived && !r.fork && r.gel?.guards?.some((g) => g.guard === FIXER && (FIXER === "sonar-patterns" || g.findings > 0)))
     .sort((a, b) => b.gel.guards.find((g) => g.guard === FIXER).findings - a.gel.guards.find((g) => g.guard === FIXER).findings)
-    .map((r) => `${d.org}/${r.name}`);
+    .map((r) => `${d.org}/${r.name}`));
 }
 
 const openPr = (repo) => {
