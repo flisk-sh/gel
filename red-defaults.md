@@ -1,11 +1,13 @@
-# Red default branches (2026-12-31 23:41 UTC)
+# Red default branches (2027-01-01 00:42 UTC)
 
-78 fixed, 6 still red.
+79 fixed, 5 still red.
 
 ## Fixed
 
 | Repository | Was failing | Red since | Fixed | Pull request |
 |---|---|---|---|---|
+| flisk-sh/flisk-cli | PR bot (cancelled) | 2026-12-31 21:37 | 2027-01-01 00:42 | https://github.com/flisk-sh/flisk-cli/pull/1592 |
+| flisk-sh/awesome-github-repos | facts (cancelled) | 2026-12-31 21:37 | 2027-01-01 00:42 | https://github.com/flisk-sh/awesome-github-repos/pull/228 |
 | flisk-sh/code | SonarCloud Code Analysis | 2026-12-28 14:24 | 2026-12-31 22:41 | https://github.com/flisk-sh/code/pull/778 |
 | flisk-sh/browser | CI passed, health / Deploy health, mac | 2026-12-31 02:43 | 2026-12-31 21:37 | https://github.com/flisk-sh/browser/pull/325 |
 | flisk-sh/voto | tick | 2026-12-31 11:38 | 2026-12-31 21:37 | https://github.com/flisk-sh/voto/pull/65 |
@@ -23,7 +25,6 @@
 | flisk-sh/business | Live site https://business.flisk.si/ side menu: sticks out of the menu: "sample" (folded, twelve projects) | 2026-12-29 22:39 | 2026-12-31 06:33 | https://github.com/flisk-sh/business/pull/46 |
 | flisk-sh/trends | Live site https://trends.flisk.si/ side menu: sticks out of the menu: "Appearance" (folded, twelve projects) | 2026-12-30 06:38 | 2026-12-31 06:33 | https://github.com/flisk-sh/trends/pull/34 |
 | flisk-sh/citable | Trace group 2b5f72af7303d1ef: citable /page error, 1 events, first 2026-12-30T14:59Z, last 2026-12-30T14:59Z, commit unknown. The error text is in flisk-sh/.github-private, branch trace-notes, trace-notes.json; do not copy it into a public place. | 2026-12-30 19:45 | 2026-12-30 23:35 | https://github.com/flisk-sh/citable/pull/197 |
-| flisk-sh/secrets | rotate | 2026-12-30 13:34 | 2026-12-30 22:33 | https://github.com/flisk-sh/secrets/pull/179 |
 | flisk-sh/traces | gel / GEL guards | 2026-12-29 22:39 | 2026-12-30 19:45 | https://github.com/flisk-sh/traces/pull/119 |
 | flisk-sh/translate | Trace group 1c7e8f7b7047adcb: translate /api/translate error, 282 events, first 2026-12-29T11:35Z, last 2026-12-30T12:15Z, commit unknown. The error text is in flisk-sh/.github-private, branch trace-notes, trace-notes.json; do not copy it into a public place. | 2026-12-29 17:33 | 2026-12-30 19:45 | https://github.com/flisk-sh/translate/pull/70 |
 | flisk-sh/jobs | gel / GEL guards | 2026-12-29 23:43 | 2026-12-30 19:45 | https://github.com/flisk-sh/jobs/pull/150 |
@@ -93,8 +94,7 @@
 | flisk-sh/platform | fresh, Workflow "SDK release" failed in its newest run, on an older commit, so the checks of the newest one can be green: job pack, step Run bun run sdk check, https://github.com/flisk-sh/platform/actions/runs/52876850967. How to repair it: docs/red-checks.md of flisk-sh/gel | 2026-12-30 14:36 |
 | flisk-sh/usage | Live site https://usage.flisk.si/: sends visitors to https://platform.flisk.si with 302, a temporary redirect: answer 301 or 308 | 2026-12-31 01:39 |
 | flisk-sh/flisk-agent-stack | Agent | 2026-12-31 20:39 |
-| flisk-sh/flisk-cli | PR bot (cancelled) | 2026-12-31 21:37 |
-| flisk-sh/awesome-github-repos | facts (cancelled) | 2026-12-31 21:37 |
+| flisk-sh/secrets | rotate | 2027-01-01 00:42 |
 ## Kinds of mistakes
 
 What the merged fixes of the last 90 days say about themselves ([why](https://github.com/flisk-sh/gel/blob/main/docs/adr/0106-a-mistake-seen-twice-goes-on-the-fix-list.md)).
