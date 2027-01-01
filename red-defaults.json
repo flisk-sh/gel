@@ -1,21 +1,23 @@
 {
-  "at": "2027-01-01T13:43:40.030Z",
+  "at": "2027-01-01T14:30:45.394Z",
   "guide": "Red checks and lines that start with \"Workflow\". How to repair it: docs/red-checks.md of flisk-sh/gel",
   "red": [
     {
-      "repo": "flisk-sh/partners",
+      "repo": "flisk-sh/flisk.si",
       "branch": "main",
       "private": false,
       "failing": [
-        "deploy / Deploy"
+        "updates / Deploy",
+        "Live site https://control.flisk.si/: for visitors, its front page has no header of its own under the shared bar (add the site with its name and 2 to 5 links to bar.heads) in _data/catalog.yml of flisk-sh/flisk.si, see docs/adr/0011 there. Open the page first: a site that draws its own part needs no entry, but the bar may cover it (that is the site's to fix)"
       ]
     },
     {
-      "repo": "flisk-sh/secrets",
+      "repo": "flisk-sh/login",
       "branch": "main",
       "private": false,
       "failing": [
-        "rotate"
+        "check",
+        "Trace group c334d0697ef37563: login /page error, 21 events, first 2026-12-26T18:47Z, last 2027-01-01T06:52Z, commit unknown. The error text is in flisk-sh/.github-private, branch trace-notes, trace-notes.json; do not copy it into a public place."
       ]
     },
     {
@@ -61,14 +63,6 @@
       ]
     },
     {
-      "repo": "flisk-sh/login",
-      "branch": "main",
-      "private": false,
-      "failing": [
-        "Trace group c334d0697ef37563: login /page error, 21 events, first 2026-12-26T18:47Z, last 2027-01-01T06:52Z, commit unknown. The error text is in flisk-sh/.github-private, branch trace-notes, trace-notes.json; do not copy it into a public place."
-      ]
-    },
-    {
       "repo": "flisk-sh/search",
       "branch": "main",
       "private": false,
@@ -81,19 +75,27 @@
   ],
   "waiting": [
     {
+      "repo": "flisk-sh/partners",
+      "branch": "main",
+      "private": false,
+      "failing": [
+        "deploy / Deploy"
+      ]
+    },
+    {
+      "repo": "flisk-sh/secrets",
+      "branch": "main",
+      "private": false,
+      "failing": [
+        "rotate"
+      ]
+    },
+    {
       "repo": "flisk-sh/awesome-free-credits",
       "branch": "main",
       "private": false,
       "failing": [
         "Live site https://credits.flisk.si/: for its next stage, it does not say when somebody is finished (\"finished\" in docs/gel.json). Name what a visitor came for as docs/adr/0110 of flisk-sh/gel says: a button or link that is there already, or a page where the thing itself happens. Only when there is none, give the button a data-flisk-event name. A test checks that the name is on the page"
-      ]
-    },
-    {
-      "repo": "flisk-sh/flisk.si",
-      "branch": "main",
-      "private": false,
-      "failing": [
-        "Live site https://control.flisk.si/: for visitors, its front page has no header of its own under the shared bar (add the site with its name and 2 to 5 links to bar.heads) in _data/catalog.yml of flisk-sh/flisk.si, see docs/adr/0011 there. Open the page first: a site that draws its own part needs no entry, but the bar may cover it (that is the site's to fix)"
       ]
     },
     {
@@ -557,6 +559,7 @@
     "flisk-sh/login": {
       "since": "2027-01-01T13:43:40.030Z",
       "failing": [
+        "check",
         "Trace group c334d0697ef37563: login /page error, 21 events, first 2026-12-26T18:47Z, last 2027-01-01T06:52Z, commit unknown. The error text is in flisk-sh/.github-private, branch trace-notes, trace-notes.json; do not copy it into a public place."
       ]
     },
@@ -642,13 +645,10 @@
       "pr": "https://github.com/flisk-sh/skill-news/pull/50"
     },
     "flisk-sh/flisk.si": {
-      "since": "2026-12-28T06:25:09.060Z",
+      "since": "2027-01-01T14:30:45.394Z",
       "failing": [
-        "Live sites with the menu of assets/side.js, all 3 of them, side menu: \"API keys\" is lit, and another page is open (wide, empty and 1 more)",
-        "Live sites with the menu of assets/side.js, all 3 of them, side menu: there is no side menu (phone, empty)"
-      ],
-      "fixedAt": "2026-12-31T10:41:42.307Z",
-      "pr": "https://github.com/flisk-sh/flisk.si/pull/292"
+        "updates / Deploy"
+      ]
     },
     "flisk-sh/flisk-inference": {
       "since": "2026-12-30T23:35:35.494Z",
