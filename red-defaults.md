@@ -1,11 +1,12 @@
-# Red default branches (2027-01-01 05:34 UTC)
+# Red default branches (2027-01-01 06:36 UTC)
 
-78 fixed, 6 still red.
+79 fixed, 5 still red.
 
 ## Fixed
 
 | Repository | Was failing | Red since | Fixed | Pull request |
 |---|---|---|---|---|
+| flisk-sh/search | Live site https://search.flisk.si/ side menu: sticks out of the menu: "sample" (folded, twelve projects) | 2026-12-30 06:38 | 2027-01-01 06:36 | https://github.com/flisk-sh/search/pull/198 |
 | flisk-sh/flisk-agent-stack | Agent | 2026-12-31 20:39 | 2027-01-01 01:44 | https://github.com/flisk-sh/flisk-agent-stack/pull/44 |
 | flisk-sh/flisk-cli | PR bot (cancelled) | 2026-12-31 21:37 | 2027-01-01 00:42 | https://github.com/flisk-sh/flisk-cli/pull/1592 |
 | flisk-sh/awesome-github-repos | facts (cancelled) | 2026-12-31 21:37 | 2027-01-01 00:42 | https://github.com/flisk-sh/awesome-github-repos/pull/228 |
@@ -89,7 +90,6 @@
 
 | Repository | Failing | Red since |
 |---|---|---|
-| flisk-sh/search | Live site https://search.flisk.si/ side menu: sticks out of the menu: "sample" (folded, twelve projects) | 2026-12-30 06:38 |
 | flisk-sh/platform | fresh, Workflow "SDK release" failed in its newest run, on an older commit, so the checks of the newest one can be green: job pack, step Run bun run sdk check, https://github.com/flisk-sh/platform/actions/runs/52876850967. How to repair it: docs/red-checks.md of flisk-sh/gel | 2026-12-30 14:36 |
 | flisk-sh/usage | Live site https://usage.flisk.si/: sends visitors to https://platform.flisk.si with 302, a temporary redirect: answer 301 or 308 | 2026-12-31 01:39 |
 | flisk-sh/secrets | rotate | 2027-01-01 00:42 |
