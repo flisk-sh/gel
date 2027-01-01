@@ -1,5 +1,5 @@
 {
-  "at": "2027-01-01T14:36:38.004Z",
+  "at": "2027-01-01T20:28:56.764Z",
   "days": 30,
   "fixers": [
     {
@@ -17,9 +17,9 @@
     },
     {
       "fixer": "sonar-patterns",
-      "repos": 22,
-      "findings": 117,
-      "change": 16,
+      "repos": 21,
+      "findings": 107,
+      "change": 6,
       "proposed": 47,
       "merged": 47,
       "firstTry": 46,
@@ -212,9 +212,9 @@
     },
     {
       "fixer": "html-sanitization",
-      "repos": 39,
-      "findings": 197,
-      "change": 54,
+      "repos": 38,
+      "findings": 176,
+      "change": 33,
       "proposed": 31,
       "merged": 30,
       "firstTry": 27,
@@ -332,9 +332,9 @@
       "repos": 1,
       "findings": 5,
       "change": null,
-      "proposed": 7,
-      "merged": 5,
-      "firstTry": 4,
+      "proposed": 8,
+      "merged": 6,
+      "firstTry": 5,
       "open": 0,
       "turnedDown": 2,
       "reverted": 0,
@@ -753,7 +753,7 @@
       "day": "2027-01-01",
       "findings": {
         "pinned-actions": 0,
-        "sonar-patterns": 117,
+        "sonar-patterns": 107,
         "crawl-trap": 0,
         "directory-policy": 1146,
         "workflow-checkout-safety": 0,
@@ -768,7 +768,7 @@
         "docker-hardening": 42,
         "curl-https-only": 41,
         "shell-install-scripts": 7,
-        "html-sanitization": 197,
+        "html-sanitization": 176,
         "vite-client-types": 0,
         "dependabot-config": 10,
         "package-metadata": 424,
