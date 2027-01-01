@@ -63,3 +63,16 @@ test("storage rows: the ledger's growth is told the day before it takes the acco
   const text = rowsBody({ close: [c] }, (s) => (s === "gel-ledger" ? s : "a private Worker"), at("21:00"));
   assert.match(text, /@odykyi[\s\S]*Rows read: 2,600,300[\s\S]*\| gel-ledger \| 2,600,000 \|\n\| a private Worker \| 300 \|/);
 });
+
+test("requests to Durable Objects are counted beside their rows, and the Worker that asks is named (1 Jan 2027)", () => {
+  const day = [
+    { script: "gel-ledger", read: 300, written: 300 },
+    { script: "flisk-search", requests: 70_000 },
+    { script: "citable", requests: 900 },
+  ];
+  assert.deepEqual(judgeRows([{ script: "citable", requests: 20_000 }], at("12:00")).close, []);
+  const { close } = judgeRows(day, at("12:00"));
+  assert.deepEqual(close.map((c) => c.what), ["requests"]);
+  assert.deepEqual(close[0].top[0], ["flisk-search", 70_000]);
+  assert.match(rowsBody({ close }, (s) => s, at("12:00")), /\*\*Requests to objects: 70,900\*\* of 100,000[\s\S]*\| flisk-search \| 70,000 \|/);
+});

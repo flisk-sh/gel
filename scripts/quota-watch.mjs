@@ -1,6 +1,6 @@
 #!/usr/bin/env node
 // Hourly: reads the account's Workers requests (today, and the seven days before) and the connector lists, and keeps one
-// issue in --home (default flisk-sh/gel) while something is off. A second issue is for the rows that Durable Objects read and write. Rules in lib/quota-watch.mjs. Dry run unless --apply.
+// issue in --home (default flisk-sh/gel) while something is off. A second issue is for the rows that Durable Objects read and write, and the requests to them. Rules in lib/quota-watch.mjs. Dry run unless --apply.
 // Needs CLOUDFLARE_ACCOUNT_ID, CLOUDFLARE_ANALYTICS_TOKEN (Account Analytics: Read) and GH_TOKEN (issues: write).
 import { execFileSync } from "node:child_process";
 import { judge, body, notice, perHourNow, judgeRows, rowsBody, LISTS, ROWS_TITLE, TITLE } from "../lib/quota-watch.mjs";
@@ -34,11 +34,14 @@ async function ask(query, variables) {
   return out;
 }
 const rows = async (from, to, dims) => (await ask(`query($a:String!,$from:Time!,$to:Time!){viewer{accounts(filter:{accountTag:$a}){r:workersInvocationsAdaptive(limit:5000,filter:{datetime_geq:$from,datetime_lt:$to}){sum{requests} dimensions{${dims}}}}}}`, { from: from.toISOString(), to: to.toISOString() })).r;
-/** Rows read and written today per Durable Object class. Only the list of its requests knows which Worker a class belongs to. */
+/** Rows read and written, and requests, today per Durable Object class. Only the list of its requests knows which Worker a class belongs to. */
 async function storage() {
-  const { r, s } = await ask("query($a:String!,$d:Date!){viewer{accounts(filter:{accountTag:$a}){r:durableObjectsPeriodicGroups(limit:1000,filter:{date:$d}){sum{rowsRead rowsWritten} dimensions{namespaceId}} s:durableObjectsInvocationsAdaptiveGroups(limit:1000,filter:{date:$d}){dimensions{namespaceId scriptName}}}}}", { d: midnight.toISOString().slice(0, 10) });
+  const { r, s } = await ask("query($a:String!,$d:Date!){viewer{accounts(filter:{accountTag:$a}){r:durableObjectsPeriodicGroups(limit:1000,filter:{date:$d}){sum{rowsRead rowsWritten} dimensions{namespaceId}} s:durableObjectsInvocationsAdaptiveGroups(limit:1000,filter:{date:$d}){sum{requests} dimensions{namespaceId scriptName}}}}}", { d: midnight.toISOString().slice(0, 10) });
   const script = new Map(s.map((x) => [x.dimensions.namespaceId, x.dimensions.scriptName]));
-  return r.map((x) => ({ script: script.get(x.dimensions.namespaceId) ?? "unknown", read: x.sum.rowsRead, written: x.sum.rowsWritten }));
+  return [
+    ...r.map((x) => ({ script: script.get(x.dimensions.namespaceId) ?? "unknown", read: x.sum.rowsRead, written: x.sum.rowsWritten })),
+    ...s.map((x) => ({ script: x.dimensions.scriptName, requests: x.sum.requests })),
+  ];
 }
 
 const answers = async (url) => {
@@ -105,7 +108,11 @@ if (v.alarm) {
 
 // after the requests, so that a failure here cannot hold back that alarm
 const w = judgeRows(await storage(), now);
-console.log(w.all.map((c) => `${c.used} rows ${c.what} today, heading for ${c.end}`).join("; "));
+console.log(w.all.map((c) => `${c.used} ${c.what === "requests" ? "requests to Durable Objects" : `rows ${c.what}`} today, heading for ${c.end}`).join("; "));
+// who asks the objects, on every run: when they run out, every app fails at once and none of the errors says who did it
+const askers = w.all.find((c) => c.what === "requests").top;
+for (const [script] of askers) await learn(script);
+console.log(`requests to Durable Objects by Worker: ${askers.map(([s, x]) => `${name(s)} ${x}`).join(", ") || "none"}`);
 if (w.close.length) {
   for (const script of new Set(w.close.flatMap((c) => c.top.map(([s]) => s)))) await learn(script);
   const text = rowsBody(w, name, now);
