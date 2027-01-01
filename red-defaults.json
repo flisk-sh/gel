@@ -1,5 +1,5 @@
 {
-  "at": "2027-01-01T09:42:41.589Z",
+  "at": "2027-01-01T10:28:51.586Z",
   "guide": "Red checks and lines that start with \"Workflow\". How to repair it: docs/red-checks.md of flisk-sh/gel",
   "red": [
     {
@@ -36,6 +36,17 @@
     }
   ],
   "waiting": [
+    {
+      "repo": "flisk-sh/gel",
+      "branch": "main",
+      "private": false,
+      "failing": [
+        "Mistake seen again: unknown-address-without-page, fixed 2 times in 2 repositories (https://github.com/flisk-sh/partners/pull/85, https://github.com/flisk-sh/pin-check/pull/52). Read those fixes. Add a check that finds the code from before each of them and nothing after it, at the level report, or widen the check that should have found it. The pull request is a fix with the lines \"Mistake: unknown-address-without-page\" and \"Keeps: rule <the check>\"",
+        "Mistake seen again: dropped-connection-not-retried, fixed 2 times in 2 repositories (https://github.com/flisk-sh/badges/pull/65, https://github.com/flisk-sh/search/pull/189). Read those fixes. Add a check that finds the code from before each of them and nothing after it, at the level report, or widen the check that should have found it. The pull request is a fix with the lines \"Mistake: dropped-connection-not-retried\" and \"Keeps: rule <the check>\"",
+        "Mistake seen again: one-case-of-two, fixed 2 times in 2 repositories (https://github.com/flisk-sh/grow/pull/312, https://github.com/flisk-sh/chat/pull/1255). Read those fixes. Add a check that finds the code from before each of them and nothing after it, at the level report, or widen the check that should have found it. The pull request is a fix with the lines \"Mistake: one-case-of-two\" and \"Keeps: rule <the check>\"",
+        "Warnings to judge: package-metadata, 424 open in 57 repositories. Read the code at each of these places and decide whether you would change it because of the warning: flisk-sh/flisk-example services/appointment/appointment-api/package.json:1, flisk-sh/flisk-user-management services/compliance/user-audit-api/package.json:1, flisk-sh/flisk-erp-system services/analytics/analytics-portal-api/package.json:1, flisk-sh/search web/package.json:1, flisk-sh/flisk-cli cli/templates/langgraph/agent/package.json:1, flisk-sh/library package.json:1, flisk-sh/mail-score package.json:1, flisk-sh/flisk-restaurant-example services/guest/reservation-api/package.json:1, flisk-sh/flisk-person-crud-example services/people/person-api/package.json:1, flisk-sh/maps package.json:1. Write each into docs/gel-labels.json as {\"guard\": \"package-metadata\", \"repo\", \"file\", \"line\", \"verdict\": \"real\" or \"false\", \"why\"}. Who wrote the check does not judge it. A wrong one also becomes a good case of the check, and the check is made narrower. With 95% right of 5 or more, add the check to \"new\" in house/flisk/house.json (docs/adr/0111)"
+      ]
+    },
     {
       "repo": "flisk-sh/skill-news",
       "branch": "main",
@@ -291,7 +302,9 @@
       "since": "2027-01-01T08:39:39.874Z",
       "failing": [
         "Grow / Collect"
-      ]
+      ],
+      "fixedAt": "2027-01-01T10:28:51.586Z",
+      "pr": "https://github.com/flisk-sh/videos/pull/118"
     },
     "flisk-sh/code": {
       "since": "2026-12-28T14:24:17.374Z",
@@ -627,7 +640,9 @@
       "failing": [
         "Workflow \"SDK is fresh\" failed in its newest run, on an older commit, so the checks of the newest one can be green: job fresh, step Run bun run sdk check, https://github.com/flisk-sh/platform/actions/runs/52983707726. How to repair it: docs/red-checks.md of flisk-sh/gel",
         "Workflow \"SDK release\" failed in its newest run, on an older commit, so the checks of the newest one can be green: job pack, step Run bun run sdk check, https://github.com/flisk-sh/platform/actions/runs/52876850967. How to repair it: docs/red-checks.md of flisk-sh/gel"
-      ]
+      ],
+      "fixedAt": "2027-01-01T10:28:51.586Z",
+      "pr": "https://github.com/flisk-sh/platform/pull/193"
     },
     "flisk-sh/flisk-export": {
       "since": "2026-12-25T20:29:39.154Z",
@@ -801,7 +816,9 @@
       "since": "2027-01-01T08:39:39.874Z",
       "failing": [
         "facts (cancelled)"
-      ]
+      ],
+      "fixedAt": "2027-01-01T10:28:51.586Z",
+      "pr": "https://github.com/flisk-sh/awesome-github-repos/pull/236"
     },
     "flisk-sh/create-flisk": {
       "since": "2026-12-30T22:33:45.606Z",
