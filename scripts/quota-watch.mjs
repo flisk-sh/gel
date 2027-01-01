@@ -86,7 +86,9 @@ const learn = async (script) => {
       const found = JSON.parse(gh(["api", "-X", "GET", "search/code", "-f", `q=org:flisk-sh "${script}" filename:wrangler`])).total_count > 0;
       shown.set(script, found ? script : "a private Worker");
       return;
-    } catch {
+    } catch (e) {
+      // why it failed, without the name asked for: a Worker that stays unnamed is one nobody can repair
+      console.log(`naming a Worker failed: ${String(e.stderr || e.message).replaceAll(script, "<name>").split("\n").find(Boolean)?.slice(0, 200)}`);
       if (i === 2 || Date.now() + 30_000 > giveUp) return;
       await new Promise((r) => setTimeout(r, 30_000));
     }
