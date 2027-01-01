@@ -1,49 +1,7 @@
 {
-  "at": "2027-01-01T17:32:42.555Z",
+  "at": "2027-01-01T18:35:14.835Z",
   "guide": "Red checks and lines that start with \"Workflow\". How to repair it: docs/red-checks.md of flisk-sh/gel",
   "red": [
-    {
-      "repo": "flisk-sh/login",
-      "branch": "main",
-      "private": false,
-      "failing": [
-        "check"
-      ]
-    },
-    {
-      "repo": "flisk-sh/partners",
-      "branch": "main",
-      "private": false,
-      "failing": [
-        "deploy / Deploy"
-      ]
-    },
-    {
-      "repo": "flisk-sh/library",
-      "branch": "main",
-      "private": false,
-      "failing": [
-        "Trace group daf51df464d80b3a: library /api/search error, 2 events, first 2027-01-01T13:00Z, last 2027-01-01T13:00Z, commit unknown. The error text is in flisk-sh/.github-private, branch trace-notes, trace-notes.json; do not copy it into a public place."
-      ]
-    },
-    {
-      "repo": "flisk-sh/awesome-claude-agents",
-      "branch": "main",
-      "private": false,
-      "failing": [
-        "Live site https://agents.flisk.si/: for its next stage, it does not say when somebody is finished (\"finished\" in docs/gel.json). Name what a visitor came for as docs/adr/0110 of flisk-sh/gel says: a button or link that is there already, or a page where the thing itself happens. Only when there is none, give the button a data-flisk-event name. A test checks that the name is on the page"
-      ]
-    },
-    {
-      "repo": "flisk-sh/videos",
-      "branch": "main",
-      "private": false,
-      "failing": [
-        "Trace group d0a5d231341d5b35: videos /api/search error, 2 events, first 2027-01-01T13:00Z, last 2027-01-01T13:00Z, commit unknown. The error text is in flisk-sh/.github-private, branch trace-notes, trace-notes.json; do not copy it into a public place."
-      ]
-    }
-  ],
-  "waiting": [
     {
       "repo": "flisk-sh/secrets",
       "branch": "main",
@@ -61,6 +19,32 @@
       ]
     },
     {
+      "repo": "flisk-sh/videos",
+      "branch": "main",
+      "private": false,
+      "failing": [
+        "Trace group d0a5d231341d5b35: videos /api/search error, 2 events, first 2027-01-01T13:00Z, last 2027-01-01T13:00Z, commit unknown. The error text is in flisk-sh/.github-private, branch trace-notes, trace-notes.json; do not copy it into a public place."
+      ]
+    },
+    {
+      "repo": "flisk-sh/awesome-free-credits",
+      "branch": "main",
+      "private": false,
+      "failing": [
+        "Live site https://credits.flisk.si/: for its next stage, it does not say when somebody is finished (\"finished\" in docs/gel.json). Name what a visitor came for as docs/adr/0110 of flisk-sh/gel says: a button or link that is there already, or a page where the thing itself happens. Only when there is none, give the button a data-flisk-event name. A test checks that the name is on the page"
+      ]
+    },
+    {
+      "repo": "flisk-sh/library",
+      "branch": "main",
+      "private": false,
+      "failing": [
+        "Trace group daf51df464d80b3a: library /api/search error, 2 events, first 2027-01-01T13:00Z, last 2027-01-01T13:00Z, commit unknown. The error text is in flisk-sh/.github-private, branch trace-notes, trace-notes.json; do not copy it into a public place."
+      ]
+    }
+  ],
+  "waiting": [
+    {
       "repo": "flisk-sh/flisk.si",
       "branch": "main",
       "private": false,
@@ -70,11 +54,28 @@
       ]
     },
     {
-      "repo": "flisk-sh/awesome-free-credits",
+      "repo": "flisk-sh/login",
       "branch": "main",
       "private": false,
       "failing": [
-        "Live site https://credits.flisk.si/: for its next stage, it does not say when somebody is finished (\"finished\" in docs/gel.json). Name what a visitor came for as docs/adr/0110 of flisk-sh/gel says: a button or link that is there already, or a page where the thing itself happens. Only when there is none, give the button a data-flisk-event name. A test checks that the name is on the page"
+        "check"
+      ]
+    },
+    {
+      "repo": "flisk-sh/badges",
+      "branch": "main",
+      "private": false,
+      "failing": [
+        "build"
+      ]
+    },
+    {
+      "repo": "flisk-sh/partners",
+      "branch": "main",
+      "private": false,
+      "failing": [
+        "tell",
+        "deploy / Deploy"
       ]
     },
     {
@@ -103,6 +104,14 @@
       "private": false,
       "failing": [
         "Live site https://mcps.flisk.si/: for its next stage, it does not say when somebody is finished (\"finished\" in docs/gel.json). Name what a visitor came for as docs/adr/0110 of flisk-sh/gel says: a button or link that is there already, or a page where the thing itself happens. Only when there is none, give the button a data-flisk-event name. A test checks that the name is on the page"
+      ]
+    },
+    {
+      "repo": "flisk-sh/awesome-claude-agents",
+      "branch": "main",
+      "private": false,
+      "failing": [
+        "Live site https://agents.flisk.si/: for its next stage, it does not say when somebody is finished (\"finished\" in docs/gel.json). Name what a visitor came for as docs/adr/0110 of flisk-sh/gel says: a button or link that is there already, or a page where the thing itself happens. Only when there is none, give the button a data-flisk-event name. A test checks that the name is on the page"
       ]
     }
   ],
@@ -662,12 +671,10 @@
       "pr": "https://github.com/flisk-sh/flisk-template-analog/pull/57"
     },
     "flisk-sh/badges": {
-      "since": "2026-12-26T22:30:58.285Z",
+      "since": "2027-01-01T18:35:14.835Z",
       "failing": [
         "build"
-      ],
-      "fixedAt": "2026-12-27T02:27:12.880Z",
-      "pr": "https://github.com/flisk-sh/badges/pull/62"
+      ]
     },
     "flisk-sh/ads": {
       "since": "2026-12-27T17:36:11.683Z",
@@ -812,6 +819,7 @@
     "flisk-sh/partners": {
       "since": "2027-01-01T13:43:40.030Z",
       "failing": [
+        "tell",
         "deploy / Deploy"
       ]
     },
