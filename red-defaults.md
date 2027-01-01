@@ -1,6 +1,6 @@
-# Red default branches (2027-01-01 17:32 UTC)
+# Red default branches (2027-01-01 18:35 UTC)
 
-77 fixed, 8 still red.
+76 fixed, 9 still red.
 
 ## Fixed
 
@@ -60,7 +60,6 @@
 | flisk-sh/flisk-ecommerce-example | CI passed, storefront-build (cancelled) | 2026-12-27 08:34 | 2026-12-27 09:24 | https://github.com/flisk-sh/flisk-ecommerce-example/pull/82 |
 | flisk-sh/flisk-saas-starter | 🚀 Flisk end-to-end smoke test (pinned) | 2026-12-26 14:30 | 2026-12-27 03:26 | https://github.com/flisk-sh/flisk-saas-starter/pull/137 |
 | flisk-sh/vercel-store | codeql / Analyze (javascript-typescript) (cancelled) | 2026-12-26 23:32 | 2026-12-27 03:26 | https://github.com/flisk-sh/vercel-store/pull/40 |
-| flisk-sh/badges | build | 2026-12-26 22:30 | 2026-12-27 02:27 | https://github.com/flisk-sh/badges/pull/62 |
 | flisk-sh/flisk-user-management | 🩺 Flisk doctor | 2026-12-26 13:29 | 2026-12-26 14:30 | https://github.com/flisk-sh/flisk-user-management/pull/60 |
 | flisk-sh/flisk-skills | validate | 2026-12-26 00:24 | 2026-12-26 01:28 | https://github.com/flisk-sh/flisk-skills/pull/88 |
 | flisk-sh/flisk-export | publish | 2026-12-25 20:29 | 2026-12-26 00:24 | https://github.com/flisk-sh/flisk-export/pull/109 |
@@ -92,10 +91,11 @@
 | flisk-sh/secrets | rotate | 2027-01-01 00:42 |
 | flisk-sh/gel | code-scanning (mixed-words), batch | 2027-01-01 01:44 |
 | flisk-sh/login | check | 2027-01-01 13:43 |
-| flisk-sh/partners | deploy / Deploy | 2027-01-01 13:43 |
+| flisk-sh/partners | tell, deploy / Deploy | 2027-01-01 13:43 |
 | flisk-sh/flisk.si | updates / Deploy | 2027-01-01 14:30 |
 | flisk-sh/videos | Trace group d0a5d231341d5b35: videos /api/search error, 2 events, first 2027-01-01T13:00Z, last 2027-01-01T13:00Z, commit unknown. The error text is in flisk-sh/.github-private, branch trace-notes, trace-notes.json; do not copy it into a public place. | 2027-01-01 15:33 |
 | flisk-sh/library | Trace group daf51df464d80b3a: library /api/search error, 2 events, first 2027-01-01T13:00Z, last 2027-01-01T13:00Z, commit unknown. The error text is in flisk-sh/.github-private, branch trace-notes, trace-notes.json; do not copy it into a public place. | 2027-01-01 15:33 |
+| flisk-sh/badges | build | 2027-01-01 18:35 |
 ## Kinds of mistakes
 
 What the merged fixes of the last 90 days say about themselves ([why](https://github.com/flisk-sh/gel/blob/main/docs/adr/0106-a-mistake-seen-twice-goes-on-the-fix-list.md)).
