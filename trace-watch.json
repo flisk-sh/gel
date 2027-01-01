@@ -1,5 +1,5 @@
 {
-  "at": "2027-01-01T18:58:03.472Z",
+  "at": "2027-01-01T19:54:03.482Z",
   "repos": {
     "flisk-sh/learn": [
       "Trace group 78801d1f8a8583c4: learn /api error, 12 events, first 2026-12-26T22:26Z, last 2027-01-01T18:18Z, commit 4db4bc1. The error text is in flisk-sh/.github-private, branch trace-notes, trace-notes.json; do not copy it into a public place."
@@ -173,16 +173,6 @@
       "until": "2027-01-04T22:33:06.000Z",
       "how": "fixed"
     },
-    "722261f878c8f693": {
-      "repo": "flisk-sh/search",
-      "since": "2026-12-28T12:51:16.192Z",
-      "last": "2026-12-28T11:45:57.203Z",
-      "pr": "https://github.com/flisk-sh/search/pull/183",
-      "mergedAt": "2026-12-28T12:10:23Z",
-      "status": "checking",
-      "until": "2027-01-04T13:10:23.000Z",
-      "how": "fixed"
-    },
     "3d2e68afbb775816": {
       "repo": "flisk-sh/chat",
       "since": "2026-12-29T00:55:36.282Z",
@@ -191,6 +181,16 @@
       "mergedAt": "2026-12-31T12:19:47Z",
       "status": "done",
       "doneAt": "2027-01-01T14:00:48.464Z",
+      "how": "fixed"
+    },
+    "722261f878c8f693": {
+      "repo": "flisk-sh/search",
+      "since": "2026-12-28T12:51:16.192Z",
+      "last": "2026-12-28T11:45:57.203Z",
+      "pr": "https://github.com/flisk-sh/search/pull/183",
+      "mergedAt": "2026-12-28T12:10:23Z",
+      "status": "checking",
+      "until": "2027-01-04T13:10:23.000Z",
       "how": "fixed"
     },
     "abbbe44b042cc710": {
