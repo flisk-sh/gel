@@ -1,13 +1,13 @@
 {
-  "at": "2027-01-01T15:33:14.705Z",
+  "at": "2027-01-01T16:34:21.318Z",
   "guide": "Red checks and lines that start with \"Workflow\". How to repair it: docs/red-checks.md of flisk-sh/gel",
   "red": [
     {
-      "repo": "flisk-sh/flisk-cli",
+      "repo": "flisk-sh/login",
       "branch": "main",
       "private": false,
       "failing": [
-        "PR bot (cancelled)"
+        "check"
       ]
     },
     {
@@ -67,14 +67,6 @@
       "failing": [
         "updates / Deploy",
         "Live site https://control.flisk.si/: for visitors, its front page has no header of its own under the shared bar (add the site with its name and 2 to 5 links to bar.heads) in _data/catalog.yml of flisk-sh/flisk.si, see docs/adr/0011 there. Open the page first: a site that draws its own part needs no entry, but the bar may cover it (that is the site's to fix)"
-      ]
-    },
-    {
-      "repo": "flisk-sh/login",
-      "branch": "main",
-      "private": false,
-      "failing": [
-        "check"
       ]
     },
     {
@@ -436,7 +428,9 @@
       "since": "2027-01-01T15:33:14.705Z",
       "failing": [
         "PR bot (cancelled)"
-      ]
+      ],
+      "fixedAt": "2027-01-01T16:34:21.318Z",
+      "pr": "https://github.com/flisk-sh/flisk-cli/pull/1592"
     },
     "flisk-sh/releases": {
       "since": "2026-12-25T00:17:00.304Z",
