@@ -1,11 +1,12 @@
-# Red default branches (2027-01-01 08:39 UTC)
+# Red default branches (2027-01-01 09:42 UTC)
 
-77 fixed, 7 still red.
+78 fixed, 6 still red.
 
 ## Fixed
 
 | Repository | Was failing | Red since | Fixed | Pull request |
 |---|---|---|---|---|
+| flisk-sh/browser | Workflow "release" failed in its newest run, on an older commit, so the checks of the newest one can be green: job Mac app, step Run actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9, https://github.com/flisk-sh/browser/actions/runs/53074570677. How to repair it: docs/red-checks.md of flisk-sh/gel | 2027-01-01 03:30 | 2027-01-01 09:42 | https://github.com/flisk-sh/browser/pull/330 |
 | flisk-sh/search | Live site https://search.flisk.si/ side menu: sticks out of the menu: "sample" (folded, twelve projects) | 2026-12-30 06:38 | 2027-01-01 06:36 | https://github.com/flisk-sh/search/pull/198 |
 | flisk-sh/flisk-agent-stack | Agent | 2026-12-31 20:39 | 2027-01-01 01:44 | https://github.com/flisk-sh/flisk-agent-stack/pull/44 |
 | flisk-sh/flisk-cli | PR bot (cancelled) | 2026-12-31 21:37 | 2027-01-01 00:42 | https://github.com/flisk-sh/flisk-cli/pull/1592 |
@@ -92,7 +93,6 @@
 | flisk-sh/usage | Live site https://usage.flisk.si/: sends visitors to https://platform.flisk.si with 302, a temporary redirect: answer 301 or 308 | 2026-12-31 01:39 |
 | flisk-sh/secrets | rotate | 2027-01-01 00:42 |
 | flisk-sh/gel | code-scanning (mixed-words), batch | 2027-01-01 01:44 |
-| flisk-sh/browser | Workflow "release" failed in its newest run, on an older commit, so the checks of the newest one can be green: job Mac app, step Run actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9, https://github.com/flisk-sh/browser/actions/runs/53074570677. How to repair it: docs/red-checks.md of flisk-sh/gel | 2027-01-01 03:30 |
 | flisk-sh/videos | Grow / Collect | 2027-01-01 08:39 |
 | flisk-sh/awesome-github-repos | facts (cancelled) | 2027-01-01 08:39 |
 ## Kinds of mistakes
