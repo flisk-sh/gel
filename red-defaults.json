@@ -1,7 +1,15 @@
 {
-  "at": "2027-01-01T12:43:29.844Z",
+  "at": "2027-01-01T13:43:40.030Z",
   "guide": "Red checks and lines that start with \"Workflow\". How to repair it: docs/red-checks.md of flisk-sh/gel",
   "red": [
+    {
+      "repo": "flisk-sh/partners",
+      "branch": "main",
+      "private": false,
+      "failing": [
+        "deploy / Deploy"
+      ]
+    },
     {
       "repo": "flisk-sh/secrets",
       "branch": "main",
@@ -11,11 +19,81 @@
       ]
     },
     {
+      "repo": "flisk-sh/voto",
+      "branch": "main",
+      "private": false,
+      "failing": [
+        "Trace group 898e933b1c4e6b13: voto /scheduled error, 16 events, first 2027-01-01T06:52Z, last 2027-01-01T06:52Z, commit unknown. The error text is in flisk-sh/.github-private, branch trace-notes, trace-notes.json; do not copy it into a public place."
+      ]
+    },
+    {
+      "repo": "flisk-sh/awesome-claude-agents",
+      "branch": "main",
+      "private": false,
+      "failing": [
+        "Live site https://agents.flisk.si/: for its next stage, it does not say when somebody is finished (\"finished\" in docs/gel.json). Name what a visitor came for as docs/adr/0110 of flisk-sh/gel says: a button or link that is there already, or a page where the thing itself happens. Only when there is none, give the button a data-flisk-event name. A test checks that the name is on the page"
+      ]
+    },
+    {
+      "repo": "flisk-sh/platform",
+      "branch": "main",
+      "private": false,
+      "failing": [
+        "Trace group 9dddf52ca8654b2c: platform /page error, 2 events, first 2027-01-01T06:52Z, last 2027-01-01T06:52Z, commit unknown. The error text is in flisk-sh/.github-private, branch trace-notes, trace-notes.json; do not copy it into a public place."
+      ]
+    },
+    {
+      "repo": "flisk-sh/citable",
+      "branch": "main",
+      "private": false,
+      "failing": [
+        "Trace group 846fce8c645d53c5: citable /mcp error, 1 events, first 2027-01-01T06:52Z, last 2027-01-01T06:52Z, commit unknown. The error text is in flisk-sh/.github-private, branch trace-notes, trace-notes.json; do not copy it into a public place.",
+        "Trace group f3b2ee28a1f45819: citable /mcp error, 1 events, first 2027-01-01T06:52Z, last 2027-01-01T06:52Z, commit unknown. The error text is in flisk-sh/.github-private, branch trace-notes, trace-notes.json; do not copy it into a public place.",
+        "Trace group f63267ddcd0552ce: citable /page error, 1 events, first 2027-01-01T06:52Z, last 2027-01-01T06:52Z, commit unknown. The error text is in flisk-sh/.github-private, branch trace-notes, trace-notes.json; do not copy it into a public place."
+      ]
+    },
+    {
+      "repo": "flisk-sh/readme-score",
+      "branch": "main",
+      "private": false,
+      "failing": [
+        "Trace group 4cabceaa0611d4b4: readme-score /page error, 1 events, first 2027-01-01T06:52Z, last 2027-01-01T06:52Z, commit unknown. The error text is in flisk-sh/.github-private, branch trace-notes, trace-notes.json; do not copy it into a public place."
+      ]
+    },
+    {
+      "repo": "flisk-sh/login",
+      "branch": "main",
+      "private": false,
+      "failing": [
+        "Trace group c334d0697ef37563: login /page error, 21 events, first 2026-12-26T18:47Z, last 2027-01-01T06:52Z, commit unknown. The error text is in flisk-sh/.github-private, branch trace-notes, trace-notes.json; do not copy it into a public place."
+      ]
+    },
+    {
+      "repo": "flisk-sh/search",
+      "branch": "main",
+      "private": false,
+      "failing": [
+        "Trace group a1193bb2f9571a69: search /mcp error, 6 events, first 2027-01-01T06:52Z, last 2027-01-01T06:52Z, commit unknown. The error text is in flisk-sh/.github-private, branch trace-notes, trace-notes.json; do not copy it into a public place.",
+        "Trace group e740fbe114704e43: search /scheduled error, 6 events, first 2027-01-01T06:52Z, last 2027-01-01T06:52Z, commit unknown. The error text is in flisk-sh/.github-private, branch trace-notes, trace-notes.json; do not copy it into a public place.",
+        "Trace group 4f9f47722de84819: search /mcp error, 3 events, first 2027-01-01T06:52Z, last 2027-01-01T06:52Z, commit unknown. The error text is in flisk-sh/.github-private, branch trace-notes, trace-notes.json; do not copy it into a public place."
+      ]
+    }
+  ],
+  "waiting": [
+    {
       "repo": "flisk-sh/awesome-free-credits",
       "branch": "main",
       "private": false,
       "failing": [
         "Live site https://credits.flisk.si/: for its next stage, it does not say when somebody is finished (\"finished\" in docs/gel.json). Name what a visitor came for as docs/adr/0110 of flisk-sh/gel says: a button or link that is there already, or a page where the thing itself happens. Only when there is none, give the button a data-flisk-event name. A test checks that the name is on the page"
+      ]
+    },
+    {
+      "repo": "flisk-sh/flisk.si",
+      "branch": "main",
+      "private": false,
+      "failing": [
+        "Live site https://control.flisk.si/: for visitors, its front page has no header of its own under the shared bar (add the site with its name and 2 to 5 links to bar.heads) in _data/catalog.yml of flisk-sh/flisk.si, see docs/adr/0011 there. Open the page first: a site that draws its own part needs no entry, but the bar may cover it (that is the site's to fix)"
       ]
     },
     {
@@ -29,16 +107,6 @@
         "Warnings to judge: package-metadata, 424 open in 57 repositories. Read the code at each of these places and decide whether you would change it because of the warning: flisk-sh/flisk-example services/appointment/appointment-api/package.json:1, flisk-sh/flisk-user-management services/compliance/user-audit-api/package.json:1, flisk-sh/flisk-erp-system services/analytics/analytics-portal-api/package.json:1, flisk-sh/search web/package.json:1, flisk-sh/flisk-cli cli/templates/langgraph/agent/package.json:1, flisk-sh/library package.json:1, flisk-sh/mail-score package.json:1, flisk-sh/flisk-restaurant-example services/guest/reservation-api/package.json:1, flisk-sh/flisk-person-crud-example services/people/person-api/package.json:1, flisk-sh/maps package.json:1. Write each into docs/gel-labels.json as {\"guard\": \"package-metadata\", \"repo\", \"file\", \"line\", \"verdict\": \"real\" or \"false\", \"why\"}. Who wrote the check does not judge it. A wrong one also becomes a good case of the check, and the check is made narrower. With 95% right of 5 or more, add the check to \"new\" in house/flisk/house.json (docs/adr/0111)"
       ]
     },
-    {
-      "repo": "flisk-sh/awesome-claude-agents",
-      "branch": "main",
-      "private": false,
-      "failing": [
-        "Live site https://agents.flisk.si/: for its next stage, it does not say when somebody is finished (\"finished\" in docs/gel.json). Name what a visitor came for as docs/adr/0110 of flisk-sh/gel says: a button or link that is there already, or a page where the thing itself happens. Only when there is none, give the button a data-flisk-event name. A test checks that the name is on the page"
-      ]
-    }
-  ],
-  "waiting": [
     {
       "repo": "flisk-sh/skill-news",
       "branch": "main",
@@ -362,12 +430,10 @@
       "pr": "https://github.com/flisk-sh/studio/pull/83"
     },
     "flisk-sh/readme-score": {
-      "since": "2026-12-26T22:30:58.285Z",
+      "since": "2027-01-01T13:43:40.030Z",
       "failing": [
-        "Trace group 7f852b11c6bfea9d: readme-score /api/count error, 1 events, first 2026-12-26T18:47Z, last 2026-12-26T18:47Z, commit unknown. The error text is in flisk-sh/.github-private, branch trace-notes, trace-notes.json; do not copy it into a public place."
-      ],
-      "fixedAt": "2026-12-27T13:26:52.533Z",
-      "pr": "https://github.com/flisk-sh/readme-score/pull/186"
+        "Trace group 4cabceaa0611d4b4: readme-score /page error, 1 events, first 2027-01-01T06:52Z, last 2027-01-01T06:52Z, commit unknown. The error text is in flisk-sh/.github-private, branch trace-notes, trace-notes.json; do not copy it into a public place."
+      ]
     },
     "flisk-sh/traces": {
       "since": "2026-12-29T22:39:41.102Z",
@@ -489,12 +555,10 @@
       "pr": "https://github.com/flisk-sh/flisk-auth-queue-email-example/pull/23"
     },
     "flisk-sh/login": {
-      "since": "2026-12-28T19:33:14.402Z",
+      "since": "2027-01-01T13:43:40.030Z",
       "failing": [
-        "Trace group ffa427b49a8bad39: login /page error, 2 events, first 2026-12-28T12:46Z, last 2026-12-28T12:46Z, commit unknown. The error text is in flisk-sh/.github-private, branch trace-notes, trace-notes.json; do not copy it into a public place."
-      ],
-      "fixedAt": "2026-12-28T23:04:58.108Z",
-      "pr": "https://github.com/flisk-sh/login/pull/117"
+        "Trace group c334d0697ef37563: login /page error, 21 events, first 2026-12-26T18:47Z, last 2027-01-01T06:52Z, commit unknown. The error text is in flisk-sh/.github-private, branch trace-notes, trace-notes.json; do not copy it into a public place."
+      ]
     },
     "flisk-sh/control": {
       "since": "2026-12-23T01:35:44.075Z",
@@ -636,13 +700,10 @@
       "pr": "https://github.com/flisk-sh/ads/pull/72"
     },
     "flisk-sh/platform": {
-      "since": "2026-12-30T14:36:37.490Z",
+      "since": "2027-01-01T13:43:40.030Z",
       "failing": [
-        "Workflow \"SDK is fresh\" failed in its newest run, on an older commit, so the checks of the newest one can be green: job fresh, step Run bun run sdk check, https://github.com/flisk-sh/platform/actions/runs/52983707726. How to repair it: docs/red-checks.md of flisk-sh/gel",
-        "Workflow \"SDK release\" failed in its newest run, on an older commit, so the checks of the newest one can be green: job pack, step Run bun run sdk check, https://github.com/flisk-sh/platform/actions/runs/52876850967. How to repair it: docs/red-checks.md of flisk-sh/gel"
-      ],
-      "fixedAt": "2027-01-01T10:28:51.586Z",
-      "pr": "https://github.com/flisk-sh/platform/pull/193"
+        "Trace group 9dddf52ca8654b2c: platform /page error, 2 events, first 2027-01-01T06:52Z, last 2027-01-01T06:52Z, commit unknown. The error text is in flisk-sh/.github-private, branch trace-notes, trace-notes.json; do not copy it into a public place."
+      ]
     },
     "flisk-sh/flisk-export": {
       "since": "2026-12-25T20:29:39.154Z",
@@ -661,20 +722,18 @@
       "pr": "https://github.com/flisk-sh/gardener/pull/98"
     },
     "flisk-sh/search": {
-      "since": "2026-12-30T06:38:11.317Z",
+      "since": "2027-01-01T13:43:40.030Z",
       "failing": [
-        "Live site https://search.flisk.si/ side menu: sticks out of the menu: \"sample\" (folded, twelve projects)"
-      ],
-      "fixedAt": "2027-01-01T06:36:37.093Z",
-      "pr": "https://github.com/flisk-sh/search/pull/198"
+        "Trace group a1193bb2f9571a69: search /mcp error, 6 events, first 2027-01-01T06:52Z, last 2027-01-01T06:52Z, commit unknown. The error text is in flisk-sh/.github-private, branch trace-notes, trace-notes.json; do not copy it into a public place.",
+        "Trace group e740fbe114704e43: search /scheduled error, 6 events, first 2027-01-01T06:52Z, last 2027-01-01T06:52Z, commit unknown. The error text is in flisk-sh/.github-private, branch trace-notes, trace-notes.json; do not copy it into a public place.",
+        "Trace group 4f9f47722de84819: search /mcp error, 3 events, first 2027-01-01T06:52Z, last 2027-01-01T06:52Z, commit unknown. The error text is in flisk-sh/.github-private, branch trace-notes, trace-notes.json; do not copy it into a public place."
+      ]
     },
     "flisk-sh/voto": {
-      "since": "2026-12-31T11:38:47.031Z",
+      "since": "2027-01-01T13:43:40.030Z",
       "failing": [
-        "tick"
-      ],
-      "fixedAt": "2026-12-31T21:37:00.491Z",
-      "pr": "https://github.com/flisk-sh/voto/pull/65"
+        "Trace group 898e933b1c4e6b13: voto /scheduled error, 16 events, first 2027-01-01T06:52Z, last 2027-01-01T06:52Z, commit unknown. The error text is in flisk-sh/.github-private, branch trace-notes, trace-notes.json; do not copy it into a public place."
+      ]
     },
     "flisk-sh/flisk-skills": {
       "since": "2026-12-26T00:24:45.090Z",
@@ -725,12 +784,12 @@
       "pr": "https://github.com/flisk-sh/ranker/pull/202"
     },
     "flisk-sh/citable": {
-      "since": "2026-12-30T19:45:10.238Z",
+      "since": "2027-01-01T13:43:40.030Z",
       "failing": [
-        "Trace group 2b5f72af7303d1ef: citable /page error, 1 events, first 2026-12-30T14:59Z, last 2026-12-30T14:59Z, commit unknown. The error text is in flisk-sh/.github-private, branch trace-notes, trace-notes.json; do not copy it into a public place."
-      ],
-      "fixedAt": "2026-12-30T23:35:35.494Z",
-      "pr": "https://github.com/flisk-sh/citable/pull/197"
+        "Trace group 846fce8c645d53c5: citable /mcp error, 1 events, first 2027-01-01T06:52Z, last 2027-01-01T06:52Z, commit unknown. The error text is in flisk-sh/.github-private, branch trace-notes, trace-notes.json; do not copy it into a public place.",
+        "Trace group f3b2ee28a1f45819: citable /mcp error, 1 events, first 2027-01-01T06:52Z, last 2027-01-01T06:52Z, commit unknown. The error text is in flisk-sh/.github-private, branch trace-notes, trace-notes.json; do not copy it into a public place.",
+        "Trace group f63267ddcd0552ce: citable /page error, 1 events, first 2027-01-01T06:52Z, last 2027-01-01T06:52Z, commit unknown. The error text is in flisk-sh/.github-private, branch trace-notes, trace-notes.json; do not copy it into a public place."
+      ]
     },
     "flisk-sh/jobs": {
       "since": "2026-12-29T23:43:05.095Z",
@@ -765,12 +824,10 @@
       "pr": "https://github.com/flisk-sh/compose-index/pull/2"
     },
     "flisk-sh/partners": {
-      "since": "2026-12-28T19:33:14.402Z",
+      "since": "2027-01-01T13:43:40.030Z",
       "failing": [
-        "Live site https://ads.flisk.si/: /sitemap.xml lists addresses that are not https://ads.flisk.si/: 6 (https://partners.flisk.si/, https://partners.flisk.si/new, ...). Each site lists only its own pages"
-      ],
-      "fixedAt": "2026-12-31T19:39:07.558Z",
-      "pr": "https://github.com/flisk-sh/partners/pull/108"
+        "deploy / Deploy"
+      ]
     },
     "flisk-sh/flisk-example": {
       "since": "2026-12-28T02:24:00.492Z",
