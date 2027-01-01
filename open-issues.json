@@ -1,5 +1,5 @@
 {
-  "at": "2027-01-01T17:33:43.849Z",
+  "at": "2027-01-01T18:59:34.379Z",
   "repos": [
     {
       "repo": "flisk-sh/chat",
@@ -1967,7 +1967,7 @@
     {
       "repo": "flisk-sh/gel",
       "branch": "main",
-      "open": 10,
+      "open": 11,
       "taken": 0,
       "hunts": [],
       "queue": [
@@ -2042,6 +2042,14 @@
         {
           "number": 910,
           "title": "Durable Objects: the account is heading for a daily limit",
+          "labels": [],
+          "priority": 5,
+          "author": "github-actions[bot]",
+          "created": "2027-01-01"
+        },
+        {
+          "number": 911,
+          "title": "Workers requests: the account is heading for the daily limit",
           "labels": [],
           "priority": 5,
           "author": "github-actions[bot]",
