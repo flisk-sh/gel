@@ -1,25 +1,19 @@
 {
-  "at": "2027-01-01T13:23:00.974Z",
-  "checked": 158,
+  "at": "2027-01-01T19:14:55.849Z",
+  "checked": 160,
   "repos": {
+    "flisk-sh/skill-news": [
+      "Live site https://skill-news.flisk.si/: for visitors, it lacks what our best sites have: a way back from a wrong address (https://skill-news.flisk.si/gel-no-such-page shows a bare message: answer 404 with a page that has the shared header and a link to the front page). Each repair brings its test",
+      "Live site https://skills.flisk.si/: for its next stage, it does not say when somebody is finished (\"finished\" in docs/gel.json). Name what a visitor came for as docs/adr/0110 of flisk-sh/gel says: a button or link that is there already, or a page where the thing itself happens. Only when there is none, give the button a data-flisk-event name. A test checks that the name is on the page"
+    ],
     "flisk-sh/awesome-mcp-servers": [
       "Live site https://mcps.flisk.si/: for its next stage, it does not say when somebody is finished (\"finished\" in docs/gel.json). Name what a visitor came for as docs/adr/0110 of flisk-sh/gel says: a button or link that is there already, or a page where the thing itself happens. Only when there is none, give the button a data-flisk-event name. A test checks that the name is on the page"
-    ],
-    "flisk-sh/flisk.si": [
-      "Live site https://control.flisk.si/: for visitors, its front page has no header of its own under the shared bar (add the site with its name and 2 to 5 links to bar.heads) in _data/catalog.yml of flisk-sh/flisk.si, see docs/adr/0011 there. Open the page first: a site that draws its own part needs no entry, but the bar may cover it (that is the site's to fix)"
     ],
     "flisk-sh/awesome-claude-agents": [
       "Live site https://agents.flisk.si/: for its next stage, it does not say when somebody is finished (\"finished\" in docs/gel.json). Name what a visitor came for as docs/adr/0110 of flisk-sh/gel says: a button or link that is there already, or a page where the thing itself happens. Only when there is none, give the button a data-flisk-event name. A test checks that the name is on the page"
     ],
     "flisk-sh/awesome-free-credits": [
       "Live site https://credits.flisk.si/: for its next stage, it does not say when somebody is finished (\"finished\" in docs/gel.json). Name what a visitor came for as docs/adr/0110 of flisk-sh/gel says: a button or link that is there already, or a page where the thing itself happens. Only when there is none, give the button a data-flisk-event name. A test checks that the name is on the page"
-    ],
-    "flisk-sh/skill-news": [
-      "Live site https://skill-news.flisk.si/: for visitors, it lacks what our best sites have: a way back from a wrong address (https://skill-news.flisk.si/gel-no-such-page shows a bare message: answer 404 with a page that has the shared header and a link to the front page). Each repair brings its test",
-      "Live site https://skills.flisk.si/: for its next stage, it does not say when somebody is finished (\"finished\" in docs/gel.json). Name what a visitor came for as docs/adr/0110 of flisk-sh/gel says: a button or link that is there already, or a page where the thing itself happens. Only when there is none, give the button a data-flisk-event name. A test checks that the name is on the page"
-    ],
-    "flisk-sh/usage": [
-      "Live site https://usage.flisk.si/: sends visitors to https://platform.flisk.si with 302, a temporary redirect: answer 301 or 308"
     ]
   },
   "sitemaps": {}
