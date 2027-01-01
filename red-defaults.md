@@ -1,11 +1,12 @@
-# Red default branches (2027-01-01 20:38 UTC)
+# Red default branches (2027-01-01 21:41 UTC)
 
-75 fixed, 10 still red.
+76 fixed, 9 still red.
 
 ## Fixed
 
 | Repository | Was failing | Red since | Fixed | Pull request |
 |---|---|---|---|---|
+| flisk-sh/search | deploy / Deploy | 2027-01-01 20:38 | 2027-01-01 21:41 | https://github.com/flisk-sh/search/pull/205 |
 | flisk-sh/flisk-cli | PR bot (cancelled) | 2027-01-01 19:37 | 2027-01-01 20:38 | https://github.com/flisk-sh/flisk-cli/pull/1592 |
 | flisk-sh/videos | Trace group d0a5d231341d5b35: videos /api/search error, 2 events, first 2027-01-01T13:00Z, last 2027-01-01T13:00Z, commit unknown. The error text is in flisk-sh/.github-private, branch trace-notes, trace-notes.json; do not copy it into a public place. | 2027-01-01 15:33 | 2027-01-01 19:37 | https://github.com/flisk-sh/videos/pull/118 |
 | flisk-sh/usage | Live site https://usage.flisk.si/: sends visitors to https://platform.flisk.si with 302, a temporary redirect: answer 301 or 308 | 2026-12-31 01:39 | 2027-01-01 19:37 | https://github.com/flisk-sh/usage/pull/6 |
@@ -88,14 +89,13 @@
 |---|---|---|
 | flisk-sh/secrets | rotate | 2027-01-01 00:42 |
 | flisk-sh/gel | code-scanning (mixed-words), batch | 2027-01-01 01:44 |
-| flisk-sh/login | check | 2027-01-01 13:43 |
+| flisk-sh/login | Workflow "Sites" failed in its newest run, on an older commit, so the checks of the newest one can be green: job check, step Run bun scripts/check-sites.mjs, https://github.com/flisk-sh/login/actions/runs/53147511326. How to repair it: docs/red-checks.md of flisk-sh/gel | 2027-01-01 13:43 |
 | flisk-sh/partners | deploy / Deploy, Workflow "Tell the owner" failed in its newest run, on an older commit, so the checks of the newest one can be green: job tell, step Run bun scripts/tell-owner.mjs, https://github.com/flisk-sh/partners/actions/runs/53174382327. How to repair it: docs/red-checks.md of flisk-sh/gel | 2027-01-01 13:43 |
 | flisk-sh/flisk.si | updates / Deploy | 2027-01-01 14:30 |
 | flisk-sh/badges | build | 2027-01-01 18:35 |
 | flisk-sh/learn | Trace group 78801d1f8a8583c4: learn /api error, 12 events, first 2026-12-26T22:26Z, last 2027-01-01T18:18Z, commit 4db4bc1. The error text is in flisk-sh/.github-private, branch trace-notes, trace-notes.json; do not copy it into a public place. | 2027-01-01 19:37 |
 | flisk-sh/pages | publish / Deploy | 2027-01-01 20:38 |
-| flisk-sh/search | deploy / Deploy | 2027-01-01 20:38 |
-| flisk-sh/awesome-github-repos | facts | 2027-01-01 20:38 |
+| flisk-sh/awesome-github-repos | Workflow "Git stats" failed in its newest run, on an older commit, so the checks of the newest one can be green: job facts, step Run bun scripts/ci-facts.mjs, https://github.com/flisk-sh/awesome-github-repos/actions/runs/53194604758. How to repair it: docs/red-checks.md of flisk-sh/gel | 2027-01-01 20:38 |
 ## Kinds of mistakes
 
 What the merged fixes of the last 90 days say about themselves ([why](https://github.com/flisk-sh/gel/blob/main/docs/adr/0106-a-mistake-seen-twice-goes-on-the-fix-list.md)).
