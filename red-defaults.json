@@ -1,5 +1,5 @@
 {
-  "at": "2027-01-01T22:39:56.318Z",
+  "at": "2027-01-01T23:42:46.702Z",
   "guide": "Red checks and lines that start with \"Workflow\". How to repair it: docs/red-checks.md of flisk-sh/gel",
   "red": [
     {
@@ -191,6 +191,14 @@
         "flisk-sh/login"
       ],
       "keeps": "test a sign-in from the sign-in page of code.flisk.si is not logged"
+    },
+    {
+      "kind": "limit-sentence-changed",
+      "fixes": 1,
+      "repos": [
+        "flisk-sh/traces"
+      ],
+      "keeps": "rule durable-objects-limit"
     },
     {
       "kind": "page-lacks-what-a-search-engine-reads",
