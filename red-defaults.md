@@ -1,6 +1,6 @@
-# Red default branches (2027-01-01 07:36 UTC)
+# Red default branches (2027-01-01 08:39 UTC)
 
-79 fixed, 5 still red.
+77 fixed, 7 still red.
 
 ## Fixed
 
@@ -9,7 +9,6 @@
 | flisk-sh/search | Live site https://search.flisk.si/ side menu: sticks out of the menu: "sample" (folded, twelve projects) | 2026-12-30 06:38 | 2027-01-01 06:36 | https://github.com/flisk-sh/search/pull/198 |
 | flisk-sh/flisk-agent-stack | Agent | 2026-12-31 20:39 | 2027-01-01 01:44 | https://github.com/flisk-sh/flisk-agent-stack/pull/44 |
 | flisk-sh/flisk-cli | PR bot (cancelled) | 2026-12-31 21:37 | 2027-01-01 00:42 | https://github.com/flisk-sh/flisk-cli/pull/1592 |
-| flisk-sh/awesome-github-repos | facts (cancelled) | 2026-12-31 21:37 | 2027-01-01 00:42 | https://github.com/flisk-sh/awesome-github-repos/pull/228 |
 | flisk-sh/code | SonarCloud Code Analysis | 2026-12-28 14:24 | 2026-12-31 22:41 | https://github.com/flisk-sh/code/pull/778 |
 | flisk-sh/voto | tick | 2026-12-31 11:38 | 2026-12-31 21:37 | https://github.com/flisk-sh/voto/pull/65 |
 | flisk-sh/create-flisk | Spell check (cancelled), Build and validate package (cancelled), gel / GEL guards (cancelled), Renamed package names (cancelled) | 2026-12-30 22:33 | 2026-12-31 20:39 | https://github.com/flisk-sh/create-flisk/pull/80 |
@@ -38,7 +37,6 @@
 | flisk-sh/connectors | deploy / Deploy, test | 2026-12-29 20:24 | 2026-12-29 21:45 | https://github.com/flisk-sh/connectors/pull/488 |
 | flisk-sh/analytics | measure | 2026-12-29 16:47 | 2026-12-29 21:08 | https://github.com/flisk-sh/analytics/pull/325 |
 | flisk-sh/cogito | deploy / Deploy | 2026-12-29 02:53 | 2026-12-29 20:24 | https://github.com/flisk-sh/cogito/pull/46 |
-| flisk-sh/videos | Check | 2026-12-29 17:33 | 2026-12-29 20:24 | https://github.com/flisk-sh/videos/pull/108 |
 | flisk-sh/fleet | Dependabot | 2026-12-29 14:02 | 2026-12-29 20:24 | https://github.com/flisk-sh/fleet/pull/331 |
 | flisk-sh/flisk-template-analog | e2e / e2e (flisk up), verify | 2026-12-29 14:02 | 2026-12-29 20:24 | https://github.com/flisk-sh/flisk-template-analog/pull/57 |
 | flisk-sh/gardener | deploy / Deploy | 2026-12-29 08:24 | 2026-12-29 20:24 | https://github.com/flisk-sh/gardener/pull/98 |
@@ -90,11 +88,13 @@
 
 | Repository | Failing | Red since |
 |---|---|---|
-| flisk-sh/platform | fresh, Workflow "SDK release" failed in its newest run, on an older commit, so the checks of the newest one can be green: job pack, step Run bun run sdk check, https://github.com/flisk-sh/platform/actions/runs/52876850967. How to repair it: docs/red-checks.md of flisk-sh/gel | 2026-12-30 14:36 |
+| flisk-sh/platform | Workflow "SDK is fresh" failed in its newest run, on an older commit, so the checks of the newest one can be green: job fresh, step Run bun run sdk check, https://github.com/flisk-sh/platform/actions/runs/52983707726. How to repair it: docs/red-checks.md of flisk-sh/gel, Workflow "SDK release" failed in its newest run, on an older commit, so the checks of the newest one can be green: job pack, step Run bun run sdk check, https://github.com/flisk-sh/platform/actions/runs/52876850967. How to repair it: docs/red-checks.md of flisk-sh/gel | 2026-12-30 14:36 |
 | flisk-sh/usage | Live site https://usage.flisk.si/: sends visitors to https://platform.flisk.si with 302, a temporary redirect: answer 301 or 308 | 2026-12-31 01:39 |
 | flisk-sh/secrets | rotate | 2027-01-01 00:42 |
 | flisk-sh/gel | code-scanning (mixed-words), batch | 2027-01-01 01:44 |
 | flisk-sh/browser | Workflow "release" failed in its newest run, on an older commit, so the checks of the newest one can be green: job Mac app, step Run actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9, https://github.com/flisk-sh/browser/actions/runs/53074570677. How to repair it: docs/red-checks.md of flisk-sh/gel | 2027-01-01 03:30 |
+| flisk-sh/videos | Grow / Collect | 2027-01-01 08:39 |
+| flisk-sh/awesome-github-repos | facts (cancelled) | 2027-01-01 08:39 |
 ## Kinds of mistakes
 
 What the merged fixes of the last 90 days say about themselves ([why](https://github.com/flisk-sh/gel/blob/main/docs/adr/0106-a-mistake-seen-twice-goes-on-the-fix-list.md)).
