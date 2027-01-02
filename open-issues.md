@@ -1,27 +1,27 @@
-# Open issues (2027-01-02 10:02 UTC)
+# Open issues (2027-01-02 13:01 UTC)
 
-511 open issues in 99 repositories; 222 are in the queues below (at most 20 each).
+498 open issues in 99 repositories; 219 are in the queues below (at most 20 each).
 
 | Repository | Open | In queue | Taken by an open PR | Hunts to close |
 |---|---|---|---|---|
-| flisk-sh/chat | 84 | 20 | 0 | 0 |
-| flisk-sh/code | 70 | 20 | 0 | 0 |
-| flisk-sh/flisk-cli | 66 | 20 | 0 | 0 |
+| flisk-sh/chat | 83 | 20 | 0 | 0 |
+| flisk-sh/code | 69 | 20 | 0 | 0 |
+| flisk-sh/flisk-cli | 65 | 20 | 0 | 0 |
 | flisk-sh/run-my-agents | 29 | 20 | 0 | 0 |
-| flisk-sh/platform | 27 | 20 | 0 | 0 |
 | flisk-sh/founder | 25 | 20 | 0 | 0 |
+| flisk-sh/platform | 19 | 19 | 0 | 0 |
 | flisk-sh/fliskos | 12 | 8 | 0 | 0 |
 | flisk-sh/flisk-sh.github.io | 11 | 10 | 0 | 0 |
 | flisk-sh/host | 10 | 8 | 0 | 0 |
-| flisk-sh/gel | 10 | 9 | 0 | 0 |
 | flisk-sh/grow | 9 | 4 | 0 | 0 |
+| flisk-sh/gel | 9 | 8 | 0 | 0 |
 | flisk-sh/website | 8 | 7 | 0 | 0 |
 | flisk-sh/releases | 6 | 5 | 0 | 0 |
 | flisk-sh/flisk-inference | 6 | 3 | 0 | 0 |
 | flisk-sh/fleet | 6 | 5 | 0 | 0 |
 | flisk-sh/flisk-skills | 5 | 4 | 0 | 0 |
-| flisk-sh/flisk-person-crud-example | 5 | 4 | 0 | 0 |
 | flisk-sh/flisk-erp-system | 4 | 3 | 0 | 0 |
+| flisk-sh/flisk-person-crud-example | 4 | 3 | 0 | 0 |
 | flisk-sh/create-microservices | 4 | 1 | 0 | 0 |
 | flisk-sh/search | 4 | 1 | 0 | 0 |
 | flisk-sh/flisk-saas-starter | 3 | 0 | 0 | 0 |
