@@ -26,7 +26,7 @@ const args = process.argv.slice(2), a = args.join(" ");
 const repos = ${JSON.stringify(repos)}, out = (v) => { process.stdout.write(typeof v === "string" ? v : JSON.stringify(v)); process.exit(0); };
 const fail = (why) => { process.stderr.write(why + "\\n"); process.exit(1); };
 if (args[0] === "issue") {
-  if (args[1] !== "list") require("node:fs").appendFileSync(${JSON.stringify(log)}, process.env.GH_TOKEN + " " + a + "\\n");
+  if (args[1] !== "list") { const fs = require("node:fs"), bf = args.indexOf("--body-file"); fs.appendFileSync(${JSON.stringify(log)}, process.env.GH_TOKEN + " " + a + (bf >= 0 ? "\\n" + fs.readFileSync(args[bf + 1], "utf8") : "") + "\\n"); }
   if (args[1] === ${JSON.stringify(refuse)}) fail("HTTP 403: Resource not accessible");
   if (args[1] === "list") out(${JSON.stringify(issues)});
   out("https://github.com/o/gel/issues/9\\n");

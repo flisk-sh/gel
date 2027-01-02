@@ -41,6 +41,11 @@ const readJson = (f) => { try { return JSON.parse(readFileSync(f, "utf8")); } ca
 const here = dirname(fileURLToPath(import.meta.url));
 const args = process.argv.slice(2);
 const opt = (k, d) => { const i = args.indexOf(`--${k}`); return i >= 0 ? args[i + 1] : d; };
+// A repository name is passed as an argument to gh, git and node, and into alarm titles: accept only `owner/name`
+// made of plain characters, so neither Cilytics data, --repo nor an issue title can turn it into flags or extra words.
+const SAFE_REPO = /^[A-Za-z0-9_.-]+\/[A-Za-z0-9_.-]+$/;
+const isSafeRepo = (s) => typeof s === "string" && SAFE_REPO.test(s);
+const onlySafeRepos = (list) => (list ?? []).filter((r) => isSafeRepo(r));
 const MAX = Number(opt("max", 5));
 const WIP = Number(opt("wip", 3));
 const FIXER = opt("fixer", "pinned-actions");
@@ -115,12 +120,12 @@ const CODESCAN = {
 const readAlerts = () => sh("gh", ["api", "--paginate", "orgs/flisk-sh/code-scanning/alerts?state=open&per_page=100", "-q", ".[] | [.repository.full_name, .rule.id] | @tsv"]);
 
 async function candidates() {
-  if (opt("repo")) return [opt("repo")];
-  if (FIXER === "wrangler-observability") return workersWithoutLogs().filter((r) => !SKIP.has(r.split("/")[1]));
+  if (opt("repo")) return onlySafeRepos([opt("repo")]);
+  if (FIXER === "wrangler-observability") return onlySafeRepos(workersWithoutLogs().filter((r) => !SKIP.has(r.split("/")[1])));
   if (FIXER === "mixed-words") {
     const { org, repos } = await (await fetch(DATA)).json();
     const search = codeSearch((path, jq) => sh("gh", ["api", path, "--jq", jq]), () => sh("sleep", ["7"]));
-    return reposWithWords({ org, repos, search, skip: SKIP, warn: (m) => log(`::warning::${m}`) });
+    return onlySafeRepos(reposWithWords({ org, repos, search, skip: SKIP, warn: (m) => log(`::warning::${m}`) }));
   }
   if (CODESCAN[FIXER]) {
     const d = await (await fetch(DATA)).json();
@@ -128,23 +133,24 @@ async function candidates() {
     return [...new Set([...alertRepos(ALERT_RULES[FIXER], readAlerts, (m) => log(`::warning::${m}`)), ...shown])].filter((r) => !SKIP.has(r.split("/")[1]));
   }
   const d = await (await fetch(DATA)).json();
-  if (FIXER === "privacy-page") return workerRepos().filter((r) => !SKIP.has(r.split("/")[1]));
+  if (FIXER === "privacy-page") return onlySafeRepos(workerRepos().filter((r) => !SKIP.has(r.split("/")[1])));
   if (FIXER === "directory-policy") {
     const shown = d.repos.filter((r) => !SKIP.has(r.name) && !r.archived && !r.fork && r.gel?.guards?.some((g) => g.guard === FIXER && g.findings > 0)).map((r) => `${d.org}/${r.name}`);
     const archived = new Set(d.repos.filter((r) => r.archived || r.fork).map((r) => `${d.org}/${r.name}`));
-    return [...new Set([...shown, ...pluginRepos()])].filter((r) => !SKIP.has(r.split("/")[1]) && !archived.has(r));
+    return onlySafeRepos([...new Set([...shown, ...pluginRepos()])].filter((r) => !SKIP.has(r.split("/")[1]) && !archived.has(r)));
   }
   if (FIXER === "mcp-server") {
     const shown = d.repos.filter((r) => !SKIP.has(r.name) && !r.archived && !r.fork && r.gel?.guards?.some((g) => g.guard === FIXER && g.findings > 0)).map((r) => `${d.org}/${r.name}`);
-    return [...new Set([...shown, ...declaredMcpRepos(sh)])].filter((r) => !SKIP.has(r.split("/")[1]));
+    return onlySafeRepos([...new Set([...shown, ...declaredMcpRepos(sh)])].filter((r) => !SKIP.has(r.split("/")[1])));
   }
-  return d.repos
+  return onlySafeRepos(d.repos
     .filter((r) => !SKIP.has(r.name) && !r.archived && !r.fork && r.gel?.guards?.some((g) => g.guard === FIXER && (FIXER === "sonar-patterns" || g.findings > 0)))
     .sort((a, b) => b.gel.guards.find((g) => g.guard === FIXER).findings - a.gel.guards.find((g) => g.guard === FIXER).findings)
-    .map((r) => `${d.org}/${r.name}`);
+    .map((r) => `${d.org}/${r.name}`));
 }
 
 const openPr = (repo) => {
+  if (!isSafeRepo(repo)) return "";
   try { return sh("gh", ["pr", "list", "-R", repo, "--head", BRANCH, "--state", "open", "--json", "url", "-q", ".[0].url"]).trim(); } catch { return ""; }
 };
 
@@ -228,10 +234,17 @@ const mergeWhenGreen = (url) => {
 if (!dry) sh("gh", ["auth", "setup-git"]);
 log(`## GEL autofix: ${FIXER}${dry ? " (dry run: no GH_TOKEN or --dry-run)" : ""}`);
 if (isPaused(process.env.GEL_PAUSE)) { log("Paused: GEL_PAUSE is set, nothing was done."); process.exit(0); }
-const repos = await candidates();
+const found = await candidates();
 if (!opt("repo")) {
-  try { for (const r of stuckRepos(issuesGh, HOME, FIXER)) if (!repos.includes(r)) repos.push(r); }
+  try { for (const r of stuckRepos(issuesGh, HOME, FIXER)) found.push(r); }
   catch (e) { log(`  could not list the stuck alarms: ${firstLine(e)}`); }
+}
+// Every repository name from Cilytics, --repo or a stuck alarm is checked once before any of them reaches gh, git or
+// node, a clone or an issue title; what is not `owner/name` is named in the log and skipped.
+const repos = [];
+for (const r of found) {
+  if (!isSafeRepo(r)) { log(`- skipped an invalid repository name: ${String(r).slice(0, 80)}`); continue; }
+  if (!repos.includes(r)) repos.push(r);
 }
 const waiting = new Map(repos.map((r) => [r, openPr(r)]));
 // a PR a reviewer rejected is built again with today's rules; it waits for its reviewer, so it does not use up the cap
@@ -249,6 +262,7 @@ if (trial.on) log(`On trial: ${FIXER} fixes ${TRIAL_REPOS} repositories at a tim
 const red = new Set(!FIXERS[FIXER].autoMerge || FIXER === "mcp-server" ? [] : repos.filter((r) => isRebuildable(views.get(r))));
 if (!allow && !red.size && !rejected.size) { log(`Stopped by the brake: ${why}.`); process.exit(0); }
 for (const repo of repos) {
+  if (!isSafeRepo(repo)) continue;
   const existing = waiting.get(repo);
   const redo = rejected.has(repo);
   const rebuild = red.has(repo) || redo;

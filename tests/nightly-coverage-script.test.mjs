@@ -12,6 +12,10 @@ import { fileURLToPath } from "node:url";
 const SCRIPT = fileURLToPath(new URL("../scripts/nightly-coverage.mjs", import.meta.url));
 const GH = `#!/bin/sh
 echo "$*" >> "$FAKE_CALLS"
+if [ "$1" = "issue" ] && [ "$2" != "list" ] && [ "$2" != "close" ]; then
+  for last; do :; done
+  if [ -f "$last" ]; then cat "$last" >> "$FAKE_CALLS"; printf '\\n' >> "$FAKE_CALLS"; fi
+fi
 case "$*" in
   "search code"*) echo '[{"repository":{"nameWithOwner":"o/a"}},{"repository":{"nameWithOwner":"o/b"}}]' ;;
   "run list"*) echo '[{"databaseId":1,"status":"completed"}]' ;;
