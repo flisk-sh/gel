@@ -1,4 +1,4 @@
-# Red default branches (2027-01-02 16:34 UTC)
+# Red default branches (2027-01-02 17:34 UTC)
 
 83 fixed, 4 still red.
 
@@ -6,6 +6,7 @@
 
 | Repository | Was failing | Red since | Fixed | Pull request |
 |---|---|---|---|---|
+| flisk-sh/ship | SonarCloud Code Analysis (cancelled) | 2027-01-02 12:34 | 2027-01-02 17:34 | https://github.com/flisk-sh/ship/pull/186 |
 | flisk-sh/skill-news | SonarCloud Code Analysis | 2027-01-02 12:34 | 2027-01-02 16:34 | https://github.com/flisk-sh/skill-news/pull/56 |
 | flisk-sh/website | Live site https://flisk.sh/: /sitemap.xml lists https://flisk.sh/console/, which says noindex | 2027-01-02 02:30 | 2027-01-02 13:45 | https://github.com/flisk-sh/website/pull/439 |
 | flisk-sh/secrets | rotate | 2027-01-01 00:42 | 2027-01-02 12:34 | https://github.com/flisk-sh/secrets/pull/180 |
@@ -23,7 +24,6 @@
 | flisk-sh/badges | build | 2027-01-01 18:35 | 2027-01-02 02:30 | https://github.com/flisk-sh/badges/pull/70 |
 | flisk-sh/login | Workflow "Sites" failed in its newest run, on an older commit, so the checks of the newest one can be green: job check, step Run bun scripts/check-sites.mjs, https://github.com/flisk-sh/login/actions/runs/53147511326. How to repair it: docs/red-checks.md of flisk-sh/gel | 2027-01-01 13:43 | 2027-01-02 00:27 | https://github.com/flisk-sh/login/pull/124 |
 | flisk-sh/partners | deploy / Deploy, Workflow "Tell the owner" failed in its newest run, on an older commit, so the checks of the newest one can be green: job tell, step Run bun scripts/tell-owner.mjs, https://github.com/flisk-sh/partners/actions/runs/53174382327. How to repair it: docs/red-checks.md of flisk-sh/gel | 2027-01-01 13:43 | 2027-01-02 00:27 | https://github.com/flisk-sh/partners/pull/108 |
-| flisk-sh/flisk-cli | PR bot (cancelled) | 2027-01-01 19:37 | 2027-01-01 20:38 | https://github.com/flisk-sh/flisk-cli/pull/1592 |
 | flisk-sh/usage | Live site https://usage.flisk.si/: sends visitors to https://platform.flisk.si with 302, a temporary redirect: answer 301 or 308 | 2026-12-31 01:39 | 2027-01-01 19:37 | https://github.com/flisk-sh/usage/pull/6 |
 | flisk-sh/platform | Trace group 9dddf52ca8654b2c: platform /page error, 2 events, first 2027-01-01T06:52Z, last 2027-01-01T06:52Z, commit unknown. The error text is in flisk-sh/.github-private, branch trace-notes, trace-notes.json; do not copy it into a public place. | 2027-01-01 13:43 | 2027-01-01 15:33 | https://github.com/flisk-sh/platform/pull/193 |
 | flisk-sh/voto | Trace group 898e933b1c4e6b13: voto /scheduled error, 16 events, first 2027-01-01T06:52Z, last 2027-01-01T06:52Z, commit unknown. The error text is in flisk-sh/.github-private, branch trace-notes, trace-notes.json; do not copy it into a public place. | 2027-01-01 13:43 | 2027-01-01 15:33 | https://github.com/flisk-sh/voto/pull/65 |
@@ -96,8 +96,8 @@
 |---|---|---|
 | flisk-sh/gel | code-scanning (mixed-words) | 2027-01-01 01:44 |
 | flisk-sh/chat | Trace group 876ad34940ed1d87: chat /api/run unexpected, 2 events, first 2026-12-29T00:14Z, last 2027-01-02T12:05Z, commit 362294d. The error text is in flisk-sh/.github-private, branch trace-notes, trace-notes.json; do not copy it into a public place. | 2027-01-02 12:34 |
-| flisk-sh/ship | SonarCloud Code Analysis (cancelled) | 2027-01-02 12:34 |
-| flisk-sh/flisk.si | publish | 2027-01-02 16:34 |
+| flisk-sh/flisk.si | Workflow "Press" failed in its newest run, on an older commit, so the checks of the newest one can be green: job publish, step Publish, https://github.com/flisk-sh/flisk.si/actions/runs/53317307007. How to repair it: docs/red-checks.md of flisk-sh/gel | 2027-01-02 16:34 |
+| flisk-sh/flisk-cli | Workflow "npm_and_yarn in /scripts/ajv-cli for glob" failed in its newest run, on an older commit, so the checks of the newest one can be green: job Dependabot, step Run Dependabot, https://github.com/flisk-sh/flisk-cli/actions/runs/52883127758. How to repair it: docs/red-checks.md of flisk-sh/gel, Workflow "npm_and_yarn in /cli for minimatch" failed in its newest run, on an older commit, so the checks of the newest one can be green: job Dependabot, step Run Dependabot, https://github.com/flisk-sh/flisk-cli/actions/runs/52650784572. How to repair it: docs/red-checks.md of flisk-sh/gel, Workflow "npm_and_yarn in /examples/byo/nitro for node-forge" failed in its newest run, on an older commit, so the checks of the newest one can be green: job Dependabot, step Run Dependabot, https://github.com/flisk-sh/flisk-cli/actions/runs/52366631630. How to repair it: docs/red-checks.md of flisk-sh/gel | 2027-01-02 17:34 |
 ## Kinds of mistakes
 
 What the merged fixes of the last 90 days say about themselves ([why](https://github.com/flisk-sh/gel/blob/main/docs/adr/0106-a-mistake-seen-twice-goes-on-the-fix-list.md)).
