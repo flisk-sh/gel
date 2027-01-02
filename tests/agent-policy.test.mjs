@@ -13,7 +13,7 @@ import { copyOf } from "../lib/shared-files.mjs";
 
 const text = readFileSync(new URL(`../${POLICY}`, import.meta.url), "utf8"), policy = JSON.parse(text);
 /** Every version and the hash of its text. A new text is a new version: add a line, never change one. */
-const VERSIONS = { 1: "ab7c9f85", 2: "6ef60028" };
+const VERSIONS = { 1: "ab7c9f85", 2: "6ef60028", 3: "dbc67446" };
 
 const changed = (edit) => { const p = structuredClone(policy); edit(p); return problems(JSON.stringify(p)); };
 
