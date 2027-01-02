@@ -1,6 +1,6 @@
 # What GEL's fixers did
 
-Pull requests of the last 30 days. Written 2027-01-02T02:36:46.456Z by `scripts/fix-report.mjs`.
+Pull requests of the last 30 days. Written 2027-01-02T08:29:13.354Z by `scripts/fix-report.mjs`.
 
 **608 of 628 fixes merged (97%), 20 closed without merging, 0 open, 1 reverted.**
 
@@ -10,8 +10,8 @@ Pull requests of the last 30 days. Written 2027-01-02T02:36:46.456Z by `scripts/
 |---|---|---|---|---|---|---|---|---|---|---|
 | `directory-policy` | 1146 | 0 | 9 | 10 | 10 | 80% | 0 | 0 | 0 | 0 |
 | `package-metadata` | 424 | 0 | 57 | 42 | 42 | 100% | 0 | 0 | 0 | 0 |
-| `html-sanitization` | 197 | +52 | 39 | 31 | 30 | 87% | 1 | 0 | 1 | 0 |
-| `sonar-patterns` | 117 | +16 | 22 | 44 | 44 | 98% | 0 | 0 | 0 | 0 |
+| `html-sanitization` | 176 | +31 | 38 | 31 | 30 | 87% | 1 | 0 | 1 | 0 |
+| `sonar-patterns` | 107 | +6 | 21 | 44 | 44 | 98% | 0 | 0 | 0 | 0 |
 | `third-party-hosts` | 49 | +11 | 18 | 0 | 0 | - | 0 | 0 | 0 | 0 |
 | `docker-hardening` | 42 | -484 | 15 | 34 | 33 | 97% | 1 | 0 | 0 | 0 |
 | `curl-https-only` | 41 | +2 | 13 | 23 | 23 | 96% | 0 | 0 | 0 | 0 |
@@ -43,6 +43,6 @@ Pull requests of the last 30 days. Written 2027-01-02T02:36:46.456Z by `scripts/
 | `workflow-pipe-to-shell` | 0 | 0 | 0 | 7 | 7 | 100% | 0 | 0 | 0 | 0 |
 | `workflow-timeouts` | 0 | 0 | 0 | 27 | 27 | 100% | 0 | 0 | 0 | 0 |
 
-Look at: `sonar-patterns` (16 more findings than 7 days ago); `third-party-hosts` (11 more findings than 7 days ago); `install-ignore-scripts` (1 more findings than 7 days ago); `curl-https-only` (2 more findings than 7 days ago); `html-sanitization` (1 reverted, 52 more findings than 7 days ago); `stale-lockfile` (4 more findings than 7 days ago); `wrangler-observability` (2 more findings than 7 days ago).
+Look at: `sonar-patterns` (6 more findings than 7 days ago); `third-party-hosts` (11 more findings than 7 days ago); `install-ignore-scripts` (1 more findings than 7 days ago); `curl-https-only` (2 more findings than 7 days ago); `html-sanitization` (1 reverted, 31 more findings than 7 days ago); `stale-lockfile` (4 more findings than 7 days ago); `wrangler-observability` (2 more findings than 7 days ago).
 
 Findings come from Cilytics, which shows public repositories. A closed pull request is one a person or GEL itself took back.
