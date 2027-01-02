@@ -1,4 +1,4 @@
-# Red default branches (2027-01-02 01:31 UTC)
+# Red default branches (2027-01-02 02:30 UTC)
 
 72 fixed, 15 still red.
 
@@ -6,6 +6,7 @@
 
 | Repository | Was failing | Red since | Fixed | Pull request |
 |---|---|---|---|---|
+| flisk-sh/badges | build | 2027-01-01 18:35 | 2027-01-02 02:30 | https://github.com/flisk-sh/badges/pull/70 |
 | flisk-sh/login | Workflow "Sites" failed in its newest run, on an older commit, so the checks of the newest one can be green: job check, step Run bun scripts/check-sites.mjs, https://github.com/flisk-sh/login/actions/runs/53147511326. How to repair it: docs/red-checks.md of flisk-sh/gel | 2027-01-01 13:43 | 2027-01-02 00:27 | https://github.com/flisk-sh/login/pull/124 |
 | flisk-sh/flisk.si | updates / Deploy | 2027-01-01 14:30 | 2027-01-02 00:27 | https://github.com/flisk-sh/flisk.si/pull/299 |
 | flisk-sh/partners | deploy / Deploy, Workflow "Tell the owner" failed in its newest run, on an older commit, so the checks of the newest one can be green: job tell, step Run bun scripts/tell-owner.mjs, https://github.com/flisk-sh/partners/actions/runs/53174382327. How to repair it: docs/red-checks.md of flisk-sh/gel | 2027-01-01 13:43 | 2027-01-02 00:27 | https://github.com/flisk-sh/partners/pull/108 |
@@ -43,7 +44,6 @@
 | flisk-sh/cilytics | health / Deploy health | 2026-12-29 14:02 | 2026-12-29 20:24 | https://github.com/flisk-sh/cilytics/pull/113 |
 | flisk-sh/awesome-flisk-framework | check | 2026-12-29 16:47 | 2026-12-29 20:24 | https://github.com/flisk-sh/awesome-flisk-framework/pull/75 |
 | flisk-sh/bot | Trace group fbf7bb6a4e2ca5cf: bot /agent-mail error, 5 events, first 2026-12-26T12:31Z, last 2026-12-28T10:22Z, commit unknown. The error text is in flisk-sh/.github-private, branch trace-notes, trace-notes.json; do not copy it into a public place. | 2026-12-28 07:32 | 2026-12-28 19:33 | https://github.com/flisk-sh/bot/pull/132 |
-| flisk-sh/website | sync | 2026-12-28 15:26 | 2026-12-28 19:33 | https://github.com/flisk-sh/website/pull/424 |
 | flisk-sh/flisk-service-definitions | SonarCloud Code Analysis | 2026-12-27 15:33 | 2026-12-28 16:28 | https://github.com/flisk-sh/flisk-service-definitions/pull/52 |
 | flisk-sh/fliskos | Mac app (cancelled) | 2026-12-28 12:36 | 2026-12-28 13:29 | https://github.com/flisk-sh/fliskos/pull/272 |
 | flisk-sh/ranker | Trace group abc3df1e50b1a683: ranker /api/submit error, 1 events, first 2026-12-28T00:58Z, last 2026-12-28T00:58Z, commit unknown. The error text is in flisk-sh/.github-private, branch trace-notes, trace-notes.json; do not copy it into a public place. Our own code threw it. | 2026-12-28 07:32 | 2026-12-28 13:29 | https://github.com/flisk-sh/ranker/pull/202 |
@@ -85,7 +85,6 @@
 |---|---|---|
 | flisk-sh/secrets | rotate | 2027-01-01 00:42 |
 | flisk-sh/gel | code-scanning (mixed-words) | 2027-01-01 01:44 |
-| flisk-sh/badges | build | 2027-01-01 18:35 |
 | flisk-sh/learn | Trace group 5ab9ec07df56145c: learn /api/certificate error, 4 events, first 2026-12-26T19:22Z, last 2027-01-01T21:56Z, commit 1adc618. The error text is in flisk-sh/.github-private, branch trace-notes, trace-notes.json; do not copy it into a public place., Trace group 691558c3e36dd7b6: learn /api/exam/count error, 2 events, first 2026-12-26T20:41Z, last 2027-01-01T21:21Z, commit 1adc618. The error text is in flisk-sh/.github-private, branch trace-notes, trace-notes.json; do not copy it into a public place. | 2027-01-01 19:37 |
 | flisk-sh/pages | publish / Deploy | 2027-01-01 20:38 |
 | flisk-sh/awesome-github-repos | Workflow "Git stats" failed in its newest run, on an older commit, so the checks of the newest one can be green: job facts, step Run bun scripts/ci-facts.mjs, https://github.com/flisk-sh/awesome-github-repos/actions/runs/53194604758. How to repair it: docs/red-checks.md of flisk-sh/gel | 2027-01-01 20:38 |
@@ -98,6 +97,7 @@
 | flisk-sh/library | Trace group daf51df464d80b3a: library /api/search error, 24 events, first 2027-01-01T13:00Z, last 2027-01-01T23:17Z, commit unknown. The error text is in flisk-sh/.github-private, branch trace-notes, trace-notes.json; do not copy it into a public place. | 2027-01-02 01:31 |
 | flisk-sh/eol-check | Trace group 1ac56ed76d3549f6: eol-check /mcp error, 2 events, first 2027-01-01T18:53Z, last 2027-01-01T18:53Z, commit unknown. The error text is in flisk-sh/.github-private, branch trace-notes, trace-notes.json; do not copy it into a public place. | 2027-01-02 01:31 |
 | flisk-sh/pin-check | Trace group 6968c1f640b5ba7c: pin-check /mcp error, 2 events, first 2027-01-01T18:53Z, last 2027-01-01T18:53Z, commit unknown. The error text is in flisk-sh/.github-private, branch trace-notes, trace-notes.json; do not copy it into a public place. | 2027-01-02 01:31 |
+| flisk-sh/website | Live site https://flisk.sh/: /sitemap.xml lists https://flisk.sh/console/, which says noindex | 2027-01-02 02:30 |
 ## Kinds of mistakes
 
 What the merged fixes of the last 90 days say about themselves ([why](https://github.com/flisk-sh/gel/blob/main/docs/adr/0106-a-mistake-seen-twice-goes-on-the-fix-list.md)).
