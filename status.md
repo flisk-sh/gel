@@ -1,12 +1,12 @@
 # What GEL is doing
 
-Written 2027-01-01 21:03 UTC from GitHub, by `scripts/status.mjs`. Pull requests are the open ones, and those opened in the last 7 days.
+Written 2027-01-02 02:37 UTC from GitHub, by `scripts/status.mjs`. Pull requests are the open ones, and those opened in the last 7 days.
 
-**6 things need a fix, 0 wait for you, 4 stopped with 472 findings left, 107 fine.** Problems are at the top of each table.
+**7 things need a fix, 0 wait for you, 5 stopped with 362 findings left, 105 fine.** Problems are at the top of each table.
 
 ## Goes in the batch
 
-One pull request per repository (`gel/batch`) carries all of these. 1115 opened, 739 of them with one change only.
+One pull request per repository (`gel/batch`) carries all of these. 1044 opened, 702 of them with one change only.
 
 | Change | State | Merged in a batch | Merged alone | Closed | Open | Last merge | Look at |
 |---|---|---|---|---|---|---|---|
@@ -15,18 +15,18 @@ One pull request per repository (`gel/batch`) carries all of these. 1115 opened,
 | `codeowners` | ✅ works | 1 | 3 | 0 | 0 | 12-26 12:52 |  |
 | `dependabot-alerts` | ✅ works | 5 | 7 | 0 | 0 | 12-31 20:18 |  |
 | `every-site` | ✅ works | 11 | 0 | 0 | 0 | 01-01 20:37 |  |
-| `game-list` | ✅ works | 1 | 0 | 0 | 0 | 12-31 13:23 |  |
-| `icons` | ✅ works | 12 | 0 | 0 | 0 | 12-29 17:15 |  |
+| `game-list` | ✅ works | 2 | 0 | 0 | 0 | 01-02 01:23 |  |
+| `icons` | ✅ works | 11 | 0 | 0 | 0 | 12-29 17:15 |  |
 | `install-deps` | ✅ works | 18 | 0 | 0 | 0 | 12-26 13:58 |  |
 | `menu` | ✅ works | 2 | 0 | 0 | 0 | 12-27 23:52 |  |
-| `pin` | ✅ works | 995 | 0 | 1 | 3 | 01-01 20:44 |  |
+| `pin` | ✅ works | 928 | 0 | 1 | 2 | 01-02 01:25 |  |
 | `portal-kit` | ✅ works | 30 | 0 | 0 | 0 | 01-01 20:39 |  |
-| `principles` | ✅ works | 399 | 0 | 1 | 2 | 01-01 20:44 |  |
-| `shared-pages` | ✅ works | 2 | 0 | 0 | 0 | 12-28 07:37 |  |
+| `principles` | ✅ works | 366 | 0 | 1 | 1 | 01-02 00:51 |  |
+| `shared-pages` | ✅ works | 1 | 0 | 0 | 0 | 12-28 07:37 |  |
 | `site-chrome` | ✅ works | 2 | 0 | 1 | 0 | 12-29 19:59 |  |
 | `sitemap` | ✅ works | 15 | 0 | 0 | 0 | 12-29 22:06 |  |
 | `sync-retry` | ✅ works | 11 | 0 | 0 | 0 | 12-31 07:24 |  |
-| `template-tags` | ✅ works | 8 | 0 | 0 | 0 | 12-30 07:32 |  |
+| `template-tags` | ✅ works | 6 | 0 | 0 | 0 | 12-30 07:32 |  |
 | `tool-list` | ✅ works | 3 | 0 | 0 | 0 | 12-31 13:23 |  |
 | `deploy-event` | ⚪ nothing to do | 0 | 0 | 0 | 0 | - |  |
 | `deploy-workflow` | ⚪ nothing to do | 0 | 0 | 0 | 0 | - |  |
@@ -45,41 +45,41 @@ Each has a pull request of its own, so one that fails holds back nothing else an
 | `docker-hardening` | 🔴 delivers nothing | GEL | 42 | 0 | 0 | 0 | - |  |
 | `frozen-install` | 🔴 delivers nothing | GEL | 19 | 0 | 0 | 0 | - |  |
 | `install-ignore-scripts` | 🔴 delivers nothing | GEL | 2 | 0 | 0 | 0 | - |  |
+| `package-metadata` | 🔴 delivers nothing | GEL | 424 | 0 | 0 | 0 | - |  |
 | `shell-install-scripts` | 🔴 delivers nothing | GEL | 7 | 0 | 0 | 0 | - |  |
 | `curl-https-only` | 🟠 stopped | GEL | 41 | 2 | 0 | 0 | 12-28 15:28 |  |
-| `package-metadata` | 🟠 stopped | GEL | 424 | 1 | 0 | 0 | 12-25 01:28 |  |
+| `html-sanitization` | 🟠 stopped | GEL | 197 | 2 | 0 | 0 | 12-31 02:27 |  |
+| `sonar-patterns` | 🟠 stopped | GEL | 117 | 3 | 0 | 0 | 12-31 01:17 |  |
 | `stale-lockfile` | 🟠 stopped | GEL | 4 | 1 | 0 | 0 | 12-27 11:34 |  |
 | `wrangler-observability` | 🟠 stopped | GEL | 3 | 1 | 0 | 0 | 12-29 00:37 |  |
-| `crawl-trap` | ✅ works | a person | 0 | 1 | 1 | 0 | 12-25 20:37 |  |
-| `dependabot-config` | ✅ works | GEL | 10 | 4 | 0 | 0 | 01-01 07:15 |  |
+| `dependabot-config` | ✅ works | GEL | 10 | 2 | 0 | 0 | 01-01 07:15 |  |
 | `dependabot-lockfile` | ✅ works | GEL | 0 | 3 | 0 | 0 | 12-31 19:29 |  |
 | `event-key` | ✅ works | GEL | 0 | 2 | 0 | 0 | 12-31 19:11 |  |
 | `file-url-path` | ✅ works | GEL | 2 | 17 | 1 | 0 | 01-01 01:28 |  |
 | `flisk-files` | ✅ works | GEL | - | 4 | 0 | 0 | 12-28 06:00 |  |
-| `found` | ✅ works | GEL | - | 5 | 0 | 2 | 12-31 16:20 |  |
+| `found` | ✅ works | GEL | - | 6 | 0 | 1 | 01-01 23:21 |  |
 | `found, drafts` | ✅ works | a person | - | 1 | 0 | 0 | 12-30 21:44 |  |
-| `html-sanitization` | ✅ works | GEL | 176 | 2 | 0 | 0 | 12-31 02:27 |  |
 | `main-input-autofocus` | ✅ works | GEL | 0 | 4 | 0 | 0 | 12-31 10:35 |  |
-| `mcp-server` | ✅ works | GEL | 0 | 2 | 0 | 0 | 12-28 13:31 |  |
+| `mcp-server` | ✅ works | GEL | 0 | 1 | 0 | 0 | 12-28 13:31 |  |
 | `mixed-words` | ✅ works | GEL | 5 | 6 | 2 | 0 | 01-01 17:20 |  |
 | `path-outside` | ✅ works | a person | 0 | 3 | 0 | 0 | 12-27 01:54 |  |
-| `privacy-page` | ✅ works | GEL | 1 | 19 | 6 | 0 | 12-31 17:31 |  |
-| `promote-mcp-server` | ✅ works | GEL | - | 18 | 0 | 0 | 01-01 13:20 |  |
-| `redundant-npm-install` | ✅ works | GEL | 0 | 1 | 0 | 0 | 12-26 00:38 |  |
+| `privacy-page` | ✅ works | GEL | 0 | 11 | 5 | 0 | 12-31 17:31 |  |
+| `promote-mcp-server` | ✅ works | GEL | - | 17 | 0 | 0 | 01-01 13:20 |  |
 | `security-txt-expiry` | ✅ works | a person | 0 | 2 | 0 | 0 | 12-28 13:12 |  |
-| `shared-files` | 🟢 waits for the batch | GEL | 1 | 0 | 0 | 0 | - |  |
-| `sonar-patterns` | ✅ works | GEL | 107 | 3 | 0 | 0 | 12-31 01:17 |  |
 | `vite-client-types` | ✅ works | GEL | 0 | 1 | 0 | 0 | 12-27 23:28 |  |
 | `workflow-checkout-safety` | ✅ works | GEL | 0 | 1 | 0 | 0 | 12-31 07:09 |  |
 | `bench-move` | ⚪ nothing to do | GEL | - | 0 | 0 | 0 | - |  |
 | `code-alerts, drafts` | ⚪ nothing to do | a person | - | 0 | 3 | 0 | - |  |
 | `code-alerts, known kinds` | ⚪ nothing to do | GEL | - | 0 | 0 | 0 | - |  |
 | `crawl-loop` | ⚪ nothing to do | GEL | 0 | 0 | 1 | 0 | - |  |
+| `crawl-trap` | ⚪ nothing to do | a person | 0 | 0 | 1 | 0 | - |  |
 | `endowment` | ⚪ nothing to do | GEL | - | 0 | 0 | 0 | - |  |
 | `open-source` | ⚪ nothing to do | GEL | - | 0 | 0 | 0 | - |  |
 | `path-split` | ⚪ nothing to do | GEL | 0 | 0 | 0 | 0 | - |  |
 | `pinned-actions` | ⚪ nothing to do | GEL | 0 | 0 | 0 | 0 | - |  |
 | `promote-guards` | ⚪ nothing to do | a person | - | 0 | 0 | 0 | - |  |
+| `redundant-npm-install` | ⚪ nothing to do | GEL | 0 | 0 | 0 | 0 | - |  |
+| `shared-files` | ⚪ nothing to do | GEL | 0 | 0 | 0 | 0 | - |  |
 | `workflow-global-install` | ⚪ nothing to do | GEL | 0 | 0 | 0 | 0 | - |  |
 | `workflow-job-permissions` | ⚪ nothing to do | GEL | 0 | 0 | 0 | 0 | - |  |
 | `workflow-pipe-to-shell` | ⚪ nothing to do | GEL | 0 | 0 | 0 | 0 | - |  |
@@ -89,14 +89,14 @@ Each has a pull request of its own, so one that fails holds back nothing else an
 
 | Job | State | Last run | Last success | What it does |
 |---|---|---|---|---|
-| `autofix` | [✅ works](https://github.com/flisk-sh/gel/actions/runs/53198390830) | 01-01 20:55 | 01-01 20:55 | runs the guard fixers, one pull request per fixer and repository |
-| `batch` | [✅ works](https://github.com/flisk-sh/gel/actions/runs/53193529203) | 01-01 20:15 | 01-01 20:15 | puts every pending org change of a repository in one pull request |
+| `autofix` | [✅ works](https://github.com/flisk-sh/gel/actions/runs/53233219614) | 01-02 02:03 | 01-02 02:03 | runs the guard fixers, one pull request per fixer and repository |
+| `batch` | [✅ works](https://github.com/flisk-sh/gel/actions/runs/53226997393) | 01-02 01:04 | 01-02 01:04 | puts every pending org change of a repository in one pull request |
 | `bench-move` | [✅ works](https://github.com/flisk-sh/gel/actions/runs/53158485839) | 01-01 15:25 | 01-01 15:25 | moves a root bench/ folder to docs/bench/ |
 | `bench-refresh` | [✅ works](https://github.com/flisk-sh/gel/actions/runs/52984950754) | 12-31 14:49 | 12-31 14:49 | fallback of the batch: fresh MCP measurements |
 | `ci-trim` | [✅ works](https://github.com/flisk-sh/gel/actions/runs/53163088675) | 01-01 16:04 | 01-01 16:04 | fallback of the batch: CI cuts |
 | `code-alerts` | [✅ works](https://github.com/flisk-sh/gel/actions/runs/53154985050) | 01-01 14:55 | 01-01 14:55 | CodeQL alerts no fixer covers, with GitHub's autofix |
 | `codeowners` | [✅ works](https://github.com/flisk-sh/gel/actions/runs/53158093283) | 01-01 15:22 | 01-01 15:22 | fallback of the batch: code owners |
-| `dependabot-alerts` | [✅ works](https://github.com/flisk-sh/gel/actions/runs/53198812088) | 01-01 20:59 | 01-01 20:59 | fallback of the batch: Dependabot alerts |
+| `dependabot-alerts` | [✅ works](https://github.com/flisk-sh/gel/actions/runs/53227838175) | 01-02 01:12 | 01-02 01:12 | fallback of the batch: Dependabot alerts |
 | `deploy-event` | [✅ works](https://github.com/flisk-sh/gel/actions/runs/53161595231) | 01-01 15:51 | 01-01 15:51 | fallback of the batch: deploy again after a token change |
 | `deploy-workflow` | [✅ works](https://github.com/flisk-sh/gel/actions/runs/53168618503) | 01-01 16:50 | 01-01 16:50 | fallback of the batch: the shared deploy |
 | `ensure-endowment` | [✅ works](https://github.com/flisk-sh/gel/actions/runs/53163071573) | 01-01 16:04 | 01-01 16:04 | turns the endowment check on in the pilot repositories |
@@ -104,7 +104,7 @@ Each has a pull request of its own, so one that fails holds back nothing else an
 | `found` | [✅ works](https://github.com/flisk-sh/gel/actions/runs/53158215443) | 01-01 15:23 | 01-01 15:23 | adds what Ranker found to the awesome lists, after a check |
 | `open-source` | [✅ works](https://github.com/flisk-sh/gel/actions/runs/53158568354) | 01-01 15:26 | 01-01 15:26 | adds a missing licence, and topics and a description where there are none |
 | `promote` | [✅ works](https://github.com/flisk-sh/gel/actions/runs/52313958302) | 12-28 14:20 | 12-28 14:20 | proposes which guard may block |
-| `safe-deploy` | [✅ works](https://github.com/flisk-sh/gel/actions/runs/53195608478) | 01-01 20:32 | 01-01 20:32 | fallback of the batch: roll back a broken deploy |
+| `safe-deploy` | [✅ works](https://github.com/flisk-sh/gel/actions/runs/53228731466) | 01-02 01:20 | 01-02 01:20 | fallback of the batch: roll back a broken deploy |
 
 ## Jobs that work on open pull requests
 
@@ -112,9 +112,9 @@ Each has a pull request of its own, so one that fails holds back nothing else an
 |---|---|---|---|---|
 | `board-agent` | [✅ works](https://github.com/flisk-sh/gel/actions/runs/46327804715) | 11-30 00:15 | 11-30 00:15 | an agent works on an issue when someone presses assign |
 | `directory-sync` | [✅ works](https://github.com/flisk-sh/gel/actions/runs/52305088038) | 12-28 13:29 | 12-28 13:29 | turns the Claude directory's findings into issues and fixes |
-| `merge-green` | [✅ works](https://github.com/flisk-sh/gel/actions/runs/53198783512) | 01-01 20:59 | 01-01 20:59 | merges agent, Dependabot and org pull requests that are green |
-| `pr-conflicts` | [✅ works](https://github.com/flisk-sh/gel/actions/runs/53194099077) | 01-01 20:19 | 01-01 20:19 | resolves conflicts on our own branches |
-| `contributor-merged` | [⚪ nothing to do](https://github.com/flisk-sh/gel/actions/runs/53150259369) | 01-01 14:14 | - | thanks a contributor after a merge |
+| `merge-green` | [✅ works](https://github.com/flisk-sh/gel/actions/runs/53235130470) | 01-02 02:21 | 01-02 02:21 | merges agent, Dependabot and org pull requests that are green |
+| `pr-conflicts` | [✅ works](https://github.com/flisk-sh/gel/actions/runs/53235184123) | 01-02 02:21 | 01-02 02:21 | resolves conflicts on our own branches |
+| `contributor-merged` | [⚪ nothing to do](https://github.com/flisk-sh/gel/actions/runs/53225511193) | 01-02 00:51 | - | thanks a contributor after a merge |
 
 ## Jobs that watch and report
 
@@ -122,37 +122,37 @@ Each has a pull request of its own, so one that fails holds back nothing else an
 |---|---|---|---|---|
 | `ledger` | [🔴 failing](https://github.com/flisk-sh/gel/actions/runs/52301968444) 4 times in a row | 12-28 13:10 | 12-28 12:56 | nothing: the ledger is switched off (ADR 0121) |
 | `day-watch` | [✅ works](https://github.com/flisk-sh/gel/actions/runs/53131499653) | 01-01 11:23 | 01-01 11:23 | runs every repository's tests as if it were a later day |
-| `fix-report` | [✅ works](https://github.com/flisk-sh/gel/actions/runs/53195186962) | 01-01 20:28 | 01-01 20:28 | writes this page and the fixers' numbers |
-| `heartbeat` | [✅ works](https://github.com/flisk-sh/gel/actions/runs/53197008256) | 01-01 20:43 | 01-01 20:43 | starts the merge job when GitHub's schedule is late |
+| `fix-report` | [✅ works](https://github.com/flisk-sh/gel/actions/runs/53199261449) | 01-01 21:02 | 01-01 21:02 | writes this page and the fixers' numbers |
+| `heartbeat` | [✅ works](https://github.com/flisk-sh/gel/actions/runs/53235139797) | 01-02 02:21 | 01-02 02:21 | starts the merge job when GitHub's schedule is late |
 | `keep-report` | [✅ works](https://github.com/flisk-sh/gel/actions/runs/53141000449) | 01-01 12:51 | 01-01 12:51 | each month, which checks may go |
 | `menu-watch` | [✅ works](https://github.com/flisk-sh/gel/actions/runs/53143579219) | 01-01 13:14 | 01-01 13:14 | opens the side menu of every site in a browser, signed in and out |
 | `needs-you` | [✅ works](https://github.com/flisk-sh/gel/actions/runs/53142625438) | 01-01 13:06 | 01-01 13:06 | the morning list for the owner |
-| `nightly-coverage` | [✅ works](https://github.com/flisk-sh/gel/actions/runs/53186038165) | 01-01 19:12 | 01-01 19:12 | starts the MCP autofix again where the night missed a repository |
+| `nightly-coverage` | [✅ works](https://github.com/flisk-sh/gel/actions/runs/53225510533) | 01-02 00:51 | 01-02 00:51 | starts the MCP autofix again where the night missed a repository |
 | `north-star-measure` | [✅ works](https://github.com/flisk-sh/gel/actions/runs/52316709912) | 12-28 14:35 | 12-28 14:35 | measures GEL's own goal |
-| `open-issues` | [✅ works](https://github.com/flisk-sh/gel/actions/runs/53184192412) | 01-01 18:57 | 01-01 18:57 | lists issues an agent can take |
-| `person-deletes-watch` | [✅ works](https://github.com/flisk-sh/gel/actions/runs/53197061481) | 01-01 20:44 | 01-01 20:44 | alarm when many people's data is deleted |
+| `open-issues` | [✅ works](https://github.com/flisk-sh/gel/actions/runs/53225559922) | 01-02 00:51 | 01-02 00:51 | lists issues an agent can take |
+| `person-deletes-watch` | [✅ works](https://github.com/flisk-sh/gel/actions/runs/53235179835) | 01-02 02:21 | 01-02 02:21 | alarm when many people's data is deleted |
 | `pr-causes` | [✅ works](https://github.com/flisk-sh/gel/actions/runs/52342454726) | 12-28 16:59 | 12-28 16:59 | why pull requests got stuck, each week |
-| `quota-gate` | [✅ works](https://github.com/flisk-sh/gel/actions/runs/53198789387) | 01-01 20:59 | 01-01 20:59 | bot check on a site whose traffic jumps |
-| `quota-watch` | [✅ works](https://github.com/flisk-sh/gel/actions/runs/53197071916) | 01-01 20:44 | 01-01 20:44 | alarm before the Workers request limit |
-| `red-defaults` | [✅ works](https://github.com/flisk-sh/gel/actions/runs/53195207162) | 01-01 20:29 | 01-01 20:29 | lists repositories whose main is red |
-| `ruleset-watch` | [✅ works](https://github.com/flisk-sh/gel/actions/runs/53198839693) | 01-01 20:59 | 01-01 20:59 | checks that main still requires its checks |
-| `schedule-watchdog` | [✅ works](https://github.com/flisk-sh/gel/actions/runs/53198786482) | 01-01 20:59 | 01-01 20:59 | starts scheduled jobs GitHub skipped, and watches the merge job |
-| `site-watch` | [✅ works](https://github.com/flisk-sh/gel/actions/runs/53194588831) | 01-01 20:23 | 01-01 20:23 | opens every live site in a browser and checks its sitemap |
+| `quota-gate` | [✅ works](https://github.com/flisk-sh/gel/actions/runs/53236744763) | 01-02 02:36 | 01-02 02:36 | bot check on a site whose traffic jumps |
+| `quota-watch` | [✅ works](https://github.com/flisk-sh/gel/actions/runs/53231963770) | 01-02 01:51 | 01-02 01:51 | alarm before the Workers request limit |
+| `red-defaults` | [✅ works](https://github.com/flisk-sh/gel/actions/runs/53235189918) | 01-02 02:21 | 01-02 02:21 | lists repositories whose main is red |
+| `ruleset-watch` | [✅ works](https://github.com/flisk-sh/gel/actions/runs/53231968530) | 01-02 01:51 | 01-02 01:51 | checks that main still requires its checks |
+| `schedule-watchdog` | [✅ works](https://github.com/flisk-sh/gel/actions/runs/53236741791) | 01-02 02:36 | 01-02 02:36 | starts scheduled jobs GitHub skipped, and watches the merge job |
+| `site-watch` | [✅ works](https://github.com/flisk-sh/gel/actions/runs/53228735576) | 01-02 01:20 | 01-02 01:20 | opens every live site in a browser and checks its sitemap |
 | `sonar-parity` | [✅ works](https://github.com/flisk-sh/gel/actions/runs/52315039996) | 12-28 14:26 | 12-28 14:26 | SonarCloud rules GEL misses |
 | `startup-failures` | [✅ works](https://github.com/flisk-sh/gel/actions/runs/53161402353) | 01-01 15:50 | 01-01 15:50 | alarm for workflows GitHub refused to start |
-| `trace-watch` | [✅ works](https://github.com/flisk-sh/gel/actions/runs/53190978630) | 01-01 19:53 | 01-01 19:53 | turns error groups from Traces into reverts and fix-list entries |
+| `trace-watch` | [✅ works](https://github.com/flisk-sh/gel/actions/runs/53225578379) | 01-02 00:51 | 01-02 00:51 | turns error groups from Traces into reverts and fix-list entries |
 
 ## GEL's own repository
 
 | Job | State | Last run | Last success | What it does |
 |---|---|---|---|---|
-| `auto-release` | [✅ works](https://github.com/flisk-sh/gel/actions/runs/53180422520) | 01-01 18:26 | 01-01 18:26 | releases GEL |
-| `ci` | [✅ works](https://github.com/flisk-sh/gel/actions/runs/53150258651) | 01-01 14:14 | 01-01 14:14 | tests GEL |
-| `dogfood` | [✅ works](https://github.com/flisk-sh/gel/actions/runs/53150258788) | 01-01 14:14 | 01-01 14:14 | runs the guards on GEL |
-| `flisk-ci` | [✅ works](https://github.com/flisk-sh/gel/actions/runs/53150258837) | 01-01 14:14 | 01-01 14:14 | dependency review and CodeQL for GEL |
+| `auto-release` | [✅ works](https://github.com/flisk-sh/gel/actions/runs/53221960468) | 01-02 00:19 | 01-02 00:19 | releases GEL |
+| `ci` | [✅ works](https://github.com/flisk-sh/gel/actions/runs/53225510622) | 01-02 00:51 | 01-02 00:51 | tests GEL |
+| `dogfood` | [✅ works](https://github.com/flisk-sh/gel/actions/runs/53225510591) | 01-02 00:51 | 01-02 00:51 | runs the guards on GEL |
+| `flisk-ci` | [✅ works](https://github.com/flisk-sh/gel/actions/runs/53225510754) | 01-02 00:51 | 01-02 00:51 | dependency review and CodeQL for GEL |
 | `ledger-deploy` | [✅ works](https://github.com/flisk-sh/gel/actions/runs/52601639869) | 12-29 19:57 | 12-29 19:57 | deploys the ledger, which answers that it is switched off |
 | `meta-eval` | [✅ works](https://github.com/flisk-sh/gel/actions/runs/53130239253) | 01-01 11:11 | 01-01 11:11 | checks each night that the guards are still right |
-| `move-v1` | [✅ works](https://github.com/flisk-sh/gel/actions/runs/53180459371) | 01-01 18:26 | 01-01 18:26 | moves the v1 tag after a release |
+| `move-v1` | [✅ works](https://github.com/flisk-sh/gel/actions/runs/53221986987) | 01-02 00:19 | 01-02 00:19 | moves the v1 tag after a release |
 | `site-deploy` | [✅ works](https://github.com/flisk-sh/gel/actions/runs/52979730159) | 12-31 14:14 | 12-31 14:14 | deploys gel.flisk.si |
 
 ## The states
