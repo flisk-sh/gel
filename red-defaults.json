@@ -1,13 +1,47 @@
 {
-  "at": "2027-01-02T15:03:59.091Z",
+  "at": "2027-01-02T16:34:05.547Z",
   "guide": "Red checks and lines that start with \"Workflow\". How to repair it: docs/red-checks.md of flisk-sh/gel",
   "red": [
+    {
+      "repo": "flisk-sh/flisk.si",
+      "branch": "main",
+      "private": false,
+      "failing": [
+        "publish"
+      ]
+    },
     {
       "repo": "flisk-sh/ship",
       "branch": "main",
       "private": false,
       "failing": [
         "SonarCloud Code Analysis (cancelled)"
+      ]
+    },
+    {
+      "repo": "flisk-sh/chat",
+      "branch": "main",
+      "private": false,
+      "failing": [
+        "Trace group 876ad34940ed1d87: chat /api/run unexpected, 2 events, first 2026-12-29T00:14Z, last 2027-01-02T12:05Z, commit 362294d. The error text is in flisk-sh/.github-private, branch trace-notes, trace-notes.json; do not copy it into a public place."
+      ]
+    },
+    {
+      "repo": "flisk-sh/awesome-mcp-servers",
+      "branch": "main",
+      "private": false,
+      "failing": [
+        "Live site https://mcps.flisk.si/: for its next stage, it does not say when somebody is finished (\"finished\" in docs/gel.json). Name what a visitor came for as docs/adr/0110 of flisk-sh/gel says: a button or link that is there already, or a page where the thing itself happens. Only when there is none, give the button a data-flisk-event name. A test checks that the name is on the page"
+      ]
+    }
+  ],
+  "waiting": [
+    {
+      "repo": "flisk-sh/awesome-claude-agents",
+      "branch": "main",
+      "private": false,
+      "failing": [
+        "Live site https://agents.flisk.si/: for its next stage, it does not say when somebody is finished (\"finished\" in docs/gel.json). Name what a visitor came for as docs/adr/0110 of flisk-sh/gel says: a button or link that is there already, or a page where the thing itself happens. Only when there is none, give the button a data-flisk-event name. A test checks that the name is on the page"
       ]
     },
     {
@@ -22,29 +56,11 @@
       ]
     },
     {
-      "repo": "flisk-sh/chat",
+      "repo": "flisk-sh/skill-news",
       "branch": "main",
       "private": false,
       "failing": [
-        "Trace group 876ad34940ed1d87: chat /api/run unexpected, 2 events, first 2026-12-29T00:14Z, last 2027-01-02T12:05Z, commit 362294d. The error text is in flisk-sh/.github-private, branch trace-notes, trace-notes.json; do not copy it into a public place."
-      ]
-    },
-    {
-      "repo": "flisk-sh/awesome-claude-agents",
-      "branch": "main",
-      "private": false,
-      "failing": [
-        "Live site https://agents.flisk.si/: for its next stage, it does not say when somebody is finished (\"finished\" in docs/gel.json). Name what a visitor came for as docs/adr/0110 of flisk-sh/gel says: a button or link that is there already, or a page where the thing itself happens. Only when there is none, give the button a data-flisk-event name. A test checks that the name is on the page"
-      ]
-    }
-  ],
-  "waiting": [
-    {
-      "repo": "flisk-sh/awesome-mcp-servers",
-      "branch": "main",
-      "private": false,
-      "failing": [
-        "Live site https://mcps.flisk.si/: for its next stage, it does not say when somebody is finished (\"finished\" in docs/gel.json). Name what a visitor came for as docs/adr/0110 of flisk-sh/gel says: a button or link that is there already, or a page where the thing itself happens. Only when there is none, give the button a data-flisk-event name. A test checks that the name is on the page"
+        "Live site https://skills.flisk.si/: for its next stage, it does not say when somebody is finished (\"finished\" in docs/gel.json). Name what a visitor came for as docs/adr/0110 of flisk-sh/gel says: a button or link that is there already, or a page where the thing itself happens. Only when there is none, give the button a data-flisk-event name. A test checks that the name is on the page"
       ]
     }
   ],
@@ -111,6 +127,14 @@
       "keeps": "test \"a step that has not failed for a week is fixed\" in tests/pr-causes.test.mjs"
     },
     {
+      "kind": "intended-result-reported-as-error",
+      "fixes": 1,
+      "repos": [
+        "flisk-sh/chat"
+      ],
+      "keeps": "test test/crm-page.test.js"
+    },
+    {
       "kind": "invisible-element-takes-space",
       "fixes": 1,
       "repos": [
@@ -157,6 +181,14 @@
         "flisk-sh/awesome-claude-skills"
       ],
       "keeps": "test services/app/web/tests/publish-form.test.ts"
+    },
+    {
+      "kind": "string-where-a-list-is-read",
+      "fixes": 1,
+      "repos": [
+        "flisk-sh/awesome-claude-agents"
+      ],
+      "keeps": "test test/finished.test.mjs"
     },
     {
       "kind": "title-without-brand",
@@ -572,15 +604,15 @@
       "since": "2027-01-02T12:34:14.440Z",
       "failing": [
         "SonarCloud Code Analysis"
-      ]
+      ],
+      "fixedAt": "2027-01-02T16:34:05.547Z",
+      "pr": "https://github.com/flisk-sh/skill-news/pull/56"
     },
     "flisk-sh/flisk.si": {
-      "since": "2027-01-01T14:30:45.394Z",
+      "since": "2027-01-02T16:34:05.547Z",
       "failing": [
-        "updates / Deploy"
-      ],
-      "fixedAt": "2027-01-02T00:27:34.331Z",
-      "pr": "https://github.com/flisk-sh/flisk.si/pull/299"
+        "publish"
+      ]
     },
     "flisk-sh/flisk-inference": {
       "since": "2026-12-30T23:35:35.494Z",
