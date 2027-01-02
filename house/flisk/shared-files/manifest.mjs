@@ -2,7 +2,7 @@
 export const SHARED = {
   "agent-policy/agent-policy.jsonc": "6ef60028",
   "ethics/ethics.js": "31fb83ff",
-  "flisk-session/flisk-session.js": "1a6a5af2",
+  "flisk-session/flisk-session.js": "b48c3ded",
   "mcp-count/counter.js": "b6c5694d",
   "person-data/person-data.js": "9a416530",
   "trace/trace.js": "8fc2aee1",

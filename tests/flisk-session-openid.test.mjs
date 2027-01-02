@@ -98,6 +98,20 @@ test("login is asked once in 15 minutes, and always for something sensitive", as
   assert.match(cookies[0], new RegExp(`Max-Age=${30 * 86400 - 900}$`), "and does not live longer");
 });
 
+test("a new sign-in ends the one it replaces at login, and a failed one ends nothing", async () => {
+  const old = await signedIn(any, ZOE);
+  for (const [nonce, ended] of [[null, [["revoke", { client_id: SITE, token: "at-1" }]]], ["x", []]]) {
+    const binding = login();
+    const env = await envWith(binding);
+    const res = await any.start(get("/auth/start"), env);
+    const to = new URL(res.headers.get("location"));
+    const other = binding.fetch;
+    binding.fetch = async (url, init) => (String(url).endsWith("/token") ? Response.json({ access_token: "at-2", id_token: await idToken({ ...ANN, nonce: nonce ?? to.searchParams.get("nonce") }) }) : other(url, init));
+    await any.done(get(`/auth/done?${new URLSearchParams({ code: "c", state: to.searchParams.get("state"), iss: LOGIN })}`, `${old}; ${pair(res.headers.get("set-cookie"))}`), env, NOW);
+    assert.deepEqual(binding.asked, ended);
+  }
+});
+
 test("a session that was ended elsewhere is over", async () => {
   const cookie = await signedIn(any, ZOE);
   for (const said of [{ active: false }, { active: true, sub: ANN.sub }]) {

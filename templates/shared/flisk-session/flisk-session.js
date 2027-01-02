@@ -186,6 +186,9 @@ export function fliskSession({ slug, days = 30, donePath = '/auth/done', oidc = 
     const p = got && (await verifyIdToken(got.id_token, env, nonce, now));
     const user = p && { sub: p.sub, name: p.name, kind: p.kind, login: p.github_login ?? null, id: p.github_id ?? null };
     if (!user || !isUser(user, anyAccount) || typeof got.access_token !== 'string') return { user: null, next };
+    // The new sign-in takes the place of the one in this browser, so a copy of the old cookie opens nothing.
+    const old = await claimsOf(request, env, now);
+    if (old) await askLogin(env, '/revoke', { token: old.at });
     return { user: { login: user.login, id: user.id, user: user.sub, name: user.name, kind: user.kind, authTime: p.auth_time, token: got.access_token, ...(typeof p.github_created_at === 'string' && { createdAt: p.github_created_at }) }, next };
   };
 
