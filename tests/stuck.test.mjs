@@ -21,13 +21,20 @@ test("an mcp-server finding with no fix raises the alarm", () => {
   assert.deepEqual(stuckReasons({ ...report, better: true }), []);
 });
 
-// a fake `gh` over a list of issues
+// a fake `gh` over a list of issues; reads --body-file from disk the way gh does
 function fakeGh(issues = []) {
   const calls = [];
+  const readBody = (a) => { const i = a.indexOf("--body-file"); return i >= 0 ? readFileSync(a[i + 1], "utf8") : undefined; };
   const gh = (a) => {
     calls.push(a);
     if (a[1] === "list") return JSON.stringify(issues.filter((i) => i.open));
-    if (a[1] === "create") { const n = issues.length + 1; issues.push({ number: n, title: a[a.indexOf("--title") + 1], url: `https://github.com/flisk-sh/gel/issues/${n}`, open: true }); return `https://github.com/flisk-sh/gel/issues/${n}\n`; }
+    if (a[1] === "create") {
+      const n = issues.length + 1;
+      const file = a[a.indexOf("--body-file") + 1];
+      issues.push({ number: n, title: a[a.indexOf("--title") + 1], body: readBody(a), bodyFile: file, url: `https://github.com/flisk-sh/gel/issues/${n}`, open: true });
+      return `https://github.com/flisk-sh/gel/issues/${n}\n`;
+    }
+    if (a[1] === "edit") { issues.find((i) => i.number === Number(a[2])).body = readBody(a); return ""; }
     if (a[1] === "close") { issues.find((i) => i.number === Number(a[2])).open = false; return ""; }
     return "";
   };
@@ -40,7 +47,8 @@ test("the alarm opens once, is updated on the next run, and closes itself", () =
   assert.equal(raise(f.gh, "flisk-sh/gel", title, "429"), "https://github.com/flisk-sh/gel/issues/1");
   assert.equal(raise(f.gh, "flisk-sh/gel", title, "429 again"), "https://github.com/flisk-sh/gel/issues/1");
   assert.equal(f.issues.length, 1, "a second run edits the issue, it does not open another");
-  assert.ok(f.calls.some((c) => c[1] === "edit" && c.includes("429 again")));
+  assert.equal(f.issues[0].body, "429 again");
+  assert.ok(f.calls.some((c) => c[1] === "edit"));
   assert.equal(resolve(f.gh, "flisk-sh/gel", title, "fixed"), true);
   assert.equal(resolve(f.gh, "flisk-sh/gel", title, "fixed"), false, "nothing open: nothing to close");
   assert.equal(findIssue(f.gh, "flisk-sh/gel", title), null);
