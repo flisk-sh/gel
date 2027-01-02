@@ -1,109 +1,7 @@
 {
-  "at": "2027-01-02T06:35:09.084Z",
+  "at": "2027-01-02T07:25:09.020Z",
   "guide": "Red checks and lines that start with \"Workflow\". How to repair it: docs/red-checks.md of flisk-sh/gel",
   "red": [
-    {
-      "repo": "flisk-sh/studio",
-      "branch": "main",
-      "private": false,
-      "failing": [
-        "test",
-        "Trace group bb055155dfe22163: learn /labs/<n>-salon-ready unexpected, 1 events, first 2027-01-01T22:24Z, last 2027-01-01T22:24Z, commit bec996e. Studio: step photo could not be tried. The lab's command is in flisk-sh/learn, content/labs. Judge what the command answers, not that it answers: a mistake that an open issue of this repository names is the bug."
-      ]
-    },
-    {
-      "repo": "flisk-sh/secrets",
-      "branch": "main",
-      "private": false,
-      "failing": [
-        "rotate"
-      ]
-    },
-    {
-      "repo": "flisk-sh/readme-score",
-      "branch": "main",
-      "private": false,
-      "failing": [
-        "Trace group 4cabceaa0611d4b4: readme-score /page error, 78 events, first 2027-01-01T06:52Z, last 2027-01-01T23:17Z, commit unknown. The error text is in flisk-sh/.github-private, branch trace-notes, trace-notes.json; do not copy it into a public place.",
-        "Trace group f4f4263002f1e38b: readme-score /api/score error, 4 events, first 2027-01-01T18:53Z, last 2027-01-01T18:53Z, commit unknown. The error text is in flisk-sh/.github-private, branch trace-notes, trace-notes.json; do not copy it into a public place. It came back after https://github.com/flisk-sh/voto/pull/66: read that one first and look for another cause."
-      ]
-    },
-    {
-      "repo": "flisk-sh/awesome-claude-agents",
-      "branch": "main",
-      "private": false,
-      "failing": [
-        "Live site https://agents.flisk.si/: for its next stage, it does not say when somebody is finished (\"finished\" in docs/gel.json). Name what a visitor came for as docs/adr/0110 of flisk-sh/gel says: a button or link that is there already, or a page where the thing itself happens. Only when there is none, give the button a data-flisk-event name. A test checks that the name is on the page"
-      ]
-    },
-    {
-      "repo": "flisk-sh/search",
-      "branch": "main",
-      "private": false,
-      "failing": [
-        "Trace group 4f9f47722de84819: search /mcp error, 253 events, first 2027-01-01T06:52Z, last 2027-01-01T18:53Z, commit unknown. The error text is in flisk-sh/.github-private, branch trace-notes, trace-notes.json; do not copy it into a public place."
-      ]
-    },
-    {
-      "repo": "flisk-sh/library",
-      "branch": "main",
-      "private": false,
-      "failing": [
-        "Trace group daf51df464d80b3a: library /api/search error, 24 events, first 2027-01-01T13:00Z, last 2027-01-01T23:17Z, commit unknown. The error text is in flisk-sh/.github-private, branch trace-notes, trace-notes.json; do not copy it into a public place."
-      ]
-    },
-    {
-      "repo": "flisk-sh/videos",
-      "branch": "main",
-      "private": false,
-      "failing": [
-        "Trace group d0a5d231341d5b35: videos /api/search error, 24 events, first 2027-01-01T13:00Z, last 2027-01-01T23:17Z, commit unknown. The error text is in flisk-sh/.github-private, branch trace-notes, trace-notes.json; do not copy it into a public place."
-      ]
-    },
-    {
-      "repo": "flisk-sh/ship",
-      "branch": "main",
-      "private": false,
-      "failing": [
-        "Trace group 30dda98f2edfb5b1: ship /api/previews error, 2 events, first 2027-01-01T20:35Z, last 2027-01-01T20:38Z, commit e25ce2c. The error text is in flisk-sh/.github-private, branch trace-notes, trace-notes.json; do not copy it into a public place. It came back after https://github.com/flisk-sh/voto/pull/66: read that one first and look for another cause."
-      ]
-    },
-    {
-      "repo": "flisk-sh/eol-check",
-      "branch": "main",
-      "private": false,
-      "failing": [
-        "Trace group 1ac56ed76d3549f6: eol-check /mcp error, 2 events, first 2027-01-01T18:53Z, last 2027-01-01T18:53Z, commit unknown. The error text is in flisk-sh/.github-private, branch trace-notes, trace-notes.json; do not copy it into a public place. It came back after https://github.com/flisk-sh/voto/pull/66: read that one first and look for another cause."
-      ]
-    },
-    {
-      "repo": "flisk-sh/pin-check",
-      "branch": "main",
-      "private": false,
-      "failing": [
-        "Trace group 6968c1f640b5ba7c: pin-check /mcp error, 2 events, first 2027-01-01T18:53Z, last 2027-01-01T18:53Z, commit unknown. The error text is in flisk-sh/.github-private, branch trace-notes, trace-notes.json; do not copy it into a public place. It came back after https://github.com/flisk-sh/voto/pull/66: read that one first and look for another cause."
-      ]
-    },
-    {
-      "repo": "flisk-sh/citable",
-      "branch": "main",
-      "private": false,
-      "failing": [
-        "Trace group 846fce8c645d53c5: citable /mcp error, 74 events, first 2027-01-01T06:52Z, last 2027-01-01T23:17Z, commit unknown. The error text is in flisk-sh/.github-private, branch trace-notes, trace-notes.json; do not copy it into a public place.",
-        "Trace group f3b2ee28a1f45819: citable /mcp error, 74 events, first 2027-01-01T06:52Z, last 2027-01-01T23:17Z, commit unknown. The error text is in flisk-sh/.github-private, branch trace-notes, trace-notes.json; do not copy it into a public place.",
-        "Trace group f63267ddcd0552ce: citable /page error, 26 events, first 2027-01-01T06:52Z, last 2027-01-01T18:53Z, commit unknown. The error text is in flisk-sh/.github-private, branch trace-notes, trace-notes.json; do not copy it into a public place."
-      ]
-    }
-  ],
-  "waiting": [
-    {
-      "repo": "flisk-sh/awesome-github-repos",
-      "branch": "main",
-      "private": false,
-      "failing": [
-        "Workflow \"Git stats\" failed in its newest run, on an older commit, so the checks of the newest one can be green: job facts, step Run bun scripts/ci-facts.mjs, https://github.com/flisk-sh/awesome-github-repos/actions/runs/53194604758. How to repair it: docs/red-checks.md of flisk-sh/gel"
-      ]
-    },
     {
       "repo": "flisk-sh/gel",
       "branch": "main",
@@ -116,6 +14,32 @@
         "Warnings to judge: package-metadata, 424 open in 57 repositories. Read the code at each of these places and decide whether you would change it because of the warning: flisk-sh/flisk-example services/appointment/appointment-api/package.json:1, flisk-sh/flisk-user-management services/compliance/user-audit-api/package.json:1, flisk-sh/flisk-erp-system services/analytics/analytics-portal-api/package.json:1, flisk-sh/search web/package.json:1, flisk-sh/flisk-cli cli/templates/langgraph/agent/package.json:1, flisk-sh/library package.json:1, flisk-sh/mail-score package.json:1, flisk-sh/flisk-restaurant-example services/guest/reservation-api/package.json:1, flisk-sh/flisk-person-crud-example services/people/person-api/package.json:1, flisk-sh/maps package.json:1. Write each into docs/gel-labels.json as {\"guard\": \"package-metadata\", \"repo\", \"file\", \"line\", \"verdict\": \"real\" or \"false\", \"why\"}. Who wrote the check does not judge it. A wrong one also becomes a good case of the check, and the check is made narrower. With 95% right of 5 or more, add the check to \"new\" in house/flisk/house.json (docs/adr/0111)"
       ]
     },
+    {
+      "repo": "flisk-sh/studio",
+      "branch": "main",
+      "private": false,
+      "failing": [
+        "test"
+      ]
+    },
+    {
+      "repo": "flisk-sh/secrets",
+      "branch": "main",
+      "private": false,
+      "failing": [
+        "rotate"
+      ]
+    },
+    {
+      "repo": "flisk-sh/awesome-claude-agents",
+      "branch": "main",
+      "private": false,
+      "failing": [
+        "Live site https://agents.flisk.si/: for its next stage, it does not say when somebody is finished (\"finished\" in docs/gel.json). Name what a visitor came for as docs/adr/0110 of flisk-sh/gel says: a button or link that is there already, or a page where the thing itself happens. Only when there is none, give the button a data-flisk-event name. A test checks that the name is on the page"
+      ]
+    }
+  ],
+  "waiting": [
     {
       "repo": "flisk-sh/awesome-mcp-servers",
       "branch": "main",
@@ -375,7 +299,9 @@
       "since": "2027-01-02T01:31:06.903Z",
       "failing": [
         "Trace group d0a5d231341d5b35: videos /api/search error, 24 events, first 2027-01-01T13:00Z, last 2027-01-01T23:17Z, commit unknown. The error text is in flisk-sh/.github-private, branch trace-notes, trace-notes.json; do not copy it into a public place."
-      ]
+      ],
+      "fixedAt": "2027-01-02T07:25:09.020Z",
+      "pr": "https://github.com/flisk-sh/videos/pull/118"
     },
     "flisk-sh/code": {
       "since": "2026-12-28T14:24:17.374Z",
@@ -426,8 +352,7 @@
     "flisk-sh/studio": {
       "since": "2027-01-02T01:31:06.903Z",
       "failing": [
-        "test",
-        "Trace group bb055155dfe22163: learn /labs/<n>-salon-ready unexpected, 1 events, first 2027-01-01T22:24Z, last 2027-01-01T22:24Z, commit bec996e. Studio: step photo could not be tried. The lab's command is in flisk-sh/learn, content/labs. Judge what the command answers, not that it answers: a mistake that an open issue of this repository names is the bug."
+        "test"
       ]
     },
     "flisk-sh/readme-score": {
@@ -435,7 +360,9 @@
       "failing": [
         "Trace group 4cabceaa0611d4b4: readme-score /page error, 78 events, first 2027-01-01T06:52Z, last 2027-01-01T23:17Z, commit unknown. The error text is in flisk-sh/.github-private, branch trace-notes, trace-notes.json; do not copy it into a public place.",
         "Trace group f4f4263002f1e38b: readme-score /api/score error, 4 events, first 2027-01-01T18:53Z, last 2027-01-01T18:53Z, commit unknown. The error text is in flisk-sh/.github-private, branch trace-notes, trace-notes.json; do not copy it into a public place. It came back after https://github.com/flisk-sh/voto/pull/66: read that one first and look for another cause."
-      ]
+      ],
+      "fixedAt": "2027-01-02T07:25:09.020Z",
+      "pr": "https://github.com/flisk-sh/readme-score/pull/198"
     },
     "flisk-sh/traces": {
       "since": "2026-12-29T22:39:41.102Z",
@@ -672,7 +599,9 @@
       "since": "2027-01-02T01:31:06.903Z",
       "failing": [
         "Trace group 30dda98f2edfb5b1: ship /api/previews error, 2 events, first 2027-01-01T20:35Z, last 2027-01-01T20:38Z, commit e25ce2c. The error text is in flisk-sh/.github-private, branch trace-notes, trace-notes.json; do not copy it into a public place. It came back after https://github.com/flisk-sh/voto/pull/66: read that one first and look for another cause."
-      ]
+      ],
+      "fixedAt": "2027-01-02T07:25:09.020Z",
+      "pr": "https://github.com/flisk-sh/ship/pull/186"
     },
     "flisk-sh/flisk-template-analog": {
       "since": "2026-12-29T14:02:42.944Z",
@@ -727,7 +656,9 @@
       "since": "2027-01-02T01:31:06.903Z",
       "failing": [
         "Trace group 4f9f47722de84819: search /mcp error, 253 events, first 2027-01-01T06:52Z, last 2027-01-01T18:53Z, commit unknown. The error text is in flisk-sh/.github-private, branch trace-notes, trace-notes.json; do not copy it into a public place."
-      ]
+      ],
+      "fixedAt": "2027-01-02T07:25:09.020Z",
+      "pr": "https://github.com/flisk-sh/search/pull/205"
     },
     "flisk-sh/voto": {
       "since": "2027-01-01T13:43:40.030Z",
@@ -791,7 +722,9 @@
         "Trace group 846fce8c645d53c5: citable /mcp error, 74 events, first 2027-01-01T06:52Z, last 2027-01-01T23:17Z, commit unknown. The error text is in flisk-sh/.github-private, branch trace-notes, trace-notes.json; do not copy it into a public place.",
         "Trace group f3b2ee28a1f45819: citable /mcp error, 74 events, first 2027-01-01T06:52Z, last 2027-01-01T23:17Z, commit unknown. The error text is in flisk-sh/.github-private, branch trace-notes, trace-notes.json; do not copy it into a public place.",
         "Trace group f63267ddcd0552ce: citable /page error, 26 events, first 2027-01-01T06:52Z, last 2027-01-01T18:53Z, commit unknown. The error text is in flisk-sh/.github-private, branch trace-notes, trace-notes.json; do not copy it into a public place."
-      ]
+      ],
+      "fixedAt": "2027-01-02T07:25:09.020Z",
+      "pr": "https://github.com/flisk-sh/citable/pull/197"
     },
     "flisk-sh/jobs": {
       "since": "2026-12-29T23:43:05.095Z",
@@ -878,7 +811,9 @@
       "since": "2027-01-01T20:38:53.113Z",
       "failing": [
         "Workflow \"Git stats\" failed in its newest run, on an older commit, so the checks of the newest one can be green: job facts, step Run bun scripts/ci-facts.mjs, https://github.com/flisk-sh/awesome-github-repos/actions/runs/53194604758. How to repair it: docs/red-checks.md of flisk-sh/gel"
-      ]
+      ],
+      "fixedAt": "2027-01-02T07:25:09.020Z",
+      "pr": "https://github.com/flisk-sh/awesome-github-repos/pull/236"
     },
     "flisk-sh/create-flisk": {
       "since": "2026-12-30T22:33:45.606Z",
@@ -911,19 +846,25 @@
       "since": "2027-01-02T01:31:06.903Z",
       "failing": [
         "Trace group daf51df464d80b3a: library /api/search error, 24 events, first 2027-01-01T13:00Z, last 2027-01-01T23:17Z, commit unknown. The error text is in flisk-sh/.github-private, branch trace-notes, trace-notes.json; do not copy it into a public place."
-      ]
+      ],
+      "fixedAt": "2027-01-02T07:25:09.020Z",
+      "pr": "https://github.com/flisk-sh/library/pull/64"
     },
     "flisk-sh/eol-check": {
       "since": "2027-01-02T01:31:06.903Z",
       "failing": [
         "Trace group 1ac56ed76d3549f6: eol-check /mcp error, 2 events, first 2027-01-01T18:53Z, last 2027-01-01T18:53Z, commit unknown. The error text is in flisk-sh/.github-private, branch trace-notes, trace-notes.json; do not copy it into a public place. It came back after https://github.com/flisk-sh/voto/pull/66: read that one first and look for another cause."
-      ]
+      ],
+      "fixedAt": "2027-01-02T07:25:09.020Z",
+      "pr": "https://github.com/flisk-sh/eol-check/pull/60"
     },
     "flisk-sh/pin-check": {
       "since": "2027-01-02T01:31:06.903Z",
       "failing": [
         "Trace group 6968c1f640b5ba7c: pin-check /mcp error, 2 events, first 2027-01-01T18:53Z, last 2027-01-01T18:53Z, commit unknown. The error text is in flisk-sh/.github-private, branch trace-notes, trace-notes.json; do not copy it into a public place. It came back after https://github.com/flisk-sh/voto/pull/66: read that one first and look for another cause."
-      ]
+      ],
+      "fixedAt": "2027-01-02T07:25:09.020Z",
+      "pr": "https://github.com/flisk-sh/pin-check/pull/58"
     }
   }
 }
