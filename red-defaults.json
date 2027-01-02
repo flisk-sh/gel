@@ -1,21 +1,21 @@
 {
-  "at": "2027-01-02T01:31:06.903Z",
+  "at": "2027-01-02T02:30:20.884Z",
   "guide": "Red checks and lines that start with \"Workflow\". How to repair it: docs/red-checks.md of flisk-sh/gel",
   "red": [
+    {
+      "repo": "flisk-sh/website",
+      "branch": "master",
+      "private": false,
+      "failing": [
+        "Live site https://flisk.sh/: /sitemap.xml lists https://flisk.sh/console/, which says noindex"
+      ]
+    },
     {
       "repo": "flisk-sh/pages",
       "branch": "main",
       "private": false,
       "failing": [
         "publish / Deploy"
-      ]
-    },
-    {
-      "repo": "flisk-sh/awesome-github-repos",
-      "branch": "main",
-      "private": false,
-      "failing": [
-        "Workflow \"Git stats\" failed in its newest run, on an older commit, so the checks of the newest one can be green: job facts, step Run bun scripts/ci-facts.mjs, https://github.com/flisk-sh/awesome-github-repos/actions/runs/53194604758. How to repair it: docs/red-checks.md of flisk-sh/gel"
       ]
     },
     {
@@ -106,6 +106,14 @@
   ],
   "waiting": [
     {
+      "repo": "flisk-sh/awesome-github-repos",
+      "branch": "main",
+      "private": false,
+      "failing": [
+        "Workflow \"Git stats\" failed in its newest run, on an older commit, so the checks of the newest one can be green: job facts, step Run bun scripts/ci-facts.mjs, https://github.com/flisk-sh/awesome-github-repos/actions/runs/53194604758. How to repair it: docs/red-checks.md of flisk-sh/gel"
+      ]
+    },
+    {
       "repo": "flisk-sh/gel",
       "branch": "main",
       "private": false,
@@ -148,14 +156,6 @@
       "private": false,
       "failing": [
         "Live site https://agents.flisk.si/: for its next stage, it does not say when somebody is finished (\"finished\" in docs/gel.json). Name what a visitor came for as docs/adr/0110 of flisk-sh/gel says: a button or link that is there already, or a page where the thing itself happens. Only when there is none, give the button a data-flisk-event name. A test checks that the name is on the page"
-      ]
-    },
-    {
-      "repo": "flisk-sh/awesome-free-credits",
-      "branch": "main",
-      "private": false,
-      "failing": [
-        "Live site https://credits.flisk.si/: for its next stage, it does not say when somebody is finished (\"finished\" in docs/gel.json). Name what a visitor came for as docs/adr/0110 of flisk-sh/gel says: a button or link that is there already, or a page where the thing itself happens. Only when there is none, give the button a data-flisk-event name. A test checks that the name is on the page"
       ]
     }
   ],
@@ -520,12 +520,10 @@
       "pr": "https://github.com/flisk-sh/demos/pull/63"
     },
     "flisk-sh/website": {
-      "since": "2026-12-28T15:26:39.968Z",
+      "since": "2027-01-02T02:30:20.884Z",
       "failing": [
-        "sync"
-      ],
-      "fixedAt": "2026-12-28T19:33:14.402Z",
-      "pr": "https://github.com/flisk-sh/website/pull/424"
+        "Live site https://flisk.sh/: /sitemap.xml lists https://flisk.sh/console/, which says noindex"
+      ]
     },
     "flisk-sh/live-preview": {
       "since": "2026-12-29T17:33:14.671Z",
@@ -721,7 +719,9 @@
       "since": "2027-01-01T18:35:14.835Z",
       "failing": [
         "build"
-      ]
+      ],
+      "fixedAt": "2027-01-02T02:30:20.884Z",
+      "pr": "https://github.com/flisk-sh/badges/pull/70"
     },
     "flisk-sh/ads": {
       "since": "2026-12-27T17:36:11.683Z",
