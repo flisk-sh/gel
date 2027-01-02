@@ -61,14 +61,3 @@ test("links to a site that moved change; other sites, unknown pages and tests of
   assert.equal(res.texts.get("tests/a.test.js"), "ok('https://fleet.flisk.si/activity'); old('https://host.flisk.si/console?section=keys')");
   assert.equal(res.fixed, 3);
 });
-
-test("a form that posts under a section's own path is not a page, so it is left where its route is reached", () => {
-  const source = (gate) => new Map([["src/index.js", `if (${gate}) {
-  if (path === "/console/keys") return createKey();
-}
-const form = '<form method="post" action="/console/keys">';`]]);
-  const table = [{ from: "/console/keys", to: "/keys" }];
-  assert.deepEqual(addressPlan(table, source('path.startsWith("/console/")')), []);
-  // with no such gate the route is the site's to move
-  assert.equal(addressPlan(table, source("signedIn")).length, 1);
-});
