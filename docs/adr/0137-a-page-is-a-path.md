@@ -12,6 +12,7 @@ The shared glossary now says every page has its own path, and `?section=`, `?tab
 - **The check reports a page named by a query** in a repository's own code. `?page=` is not looked at: it mostly pages through a list.
 - **The fixer changes links to the Flisk sites that moved**, such as `inference.flisk.si/?section=keys` to `inference.flisk.si/keys`. A test changes only for a link the program had, so a test of a redirect keeps the old address.
 - **A site's own routes are moved by a person.** Turning a query router into paths changes how a site is served, and no rule can do that safely.
+- **A form that posts under a section's own path is not a page** (added 2027-01-02). Host and Fleet moved their pages and kept `POST /console/keys` behind `path.startsWith("/console/")`; moving that address broke the route (#891, #892).
 
 ## Consequences
 
