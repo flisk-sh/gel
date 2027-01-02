@@ -72,3 +72,11 @@ else console.log("[]");
     assert.match(out, /cloud task fix-red-main: runs/);
   } finally { rmSync(dir, { recursive: true, force: true }); }
 });
+
+test("the two fixers run twice a day: 24 hours of silence is fine, 26 is not (ADR 0139)", () => {
+  for (const name of ["unstick-prs", "fix-red-main"]) {
+    const t = TASKS.find((x) => x.name === name);
+    assert.equal(stopped(t, ago(24.5), now), null, name);
+    assert.match(stopped(t, ago(26), now), /every 12 hours/, name);
+  }
+});
