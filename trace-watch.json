@@ -1,5 +1,5 @@
 {
-  "at": "2027-01-02T00:51:48.006Z",
+  "at": "2027-01-02T06:20:41.717Z",
   "repos": {
     "flisk-sh/citable": [
       "Trace group 846fce8c645d53c5: citable /mcp error, 74 events, first 2027-01-01T06:52Z, last 2027-01-01T23:17Z, commit unknown. The error text is in flisk-sh/.github-private, branch trace-notes, trace-notes.json; do not copy it into a public place.",
@@ -7,30 +7,26 @@
       "Trace group f63267ddcd0552ce: citable /page error, 26 events, first 2027-01-01T06:52Z, last 2027-01-01T18:53Z, commit unknown. The error text is in flisk-sh/.github-private, branch trace-notes, trace-notes.json; do not copy it into a public place."
     ],
     "flisk-sh/eol-check": [
-      "Trace group 1ac56ed76d3549f6: eol-check /mcp error, 2 events, first 2027-01-01T18:53Z, last 2027-01-01T18:53Z, commit unknown. The error text is in flisk-sh/.github-private, branch trace-notes, trace-notes.json; do not copy it into a public place."
-    ],
-    "flisk-sh/learn": [
-      "Trace group 5ab9ec07df56145c: learn /api/certificate error, 4 events, first 2026-12-26T19:22Z, last 2027-01-01T21:56Z, commit 1adc618. The error text is in flisk-sh/.github-private, branch trace-notes, trace-notes.json; do not copy it into a public place.",
-      "Trace group 691558c3e36dd7b6: learn /api/exam/count error, 2 events, first 2026-12-26T20:41Z, last 2027-01-01T21:21Z, commit 1adc618. The error text is in flisk-sh/.github-private, branch trace-notes, trace-notes.json; do not copy it into a public place."
+      "Trace group 1ac56ed76d3549f6: eol-check /mcp error, 2 events, first 2027-01-01T18:53Z, last 2027-01-01T18:53Z, commit unknown. The error text is in flisk-sh/.github-private, branch trace-notes, trace-notes.json; do not copy it into a public place. It came back after https://github.com/flisk-sh/voto/pull/66: read that one first and look for another cause."
     ],
     "flisk-sh/library": [
       "Trace group daf51df464d80b3a: library /api/search error, 24 events, first 2027-01-01T13:00Z, last 2027-01-01T23:17Z, commit unknown. The error text is in flisk-sh/.github-private, branch trace-notes, trace-notes.json; do not copy it into a public place."
     ],
     "flisk-sh/pin-check": [
-      "Trace group 6968c1f640b5ba7c: pin-check /mcp error, 2 events, first 2027-01-01T18:53Z, last 2027-01-01T18:53Z, commit unknown. The error text is in flisk-sh/.github-private, branch trace-notes, trace-notes.json; do not copy it into a public place."
+      "Trace group 6968c1f640b5ba7c: pin-check /mcp error, 2 events, first 2027-01-01T18:53Z, last 2027-01-01T18:53Z, commit unknown. The error text is in flisk-sh/.github-private, branch trace-notes, trace-notes.json; do not copy it into a public place. It came back after https://github.com/flisk-sh/voto/pull/66: read that one first and look for another cause."
     ],
     "flisk-sh/ranker": [
       "Trace group 08c2d8d7dc807117: ranker /page error, 161 events, first 2026-12-26T12:48Z, last 2027-01-01T14:32Z, commit unknown. The error text is in flisk-sh/.github-private, branch trace-notes, trace-notes.json; do not copy it into a public place. Looks like a known mistake: cpu-used-up, see docs/trace-groups.md of flisk-sh/gel. It came back after https://github.com/flisk-sh/awesome-github-repos/pull/215: read that one first and look for another cause."
     ],
     "flisk-sh/readme-score": [
       "Trace group 4cabceaa0611d4b4: readme-score /page error, 78 events, first 2027-01-01T06:52Z, last 2027-01-01T23:17Z, commit unknown. The error text is in flisk-sh/.github-private, branch trace-notes, trace-notes.json; do not copy it into a public place.",
-      "Trace group f4f4263002f1e38b: readme-score /api/score error, 4 events, first 2027-01-01T18:53Z, last 2027-01-01T18:53Z, commit unknown. The error text is in flisk-sh/.github-private, branch trace-notes, trace-notes.json; do not copy it into a public place."
+      "Trace group f4f4263002f1e38b: readme-score /api/score error, 4 events, first 2027-01-01T18:53Z, last 2027-01-01T18:53Z, commit unknown. The error text is in flisk-sh/.github-private, branch trace-notes, trace-notes.json; do not copy it into a public place. It came back after https://github.com/flisk-sh/voto/pull/66: read that one first and look for another cause."
     ],
     "flisk-sh/search": [
       "Trace group 4f9f47722de84819: search /mcp error, 253 events, first 2027-01-01T06:52Z, last 2027-01-01T18:53Z, commit unknown. The error text is in flisk-sh/.github-private, branch trace-notes, trace-notes.json; do not copy it into a public place."
     ],
     "flisk-sh/ship": [
-      "Trace group 30dda98f2edfb5b1: ship /api/previews error, 2 events, first 2027-01-01T20:35Z, last 2027-01-01T20:38Z, commit e25ce2c. The error text is in flisk-sh/.github-private, branch trace-notes, trace-notes.json; do not copy it into a public place."
+      "Trace group 30dda98f2edfb5b1: ship /api/previews error, 2 events, first 2027-01-01T20:35Z, last 2027-01-01T20:38Z, commit e25ce2c. The error text is in flisk-sh/.github-private, branch trace-notes, trace-notes.json; do not copy it into a public place. It came back after https://github.com/flisk-sh/voto/pull/66: read that one first and look for another cause."
     ],
     "flisk-sh/studio": [
       "Trace group bb055155dfe22163: learn /labs/<n>-salon-ready unexpected, 1 events, first 2027-01-01T22:24Z, last 2027-01-01T22:24Z, commit bec996e. Studio: step photo could not be tried. The lab's command is in flisk-sh/learn, content/labs. Judge what the command answers, not that it answers: a mistake that an open issue of this repository names is the bug."
@@ -138,8 +134,8 @@
       "last": "2026-12-31T00:55:04.256Z",
       "pr": "https://github.com/flisk-sh/awesome-github-repos/pull/235",
       "mergedAt": "2027-01-01T01:54:29Z",
-      "status": "checking",
-      "until": "2027-01-02T02:54:29.000Z",
+      "status": "done",
+      "doneAt": "2027-01-02T06:20:41.717Z",
       "how": "fixed"
     },
     "0961cc1267c2a32f": {
@@ -154,44 +150,53 @@
     "5ab9ec07df56145c": {
       "repo": "flisk-sh/learn",
       "since": "2026-12-26T21:51:23.911Z",
-      "listedAt": "2027-01-02T00:51:48.006Z",
       "last": "2027-01-01T21:56:05.782Z",
-      "status": "open"
+      "status": "looked",
+      "verdict": "unclear",
+      "lookedAt": "2027-01-02T03:24:16Z",
+      "before": 4
     },
     "f4f4263002f1e38b": {
       "repo": "flisk-sh/readme-score",
       "since": "2027-01-02T00:51:48.006Z",
       "listedAt": "2027-01-02T00:51:48.006Z",
       "last": "2027-01-01T18:53:04.429Z",
-      "status": "open"
+      "status": "open",
+      "again": "https://github.com/flisk-sh/voto/pull/66"
     },
     "691558c3e36dd7b6": {
       "repo": "flisk-sh/learn",
       "since": "2026-12-26T21:51:23.911Z",
-      "listedAt": "2027-01-02T00:51:48.006Z",
       "last": "2027-01-01T21:21:06.253Z",
-      "status": "open"
+      "status": "looked",
+      "verdict": "unclear",
+      "lookedAt": "2027-01-02T03:24:16Z",
+      "before": 2,
+      "as": "5ab9ec07df56145c"
     },
     "30dda98f2edfb5b1": {
       "repo": "flisk-sh/ship",
       "since": "2027-01-02T00:51:48.006Z",
       "listedAt": "2027-01-02T00:51:48.006Z",
       "last": "2027-01-01T20:38:19.370Z",
-      "status": "open"
+      "status": "open",
+      "again": "https://github.com/flisk-sh/voto/pull/66"
     },
     "1ac56ed76d3549f6": {
       "repo": "flisk-sh/eol-check",
       "since": "2027-01-02T00:51:48.006Z",
       "listedAt": "2027-01-02T00:51:48.006Z",
       "last": "2027-01-01T18:53:04.429Z",
-      "status": "open"
+      "status": "open",
+      "again": "https://github.com/flisk-sh/voto/pull/66"
     },
     "6968c1f640b5ba7c": {
       "repo": "flisk-sh/pin-check",
       "since": "2027-01-02T00:51:48.006Z",
       "listedAt": "2027-01-02T00:51:48.006Z",
       "last": "2027-01-01T18:53:04.429Z",
-      "status": "open"
+      "status": "open",
+      "again": "https://github.com/flisk-sh/voto/pull/66"
     },
     "3d2e68afbb775816": {
       "repo": "flisk-sh/chat",
@@ -1150,13 +1155,13 @@
     }
   },
   "score": {
-    "fixed": 15,
+    "fixed": 16,
     "reverted": 0,
-    "checking": 12,
+    "checking": 11,
     "fixing": 0,
-    "waiting": 15,
-    "came_back": 1,
-    "looked": 12,
+    "waiting": 13,
+    "came_back": 5,
+    "looked": 14,
     "needs_owner": 1,
     "stopped": 69
   }
