@@ -1,11 +1,13 @@
-# Red default branches (2027-01-02 09:34 UTC)
+# Red default branches (2027-01-02 10:40 UTC)
 
-82 fixed, 5 still red.
+84 fixed, 3 still red.
 
 ## Fixed
 
 | Repository | Was failing | Red since | Fixed | Pull request |
 |---|---|---|---|---|
+| flisk-sh/pages | publish / Deploy | 2027-01-01 20:38 | 2027-01-02 10:40 | https://github.com/flisk-sh/pages/pull/452 |
+| flisk-sh/studio | test | 2027-01-02 01:31 | 2027-01-02 10:40 | https://github.com/flisk-sh/studio/pull/111 |
 | flisk-sh/videos | Trace group d0a5d231341d5b35: videos /api/search error, 24 events, first 2027-01-01T13:00Z, last 2027-01-01T23:17Z, commit unknown. The error text is in flisk-sh/.github-private, branch trace-notes, trace-notes.json; do not copy it into a public place. | 2027-01-02 01:31 | 2027-01-02 07:25 | https://github.com/flisk-sh/videos/pull/118 |
 | flisk-sh/readme-score | Trace group 4cabceaa0611d4b4: readme-score /page error, 78 events, first 2027-01-01T06:52Z, last 2027-01-01T23:17Z, commit unknown. The error text is in flisk-sh/.github-private, branch trace-notes, trace-notes.json; do not copy it into a public place., Trace group f4f4263002f1e38b: readme-score /api/score error, 4 events, first 2027-01-01T18:53Z, last 2027-01-01T18:53Z, commit unknown. The error text is in flisk-sh/.github-private, branch trace-notes, trace-notes.json; do not copy it into a public place. It came back after https://github.com/flisk-sh/voto/pull/66: read that one first and look for another cause. | 2027-01-02 01:31 | 2027-01-02 07:25 | https://github.com/flisk-sh/readme-score/pull/198 |
 | flisk-sh/ship | Trace group 30dda98f2edfb5b1: ship /api/previews error, 2 events, first 2027-01-01T20:35Z, last 2027-01-01T20:38Z, commit e25ce2c. The error text is in flisk-sh/.github-private, branch trace-notes, trace-notes.json; do not copy it into a public place. It came back after https://github.com/flisk-sh/voto/pull/66: read that one first and look for another cause. | 2027-01-02 01:31 | 2027-01-02 07:25 | https://github.com/flisk-sh/ship/pull/186 |
@@ -95,8 +97,6 @@
 |---|---|---|
 | flisk-sh/secrets | rotate | 2027-01-01 00:42 |
 | flisk-sh/gel | code-scanning (mixed-words) | 2027-01-01 01:44 |
-| flisk-sh/pages | publish / Deploy | 2027-01-01 20:38 |
-| flisk-sh/studio | test | 2027-01-02 01:31 |
 | flisk-sh/website | Live site https://flisk.sh/: /sitemap.xml lists https://flisk.sh/console/, which says noindex | 2027-01-02 02:30 |
 ## Kinds of mistakes
 
