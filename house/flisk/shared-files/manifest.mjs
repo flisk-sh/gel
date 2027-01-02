@@ -1,6 +1,6 @@
 // Written by `node scripts/sync-shared-files.mjs --write`; tests/shared-files.test.mjs fails when it is out of date.
 export const SHARED = {
-  "agent-policy/agent-policy.jsonc": "6ef60028",
+  "agent-policy/agent-policy.jsonc": "dbc67446",
   "ethics/ethics.js": "31fb83ff",
   "flisk-session/flisk-session.js": "8295b876",
   "mcp-count/counter.js": "b6c5694d",

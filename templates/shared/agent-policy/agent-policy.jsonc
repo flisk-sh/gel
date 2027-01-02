@@ -1,5 +1,5 @@
 {
-  "version": 2,
+  "version": 3,
   "decision": "https://github.com/flisk-sh/gel/blob/main/docs/adr/0079-the-rules-for-agents-are-one-policy-file.md",
   "roles": {
     "owner": "The person all work is for. Only the owner gives a yes or widens this policy.",
@@ -46,6 +46,11 @@
       "id": "ask-once-with-buttons",
       "rule": "Ask the owner with buttons, once, in the project that does the work. Look first whether the answer was already given.",
       "control": { "by": "none", "note": "Counted by hand in the weekly review." }
+    },
+    {
+      "id": "report-ends-with-next-step",
+      "rule": "End each report to the owner with the one next step: buttons if it needs the owner, otherwise what is already being done.",
+      "control": { "by": "none", "note": "Counted by hand in the weekly review, as messages that only ask what comes next." }
     },
     {
       "id": "a-yes-is-the-owners",
