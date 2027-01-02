@@ -1,5 +1,5 @@
 {
- "at": "2027-01-01T20:25:50.295Z",
+ "at": "2027-01-02T01:23:07.763Z",
  "stages": [
   {
    "key": "discovery",
@@ -48,11 +48,110 @@
   }
  ],
  "sites": {
+  "gel.flisk.si": {
+   "repo": "flisk-sh/gel",
+   "holds": true,
+   "why": [],
+   "held": "2027-01-02T01:23:07.763Z",
+   "ends": "2027-02-26",
+   "finished": null,
+   "next": null,
+   "lacks": [],
+   "chase": [
+    "it does not say when somebody is finished (\"finished\" in docs/gel.json)"
+   ]
+  },
+  "traces.flisk.si": {
+   "repo": "flisk-sh/traces",
+   "holds": true,
+   "why": [],
+   "held": "2027-01-02T01:23:07.763Z",
+   "ends": "2027-02-26",
+   "finished": null,
+   "next": null,
+   "lacks": [],
+   "chase": [
+    "it does not say when somebody is finished (\"finished\" in docs/gel.json)"
+   ]
+  },
+  "agents.flisk.si": {
+   "repo": "flisk-sh/awesome-claude-agents",
+   "holds": false,
+   "why": [
+    "19% of the commits in 30 days had a red run"
+   ],
+   "held": null,
+   "ends": "2027-02-28",
+   "finished": null,
+   "next": null,
+   "lacks": [],
+   "chase": [
+    "19% of the commits in 30 days had a red run",
+    "it does not say when somebody is finished (\"finished\" in docs/gel.json)"
+   ]
+  },
+  "chat.flisk.si": {
+   "repo": "flisk-sh/chat",
+   "holds": true,
+   "why": [],
+   "held": "2027-01-02T01:23:07.763Z",
+   "ends": "2027-02-26",
+   "finished": null,
+   "next": null,
+   "lacks": [],
+   "chase": [
+    "it does not say when somebody is finished (\"finished\" in docs/gel.json)"
+   ]
+  },
+  "games.flisk.si": {
+   "repo": "flisk-sh/awesome-browser-games",
+   "holds": true,
+   "why": [],
+   "held": "2027-01-02T01:23:07.763Z",
+   "ends": "2027-02-26",
+   "finished": {
+    "what": "Opened a game to play it",
+    "event": [],
+    "click": [],
+    "page": [
+     "/play/*"
+    ]
+   },
+   "next": null,
+   "lacks": [],
+   "chase": [
+    "it offers no next step to somebody who finished (\"next\" in docs/gel.json)"
+   ]
+  },
+  "credits.flisk.si": {
+   "repo": "flisk-sh/awesome-free-credits",
+   "holds": false,
+   "why": [
+    "the default branch is red",
+    "50% of the commits in 30 days had a red run"
+   ],
+   "held": null,
+   "ends": "2027-03-02",
+   "finished": {
+    "what": "Opened a program's page to apply",
+    "event": [
+     "open_entry"
+    ],
+    "click": []
+   },
+   "next": null,
+   "lacks": [],
+   "chase": [
+    "the default branch is red",
+    "50% of the commits in 30 days had a red run",
+    "it offers no next step to somebody who finished (\"next\" in docs/gel.json)"
+   ]
+  },
   "learn.flisk.si": {
    "repo": "flisk-sh/learn",
    "holds": true,
    "why": [],
-   "held": "2027-01-01T20:25:50.295Z",
+   "held": "2027-01-02T01:23:07.763Z",
    "ends": "2027-02-26",
    "finished": null,
    "next": null,
@@ -65,8 +164,7 @@
    "repo": "flisk-sh/flisk.si",
    "holds": false,
    "why": [
-    "the default branch is red",
-    "15% of the commits in 30 days had a red run"
+    "15.8% of the commits in 30 days had a red run"
    ],
    "held": "2027-01-01T13:23:00.971Z",
    "ends": "2027-02-26",
@@ -83,32 +181,114 @@
    "next": null,
    "lacks": [],
    "chase": [
-    "the default branch is red",
-    "15% of the commits in 30 days had a red run",
+    "15.8% of the commits in 30 days had a red run",
     "it offers no next step to somebody who finished (\"next\" in docs/gel.json)"
    ]
   },
-  "skill-news.flisk.si": {
-   "repo": "flisk-sh/skill-news",
+  "videos.flisk.si": {
+   "repo": "flisk-sh/videos",
    "holds": true,
    "why": [],
-   "held": "2027-01-01T20:25:50.295Z",
-   "ends": "2027-02-28",
-   "finished": null,
+   "held": "2027-01-02T01:23:07.763Z",
+   "ends": "2027-02-26",
+   "finished": {
+    "what": "Played a video",
+    "event": [
+     "play"
+    ],
+    "click": []
+   },
    "next": null,
-   "lacks": [
-    "a way back from a wrong address"
-   ],
+   "lacks": [],
    "chase": [
-    "it does not say when somebody is finished (\"finished\" in docs/gel.json)",
-    "its front page lacks a way back from a wrong address"
+    "it offers no next step to somebody who finished (\"next\" in docs/gel.json)"
    ]
   },
-  "build.flisk.si": {
-   "repo": "flisk-sh/flisk-cli",
+  "apps.flisk.si": {
+   "repo": "flisk-sh/awesome-claude-apps",
+   "holds": false,
+   "why": [
+    "17.2% of the commits in 30 days had a red run"
+   ],
+   "held": null,
+   "ends": "2027-02-28",
+   "finished": {
+    "what": "Opened an app from the list",
+    "event": [
+     "open_entry"
+    ],
+    "click": []
+   },
+   "next": null,
+   "lacks": [],
+   "chase": [
+    "17.2% of the commits in 30 days had a red run",
+    "it offers no next step to somebody who finished (\"next\" in docs/gel.json)"
+   ]
+  },
+  "analytics.flisk.si": {
+   "repo": "flisk-sh/analytics",
    "holds": true,
    "why": [],
+   "held": "2027-01-02T01:23:07.763Z",
+   "ends": "2027-02-26",
+   "finished": {
+    "what": "Got the install code",
+    "event": [],
+    "click": [],
+    "page": [
+     "/site/*/install"
+    ]
+   },
+   "next": null,
+   "lacks": [],
+   "chase": [
+    "it offers no next step to somebody who finished (\"next\" in docs/gel.json)"
+   ]
+  },
+  "tools.flisk.si": {
+   "repo": "flisk-sh/awesome-claude-skills",
+   "holds": false,
+   "why": [
+    "11.1% of the commits in 30 days had a red run"
+   ],
+   "held": null,
+   "ends": "2027-02-26",
+   "finished": null,
+   "next": null,
+   "lacks": [],
+   "chase": [
+    "11.1% of the commits in 30 days had a red run",
+    "it does not say when somebody is finished (\"finished\" in docs/gel.json)"
+   ]
+  },
+  "ranker.flisk.si": {
+   "repo": "flisk-sh/awesome-github-repos",
+   "holds": false,
+   "why": [
+    "the default branch is red"
+   ],
    "held": "2027-01-01T20:25:50.295Z",
+   "ends": "2027-02-26",
+   "finished": {
+    "what": "Opened a product on GitHub",
+    "event": [],
+    "click": [
+     "github.com/*"
+    ]
+   },
+   "next": null,
+   "lacks": [],
+   "chase": [
+    "the default branch is red",
+    "it offers no next step to somebody who finished (\"next\" in docs/gel.json)"
+   ]
+  },
+  "mcps.flisk.si": {
+   "repo": "flisk-sh/awesome-mcp-servers",
+   "holds": true,
+   "why": [],
+   "held": "2027-01-02T01:23:07.763Z",
    "ends": "2027-02-26",
    "finished": null,
    "next": null,
@@ -117,11 +297,78 @@
     "it does not say when somebody is finished (\"finished\" in docs/gel.json)"
    ]
   },
-  "pin-check.flisk.si": {
-   "repo": "flisk-sh/pin-check",
+  "business.flisk.si": {
+   "repo": "flisk-sh/business",
    "holds": true,
    "why": [],
-   "held": "2027-01-01T20:25:50.295Z",
+   "held": "2027-01-02T01:23:07.763Z",
+   "ends": "2027-02-26",
+   "finished": {
+    "what": "Saw what the check found for their site",
+    "event": [],
+    "click": [],
+    "page": [
+     "/look",
+     "/site/*"
+    ]
+   },
+   "next": null,
+   "lacks": [],
+   "chase": [
+    "it offers no next step to somebody who finished (\"next\" in docs/gel.json)"
+   ]
+  },
+  "brain.flisk.si": {
+   "repo": "flisk-sh/brain",
+   "holds": true,
+   "why": [],
+   "held": "2027-01-02T01:23:07.763Z",
+   "ends": "2027-02-26",
+   "finished": null,
+   "next": null,
+   "lacks": [],
+   "chase": [
+    "it does not say when somebody is finished (\"finished\" in docs/gel.json)"
+   ]
+  },
+  "bot.flisk.si": {
+   "repo": "flisk-sh/bot",
+   "holds": true,
+   "why": [],
+   "held": "2027-01-02T01:23:07.763Z",
+   "ends": "2027-02-26",
+   "finished": {
+    "what": "Got a result",
+    "event": [],
+    "click": [],
+    "page": [
+     "/result/*"
+    ]
+   },
+   "next": null,
+   "lacks": [],
+   "chase": [
+    "it offers no next step to somebody who finished (\"next\" in docs/gel.json)"
+   ]
+  },
+  "translate.flisk.si": {
+   "repo": "flisk-sh/translate",
+   "holds": true,
+   "why": [],
+   "held": "2027-01-02T01:23:07.763Z",
+   "ends": "2027-02-26",
+   "finished": null,
+   "next": null,
+   "lacks": [],
+   "chase": [
+    "it does not say when somebody is finished (\"finished\" in docs/gel.json)"
+   ]
+  },
+  "trends.flisk.si": {
+   "repo": "flisk-sh/trends",
+   "holds": true,
+   "why": [],
+   "held": "2027-01-02T01:23:07.763Z",
    "ends": "2027-02-26",
    "finished": null,
    "next": null,
@@ -134,7 +381,7 @@
    "repo": "flisk-sh/usage",
    "holds": false,
    "why": [
-    "16.7% of the commits in 30 days had a red run"
+    "14.3% of the commits in 30 days had a red run"
    ],
    "held": null,
    "ends": "2027-03-01",
@@ -142,15 +389,60 @@
    "next": null,
    "lacks": [],
    "chase": [
-    "16.7% of the commits in 30 days had a red run",
+    "14.3% of the commits in 30 days had a red run",
     "it does not say when somebody is finished (\"finished\" in docs/gel.json)"
    ]
   },
-  "gel.flisk.si": {
-   "repo": "flisk-sh/gel",
+  "cogito.flisk.si": {
+   "repo": "flisk-sh/cogito",
+   "holds": false,
+   "why": [
+    "20.6% of the commits in 30 days had a red run"
+   ],
+   "held": null,
+   "ends": "2027-02-26",
+   "finished": {
+    "what": "Sent a message to a demo",
+    "event": [
+     "demo-send"
+    ],
+    "click": []
+   },
+   "next": null,
+   "lacks": [],
+   "chase": [
+    "20.6% of the commits in 30 days had a red run",
+    "it offers no next step to somebody who finished (\"next\" in docs/gel.json)"
+   ]
+  },
+  "jobs.flisk.si": {
+   "repo": "flisk-sh/jobs",
+   "holds": false,
+   "why": [
+    "16.7% of the commits in 30 days had a red run"
+   ],
+   "held": "2026-12-29T20:26:04.879Z",
+   "ends": "2027-02-26",
+   "finished": {
+    "what": "Opened a job",
+    "event": [],
+    "click": [],
+    "page": [
+     "/job/*"
+    ]
+   },
+   "next": null,
+   "lacks": [],
+   "chase": [
+    "16.7% of the commits in 30 days had a red run",
+    "it offers no next step to somebody who finished (\"next\" in docs/gel.json)"
+   ]
+  },
+  "build.flisk.si": {
+   "repo": "flisk-sh/flisk-cli",
    "holds": true,
    "why": [],
-   "held": "2027-01-01T20:25:50.295Z",
+   "held": "2027-01-02T01:23:07.763Z",
    "ends": "2027-02-26",
    "finished": null,
    "next": null,
@@ -159,11 +451,144 @@
     "it does not say when somebody is finished (\"finished\" in docs/gel.json)"
    ]
   },
+  "maps.flisk.si": {
+   "repo": "flisk-sh/maps",
+   "holds": true,
+   "why": [],
+   "held": "2027-01-02T01:23:07.763Z",
+   "ends": "2027-02-26",
+   "finished": {
+    "what": "Got a route",
+    "event": [
+     "route"
+    ],
+    "click": []
+   },
+   "next": null,
+   "lacks": [],
+   "chase": [
+    "it offers no next step to somebody who finished (\"next\" in docs/gel.json)"
+   ]
+  },
+  "pin-check.flisk.si": {
+   "repo": "flisk-sh/pin-check",
+   "holds": true,
+   "why": [],
+   "held": "2027-01-02T01:23:07.763Z",
+   "ends": "2027-02-26",
+   "finished": null,
+   "next": null,
+   "lacks": [],
+   "chase": [
+    "it does not say when somebody is finished (\"finished\" in docs/gel.json)"
+   ]
+  },
+  "platform.flisk.si": {
+   "repo": "flisk-sh/platform",
+   "holds": false,
+   "why": [
+    "25.9% of the commits in 30 days had a red run"
+   ],
+   "held": "2026-12-28T11:54:30.076Z",
+   "ends": "2027-02-26",
+   "finished": {
+    "what": "Put an app online",
+    "event": [
+     "online"
+    ],
+    "click": []
+   },
+   "next": null,
+   "lacks": [],
+   "chase": [
+    "25.9% of the commits in 30 days had a red run",
+    "it offers no next step to somebody who finished (\"next\" in docs/gel.json)"
+   ]
+  },
+  "diagram.flisk.si": {
+   "repo": "flisk-sh/readme-diagram",
+   "holds": true,
+   "why": [],
+   "held": "2027-01-02T01:23:07.763Z",
+   "ends": "2027-02-26",
+   "finished": null,
+   "next": null,
+   "lacks": [],
+   "chase": [
+    "it does not say when somebody is finished (\"finished\" in docs/gel.json)"
+   ]
+  },
+  "readme.flisk.si": {
+   "repo": "flisk-sh/readme-score",
+   "holds": true,
+   "why": [],
+   "held": "2027-01-02T01:23:07.763Z",
+   "ends": "2027-02-26",
+   "finished": {
+    "what": "Scored a README",
+    "event": [
+     "score_readme"
+    ],
+    "click": []
+   },
+   "next": null,
+   "lacks": [],
+   "chase": [
+    "it offers no next step to somebody who finished (\"next\" in docs/gel.json)"
+   ]
+  },
+  "real-package.flisk.si": {
+   "repo": "flisk-sh/real-package",
+   "holds": true,
+   "why": [],
+   "held": "2027-01-02T01:23:07.763Z",
+   "ends": "2027-02-26",
+   "finished": null,
+   "next": null,
+   "lacks": [],
+   "chase": [
+    "it does not say when somebody is finished (\"finished\" in docs/gel.json)"
+   ]
+  },
+  "run-my-agents.flisk.si": {
+   "repo": "flisk-sh/run-my-agents",
+   "holds": true,
+   "why": [],
+   "held": "2027-01-02T01:23:07.763Z",
+   "ends": "2027-02-26",
+   "finished": {
+    "what": "Copied the install command",
+    "event": [
+     "copy_install"
+    ],
+    "click": []
+   },
+   "next": null,
+   "lacks": [],
+   "chase": [
+    "it offers no next step to somebody who finished (\"next\" in docs/gel.json)"
+   ]
+  },
+  "skill-news.flisk.si": {
+   "repo": "flisk-sh/skill-news",
+   "holds": true,
+   "why": [],
+   "held": "2027-01-02T01:23:07.763Z",
+   "ends": "2027-02-28",
+   "finished": null,
+   "next": null,
+   "lacks": [
+    "a way back from a wrong address"
+   ],
+   "chase": [
+    "it does not say when somebody is finished (\"finished\" in docs/gel.json)",
+    "its front page lacks a way back from a wrong address"
+   ]
+  },
   "partners.flisk.si": {
    "repo": "flisk-sh/partners",
    "holds": false,
    "why": [
-    "the default branch is red",
     "10.7% of the commits in 30 days had a red run"
    ],
    "held": "2027-01-01T13:23:00.971Z",
@@ -172,7 +597,6 @@
    "next": null,
    "lacks": [],
    "chase": [
-    "the default branch is red",
     "10.7% of the commits in 30 days had a red run",
     "it does not say when somebody is finished (\"finished\" in docs/gel.json)"
    ]
@@ -181,7 +605,7 @@
    "repo": "flisk-sh/voto",
    "holds": true,
    "why": [],
-   "held": "2027-01-01T20:25:50.295Z",
+   "held": "2027-01-02T01:23:07.763Z",
    "ends": "2027-02-26",
    "finished": null,
    "next": null,
@@ -194,7 +618,7 @@
    "repo": "flisk-sh/fliskos",
    "holds": true,
    "why": [],
-   "held": "2027-01-01T20:25:50.295Z",
+   "held": "2027-01-02T01:23:07.763Z",
    "ends": "2027-02-26",
    "finished": null,
    "next": null,
@@ -207,7 +631,7 @@
    "repo": "flisk-sh/founder",
    "holds": true,
    "why": [],
-   "held": "2027-01-01T20:25:50.295Z",
+   "held": "2027-01-02T01:23:07.763Z",
    "ends": "2027-02-26",
    "finished": {
     "what": "Opened the app",
@@ -228,7 +652,7 @@
    "repo": "flisk-sh/gardener",
    "holds": true,
    "why": [],
-   "held": "2027-01-01T20:25:50.295Z",
+   "held": "2027-01-02T01:23:07.763Z",
    "ends": "2027-02-26",
    "finished": {
     "what": "Grew a tower",
@@ -247,7 +671,7 @@
    "repo": "flisk-sh/grow",
    "holds": true,
    "why": [],
-   "held": "2027-01-01T20:25:50.295Z",
+   "held": "2027-01-02T01:23:07.763Z",
    "ends": "2027-02-26",
    "finished": {
     "what": "Opened a page",
@@ -268,7 +692,7 @@
    "repo": "flisk-sh/host",
    "holds": true,
    "why": [],
-   "held": "2027-01-01T20:25:50.295Z",
+   "held": "2027-01-02T01:23:07.763Z",
    "ends": "2027-02-26",
    "finished": {
     "what": "Went on to a host",
@@ -280,29 +704,6 @@
    "next": null,
    "lacks": [],
    "chase": [
-    "it offers no next step to somebody who finished (\"next\" in docs/gel.json)"
-   ]
-  },
-  "jobs.flisk.si": {
-   "repo": "flisk-sh/jobs",
-   "holds": false,
-   "why": [
-    "16% of the commits in 30 days had a red run"
-   ],
-   "held": "2026-12-29T20:26:04.879Z",
-   "ends": "2027-02-26",
-   "finished": {
-    "what": "Opened a job",
-    "event": [],
-    "click": [],
-    "page": [
-     "/job/*"
-    ]
-   },
-   "next": null,
-   "lacks": [],
-   "chase": [
-    "16% of the commits in 30 days had a red run",
     "it offers no next step to somebody who finished (\"next\" in docs/gel.json)"
    ]
   },
@@ -325,7 +726,7 @@
    "repo": "flisk-sh/link-preview",
    "holds": true,
    "why": [],
-   "held": "2027-01-01T20:25:50.295Z",
+   "held": "2027-01-02T01:23:07.763Z",
    "ends": "2027-02-26",
    "finished": null,
    "next": null,
@@ -338,35 +739,13 @@
    "repo": "flisk-sh/connectors",
    "holds": true,
    "why": [],
-   "held": "2027-01-01T20:25:50.295Z",
+   "held": "2027-01-02T01:23:07.763Z",
    "ends": "2027-02-26",
    "finished": null,
    "next": null,
    "lacks": [],
    "chase": [
     "it does not say when somebody is finished (\"finished\" in docs/gel.json)"
-   ]
-  },
-  "apps.flisk.si": {
-   "repo": "flisk-sh/awesome-claude-apps",
-   "holds": false,
-   "why": [
-    "17.9% of the commits in 30 days had a red run"
-   ],
-   "held": null,
-   "ends": "2027-02-28",
-   "finished": {
-    "what": "Opened an app from the list",
-    "event": [
-     "open_entry"
-    ],
-    "click": []
-   },
-   "next": null,
-   "lacks": [],
-   "chase": [
-    "17.9% of the commits in 30 days had a red run",
-    "it offers no next step to somebody who finished (\"next\" in docs/gel.json)"
    ]
   },
   "compose.flisk.si": {
@@ -385,63 +764,6 @@
     "it does not say when somebody is finished (\"finished\" in docs/gel.json)"
    ]
   },
-  "tools.flisk.si": {
-   "repo": "flisk-sh/awesome-claude-skills",
-   "holds": false,
-   "why": [
-    "11.1% of the commits in 30 days had a red run"
-   ],
-   "held": null,
-   "ends": "2027-02-26",
-   "finished": null,
-   "next": null,
-   "lacks": [],
-   "chase": [
-    "11.1% of the commits in 30 days had a red run",
-    "it does not say when somebody is finished (\"finished\" in docs/gel.json)"
-   ]
-  },
-  "videos.flisk.si": {
-   "repo": "flisk-sh/videos",
-   "holds": true,
-   "why": [],
-   "held": "2027-01-01T20:25:50.295Z",
-   "ends": "2027-02-26",
-   "finished": {
-    "what": "Played a video",
-    "event": [
-     "play"
-    ],
-    "click": []
-   },
-   "next": null,
-   "lacks": [],
-   "chase": [
-    "it offers no next step to somebody who finished (\"next\" in docs/gel.json)"
-   ]
-  },
-  "platform.flisk.si": {
-   "repo": "flisk-sh/platform",
-   "holds": false,
-   "why": [
-    "29.6% of the commits in 30 days had a red run"
-   ],
-   "held": "2026-12-28T11:54:30.076Z",
-   "ends": "2027-02-26",
-   "finished": {
-    "what": "Put an app online",
-    "event": [
-     "online"
-    ],
-    "click": []
-   },
-   "next": null,
-   "lacks": [],
-   "chase": [
-    "29.6% of the commits in 30 days had a red run",
-    "it offers no next step to somebody who finished (\"next\" in docs/gel.json)"
-   ]
-  },
   "browser.flisk.si": {
    "repo": "flisk-sh/browser",
    "holds": false,
@@ -458,95 +780,11 @@
     "it does not say when somebody is finished (\"finished\" in docs/gel.json)"
    ]
   },
-  "ranker.flisk.si": {
-   "repo": "flisk-sh/awesome-github-repos",
-   "holds": true,
-   "why": [],
-   "held": "2027-01-01T20:25:50.295Z",
-   "ends": "2027-02-26",
-   "finished": {
-    "what": "Opened a product on GitHub",
-    "event": [],
-    "click": [
-     "github.com/*"
-    ]
-   },
-   "next": null,
-   "lacks": [],
-   "chase": [
-    "it offers no next step to somebody who finished (\"next\" in docs/gel.json)"
-   ]
-  },
-  "mcps.flisk.si": {
-   "repo": "flisk-sh/awesome-mcp-servers",
-   "holds": true,
-   "why": [],
-   "held": "2027-01-01T20:25:50.295Z",
-   "ends": "2027-02-26",
-   "finished": null,
-   "next": null,
-   "lacks": [],
-   "chase": [
-    "it does not say when somebody is finished (\"finished\" in docs/gel.json)"
-   ]
-  },
-  "maps.flisk.si": {
-   "repo": "flisk-sh/maps",
-   "holds": true,
-   "why": [],
-   "held": "2027-01-01T20:25:50.295Z",
-   "ends": "2027-02-26",
-   "finished": {
-    "what": "Got a route",
-    "event": [
-     "route"
-    ],
-    "click": []
-   },
-   "next": null,
-   "lacks": [],
-   "chase": [
-    "it offers no next step to somebody who finished (\"next\" in docs/gel.json)"
-   ]
-  },
   "mail-score.flisk.si": {
    "repo": "flisk-sh/mail-score",
    "holds": true,
    "why": [],
-   "held": "2027-01-01T20:25:50.295Z",
-   "ends": "2027-02-26",
-   "finished": null,
-   "next": null,
-   "lacks": [],
-   "chase": [
-    "it does not say when somebody is finished (\"finished\" in docs/gel.json)"
-   ]
-  },
-  "bot.flisk.si": {
-   "repo": "flisk-sh/bot",
-   "holds": true,
-   "why": [],
-   "held": "2027-01-01T20:25:50.295Z",
-   "ends": "2027-02-26",
-   "finished": {
-    "what": "Got a result",
-    "event": [],
-    "click": [],
-    "page": [
-     "/result/*"
-    ]
-   },
-   "next": null,
-   "lacks": [],
-   "chase": [
-    "it offers no next step to somebody who finished (\"next\" in docs/gel.json)"
-   ]
-  },
-  "chat.flisk.si": {
-   "repo": "flisk-sh/chat",
-   "holds": true,
-   "why": [],
-   "held": "2027-01-01T20:25:50.295Z",
+   "held": "2027-01-02T01:23:07.763Z",
    "ends": "2027-02-26",
    "finished": null,
    "next": null,
@@ -591,7 +829,7 @@
    "repo": "flisk-sh/citable",
    "holds": true,
    "why": [],
-   "held": "2027-01-01T20:25:50.295Z",
+   "held": "2027-01-02T01:23:07.763Z",
    "ends": "2027-02-26",
    "finished": {
     "what": "Opened a report",
@@ -615,7 +853,7 @@
    "repo": "flisk-sh/fleet",
    "holds": true,
    "why": [],
-   "held": "2027-01-01T20:25:50.295Z",
+   "held": "2027-01-02T01:23:07.763Z",
    "ends": "2027-02-26",
    "finished": {
     "what": "Took a key, or the line that sets up their agent",
@@ -635,81 +873,12 @@
    "repo": "flisk-sh/eol-check",
    "holds": true,
    "why": [],
-   "held": "2027-01-01T20:25:50.295Z",
+   "held": "2027-01-02T01:23:07.763Z",
    "ends": "2027-02-26",
    "finished": null,
    "next": null,
    "lacks": [],
    "chase": [
-    "it does not say when somebody is finished (\"finished\" in docs/gel.json)"
-   ]
-  },
-  "cogito.flisk.si": {
-   "repo": "flisk-sh/cogito",
-   "holds": false,
-   "why": [
-    "20.6% of the commits in 30 days had a red run"
-   ],
-   "held": null,
-   "ends": "2027-02-26",
-   "finished": {
-    "what": "Sent a message to a demo",
-    "event": [
-     "demo-send"
-    ],
-    "click": []
-   },
-   "next": null,
-   "lacks": [],
-   "chase": [
-    "20.6% of the commits in 30 days had a red run",
-    "it offers no next step to somebody who finished (\"next\" in docs/gel.json)"
-   ]
-  },
-  "translate.flisk.si": {
-   "repo": "flisk-sh/translate",
-   "holds": true,
-   "why": [],
-   "held": "2027-01-01T20:25:50.295Z",
-   "ends": "2027-02-26",
-   "finished": null,
-   "next": null,
-   "lacks": [],
-   "chase": [
-    "it does not say when somebody is finished (\"finished\" in docs/gel.json)"
-   ]
-  },
-  "agents.flisk.si": {
-   "repo": "flisk-sh/awesome-claude-agents",
-   "holds": false,
-   "why": [
-    "21.1% of the commits in 30 days had a red run"
-   ],
-   "held": null,
-   "ends": "2027-02-28",
-   "finished": null,
-   "next": null,
-   "lacks": [],
-   "chase": [
-    "21.1% of the commits in 30 days had a red run",
-    "it does not say when somebody is finished (\"finished\" in docs/gel.json)"
-   ]
-  },
-  "credits.flisk.si": {
-   "repo": "flisk-sh/awesome-free-credits",
-   "holds": false,
-   "why": [
-    "the default branch is red",
-    "80% of the commits in 30 days had a red run"
-   ],
-   "held": null,
-   "ends": "2027-03-02",
-   "finished": null,
-   "next": null,
-   "lacks": [],
-   "chase": [
-    "the default branch is red",
-    "80% of the commits in 30 days had a red run",
     "it does not say when somebody is finished (\"finished\" in docs/gel.json)"
    ]
   },
@@ -717,7 +886,7 @@
    "repo": "flisk-sh/awesome-ai-built-websites",
    "holds": true,
    "why": [],
-   "held": "2027-01-01T20:25:50.295Z",
+   "held": "2027-01-02T01:23:07.763Z",
    "ends": "2027-02-26",
    "finished": {
     "what": "Opened a site from the list",
@@ -733,162 +902,11 @@
     "it offers no next step to somebody who finished (\"next\" in docs/gel.json)"
    ]
   },
-  "games.flisk.si": {
-   "repo": "flisk-sh/awesome-browser-games",
-   "holds": true,
-   "why": [],
-   "held": "2027-01-01T20:25:50.295Z",
-   "ends": "2027-02-26",
-   "finished": {
-    "what": "Opened a game to play it",
-    "event": [],
-    "click": [],
-    "page": [
-     "/play/*"
-    ]
-   },
-   "next": null,
-   "lacks": [],
-   "chase": [
-    "it offers no next step to somebody who finished (\"next\" in docs/gel.json)"
-   ]
-  },
   "ship.flisk.si": {
    "repo": "flisk-sh/ship",
    "holds": true,
    "why": [],
-   "held": "2027-01-01T20:25:50.295Z",
-   "ends": "2027-02-26",
-   "finished": null,
-   "next": null,
-   "lacks": [],
-   "chase": [
-    "it does not say when somebody is finished (\"finished\" in docs/gel.json)"
-   ]
-  },
-  "readme.flisk.si": {
-   "repo": "flisk-sh/readme-score",
-   "holds": true,
-   "why": [],
-   "held": "2027-01-01T20:25:50.295Z",
-   "ends": "2027-02-26",
-   "finished": {
-    "what": "Scored a README",
-    "event": [
-     "score_readme"
-    ],
-    "click": []
-   },
-   "next": null,
-   "lacks": [],
-   "chase": [
-    "it offers no next step to somebody who finished (\"next\" in docs/gel.json)"
-   ]
-  },
-  "real-package.flisk.si": {
-   "repo": "flisk-sh/real-package",
-   "holds": true,
-   "why": [],
-   "held": "2027-01-01T20:25:50.295Z",
-   "ends": "2027-02-26",
-   "finished": null,
-   "next": null,
-   "lacks": [],
-   "chase": [
-    "it does not say when somebody is finished (\"finished\" in docs/gel.json)"
-   ]
-  },
-  "run-my-agents.flisk.si": {
-   "repo": "flisk-sh/run-my-agents",
-   "holds": true,
-   "why": [],
-   "held": "2027-01-01T20:25:50.295Z",
-   "ends": "2027-02-26",
-   "finished": {
-    "what": "Copied the install command",
-    "event": [
-     "copy_install"
-    ],
-    "click": []
-   },
-   "next": null,
-   "lacks": [],
-   "chase": [
-    "it offers no next step to somebody who finished (\"next\" in docs/gel.json)"
-   ]
-  },
-  "business.flisk.si": {
-   "repo": "flisk-sh/business",
-   "holds": true,
-   "why": [],
-   "held": "2027-01-01T20:25:50.295Z",
-   "ends": "2027-02-26",
-   "finished": {
-    "what": "Saw what the check found for their site",
-    "event": [],
-    "click": [],
-    "page": [
-     "/look",
-     "/site/*"
-    ]
-   },
-   "next": null,
-   "lacks": [],
-   "chase": [
-    "it offers no next step to somebody who finished (\"next\" in docs/gel.json)"
-   ]
-  },
-  "analytics.flisk.si": {
-   "repo": "flisk-sh/analytics",
-   "holds": true,
-   "why": [],
-   "held": "2027-01-01T20:25:50.295Z",
-   "ends": "2027-02-26",
-   "finished": {
-    "what": "Got the install code",
-    "event": [],
-    "click": [],
-    "page": [
-     "/site/*/install"
-    ]
-   },
-   "next": null,
-   "lacks": [],
-   "chase": [
-    "it offers no next step to somebody who finished (\"next\" in docs/gel.json)"
-   ]
-  },
-  "brain.flisk.si": {
-   "repo": "flisk-sh/brain",
-   "holds": true,
-   "why": [],
-   "held": "2027-01-01T20:25:50.295Z",
-   "ends": "2027-02-26",
-   "finished": null,
-   "next": null,
-   "lacks": [],
-   "chase": [
-    "it does not say when somebody is finished (\"finished\" in docs/gel.json)"
-   ]
-  },
-  "traces.flisk.si": {
-   "repo": "flisk-sh/traces",
-   "holds": true,
-   "why": [],
-   "held": "2027-01-01T20:25:50.295Z",
-   "ends": "2027-02-26",
-   "finished": null,
-   "next": null,
-   "lacks": [],
-   "chase": [
-    "it does not say when somebody is finished (\"finished\" in docs/gel.json)"
-   ]
-  },
-  "diagram.flisk.si": {
-   "repo": "flisk-sh/readme-diagram",
-   "holds": true,
-   "why": [],
-   "held": "2027-01-01T20:25:50.295Z",
+   "held": "2027-01-02T01:23:07.763Z",
    "ends": "2027-02-26",
    "finished": null,
    "next": null,
@@ -901,7 +919,7 @@
    "repo": "flisk-sh/studio",
    "holds": true,
    "why": [],
-   "held": "2027-01-01T20:25:50.295Z",
+   "held": "2027-01-02T01:23:07.763Z",
    "ends": "2027-02-26",
    "finished": null,
    "next": null,
@@ -910,25 +928,30 @@
     "it does not say when somebody is finished (\"finished\" in docs/gel.json)"
    ]
   },
-  "trends.flisk.si": {
-   "repo": "flisk-sh/trends",
+  "cmd.flisk.si": {
+   "repo": "flisk-sh/command-comparer",
    "holds": true,
    "why": [],
-   "held": "2027-01-01T20:25:50.295Z",
+   "held": "2027-01-02T01:23:07.763Z",
    "ends": "2027-02-26",
-   "finished": null,
+   "finished": {
+    "what": "Opened a command's docs",
+    "event": [
+     "open_docs"
+    ],
+    "click": []
+   },
    "next": null,
    "lacks": [],
    "chase": [
-    "it does not say when somebody is finished (\"finished\" in docs/gel.json)"
+    "it offers no next step to somebody who finished (\"next\" in docs/gel.json)"
    ]
   },
   "flisk.si": {
    "repo": "flisk-sh/flisk.si",
    "holds": false,
    "why": [
-    "the default branch is red",
-    "15% of the commits in 30 days had a red run"
+    "15.8% of the commits in 30 days had a red run"
    ],
    "held": "2027-01-01T13:23:00.971Z",
    "ends": "2027-02-26",
@@ -945,29 +968,15 @@
    "next": null,
    "lacks": [],
    "chase": [
-    "the default branch is red",
-    "15% of the commits in 30 days had a red run",
+    "15.8% of the commits in 30 days had a red run",
     "it offers no next step to somebody who finished (\"next\" in docs/gel.json)"
-   ]
-  },
-  "skills.flisk.si": {
-   "repo": "flisk-sh/skill-news",
-   "holds": true,
-   "why": [],
-   "held": "2027-01-01T20:25:50.295Z",
-   "ends": "2027-02-26",
-   "finished": null,
-   "next": null,
-   "lacks": [],
-   "chase": [
-    "it does not say when somebody is finished (\"finished\" in docs/gel.json)"
    ]
   },
   "roadmap.flisk.si": {
    "repo": "flisk-sh/awesome-devtools",
    "holds": true,
    "why": [],
-   "held": "2027-01-01T20:25:50.295Z",
+   "held": "2027-01-02T01:23:07.763Z",
    "ends": "2027-02-26",
    "finished": {
     "what": "Opened a tool or a skill they found",
@@ -982,24 +991,11 @@
     "it offers no next step to somebody who finished (\"next\" in docs/gel.json)"
    ]
   },
-  "practice.flisk.si": {
-   "repo": "flisk-sh/flisk-labs",
-   "holds": true,
-   "why": [],
-   "held": "2027-01-01T20:25:50.295Z",
-   "ends": "2027-02-26",
-   "finished": null,
-   "next": null,
-   "lacks": [],
-   "chase": [
-    "it does not say when somebody is finished (\"finished\" in docs/gel.json)"
-   ]
-  },
   "flisk.sh": {
    "repo": "flisk-sh/website",
    "holds": true,
    "why": [],
-   "held": "2027-01-01T20:25:50.295Z",
+   "held": "2027-01-02T01:23:07.763Z",
    "ends": "2027-02-26",
    "finished": {
     "what": "Copied a command that starts, installs or connects Flisk",
@@ -1017,11 +1013,11 @@
     "it offers no next step to somebody who finished (\"next\" in docs/gel.json)"
    ]
   },
-  "backtogreen.flisk.si": {
-   "repo": "flisk-sh/failedci2claude",
+  "skills.flisk.si": {
+   "repo": "flisk-sh/skill-news",
    "holds": true,
    "why": [],
-   "held": "2027-01-01T20:25:50.295Z",
+   "held": "2027-01-02T01:23:07.763Z",
    "ends": "2027-02-26",
    "finished": null,
    "next": null,
@@ -1030,30 +1026,56 @@
     "it does not say when somebody is finished (\"finished\" in docs/gel.json)"
    ]
   },
-  "cmd.flisk.si": {
-   "repo": "flisk-sh/command-comparer",
+  "practice.flisk.si": {
+   "repo": "flisk-sh/flisk-labs",
    "holds": true,
    "why": [],
-   "held": "2027-01-01T20:25:50.295Z",
+   "held": "2027-01-02T01:23:07.763Z",
    "ends": "2027-02-26",
-   "finished": {
-    "what": "Opened a command's docs",
-    "event": [
-     "open_docs"
-    ],
-    "click": []
-   },
+   "finished": null,
    "next": null,
    "lacks": [],
    "chase": [
-    "it offers no next step to somebody who finished (\"next\" in docs/gel.json)"
+    "it does not say when somebody is finished (\"finished\" in docs/gel.json)"
+   ]
+  },
+  "backtogreen.flisk.si": {
+   "repo": "flisk-sh/failedci2claude",
+   "holds": true,
+   "why": [],
+   "held": "2027-01-02T01:23:07.763Z",
+   "ends": "2027-02-26",
+   "finished": null,
+   "next": null,
+   "lacks": [],
+   "chase": [
+    "it does not say when somebody is finished (\"finished\" in docs/gel.json)"
+   ]
+  },
+  "badges.flisk.si": {
+   "repo": "flisk-sh/badges",
+   "holds": false,
+   "why": [
+    "the default branch is red",
+    "28.6% of the commits in 30 days had a red run"
+   ],
+   "held": null,
+   "ends": "2027-02-26",
+   "finished": null,
+   "next": null,
+   "lacks": [],
+   "chase": [
+    "the default branch is red",
+    "28.6% of the commits in 30 days had a red run",
+    "it does not say when somebody is finished (\"finished\" in docs/gel.json)"
    ]
   },
   "pages.flisk.si": {
    "repo": "flisk-sh/pages",
    "holds": false,
    "why": [
-    "26.7% of the commits in 30 days had a red run"
+    "the default branch is red",
+    "31.3% of the commits in 30 days had a red run"
    ],
    "held": "2026-12-28T11:54:30.076Z",
    "ends": "2027-02-26",
@@ -1068,7 +1090,8 @@
    "next": null,
    "lacks": [],
    "chase": [
-    "26.7% of the commits in 30 days had a red run",
+    "the default branch is red",
+    "31.3% of the commits in 30 days had a red run",
     "it offers no next step to somebody who finished (\"next\" in docs/gel.json)"
    ]
   },
@@ -1076,7 +1099,7 @@
    "repo": "flisk-sh/flisk-inference",
    "holds": true,
    "why": [],
-   "held": "2027-01-01T20:25:50.295Z",
+   "held": "2027-01-02T01:23:07.763Z",
    "ends": "2027-02-26",
    "finished": {
     "what": "Made an API key",
@@ -1111,7 +1134,7 @@
    "repo": "flisk-sh/demos",
    "holds": true,
    "why": [],
-   "held": "2027-01-01T20:25:50.295Z",
+   "held": "2027-01-02T01:23:07.763Z",
    "ends": "2027-02-26",
    "finished": {
     "what": "Opened a demo",
@@ -1125,24 +1148,6 @@
    "lacks": [],
    "chase": [
     "it offers no next step to somebody who finished (\"next\" in docs/gel.json)"
-   ]
-  },
-  "badges.flisk.si": {
-   "repo": "flisk-sh/badges",
-   "holds": false,
-   "why": [
-    "the default branch is red",
-    "20% of the commits in 30 days had a red run"
-   ],
-   "held": null,
-   "ends": "2027-02-26",
-   "finished": null,
-   "next": null,
-   "lacks": [],
-   "chase": [
-    "the default branch is red",
-    "20% of the commits in 30 days had a red run",
-    "it does not say when somebody is finished (\"finished\" in docs/gel.json)"
    ]
   }
  }
