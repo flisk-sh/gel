@@ -1,5 +1,5 @@
 {
-  "at": "2027-01-02T09:34:20.303Z",
+  "at": "2027-01-02T10:40:14.026Z",
   "guide": "Red checks and lines that start with \"Workflow\". How to repair it: docs/red-checks.md of flisk-sh/gel",
   "red": [
     {
@@ -11,19 +11,30 @@
       ]
     },
     {
-      "repo": "flisk-sh/awesome-mcp-servers",
-      "branch": "main",
-      "private": false,
-      "failing": [
-        "Live site https://mcps.flisk.si/: for its next stage, it does not say when somebody is finished (\"finished\" in docs/gel.json). Name what a visitor came for as docs/adr/0110 of flisk-sh/gel says: a button or link that is there already, or a page where the thing itself happens. Only when there is none, give the button a data-flisk-event name. A test checks that the name is on the page"
-      ]
-    },
-    {
       "repo": "flisk-sh/awesome-claude-agents",
       "branch": "main",
       "private": false,
       "failing": [
         "Live site https://agents.flisk.si/: for its next stage, it does not say when somebody is finished (\"finished\" in docs/gel.json). Name what a visitor came for as docs/adr/0110 of flisk-sh/gel says: a button or link that is there already, or a page where the thing itself happens. Only when there is none, give the button a data-flisk-event name. A test checks that the name is on the page"
+      ]
+    },
+    {
+      "repo": "flisk-sh/gel",
+      "branch": "main",
+      "private": false,
+      "failing": [
+        "Mistake seen again: unknown-address-without-page, fixed 2 times in 2 repositories (https://github.com/flisk-sh/partners/pull/85, https://github.com/flisk-sh/pin-check/pull/52). Read those fixes. Add a check that finds the code from before each of them and nothing after it, at the level report, or widen the check that should have found it. The pull request is a fix with the lines \"Mistake: unknown-address-without-page\" and \"Keeps: rule <the check>\"",
+        "Mistake seen again: dropped-connection-not-retried, fixed 2 times in 2 repositories (https://github.com/flisk-sh/badges/pull/65, https://github.com/flisk-sh/search/pull/189). Read those fixes. Add a check that finds the code from before each of them and nothing after it, at the level report, or widen the check that should have found it. The pull request is a fix with the lines \"Mistake: dropped-connection-not-retried\" and \"Keeps: rule <the check>\"",
+        "Mistake seen again: one-case-of-two, fixed 2 times in 2 repositories (https://github.com/flisk-sh/grow/pull/312, https://github.com/flisk-sh/chat/pull/1255). Read those fixes. Add a check that finds the code from before each of them and nothing after it, at the level report, or widen the check that should have found it. The pull request is a fix with the lines \"Mistake: one-case-of-two\" and \"Keeps: rule <the check>\"",
+        "Warnings to judge: package-metadata, 424 open in 57 repositories. Read the code at each of these places and decide whether you would change it because of the warning: flisk-sh/flisk-example services/appointment/appointment-api/package.json:1, flisk-sh/flisk-user-management services/compliance/user-audit-api/package.json:1, flisk-sh/flisk-erp-system services/analytics/analytics-portal-api/package.json:1, flisk-sh/search web/package.json:1, flisk-sh/flisk-cli cli/templates/langgraph/agent/package.json:1, flisk-sh/library package.json:1, flisk-sh/mail-score package.json:1, flisk-sh/flisk-restaurant-example services/guest/reservation-api/package.json:1, flisk-sh/flisk-person-crud-example services/people/person-api/package.json:1, flisk-sh/maps package.json:1. Write each into docs/gel-labels.json as {\"guard\": \"package-metadata\", \"repo\", \"file\", \"line\", \"verdict\": \"real\" or \"false\", \"why\"}. Who wrote the check does not judge it. A wrong one also becomes a good case of the check, and the check is made narrower. With 95% right of 5 or more, add the check to \"new\" in house/flisk/house.json (docs/adr/0111)"
+      ]
+    },
+    {
+      "repo": "flisk-sh/awesome-mcp-servers",
+      "branch": "main",
+      "private": false,
+      "failing": [
+        "Live site https://mcps.flisk.si/: for its next stage, it does not say when somebody is finished (\"finished\" in docs/gel.json). Name what a visitor came for as docs/adr/0110 of flisk-sh/gel says: a button or link that is there already, or a page where the thing itself happens. Only when there is none, give the button a data-flisk-event name. A test checks that the name is on the page"
       ]
     }
   ],
@@ -193,7 +204,9 @@
       "since": "2027-01-01T20:38:53.113Z",
       "failing": [
         "publish / Deploy"
-      ]
+      ],
+      "fixedAt": "2027-01-02T10:40:14.026Z",
+      "pr": "https://github.com/flisk-sh/pages/pull/452"
     },
     "flisk-sh/flisk-marketplaces": {
       "since": "2026-12-20T22:15:43.582Z",
@@ -332,7 +345,9 @@
       "since": "2027-01-02T01:31:06.903Z",
       "failing": [
         "test"
-      ]
+      ],
+      "fixedAt": "2027-01-02T10:40:14.026Z",
+      "pr": "https://github.com/flisk-sh/studio/pull/111"
     },
     "flisk-sh/readme-score": {
       "since": "2027-01-02T01:31:06.903Z",
