@@ -27,6 +27,11 @@ test("each host is on one list, once, and each one left out has a reason", () =>
   for (const host of [...REACH, ...Object.keys(LEFT_OUT)]) assert.match(host, /^([a-z0-9-]+\.)*flisk\.(si|sh)$/);
 });
 
+test("the sites the owner allowed on 2027-01-02 are not reported as missing", () => {
+  const allowed = { "credits.flisk.si": "flisk-sh/awesome-free-credits", "usage.flisk.si": "flisk-sh/usage" };
+  assert.deepEqual(compare(allowed).missing, []);
+});
+
 test("an empty list of live sites proves nothing, and closes no issue", () => {
   assert.throws(() => watchSites({ live: {}, home: "o/gel", gh: () => assert.fail("nothing is written"), lists }), /proves nothing/);
 });
