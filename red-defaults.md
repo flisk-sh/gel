@@ -1,4 +1,4 @@
-# Red default branches (2027-01-02 15:03 UTC)
+# Red default branches (2027-01-02 16:34 UTC)
 
 83 fixed, 4 still red.
 
@@ -6,6 +6,7 @@
 
 | Repository | Was failing | Red since | Fixed | Pull request |
 |---|---|---|---|---|
+| flisk-sh/skill-news | SonarCloud Code Analysis | 2027-01-02 12:34 | 2027-01-02 16:34 | https://github.com/flisk-sh/skill-news/pull/56 |
 | flisk-sh/website | Live site https://flisk.sh/: /sitemap.xml lists https://flisk.sh/console/, which says noindex | 2027-01-02 02:30 | 2027-01-02 13:45 | https://github.com/flisk-sh/website/pull/439 |
 | flisk-sh/secrets | rotate | 2027-01-01 00:42 | 2027-01-02 12:34 | https://github.com/flisk-sh/secrets/pull/180 |
 | flisk-sh/pages | publish / Deploy | 2027-01-01 20:38 | 2027-01-02 10:40 | https://github.com/flisk-sh/pages/pull/452 |
@@ -21,7 +22,6 @@
 | flisk-sh/learn | Trace group 5ab9ec07df56145c: learn /api/certificate error, 4 events, first 2026-12-26T19:22Z, last 2027-01-01T21:56Z, commit 1adc618. The error text is in flisk-sh/.github-private, branch trace-notes, trace-notes.json; do not copy it into a public place., Trace group 691558c3e36dd7b6: learn /api/exam/count error, 2 events, first 2026-12-26T20:41Z, last 2027-01-01T21:21Z, commit 1adc618. The error text is in flisk-sh/.github-private, branch trace-notes, trace-notes.json; do not copy it into a public place. | 2027-01-01 19:37 | 2027-01-02 06:35 | https://github.com/flisk-sh/learn/pull/256 |
 | flisk-sh/badges | build | 2027-01-01 18:35 | 2027-01-02 02:30 | https://github.com/flisk-sh/badges/pull/70 |
 | flisk-sh/login | Workflow "Sites" failed in its newest run, on an older commit, so the checks of the newest one can be green: job check, step Run bun scripts/check-sites.mjs, https://github.com/flisk-sh/login/actions/runs/53147511326. How to repair it: docs/red-checks.md of flisk-sh/gel | 2027-01-01 13:43 | 2027-01-02 00:27 | https://github.com/flisk-sh/login/pull/124 |
-| flisk-sh/flisk.si | updates / Deploy | 2027-01-01 14:30 | 2027-01-02 00:27 | https://github.com/flisk-sh/flisk.si/pull/299 |
 | flisk-sh/partners | deploy / Deploy, Workflow "Tell the owner" failed in its newest run, on an older commit, so the checks of the newest one can be green: job tell, step Run bun scripts/tell-owner.mjs, https://github.com/flisk-sh/partners/actions/runs/53174382327. How to repair it: docs/red-checks.md of flisk-sh/gel | 2027-01-01 13:43 | 2027-01-02 00:27 | https://github.com/flisk-sh/partners/pull/108 |
 | flisk-sh/flisk-cli | PR bot (cancelled) | 2027-01-01 19:37 | 2027-01-01 20:38 | https://github.com/flisk-sh/flisk-cli/pull/1592 |
 | flisk-sh/usage | Live site https://usage.flisk.si/: sends visitors to https://platform.flisk.si with 302, a temporary redirect: answer 301 or 308 | 2026-12-31 01:39 | 2027-01-01 19:37 | https://github.com/flisk-sh/usage/pull/6 |
@@ -96,8 +96,8 @@
 |---|---|---|
 | flisk-sh/gel | code-scanning (mixed-words) | 2027-01-01 01:44 |
 | flisk-sh/chat | Trace group 876ad34940ed1d87: chat /api/run unexpected, 2 events, first 2026-12-29T00:14Z, last 2027-01-02T12:05Z, commit 362294d. The error text is in flisk-sh/.github-private, branch trace-notes, trace-notes.json; do not copy it into a public place. | 2027-01-02 12:34 |
-| flisk-sh/skill-news | SonarCloud Code Analysis | 2027-01-02 12:34 |
 | flisk-sh/ship | SonarCloud Code Analysis (cancelled) | 2027-01-02 12:34 |
+| flisk-sh/flisk.si | publish | 2027-01-02 16:34 |
 ## Kinds of mistakes
 
 What the merged fixes of the last 90 days say about themselves ([why](https://github.com/flisk-sh/gel/blob/main/docs/adr/0106-a-mistake-seen-twice-goes-on-the-fix-list.md)).
@@ -111,10 +111,12 @@ What the merged fixes of the last 90 days say about themselves ([why](https://gi
 | copy-of-a-live-description-went-stale | 1 | flisk-sh/platform | test fresh |
 | deploy-check-behind-the-worker | 1 | flisk-sh/pages | test the deploy expects the status the front page answers |
 | fixed-cause-still-counted | 1 | flisk-sh/gel | test "a step that has not failed for a week is fixed" in tests/pr-causes.test.mjs |
+| intended-result-reported-as-error | 1 | flisk-sh/chat | test test/crm-page.test.js |
 | invisible-element-takes-space | 1 | flisk-sh/flisk.si | test scripts/bar-live-test.mjs at 320 px |
 | known-site-left-off-the-list | 1 | flisk-sh/login | test a sign-in from the sign-in page of code.flisk.si is not logged |
 | limit-sentence-changed | 1 | flisk-sh/traces | rule durable-objects-limit |
 | page-lacks-what-a-search-engine-reads | 1 | flisk-sh/cogito | test says what it is to a search engine |
 | partial-answer-treated-as-whole | 1 | flisk-sh/awesome-github-repos | test test/ci-view.test.js |
 | path-named-twice | 1 | flisk-sh/awesome-claude-skills | test services/app/web/tests/publish-form.test.ts |
+| string-where-a-list-is-read | 1 | flisk-sh/awesome-claude-agents | test test/finished.test.mjs |
 | title-without-brand | 1 | flisk-sh/awesome-github-repos | test test/home-title.test.js |
