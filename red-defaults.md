@@ -1,16 +1,16 @@
-# Red default branches (2027-01-02 11:40 UTC)
+# Red default branches (2027-01-02 12:34 UTC)
 
-84 fixed, 3 still red.
+82 fixed, 5 still red.
 
 ## Fixed
 
 | Repository | Was failing | Red since | Fixed | Pull request |
 |---|---|---|---|---|
+| flisk-sh/secrets | rotate | 2027-01-01 00:42 | 2027-01-02 12:34 | https://github.com/flisk-sh/secrets/pull/180 |
 | flisk-sh/pages | publish / Deploy | 2027-01-01 20:38 | 2027-01-02 10:40 | https://github.com/flisk-sh/pages/pull/452 |
 | flisk-sh/studio | test | 2027-01-02 01:31 | 2027-01-02 10:40 | https://github.com/flisk-sh/studio/pull/111 |
 | flisk-sh/videos | Trace group d0a5d231341d5b35: videos /api/search error, 24 events, first 2027-01-01T13:00Z, last 2027-01-01T23:17Z, commit unknown. The error text is in flisk-sh/.github-private, branch trace-notes, trace-notes.json; do not copy it into a public place. | 2027-01-02 01:31 | 2027-01-02 07:25 | https://github.com/flisk-sh/videos/pull/118 |
 | flisk-sh/readme-score | Trace group 4cabceaa0611d4b4: readme-score /page error, 78 events, first 2027-01-01T06:52Z, last 2027-01-01T23:17Z, commit unknown. The error text is in flisk-sh/.github-private, branch trace-notes, trace-notes.json; do not copy it into a public place., Trace group f4f4263002f1e38b: readme-score /api/score error, 4 events, first 2027-01-01T18:53Z, last 2027-01-01T18:53Z, commit unknown. The error text is in flisk-sh/.github-private, branch trace-notes, trace-notes.json; do not copy it into a public place. It came back after https://github.com/flisk-sh/voto/pull/66: read that one first and look for another cause. | 2027-01-02 01:31 | 2027-01-02 07:25 | https://github.com/flisk-sh/readme-score/pull/198 |
-| flisk-sh/ship | Trace group 30dda98f2edfb5b1: ship /api/previews error, 2 events, first 2027-01-01T20:35Z, last 2027-01-01T20:38Z, commit e25ce2c. The error text is in flisk-sh/.github-private, branch trace-notes, trace-notes.json; do not copy it into a public place. It came back after https://github.com/flisk-sh/voto/pull/66: read that one first and look for another cause. | 2027-01-02 01:31 | 2027-01-02 07:25 | https://github.com/flisk-sh/ship/pull/186 |
 | flisk-sh/search | Trace group 4f9f47722de84819: search /mcp error, 253 events, first 2027-01-01T06:52Z, last 2027-01-01T18:53Z, commit unknown. The error text is in flisk-sh/.github-private, branch trace-notes, trace-notes.json; do not copy it into a public place. | 2027-01-02 01:31 | 2027-01-02 07:25 | https://github.com/flisk-sh/search/pull/205 |
 | flisk-sh/citable | Trace group 846fce8c645d53c5: citable /mcp error, 74 events, first 2027-01-01T06:52Z, last 2027-01-01T23:17Z, commit unknown. The error text is in flisk-sh/.github-private, branch trace-notes, trace-notes.json; do not copy it into a public place., Trace group f3b2ee28a1f45819: citable /mcp error, 74 events, first 2027-01-01T06:52Z, last 2027-01-01T23:17Z, commit unknown. The error text is in flisk-sh/.github-private, branch trace-notes, trace-notes.json; do not copy it into a public place., Trace group f63267ddcd0552ce: citable /page error, 26 events, first 2027-01-01T06:52Z, last 2027-01-01T18:53Z, commit unknown. The error text is in flisk-sh/.github-private, branch trace-notes, trace-notes.json; do not copy it into a public place. | 2027-01-02 01:31 | 2027-01-02 07:25 | https://github.com/flisk-sh/citable/pull/197 |
 | flisk-sh/awesome-github-repos | Workflow "Git stats" failed in its newest run, on an older commit, so the checks of the newest one can be green: job facts, step Run bun scripts/ci-facts.mjs, https://github.com/flisk-sh/awesome-github-repos/actions/runs/53194604758. How to repair it: docs/red-checks.md of flisk-sh/gel | 2027-01-01 20:38 | 2027-01-02 07:25 | https://github.com/flisk-sh/awesome-github-repos/pull/236 |
@@ -31,11 +31,9 @@
 | flisk-sh/code | SonarCloud Code Analysis | 2026-12-28 14:24 | 2026-12-31 22:41 | https://github.com/flisk-sh/code/pull/778 |
 | flisk-sh/create-flisk | Spell check (cancelled), Build and validate package (cancelled), gel / GEL guards (cancelled), Renamed package names (cancelled) | 2026-12-30 22:33 | 2026-12-31 20:39 | https://github.com/flisk-sh/create-flisk/pull/80 |
 | flisk-sh/awesome-claude-skills | Live site https://tools.flisk.si/: /sitemap.xml lists addresses that are not https://tools.flisk.si/: 405 (https://skills.flisk.si/, https://skills.flisk.si/listing/alirezarezvani-a11y-audit, ...). Each site lists only its own pages | 2026-12-30 01:30 | 2026-12-31 19:39 | https://github.com/flisk-sh/awesome-claude-skills/pull/211 |
-| flisk-sh/chat | Trace group d0ab21b6658e636c: chat /api/run error, 1 events, first 2026-12-31T11:16Z, last 2026-12-31T11:16Z, commit acd2c3d. The error text is in flisk-sh/.github-private, branch trace-notes, trace-notes.json; do not copy it into a public place. | 2026-12-30 23:35 | 2026-12-31 13:43 | https://github.com/flisk-sh/chat/pull/1288 |
 | flisk-sh/flisk-inference | SonarCloud Code Analysis | 2026-12-30 23:35 | 2026-12-31 09:37 | https://github.com/flisk-sh/flisk-inference/pull/300 |
 | flisk-sh/maps | Workflow "Places" failed in its newest run, on an older commit, so the checks of the newest one can be green: job Build places, step Build the next regions, https://github.com/flisk-sh/maps/actions/runs/52706855078. How to repair it: docs/red-checks.md of flisk-sh/gel | 2026-12-30 08:43 | 2026-12-31 08:34 | https://github.com/flisk-sh/maps/pull/114 |
 | flisk-sh/sdd | smoke-install (macos-latest) (cancelled) | 2026-12-29 20:24 | 2026-12-31 07:36 | https://github.com/flisk-sh/sdd/pull/14 |
-| flisk-sh/skill-news | deploy / Deploy | 2026-12-29 21:08 | 2026-12-31 07:36 | https://github.com/flisk-sh/skill-news/pull/50 |
 | flisk-sh/business | Live site https://business.flisk.si/ side menu: sticks out of the menu: "sample" (folded, twelve projects) | 2026-12-29 22:39 | 2026-12-31 06:33 | https://github.com/flisk-sh/business/pull/46 |
 | flisk-sh/trends | Live site https://trends.flisk.si/ side menu: sticks out of the menu: "Appearance" (folded, twelve projects) | 2026-12-30 06:38 | 2026-12-31 06:33 | https://github.com/flisk-sh/trends/pull/34 |
 | flisk-sh/traces | gel / GEL guards | 2026-12-29 22:39 | 2026-12-30 19:45 | https://github.com/flisk-sh/traces/pull/119 |
@@ -95,9 +93,11 @@
 
 | Repository | Failing | Red since |
 |---|---|---|
-| flisk-sh/secrets | rotate | 2027-01-01 00:42 |
 | flisk-sh/gel | code-scanning (mixed-words) | 2027-01-01 01:44 |
 | flisk-sh/website | Live site https://flisk.sh/: /sitemap.xml lists https://flisk.sh/console/, which says noindex | 2027-01-02 02:30 |
+| flisk-sh/chat | changes | 2027-01-02 12:34 |
+| flisk-sh/skill-news | SonarCloud Code Analysis | 2027-01-02 12:34 |
+| flisk-sh/ship | SonarCloud Code Analysis (cancelled) | 2027-01-02 12:34 |
 ## Kinds of mistakes
 
 What the merged fixes of the last 90 days say about themselves ([why](https://github.com/flisk-sh/gel/blob/main/docs/adr/0106-a-mistake-seen-twice-goes-on-the-fix-list.md)).
