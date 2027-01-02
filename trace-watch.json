@@ -1,5 +1,5 @@
 {
-  "at": "2027-01-02T06:20:41.717Z",
+  "at": "2027-01-02T07:00:42.535Z",
   "repos": {
     "flisk-sh/citable": [
       "Trace group 846fce8c645d53c5: citable /mcp error, 74 events, first 2027-01-01T06:52Z, last 2027-01-01T23:17Z, commit unknown. The error text is in flisk-sh/.github-private, branch trace-notes, trace-notes.json; do not copy it into a public place.",
@@ -14,9 +14,6 @@
     ],
     "flisk-sh/pin-check": [
       "Trace group 6968c1f640b5ba7c: pin-check /mcp error, 2 events, first 2027-01-01T18:53Z, last 2027-01-01T18:53Z, commit unknown. The error text is in flisk-sh/.github-private, branch trace-notes, trace-notes.json; do not copy it into a public place. It came back after https://github.com/flisk-sh/voto/pull/66: read that one first and look for another cause."
-    ],
-    "flisk-sh/ranker": [
-      "Trace group 08c2d8d7dc807117: ranker /page error, 161 events, first 2026-12-26T12:48Z, last 2027-01-01T14:32Z, commit unknown. The error text is in flisk-sh/.github-private, branch trace-notes, trace-notes.json; do not copy it into a public place. Looks like a known mistake: cpu-used-up, see docs/trace-groups.md of flisk-sh/gel. It came back after https://github.com/flisk-sh/awesome-github-repos/pull/215: read that one first and look for another cause."
     ],
     "flisk-sh/readme-score": [
       "Trace group 4cabceaa0611d4b4: readme-score /page error, 78 events, first 2027-01-01T06:52Z, last 2027-01-01T23:17Z, commit unknown. The error text is in flisk-sh/.github-private, branch trace-notes, trace-notes.json; do not copy it into a public place.",
@@ -53,14 +50,6 @@
       "status": "done",
       "doneAt": "2027-01-01T13:05:03.779Z",
       "how": "fixed"
-    },
-    "08c2d8d7dc807117": {
-      "repo": "flisk-sh/ranker",
-      "since": "2026-12-26T16:28:59.028Z",
-      "listedAt": "2027-01-01T18:58:03.472Z",
-      "last": "2027-01-01T14:32:12.169Z",
-      "status": "open",
-      "again": "https://github.com/flisk-sh/awesome-github-repos/pull/215"
     },
     "4cabceaa0611d4b4": {
       "repo": "flisk-sh/readme-score",
@@ -214,6 +203,16 @@
       "listedAt": "2027-01-02T00:51:48.006Z",
       "last": "2027-01-01T22:24:05.236Z",
       "status": "open"
+    },
+    "08c2d8d7dc807117": {
+      "repo": "flisk-sh/ranker",
+      "since": "2026-12-26T16:28:59.028Z",
+      "listedAt": "2027-01-01T18:58:03.472Z",
+      "last": "2027-01-01T14:32:12.169Z",
+      "status": "done",
+      "again": "https://github.com/flisk-sh/awesome-github-repos/pull/215",
+      "doneAt": "2027-01-02T07:00:42.535Z",
+      "how": "stopped after a merge"
     },
     "d0ab21b6658e636c": {
       "repo": "flisk-sh/chat",
@@ -1159,10 +1158,10 @@
     "reverted": 0,
     "checking": 11,
     "fixing": 0,
-    "waiting": 13,
-    "came_back": 5,
+    "waiting": 12,
+    "came_back": 4,
     "looked": 14,
     "needs_owner": 1,
-    "stopped": 69
+    "stopped": 70
   }
 }
