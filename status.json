@@ -1,5 +1,5 @@
 {
-  "at": "2027-01-02T08:30:08.473Z",
+  "at": "2027-01-02T08:37:15.891Z",
   "days": 7,
   "batch": {
     "prs": 1069,
@@ -999,9 +999,9 @@
       "file": "ci-trim.yml",
       "kind": "change",
       "does": "fallback of the batch: CI cuts",
-      "last": "2027-01-01T16:04:25Z",
-      "lastGood": "2027-01-01T16:04:25Z",
-      "url": "https://github.com/flisk-sh/gel/actions/runs/53163088675",
+      "last": "2027-01-02T08:28:37Z",
+      "lastGood": "2027-01-02T08:28:37Z",
+      "url": "https://github.com/flisk-sh/gel/actions/runs/53272325329",
       "state": "works"
     },
     {
@@ -1125,9 +1125,9 @@
       "file": "merge-green.yml",
       "kind": "on-pr",
       "does": "merges agent, Dependabot and org pull requests that are green",
-      "last": "2027-01-02T08:13:10Z",
-      "lastGood": "2027-01-02T08:13:10Z",
-      "url": "https://github.com/flisk-sh/gel/actions/runs/53270726585",
+      "last": "2027-01-02T08:28:25Z",
+      "lastGood": "2027-01-02T08:28:25Z",
+      "url": "https://github.com/flisk-sh/gel/actions/runs/53272305386",
       "state": "works"
     },
     {
@@ -1161,9 +1161,9 @@
       "file": "fix-report.yml",
       "kind": "watch",
       "does": "writes this page and the fixers' numbers",
-      "last": "2027-01-02T02:36:39Z",
-      "lastGood": "2027-01-02T02:36:39Z",
-      "url": "https://github.com/flisk-sh/gel/actions/runs/53236767618",
+      "last": "2027-01-02T08:28:44Z",
+      "lastGood": "2027-01-02T08:28:44Z",
+      "url": "https://github.com/flisk-sh/gel/actions/runs/53272335849",
       "state": "works"
     },
     {
@@ -1279,9 +1279,9 @@
       "file": "red-defaults.yml",
       "kind": "watch",
       "does": "lists repositories whose main is red",
-      "last": "2027-01-02T07:15:43Z",
-      "lastGood": "2027-01-02T07:15:43Z",
-      "url": "https://github.com/flisk-sh/gel/actions/runs/53264998451",
+      "last": "2027-01-02T08:28:58Z",
+      "lastGood": "2027-01-02T08:28:58Z",
+      "url": "https://github.com/flisk-sh/gel/actions/runs/53272357341",
       "state": "works"
     },
     {
