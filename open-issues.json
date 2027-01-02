@@ -1,5 +1,5 @@
 {
-  "at": "2027-01-02T15:55:27.030Z",
+  "at": "2027-01-02T16:24:19.710Z",
   "repos": [
     {
       "repo": "flisk-sh/chat",
@@ -683,7 +683,7 @@
     {
       "repo": "flisk-sh/flisk-cli",
       "branch": "main",
-      "open": 65,
+      "open": 61,
       "taken": 0,
       "hunts": [],
       "queue": [
@@ -819,28 +819,6 @@
             "tech: typescript",
             "tech: tilt",
             "dogfood",
-            "root-cause-known",
-            "needs-test",
-            "tdd",
-            "difficulty: medium",
-            "quality: reliability",
-            "priority: P2"
-          ],
-          "priority": 2,
-          "author": "odykyi",
-          "created": "2026-12-12"
-        },
-        {
-          "number": 887,
-          "title": "perf: every MCP tool call spawns a full nested `flisk` process (~100 ms floor, 3-5x on Windows) while config_explain runs in-process in 1 ms",
-          "labels": [
-            "bug",
-            "good first issue",
-            "performance",
-            "area: cli",
-            "tech: typescript",
-            "dogfood",
-            "has-repro",
             "root-cause-known",
             "needs-test",
             "tdd",
@@ -1085,6 +1063,28 @@
           "priority": 3,
           "author": "odykyi",
           "created": "2026-12-09"
+        },
+        {
+          "number": 866,
+          "title": "perf: getContainerRuntimeStatus runs docker ps, colima status and podman ps in sequence through the shell, each with a 10 s sync timeout",
+          "labels": [
+            "bug",
+            "good first issue",
+            "performance",
+            "area: cli",
+            "tech: typescript",
+            "tech: docker",
+            "dogfood",
+            "root-cause-known",
+            "needs-test",
+            "tdd",
+            "difficulty: easy",
+            "quality: reliability",
+            "priority: P3"
+          ],
+          "priority": 3,
+          "author": "odykyi",
+          "created": "2026-12-12"
         }
       ]
     },
