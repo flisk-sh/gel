@@ -1,13 +1,29 @@
 {
-  "at": "2027-01-02T11:40:54.848Z",
+  "at": "2027-01-02T12:34:14.440Z",
   "guide": "Red checks and lines that start with \"Workflow\". How to repair it: docs/red-checks.md of flisk-sh/gel",
   "red": [
     {
-      "repo": "flisk-sh/secrets",
+      "repo": "flisk-sh/website",
+      "branch": "master",
+      "private": false,
+      "failing": [
+        "Live site https://flisk.sh/: /sitemap.xml lists https://flisk.sh/console/, which says noindex"
+      ]
+    },
+    {
+      "repo": "flisk-sh/chat",
       "branch": "main",
       "private": false,
       "failing": [
-        "rotate"
+        "changes"
+      ]
+    },
+    {
+      "repo": "flisk-sh/ship",
+      "branch": "main",
+      "private": false,
+      "failing": [
+        "SonarCloud Code Analysis (cancelled)"
       ]
     },
     {
@@ -17,7 +33,9 @@
       "failing": [
         "Live site https://agents.flisk.si/: for its next stage, it does not say when somebody is finished (\"finished\" in docs/gel.json). Name what a visitor came for as docs/adr/0110 of flisk-sh/gel says: a button or link that is there already, or a page where the thing itself happens. Only when there is none, give the button a data-flisk-event name. A test checks that the name is on the page"
       ]
-    },
+    }
+  ],
+  "waiting": [
     {
       "repo": "flisk-sh/gel",
       "branch": "main",
@@ -38,7 +56,6 @@
       ]
     }
   ],
-  "waiting": [],
   "blocked": [],
   "sonar": [],
   "kinds": [
@@ -315,15 +332,15 @@
       "since": "2027-01-01T00:42:56.981Z",
       "failing": [
         "rotate"
-      ]
+      ],
+      "fixedAt": "2027-01-02T12:34:14.440Z",
+      "pr": "https://github.com/flisk-sh/secrets/pull/180"
     },
     "flisk-sh/chat": {
-      "since": "2026-12-30T23:35:35.494Z",
+      "since": "2027-01-02T12:34:14.440Z",
       "failing": [
-        "Trace group d0ab21b6658e636c: chat /api/run error, 1 events, first 2026-12-31T11:16Z, last 2026-12-31T11:16Z, commit acd2c3d. The error text is in flisk-sh/.github-private, branch trace-notes, trace-notes.json; do not copy it into a public place."
-      ],
-      "fixedAt": "2026-12-31T13:43:20.679Z",
-      "pr": "https://github.com/flisk-sh/chat/pull/1288"
+        "changes"
+      ]
     },
     "flisk-sh/md2html": {
       "since": "2026-12-21T01:08:46.531Z",
@@ -558,12 +575,10 @@
       "pr": "https://github.com/flisk-sh/create-microservices/pull/49"
     },
     "flisk-sh/skill-news": {
-      "since": "2026-12-29T21:08:40.470Z",
+      "since": "2027-01-02T12:34:14.440Z",
       "failing": [
-        "deploy / Deploy"
-      ],
-      "fixedAt": "2026-12-31T07:36:39.469Z",
-      "pr": "https://github.com/flisk-sh/skill-news/pull/50"
+        "SonarCloud Code Analysis"
+      ]
     },
     "flisk-sh/flisk.si": {
       "since": "2027-01-01T14:30:45.394Z",
@@ -590,12 +605,10 @@
       "pr": "https://github.com/flisk-sh/translate/pull/70"
     },
     "flisk-sh/ship": {
-      "since": "2027-01-02T01:31:06.903Z",
+      "since": "2027-01-02T12:34:14.440Z",
       "failing": [
-        "Trace group 30dda98f2edfb5b1: ship /api/previews error, 2 events, first 2027-01-01T20:35Z, last 2027-01-01T20:38Z, commit e25ce2c. The error text is in flisk-sh/.github-private, branch trace-notes, trace-notes.json; do not copy it into a public place. It came back after https://github.com/flisk-sh/voto/pull/66: read that one first and look for another cause."
-      ],
-      "fixedAt": "2027-01-02T07:25:09.020Z",
-      "pr": "https://github.com/flisk-sh/ship/pull/186"
+        "SonarCloud Code Analysis (cancelled)"
+      ]
     },
     "flisk-sh/flisk-template-analog": {
       "since": "2026-12-29T14:02:42.944Z",
