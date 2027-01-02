@@ -1,6 +1,6 @@
-# Open issues (2027-01-02 13:01 UTC)
+# Open issues (2027-01-02 15:55 UTC)
 
-498 open issues in 99 repositories; 219 are in the queues below (at most 20 each).
+495 open issues in 99 repositories; 216 are in the queues below (at most 20 each).
 
 | Repository | Open | In queue | Taken by an open PR | Hunts to close |
 |---|---|---|---|---|
@@ -14,11 +14,11 @@
 | flisk-sh/flisk-sh.github.io | 11 | 10 | 0 | 0 |
 | flisk-sh/host | 10 | 8 | 0 | 0 |
 | flisk-sh/grow | 9 | 4 | 0 | 0 |
-| flisk-sh/gel | 9 | 8 | 0 | 0 |
 | flisk-sh/website | 8 | 7 | 0 | 0 |
 | flisk-sh/releases | 6 | 5 | 0 | 0 |
 | flisk-sh/flisk-inference | 6 | 3 | 0 | 0 |
 | flisk-sh/fleet | 6 | 5 | 0 | 0 |
+| flisk-sh/gel | 6 | 5 | 0 | 0 |
 | flisk-sh/flisk-skills | 5 | 4 | 0 | 0 |
 | flisk-sh/flisk-erp-system | 4 | 3 | 0 | 0 |
 | flisk-sh/flisk-person-crud-example | 4 | 3 | 0 | 0 |
