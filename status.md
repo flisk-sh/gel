@@ -1,6 +1,6 @@
 # What GEL is doing
 
-Written 2027-01-02 08:30 UTC from GitHub, by `scripts/status.mjs`. Pull requests are the open ones, and those opened in the last 7 days.
+Written 2027-01-02 08:37 UTC from GitHub, by `scripts/status.mjs`. Pull requests are the open ones, and those opened in the last 7 days.
 
 **37 things need a fix, 0 wait for you, 0 stopped with 0 findings left, 80 fine.** Problems are at the top of each table.
 
@@ -93,7 +93,7 @@ Each has a pull request of its own, so one that fails holds back nothing else an
 | `batch` | [✅ works](https://github.com/flisk-sh/gel/actions/runs/53262940392) | 01-02 06:55 | 01-02 06:55 | puts every pending org change of a repository in one pull request |
 | `bench-move` | [✅ works](https://github.com/flisk-sh/gel/actions/runs/53266188545) | 01-02 07:27 | 01-02 07:27 | moves a root bench/ folder to docs/bench/ |
 | `bench-refresh` | [✅ works](https://github.com/flisk-sh/gel/actions/runs/52984950754) | 12-31 14:49 | 12-31 14:49 | fallback of the batch: fresh MCP measurements |
-| `ci-trim` | [✅ works](https://github.com/flisk-sh/gel/actions/runs/53163088675) | 01-01 16:04 | 01-01 16:04 | fallback of the batch: CI cuts |
+| `ci-trim` | [✅ works](https://github.com/flisk-sh/gel/actions/runs/53272325329) | 01-02 08:28 | 01-02 08:28 | fallback of the batch: CI cuts |
 | `code-alerts` | [✅ works](https://github.com/flisk-sh/gel/actions/runs/53261619848) | 01-02 06:42 | 01-02 06:42 | CodeQL alerts no fixer covers, with GitHub's autofix |
 | `codeowners` | [✅ works](https://github.com/flisk-sh/gel/actions/runs/53264650682) | 01-02 07:12 | 01-02 07:12 | fallback of the batch: code owners |
 | `dependabot-alerts` | [✅ works](https://github.com/flisk-sh/gel/actions/runs/53250833005) | 01-02 04:54 | 01-02 04:54 | fallback of the batch: Dependabot alerts |
@@ -112,7 +112,7 @@ Each has a pull request of its own, so one that fails holds back nothing else an
 |---|---|---|---|---|
 | `board-agent` | [✅ works](https://github.com/flisk-sh/gel/actions/runs/46327804715) | 11-30 00:15 | 11-30 00:15 | an agent works on an issue when someone presses assign |
 | `directory-sync` | [✅ works](https://github.com/flisk-sh/gel/actions/runs/52305088038) | 12-28 13:29 | 12-28 13:29 | turns the Claude directory's findings into issues and fixes |
-| `merge-green` | [✅ works](https://github.com/flisk-sh/gel/actions/runs/53270726585) | 01-02 08:13 | 01-02 08:13 | merges agent, Dependabot and org pull requests that are green |
+| `merge-green` | [✅ works](https://github.com/flisk-sh/gel/actions/runs/53272305386) | 01-02 08:28 | 01-02 08:28 | merges agent, Dependabot and org pull requests that are green |
 | `pr-conflicts` | [✅ works](https://github.com/flisk-sh/gel/actions/runs/53271288447) | 01-02 08:18 | 01-02 08:18 | resolves conflicts on our own branches |
 | `contributor-merged` | [⚪ nothing to do](https://github.com/flisk-sh/gel/actions/runs/53225511193) | 01-02 00:51 | - | thanks a contributor after a merge |
 
@@ -122,7 +122,7 @@ Each has a pull request of its own, so one that fails holds back nothing else an
 |---|---|---|---|---|
 | `ledger` | [🔴 failing](https://github.com/flisk-sh/gel/actions/runs/52301968444) 4 times in a row | 12-28 13:10 | 12-28 12:56 | nothing: the ledger is switched off (ADR 0121) |
 | `day-watch` | [✅ works](https://github.com/flisk-sh/gel/actions/runs/53244682180) | 01-02 03:53 | 01-02 03:53 | runs every repository's tests as if it were a later day |
-| `fix-report` | [✅ works](https://github.com/flisk-sh/gel/actions/runs/53236767618) | 01-02 02:36 | 01-02 02:36 | writes this page and the fixers' numbers |
+| `fix-report` | [✅ works](https://github.com/flisk-sh/gel/actions/runs/53272335849) | 01-02 08:28 | 01-02 08:28 | writes this page and the fixers' numbers |
 | `heartbeat` | [✅ works](https://github.com/flisk-sh/gel/actions/runs/53270734145) | 01-02 08:13 | 01-02 08:13 | starts the merge job when GitHub's schedule is late |
 | `keep-report` | [✅ works](https://github.com/flisk-sh/gel/actions/runs/53141000449) | 01-01 12:51 | 01-01 12:51 | each month, which checks may go |
 | `menu-watch` | [✅ works](https://github.com/flisk-sh/gel/actions/runs/53253978402) | 01-02 05:25 | 01-02 05:25 | opens the side menu of every site in a browser, signed in and out |
@@ -134,7 +134,7 @@ Each has a pull request of its own, so one that fails holds back nothing else an
 | `pr-causes` | [✅ works](https://github.com/flisk-sh/gel/actions/runs/52342454726) | 12-28 16:59 | 12-28 16:59 | why pull requests got stuck, each week |
 | `quota-gate` | [✅ works](https://github.com/flisk-sh/gel/actions/runs/53272310427) | 01-02 08:28 | 01-02 08:28 | bot check on a site whose traffic jumps |
 | `quota-watch` | [✅ works](https://github.com/flisk-sh/gel/actions/runs/53267734460) | 01-02 07:43 | 01-02 07:43 | alarm before the Workers request limit |
-| `red-defaults` | [✅ works](https://github.com/flisk-sh/gel/actions/runs/53264998451) | 01-02 07:15 | 01-02 07:15 | lists repositories whose main is red |
+| `red-defaults` | [✅ works](https://github.com/flisk-sh/gel/actions/runs/53272357341) | 01-02 08:28 | 01-02 08:28 | lists repositories whose main is red |
 | `ruleset-watch` | [✅ works](https://github.com/flisk-sh/gel/actions/runs/53269230054) | 01-02 07:58 | 01-02 07:58 | checks that main still requires its checks |
 | `schedule-watchdog` | [✅ works](https://github.com/flisk-sh/gel/actions/runs/53272307971) | 01-02 08:28 | 01-02 08:28 | starts scheduled jobs GitHub skipped, and watches the merge job |
 | `site-watch` | [✅ works](https://github.com/flisk-sh/gel/actions/runs/53263304071) | 01-02 06:59 | 01-02 06:59 | opens every live site in a browser and checks its sitemap |
