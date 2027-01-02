@@ -1,6 +1,10 @@
 {
-  "at": "2027-01-02T07:06:01.942Z",
-  "repos": {},
+  "at": "2027-01-02T12:59:42.303Z",
+  "repos": {
+    "flisk-sh/chat": [
+      "Trace group 876ad34940ed1d87: chat /api/run unexpected, 2 events, first 2026-12-29T00:14Z, last 2027-01-02T12:05Z, commit 362294d. The error text is in flisk-sh/.github-private, branch trace-notes, trace-notes.json; do not copy it into a public place."
+    ]
+  },
   "groups": {
     "4f9f47722de84819": {
       "repo": "flisk-sh/search",
@@ -186,6 +190,13 @@
       "status": "done",
       "doneAt": "2027-01-01T14:00:48.464Z",
       "how": "fixed"
+    },
+    "876ad34940ed1d87": {
+      "repo": "flisk-sh/chat",
+      "since": "2026-12-29T00:55:36.282Z",
+      "listedAt": "2027-01-02T12:59:42.303Z",
+      "last": "2027-01-02T12:05:56.136Z",
+      "status": "open"
     },
     "bb055155dfe22163": {
       "repo": "flisk-sh/studio",
@@ -386,15 +397,6 @@
       "verdict": "unclear",
       "lookedAt": "2026-12-31T09:26:31Z",
       "before": 2
-    },
-    "876ad34940ed1d87": {
-      "repo": "flisk-sh/chat",
-      "since": "2026-12-29T00:55:36.282Z",
-      "listedAt": "2026-12-29T00:55:36.282Z",
-      "last": "2026-12-29T00:14:49.462Z",
-      "status": "done",
-      "doneAt": "2026-12-29T16:45:53.686Z",
-      "how": "stopped after a merge"
     },
     "165f1c3eef676242": {
       "repo": "flisk-sh/chat",
@@ -1140,10 +1142,10 @@
     "reverted": 0,
     "checking": 11,
     "fixing": 0,
-    "waiting": 0,
+    "waiting": 1,
     "came_back": 0,
     "looked": 26,
     "needs_owner": 1,
-    "stopped": 70
+    "stopped": 69
   }
 }
