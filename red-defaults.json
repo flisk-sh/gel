@@ -1,5 +1,5 @@
 {
-  "at": "2027-01-02T16:34:05.547Z",
+  "at": "2027-01-02T17:34:52.607Z",
   "guide": "Red checks and lines that start with \"Workflow\". How to repair it: docs/red-checks.md of flisk-sh/gel",
   "red": [
     {
@@ -7,15 +7,17 @@
       "branch": "main",
       "private": false,
       "failing": [
-        "publish"
+        "Workflow \"Press\" failed in its newest run, on an older commit, so the checks of the newest one can be green: job publish, step Publish, https://github.com/flisk-sh/flisk.si/actions/runs/53317307007. How to repair it: docs/red-checks.md of flisk-sh/gel"
       ]
     },
     {
-      "repo": "flisk-sh/ship",
+      "repo": "flisk-sh/flisk-cli",
       "branch": "main",
       "private": false,
       "failing": [
-        "SonarCloud Code Analysis (cancelled)"
+        "Workflow \"npm_and_yarn in /scripts/ajv-cli for glob\" failed in its newest run, on an older commit, so the checks of the newest one can be green: job Dependabot, step Run Dependabot, https://github.com/flisk-sh/flisk-cli/actions/runs/52883127758. How to repair it: docs/red-checks.md of flisk-sh/gel",
+        "Workflow \"npm_and_yarn in /cli for minimatch\" failed in its newest run, on an older commit, so the checks of the newest one can be green: job Dependabot, step Run Dependabot, https://github.com/flisk-sh/flisk-cli/actions/runs/52650784572. How to repair it: docs/red-checks.md of flisk-sh/gel",
+        "Workflow \"npm_and_yarn in /examples/byo/nitro for node-forge\" failed in its newest run, on an older commit, so the checks of the newest one can be green: job Dependabot, step Run Dependabot, https://github.com/flisk-sh/flisk-cli/actions/runs/52366631630. How to repair it: docs/red-checks.md of flisk-sh/gel"
       ]
     },
     {
@@ -408,12 +410,12 @@
       "pr": "https://github.com/flisk-sh/traces/pull/119"
     },
     "flisk-sh/flisk-cli": {
-      "since": "2027-01-01T19:37:44.445Z",
+      "since": "2027-01-02T17:34:52.607Z",
       "failing": [
-        "PR bot (cancelled)"
-      ],
-      "fixedAt": "2027-01-01T20:38:53.113Z",
-      "pr": "https://github.com/flisk-sh/flisk-cli/pull/1592"
+        "Workflow \"npm_and_yarn in /scripts/ajv-cli for glob\" failed in its newest run, on an older commit, so the checks of the newest one can be green: job Dependabot, step Run Dependabot, https://github.com/flisk-sh/flisk-cli/actions/runs/52883127758. How to repair it: docs/red-checks.md of flisk-sh/gel",
+        "Workflow \"npm_and_yarn in /cli for minimatch\" failed in its newest run, on an older commit, so the checks of the newest one can be green: job Dependabot, step Run Dependabot, https://github.com/flisk-sh/flisk-cli/actions/runs/52650784572. How to repair it: docs/red-checks.md of flisk-sh/gel",
+        "Workflow \"npm_and_yarn in /examples/byo/nitro for node-forge\" failed in its newest run, on an older commit, so the checks of the newest one can be green: job Dependabot, step Run Dependabot, https://github.com/flisk-sh/flisk-cli/actions/runs/52366631630. How to repair it: docs/red-checks.md of flisk-sh/gel"
+      ]
     },
     "flisk-sh/releases": {
       "since": "2026-12-25T00:17:00.304Z",
@@ -611,7 +613,7 @@
     "flisk-sh/flisk.si": {
       "since": "2027-01-02T16:34:05.547Z",
       "failing": [
-        "publish"
+        "Workflow \"Press\" failed in its newest run, on an older commit, so the checks of the newest one can be green: job publish, step Publish, https://github.com/flisk-sh/flisk.si/actions/runs/53317307007. How to repair it: docs/red-checks.md of flisk-sh/gel"
       ]
     },
     "flisk-sh/flisk-inference": {
@@ -634,7 +636,9 @@
       "since": "2027-01-02T12:34:14.440Z",
       "failing": [
         "SonarCloud Code Analysis (cancelled)"
-      ]
+      ],
+      "fixedAt": "2027-01-02T17:34:52.607Z",
+      "pr": "https://github.com/flisk-sh/ship/pull/186"
     },
     "flisk-sh/flisk-template-analog": {
       "since": "2026-12-29T14:02:42.944Z",
