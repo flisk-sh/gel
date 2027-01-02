@@ -1,10 +1,10 @@
 {
-  "at": "2027-01-02T10:02:44.663Z",
+  "at": "2027-01-02T13:01:04.435Z",
   "repos": [
     {
       "repo": "flisk-sh/chat",
       "branch": "main",
-      "open": 84,
+      "open": 83,
       "taken": 0,
       "hunts": [],
       "queue": [
@@ -401,7 +401,7 @@
     {
       "repo": "flisk-sh/code",
       "branch": "main",
-      "open": 70,
+      "open": 69,
       "taken": 0,
       "hunts": [],
       "queue": [
@@ -683,7 +683,7 @@
     {
       "repo": "flisk-sh/flisk-cli",
       "branch": "main",
-      "open": 66,
+      "open": 65,
       "taken": 0,
       "hunts": [],
       "queue": [
@@ -1347,271 +1347,6 @@
       ]
     },
     {
-      "repo": "flisk-sh/platform",
-      "branch": "main",
-      "open": 27,
-      "taken": 0,
-      "hunts": [],
-      "queue": [
-        {
-          "number": 80,
-          "title": "Explain a failed deploy: a TypeScript error",
-          "labels": [
-            "enhancement",
-            "good first issue",
-            "help wanted"
-          ],
-          "priority": 5,
-          "author": "odykyi",
-          "created": "2026-12-26"
-        },
-        {
-          "number": 81,
-          "title": "Explain a failed deploy: a package that is not on npm (E404)",
-          "labels": [
-            "enhancement",
-            "good first issue",
-            "help wanted"
-          ],
-          "priority": 5,
-          "author": "odykyi",
-          "created": "2026-12-26"
-        },
-        {
-          "number": 83,
-          "title": "SDK: add check.pins, check.versions and check.mail",
-          "labels": [
-            "enhancement",
-            "good first issue",
-            "help wanted"
-          ],
-          "priority": 5,
-          "author": "odykyi",
-          "created": "2026-12-26"
-        },
-        {
-          "number": 84,
-          "title": "Site check: a page title shows &mdash; or &eacute; instead of the character",
-          "labels": [
-            "bug",
-            "good first issue",
-            "help wanted"
-          ],
-          "priority": 5,
-          "author": "odykyi",
-          "created": "2026-12-26"
-        },
-        {
-          "number": 150,
-          "title": "Explain a failed deploy: no space left on the disk",
-          "labels": [
-            "enhancement",
-            "good first issue",
-            "help wanted",
-            "javascript"
-          ],
-          "priority": 5,
-          "author": "kburym",
-          "created": "2026-12-31"
-        },
-        {
-          "number": 151,
-          "title": "Explain a failed deploy: the port is already in use",
-          "labels": [
-            "enhancement",
-            "good first issue",
-            "help wanted",
-            "javascript"
-          ],
-          "priority": 5,
-          "author": "kburym",
-          "created": "2026-12-31"
-        },
-        {
-          "number": 158,
-          "title": "Tests: no test for a deploy with no reason",
-          "labels": [
-            "enhancement",
-            "good first issue",
-            "help wanted",
-            "javascript"
-          ],
-          "priority": 5,
-          "author": "kburym",
-          "created": "2026-12-31"
-        },
-        {
-          "number": 170,
-          "title": "Explain a failed deploy: OpenSSL error on Node 17 and newer",
-          "labels": [
-            "enhancement",
-            "good first issue",
-            "help wanted",
-            "javascript"
-          ],
-          "priority": 5,
-          "author": "kburym",
-          "created": "2026-12-31"
-        },
-        {
-          "number": 171,
-          "title": "Explain a failed deploy: the package has no build script",
-          "labels": [
-            "enhancement",
-            "good first issue",
-            "help wanted",
-            "javascript"
-          ],
-          "priority": 5,
-          "author": "kburym",
-          "created": "2026-12-31"
-        },
-        {
-          "number": 172,
-          "title": "Explain a failed deploy: package.json is not valid JSON",
-          "labels": [
-            "enhancement",
-            "good first issue",
-            "help wanted",
-            "javascript"
-          ],
-          "priority": 5,
-          "author": "kburym",
-          "created": "2026-12-31"
-        },
-        {
-          "number": 173,
-          "title": "Explain a failed deploy: a download from npm timed out",
-          "labels": [
-            "enhancement",
-            "good first issue",
-            "help wanted",
-            "javascript"
-          ],
-          "priority": 5,
-          "author": "kburym",
-          "created": "2026-12-31"
-        },
-        {
-          "number": 174,
-          "title": "Explain a failed deploy: the connection to npm was reset",
-          "labels": [
-            "enhancement",
-            "good first issue",
-            "help wanted",
-            "javascript"
-          ],
-          "priority": 5,
-          "author": "kburym",
-          "created": "2026-12-31"
-        },
-        {
-          "number": 175,
-          "title": "Explain a failed deploy: the name of the registry cannot be looked up for a moment",
-          "labels": [
-            "enhancement",
-            "good first issue",
-            "help wanted",
-            "javascript"
-          ],
-          "priority": 5,
-          "author": "kburym",
-          "created": "2026-12-31"
-        },
-        {
-          "number": 176,
-          "title": "Explain a failed deploy: a folder was imported as a module",
-          "labels": [
-            "enhancement",
-            "good first issue",
-            "help wanted",
-            "javascript"
-          ],
-          "priority": 5,
-          "author": "kburym",
-          "created": "2026-12-31"
-        },
-        {
-          "number": 177,
-          "title": "Explain a failed deploy: a package does not export that path",
-          "labels": [
-            "enhancement",
-            "good first issue",
-            "help wanted",
-            "javascript"
-          ],
-          "priority": 5,
-          "author": "kburym",
-          "created": "2026-12-31"
-        },
-        {
-          "number": 178,
-          "title": "Explain a failed deploy: the operation is not permitted",
-          "labels": [
-            "enhancement",
-            "good first issue",
-            "help wanted",
-            "javascript"
-          ],
-          "priority": 5,
-          "author": "kburym",
-          "created": "2026-12-31"
-        },
-        {
-          "number": 179,
-          "title": "Explain a failed deploy: the build cannot find the entry page",
-          "labels": [
-            "enhancement",
-            "good first issue",
-            "help wanted",
-            "javascript"
-          ],
-          "priority": 5,
-          "author": "kburym",
-          "created": "2026-12-31"
-        },
-        {
-          "number": 180,
-          "title": "Explain a failed deploy: a file the build reads is missing",
-          "labels": [
-            "enhancement",
-            "good first issue",
-            "help wanted",
-            "javascript"
-          ],
-          "priority": 5,
-          "author": "kburym",
-          "created": "2026-12-31"
-        },
-        {
-          "number": 181,
-          "title": "Explain a failed deploy: a build step stopped with an error",
-          "labels": [
-            "enhancement",
-            "good first issue",
-            "help wanted",
-            "javascript"
-          ],
-          "priority": 5,
-          "author": "kburym",
-          "created": "2026-12-31"
-        },
-        {
-          "number": 182,
-          "title": "Explain a failed deploy: a package is forbidden at the registry",
-          "labels": [
-            "enhancement",
-            "good first issue",
-            "help wanted",
-            "javascript"
-          ],
-          "priority": 5,
-          "author": "kburym",
-          "created": "2026-12-31"
-        }
-      ]
-    },
-    {
       "repo": "flisk-sh/founder",
       "branch": "main",
       "open": 25,
@@ -1777,6 +1512,258 @@
           "priority": 5,
           "author": "odykyi",
           "created": "2026-12-06"
+        }
+      ]
+    },
+    {
+      "repo": "flisk-sh/platform",
+      "branch": "main",
+      "open": 19,
+      "taken": 0,
+      "hunts": [],
+      "queue": [
+        {
+          "number": 80,
+          "title": "Explain a failed deploy: a TypeScript error",
+          "labels": [
+            "enhancement",
+            "good first issue",
+            "help wanted"
+          ],
+          "priority": 5,
+          "author": "odykyi",
+          "created": "2026-12-26"
+        },
+        {
+          "number": 81,
+          "title": "Explain a failed deploy: a package that is not on npm (E404)",
+          "labels": [
+            "enhancement",
+            "good first issue",
+            "help wanted"
+          ],
+          "priority": 5,
+          "author": "odykyi",
+          "created": "2026-12-26"
+        },
+        {
+          "number": 83,
+          "title": "SDK: add check.pins, check.versions and check.mail",
+          "labels": [
+            "enhancement",
+            "good first issue",
+            "help wanted"
+          ],
+          "priority": 5,
+          "author": "odykyi",
+          "created": "2026-12-26"
+        },
+        {
+          "number": 84,
+          "title": "Site check: a page title shows &mdash; or &eacute; instead of the character",
+          "labels": [
+            "bug",
+            "good first issue",
+            "help wanted"
+          ],
+          "priority": 5,
+          "author": "odykyi",
+          "created": "2026-12-26"
+        },
+        {
+          "number": 150,
+          "title": "Explain a failed deploy: no space left on the disk",
+          "labels": [
+            "enhancement",
+            "good first issue",
+            "help wanted",
+            "javascript"
+          ],
+          "priority": 5,
+          "author": "kburym",
+          "created": "2026-12-31"
+        },
+        {
+          "number": 158,
+          "title": "Tests: no test for a deploy with no reason",
+          "labels": [
+            "enhancement",
+            "good first issue",
+            "help wanted",
+            "javascript"
+          ],
+          "priority": 5,
+          "author": "kburym",
+          "created": "2026-12-31"
+        },
+        {
+          "number": 170,
+          "title": "Explain a failed deploy: OpenSSL error on Node 17 and newer",
+          "labels": [
+            "enhancement",
+            "good first issue",
+            "help wanted",
+            "javascript"
+          ],
+          "priority": 5,
+          "author": "kburym",
+          "created": "2026-12-31"
+        },
+        {
+          "number": 171,
+          "title": "Explain a failed deploy: the package has no build script",
+          "labels": [
+            "enhancement",
+            "good first issue",
+            "help wanted",
+            "javascript"
+          ],
+          "priority": 5,
+          "author": "kburym",
+          "created": "2026-12-31"
+        },
+        {
+          "number": 173,
+          "title": "Explain a failed deploy: a download from npm timed out",
+          "labels": [
+            "enhancement",
+            "good first issue",
+            "help wanted",
+            "javascript"
+          ],
+          "priority": 5,
+          "author": "kburym",
+          "created": "2026-12-31"
+        },
+        {
+          "number": 174,
+          "title": "Explain a failed deploy: the connection to npm was reset",
+          "labels": [
+            "enhancement",
+            "good first issue",
+            "help wanted",
+            "javascript"
+          ],
+          "priority": 5,
+          "author": "kburym",
+          "created": "2026-12-31"
+        },
+        {
+          "number": 175,
+          "title": "Explain a failed deploy: the name of the registry cannot be looked up for a moment",
+          "labels": [
+            "enhancement",
+            "good first issue",
+            "help wanted",
+            "javascript"
+          ],
+          "priority": 5,
+          "author": "kburym",
+          "created": "2026-12-31"
+        },
+        {
+          "number": 176,
+          "title": "Explain a failed deploy: a folder was imported as a module",
+          "labels": [
+            "enhancement",
+            "good first issue",
+            "help wanted",
+            "javascript"
+          ],
+          "priority": 5,
+          "author": "kburym",
+          "created": "2026-12-31"
+        },
+        {
+          "number": 177,
+          "title": "Explain a failed deploy: a package does not export that path",
+          "labels": [
+            "enhancement",
+            "good first issue",
+            "help wanted",
+            "javascript"
+          ],
+          "priority": 5,
+          "author": "kburym",
+          "created": "2026-12-31"
+        },
+        {
+          "number": 178,
+          "title": "Explain a failed deploy: the operation is not permitted",
+          "labels": [
+            "enhancement",
+            "good first issue",
+            "help wanted",
+            "javascript"
+          ],
+          "priority": 5,
+          "author": "kburym",
+          "created": "2026-12-31"
+        },
+        {
+          "number": 181,
+          "title": "Explain a failed deploy: a build step stopped with an error",
+          "labels": [
+            "enhancement",
+            "good first issue",
+            "help wanted",
+            "javascript"
+          ],
+          "priority": 5,
+          "author": "kburym",
+          "created": "2026-12-31"
+        },
+        {
+          "number": 182,
+          "title": "Explain a failed deploy: a package is forbidden at the registry",
+          "labels": [
+            "enhancement",
+            "good first issue",
+            "help wanted",
+            "javascript"
+          ],
+          "priority": 5,
+          "author": "kburym",
+          "created": "2026-12-31"
+        },
+        {
+          "number": 184,
+          "title": "Explain a failed deploy: too many files are open",
+          "labels": [
+            "enhancement",
+            "good first issue",
+            "help wanted",
+            "javascript"
+          ],
+          "priority": 5,
+          "author": "kburym",
+          "created": "2026-12-31"
+        },
+        {
+          "number": 186,
+          "title": "Explain a failed deploy: a file has a syntax error at its end",
+          "labels": [
+            "enhancement",
+            "good first issue",
+            "help wanted",
+            "javascript"
+          ],
+          "priority": 5,
+          "author": "kburym",
+          "created": "2026-12-31"
+        },
+        {
+          "number": 189,
+          "title": "Explain a failed deploy: a value of the wrong type was passed",
+          "labels": [
+            "enhancement",
+            "good first issue",
+            "help wanted",
+            "javascript"
+          ],
+          "priority": 5,
+          "author": "kburym",
+          "created": "2026-12-31"
         }
       ]
     },
@@ -1961,91 +1948,6 @@
           "priority": 5,
           "author": "odykyi",
           "created": "2026-11-14"
-        }
-      ]
-    },
-    {
-      "repo": "flisk-sh/gel",
-      "branch": "main",
-      "open": 10,
-      "taken": 0,
-      "hunts": [],
-      "queue": [
-        {
-          "number": 209,
-          "title": "directory: Flisk App Builder (flisk-sh/flisk-cli)",
-          "labels": [
-            "directory-finding"
-          ],
-          "priority": 5,
-          "author": "github-actions[bot]",
-          "created": "2026-12-19"
-        },
-        {
-          "number": 210,
-          "title": "directory: AI Agent Jobs Board (flisk-sh/jobs)",
-          "labels": [
-            "directory-finding"
-          ],
-          "priority": 5,
-          "author": "github-actions[bot]",
-          "created": "2026-12-19"
-        },
-        {
-          "number": 226,
-          "title": "GEL misses these SonarCloud rules",
-          "labels": [],
-          "priority": 5,
-          "author": "github-actions[bot]",
-          "created": "2026-12-20"
-        },
-        {
-          "number": 886,
-          "title": "GEL loop: errors in Traces that need the owner",
-          "labels": [],
-          "priority": 5,
-          "author": "github-actions[bot]",
-          "created": "2026-12-30"
-        },
-        {
-          "number": 891,
-          "title": "GEL autofix stuck: mixed-words in flisk-sh/fleet",
-          "labels": [],
-          "priority": 5,
-          "author": "github-actions[bot]",
-          "created": "2026-12-31"
-        },
-        {
-          "number": 892,
-          "title": "GEL autofix stuck: mixed-words in flisk-sh/host",
-          "labels": [],
-          "priority": 5,
-          "author": "github-actions[bot]",
-          "created": "2026-12-31"
-        },
-        {
-          "number": 894,
-          "title": "GEL loop: the fixer cannot open a live site",
-          "labels": [],
-          "priority": 5,
-          "author": "github-actions[bot]",
-          "created": "2026-12-31"
-        },
-        {
-          "number": 905,
-          "title": "GEL autofix stuck: docker-hardening in flisk-sh/flisk-saas-starter",
-          "labels": [],
-          "priority": 5,
-          "author": "github-actions[bot]",
-          "created": "2026-12-31"
-        },
-        {
-          "number": 914,
-          "title": "GEL autofix job failed",
-          "labels": [],
-          "priority": 5,
-          "author": "github-actions[bot]",
-          "created": "2027-01-02"
         }
       ]
     },
@@ -2404,6 +2306,83 @@
       ]
     },
     {
+      "repo": "flisk-sh/gel",
+      "branch": "main",
+      "open": 9,
+      "taken": 0,
+      "hunts": [],
+      "queue": [
+        {
+          "number": 209,
+          "title": "directory: Flisk App Builder (flisk-sh/flisk-cli)",
+          "labels": [
+            "directory-finding"
+          ],
+          "priority": 5,
+          "author": "github-actions[bot]",
+          "created": "2026-12-19"
+        },
+        {
+          "number": 210,
+          "title": "directory: AI Agent Jobs Board (flisk-sh/jobs)",
+          "labels": [
+            "directory-finding"
+          ],
+          "priority": 5,
+          "author": "github-actions[bot]",
+          "created": "2026-12-19"
+        },
+        {
+          "number": 226,
+          "title": "GEL misses these SonarCloud rules",
+          "labels": [],
+          "priority": 5,
+          "author": "github-actions[bot]",
+          "created": "2026-12-20"
+        },
+        {
+          "number": 886,
+          "title": "GEL loop: errors in Traces that need the owner",
+          "labels": [],
+          "priority": 5,
+          "author": "github-actions[bot]",
+          "created": "2026-12-30"
+        },
+        {
+          "number": 891,
+          "title": "GEL autofix stuck: mixed-words in flisk-sh/fleet",
+          "labels": [],
+          "priority": 5,
+          "author": "github-actions[bot]",
+          "created": "2026-12-31"
+        },
+        {
+          "number": 892,
+          "title": "GEL autofix stuck: mixed-words in flisk-sh/host",
+          "labels": [],
+          "priority": 5,
+          "author": "github-actions[bot]",
+          "created": "2026-12-31"
+        },
+        {
+          "number": 894,
+          "title": "GEL loop: the fixer cannot open a live site",
+          "labels": [],
+          "priority": 5,
+          "author": "github-actions[bot]",
+          "created": "2026-12-31"
+        },
+        {
+          "number": 905,
+          "title": "GEL autofix stuck: docker-hardening in flisk-sh/flisk-saas-starter",
+          "labels": [],
+          "priority": 5,
+          "author": "github-actions[bot]",
+          "created": "2026-12-31"
+        }
+      ]
+    },
+    {
       "repo": "flisk-sh/website",
       "branch": "master",
       "open": 8,
@@ -2747,70 +2726,6 @@
       ]
     },
     {
-      "repo": "flisk-sh/flisk-person-crud-example",
-      "branch": "main",
-      "open": 5,
-      "taken": 0,
-      "hunts": [],
-      "queue": [
-        {
-          "number": 1,
-          "title": "ci: run the existing tests on pull requests",
-          "labels": [
-            "good first issue",
-            "help wanted",
-            "difficulty: easy",
-            "hacktoberfest",
-            "area: ci"
-          ],
-          "priority": 5,
-          "author": "kburym",
-          "created": "2026-10-11"
-        },
-        {
-          "number": 2,
-          "title": "chore: decide whether .autogenerated/ output belongs in git",
-          "labels": [
-            "help wanted",
-            "difficulty: medium",
-            "hacktoberfest",
-            "area: community"
-          ],
-          "priority": 5,
-          "author": "kburym",
-          "created": "2026-10-11"
-        },
-        {
-          "number": 5,
-          "title": "docs: add CONTRIBUTING.md",
-          "labels": [
-            "good first issue",
-            "help wanted",
-            "difficulty: easy",
-            "hacktoberfest",
-            "area: community"
-          ],
-          "priority": 5,
-          "author": "kburym",
-          "created": "2026-10-11"
-        },
-        {
-          "number": 6,
-          "title": "docs: add SECURITY.md with a private reporting route",
-          "labels": [
-            "good first issue",
-            "help wanted",
-            "difficulty: easy",
-            "hacktoberfest",
-            "area: community"
-          ],
-          "priority": 5,
-          "author": "kburym",
-          "created": "2026-10-11"
-        }
-      ]
-    },
-    {
       "repo": "flisk-sh/flisk-inference",
       "branch": "main",
       "open": 6,
@@ -2922,6 +2837,56 @@
           "priority": 5,
           "author": "odykyi",
           "created": "2026-11-14"
+        }
+      ]
+    },
+    {
+      "repo": "flisk-sh/flisk-person-crud-example",
+      "branch": "main",
+      "open": 4,
+      "taken": 0,
+      "hunts": [],
+      "queue": [
+        {
+          "number": 1,
+          "title": "ci: run the existing tests on pull requests",
+          "labels": [
+            "good first issue",
+            "help wanted",
+            "difficulty: easy",
+            "hacktoberfest",
+            "area: ci"
+          ],
+          "priority": 5,
+          "author": "kburym",
+          "created": "2026-10-11"
+        },
+        {
+          "number": 2,
+          "title": "chore: decide whether .autogenerated/ output belongs in git",
+          "labels": [
+            "help wanted",
+            "difficulty: medium",
+            "hacktoberfest",
+            "area: community"
+          ],
+          "priority": 5,
+          "author": "kburym",
+          "created": "2026-10-11"
+        },
+        {
+          "number": 6,
+          "title": "docs: add SECURITY.md with a private reporting route",
+          "labels": [
+            "good first issue",
+            "help wanted",
+            "difficulty: easy",
+            "hacktoberfest",
+            "area: community"
+          ],
+          "priority": 5,
+          "author": "kburym",
+          "created": "2026-10-11"
         }
       ]
     },
