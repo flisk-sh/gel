@@ -1,11 +1,12 @@
-# Red default branches (2027-01-02 12:34 UTC)
+# Red default branches (2027-01-02 13:45 UTC)
 
-82 fixed, 5 still red.
+83 fixed, 4 still red.
 
 ## Fixed
 
 | Repository | Was failing | Red since | Fixed | Pull request |
 |---|---|---|---|---|
+| flisk-sh/website | Live site https://flisk.sh/: /sitemap.xml lists https://flisk.sh/console/, which says noindex | 2027-01-02 02:30 | 2027-01-02 13:45 | https://github.com/flisk-sh/website/pull/439 |
 | flisk-sh/secrets | rotate | 2027-01-01 00:42 | 2027-01-02 12:34 | https://github.com/flisk-sh/secrets/pull/180 |
 | flisk-sh/pages | publish / Deploy | 2027-01-01 20:38 | 2027-01-02 10:40 | https://github.com/flisk-sh/pages/pull/452 |
 | flisk-sh/studio | test | 2027-01-02 01:31 | 2027-01-02 10:40 | https://github.com/flisk-sh/studio/pull/111 |
@@ -94,8 +95,7 @@
 | Repository | Failing | Red since |
 |---|---|---|
 | flisk-sh/gel | code-scanning (mixed-words) | 2027-01-01 01:44 |
-| flisk-sh/website | Live site https://flisk.sh/: /sitemap.xml lists https://flisk.sh/console/, which says noindex | 2027-01-02 02:30 |
-| flisk-sh/chat | changes | 2027-01-02 12:34 |
+| flisk-sh/chat | Trace group 876ad34940ed1d87: chat /api/run unexpected, 2 events, first 2026-12-29T00:14Z, last 2027-01-02T12:05Z, commit 362294d. The error text is in flisk-sh/.github-private, branch trace-notes, trace-notes.json; do not copy it into a public place. | 2027-01-02 12:34 |
 | flisk-sh/skill-news | SonarCloud Code Analysis | 2027-01-02 12:34 |
 | flisk-sh/ship | SonarCloud Code Analysis (cancelled) | 2027-01-02 12:34 |
 ## Kinds of mistakes
